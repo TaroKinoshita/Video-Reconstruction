@@ -69,9 +69,15 @@ def cues_from(ev: dict, people: dict | None = None, max_pts: int = 20000) -> tup
         idx = np.where(m)[0]
         return n[rng.choice(idx, min(len(idx), max_pts), replace=False)] if len(idx) else np.zeros((0, 3))
 
-    ng = pick(cls == 0)
-    nc = -pick(cls == 2)  # ceilings face down towards the camera: flipped to point up
-    nw = pick(cls == 1)
+    if "Q_sem" in ev and (ev["Q_sem"] >= 0).any():
+        # with a labeller, only recognised surfaces count (2026-11-29 check on F002: "ceiling" and "wall" points
+        # taken from normals alone were foliage and noise and pulled the estimate 3 degrees off ground and body)
+        sem = ev["Q_sem"]
+        ng, nc, nw = pick((sem == 0) & (cls == 0)), -pick((sem == 2) & (cls == 2)), pick((sem == 1) & (cls == 1))
+    else:
+        ng = pick(cls == 0)
+        nc = -pick(cls == 2)  # ceilings face down towards the camera: flipped to point up
+        nw = pick(cls == 1)
     vc = -ev["cam_R"][:, :, 1]  # OpenCV y is down
     vb = []
     for P in (people or {}).values():

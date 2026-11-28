@@ -449,10 +449,25 @@ class Session:
             self._log("submit", {"accepted": False, "open": len(unexplained)})
             return {"accepted": False, "open_issues": unexplained[:40],
                     "note": "resolve each issue by an edit, or explain it with justify(issue_id, reason)"}
-        final = {"scene": sc, "note": note, "open_issues": unexplained, "elapsed_min": round(self.elapsed_min(), 1)}
+        # end states kept apart (review 2026-11-29): "verified" = every issue fixed or justified; "timed_out" = the
+        # time limit was reached with issues open (the scene is still kept, as MAVE keeps the last scene)
+        status = "verified" if not unexplained else "timed_out"
+        allis = json.loads((self.dir / "issues.json").read_text(encoding="utf-8"))["issues"]
+        counts = {"justified": sum(1 for i in allis if i.get("justified")),
+                  "open": len(unexplained), "by_check_justified": {}}
+        for i in allis:
+            if i.get("justified"):
+                counts["by_check_justified"][i["check"]] = counts["by_check_justified"].get(i["check"], 0) + 1
+        hist = [json.loads(l) for l in open(self.dir / "history.jsonl", encoding="utf-8")]
+        first = next((h["data"]["counts"] for h in hist if h["tool"] == "verify"), None)
+        final = {"scene": sc, "note": note, "status": status, "open_issues": unexplained, "issue_counts": counts,
+                 "first_verify_counts": first, "coverage_share": res.get("coverage_share"),
+                 "elapsed_min": round(self.elapsed_min(), 1)}
         (self.dir / "final.json").write_text(json.dumps(final, indent=1), encoding="utf-8")
-        self._log("submit", {"accepted": True, "open": len(unexplained)})
-        return {"accepted": True, "open_issues_recorded": len(unexplained)}
+        self._log("submit", {"accepted": True, "status": status, "open": len(unexplained),
+                             "justified": counts["justified"]})
+        return {"accepted": True, "status": status, "open_issues_recorded": len(unexplained),
+                "justified": counts["justified"]}
 
 
 def init_run(run_dir: str | Path, evidence: str, people: str, parts: str, video: str | None, mode: str,

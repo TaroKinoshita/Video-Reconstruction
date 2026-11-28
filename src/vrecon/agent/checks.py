@@ -123,8 +123,9 @@ def video_consistency(ev: dict, scene: dict) -> list[dict]:
     issues = []
     near = near_depth(ev)
     for p in scene["primitives"]:
-        viol = over = 0
+        viol = over = viol_raw = 0
         worst = (0, None)
+        worst_share = (0.0, None)
         for j, f in enumerate(ev["kf"]):
             box = project_box(ev, int(f), p)
             if box is None:
@@ -144,13 +145,20 @@ def video_consistency(ev: dict, scene: dict) -> list[dict]:
                 continue
             ob = obs[ok][hit]
             n_viol = int((t[hit] < ob - (TAU0 + TAU1 * ob)).sum())
+            raw = ev["depth"][j, vs, us][ok][hit]
+            viol_raw += int((np.isfinite(raw) & (t[hit] < raw - (TAU0 + TAU1 * raw))).sum())
+            if n_over >= PHI_MIN_PX and n_viol / n_over > worst_share[0]:
+                worst_share = (n_viol / n_over, int(f))
             viol += n_viol
             over += n_over
             if n_viol > worst[0]:
                 worst = (n_viol, int(f))
-        if over and viol >= PHI_MIN_PX and viol / over > PHI_FLAG:
+        one_view = worst_share[0] > 0.5  # a strong violation in one view is not diluted by the others
+        if over and ((viol >= PHI_MIN_PX and viol / over > PHI_FLAG) or one_view):
             issues.append({"id": f"video:{p['name']}", "check": "video", "primitive": p["name"],
-                           "phi": round(viol / over, 3), "pixels_in_front": viol, "pixels_overlapping": over,
+                           "phi": round(viol / over, 3), "phi_raw_depth": round(viol_raw / over, 3),
+                           "worst_view_share": round(worst_share[0], 3), "pixels_in_front": viol,
+                           "pixels_overlapping": over,
                            "worst_frame": worst[1],
                            "text": f"{p['name']} lies in front of the observed surface on {viol / over:.0%} of its "
                                    f"{over} pixels over the keyframes (worst frame {worst[1]})."})
@@ -339,7 +347,7 @@ def human(ev: dict, scene: dict, people: dict) -> tuple[list[dict], dict]:
                                                      else float("nan"), 3),
                           "frames": [int(ts[0]), int(ts[-1])], "removed_segments": st.get("removed", [])}
         if not HEIGHT_OK[0] <= H_est <= HEIGHT_OK[1]:
-            issues.append({"id": f"human:height:{label}", "check": "human", "person": label, "justifiable": False,
+            issues.append({"id": f"human:height:{label}", "check": "human", "person": label,
                            "height_m": round(float(H_est), 2),
                            "text": f"{label} comes out {H_est:.2f} m tall (scale k {st.get('k', 1.0):.3f}); "
                                    f"adults are usually {HEIGHT_OK[0]}-{HEIGHT_OK[1]} m."})
