@@ -152,6 +152,8 @@ def cmd_run(a) -> int:
                         continue
                     if m.get("type") == "system" and m.get("session_id"):
                         session = m["session_id"]
+                    if m.get("type") == "result" and m.get("api_error_status") == 429:
+                        why = "usage limit (HTTP 429): the agent did not work; run again later"
                     if m.get("type") == "result":
                         cost += m.get("total_cost_usd") or 0
                         turns += m.get("num_turns") or 0

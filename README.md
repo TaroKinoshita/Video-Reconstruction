@@ -114,6 +114,11 @@ Findings so far:
   recognises (trunk, wall, ceiling) and the near ground must now be built.
 - 4RC is not deterministic: two runs on the same frames differed by up to 13 % in depth. Scene parts and check
   evidence must come from the same run.
+- Five shots (F002, R204, R237, R259, R270), mean MAVEBench total: our scene parts without the agent 80.8 (DA3
+  depth) / 78.6 (4RC); MAVE reproduced as a whole 79.5 (4RC) / 77.8 (DA3, as MAVE); the paper's MAVE with the same
+  agent model averages 72.7 over all 50 shots. Letting the agent correct our parts does not raise the mean.
+  An added check (not in MAVE) refuses any primitive in front of a person the film shows. One agent run per shot,
+  so small differences are not settled. Details: `docs/PLAN_v1_1.md` 12.5.
 - One entry point, video to .blend: `scripts/mave_pipeline.py`. Rebuilt from scratch with it, F002 scores 85.5
   with our scene parts and no agent, and 86.1 when the agent corrects those parts (it removed ten "beams" that were
   the fighters' staffs). The MAVE reproduction varies between runs: 73.9 and 78.5 on the same clip.
