@@ -447,7 +447,7 @@ def main() -> int:
                       "trunks": len(trunks), "posts": len(posts), "beams": len(beams), "imagined_trees": len(imagined),
                       "canopy": len(canopy), "density_per_100m2": round(density * 100, 2),
                       "seen_ground_m2": round(seen_m2), "backdrop_tris": int(sum(len(f) for f in bd_f)), "backdrop_points_dropped_moving": dropped_moving,
-                      "camera_height_m": [round(float(cam_g[f][2] - ground_z(cam_g[f][0], cam_g[f][1])), 2) for f in (0, 150, 305)]},
+                      "camera_height_m": [round(float(cam_g[f][2] - ground_z(cam_g[f][0], cam_g[f][1])), 2) for f in (0, len(cam_g) // 2, len(cam_g) - 1)]},
                      indent=1))
     return 0
 

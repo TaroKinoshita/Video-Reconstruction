@@ -11,6 +11,7 @@ evidence.npz:
   Q [M,3], Q_cls [M], Q_kf [M]  static points (Q_n: unit normals, facing the camera) (people and low confidence removed); class 0 support (faces up),
                                 1 vertical, 2 ceiling (faces down, above the camera), 3 other; keyframe index
   ground_v [G,3]                the fitted ground height field (regular grid, in the parts' world: up_R turns it)
+  person_px [K,h,w]             where the film shows a person at each keyframe
   up_R [3,3]                    parts world -> evidence world (identity unless the up was estimated, eq. 3)
 """
 from __future__ import annotations
@@ -113,6 +114,7 @@ def build(prep_path: Path, parts_path: Path, rc_path: Path, rc_frames: list[int]
     h, w = H // step, W // step
     fs = f_img / step
     depth = np.full((K, h, w), np.inf, np.float32)
+    person_px = np.zeros((K, h, w), bool)  # people seen in the film (for the check that nothing hides them)
     Qs, Qc, Qk, Qn, Qsem, ratios = [], [], [], [], [], []
     body_vox = None
     if people_path is not None:
@@ -152,6 +154,7 @@ def build(prep_path: Path, parts_path: Path, rc_path: Path, rc_frames: list[int]
             pu = np.clip((u * step * m.shape[1] / W).astype(int), 0, m.shape[1] - 1)
             pv = np.clip((v * step * m.shape[0] / H).astype(int), 0, m.shape[0] - 1)
             person = m[pv, pu] > 0
+            person_px[i] = cv2.resize(person_masks[i].astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST) > 0
         sel = keep & inside & ~person
         if body_vox is not None and f in body_vox:
             k3 = np.floor(X / 0.4).astype(np.int64)
@@ -215,7 +218,7 @@ def build(prep_path: Path, parts_path: Path, rc_path: Path, rc_frames: list[int]
     ev = {"cam_R": cam_R, "cam_T": cam_T, "f": np.float64(f_img), "size": np.array([W, H]), "step": np.int32(step),
           "kf": np.array(rc_frames), "depth": depth, "Q": np.concatenate(Qs).astype(np.float32),
           "Q_cls": np.concatenate(Qc).astype(np.int8), "Q_kf": np.concatenate(Qk).astype(np.int16),
-          "Q_n": np.concatenate(Qn), "Q_sem": np.concatenate(Qsem),
+          "Q_n": np.concatenate(Qn), "Q_sem": np.concatenate(Qsem), "person_px": person_px,
           "ground_v": pz["ground_v"]}
     up_R, up_info = np.eye(3), None
     if up_mode == "multi":

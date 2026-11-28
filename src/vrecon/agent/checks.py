@@ -64,6 +64,61 @@ def near_depth(ev: dict) -> np.ndarray:
     return ev["_near"]
 
 
+def body_depth(ev: dict, people: dict, j: int) -> np.ndarray:
+    """Nearest body depth per pixel at keyframe j (vertices splatted at the evidence resolution, 3x3)."""
+    import cv2
+    W, H = ev["size"]
+    step = int(ev["step"])
+    w, h, fs = W // step, H // step, float(ev["f"]) / step
+    f = int(ev["kf"][j])
+    zb = np.full(h * w, np.inf, np.float32)
+    for P in people.values():
+        hit = np.where(P["t"] == f)[0]
+        if not len(hit):
+            continue
+        c = (P["v"][hit[0]].astype(np.float64) - ev["cam_T"][f]) @ ev["cam_R"][f]
+        ok = c[:, 2] > 0.05
+        u = (fs * c[ok, 0] / c[ok, 2] + w / 2).astype(int)
+        v = (fs * c[ok, 1] / c[ok, 2] + h / 2).astype(int)
+        inside = (u >= 0) & (u < w) & (v >= 0) & (v < h)
+        np.minimum.at(zb, v[inside] * w + u[inside], c[ok, 2][inside].astype(np.float32))
+    zb = zb.reshape(h, w)
+    return -cv2.dilate(-np.where(np.isfinite(zb), zb, 1e6).astype(np.float32), np.ones((3, 3), np.uint8))
+
+
+def people_hidden(ev: dict, scene: dict, people: dict) -> list[dict]:
+    """Primitives in front of a person the film shows at that pixel (not in MAVE's checks, which compare with
+    static surfaces only; a set piece that hides a visible actor is never right)."""
+    if "person_px" not in ev or not people:
+        return []
+    depths = [body_depth(ev, people, j) for j in range(len(ev["kf"]))]
+    issues = []
+    for p in scene["primitives"]:
+        n_hid, worst = 0, (0, None)
+        for j, f in enumerate(ev["kf"]):
+            box = project_box(ev, int(f), p)
+            if box is None:
+                continue
+            u0, v0, u1, v1 = box
+            vs, us = np.mgrid[v0:v1, u0:u1]
+            us, vs = us.ravel(), vs.ravel()
+            sel = ev["person_px"][j, vs, us] & (depths[j][vs, us] < 1e5)
+            if not sel.any():
+                continue
+            o, d = rays(ev, int(f), us[sel].astype(float), vs[sel].astype(float))
+            t = prims.intersect(p, o, d)
+            k = int((t < depths[j][vs[sel], us[sel]] - 0.15).sum())
+            n_hid += k
+            if k > worst[0]:
+                worst = (k, int(f))
+        if n_hid >= PHI_MIN_PX:
+            issues.append({"id": f"video:hides_person:{p['name']}", "check": "video", "primitive": p["name"],
+                           "pixels": n_hid, "worst_frame": worst[1], "justifiable": False,
+                           "text": f"{p['name']} stands in front of a person the film shows, on {n_hid} pixels over "
+                                   f"the keyframes (worst frame {worst[1]}): move, shrink or remove it."})
+    return issues
+
+
 def video_consistency(ev: dict, scene: dict) -> list[dict]:
     issues = []
     near = near_depth(ev)
@@ -370,7 +425,7 @@ def completeness(ev: dict, scene: dict) -> list[dict]:
 
 
 def verify(ev: dict, scene: dict, people: dict, mesh_vox: set | None) -> dict:
-    iv = video_consistency(ev, scene)
+    iv = video_consistency(ev, scene) + people_hidden(ev, scene, people)
     ic, cov = coverage(ev, scene, mesh_vox)
     ih, hum = human(ev, scene, people)
     ik = completeness(ev, scene)

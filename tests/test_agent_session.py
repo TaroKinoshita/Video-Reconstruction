@@ -84,3 +84,18 @@ def test_render_views(tmp_path):
     # the camera-inside check
     s.edit([{"op": "add", "primitives": [{"name": "Box", "type": "box", "center": [0, -8, 3], "size": [1, 1, 1]}]}])
     assert any(i["id"] == "complete:camera_inside:Box" for i in checks.completeness(s.c["ev"], s.scene()))
+
+
+def test_box_hiding_a_visible_person_is_an_error(tmp_path):
+    _shot(tmp_path)
+    d = dict(np.load(tmp_path / "ev.npz"))
+    d["person_px"] = np.ones(d["depth"].shape, bool)  # the film shows the person everywhere (enough for the test)
+    np.savez(tmp_path / "ev.npz", **d)
+    init_run(tmp_path / "run", tmp_path / "ev.npz", tmp_path / "people.npz", tmp_path / "parts.npz", None, "empty")
+    s = Session(tmp_path / "run")
+    s.edit([{"op": "add", "primitives": [{"name": "Crate", "type": "box", "center": [0, -2, 1.0],
+                                          "size": [1.5, 0.5, 2], "class": "prop"}]}])
+    v = s.verify(max_issues=100)
+    hid = [i for i in v["issues"] if i["id"] == "video:hides_person:Crate"]
+    assert hid and hid[0]["justifiable"] is False
+    assert "error" in s.justify("video:hides_person:Crate", "test")
