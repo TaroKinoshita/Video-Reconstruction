@@ -240,6 +240,20 @@ else:
         axis = b_ - a_
         placed(f"Beam_{k:03d}", cyl, set_pieces, a_, (b["r"], b["r"], axis.length), b["colour_lin"],
                rot=Vector((0, 0, 1)).rotation_difference(axis.normalized()))
+    if parts.get("props"):  # furniture-size objects (tables, benches, chairs...) as boxes turned about z
+        import bmesh as _bmp
+        from mathutils import Euler as _Eu
+        box_me = bpy.data.meshes.new("unit_prop_box")
+        _b = _bmp.new()
+        _bmp.ops.create_cube(_b, size=1.0)
+        _b.to_mesh(box_me)
+        _b.free()
+        box_me.materials.append(object_colour_material("prop_box"))
+        for k, pr in enumerate(parts["props"]):
+            ob = placed(f"Prop_{k:03d}", box_me, set_pieces, pr["center"], pr["size"], pr["colour_lin"])
+            ob.rotation_mode = "XYZ"
+            ob.rotation_euler = _Eu((0.0, 0.0, float(np.radians(pr["yaw_deg"]))), "XYZ")
+            ob["class"] = "prop"
     imagined = bpy.data.collections.new("Imagined")
     scene.collection.children.link(imagined)
     imagined["note"] = "not seen by any camera; placed from the density, sizes and colours of the seen trees"
@@ -274,7 +288,7 @@ if spec is not None:
     keep = spec.get("fixed", {})
     system = {"Ground": "ground", "Backdrop": "backdrop", "ForestWall": "forest_wall"}
     for ob in list(bpy.data.objects):
-        if ob.name.startswith(("Trunk_", "Post_", "Beam_", "ImTrunk_", "Canopy_")) or \
+        if ob.name.startswith(("Trunk_", "Post_", "Beam_", "Prop_", "ImTrunk_", "Canopy_")) or \
                 (ob.name in system and not keep.get(system[ob.name])):
             bpy.data.objects.remove(ob, do_unlink=True)
     if UP is not None:

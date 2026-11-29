@@ -41,6 +41,8 @@ sys.path.insert(0, str(ROOT / "src"))
 LOCAL = Path(os.environ.get("LOCALAPPDATA", "")) / "vrecon"
 ENV = {k: LOCAL / "envs" / k / "Scripts" / "python.exe" for k in ("4rc", "observe", "body", "sem", "da3")}
 PY = sys.executable
+PROP_SETS = ["table=prop", "bench=prop", "chair=prop", "desk=prop", "counter=prop", "sofa=prop", "bed=prop",
+             "cabinet=prop", "shelf=prop", "crate=prop", "barrel=prop", "car=prop"]
 SEM_SETS = ["ground=ground", "floor=ground", "wall=wall", "ceiling=ceiling", "tree trunk=trunk", "pole=post",
             "beam=beam", "foliage=foliage"]
 
@@ -283,6 +285,13 @@ def main() -> int:
         for s_ in SEM_SETS:
             cmd += ["--set", s_]
         run(cmd, logs / "semantic.log")
+    props_m = rc_dir / "props.masks.npz"  # furniture-size objects for the parts (one label "prop")
+    if stage("props", props_m):
+        cmd = [ENV["observe"], ROOT / "gpu/observe/run_sam3.py", rc_dir / "rc_frames.mp4", props_m, "--movers",
+               "person", "--max-objects", "4"]
+        for s_ in PROP_SETS:
+            cmd += ["--set", s_]
+        run(cmd, logs / "props.log")
     if "focal" not in st:
         st["focal"] = fit_focal(depth, W, H, len(fr))
         save()
@@ -308,6 +317,7 @@ def main() -> int:
     if stage("parts", parts):
         run([PY, ROOT / "scripts/v11_parts.py", prep, depth, rc_dir / "frames.json",
              rc_dir / "rc_frames.mp4", parts, "--labels", f"{sem_m}=ground,trunk,beam,foliage,post",
+             f"{props_m}=prop",
              "--people", people_m, "--keyframes", *kf, "--ground-masks", sem_m], logs / "parts.log")
     people = anim
     if a.people == "mave":

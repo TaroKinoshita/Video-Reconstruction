@@ -119,6 +119,11 @@ Findings so far:
   agent model averages 72.7 over all 50 shots. Letting the agent correct our parts does not raise the mean.
   An added check (not in MAVE) refuses any primitive in front of a person the film shows. One agent run per shot,
   so small differences are not settled. Details: `docs/PLAN_v1_1.md` 12.5.
+- Experiment 1, ten further shots x 3 agent runs, rules unchanged from F002: our scene parts without the agent
+  80.6; the agent correcting our parts 79.6 (-0.9, 95 % -2.2 to +0.1); MAVE reproduced from an empty scene 76.1
+  (-4.5, 95 % -6.3 to -2.6, worse on 9 of 10 shots). 11 of 60 runs could not submit because two of our own
+  non-justifiable rules conflict (cover a surface vs. do not hide a person). Ten shots show a trend only; a claim
+  of parity with MAVE needs all 50. Details: `docs/PLAN_v1_1.md` 12.7.
 - One entry point, video to .blend: `scripts/mave_pipeline.py`. Rebuilt from scratch with it, F002 scores 85.5
   with our scene parts and no agent, and 86.1 when the agent corrects those parts (it removed ten "beams" that were
   the fighters' staffs). The MAVE reproduction varies between runs: 73.9 and 78.5 on the same clip.

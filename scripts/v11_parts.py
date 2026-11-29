@@ -16,6 +16,7 @@ Steps (every measure comes from the film's own analysis; nothing from the benchm
             observations within max(0.6 m, 2 r) of each other are one trunk; centre pushed back by r (points are the
             front surface); height = highest point seen, at least --min-tree m when it reaches the top of the frame.
   posts     the same for "post"/"beam"; a cluster whose main axis is level becomes a beam (cylinder along that axis).
+  props     furniture-size objects (label "prop": table, bench, chair, counter...): a box turned about z per object.
   backdrop  4RC surface of the keyframes not covered by people, ground, trunks or posts (mostly far foliage), coloured
             from the film. Kept as one mesh: it is the part that is not yet split into objects.
   imagined  trees outside every camera's view (and 3 m from the camera path) up to --radius m: Poisson-disk positions at the density of trunks seen on
@@ -289,6 +290,18 @@ def main() -> int:
                 groups.append([o])
         return groups
 
+    def cluster_props(obs: list[dict]) -> list[list[dict]]:
+        """Observations of the same object on different frames: centres within 1 m."""
+        groups: list[list[dict]] = []
+        for o in obs:
+            for g in groups:
+                if np.linalg.norm(o["c"][:2] - np.median([q["c"][:2] for q in g], 0)) < 1.0:
+                    g.append(o)
+                    break
+            else:
+                groups.append([o])
+        return groups
+
     trunks = []
     for g in cluster(observations("trunk")):
         r = float(np.clip(np.median([o["r"] for o in g]), 0.05, 0.8))
@@ -321,6 +334,37 @@ def main() -> int:
             top = max(o["top"] for o in g)
             posts.append({"x": float(mu[0]), "y": float(mu[1]), "base": base, "r": r,
                           "h": float(np.clip(top - base, 0.5, 4.0)), "colour": colour, "frames": len(g)})
+    # furniture-size objects ("prop": tables, benches, chairs, counters...): one box per object, turned about z to
+    # the main direction of its points, from the ground to the top of its points. The points are the front faces
+    # only, so the depth across is at least a third of the length (and 0.3 m).
+    props = []
+    for g in cluster_props(observations("prop")):
+        P = np.concatenate([o["P"] for o in g])
+        P = P[np.isfinite(P).all(1)]
+        if len(P) < 30:
+            continue
+        xy = P[:, :2]
+        mu = np.median(xy, 0)
+        C = (xy - mu).T @ (xy - mu)
+        ax = np.linalg.eigh(C)[1][:, -1]
+        yaw = float(np.degrees(np.arctan2(ax[1], ax[0])))
+        Rz = np.array([[ax[0], -ax[1]], [ax[1], ax[0]]])
+        loc = (xy - mu) @ Rz
+        lo, hi = np.percentile(loc, 3, 0), np.percentile(loc, 97, 0)
+        length = float(hi[0] - lo[0])
+        depth = float(max(hi[1] - lo[1], length / 3, 0.3))
+        if length > 6.0 or length < 0.2:  # larger than furniture, or a speck: left to the backdrop
+            continue
+        mid = mu + Rz @ np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2])
+        view = mid - np.median([o["cam"][:2] for o in g], 0)  # the hidden back lies away from the camera
+        cen = mid + (depth - (hi[1] - lo[1])) / 2 * view / (np.linalg.norm(view) + 1e-9)
+        base = float(ground_z(cen[0], cen[1]))
+        top = float(np.percentile(P[:, 2], 98))
+        if top - base < 0.15:
+            continue
+        props.append({"center": [float(cen[0]), float(cen[1]), (base + top) / 2],
+                      "size": [length, depth, top - base], "yaw_deg": yaw,
+                      "colour": np.median([o["colour"] for o in g], 0).tolist(), "frames": len(g)})
     # one-frame pieces are often noise: keep trunks seen at least twice unless large
     trunks = [t for t in trunks if t["frames"] >= 2 or t["r"] > 0.15]
 
@@ -442,11 +486,11 @@ def main() -> int:
         c = np.asarray(c, np.float64)
         return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
 
-    for lst in (trunks, imagined, posts, beams, canopy):
+    for lst in (trunks, imagined, posts, beams, canopy, props):
         for t in lst:
             t["colour_lin"] = lin(t["colour"]).tolist()
     parts = {"world_R": Rg.tolist(), "world_t": tg.tolist(), "trunks": trunks, "imagined_trees": imagined,
-             "posts": posts, "beams": beams, "canopy": canopy, "sky_colour_lin": lin(sky_colour).tolist(),
+             "posts": posts, "beams": beams, "props": props, "canopy": canopy, "sky_colour_lin": lin(sky_colour).tolist(),
              "leaf_colour": leaf_colour.tolist(), "trunk_density_per_m2": density, "seen_ground_m2": seen_m2, "looked_at_m2": looked_m2,
              "radius": R}
     out = {"parts": np.array(json.dumps(parts)), "ground_v": ground_v.astype(np.float32),
@@ -458,7 +502,7 @@ def main() -> int:
     np.savez_compressed(a.out, **out)
     print(json.dumps({"up_tilt_deg": round(float(np.degrees(np.arccos(n[2]))), 1),
                       "looked_at_m2": round(looked_m2), "trunks_seen_out_to_m": round(far, 1),
-                      "trunks": len(trunks), "posts": len(posts), "beams": len(beams), "imagined_trees": len(imagined),
+                      "trunks": len(trunks), "posts": len(posts), "beams": len(beams), "props": len(props), "imagined_trees": len(imagined),
                       "canopy": len(canopy), "density_per_100m2": round(density * 100, 2),
                       "seen_ground_m2": round(seen_m2), "backdrop_tris": int(sum(len(f) for f in bd_f)), "backdrop_points_dropped_moving": dropped_moving,
                       "camera_height_m": [round(float(cam_g[f][2] - ground_z(cam_g[f][0], cam_g[f][1])), 2) for f in (0, len(cam_g) // 2, len(cam_g) - 1)]},

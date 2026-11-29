@@ -1,6 +1,6 @@
 """The four checks of MAVE section 3.3, against the evidence (evidence.py), as issues with stable ids.
 
-video      primitives in front of observed surfaces: phi (eq. 12) = share of the primitive's pixels, over the
+video      primitives in front of observed surfaces (and, added: in front of a visible person, or on sky): phi (eq. 12) = share of the primitive's pixels, over the
            keyframes, where it lies in front of the observed depth by more than tau(d) = 0.1 m + 5 % of d
 coverage   static points of the support / vertical / ceiling classes not within reach of any surface of the scene
            (primitives, and the kept system meshes); reported as clusters
@@ -116,6 +116,44 @@ def people_hidden(ev: dict, scene: dict, people: dict) -> list[dict]:
                            "pixels": n_hid, "worst_frame": worst[1], "justifiable": False,
                            "text": f"{p['name']} stands in front of a person the film shows, on {n_hid} pixels over "
                                    f"the keyframes (worst frame {worst[1]}): move, shrink or remove it."})
+    return issues
+
+
+SKY_FLAG = 0.15  # share of a primitive's pixels on labelled sky that makes it an error
+
+
+def in_sky(ev: dict, scene: dict) -> list[dict]:
+    """Primitives drawn where the film shows sky (not in MAVE: the video check compares with observed depth only,
+    and sky has none, so a wall in the sky passed). Nothing stands in front of the sky."""
+    if "sky_px" not in ev:
+        return []
+    issues = []
+    for p in scene["primitives"]:
+        on = tot = 0
+        worst = (0.0, None)
+        for j, f in enumerate(ev["kf"]):
+            box = project_box(ev, int(f), p)
+            if box is None:
+                continue
+            u0, v0, u1, v1 = box
+            vs, us = np.mgrid[v0:v1, u0:u1]
+            us, vs = us.ravel(), vs.ravel()
+            o, d = rays(ev, int(f), us.astype(float), vs.astype(float))
+            hit = np.isfinite(prims.intersect(p, o, d))
+            n = int(hit.sum())
+            if not n:
+                continue
+            k = int(ev["sky_px"][j, vs[hit], us[hit]].sum())
+            on += k
+            tot += n
+            if n >= PHI_MIN_PX and k / n > worst[0]:
+                worst = (k / n, int(f))
+        if tot and on >= PHI_MIN_PX and on / tot > SKY_FLAG:
+            issues.append({"id": f"video:in_sky:{p['name']}", "check": "video", "primitive": p["name"],
+                           "sky_share": round(on / tot, 3), "worst_frame": worst[1], "justifiable": False,
+                           "text": f"{p['name']} covers sky on {on / tot:.0%} of its {tot} pixels over the keyframes "
+                                   f"(worst frame {worst[1]}): the film shows open sky there, so shrink, move or "
+                                   f"remove it."})
     return issues
 
 
@@ -253,9 +291,35 @@ def describe_cluster(ev: dict, X: np.ndarray, cls: str, idx: np.ndarray) -> dict
 
 
 NEAR_M = 15.0  # uncovered structure this close to the camera path is in the action area
+HIDES_IF_BUILT_PX = 300  # person pixels (summed over keyframes) the structure's own points stand in front of
 
 
-def coverage(ev: dict, scene: dict, mesh_vox: set | None) -> tuple[list[dict], dict]:
+def hides_if_built(ev: dict, X: np.ndarray, people: dict | None, depths: list | None) -> int:
+    """Person pixels at which the structure's own observed points X lie in front of the body of a person the film
+    shows (seen through each keyframe's camera). Any surface through those points hides that person, so the two
+    non-justifiable rules (build near structure / never hide a visible person) cannot both hold: the structure
+    may be explained instead."""
+    if not people or depths is None or "person_px" not in ev or not len(X):
+        return 0
+    W, H = ev["size"]
+    step = int(ev["step"])
+    w, h, fs = W // step, H // step, float(ev["f"]) / step
+    n = 0
+    for j, f in enumerate(ev["kf"]):
+        c = (X - ev["cam_T"][int(f)]) @ ev["cam_R"][int(f)]
+        ok = c[:, 2] > 0.05
+        u = (fs * c[ok, 0] / c[ok, 2] + w / 2).astype(int)
+        v = (fs * c[ok, 1] / c[ok, 2] + h / 2).astype(int)
+        z = c[ok, 2]
+        ins = (u >= 0) & (u < w) & (v >= 0) & (v < h)
+        u, v, z = u[ins], v[ins], z[ins]
+        bd = depths[j][v, u]
+        front = ev["person_px"][j, v, u] & (bd < 1e5) & (z < bd - 0.15)
+        n += len(np.unique(v[front] * w + u[front]))
+    return n
+
+
+def coverage(ev: dict, scene: dict, mesh_vox: set | None, people: dict | None = None) -> tuple[list[dict], dict]:
     """Uncovered observed points, grouped as the structures tool groups them (support layers, columns such as
     trunks and posts, wider wall-like groups, masses), so each issue is one thing the agent can build."""
     from vrecon.agent.evidence import extract_structures
@@ -271,6 +335,7 @@ def coverage(ev: dict, scene: dict, mesh_vox: set | None) -> tuple[list[dict], d
     un = ~cov & (ev["Q_cls"] <= 2)
     sub = dict(ev, **{k: ev[k][un] for k in ("Q", "Q_cls", "Q_kf", "Q_n", "Q_sem") if k in ev})
     cams = ev["cam_T"]
+    depths = None
     issues = []
     for st in extract_structures(sub):
         c = st.get("center") or [(a + b) / 2 for a, b in zip(st["extent_min"], st["extent_max"])]
@@ -283,18 +348,32 @@ def coverage(ev: dict, scene: dict, mesh_vox: set | None) -> tuple[list[dict], d
         must = near < NEAR_M and ((kind == "layer" and st["points"] >= 300)
                                   or (st.get("recognised") in ("wall", "ceiling") and st["points"] >= 80)
                                   or (st.get("recognised") == "trunk" and kind == "column" and st["points"] >= 80))
+        hidden = 0
+        if must and people and kind != "layer":  # the ground is always built (sunk feet are a human issue)
+            lo, hi = np.asarray(st["extent_min"]) - 0.1, np.asarray(st["extent_max"]) + 0.1
+            Xs = sub["Q"][((sub["Q"] >= lo) & (sub["Q"] <= hi)).all(1)].astype(np.float64)
+            if depths is None:
+                depths = [body_depth(ev, people, j) for j in range(len(ev["kf"]))]
+            hidden = hides_if_built(ev, Xs, people, depths)
+        if hidden >= HIDES_IF_BUILT_PX:
+            must = False  # building it would hide a visible person: explaining it is allowed
         iid = f"coverage:{st['class']}:{kind}:({c[0]:.0f},{c[1]:.0f},{c[2]:.0f})"
         info = {k: v for k, v in st.items() if k not in ("height_grid_2_5m",)}
         if kind == "layer":
             info["height_grid_2_5m"] = st["height_grid_2_5m"][:30]
         issues.append({"id": iid, "check": "coverage", **info, "center": [round(float(v), 2) for v in c],
                        "distance_from_camera_path_m": round(near, 1), "justifiable": not must,
+                       "person_px_hidden_if_built": hidden,
                        "text": f"Observed {st['class']} {kind}"
                                + (f" recognised as {st['recognised']}" if st.get("recognised") else "")
                                + f" ({st['points']} points) around "
                                f"{[round(float(v), 1) for v in c]}, extent {st['extent_min']} to {st['extent_max']}, "
                                f"{near:.0f} m from the camera path, is not covered by the scene."
-                               + ("" if not must else " It is in the action area: build it (cannot be justified).")})
+                               + ("" if not must else " It is in the action area: build it (cannot be justified).")
+                               + (f" Its own points stand in front of a person the film shows ({hidden} pixels): building "
+                                  f"it would hide them, so it may be "
+                                  f"justified instead." if hidden >= HIDES_IF_BUILT_PX
+                                  else "")})
     return issues, summary
 
 
@@ -433,8 +512,8 @@ def completeness(ev: dict, scene: dict) -> list[dict]:
 
 
 def verify(ev: dict, scene: dict, people: dict, mesh_vox: set | None) -> dict:
-    iv = video_consistency(ev, scene) + people_hidden(ev, scene, people)
-    ic, cov = coverage(ev, scene, mesh_vox)
+    iv = video_consistency(ev, scene) + people_hidden(ev, scene, people) + in_sky(ev, scene)
+    ic, cov = coverage(ev, scene, mesh_vox, people)
     ih, hum = human(ev, scene, people)
     ik = completeness(ev, scene)
     issues = iv + ic + ih + ik

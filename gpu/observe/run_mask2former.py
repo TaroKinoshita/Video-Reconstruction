@@ -1,6 +1,6 @@
 """Semantic labels per frame with Mask2Former (ADE20K, as MAVE labels its static points), in run_sam3.py's file
 format, grouped into the classes the evidence uses: support (floor-like), wall, ceiling, trunk (tree, pole,
-column), and people (obs_0, so the evidence leaves them out). Runs in env %LOCALAPPDATA%/vrecon/envs/sem (the
+column), sky (nothing may stand there), and people (obs_0, so the evidence leaves them out). Runs in env %LOCALAPPDATA%/vrecon/envs/sem (the
 observe env's torch plus transformers). ASCII paths only.
 
     python gpu/observe/run_mask2former.py VIDEO OUT.masks.npz [--model facebook/mask2former-swin-large-ade-semantic]
@@ -23,6 +23,7 @@ GROUPS = {
     "ceiling": ["ceiling"],
     "trunk": ["tree", "pole", "column", "pillar", "palm", "post"],
     "obs_0": ["person"],
+    "sky": ["sky"],  # after the others so earlier mask numbers keep their meaning
 }
 
 

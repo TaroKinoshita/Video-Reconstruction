@@ -12,6 +12,7 @@ evidence.npz:
                                 1 vertical, 2 ceiling (faces down, above the camera), 3 other; keyframe index
   ground_v [G,3]                the fitted ground height field (regular grid, in the parts' world: up_R turns it)
   person_px [K,h,w]             where the film shows a person at each keyframe
+  sky_px [K,h,w]                where the labels show sky at each keyframe (only with semantic labels that have sky)
   up_R [3,3]                    parts world -> evidence world (identity unless the up was estimated, eq. 3)
 """
 from __future__ import annotations
@@ -241,6 +242,10 @@ def build(prep_path: Path, parts_path: Path, rc_path: Path, rc_frames: list[int]
         ev["Q_n"] = (ev["Q_n"].astype(np.float64) @ up_R.T).astype(np.float16)
         up_info = {"tilt_deg": round(r["tilt_from_start_deg"], 2), "up_in_parts_world": np.round(u, 4).tolist()}
     ev["up_R"] = up_R
+    if semantic is not None:
+        sky = sky_pixels(*semantic, (h, w))
+        if sky is not None:
+            ev["sky_px"] = sky
     np.savez_compressed(out, **ev)
     report = {"up": up_info, "keyframes": K, "align_scale": s, "align_resid_m_max": float(resid.max()),
               "align_rot_deg_max": float(max(rot_err)), "ground_ratio_per_keyframe": ratios, "depth_px_observed": float(np.isfinite(depth).mean()),
@@ -367,6 +372,16 @@ def extract_structures(ev: dict) -> list[dict]:
                         "plan_width_m": round(float(max(hi[0] - lo[0], hi[1] - lo[1])), 2),
                         "keyframes_seen": sorted({int(ev["kf"][i]) for i in kfs[rest[comp]]})[:10]})
     return out
+
+
+def sky_pixels(masks: np.ndarray, names: dict, hw: tuple[int, int]) -> np.ndarray | None:
+    """bool [K, h, w]: where the labels say sky, at the evidence resolution (None when no label is sky)."""
+    ids = [int(k) for k, v in names.items() if v == "sky"]
+    if not ids:
+        return None
+    h, w = hw
+    return np.stack([cv2.resize(np.isin(m, ids).astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST) > 0
+                     for m in masks])
 
 
 def load(path: Path) -> dict:

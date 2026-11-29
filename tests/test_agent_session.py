@@ -99,3 +99,34 @@ def test_box_hiding_a_visible_person_is_an_error(tmp_path):
     hid = [i for i in v["issues"] if i["id"] == "video:hides_person:Crate"]
     assert hid and hid[0]["justifiable"] is False
     assert "error" in s.justify("video:hides_person:Crate", "test")
+
+
+def test_box_in_the_sky_is_an_error(tmp_path):
+    _shot(tmp_path)
+    d = dict(np.load(tmp_path / "ev.npz"))
+    sky = np.zeros(d["depth"].shape, bool)
+    sky[:, : sky.shape[1] // 3] = True  # top third of the picture is sky
+    d["sky_px"] = sky
+    np.savez(tmp_path / "ev.npz", **d)
+    init_run(tmp_path / "run", tmp_path / "ev.npz", tmp_path / "people.npz", tmp_path / "parts.npz", None, "empty")
+    s = Session(tmp_path / "run")
+    s.edit([{"op": "add", "primitives": [{"name": "Tower", "type": "box", "center": [0, 30, 8],
+                                          "size": [8, 1, 16], "class": "wall"},
+                                         {"name": "Kerb", "type": "box", "center": [0, 0, 0.1],
+                                          "size": [2, 0.5, 0.2], "class": "prop"}]}])
+    ids = {i["id"]: i for i in s.verify(max_issues=100)["issues"]}
+    assert "video:in_sky:Tower" in ids and ids["video:in_sky:Tower"]["justifiable"] is False
+    assert "video:in_sky:Kerb" not in ids
+
+
+def test_structure_in_front_of_a_visible_person_may_be_explained(tmp_path):
+    _shot(tmp_path)
+    ev = dict(np.load(tmp_path / "ev.npz"))
+    ev["person_px"] = np.ones(ev["depth"].shape, bool)
+    people = {"obs_0": {"t": np.arange(4), "v": np.repeat((np.random.default_rng(0).uniform(
+        [-0.2, -0.15, 0.0], [0.2, 0.15, 1.75], (400, 3)) + [0, 2, 0])[None], 4, 0)}}
+    depths = [checks.body_depth(ev, people, j) for j in range(len(ev["kf"]))]
+    wall_front = np.stack(np.meshgrid(np.linspace(-1, 1, 20), [0.0], np.linspace(0, 2, 20)), -1).reshape(-1, 3)
+    wall_back = wall_front + [0, 6.0, 0]
+    assert checks.hides_if_built(ev, wall_front, people, depths) > 50  # the test picture is only 40 x 24
+    assert checks.hides_if_built(ev, wall_back, people, depths) == 0

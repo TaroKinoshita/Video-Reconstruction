@@ -1,4 +1,19 @@
-# Status (2026-11-19): v1.0 done
+# Status (2026-11-30): MAVE reproduction, experiment 1 done
+
+## Now (2026-11-30)
+
+- Direction since 2026-11-28: reproduce MAVE (arXiv 2611.22464) with our own tools, score on MAVEBench, then go
+  beyond it (several cuts, unseen surroundings; `docs/PLAN_v1_1.md` 0-9). Results: `docs/PLAN_v1_1.md` 12-12.7.
+- Experiment 1 (10 unused shots x 3 agent runs): own parts without agent 80.6, own parts + agent 79.6, MAVE
+  reproduction from empty 76.1 (paper's MAVE, 50 shots: 72.7). Check pictures `runs/mave/exp1/review/`.
+- Scoring: `scripts/exp1_score.sh` (Python 3.11 + Blender 4.5; GT through the ASCII junction
+  `%LOCALAPPDATA%recon\mave_repo`, `MAVE_GT`, because the evaluator reads GT with cv2).
+- Next: rule conflict (cover vs. do not hide a person), no walls in sky / far view, mid-size props (tables, benches)
+  in our parts, mid-ground trunks; then MAVE's code once released; 50 shots for a parity claim.
+
+---
+
+## Earlier: v1.0 (2026-11-19)
 
 Read this first. History: `docs/HANDOFF_EN.md` (and the Japanese `docs/HANDOFF.md`). Plan and decisions:
 `docs/PLAN.md` (16.6 = review decisions D1-D8). Review and work packages: `docs/REVIEW_INSTRUCTIONS.md`.

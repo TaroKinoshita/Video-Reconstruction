@@ -137,6 +137,8 @@ def from_parts(parts: dict) -> list[dict]:
         R = np.stack([x, np.cross(z, x), z], 1)
         add(f"Beam_{k:03d}", "cylinder", (a + b) / 2, (2 * bm["r"], 2 * bm["r"], np.linalg.norm(b - a)),
             bm["colour_lin"], "beam", rotation=euler_from(R))
+    for k, pr in enumerate(parts.get("props", [])):
+        add(f"Prop_{k:03d}", "box", pr["center"], pr["size"], pr["colour_lin"], "prop", rotation=(0, 0, pr["yaw_deg"]))
     for k, t in enumerate(parts["imagined_trees"]):
         b, top = t["base"] - 0.3, t["base"] + t["h"]
         add(f"ImTrunk_{k:03d}", "cylinder", (t["x"], t["y"], (b + top) / 2), (2 * t["r"], 2 * t["r"], top - b),
