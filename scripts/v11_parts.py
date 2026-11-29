@@ -101,6 +101,10 @@ def main() -> int:
 
     # ---- up: plane through the ground points
     G = np.concatenate([pts[i][(inst["ground"][i] > 0) & ~people[i]][::5] for i in range(n_rc)])
+    if len(G) < 50:  # no ground labelled (water, sky, a close-up): the lowest 5 % of the points (z roughly up)
+        allp = np.concatenate([q.reshape(-1, 3)[::5] for q in pts])
+        allp = allp[np.isfinite(allp).all(1)]
+        G = allp[allp[:, 2] < np.percentile(allp[:, 2], 5)]
     n = np.array([0.0, 0.0, 1.0])
     p0 = np.median(G, 0)
     for _ in range(4):
@@ -129,6 +133,15 @@ def main() -> int:
         gp.append(pts[i][mm])
         gc.append(cols[i][mm])
     gp, gc = np.concatenate(gp), np.concatenate(gc)
+    fin = np.isfinite(gp).all(1)
+    gp, gc = gp[fin], gc[fin]
+    if len(gp) < 50:  # no ground seen (water, sky, a close-up): the lowest 5 % of all points stand in for it
+        allp = np.concatenate([q.reshape(-1, 3) for q in pts])
+        allc = np.concatenate([q.reshape(-1, 3) for q in cols])
+        fin = np.isfinite(allp).all(1)
+        allp, allc = allp[fin], allc[fin]
+        low = allp[:, 2] < np.percentile(allp[:, 2], 5)
+        gp, gc = allp[low], allc[low]
     centre = np.median(gp[:, :2], 0)
     R = a.radius
     nx = int(2 * R / a.cell) + 1
@@ -142,8 +155,9 @@ def main() -> int:
     uniq, start, count = np.unique(cell_s, return_index=True, return_counts=True)
     zgrid = np.full(nx * nx, np.nan)
     cgrid = np.full((nx * nx, 3), np.nan)
+    need = 2 if (count >= 2).any() else 1  # sparse stand-in ground: single points count
     for u, st, ct in zip(uniq, start, count):
-        if ct >= 2:
+        if ct >= need:
             zgrid[u] = np.median(gz_s[st:st + ct])
             cgrid[u] = np.median(gc_s[st:st + ct], 0)
     seen = ~np.isnan(zgrid)
@@ -153,7 +167,7 @@ def main() -> int:
         zz = cv2.blur(z, (3, 3))
         z = np.where(known, z, zz)
     z = np.where(known, cv2.GaussianBlur(z, (0, 0), 1.0), z)
-    seen_cols = cgrid[seen]
+    seen_cols = cgrid[seen] if seen.any() else np.median(gc, 0)[None]
     cg = cgrid.copy()
     cg[~seen] = seen_cols[rng.integers(0, len(seen_cols), (~seen).sum())]
     cg = cv2.GaussianBlur(cg.reshape(nx, nx, 3).astype(np.float32), (0, 0), 0.7).reshape(-1, 3)
