@@ -10,8 +10,9 @@
 - GPT whole-project review and what was done: `docs/REVIEW_GPT_FULL_2026-11-30_ANSWER.md`. Fixed: both
   aggregations and end states in `exp1_table.py`; furniture ids unique per prompt; the "would hide a person"
   exemption covers only the points in front of the person; sky threshold >=; experiment id in the sheet; pipeline
-  stops when an output was made from other inputs. Still to do: paired runs with the same people placement, an
-  unedited-spec export control, then experiment 2 (a regression check on these 10 shots) and unused shots.
+  stops when an output was made from other inputs. Unedited-export control done (PLAN 12.7: export path -0.0;
+  people placement about 0.4 of the empty-start gap; the rest is the set's depth order). Still to do: paired runs
+  with the same people placement, then experiment 2 (a regression check on these 10 shots) and unused shots.
 - Multi-cut side project by GPT: `%LOCALAPPDATA%\vrecon\multicut_gpt_20261130` (assessment in the review answer).
 - Scoring: `scripts/exp1_score.sh` (Python 3.11 + Blender 4.5; GT through the ASCII junction
   `%LOCALAPPDATA%\vrecon\mave_repo`, `MAVE_GT`, because the evaluator reads GT with cv2).

@@ -129,7 +129,10 @@ Findings so far:
   80.6 / 79.6 / 76.1 (camera rotation and translation accuracy exist on only 2 of the 10 shots, which moves the
   totals). Paired per-shot differences: agent on our parts -0.9 (95 % -2.2 to +0.1); empty start -4.5 (95 % -6.3
   to -2.6, worse on 9 of 10 shots). The empty start also uses MAVE's people placement, so the gap belongs to the two
-  complete setups, not to the starting scene alone. 10 of 60 runs did not submit; the agents reported that
+  complete setups, not to the starting scene alone. A control without the agent (the agents' starting scenes
+  exported unedited through the same path) shows that the export path changes nothing (-0.0), the agent's edits on
+  our parts raise the people metric slightly and lower the depth order, and the people placement alone accounts for
+  about 0.4 of the empty-start gap; most of it comes from the depth order of the set the agent builds. 10 of 60 runs did not submit; the agents reported that
   covering a surface would hide a person. Ten shots show a trend only; a claim of parity with MAVE needs all 50.
   Details: `docs/PLAN_v1_1.md` 12.7.
 - One entry point, video to .blend: `scripts/mave_pipeline.py`. Rebuilt from scratch with it, F002 scores 85.5

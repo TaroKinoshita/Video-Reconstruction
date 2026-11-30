@@ -1,7 +1,7 @@
 """Experiment 1 table: per-shot MAVEBench totals for each variant (agent repeats averaged, their spread kept), the
 per-shot difference between variants and a 95 % bootstrap interval over shots. Reads the evaluator's summary.json.
 
-  python scripts/exp1_table.py SUMMARY.json [--pairs ...] [--runs WORK PREFIX]
+  python scripts/exp1_table.py SUMMARY.json [MORE.json ...] [--pairs ...] [--runs WORK PREFIX]
 
 Two aggregations, reported under separate names (they differ when a metric is missing on some shots; in
 experiment 1 RRA/RTA exist on 2 of 10 shots, which moves the totals by about 2.6):
@@ -55,12 +55,16 @@ def end_states(work: Path, prefix: str, shots: list) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("summary")
+    ap.add_argument("summary", nargs="+", help="one or more evaluator summary.json (merged; e.g. exp1 + a control)")
     ap.add_argument("--pairs", nargs="*", default=["b_agent_system:b_noagent", "b_agent_empty:b_noagent",
                                                    "b_agent_system:b_agent_empty"])
     ap.add_argument("--runs", nargs=2, metavar=("WORK", "PREFIX"))
     a = ap.parse_args()
-    d = json.load(open(a.summary, encoding="utf-8"))
+    d = {"per_clip": [], "score": {}}
+    for f in a.summary:
+        x = json.load(open(f, encoding="utf-8"))
+        d["per_clip"] += x["per_clip"]
+        d["score"].update(x.get("score", {}))
     per: dict = {}
     for r in d["per_clip"]:
         g = re.sub(r"_r\d+$", "", r["method"])
