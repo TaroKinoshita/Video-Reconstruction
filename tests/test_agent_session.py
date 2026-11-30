@@ -130,3 +130,19 @@ def test_structure_in_front_of_a_visible_person_may_be_explained(tmp_path):
     wall_back = wall_front + [0, 6.0, 0]
     assert checks.hides_if_built(ev, wall_front, people, depths) > 50  # the test picture is only 40 x 24
     assert checks.hides_if_built(ev, wall_back, people, depths) == 0
+
+
+def test_only_the_part_in_front_of_a_person_is_exempt(tmp_path):
+    """A long wall that crosses in front of a person: the points in front of the body are marked, the far end
+    (clear of the person in every keyframe) is not, so that part must still be built."""
+    _shot(tmp_path)
+    ev = dict(np.load(tmp_path / "ev.npz"))
+    ev["person_px"] = np.ones(ev["depth"].shape, bool)
+    people = {"obs_0": {"t": np.arange(4), "v": np.repeat((np.random.default_rng(0).uniform(
+        [-0.2, -0.15, 0.0], [0.2, 0.15, 1.75], (400, 3)) + [0, 2, 0])[None], 4, 0)}}
+    depths = [checks.body_depth(ev, people, j) for j in range(len(ev["kf"]))]
+    wall = np.stack(np.meshgrid(np.linspace(-1, 30, 120), [0.0], np.linspace(0, 2, 20)), -1).reshape(-1, 3)
+    n, front, views = checks.hides_if_built(ev, wall, people, depths, detail=True)
+    assert n > 50 and views >= 1
+    assert front[np.abs(wall[:, 0]) < 0.1].any()
+    assert not front[wall[:, 0] > 10].any()

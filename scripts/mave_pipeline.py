@@ -205,10 +205,26 @@ def main() -> int:
     def save():
         state_p.write_text(json.dumps(st, indent=1), encoding="utf-8")
 
-    def stage(name: str, out: Path) -> bool:
+    def stage(name: str, out: Path, inputs: dict | None = None) -> bool:
+        """True when the stage must run. With inputs, the settings are kept next to the output
+        (<out>.inputs.json); an output made from different inputs is not reused silently: the run stops."""
+        side = out.parent / (out.name + ".inputs.json")
+        want = {k: str(v) for k, v in (inputs or {}).items()}
         if out.exists():
+            if inputs is not None and side.exists():
+                have = json.loads(side.read_text(encoding="utf-8"))
+                if have != want:
+                    raise SystemExit(f"[{name}] {out.name} was made from other inputs:
+  have {have}
+  want {want}
+"
+                                     f"delete it (and {side.name}) or use another --tag")
+            elif inputs is not None:  # older output with no record: its inputs are unknown, say so
+                print(f"[{name}] WARNING {out.name} has no {side.name}: reused without knowing its inputs")
             print(f"[{name}] done ({out.name})")
             return False
+        if inputs is not None:
+            side.write_text(json.dumps(want, indent=1), encoding="utf-8")
         print(f"[{name}]", flush=True)
         return True
 
@@ -314,7 +330,7 @@ def main() -> int:
         run([PY, ROOT / "scripts/v11_people_anim.py", prep, depth, rc_dir / "frames.json", people_m,
              body, vid, anim], logs / "anim.log")
     parts = w / f"parts{tag}.npz"
-    if stage("parts", parts):
+    if stage("parts", parts, {"prep": prep, "depth": depth, "labels": sem_m, "props": props_m}):
         run([PY, ROOT / "scripts/v11_parts.py", prep, depth, rc_dir / "frames.json",
              rc_dir / "rc_frames.mp4", parts, "--labels", f"{sem_m}=ground,trunk,beam,foliage,post",
              f"{props_m}=prop",
@@ -325,7 +341,8 @@ def main() -> int:
         if stage("place (MAVE eq. 4-5)", people):
             run([PY, ROOT / "scripts/v11_people_place.py", prep, anim, body, people], logs / "place.log")
     ev = w / f"evidence{tag}_{a.labels}.npz"
-    if stage("evidence", ev):
+    if stage("evidence", ev, {"prep": prep, "parts": parts, "depth": depth, "people": people,
+                              "semantic": m2f if a.labels == "m2f" else sem_m}):
         run([PY, ROOT / "scripts/agent_run.py", "evidence", prep, parts, depth, rc_dir / "frames.json",
              ev, "--people-masks", rc_dir / "sem.masks.npz", "--up", "multi", "--people", people,
              "--semantic", m2f if a.labels == "m2f" else sem_m, "--no-calibrate"], logs / f"evidence{tag}_{a.labels}.log")

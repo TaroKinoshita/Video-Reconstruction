@@ -288,8 +288,10 @@ def _recognised(sem: np.ndarray) -> str | None:
     return SEM[int(np.bincount(lab).argmax())]
 
 
-def extract_structures(ev: dict) -> list[dict]:
-    """Geometric evidence in the shape the agent builds with (MAVE's support layers L, walls W, ceilings U; here
+def extract_structures(ev: dict, with_points: bool = False) -> list[dict]:
+    """with_points: non-layer structures also carry "_P", their own points (for the checks; not for the agent).
+
+    Geometric evidence in the shape the agent builds with (MAVE's support layers L, walls W, ceilings U; here
     without a semantic model): support layers as fitted planes with a coarse height grid, vertical and ceiling
     points as separate plan-view groups (columns such as trunks or posts, or larger masses such as walls or foliage)."""
     X, cls = ev["Q"].astype(np.float64), ev["Q_cls"]
@@ -334,6 +336,8 @@ def extract_structures(ev: dict) -> list[dict]:
                         "center": np.median(P, 0).round(2).tolist(), "extent_min": lo.round(2).tolist(),
                         "extent_max": hi.round(2).tolist(), "plan_width_m": round(w_, 2), "recognised": lab,
                         "keyframes_seen": sorted({int(ev["kf"][i]) for i in kf_all[comp]})[:10]})
+            if with_points:
+                out[-1]["_P"] = P
     rest_m = ~np.isin(sem_all, [SEM.index("trunk"), SEM.index("wall")])
     X, cls = X[rest_m], cls[rest_m]
     ev = dict(ev, Q_kf=ev["Q_kf"][rest_m], Q_sem=sem_all[rest_m])
@@ -360,6 +364,8 @@ def extract_structures(ev: dict) -> list[dict]:
                         "extent_max": hi.round(2).tolist(), "plan_width_m": round(w_, 2),
                         "recognised": _recognised(semk[idx_t[comp]]),
                         "keyframes_seen": sorted({int(ev["kf"][i]) for i in kfs[idx_t[comp]]})[:10]})
+            if with_points:
+                out[-1]["_P"] = P
         rest = np.where(~tall)[0]
         for comp in _grid_components(V[rest, :2], 1.0, 10, diag=True)[:8]:
             P = V[rest[comp]]
@@ -371,6 +377,8 @@ def extract_structures(ev: dict) -> list[dict]:
                         "extent_max": hi.round(2).tolist(),
                         "plan_width_m": round(float(max(hi[0] - lo[0], hi[1] - lo[1])), 2),
                         "keyframes_seen": sorted({int(ev["kf"][i]) for i in kfs[rest[comp]]})[:10]})
+            if with_points:
+                out[-1]["_P"] = P
     return out
 
 

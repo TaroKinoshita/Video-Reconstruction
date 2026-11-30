@@ -4,12 +4,19 @@
 
 - Direction since 2026-11-28: reproduce MAVE (arXiv 2611.22464) with our own tools, score on MAVEBench, then go
   beyond it (several cuts, unseen surroundings; `docs/PLAN_v1_1.md` 0-9). Results: `docs/PLAN_v1_1.md` 12-12.7.
-- Experiment 1 (10 unused shots x 3 agent runs): own parts without agent 80.6, own parts + agent 79.6, MAVE
-  reproduction from empty 76.1 (paper's MAVE, 50 shots: 72.7). Check pictures `runs/mave/exp1/review/`.
+- Experiment 1 (10 unused shots x 3 agent runs), evaluator aggregation: own parts without agent 77.9, own parts +
+  agent 77.0, MAVE reproduction from empty 73.4 (per-shot means: 80.6 / 79.6 / 76.1; paper's MAVE, 50 shots: 72.7).
+  50 of 60 runs submitted. Check pictures `runs/mave/exp1/review/`.
+- GPT whole-project review and what was done: `docs/REVIEW_GPT_FULL_2026-11-30_ANSWER.md`. Fixed: both
+  aggregations and end states in `exp1_table.py`; furniture ids unique per prompt; the "would hide a person"
+  exemption covers only the points in front of the person; sky threshold >=; experiment id in the sheet; pipeline
+  stops when an output was made from other inputs. Still to do: paired runs with the same people placement, an
+  unedited-spec export control, then experiment 2 (a regression check on these 10 shots) and unused shots.
+- Multi-cut side project by GPT: `%LOCALAPPDATA%\vrecon\multicut_gpt_20261130` (assessment in the review answer).
 - Scoring: `scripts/exp1_score.sh` (Python 3.11 + Blender 4.5; GT through the ASCII junction
-  `%LOCALAPPDATA%recon\mave_repo`, `MAVE_GT`, because the evaluator reads GT with cv2).
-- Next: rule conflict (cover vs. do not hide a person), no walls in sky / far view, mid-size props (tables, benches)
-  in our parts, mid-ground trunks; then MAVE's code once released; 50 shots for a parity claim.
+  `%LOCALAPPDATA%\vrecon\mave_repo`, `MAVE_GT`, because the evaluator reads GT with cv2).
+- Next: controls above (no GPU, no agent runs needed for the export control); then experiment 2; MAVE's code once
+  released; 50 shots for a parity claim.
 
 ---
 

@@ -34,6 +34,20 @@ import numpy as np
 A = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]], float)
 
 
+PIECE_BASE = 5000
+
+
+def add_pieces(g: np.ndarray, mm: np.ndarray) -> None:
+    """Write the connected pieces of mask mm into the instance map g (only where g is still 0), each piece with a
+    new id above every id already in g. Several prompts mapped to one label (table, bench -> prop) therefore never
+    share an id, so two separate objects are never fitted as one."""
+    k, cc = cv2.connectedComponents(mm.astype(np.uint8))
+    if k <= 1:
+        return
+    free = (cc > 0) & (g == 0)
+    g[free] = cc[free] + max(PIECE_BASE, int(g.max()))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     for name in ("prep", "rc", "rc_frames", "rc_video", "out"):
@@ -95,8 +109,7 @@ def main() -> int:
                     if src == "obs":
                         g[mm & (g == 0)] = n + 1000 * (len(names) + 1)
                     else:  # one label for all instances: split into connected pieces
-                        k, cc = cv2.connectedComponents(mm.astype(np.uint8))
-                        g[(cc > 0) & (g == 0)] = cc[(cc > 0) & (g == 0)] + 5000
+                        add_pieces(g, mm)
     pm = np.load(a.people)["masks"]
     people = [cv2.dilate(to_grid((pm[t] > 0).astype(np.uint8)), np.ones((5, 5), np.uint8)).astype(bool) for t in rc_frames]
 

@@ -4,8 +4,10 @@ Turn a short reference video into an **editable 3D scene in Blender**, edit it (
 the scene to steer a video generator (V2V) for the final look. Research, non-commercial.
 
 The idea: a measured, editable 3D scene gives a generator structure it can follow (where the camera is, where people
-and objects are, how they move), and edits made in the scene survive generation. A scene drafted by an LLM alone
-looks plausible from the original camera but falls apart once the camera moves or the motion matters.
+and objects are, how they move), and edits made in the scene survive generation. In one tennis case study, the
+generated video followed the measured serve motion more closely than with a bare LLM draft of the scene. On six
+held-out synthetic clips, starting from measurement showed no consistent advantage in novel-view accuracy
+(`evaluation/RESULTS.md`); whether edits survive generation on film clips is not measured yet.
 
 ## Results: tennis case study
 
@@ -39,7 +41,8 @@ objects cyan).
 
 ![input, bare LLM 3D and generated, pipeline 3D and generated](docs/media/tennis_v2v_bare_vs_pipeline_orbit45.gif)
 
-Overlap with the observed masks in the original camera view (median over 6 checked frames, `runs/p5/tennis/*/qc.json`):
+Overlap of the 3D render (before generation) with the observed masks in the original camera view (median over 6
+checked frames, `runs/p5/tennis/*/qc.json`):
 
 | | bare LLM draft | pipeline |
 |---|---|---|
@@ -102,11 +105,12 @@ Mapping of every MAVE part to this project, and all measurements: `docs/PLAN_v1_
 | People placement, own variant | One body size per person, kept in the picture by scaling about the camera centre | **87.1** (v12) |
 | People placement as in MAVE eq. 4-5 and 10 | Neck on the camera ray, one multiplier per person, foot-support scale | 85.8 / 85.7 (v13) |
 | Agent stage and checks as in MAVE 3.2-3.3 | LLM agent (Claude Sonnet 5.5 via `claude -p`) builds the set from an empty scene with query / edit / verify tools. Four checks: primitives in front of observed depth (eq. 12), uncovered support or wall surfaces, feet / height / penetration, floating or duplicated parts. The agent must submit; issues are resolved or justified | 80.3 (system parts as primitives: 85.3) |
-| All of MAVE together | People as in eq. 4-5, up direction from ground, wall, camera and body cues (eq. 3), semantic labels (SAM 3.1 text prompts in place of Mask2Former), agent from an empty scene; only recognised structure and the near ground must be built, everything else may be justified | **78.5** (paper's MAVE on F002: 76.5) |
+| All of MAVE together (our implementation from the paper) | People as in eq. 4-5, up direction from ground, wall, camera and body cues (eq. 3), semantic labels (SAM 3.1 text prompts in place of Mask2Former), agent from an empty scene; only recognised structure and the near ground must be built, everything else may be justified | **78.5** (paper's MAVE on F002: 76.5) |
 
 Findings so far:
-- The reproduction of MAVE as a whole scores 78.5 on F002, close to the paper's MAVE (76.5). It tracks the people
-  best of all versions; its depth order is lower than our own scene parts, because the agent places few trees.
+- The reproduction of MAVE as a whole scores 78.5 on F002, close to the paper's MAVE (76.5); a later run with the
+  rebuilt pipeline scored 73.9 (upstream measurement also changed). It tracks the people best of the versions in
+  this table; its depth order is lower than our own scene parts, because the agent places few trees.
 - The faithful MAVE people placement scores lower than our own variant on this clip. Both are kept.
 - How strict the submit check is matters a lot. When any issue could be justified, the agent built 4 primitives and
   explained the rest away (80.3). When it had to build every nearby vertical structure, it covered the fighters
@@ -119,11 +123,15 @@ Findings so far:
   agent model averages 72.7 over all 50 shots. Letting the agent correct our parts does not raise the mean.
   An added check (not in MAVE) refuses any primitive in front of a person the film shows. One agent run per shot,
   so small differences are not settled. Details: `docs/PLAN_v1_1.md` 12.5.
-- Experiment 1, ten further shots x 3 agent runs, rules unchanged from F002: our scene parts without the agent
-  80.6; the agent correcting our parts 79.6 (-0.9, 95 % -2.2 to +0.1); MAVE reproduced from an empty scene 76.1
-  (-4.5, 95 % -6.3 to -2.6, worse on 9 of 10 shots). 11 of 60 runs could not submit because two of our own
-  non-justifiable rules conflict (cover a surface vs. do not hide a person). Ten shots show a trend only; a claim
-  of parity with MAVE needs all 50. Details: `docs/PLAN_v1_1.md` 12.7.
+- Experiment 1, ten further shots x 3 agent runs, rules unchanged from F002. MAVEBench totals as the evaluator
+  aggregates them (each metric over the shots where it exists): our scene parts without the agent 77.9; the agent
+  correcting our parts 77.0; MAVE reproduced from an empty scene 73.4. Averaging the per-shot totals instead gives
+  80.6 / 79.6 / 76.1 (camera rotation and translation accuracy exist on only 2 of the 10 shots, which moves the
+  totals). Paired per-shot differences: agent on our parts -0.9 (95 % -2.2 to +0.1); empty start -4.5 (95 % -6.3
+  to -2.6, worse on 9 of 10 shots). The empty start also uses MAVE's people placement, so the gap belongs to the two
+  complete setups, not to the starting scene alone. 10 of 60 runs did not submit; the agents reported that
+  covering a surface would hide a person. Ten shots show a trend only; a claim of parity with MAVE needs all 50.
+  Details: `docs/PLAN_v1_1.md` 12.7.
 - One entry point, video to .blend: `scripts/mave_pipeline.py`. Rebuilt from scratch with it, F002 scores 85.5
   with our scene parts and no agent, and 86.1 when the agent corrects those parts (it removed ten "beams" that were
   the fighters' staffs). The MAVE reproduction varies between runs: 73.9 and 78.5 on the same clip.

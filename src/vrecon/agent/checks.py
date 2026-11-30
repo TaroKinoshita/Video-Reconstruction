@@ -119,7 +119,7 @@ def people_hidden(ev: dict, scene: dict, people: dict) -> list[dict]:
     return issues
 
 
-SKY_FLAG = 0.15  # share of a primitive's pixels on labelled sky that makes it an error
+SKY_FLAG = 0.15  # share (>=) of a primitive's pixels on labelled sky that makes it an error (and >= PHI_MIN_PX px)
 
 
 def in_sky(ev: dict, scene: dict) -> list[dict]:
@@ -148,7 +148,7 @@ def in_sky(ev: dict, scene: dict) -> list[dict]:
             tot += n
             if n >= PHI_MIN_PX and k / n > worst[0]:
                 worst = (k / n, int(f))
-        if tot and on >= PHI_MIN_PX and on / tot > SKY_FLAG:
+        if tot and on >= PHI_MIN_PX and on / tot >= SKY_FLAG:
             issues.append({"id": f"video:in_sky:{p['name']}", "check": "video", "primitive": p["name"],
                            "sky_share": round(on / tot, 3), "worst_frame": worst[1], "justifiable": False,
                            "text": f"{p['name']} covers sky on {on / tot:.0%} of its {tot} pixels over the keyframes "
@@ -184,7 +184,8 @@ def video_consistency(ev: dict, scene: dict) -> list[dict]:
             ob = obs[ok][hit]
             n_viol = int((t[hit] < ob - (TAU0 + TAU1 * ob)).sum())
             raw = ev["depth"][j, vs, us][ok][hit]
-            viol_raw += int((np.isfinite(raw) & (t[hit] < raw - (TAU0 + TAU1 * raw))).sum())
+            fin = np.isfinite(raw)  # unobserved raw pixels (inf) are left out, without inf - inf
+            viol_raw += int((t[hit][fin] < raw[fin] - (TAU0 + TAU1 * raw[fin])).sum())
             if n_over >= PHI_MIN_PX and n_viol / n_over > worst_share[0]:
                 worst_share = (n_viol / n_over, int(f))
             viol += n_viol
@@ -294,29 +295,34 @@ NEAR_M = 15.0  # uncovered structure this close to the camera path is in the act
 HIDES_IF_BUILT_PX = 300  # person pixels (summed over keyframes) the structure's own points stand in front of
 
 
-def hides_if_built(ev: dict, X: np.ndarray, people: dict | None, depths: list | None) -> int:
+def hides_if_built(ev: dict, X: np.ndarray, people: dict | None, depths: list | None,
+                   detail: bool = False):
     """Person pixels at which the structure's own observed points X lie in front of the body of a person the film
-    shows (seen through each keyframe's camera). Any surface through those points hides that person, so the two
-    non-justifiable rules (build near structure / never hide a visible person) cannot both hold: the structure
-    may be explained instead."""
+    shows (seen through each keyframe's camera). A surface through those points hides that person, so the two
+    non-justifiable rules (build near structure / never hide a visible person) cannot both hold for those points.
+    detail=True returns (pixels, per-point bool "stands in front of a person", keyframes where it happens)."""
+    front_pt = np.zeros(len(X), bool)
     if not people or depths is None or "person_px" not in ev or not len(X):
-        return 0
+        return (0, front_pt, 0) if detail else 0
     W, H = ev["size"]
     step = int(ev["step"])
     w, h, fs = W // step, H // step, float(ev["f"]) / step
-    n = 0
+    n = views = 0
     for j, f in enumerate(ev["kf"]):
         c = (X - ev["cam_T"][int(f)]) @ ev["cam_R"][int(f)]
-        ok = c[:, 2] > 0.05
+        ok = np.where(c[:, 2] > 0.05)[0]
         u = (fs * c[ok, 0] / c[ok, 2] + w / 2).astype(int)
         v = (fs * c[ok, 1] / c[ok, 2] + h / 2).astype(int)
         z = c[ok, 2]
         ins = (u >= 0) & (u < w) & (v >= 0) & (v < h)
-        u, v, z = u[ins], v[ins], z[ins]
+        ok, u, v, z = ok[ins], u[ins], v[ins], z[ins]
         bd = depths[j][v, u]
         front = ev["person_px"][j, v, u] & (bd < 1e5) & (z < bd - 0.15)
-        n += len(np.unique(v[front] * w + u[front]))
-    return n
+        k = len(np.unique(v[front] * w + u[front]))
+        n += k
+        views += k > 0
+        front_pt[ok[front]] = True
+    return (n, front_pt, views) if detail else n
 
 
 def coverage(ev: dict, scene: dict, mesh_vox: set | None, people: dict | None = None) -> tuple[list[dict], dict]:
@@ -337,7 +343,8 @@ def coverage(ev: dict, scene: dict, mesh_vox: set | None, people: dict | None = 
     cams = ev["cam_T"]
     depths = None
     issues = []
-    for st in extract_structures(sub):
+    for st in extract_structures(sub, with_points=True):
+        P_own = st.pop("_P", None)
         c = st.get("center") or [(a + b) / 2 for a, b in zip(st["extent_min"], st["extent_max"])]
         near = float(np.min(np.linalg.norm(cams[:, :2] - np.asarray(c[:2]), axis=1)))
         kind = st["kind"]
@@ -348,32 +355,37 @@ def coverage(ev: dict, scene: dict, mesh_vox: set | None, people: dict | None = 
         must = near < NEAR_M and ((kind == "layer" and st["points"] >= 300)
                                   or (st.get("recognised") in ("wall", "ceiling") and st["points"] >= 80)
                                   or (st.get("recognised") == "trunk" and kind == "column" and st["points"] >= 80))
-        hidden = 0
-        if must and people and kind != "layer":  # the ground is always built (sunk feet are a human issue)
-            lo, hi = np.asarray(st["extent_min"]) - 0.1, np.asarray(st["extent_max"]) + 0.1
-            Xs = sub["Q"][((sub["Q"] >= lo) & (sub["Q"] <= hi)).all(1)].astype(np.float64)
+        hidden, views, rest_pts, rest_box = 0, 0, None, None
+        if must and people and kind != "layer" and P_own is not None:  # the ground is always built
             if depths is None:
                 depths = [body_depth(ev, people, j) for j in range(len(ev["kf"]))]
-            hidden = hides_if_built(ev, Xs, people, depths)
-        if hidden >= HIDES_IF_BUILT_PX:
-            must = False  # building it would hide a visible person: explaining it is allowed
+            hidden, front_pt, views = hides_if_built(ev, P_own.astype(np.float64), people, depths, detail=True)
+            if hidden >= HIDES_IF_BUILT_PX:
+                rest = P_own[~front_pt]
+                rest_pts = int(len(rest))
+                if rest_pts >= 80:  # the part clear of the person is still structure to build
+                    rest_box = (np.percentile(rest, 3, 0).round(2).tolist(), np.percentile(rest, 97, 0).round(2).tolist())
+                else:
+                    must = False  # building any of it would hide a visible person: explaining it is allowed
         iid = f"coverage:{st['class']}:{kind}:({c[0]:.0f},{c[1]:.0f},{c[2]:.0f})"
         info = {k: v for k, v in st.items() if k not in ("height_grid_2_5m",)}
         if kind == "layer":
             info["height_grid_2_5m"] = st["height_grid_2_5m"][:30]
         issues.append({"id": iid, "check": "coverage", **info, "center": [round(float(v), 2) for v in c],
                        "distance_from_camera_path_m": round(near, 1), "justifiable": not must,
-                       "person_px_hidden_if_built": hidden,
+                       "person_px_hidden_if_built": hidden, "keyframes_hiding_a_person": views,
                        "text": f"Observed {st['class']} {kind}"
                                + (f" recognised as {st['recognised']}" if st.get("recognised") else "")
                                + f" ({st['points']} points) around "
                                f"{[round(float(v), 1) for v in c]}, extent {st['extent_min']} to {st['extent_max']}, "
                                f"{near:.0f} m from the camera path, is not covered by the scene."
                                + ("" if not must else " It is in the action area: build it (cannot be justified).")
-                               + (f" Its own points stand in front of a person the film shows ({hidden} pixels): building "
-                                  f"it would hide them, so it may be "
-                                  f"justified instead." if hidden >= HIDES_IF_BUILT_PX
-                                  else "")})
+                               + (f" Part of it stands in front of a person the film shows ({hidden} pixels on {views} "
+                                  f"keyframes): leave that part out, but build the rest ({rest_pts} points, extent "
+                                  f"{rest_box[0]} to {rest_box[1]})." if rest_box is not None
+                                  else f" Its own points stand in front of a person the film shows ({hidden} pixels on "
+                                  f"{views} keyframes): building it would hide them, so it may be justified instead."
+                                  if hidden >= HIDES_IF_BUILT_PX else "")})
     return issues, summary
 
 
