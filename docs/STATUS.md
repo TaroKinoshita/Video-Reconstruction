@@ -13,6 +13,7 @@
   stops when an output was made from other inputs. Unedited-export control done (PLAN 12.7: export path -0.0;
   people placement about 0.4 of the empty-start gap; the rest is the set's depth order). Still to do: paired runs
   with the same people placement, then experiment 2 (a regression check on these 10 shots) and unused shots.
+- Multi-cut design (S3-S5: one space, filling unseen parts, detail by importance): `docs/DESIGN_MULTICUT.md`.
 - Multi-cut side project by GPT: `%LOCALAPPDATA%\vrecon\multicut_gpt_20261130` (assessment in the review answer).
 - Scoring: `scripts/exp1_score.sh` (Python 3.11 + Blender 4.5; GT through the ASCII junction
   `%LOCALAPPDATA%\vrecon\mave_repo`, `MAVE_GT`, because the evaluator reads GT with cv2).
