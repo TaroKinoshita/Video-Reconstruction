@@ -325,6 +325,30 @@ def hides_if_built(ev: dict, X: np.ndarray, people: dict | None, depths: list | 
     return (n, front_pt, views) if detail else n
 
 
+def on_a_body(ev: dict, X: np.ndarray, depths: list) -> np.ndarray:
+    """Observed points that are a person, not the set: on some keyframe the point falls on (or next to) a person the
+    film shows, at that person's body depth. Depth at moving people and motion blur leaks into the static points;
+    asking for a structure there asks to build the person, which the hide-a-person check then forbids."""
+    import cv2
+    hit = np.zeros(len(X), bool)
+    if depths is None or "person_px" not in ev or not len(X):
+        return hit
+    W, H = ev["size"]
+    step = int(ev["step"])
+    w, h, fs = W // step, H // step, float(ev["f"]) / step
+    for j, f in enumerate(ev["kf"]):
+        near = cv2.dilate(ev["person_px"][j].astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+        c = (X - ev["cam_T"][int(f)]) @ ev["cam_R"][int(f)]
+        ok = np.where(c[:, 2] > 0.05)[0]
+        u = (fs * c[ok, 0] / c[ok, 2] + w / 2).astype(int)
+        v = (fs * c[ok, 1] / c[ok, 2] + h / 2).astype(int)
+        ins = (u >= 0) & (u < w) & (v >= 0) & (v < h)
+        ok, u, v, z = ok[ins], u[ins], v[ins], c[ok, 2][ins]
+        bd = depths[j][v, u]
+        hit[ok[near[v, u] & (bd < 1e5) & (np.abs(z - bd) < 0.3 + 0.03 * z)]] = True
+    return hit
+
+
 def coverage(ev: dict, scene: dict, mesh_vox: set | None, people: dict | None = None) -> tuple[list[dict], dict]:
     """Uncovered observed points, grouped as the structures tool groups them (support layers, columns such as
     trunks and posts, wider wall-like groups, masses), so each issue is one thing the agent can build."""
@@ -339,9 +363,15 @@ def coverage(ev: dict, scene: dict, mesh_vox: set | None, people: dict | None = 
         if sel.any():
             summary[cls] = round(float(cov[sel].mean()), 3)
     un = ~cov & (ev["Q_cls"] <= 2)
+    depths = None
+    if people and "person_px" in ev:
+        depths = [body_depth(ev, people, j) for j in range(len(ev["kf"]))]
+        idx = np.where(un)[0]
+        body = on_a_body(ev, X[idx], depths)
+        un[idx[body]] = False
+        summary["uncovered_points_on_people_ignored"] = int(body.sum())
     sub = dict(ev, **{k: ev[k][un] for k in ("Q", "Q_cls", "Q_kf", "Q_n", "Q_sem") if k in ev})
     cams = ev["cam_T"]
-    depths = None
     issues = []
     for st in extract_structures(sub, with_points=True):
         P_own = st.pop("_P", None)

@@ -289,7 +289,8 @@ class Session:
     def set_human_scale(self, label: str, mode: str, value: float | None = None, primitive: str | None = None,
                         frames: list[int] | None = None) -> dict:
         """k for one person (eq. 10): mode 'direct' (k = value), 'height' (value = metres), 'support' (feet on
-        the ground or on the named primitive; median over frames, or over frames [a, b])."""
+        the ground or on the named primitive; median over frames, or over frames [a, b]). One k for the whole track:
+        frames only choose the frames the estimate uses."""
         sc = self.scene()
         P = self.c["people"].get(label)
         if P is None:

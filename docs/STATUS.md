@@ -18,6 +18,9 @@
   furniture props lowered our parts (R054 73.5 -> 61.9): boxes too big, in front of people; leave them out until fixed.
   37 of 60 runs submitted; the coverage-vs-person conflict is not fixed. Driver: Claude Code sub-agents; a shared
   temp-file incident and 12 resumed runs are recorded in PLAN_v1_1 12.8. Pictures `runs/mave/exp2/review/`.
+- After experiment 2 (PLAN_v1_1 12.9, no agent runs): furniture boxes holding a person or seen through are dropped
+  (R054 11 -> 1; no-agent score on the 4 furniture shots 72.7 -> 74.9, still below the parts without furniture);
+  coverage ignores points on a person's body (the cause of most unsubmitted runs; untested with agents).
 - Multi-cut design (S3-S5: one space, filling unseen parts, detail by importance): `docs/DESIGN_MULTICUT.md`.
 - Multi-cut side project by GPT: `%LOCALAPPDATA%\vrecon\multicut_gpt_20261130` (assessment in the review answer).
 - Scoring: `scripts/exp1_score.sh` (Python 3.11 + Blender 4.5; GT through the ASCII junction

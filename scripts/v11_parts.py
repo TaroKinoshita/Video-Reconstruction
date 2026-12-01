@@ -349,7 +349,8 @@ def main() -> int:
                           "h": float(np.clip(top - base, 0.5, 4.0)), "colour": colour, "frames": len(g)})
     # furniture-size objects ("prop": tables, benches, chairs, counters...): one box per object, turned about z to
     # the main direction of its points, from the ground to the top of its points. The points are the front faces
-    # only, so the depth across is at least a third of the length (and 0.3 m).
+    # only; the depth across is what the points show (at least 0.3 m), never invented from the length. Boxes that
+    # hold a person or that other frames see through are dropped after the static check below.
     props = []
     for g in cluster_props(observations("prop")):
         P = np.concatenate([o["P"] for o in g])
@@ -365,7 +366,7 @@ def main() -> int:
         loc = (xy - mu) @ Rz
         lo, hi = np.percentile(loc, 3, 0), np.percentile(loc, 97, 0)
         length = float(hi[0] - lo[0])
-        depth = float(max(hi[1] - lo[1], length / 3, 0.3))
+        depth = float(max(hi[1] - lo[1], 0.3))
         if length > 6.0 or length < 0.2:  # larger than furniture, or a speck: left to the backdrop
             continue
         mid = mu + Rz @ np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2])
@@ -406,6 +407,34 @@ def main() -> int:
             conf_n += ins & (np.abs(zm - z) < 0.06 * z)
             thru_n += ins & (zm > 1.15 * z)
         return conf_n >= thru_n
+
+    # furniture boxes: drop a box that holds person points (people sit, lean and walk where SAM finds furniture),
+    # or whose volume other frames see through (a box too big or in the wrong place covers what the film shows).
+    person_P = np.concatenate([pts[i][to_grid((pm[t] > 0).astype(np.uint8)).astype(bool)]
+                               for i, t in enumerate(rc_frames)])
+    person_P = person_P[np.isfinite(person_P).all(1)]
+
+    def box_local(pr, X):
+        yw = np.radians(pr["yaw_deg"])
+        Rb = np.array([[np.cos(yw), -np.sin(yw)], [np.sin(yw), np.cos(yw)]])
+        xy = (X[:, :2] - np.array(pr["center"][:2])) @ Rb
+        return np.column_stack([xy, X[:, 2] - pr["center"][2]])
+
+    kept_props, dropped_props = [], {"person": 0, "seen_through": 0}
+    for pr in props:
+        half = np.array(pr["size"]) / 2
+        if (np.abs(box_local(pr, person_P)) < half).all(1).sum() > 20:
+            dropped_props["person"] += 1
+            continue
+        gb = np.stack(np.meshgrid(*[np.linspace(-0.9, 0.9, 5)] * 3, indexing="ij"), -1).reshape(-1, 3) * half
+        yw = np.radians(pr["yaw_deg"])
+        Rb = np.array([[np.cos(yw), -np.sin(yw), 0], [np.sin(yw), np.cos(yw), 0], [0, 0, 1]])
+        Q = gb @ Rb.T + np.array(pr["center"])
+        if static_ok(Q, -1).mean() < 0.8:
+            dropped_props["seen_through"] += 1
+            continue
+        kept_props.append(pr)
+    props = kept_props
 
     bd_v, bd_f, bd_c, off = [], [], [], 0
     dropped_moving = 0
@@ -515,7 +544,7 @@ def main() -> int:
     np.savez_compressed(a.out, **out)
     print(json.dumps({"up_tilt_deg": round(float(np.degrees(np.arccos(n[2]))), 1),
                       "looked_at_m2": round(looked_m2), "trunks_seen_out_to_m": round(far, 1),
-                      "trunks": len(trunks), "posts": len(posts), "beams": len(beams), "props": len(props), "imagined_trees": len(imagined),
+                      "trunks": len(trunks), "posts": len(posts), "beams": len(beams), "props": len(props), "props_dropped": dropped_props, "imagined_trees": len(imagined),
                       "canopy": len(canopy), "density_per_100m2": round(density * 100, 2),
                       "seen_ground_m2": round(seen_m2), "backdrop_tris": int(sum(len(f) for f in bd_f)), "backdrop_points_dropped_moving": dropped_moving,
                       "camera_height_m": [round(float(cam_g[f][2] - ground_z(cam_g[f][0], cam_g[f][1])), 2) for f in (0, len(cam_g) // 2, len(cam_g) - 1)]},

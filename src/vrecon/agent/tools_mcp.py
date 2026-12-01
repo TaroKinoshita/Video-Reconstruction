@@ -86,7 +86,9 @@ def edit(ops: list[dict]) -> dict:
 def set_human_scale(label: str, mode: str, value: float | None = None, primitive: str | None = None,
                     frames: list[int] | None = None) -> dict:
     """One scale k per person, about the camera centres (picture kept): mode 'direct' (value = k), 'height'
-    (value = metres), 'support' (feet on the ground, or on the named primitive; optional frames [a, b])."""
+    (value = metres), 'support' (feet on the ground, or on the named primitive). The k always applies to the whole
+    track; frames [a, b] only choose which frames the 'support' estimate uses (e.g. frames where the feet are on
+    that support). For frames that cannot fit, justify the human issue or remove those frames with a reason."""
     return S().set_human_scale(label, mode, value, primitive, frames)
 
 
