@@ -88,3 +88,20 @@ PLAN_v1_1 の S3〜S5 の中身。Claude の調査と GPT の調査を合わせ�
 
 参考：MASt3R-SfM https://arxiv.org/html/2409.19152v1 ／ Multi-THuMBS https://arxiv.org/html/2607.01626 ／ MOVER https://mover.is.tue.mpg.de/ ／ Höllein ら https://arxiv.org/pdf/2603.16736 ／ VGGT https://arxiv.org/pdf/2503.11651 ／ FLARE https://arxiv.org/pdf/2502.12138v7 ／ Voyager https://arxiv.org/pdf/2506.04225 ／ GTA https://arxiv.org/html/2605.12957 ／ Fillerbuster https://www.computer.org/csdl/proceedings-article/3dv/2026/731200a532/2gPtPeeJuve ／ SceneComplete https://scenecomplete.github.io/ ／ WorldSculpt https://arxiv.org/html/2609.05416.pdf ／ Holodeck https://yueyang.ai/holodeck/ ／ PUP 3D-GS https://pup3dgs.github.io/ ／ WorldGen https://arxiv.org/pdf/2511.16825 ／ WorldCraft https://arxiv.org/html/2502.15601v2 ／ 180 度ルール https://en.wikipedia.org/wiki/180-degree_rule
 （ShowMak3r・JOSH・MIDI は GPT の調査による。こちらでは未確認。）
+
+## 5. S3 の最初の確認（2026-12-01）
+材料：前に回した 4RC の共同推定 `runs/movie/A_pipe/rc_A_joint`（引きのカット 0・1・4・7 から 30 コマ）。`scripts/multicut_check.py` で、あるカットの静的な点（人を広めに外す）を別のカットのカメラに映し、そのカットの奥行きと比べた（一致＝差 10% 以内、突き抜け＝手前に出て見えている面を隠す）。
+
+| 組 | 相手に映る点 | 一致 | 突き抜け |
+|---|---|---|---|
+| 1 → 4 | 17093 | 0.70 | 0.05 |
+| 4 → 1 | 25590 | 0.64 | 0.22 |
+| 4 → 7 | 2037 | 0.99 | 0.00 |
+| 7 → 4 | 1808 | 0.97 | 0.04 |
+| 0 → 4 | 1702 | 0.00 | 0.89 |
+| 0 と 1、0 と 7、1 と 7 | 0 | — | — |
+
+わかったこと（絵：`runs/movie/s3/joint_check/top.jpg`、`cut*.jpg`）：
+- 1・4・7 は一つの空間におおむね乗っている。4 と 7 はよく合う（重なりは小さい）。1 と 4 は床が重なるが、3 割ほどずれる（4 から 1 で 22% が手前に突き抜ける）。
+- 0（エージェントを下から、背後にガラスのビル）は、他のカットと合っていない。4 に映すと 89% が突き抜ける。上から見ると、0 の点は 4 の部屋の中に弧の形で浮いている。0 は他のカットとの共通の物がほとんど映らないので、設計どおり「未接続」として扱い、人の位置（下から見上げた人）で置くのが筋。
+- 次：1 と 4 のずれを、床の面と人の足（足が着いた所は床）で直す。0 は人を手がかりに置く方法を作る。
