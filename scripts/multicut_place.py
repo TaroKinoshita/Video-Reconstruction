@@ -69,6 +69,9 @@ def main() -> int:
     ap.add_argument("--ref", type=int, required=True)
     ap.add_argument("--move", type=int, required=True)
     ap.add_argument("--yaw-from-body", action="store_true", help="ASSUMED: same facing of the person in both cuts")
+    ap.add_argument("--yaw-search", action="store_true",
+                    help="turn = the one that hides this cut from the other cuts' cameras best (after --yaw-from-body)")
+    ap.add_argument("--masks", help="SHOT_PREFIX of the people masks (for --yaw-search)")
     ap.add_argument("--people", type=Path, required=True, help="people.json from multicut_people.py")
     a = ap.parse_args()
     z = dict(np.load(a.run / "4rc.npz"))
@@ -115,6 +118,52 @@ def main() -> int:
         yaw = float(np.arctan2(np.cross(f_mv, f_ref) @ up_ref, f_mv @ f_ref))
         K_ = np.array([[0, -up_ref[2], up_ref[1]], [up_ref[2], 0, -up_ref[0]], [-up_ref[1], up_ref[0], 0]])
         R = (np.eye(3) + np.sin(yaw) * K_ + (1 - np.cos(yaw)) * K_ @ K_) @ R
+    search = None
+    if a.yaw_search:  # turn around up through the reference pelvis; keep the turn that puts the fewest of this cut's
+        # points in front of what the other cuts' cameras see (a surface no other camera shows cannot be there)
+        mv_idx = [i for i in range(len(fr)) if fr[i][0] == a.move]
+        oth = [j for j in range(len(fr)) if fr[j][0] != a.move]
+        Pm = []
+        for i in mv_idx:
+            cf = z[f"pred_{i}_conf"][0]
+            keep = cf > np.percentile(cf, 30)
+            if a.masks:  # people left out: the person is put on the reference person on purpose
+                import cv2
+                mk = np.load(f"{a.masks}{a.move:02d}.masks.npz")["masks"]
+                pm = cv2.resize((mk[min(fr[i][1], len(mk) - 1)] > 0).astype(np.uint8), cf.shape[::-1],
+                                interpolation=cv2.INTER_NEAREST)
+                keep &= ~(cv2.dilate(pm, np.ones((9, 9), np.uint8)) > 0)
+            Pm.append(z[f"pred_{i}_pts"][0][keep][::16].astype(np.float64))
+        Pm = np.concatenate(Pm)
+        hh, ww = z["pred_0_pts"].shape[1:3]
+        cams = []
+        for j in oth:
+            m = z[f"pred_{j}_extrinsic"].reshape(4, 4).astype(np.float64)
+            w2c = np.linalg.inv(m)
+            dep = (z[f"pred_{j}_pts"][0].astype(np.float64) @ w2c[:3, :3].T + w2c[:3, 3])[..., 2]
+            cams.append((w2c, z[f"pred_{j}_intrinsic"].astype(np.float64), dep))
+        K_ = np.array([[0, -up_ref[2], up_ref[1]], [up_ref[2], 0, -up_ref[0]], [-up_ref[1], up_ref[0], 0]])
+        curve = []
+        for deg in range(0, 360, 5):
+            y = np.radians(deg)
+            Ry = np.eye(3) + np.sin(y) * K_ + (1 - np.cos(y)) * K_ @ K_
+            Rt = Ry @ R
+            X = (Pm - p_mv) @ (s * Rt).T + p_ref
+            bad = 0
+            for w2c, Kj, dep in cams:
+                c = X @ w2c[:3, :3].T + w2c[:3, 3]
+                ok = c[:, 2] > 0.05
+                u = np.round(Kj[0, 0] * c[ok, 0] / c[ok, 2] + Kj[0, 2]).astype(int)
+                v = np.round(Kj[1, 1] * c[ok, 1] / c[ok, 2] + Kj[1, 2]).astype(int)
+                ins = (u >= 0) & (u < ww) & (v >= 0) & (v < hh)
+                bad += int((c[ok, 2][ins] < 0.9 * dep[v[ins], u[ins]]).sum())
+            curve.append((deg, bad))
+        best = min(curve, key=lambda x: x[1])
+        y = np.radians(best[0])
+        R = (np.eye(3) + np.sin(y) * K_ + (1 - np.cos(y)) * K_ @ K_) @ R
+        free = [d for d, b in curve if b <= best[1] + max(10, 0.02 * len(Pm))]
+        search = {"best_turn_deg": best[0], "points_in_front_at_best": best[1], "points_tested": int(len(Pm)),
+                  "turns_as_good": free, "curve": curve}
     t = p_ref - s * R @ p_mv
     for i, (c, _) in enumerate(fr):
         if c != a.move:
@@ -134,7 +183,7 @@ def main() -> int:
            "assumed": {"position": "person's mean pelvis = same person's mean pelvis in the reference cut",
                        "turn_around_up": (f"person faces the same way in both cuts: {np.degrees(yaw):.1f} deg"
                                           if a.yaw_from_body else "kept from 4RC (not measured)")},
-           "translation": np.round(t, 4).tolist()}
+           "translation": np.round(t, 4).tolist(), "yaw_search": search}
     (a.out / "place.json").write_text(json.dumps(rep, indent=1), encoding="utf-8")
     print(json.dumps(rep, indent=1))
     return 0
