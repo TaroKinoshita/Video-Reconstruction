@@ -214,10 +214,7 @@ def main() -> int:
             if inputs is not None and side.exists():
                 have = json.loads(side.read_text(encoding="utf-8"))
                 if have != want:
-                    raise SystemExit(f"[{name}] {out.name} was made from other inputs:
-  have {have}
-  want {want}
-"
+                    raise SystemExit(f"[{name}] {out.name} was made from other inputs:\n  have {have}\n  want {want}\n"
                                      f"delete it (and {side.name}) or use another --tag")
             elif inputs is not None:  # older output with no record: its inputs are unknown, say so
                 print(f"[{name}] WARNING {out.name} has no {side.name}: reused without knowing its inputs")
