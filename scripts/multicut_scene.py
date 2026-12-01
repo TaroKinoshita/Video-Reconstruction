@@ -26,6 +26,44 @@ BLENDER = os.environ.get("VRECON_BLENDER", r"C:\Program Files\Blender Foundation
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def static_mask(z, fr, prefix, excl, i, w, h):
+    c, t = fr[i]
+    mk = np.load(f"{prefix}{c:02d}.masks.npz")["masks"]
+    m = cv2.resize((mk[min(t, len(mk) - 1)] > 0).astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST)
+    m = cv2.dilate(m, np.ones((5, 5), np.uint8)) > 0
+    if excl is not None:
+        m |= cv2.dilate(cv2.resize(excl[i].astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST),
+                        np.ones((5, 5), np.uint8)) > 0
+    return ~m
+
+
+def fuse_ref(z, fr, prefix, excl, idx, ref, step, w, h):
+    """Median depth on the reference frame's grid over every frame of the cut (static points projected in)."""
+    c2w = z[f"pred_{ref}_extrinsic"].reshape(4, 4).astype(np.float64)
+    K = z[f"pred_{ref}_intrinsic"].astype(np.float64)
+    w2c = np.linalg.inv(c2w)
+    ys, xs = np.arange(0, h, step), np.arange(0, w, step)
+    gh, gw = len(ys), len(xs)
+    stack = np.full((len(idx), gh, gw), np.nan)
+    for k, j in enumerate(idx):
+        P = z[f"pred_{j}_pts"][0].astype(np.float64)[static_mask(z, fr, prefix, excl, j, w, h)]
+        cc = P @ w2c[:3, :3].T + w2c[:3, 3]
+        cc = cc[cc[:, 2] > 0.05]
+        u = np.round((K[0, 0] * cc[:, 0] / cc[:, 2] + K[0, 2]) / step).astype(int)
+        v = np.round((K[1, 1] * cc[:, 1] / cc[:, 2] + K[1, 2]) / step).astype(int)
+        ins = (u >= 0) & (u < gw) & (v >= 0) & (v < gh)
+        u, v, d = u[ins], v[ins], cc[ins, 2]
+        o = np.argsort(-d)  # nearest written last
+        stack[k, v[o], u[o]] = d[o]
+    votes = np.isfinite(stack).sum(0)
+    with np.errstate(all="ignore"):
+        med = np.nanmedian(stack, 0)
+    med[votes < 2] = np.nan
+    X, Y = np.meshgrid(xs, ys)
+    rays = np.stack([(X - K[0, 2]) / K[0, 0], (Y - K[1, 2]) / K[1, 1], np.ones_like(X, float)], -1)
+    return {"median": med, "rays": rays, "c2w": c2w, "K": K}
+
+
 def main() -> int:
     run, prefix, out = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3]).resolve()  # noqa
     out.mkdir(parents=True, exist_ok=True)
@@ -34,8 +72,9 @@ def main() -> int:
     n = len(fr)
     h, w = z["pred_0_pts"].shape[1:3]
     excl = None
-    allf = "--all-frames" in sys.argv
-    args = [x for x in sys.argv[1:] if x != "--all-frames"]
+    fuse = "--fuse" in sys.argv
+    allf = "--all-frames" in sys.argv or fuse
+    args = [x for x in sys.argv[1:] if x not in ("--all-frames", "--fuse")]
     if len(args) > 3:
         e = np.load(args[3])
         ids = json.loads(str(e["id_map"]))
@@ -48,8 +87,11 @@ def main() -> int:
     for c in cuts:
         idx = [i for i in range(n) if fr[i][0] == c]
         use = idx if allf else [idx[len(idx) // 2]]
+        ref = idx[len(idx) // 2]
         Vs, Cs, Fs, off = [], [], [], 0
-        for i in use:
+        if fuse:
+            fz = fuse_ref(z, fr, prefix, excl, idx, ref, step, w, h)
+        for i in ([ref] + [j for j in use if j != ref]) if fuse else use:
             t = fr[i][1]
             mk = np.load(f"{prefix}{c:02d}.masks.npz")["masks"]
             m = cv2.resize((mk[min(t, len(mk) - 1)] > 0).astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST)
@@ -67,6 +109,22 @@ def main() -> int:
             G = P[np.ix_(ys, xs)]
             D = dep[np.ix_(ys, xs)]
             ok = ~m[np.ix_(ys, xs)] & (D > 0)
+            if fuse and i == ref:  # the reference grid takes the median depth of every frame of the cut
+                Dm = fz["median"]
+                use_m = np.isfinite(Dm) & ok
+                rays = fz["rays"]
+                G = G.copy()
+                G[use_m] = (rays[use_m] * Dm[use_m][:, None]) @ c2w[:3, :3].T + c2w[:3, 3]
+                D = np.where(use_m, Dm, D)
+            elif fuse:  # other frames add only what the reference view does not see
+                rw2c = np.linalg.inv(fz["c2w"])
+                cr = G @ rw2c[:3, :3].T + rw2c[:3, 3]
+                Kr = fz["K"]
+                with np.errstate(divide="ignore", invalid="ignore"):
+                    ur = Kr[0, 0] * cr[..., 0] / cr[..., 2] + Kr[0, 2]
+                    vr = Kr[1, 1] * cr[..., 1] / cr[..., 2] + Kr[1, 2]
+                seen = (cr[..., 2] > 0.05) & (ur >= 0) & (ur < w) & (vr >= 0) & (vr < h)
+                ok &= ~seen
             gh, gw = ok.shape
             vid = -np.ones((gh, gw), np.int64)
             vid[ok] = np.arange(ok.sum())
