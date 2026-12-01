@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import time
 from pathlib import Path
 
@@ -76,7 +77,11 @@ class Session:
         n = len(list(rev.glob("scene_*.json")))
         txt = json.dumps(sc, indent=1)
         (rev / f"scene_{n:04d}.json").write_text(txt, encoding="utf-8")
-        (self.dir / "scene.json").write_text(txt, encoding="utf-8")
+        # atomic: a tool call reading the scene while another saves it must see the old or the new file, never a
+        # half-written one (seen with parallel tool calls from one agent)
+        tmp = self.dir / f"scene.json.{os.getpid()}.tmp"
+        tmp.write_text(txt, encoding="utf-8")
+        os.replace(tmp, self.dir / "scene.json")
         self._log("save", {"revision": n, "what": what})
 
     def _log(self, tool: str, data) -> None:

@@ -174,6 +174,40 @@ def cmd_run(a) -> int:
     return 0
 
 
+def cmd_prepare(a) -> int:
+    """For an agent driven from outside (a Claude Code sub-agent using scripts/agent_tool.py): start the clock and
+    write the same task prompt, with the tool calls spelled as shell commands."""
+    run = Path(a.run).resolve()
+    meta = json.loads((run / "run.json").read_text(encoding="utf-8"))
+    meta["started"] = time.time()
+    meta["budget_min"] = {"target": a.target, "limit": a.limit}
+    meta["model"] = a.model
+    meta["driver"] = "subagent"
+    (run / "run.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+    prompt = PROMPT.format(mode_text=MODES[meta["mode"]], target=a.target, limit=a.limit,
+                           task=("About the shot: " + meta["task"]) if meta.get("task") else "")
+    tool = f'"{sys.executable}" "{ROOT / "scripts/agent_tool.py"}" "{run}"'
+    prompt += (f"\n\nYour tools are shell commands: {tool} TOOL '<JSON arguments>' (list them with {tool} help). "
+               "Use the Read tool only on the pictures that render returns. Do not open, list or search any other "
+               "file or folder, and do not run any other command. Other agents share your shell: never use cd, shell variables or relative paths; write the full run folder path literally in every command, and never write helper scripts or temporary files (other agents overwrite them).")
+    (run / "prompt.txt").write_text(prompt, encoding="utf-8")
+    print(prompt)
+    return 0
+
+
+def cmd_finish(a) -> int:
+    """Summary for an externally driven run (same fields as run)."""
+    run = Path(a.run).resolve()
+    meta = json.loads((run / "run.json").read_text(encoding="utf-8"))
+    sub = (run / "final.json").exists()
+    summary = {"why": "finished" if sub else a.why, "exit": 0, "minutes": round((time.time() - meta["started"]) / 60, 1),
+               "cost_usd": 0.0, "turns": None, "rounds": 1, "result": a.note, "submitted": sub,
+               "driver": "subagent", "model": meta.get("model")}
+    (run / "agent_summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    print(json.dumps(summary, ensure_ascii=False))
+    return 0
+
+
 def cmd_export(a) -> int:
     run = Path(a.run)
     sc = json.loads((run / "scene.json").read_text(encoding="utf-8"))
@@ -231,6 +265,15 @@ def main() -> int:
     r.add_argument("--limit", type=float, default=30)
     r.add_argument("--max-turns", type=int, default=300)
     r.add_argument("--max-rounds", type=int, default=12, help="resumes when the agent stops before submitting")
+    pr = sub.add_parser("prepare")
+    pr.add_argument("run")
+    pr.add_argument("--model", default="sonnet")
+    pr.add_argument("--target", type=float, default=15)
+    pr.add_argument("--limit", type=float, default=30)
+    fi = sub.add_parser("finish")
+    fi.add_argument("run")
+    fi.add_argument("--why", default="stopped without submitting")
+    fi.add_argument("--note", default="")
     v = sub.add_parser("verify")
     v.add_argument("run")
     v.add_argument("--max", type=int, default=60)
@@ -247,7 +290,7 @@ def main() -> int:
     bl.add_argument("--extra", default="")
     a = ap.parse_args()
     os.environ.setdefault("PYTHONUTF8", "1")
-    return {"evidence": cmd_evidence, "init": cmd_init, "run": cmd_run, "verify": cmd_verify,
+    return {"evidence": cmd_evidence, "init": cmd_init, "run": cmd_run, "prepare": cmd_prepare, "finish": cmd_finish, "verify": cmd_verify,
             "export": cmd_export, "blend": cmd_blend}[a.cmd](a)
 
 

@@ -135,6 +135,11 @@ Findings so far:
   about 0.4 of the empty-start gap; most of it comes from the depth order of the set the agent builds. 10 of 60 runs did not submit; the agents reported that
   covering a surface would hide a person. Ten shots show a trend only; a claim of parity with MAVE needs all 50.
   Details: `docs/PLAN_v1_1.md` 12.7.
+- Experiment 2, the same ten shots after rule changes (sky check, hide-a-person exemption, furniture props); a
+  regression check, not generalisation. Evaluator totals: our parts 76.4, agent on our parts 76.3, empty start 71.1
+  (per-shot: 79.1 / 78.9 / 73.7). The furniture props lowered our parts on the shots that have them; the agent gap
+  shrank (-0.2, 95 % -2.0 to +1.2); empty start -5.3 (95 % -9.7 to -1.4). 37 of 60 runs submitted. Details:
+  `docs/PLAN_v1_1.md` 12.8.
 - One entry point, video to .blend: `scripts/mave_pipeline.py`. Rebuilt from scratch with it, F002 scores 85.5
   with our scene parts and no agent, and 86.1 when the agent corrects those parts (it removed ten "beams" that were
   the fighters' staffs). The MAVE reproduction varies between runs: 73.9 and 78.5 on the same clip.

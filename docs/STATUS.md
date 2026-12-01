@@ -1,4 +1,4 @@
-# Status (2026-11-30): MAVE reproduction, experiment 1 done
+# Status (2026-12-01): MAVE reproduction, experiment 2 done
 
 ## Now (2026-11-30)
 
@@ -13,6 +13,11 @@
   stops when an output was made from other inputs. Unedited-export control done (PLAN 12.7: export path -0.0;
   people placement about 0.4 of the empty-start gap; the rest is the set's depth order). Still to do: paired runs
   with the same people placement, then experiment 2 (a regression check on these 10 shots) and unused shots.
+- Experiment 2 (same 10 shots, rules changed: sky check, hide-a-person exemption, furniture props), evaluator
+  aggregation: own parts 76.4, own parts + agent 76.3, from empty 71.1 (per-shot means 79.1 / 78.9 / 73.7). The
+  furniture props lowered our parts (R054 73.5 -> 61.9): boxes too big, in front of people; leave them out until fixed.
+  37 of 60 runs submitted; the coverage-vs-person conflict is not fixed. Driver: Claude Code sub-agents; a shared
+  temp-file incident and 12 resumed runs are recorded in PLAN_v1_1 12.8. Pictures `runs/mave/exp2/review/`.
 - Multi-cut design (S3-S5: one space, filling unseen parts, detail by importance): `docs/DESIGN_MULTICUT.md`.
 - Multi-cut side project by GPT: `%LOCALAPPDATA%\vrecon\multicut_gpt_20261130` (assessment in the review answer).
 - Scoring: `scripts/exp1_score.sh` (Python 3.11 + Blender 4.5; GT through the ASCII junction

@@ -236,17 +236,17 @@ def main() -> int:
     tex = tex.reshape(TH, TW, 3)
     # ground not seen gets a tile of seen ground (mirrored so it repeats without seams) instead of flat cell colours;
     # the film texture fades into it over about 0.5 m
-    P = int(round(3.0 / a.texel))
+    TP = int(round(3.0 / a.texel))
     integ = cv2.integral(tex_seen.astype(np.uint8))
-    full = (integ[P:, P:] - integ[:-P, P:] - integ[P:, :-P] + integ[:-P, :-P]) == P * P
-    lum = cv2.blur(tex.mean(-1), (P, P))[P // 2:P // 2 + full.shape[0], P // 2:P // 2 + full.shape[1]]
+    full = (integ[TP:, TP:] - integ[:-TP, TP:] - integ[TP:, :-TP] + integ[:-TP, :-TP]) == TP * TP
+    lum = cv2.blur(tex.mean(-1), (TP, TP))[TP // 2:TP // 2 + full.shape[0], TP // 2:TP // 2 + full.shape[1]]
     if full.any():
         target = np.median(tex[tex_seen].mean(-1))
         cand = np.argwhere(full)
         y_, x_ = cand[np.argmin(np.abs(lum[full] - target))]
-        patch = tex[y_:y_ + P, x_:x_ + P]
+        patch = tex[y_:y_ + TP, x_:x_ + TP]
     else:
-        patch = np.tile(np.median(tex[tex_seen], 0) if tex_seen.any() else [0.3, 0.25, 0.2], (P, P, 1))
+        patch = np.tile(np.median(tex[tex_seen], 0) if tex_seen.any() else [0.3, 0.25, 0.2], (TP, TP, 1))
     tile = np.concatenate([np.concatenate([patch, patch[:, ::-1]], 1),
                            np.concatenate([patch[::-1], patch[::-1, ::-1]], 1)], 0)
     tex_alpha = cv2.GaussianBlur(cv2.erode(tex_seen.astype(np.float32), np.ones((9, 9), np.uint8)), (0, 0), 0.5 / a.texel / 2)
@@ -509,7 +509,7 @@ def main() -> int:
     out = {"parts": np.array(json.dumps(parts)), "ground_v": ground_v.astype(np.float32),
            "ground_f": ground_f.astype(np.int32), "ground_col": lin(cg).astype(np.float32),
            "ground_seen": seen.astype(bool), "ground_tex": (np.clip(tex, 0, 1) * 255).astype(np.uint8),
-           "ground_tex_seen": tex_seen, "ground_tex_alpha": tex_alpha.astype(np.float32), "ground_tile": (np.clip(tile, 0, 1) * 255).astype(np.uint8), "ground_tile_m": 2 * P * a.texel, "ground_tex_box": np.array([tx0, ty0, tw, th], np.float64), "backdrop_v": np.concatenate(bd_v).astype(np.float32),
+           "ground_tex_seen": tex_seen, "ground_tex_alpha": tex_alpha.astype(np.float32), "ground_tile": (np.clip(tile, 0, 1) * 255).astype(np.uint8), "ground_tile_m": 2 * TP * a.texel, "ground_tex_box": np.array([tx0, ty0, tw, th], np.float64), "backdrop_v": np.concatenate(bd_v).astype(np.float32),
            "backdrop_f": np.concatenate(bd_f).astype(np.int32), "backdrop_col": lin(np.concatenate(bd_c)).astype(np.float32)}
     a.out.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(a.out, **out)
