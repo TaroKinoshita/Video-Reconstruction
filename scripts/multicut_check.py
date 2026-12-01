@@ -1,6 +1,6 @@
 """S3 check: does one 4RC run over frames of several cuts put the cuts' backgrounds in one consistent space?
 
-  python scripts/multicut_check.py RUN_DIR SHOT_PREFIX OUT_DIR
+  python scripts/multicut_check.py RUN_DIR SHOT_PREFIX OUT_DIR [EXCLUDE.masks.npz]
 
 RUN_DIR holds 4rc.npz (pred_i_pts world points, pred_i_extrinsic camera-to-world, pred_i_intrinsic at the 4RC
 size) and frames.json ([[cut, frame_in_cut], ...]). SHOT_PREFIX + "%02d.masks.npz" are the people masks per cut
@@ -9,6 +9,8 @@ are projected into the frames of cut B; where B sees a surface at that pixel we 
   agree   |z_A - z_B| < 10 % of z_B
   through z_A < z_B by more than 10 % (A's point would hide what B sees: wrong place)
   behind  z_A > z_B (occluded in B; says nothing)
+EXCLUDE (optional): masks over the run's own frames (frame i = 4RC frame i, e.g. SAM on the frames as a video);
+every non-zero label except obs_* (people, already masked) is left out of the static points too (smoke, fog).
 Writes pairs.json and, per cut, a sheet: film | depth of this cut | other cuts' points seen from this camera.
 """
 from __future__ import annotations
@@ -36,10 +38,19 @@ def main() -> int:
     masks = {}
     for c in sorted({a for a, _ in fr}):
         masks[c] = np.load(f"{prefix}{c:02d}.masks.npz")["masks"]
+    excl = None
+    if len(sys.argv) > 4:
+        e = np.load(sys.argv[4])
+        ids = json.loads(str(e["id_map"]))
+        bad = [int(k) for k, v in ids.items() if not str(v).startswith("obs_")]
+        excl = np.isin(e["masks"], bad)
     static = []
     for i, (c, t) in enumerate(fr):
         m = cv2.resize((masks[c][min(t, len(masks[c]) - 1)] > 0).astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST)
         m = cv2.dilate(m, np.ones((9, 9), np.uint8)) > 0
+        if excl is not None:
+            m |= cv2.dilate(cv2.resize(excl[i].astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST),
+                            np.ones((5, 5), np.uint8)) > 0
         static.append(~m & (conf[i] > np.percentile(conf[i], 30)))
     depth = []
     for i in range(n):
