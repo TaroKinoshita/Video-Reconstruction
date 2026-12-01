@@ -133,7 +133,7 @@ def main() -> int:
                 pm = cv2.resize((mk[min(fr[i][1], len(mk) - 1)] > 0).astype(np.uint8), cf.shape[::-1],
                                 interpolation=cv2.INTER_NEAREST)
                 keep &= ~(cv2.dilate(pm, np.ones((9, 9), np.uint8)) > 0)
-            Pm.append(z[f"pred_{i}_pts"][0][keep][::16].astype(np.float64))
+            Pm.append(z[f"pred_{i}_pts"][0][keep][::4].astype(np.float64))
         Pm = np.concatenate(Pm)
         hh, ww = z["pred_0_pts"].shape[1:3]
         cams = []
