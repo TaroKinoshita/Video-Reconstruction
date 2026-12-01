@@ -105,3 +105,7 @@ Read this first. History: `docs/HANDOFF_EN.md` (and the Japanese `docs/HANDOFF.m
 
 Only `src/vrecon/scene` calls bpy; ground truth is for scorers only; `runs/` is not in git; commit when the user
 asks; the user approves downloads and anything sent to outside services.
+
+## Paused 2026-12-01 (rest50, S3)
+- rest50 (no-agent pipeline + parts on the 35 unused MAVEBench shots, then all-50 scoring): 16 shots done, stopped by the user during R092. Resume: `nohup bash "$LOCALAPPDATA/vrecon/work/rest50.sh" &` from Git Bash; it skips shots that have `rest50_noagent.blend` and retries F007, F012 (fixed in a65baf3: SAM 3 empty prompt) and R092. Log: `work/rest50.log`. Do not delete the shot folders.
+- S3 next: per-cut floor plane and GVHMR feet on it; place cut 0 by people (DESIGN_MULTICUT.md 5.2).
