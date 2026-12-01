@@ -107,5 +107,5 @@ Only `src/vrecon/scene` calls bpy; ground truth is for scorers only; `runs/` is 
 asks; the user approves downloads and anything sent to outside services.
 
 ## Paused 2026-12-01 (rest50, S3)
-- rest50 (no-agent pipeline + parts on the 35 unused MAVEBench shots, then all-50 scoring): 22 shots done, stopped by the user 12-02 00:13. Resume: `nohup bash "$LOCALAPPDATA/vrecon/work/rest50.sh" &` from Git Bash; it skips finished shots and finished stages inside a shot. The all-50 scoring at the end does not resume (restarts if stopped). Log: `work/rest50.log`. Do not delete the shot folders.
-- S3 next: meshes from every frame (not only the middle one), people (GVHMR bodies) in the same scene, all cuts rendered as video next to the film (DESIGN_MULTICUT.md 5.7). Cut 0 is placed by assumption (5.5-5.6).
+- rest50 (no-agent pipeline + parts on the 35 unused MAVEBench shots, then all-50 scoring): 30 shots done, stopped by the user 12-02 05:27. Resume: `nohup bash "$LOCALAPPDATA/vrecon/work/rest50.sh" &` from Git Bash; it skips finished shots and finished stages inside a shot. The all-50 scoring at the end does not resume (restarts if stopped). Log: `work/rest50.log`. Do not delete the shot folders.
+- S3 next: fuse the frame meshes of a cut into one surface (stacking them gives layered floors, DESIGN_MULTICUT.md 5.8); then people in the scene and video renders next to the film. Cut 0: scale and up measured, turn by search (5.9, agrees with body facing), position assumed.
