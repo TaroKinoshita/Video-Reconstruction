@@ -292,6 +292,7 @@ def describe_cluster(ev: dict, X: np.ndarray, cls: str, idx: np.ndarray) -> dict
 
 
 NEAR_M = 15.0  # uncovered structure this close to the camera path is in the action area
+HIDES_IF_BUILT_VIEWS = 2  # or keyframes on which the structure's own points stand in front of a person
 HIDES_IF_BUILT_PX = 300  # person pixels (summed over keyframes) the structure's own points stand in front of
 
 
@@ -349,6 +350,47 @@ def on_a_body(ev: dict, X: np.ndarray, depths: list) -> np.ndarray:
     return hit
 
 
+BODY_VOXEL_M = 0.15
+
+
+def in_body_space(people: dict, X: np.ndarray) -> np.ndarray:
+    """Points inside the voxels (BODY_VOXEL_M) any person's body occupies on any frame."""
+    if not people or not len(X):
+        return np.zeros(len(X), bool)
+    occ = set()
+    for P in people.values():
+        for V in P["v"]:
+            occ.update(map(tuple, np.floor(np.asarray(V, np.float64)[::3] / BODY_VOXEL_M).astype(int).tolist()))
+    keys = np.floor(X / BODY_VOXEL_M).astype(int)
+    return np.array([tuple(k) in occ for k in keys.tolist()], bool)
+
+
+def on_sky(ev: dict, X: np.ndarray, kf_idx: np.ndarray) -> np.ndarray:
+    """Observed points that fall on (or next to) labelled sky in their own keyframe: depth noise at the sky edge.
+    Building there would put a primitive on the sky, which the sky check forbids; so they are not structure."""
+    import cv2
+    hit = np.zeros(len(X), bool)
+    if "sky_px" not in ev or not len(X):
+        return hit
+    W, H = ev["size"]
+    step = int(ev["step"])
+    w, h, fs = W // step, H // step, float(ev["f"]) / step
+    for j, f in enumerate(ev["kf"]):
+        sel = np.where(kf_idx == j)[0]
+        if not len(sel) or not ev["sky_px"][j].any():
+            continue
+        near = cv2.dilate(ev["sky_px"][j].astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+        c = (X[sel] - ev["cam_T"][int(f)]) @ ev["cam_R"][int(f)]
+        ok = c[:, 2] > 0.05
+        u = np.zeros(len(sel), int)
+        v = np.zeros(len(sel), int)
+        u[ok] = (fs * c[ok, 0] / c[ok, 2] + w / 2).astype(int)
+        v[ok] = (fs * c[ok, 1] / c[ok, 2] + h / 2).astype(int)
+        ins = ok & (u >= 0) & (u < w) & (v >= 0) & (v < h)
+        hit[sel[ins]] = near[v[ins], u[ins]]
+    return hit
+
+
 def coverage(ev: dict, scene: dict, mesh_vox: set | None, people: dict | None = None) -> tuple[list[dict], dict]:
     """Uncovered observed points, grouped as the structures tool groups them (support layers, columns such as
     trunks and posts, wider wall-like groups, masses), so each issue is one thing the agent can build."""
@@ -363,6 +405,10 @@ def coverage(ev: dict, scene: dict, mesh_vox: set | None, people: dict | None = 
         if sel.any():
             summary[cls] = round(float(cov[sel].mean()), 3)
     un = ~cov & (ev["Q_cls"] <= 2)
+    idx = np.where(un)[0]
+    sky = on_sky(ev, X[idx], ev["Q_kf"][idx])
+    un[idx[sky]] = False
+    summary["uncovered_points_on_sky_ignored"] = int(sky.sum())
     depths = None
     if people and "person_px" in ev:
         depths = [body_depth(ev, people, j) for j in range(len(ev["kf"]))]
@@ -370,6 +416,11 @@ def coverage(ev: dict, scene: dict, mesh_vox: set | None, people: dict | None = 
         body = on_a_body(ev, X[idx], depths)
         un[idx[body]] = False
         summary["uncovered_points_on_people_ignored"] = int(body.sum())
+        # points inside the space a person's body passes through (any frame): a solid there would hold the person
+        idx = np.where(un)[0]
+        inside = in_body_space(people, X[idx])
+        un[idx[inside]] = False
+        summary["uncovered_points_in_body_space_ignored"] = int(inside.sum())
     sub = dict(ev, **{k: ev[k][un] for k in ("Q", "Q_cls", "Q_kf", "Q_n", "Q_sem") if k in ev})
     cams = ev["cam_T"]
     issues = []
@@ -390,7 +441,8 @@ def coverage(ev: dict, scene: dict, mesh_vox: set | None, people: dict | None = 
             if depths is None:
                 depths = [body_depth(ev, people, j) for j in range(len(ev["kf"]))]
             hidden, front_pt, views = hides_if_built(ev, P_own.astype(np.float64), people, depths, detail=True)
-            if hidden >= HIDES_IF_BUILT_PX:
+            # a small structure hides few pixels; standing in front of a person on several keyframes counts too
+            if hidden >= HIDES_IF_BUILT_PX or views >= HIDES_IF_BUILT_VIEWS:
                 rest = P_own[~front_pt]
                 rest_pts = int(len(rest))
                 if rest_pts >= 80:  # the part clear of the person is still structure to build

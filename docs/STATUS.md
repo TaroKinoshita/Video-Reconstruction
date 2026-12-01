@@ -20,7 +20,11 @@
   temp-file incident and 12 resumed runs are recorded in PLAN_v1_1 12.8. Pictures `runs/mave/exp2/review/`.
 - After experiment 2 (PLAN_v1_1 12.9, no agent runs): furniture boxes holding a person or seen through are dropped
   (R054 11 -> 1; no-agent score on the 4 furniture shots 72.7 -> 74.9, still below the parts without furniture);
-  coverage ignores points on a person's body (the cause of most unsubmitted runs; untested with agents).
+  coverage ignores points on a person's body, on labelled sky, and in the space bodies pass through; a structure in
+  front of a person on 2+ keyframes may be explained (PLAN_v1_1 12.10). Check with 6 agent runs on shots that failed:
+  R173 and S010 now submit (first time for R173), R054 still fails (people tracks pass through its walls).
+- MAVE code: MAVEBench and its evaluator are public; the MAVE pipeline/agent code and MAVEData-3K are still
+  "coming soon" on github.com/yfChang-cv/MAVE (checked 2026-12-01, no date).
 - Multi-cut design (S3-S5: one space, filling unseen parts, detail by importance): `docs/DESIGN_MULTICUT.md`.
 - Multi-cut side project by GPT: `%LOCALAPPDATA%\vrecon\multicut_gpt_20261130` (assessment in the review answer).
 - Scoring: `scripts/exp1_score.sh` (Python 3.11 + Blender 4.5; GT through the ASCII junction
