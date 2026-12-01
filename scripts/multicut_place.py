@@ -41,6 +41,26 @@ def pelvis_world(z, fr, gprefix, cut, k):
     return np.mean(P, 0)
 
 
+FLOOR_OK = 0.3  # share of a cut's static points on the RANSAC floor below which no floor is taken as seen
+
+
+def facing_world(z, fr, gprefix, cut):
+    """Mean body facing (pelvis: left hip -> right hip crossed with spine) in the 4RC world."""
+    g = np.load(f"{gprefix}{cut:02d}/gvhmr_skeleton.npz", allow_pickle=True)
+    nm = [str(s) for s in g["joint_names"]]
+    lh, rh, sp = nm.index("left_hip"), nm.index("right_hip"), nm.index("spine1")
+    F = []
+    for i, (c, t) in enumerate(fr):
+        if c != cut or t >= len(g["joints_cam"]):
+            continue
+        J = g["joints_cam"][t].astype(np.float64)
+        f = np.cross(J[sp] - J[0], J[lh] - J[rh])
+        m = z[f"pred_{i}_extrinsic"].reshape(4, 4).astype(np.float64)
+        F.append(m[:3, :3] @ (f / np.linalg.norm(f)))
+    f = np.mean(F, 0)
+    return f / np.linalg.norm(f)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("run", type=Path)
@@ -48,6 +68,7 @@ def main() -> int:
     ap.add_argument("out", type=Path)
     ap.add_argument("--ref", type=int, required=True)
     ap.add_argument("--move", type=int, required=True)
+    ap.add_argument("--yaw-from-body", action="store_true", help="ASSUMED: same facing of the person in both cuts")
     ap.add_argument("--people", type=Path, required=True, help="people.json from multicut_people.py")
     a = ap.parse_args()
     z = dict(np.load(a.run / "4rc.npz"))
@@ -65,16 +86,35 @@ def main() -> int:
     from multicut_floor import ransac_plane
     rng = np.random.default_rng(0)
 
-    def floor_normal(cut):
+    def floor(cut):
         idx = [i for i in range(len(fr)) if fr[i][0] == cut]
         P = np.concatenate([z[f"pred_{i}_pts"][0].reshape(-1, 3) for i in idx]).astype(np.float64)
         P = P[rng.choice(len(P), min(len(P), 30000), replace=False)]
         down = np.mean([z[f"pred_{i}_extrinsic"].reshape(4, 4)[:3, 1] for i in idx], 0)
-        return ransac_plane(P, down / np.linalg.norm(down), rng)[0]
+        pl = ransac_plane(P, down / np.linalg.norm(down), rng)
+        return (pl[0], pl[2]) if pl else (None, 0.0)
 
-    R = rot_between(floor_normal(a.move), floor_normal(a.ref))
+    # up: a floor normal only when a floor is really seen in both cuts; else the people's up (GVHMR gravity),
+    # which is opposite to the floor normal (normal points down, along camera y)
+    (n_mv, sh_mv), (n_ref, sh_ref) = floor(a.move), floor(a.ref)
+    if min(sh_mv, sh_ref) >= FLOOR_OK:
+        R, up_src = rot_between(n_mv, n_ref), "floor"
+        up_ref = -n_ref
+    else:
+        u_mv, u_ref = np.array(ppl[str(a.move)]["up"]), np.array(ppl[str(a.ref)]["up"])
+        R, up_src = rot_between(u_mv, u_ref), "people"
+        up_ref = u_ref / np.linalg.norm(u_ref)
     p_mv = pelvis_world(z, fr, a.gprefix, a.move, k_mv)
     p_ref = pelvis_world(z, fr, a.gprefix, a.ref, k_ref)
+    yaw = 0.0
+    if a.yaw_from_body:  # ASSUMED: the person faces the same way in both cuts
+        f_mv = R @ facing_world(z, fr, a.gprefix, a.move)
+        f_ref = facing_world(z, fr, a.gprefix, a.ref)
+        f_mv -= (f_mv @ up_ref) * up_ref
+        f_ref -= (f_ref @ up_ref) * up_ref
+        yaw = float(np.arctan2(np.cross(f_mv, f_ref) @ up_ref, f_mv @ f_ref))
+        K_ = np.array([[0, -up_ref[2], up_ref[1]], [up_ref[2], 0, -up_ref[0]], [-up_ref[1], up_ref[0], 0]])
+        R = (np.eye(3) + np.sin(yaw) * K_ + (1 - np.cos(yaw)) * K_ @ K_) @ R
     t = p_ref - s * R @ p_mv
     for i, (c, _) in enumerate(fr):
         if c != a.move:
@@ -89,9 +129,11 @@ def main() -> int:
     np.savez(a.out / "4rc.npz", **z)
     shutil.copy(a.run / "frames.json", a.out / "frames.json")
     rep = {"moved_cut": a.move, "reference_cut": a.ref,
-           "measured": {"scale": round(s, 4), "up_turn_deg": round(float(np.degrees(np.arccos(np.clip((np.trace(R) - 1) / 2, -1, 1)))), 2)},
+           "measured": {"scale": round(s, 4), "up_from": up_src,
+                        "total_turn_deg": round(float(np.degrees(np.arccos(np.clip((np.trace(R) - 1) / 2, -1, 1)))), 2)},
            "assumed": {"position": "person's mean pelvis = same person's mean pelvis in the reference cut",
-                       "turn_around_up": "kept from 4RC (not measured)"},
+                       "turn_around_up": (f"person faces the same way in both cuts: {np.degrees(yaw):.1f} deg"
+                                          if a.yaw_from_body else "kept from 4RC (not measured)")},
            "translation": np.round(t, 4).tolist()}
     (a.out / "place.json").write_text(json.dumps(rep, indent=1), encoding="utf-8")
     print(json.dumps(rep, indent=1))
