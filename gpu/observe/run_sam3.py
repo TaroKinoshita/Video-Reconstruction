@@ -56,10 +56,16 @@ def segment(predictor, video: str, prompt: str, frames: tuple[int, int, int], pr
     # evict: SAM keeps every frame's masks on the GPU unless told otherwise; we copy them out here, and keeping them
     # filled 8 GB on a 312-frame clip and slowed it from 1.6 frames/s to one frame per 20 s (tennis, 2026-11-13)
     req = {"type": "propagate_in_video", "session_id": sid, "evict_cached_frame_outputs": True}
-    for out in predictor.handle_stream_request(req):
-        res = out["outputs"]
-        for oid, mask in zip(res["out_obj_ids"], res["out_binary_masks"]):
-            found.setdefault(int(oid), np.zeros(frames, bool))[out["frame_index"]] = mask
+    try:
+        for out in predictor.handle_stream_request(req):
+            res = out["outputs"]
+            for oid, mask in zip(res["out_obj_ids"], res["out_binary_masks"]):
+                found.setdefault(int(oid), np.zeros(frames, bool))[out["frame_index"]] = mask
+    except RuntimeError as e:
+        # the prompt matched nothing on any frame: SAM 3 refuses to track; that is "no such object", not a failure
+        if "No points are provided" not in str(e):
+            raise
+        print(f"  '{prompt}': nothing found", flush=True)
     predictor.handle_request({"type": "close_session", "session_id": sid})
     return found
 
