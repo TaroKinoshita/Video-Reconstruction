@@ -39,6 +39,21 @@ for c in cuts:
     sc.collection.children.link(col)
     col.objects.link(ob)
     colls[c] = col
+people = {}  # frame -> collection with the person surface of that frame (shown only with its own camera)
+pcol = bpy.data.collections.new("People")
+sc.collection.children.link(pcol)
+for k in d.files:
+    if k.startswith("person_") and k.endswith("_verts"):
+        j = int(k.split("_")[1])
+        me = bpy.data.meshes.new(f"Person_{j}")
+        me.from_pydata((d[k].astype(np.float64) @ WORLD.T).tolist(), [], d[f"person_{j}_faces"].astype(np.int64).tolist())
+        C = d[f"person_{j}_cols"].astype(np.float32)
+        attr = me.color_attributes.new("film", "FLOAT_COLOR", "POINT")
+        attr.data.foreach_set("color", np.c_[C, np.ones(len(C), np.float32)].ravel())
+        col = bpy.data.collections.new(f"Person_{j}")
+        pcol.children.link(col)
+        col.objects.link(bpy.data.objects.new(f"Person_{j}", me))
+        people[j] = col
 camobs = []
 for j in cams:
     M = d[f"cam_{j}_c2w"].astype(np.float64)
@@ -70,5 +85,7 @@ for j, c, ob in camobs:
     for tag, hide_own in (("all", False), ("others", True)):
         for cc, col in colls.items():
             col.hide_render = hide_own and cc == c
+        for jj, col in people.items():  # the person of this frame only, and only in the render of every cut
+            col.hide_render = hide_own or jj != j
         sc.render.filepath = f"{out}/cam_{j}_{tag}.png"
         bpy.ops.render.render(write_still=True)

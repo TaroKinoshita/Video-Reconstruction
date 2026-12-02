@@ -141,6 +141,27 @@ def main() -> int:
             Vs.append(G[ok])
             Cs.append(img[np.ix_(ys, xs)][ok])
             off += int(ok.sum())
+            # the person on this frame (people pixels, slightly eroded), shown only when this frame's camera renders
+            pmk = cv2.erode(cv2.resize((mk[min(t, len(mk) - 1)] > 0).astype(np.uint8), (w, h),
+                                       interpolation=cv2.INTER_NEAREST), np.ones((3, 3), np.uint8)) > 0
+            ys2, xs2 = np.arange(0, h, 2), np.arange(0, w, 2)
+            D2 = dep[np.ix_(ys2, xs2)]
+            ok2 = pmk[np.ix_(ys2, xs2)] & (D2 > 0)
+            if ok2.sum() > 10:
+                vid2 = -np.ones(ok2.shape, np.int64)
+                vid2[ok2] = np.arange(ok2.sum())
+                gh2, gw2 = ok2.shape
+                F2 = []
+                for a, b, cc in (((0, 0), (1, 0), (0, 1)), ((1, 0), (1, 1), (0, 1))):
+                    sl = lambda X, o: X[o[0]:gh2 - 1 + o[0], o[1]:gw2 - 1 + o[1]]
+                    A, B, C = sl(vid2, a), sl(vid2, b), sl(vid2, cc)
+                    mx = np.maximum(np.maximum(sl(D2, a), sl(D2, b)), sl(D2, cc))
+                    mn = np.minimum(np.minimum(sl(D2, a), sl(D2, b)), sl(D2, cc))
+                    good = (A >= 0) & (B >= 0) & (C >= 0) & (mx < 1.05 * mn)
+                    F2.append(np.stack([A[good], B[good], C[good]], 1))
+                data[f"person_{i}_verts"] = P[np.ix_(ys2, xs2)][ok2].astype(np.float32)
+                data[f"person_{i}_cols"] = img[np.ix_(ys2, xs2)][ok2].astype(np.float32)
+                data[f"person_{i}_faces"] = np.concatenate(F2).astype(np.int32)
             data[f"cam_{i}_c2w"] = c2w
             data[f"cam_{i}_K"] = z[f"pred_{i}_intrinsic"].astype(np.float64)
             data[f"cam_{i}_cut"] = np.array(c)

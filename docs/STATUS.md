@@ -108,4 +108,5 @@ asks; the user approves downloads and anything sent to outside services.
 
 ## Paused 2026-12-01 (rest50, S3)
 - rest50 (no-agent pipeline + parts on the 35 unused MAVEBench shots, then all-50 scoring): 30 shots done, stopped by the user 12-02 05:27. Resume: `nohup bash "$LOCALAPPDATA/vrecon/work/rest50.sh" &` from Git Bash; it skips finished shots and finished stages inside a shot. The all-50 scoring at the end does not resume (restarts if stopped). Log: `work/rest50.log`. Do not delete the shot folders.
-- S3 next: fuse the frame meshes of a cut into one surface (stacking them gives layered floors, DESIGN_MULTICUT.md 5.8); then people in the scene and video renders next to the film. Cut 0: scale and up measured, turn by search (5.9, agrees with body facing), position assumed.
+- S3 next: background depth corrected by people (people as the ruler, R054 and the cut-0 floor both point there); cut 0 placement stays assumed+searched (DESIGN_MULTICUT.md 5.9-5.11). Scene now has fused cut meshes and per-frame people.
+- exp3 kit ready, not started (needs go-ahead; Claude usage): `work/exp3_README.txt`, `exp3_list.txt` (60 runs), `exp3_init.sh`, `exp3_one.sh`.

@@ -41,6 +41,22 @@ def pelvis_world(z, fr, gprefix, cut, k):
     return np.mean(P, 0)
 
 
+BODY_M = 1.7  # body height used as the search bound, metres (GVHMR is metric; times k gives 4RC units)
+
+
+def in_front(X, cams, ww, hh):
+    """Number of (point, other camera) pairs where the point lies in front of what that camera sees."""
+    bad = 0
+    for w2c, Kj, dep in cams:
+        c = X @ w2c[:3, :3].T + w2c[:3, 3]
+        ok = c[:, 2] > 0.05
+        u = np.round(Kj[0, 0] * c[ok, 0] / c[ok, 2] + Kj[0, 2]).astype(int)
+        v = np.round(Kj[1, 1] * c[ok, 1] / c[ok, 2] + Kj[1, 2]).astype(int)
+        ins = (u >= 0) & (u < ww) & (v >= 0) & (v < hh)
+        bad += int((c[ok, 2][ins] < 0.9 * dep[v[ins], u[ins]]).sum())
+    return bad
+
+
 FLOOR_OK = 0.3  # share of a cut's static points on the RANSAC floor below which no floor is taken as seen
 
 
@@ -71,6 +87,8 @@ def main() -> int:
     ap.add_argument("--yaw-from-body", action="store_true", help="ASSUMED: same facing of the person in both cuts")
     ap.add_argument("--yaw-search", action="store_true",
                     help="turn = the one that hides this cut from the other cuts' cameras best (after --yaw-from-body)")
+    ap.add_argument("--pos-search", action="store_true", help="with --yaw-search: also shift on the floor, "
+                    "within one body height of the assumed spot")
     ap.add_argument("--masks", help="SHOT_PREFIX of the people masks (for --yaw-search)")
     ap.add_argument("--people", type=Path, required=True, help="people.json from multicut_people.py")
     a = ap.parse_args()
@@ -148,22 +166,32 @@ def main() -> int:
             y = np.radians(deg)
             Ry = np.eye(3) + np.sin(y) * K_ + (1 - np.cos(y)) * K_ @ K_
             Rt = Ry @ R
-            X = (Pm - p_mv) @ (s * Rt).T + p_ref
-            bad = 0
-            for w2c, Kj, dep in cams:
-                c = X @ w2c[:3, :3].T + w2c[:3, 3]
-                ok = c[:, 2] > 0.05
-                u = np.round(Kj[0, 0] * c[ok, 0] / c[ok, 2] + Kj[0, 2]).astype(int)
-                v = np.round(Kj[1, 1] * c[ok, 1] / c[ok, 2] + Kj[1, 2]).astype(int)
-                ins = (u >= 0) & (u < ww) & (v >= 0) & (v < hh)
-                bad += int((c[ok, 2][ins] < 0.9 * dep[v[ins], u[ins]]).sum())
-            curve.append((deg, bad))
+            curve.append((deg, in_front((Pm - p_mv) @ (s * Rt).T + p_ref, cams, ww, hh)))
         best = min(curve, key=lambda x: x[1])
         y = np.radians(best[0])
         R = (np.eye(3) + np.sin(y) * K_ + (1 - np.cos(y)) * K_ @ K_) @ R
         free = [d for d, b in curve if b <= best[1] + max(10, 0.02 * len(Pm))]
         search = {"best_turn_deg": best[0], "points_in_front_at_best": best[1], "points_tested": int(len(Pm)),
                   "turns_as_good": free, "curve": curve}
+        if a.pos_search:  # shift on the floor around the assumed spot, kept within one body height of it (the person
+            # must stay by the reference person: without that bound, "seen by nobody" would push the cut far away)
+            e1 = np.cross(up_ref, [1.0, 0, 0] if abs(up_ref[0]) < 0.9 else [0, 1.0, 0])
+            e1 /= np.linalg.norm(e1)
+            e2 = np.cross(up_ref, e1)
+            r = BODY_M * k_ref
+            Xb = (Pm - p_mv) @ (s * R).T + p_ref
+            grid = []
+            for a1 in np.linspace(-r, r, 9):
+                for a2 in np.linspace(-r, r, 9):
+                    if a1 * a1 + a2 * a2 <= r * r + 1e-12:
+                        grid.append((in_front(Xb + a1 * e1 + a2 * e2, cams, ww, hh), float(np.hypot(a1, a2)), a1, a2))
+            grid.sort(key=lambda g: (g[0], g[1]))
+            b = grid[0]
+            shift = b[2] * e1 + b[3] * e2
+            p_ref = p_ref + shift
+            search["position"] = {"bound_radius": round(r, 4), "points_in_front_at_assumed": int(in_front(Xb, cams, ww, hh)),
+                                  "points_in_front_at_best": b[0], "shift_share_of_bound": round(b[1] / r, 3),
+                                  "on_bound": bool(b[1] > 0.95 * r)}
     t = p_ref - s * R @ p_mv
     for i, (c, _) in enumerate(fr):
         if c != a.move:
