@@ -89,6 +89,7 @@ def main() -> int:
                     help="turn = the one that hides this cut from the other cuts' cameras best (after --yaw-from-body)")
     ap.add_argument("--pos-search", action="store_true", help="with --yaw-search: also shift on the floor, "
                     "within one body height of the assumed spot")
+    ap.add_argument("--yaw-deg", type=float, help="turn around up given from outside (instead of --yaw-search)")
     ap.add_argument("--masks", help="SHOT_PREFIX of the people masks (for --yaw-search)")
     ap.add_argument("--people", type=Path, required=True, help="people.json from multicut_people.py")
     a = ap.parse_args()
@@ -192,6 +193,11 @@ def main() -> int:
             search["position"] = {"bound_radius": round(r, 4), "points_in_front_at_assumed": int(in_front(Xb, cams, ww, hh)),
                                   "points_in_front_at_best": b[0], "shift_share_of_bound": round(b[1] / r, 3),
                                   "on_bound": bool(b[1] > 0.95 * r)}
+    if a.yaw_deg is not None:  # chosen from outside (a person or an LLM looking at the pictures): an assumption
+        y = np.radians(a.yaw_deg)
+        K_ = np.array([[0, -up_ref[2], up_ref[1]], [up_ref[2], 0, -up_ref[0]], [-up_ref[1], up_ref[0], 0]])
+        R = (np.eye(3) + np.sin(y) * K_ + (1 - np.cos(y)) * K_ @ K_) @ R
+        search = {"given_turn_deg": a.yaw_deg}
     t = p_ref - s * R @ p_mv
     for i, (c, _) in enumerate(fr):
         if c != a.move:

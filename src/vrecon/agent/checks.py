@@ -330,6 +330,33 @@ def hides_if_built(ev: dict, X: np.ndarray, people: dict | None, depths: list | 
     return (n, front_pt, views) if detail else n
 
 
+TRANSIENT_SHARE = 0.5  # share of a structure's points that other keyframes see through: then it is not a solid
+
+
+def seen_through(ev: dict, X: np.ndarray) -> float:
+    """Share of the points that, on some keyframe, lie clearly in front of the surface that keyframe observes at
+    their pixel (the camera sees past them): a solid there would be in front of the film, so they are a passing
+    artefact (depth at a moving person, blur), not structure. Any primitive covering them fails the video check."""
+    if not len(X):
+        return 0.0
+    near = near_depth(ev)
+    W, H = ev["size"]
+    step = int(ev["step"])
+    w, h, fs = W // step, H // step, float(ev["f"]) / step
+    thru = np.zeros(len(X), bool)
+    for j, f in enumerate(ev["kf"]):
+        c = (X - ev["cam_T"][int(f)]) @ ev["cam_R"][int(f)]
+        ok = np.where(c[:, 2] > 0.05)[0]
+        u = (fs * c[ok, 0] / c[ok, 2] + w / 2).astype(int)
+        v = (fs * c[ok, 1] / c[ok, 2] + h / 2).astype(int)
+        ins = (u >= 0) & (u < w) & (v >= 0) & (v < h)
+        ok, u, v, z = ok[ins], u[ins], v[ins], c[ok, 2][ins]
+        ob = near[j, v, u]
+        fin = np.isfinite(ob)
+        thru[ok[fin][z[fin] < ob[fin] - (TAU0 + TAU1 * ob[fin])]] = True
+    return float(thru.mean())
+
+
 def on_a_body(ev: dict, X: np.ndarray, depths: list) -> np.ndarray:
     """Observed points that are a person, not the set: on some keyframe the point falls on (or next to) a person the
     film shows, at that person's body depth. Depth at moving people and motion blur leaks into the static points;
@@ -453,13 +480,18 @@ def coverage(ev: dict, scene: dict, mesh_vox: set | None, people: dict | None = 
                     rest_box = (np.percentile(rest, 3, 0).round(2).tolist(), np.percentile(rest, 97, 0).round(2).tolist())
                 else:
                     must = False  # building any of it would hide a visible person: explaining it is allowed
+        thru = 0.0
+        if must and kind != "layer" and P_own is not None:
+            thru = seen_through(ev, P_own.astype(np.float64))
+            if thru > TRANSIENT_SHARE:
+                must = False  # other keyframes see past it: not a solid; explaining it is allowed
         iid = f"coverage:{st['class']}:{kind}:({c[0]:.0f},{c[1]:.0f},{c[2]:.0f})"
         info = {k: v for k, v in st.items() if k not in ("height_grid_2_5m",)}
         if kind == "layer":
             info["height_grid_2_5m"] = st["height_grid_2_5m"][:30]
         issues.append({"id": iid, "check": "coverage", **info, "center": [round(float(v), 2) for v in c],
                        "distance_from_camera_path_m": round(near, 1), "justifiable": not must,
-                       "person_px_hidden_if_built": hidden, "keyframes_hiding_a_person": views,
+                       "person_px_hidden_if_built": hidden, "seen_through_share": round(thru, 3), "keyframes_hiding_a_person": views,
                        "text": f"Observed {st['class']} {kind}"
                                + (f" recognised as {st['recognised']}" if st.get("recognised") else "")
                                + f" ({st['points']} points) around "
@@ -471,7 +503,9 @@ def coverage(ev: dict, scene: dict, mesh_vox: set | None, people: dict | None = 
                                   f"{rest_box[0]} to {rest_box[1]})." if rest_box is not None
                                   else f" Its own points stand in front of a person the film shows ({hidden} pixels on "
                                   f"{views} keyframes): building it would hide them, so it may be justified instead."
-                                  if hidden >= HIDES_IF_BUILT_PX else "")})
+                                  if hidden >= HIDES_IF_BUILT_PX else "")
+                               + (f" Other keyframes see past {thru:.0%} of its points: it is not a solid (a passing "
+                                  f"artefact), so it may be justified." if thru > TRANSIENT_SHARE else "")})
     return issues, summary
 
 
