@@ -18,6 +18,8 @@ Allocations at the same total cost (= every part coarse):
   uniform  every part coarse
   size     upgrade parts in order of how many pixels they cover (the "screen size" rule), downgrade the smallest
   greedy   start all box; repeatedly take the upgrade with the largest error drop per added cost on choose frames
+  greedy_contact  the same, on picture error + contact error (static pixels around the lower quarter of each person:
+           where feet and hands meet the set), the "action" axis of DESIGN_MULTICUT 3
 Writes result.json and sheet.jpg (film | observed | uniform | greedy, one held-out frame per cut).
 """
 from __future__ import annotations
@@ -132,7 +134,7 @@ def main() -> int:
     rng = np.random.default_rng(a.seed)
 
     # points with an object name (or "")
-    P_all, name_all, obs, valid = [], [], [], []
+    P_all, name_all, obs, valid, contact = [], [], [], [], []
     for i, (c, t) in enumerate(fr):
         st = static(fr, a.prefix, excl, i, w, h)
         P = z[f"pred_{i}_pts"][0].astype(np.float64)
@@ -156,6 +158,18 @@ def main() -> int:
         obs.append(cv2.resize(cc[..., 2].astype(np.float32), (w // RSTEP, h // RSTEP), interpolation=cv2.INTER_NEAREST))
         valid.append(cv2.resize(st.astype(np.uint8), (w // RSTEP, h // RSTEP), interpolation=cv2.INTER_NEAREST)
                      .astype(bool) & (obs[-1] > 0))
+        # contact pixels: the static surface right around the lower quarter of each person (feet, hands on things)
+        pm = np.load(f"{a.prefix}{c:02d}.masks.npz")["masks"]
+        pm = cv2.resize(pm[min(t, len(pm) - 1)].astype(np.uint16), (w // RSTEP, h // RSTEP),
+                        interpolation=cv2.INTER_NEAREST)
+        cm = np.zeros(pm.shape, bool)
+        for lab in [x for x in np.unique(pm) if x]:
+            mk = (pm == lab).astype(np.uint8)
+            ys = np.nonzero(mk)[0]
+            ring = (cv2.dilate(mk, np.ones((7, 7), np.uint8)) > 0) & (mk == 0)
+            ring[: int(ys.max() - 0.25 * (ys.max() - ys.min()))] = False
+            cm |= ring
+        contact.append(cm & valid[-1])
     P_all, name_all = np.concatenate(P_all), np.concatenate(name_all)
 
     parts = {}
@@ -220,18 +234,22 @@ def main() -> int:
         for L in LEVELS:
             D[(n, L)] = render(vers[n][L], cams, w, h)
         print("rendered", n, flush=True)
-    obs, valid = np.stack(obs), np.stack(valid)
+    obs, valid, contact = np.stack(obs), np.stack(valid), np.stack(contact)
     for n in names:  # how much of the picture each version puts clearly in front of what the film shows
         res_front = {L: round(float(np.mean((D[(n, L)] < 0.85 * obs) & valid)), 3) for L in LEVELS}
         print("front", n, res_front, flush=True)
     choose = np.arange(len(fr)) % 2 == 0
     judge = ~choose
 
-    def err(alloc, frames):
+    def err(alloc, frames, mask=None):
         d = np.min(np.stack([D[(n, alloc[n])] for n in names]), 0)[frames]
-        o, v = obs[frames], valid[frames]
+        o, v = obs[frames], (valid if mask is None else mask)[frames]
         bad = ~np.isfinite(d) | (np.abs(d - o) > 0.15 * o)
-        return float(np.mean([(bad[k] & v[k]).sum() / max(v[k].sum(), 1) for k in range(len(o))]))
+        ks = [k for k in range(len(o)) if v[k].sum() > 0]
+        return float(np.mean([(bad[k] & v[k]).sum() / v[k].sum() for k in ks])) if ks else 0.0
+
+    def err_both(alloc, frames):  # picture + contact (what people touch counts as much as the whole picture)
+        return err(alloc, frames) + err(alloc, frames, contact)
 
     budget = COST["coarse"] * len(names)
     uniform = {n: "coarse" for n in names}
@@ -246,31 +264,34 @@ def main() -> int:
             add = COST[L] - COST[size[n]]
             if spent + add <= budget:
                 size[n], spent = L, spent + add
-    greedy = {n: "box" for n in names}
-    spent = len(names)
-    cur = err(greedy, choose)
-    while True:
-        best = None
-        for n in names:
-            i = LEVELS.index(greedy[n])
-            for L in LEVELS[i + 1:]:
-                add = COST[L] - COST[greedy[n]]
-                if spent + add > budget:
-                    continue
-                e = err({**greedy, n: L}, choose)
-                g = (cur - e) / add
-                if best is None or g > best[0]:
-                    best = (g, n, L, e, add)
-        if best is None or best[0] <= 0:
-            break
-        _, n, L, cur, add = best
-        greedy[n], spent = L, spent + add
+    def run_greedy(f):
+        al = {n: "box" for n in names}
+        spent = len(names)
+        cur = f(al, choose)
+        while True:
+            best = None
+            for n in names:
+                for L in LEVELS[LEVELS.index(al[n]) + 1:]:
+                    add = COST[L] - COST[al[n]]
+                    if spent + add > budget:
+                        continue
+                    e = f({**al, n: L}, choose)
+                    if best is None or (cur - e) / add > best[0]:
+                        best = ((cur - e) / add, n, L, e, add)
+            if best is None or best[0] <= 0:
+                return al
+            _, n, L, cur, add = best
+            al[n], spent = L, spent + add
+
+    greedy = run_greedy(err)
+    greedy_contact = run_greedy(err_both)
     res = {"parts": {n: {"points": len(parts[n]), "pixels": cover[n]} for n in names}, "budget": budget}
     for tag, al in (("all_box", {n: "box" for n in names}), ("uniform", uniform), ("size", size),
-                    ("greedy", greedy), ("all_fine", {n: "fine" for n in names})):
+                    ("greedy", greedy), ("greedy_contact", greedy_contact), ("all_fine", {n: "fine" for n in names})):
         res[tag] = {"cost": sum(COST[v] for v in al.values()), "err_choose": round(err(al, choose), 4),
-                    "err_judge": round(err(al, judge), 4), "levels": al}
-        print(tag, res[tag]["cost"], res[tag]["err_judge"], flush=True)
+                    "err_judge": round(err(al, judge), 4), "contact_judge": round(err(al, judge, contact), 4),
+                    "levels": al}
+        print(tag, res[tag]["cost"], res[tag]["err_judge"], res[tag]["contact_judge"], flush=True)
     (out / "result.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
 
     # sheet: one held-out frame per cut
