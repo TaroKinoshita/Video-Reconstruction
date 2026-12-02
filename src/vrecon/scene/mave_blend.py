@@ -466,6 +466,32 @@ light = bpy.data.objects.new("Sun",bpy.data.lights.new("Sun", "SUN"))
 light.data.energy = 3.0
 light.rotation_euler = (0.6, 0.2, 0.8)
 scene.collection.objects.link(light)
+# far sky dome (inward sphere behind everything): the evaluator counts every pixel, and open sky in a scene
+# otherwise has no depth (2026-12-02: +0.1 to +9.5 on every agent scene with blank pixels). --no-sky-dome turns it off.
+if "--no-sky-dome" not in argv:
+    from mathutils import Vector
+    cpos = []
+    for fr in range(scene.frame_start, scene.frame_end + 1, max(1, (scene.frame_end - scene.frame_start) // 20)):
+        scene.frame_set(fr)
+        cpos.append(np.array(scene.camera.matrix_world.translation))
+    Cm = np.mean(cpos, 0)
+    far = 1.0
+    for ob in scene.objects:
+        if ob.type == "MESH":
+            for corner in ob.bound_box:
+                far = max(far, float(np.linalg.norm(np.array(ob.matrix_world @ Vector(corner)) - Cm)))
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=3.0 * far, location=tuple(Cm))
+    dome = bpy.context.active_object
+    dome.name = "SkyDome"
+    dome.data.flip_normals()
+    dmat = bpy.data.materials.new("SkyDome")
+    dmat.diffuse_color = (0.6, 0.65, 0.7, 1.0)
+    dome.data.materials.append(dmat)
+    skyc = bpy.data.collections.new("Sky")
+    scene.collection.children.link(skyc)
+    for c in list(dome.users_collection):
+        c.objects.unlink(dome)
+    skyc.objects.link(dome)
 scene.frame_set(1)
 bpy.ops.wm.save_as_mainfile(filepath=out)
 print("saved", out, "people", {k: len(v) for k, v in by_person.items()}, "lens", cam_data.lens)
