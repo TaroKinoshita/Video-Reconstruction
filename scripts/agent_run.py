@@ -49,7 +49,8 @@ justify -> submit. Rules:
   not sink into primitives, heights should be plausible (human check); nothing floating, duplicated or buried, and
   the camera never inside a primitive (completeness check). Look at orbit / top views once for the whole structure.
 - Issues marked "justifiable": false cannot be explained away: build or fix them (structures in the action area,
-  a person's height, floating / duplicated / buried primitives, the camera inside a primitive).
+  a person's height, floating / duplicated / buried primitives, the camera inside a primitive, a primitive in front
+  of the observed surface on more than half of its pixels).
 - Justify only what is truly right as it is (a jump, a sitting pose, depth noise on far foliage), with the reason.
 - Prefer few, larger primitives for large surfaces; name them by what they are.
 - Time: aim to submit by {target} minutes; the hard limit is {limit} minutes, after which the last saved scene

@@ -67,7 +67,10 @@ def test_empty_start_build_ground_and_scale(tmp_path):
     k = s.set_human_scale("obs_0", "support", primitive="Ground")["k"]
     assert abs(k - 1.0) < 0.05
     assert s.submit()["accepted"] is False
-    s.justify("video:Wall", "test")
+    # in front of the observed surface on most of its pixels: cannot be explained away (PHI_HARD), only fixed
+    assert "error" in s.justify("video:Wall", "test")
+    assert s.submit()["accepted"] is False
+    s.edit([{"op": "remove", "names": ["Wall"]}])
     assert s.submit()["accepted"] is True
 
 

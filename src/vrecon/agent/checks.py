@@ -20,6 +20,9 @@ from vrecon.agent.evidence import CLASSES
 TAU0, TAU1 = 0.1, 0.05
 NEAR_WIN = 3  # observed depth taken as the nearest within this window: 4RC smooths thin structures into what is behind
 PHI_FLAG, PHI_MIN_PX = 0.15, 20
+# a primitive in front of what the film shows on more than this share of its pixels is in the wrong place: it has to
+# be moved, shrunk or removed, not explained (exp3: runs justified walls at 67 % and stayed at the no-agent score)
+PHI_HARD = 0.5
 HEIGHT_OK = (1.45, 2.05)
 FOOT_UP, FOOT_DOWN, FOOT_MIN_FRAMES = 0.15, -0.12, 4
 INSIDE_JUSTIFIABLE = 0.15  # a body more than this far inside a primitive is a scene error, not a pose
@@ -195,6 +198,7 @@ def video_consistency(ev: dict, scene: dict) -> list[dict]:
         one_view = worst_share[0] > 0.5  # a strong violation in one view is not diluted by the others
         if over and ((viol >= PHI_MIN_PX and viol / over > PHI_FLAG) or one_view):
             issues.append({"id": f"video:{p['name']}", "check": "video", "primitive": p["name"],
+                           "justifiable": viol / over <= PHI_HARD,
                            "phi": round(viol / over, 3), "phi_raw_depth": round(viol_raw / over, 3),
                            "worst_view_share": round(worst_share[0], 3), "pixels_in_front": viol,
                            "pixels_overlapping": over,
