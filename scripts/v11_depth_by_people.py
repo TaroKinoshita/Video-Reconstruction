@@ -1,0 +1,103 @@
+"""People as the ruler for the background depth of one shot.
+
+  python scripts/v11_depth_by_people.py PREP.npz PEOPLE.npz OUT_PREP.npz [--report OUT.json]
+
+The bodies have a size in metres (body model, one size per person), so their distance from the camera is fixed by
+their size in the picture. Where a person's feet are seen, the background right below the feet is the floor they
+stand on: its depth should equal the feet's depth. For every sample with the feet in frame, the pair
+(floor depth, feet depth) is collected; a curve  feet = a * floor^b  is fitted (log-log, robust: median of slopes
+over pairs, then median offset). The background vertices are moved along the rays from the shot's mean camera centre
+so that their distance d becomes a * d^b (relative to the median camera-to-floor distance, so near the camera
+nothing moves much). Needs at least MIN_PAIRS pairs, else the prep is copied unchanged and the report says so.
+Writes OUT_PREP.npz (same layout, bg_v replaced) and a report with the fit and the pairs.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from v11_people_unhide import DOWN, zbuf  # noqa: E402
+
+MIN_PAIRS = 8
+FEET_SHARE = 3  # lowest percent of a body's image points taken as its feet
+
+
+def pairs(d, people, f, W, H):
+    bg = d["bg_v"].astype(np.float64)
+    out = []
+    cache = {}
+    for key in [k for k in people.files if k.startswith("obs_") and k.endswith("_v")]:
+        lab = key[:-2]
+        ts = people[f"{lab}_t"].astype(int)
+        V = people[key]
+        for s, t in enumerate(ts):
+            R, T = d["cam_R"][t].astype(np.float64), d["cam_T"][t].astype(np.float64)
+            c = (V[s].astype(np.float64) - T) @ R
+            if (c[:, 2] <= 0.05).any():
+                continue
+            u = f * c[:, 0] / c[:, 2] + W / 2
+            v = f * c[:, 1] / c[:, 2] + H / 2
+            sel = v >= np.percentile(v, 100 - FEET_SHARE)
+            vf = float(v[sel].max())
+            if vf >= H - 2 * DOWN or vf < 0:  # feet cut by the frame: no floor below them
+                continue
+            if t not in cache:
+                cache[t] = zbuf(bg, R, T, f, W, H)
+            zb = cache[t]
+            ui, vi = int(np.median(u[sel]) / DOWN), int(vf / DOWN) + 1
+            win = zb[vi:vi + 3, max(0, ui - 2):ui + 3]
+            win = win[np.isfinite(win)]
+            if len(win):
+                out.append((lab, int(t), float(np.median(win)), float(np.median(c[sel, 2]))))
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("prep")
+    ap.add_argument("people")
+    ap.add_argument("out")
+    ap.add_argument("--report")
+    a = ap.parse_args()
+    d = np.load(a.prep, allow_pickle=True)
+    info = json.loads(str(d["info"]))
+    W, H = info["size"]
+    f = info["f_img"]
+    pp = pairs(d, np.load(a.people), f, W, H)
+    out = {k: d[k] for k in d.files}
+    rep = {"pairs": len(pp)}
+    if len(pp) >= MIN_PAIRS:
+        x = np.log([p[2] for p in pp])
+        y = np.log([p[3] for p in pp])
+        i, j = np.triu_indices(len(x), 1)
+        ok = np.abs(x[i] - x[j]) > 0.05
+        b = float(np.median((y[i] - y[j])[ok] / (x[i] - x[j])[ok])) if ok.any() else 1.0
+        b = float(np.clip(b, 0.5, 2.0))
+        la = float(np.median(y - b * x))
+        C = d["cam_T"].astype(np.float64).mean(0)
+        X = d["bg_v"].astype(np.float64)
+        r = np.linalg.norm(X - C, axis=1)
+        r_new = np.exp(la) * np.maximum(r, 1e-6) ** b
+        out["bg_v"] = (C + (X - C) * (r_new / np.maximum(r, 1e-9))[:, None]).astype(d["bg_v"].dtype)
+        res = np.exp(y) / (np.exp(la) * np.exp(x) ** b)
+        rep.update({"a": round(float(np.exp(la)), 4), "b": round(b, 4),
+                    "ratio_feet_over_floor_median_before": round(float(np.median(np.exp(y - x))), 3),
+                    "ratio_after_fit_median": round(float(np.median(res)), 3),
+                    "ratio_after_fit_iqr": [round(float(q), 3) for q in np.percentile(res, [25, 75])]})
+    else:
+        rep["note"] = f"fewer than {MIN_PAIRS} pairs with the feet in frame: background unchanged"
+    rep["pair_list"] = [{"person": p[0], "frame": p[1], "floor": round(p[2], 3), "feet": round(p[3], 3)} for p in pp]
+    np.savez_compressed(a.out, **out)
+    if a.report:
+        Path(a.report).write_text(json.dumps(rep, indent=1), encoding="utf-8")
+    print(json.dumps({k: v for k, v in rep.items() if k != "pair_list"}, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
