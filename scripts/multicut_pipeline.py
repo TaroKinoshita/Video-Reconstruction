@@ -118,12 +118,18 @@ def main() -> int:
                 and "scale_k" in ppl["cuts"].get(str(ref), {})):
             unplaced.append({"cut": c, "why": "no GVHMR body for this cut or the reference"})
             continue
+        # the person the moved cut is placed by must be the same person in the anchor cut (appearance check)
+        from multicut_identity import choose_anchor
+        anchor, idrep = choose_anchor(prefix, gv, c, [g for g in main_g if has_g[g]])
+        if anchor is None:
+            unplaced.append({"cut": c, "why": "identity: " + idrep.get("why", ""), "identity": idrep})
+            continue
         nxt = out / f"placed_{c}"
         if not (nxt / "place.json").exists():
-            run([PY, ROOT / "scripts/multicut_place.py", cur, gv, nxt, "--ref", ref, "--move", c, "--people",
+            run([PY, ROOT / "scripts/multicut_place.py", cur, gv, nxt, "--ref", anchor, "--move", c, "--people",
                  out / "people" / "people.json", "--yaw-search", "--pos-search", "--masks", prefix],
                 out / f"place_{c}.log")
-        placed.append({"cut": c, **{k: v for k, v in json.loads((nxt / "place.json").read_text(encoding="utf-8")).items()
+        placed.append({"cut": c, "anchor": anchor, "identity": idrep, **{k: v for k, v in json.loads((nxt / "place.json").read_text(encoding="utf-8")).items()
                                     if k in ("measured", "assumed")}})
         cur = nxt
     rep.update({"placed": placed, "not_placed": unplaced, "final_run": str(cur)})

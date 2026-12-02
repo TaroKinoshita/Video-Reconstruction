@@ -56,6 +56,41 @@ def cut_people(prefix, gprefix, c):
     return tracked, hs
 
 
+SAME_PERSON = 0.35  # DINOv2 cosine: same person across cuts 0.43-0.71, different people 0.16-0.28 (scenes A, B)
+
+
+def tracked_label(prefix, gprefix, c):
+    """Mask label holding most of GVHMR's projected joints (the person GVHMR followed), or None."""
+    return cut_people(prefix, gprefix, c)[0]
+
+
+def choose_anchor(prefix, gprefix, moved, candidates):
+    """Which candidate cut shows the same person GVHMR follows in `moved`? Uses appearance embeddings
+    ({prefix}NN.emb.npz from gpu/identity/embed_people.py). The anchor's tracked person must be the best match
+    over every person label of every candidate cut and at least SAME_PERSON similar. Returns (cut or None, report)."""
+    try:
+        em = {c: np.load(f"{prefix}{c:02d}.emb.npz") for c in [moved, *candidates]}
+    except FileNotFoundError as e:
+        return None, {"why": f"no appearance embedding ({e.filename})"}
+    tm = tracked_label(prefix, gprefix, moved)
+    lm = list(em[moved]["labels"])
+    if tm not in lm:
+        return None, {"why": "tracked person of the moved cut has no embedding"}
+    q = em[moved]["emb"][lm.index(tm)]
+    sims = {f"{c}.{int(l)}": float(e @ q) for c in candidates for l, e in zip(em[c]["labels"], em[c]["emb"])}
+    best = max(sims, key=sims.get)
+    rep = {"moved_tracked": int(tm), "best_match": best, "similarity": round(sims[best], 3),
+           "all": {k: round(v, 3) for k, v in sorted(sims.items(), key=lambda kv: -kv[1])[:6]}}
+    bc, bl = (int(x) for x in best.split("."))
+    if sims[best] < SAME_PERSON:
+        rep["why"] = "no candidate shows a person similar enough"
+        return None, rep
+    if tracked_label(prefix, gprefix, bc) != bl:
+        rep["why"] = "the best match is not the person GVHMR follows in that cut"
+        return None, rep
+    return bc, rep
+
+
 def main() -> int:
     prefix, gprefix, a, b = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
     ta, ha = cut_people(prefix, gprefix, a)
