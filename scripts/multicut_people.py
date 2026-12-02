@@ -42,6 +42,9 @@ def main() -> int:
     cuts = sorted({c for c, _ in fr})
     res, ups, kk = {}, {}, {}
     for c in cuts:
+        if not Path(f"{gprefix}{c:02d}/gvhmr_skeleton.npz").exists():
+            res[str(c)] = {"gvhmr": "missing"}
+            continue
         masks = np.load(f"{prefix}{c:02d}.masks.npz")["masks"]
         g = np.load(f"{gprefix}{c:02d}/gvhmr_skeleton.npz", allow_pickle=True)
         gs = (w / float(g["width"]), h / float(g["height"]))
