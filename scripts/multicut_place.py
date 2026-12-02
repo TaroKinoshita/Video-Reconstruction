@@ -216,7 +216,9 @@ def main() -> int:
                         "total_turn_deg": round(float(np.degrees(np.arccos(np.clip((np.trace(R) - 1) / 2, -1, 1)))), 2)},
            "assumed": {"position": "person's mean pelvis = same person's mean pelvis in the reference cut",
                        "turn_around_up": (f"person faces the same way in both cuts: {np.degrees(yaw):.1f} deg"
-                                          if a.yaw_from_body else "kept from 4RC (not measured)")},
+                                          if a.yaw_from_body else f"given: {a.yaw_deg} deg" if a.yaw_deg is not None
+                                          else "searched: fewest points in front of the other cameras' surfaces"
+                                          if a.yaw_search else "kept from 4RC (not measured)")},
            "translation": np.round(t, 4).tolist(), "yaw_search": search}
     (a.out / "place.json").write_text(json.dumps(rep, indent=1), encoding="utf-8")
     print(json.dumps(rep, indent=1))
