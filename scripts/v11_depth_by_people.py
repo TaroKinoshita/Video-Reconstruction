@@ -63,6 +63,8 @@ def main() -> int:
     ap.add_argument("people")
     ap.add_argument("out")
     ap.add_argument("--report")
+    ap.add_argument("--scale-only", action="store_true", help="b = 1: one scale factor (the 50-shot check found the "
+                    "free power law unstable: most fits ended at the 0.5 / 2.0 limits and the mean score dropped)")
     a = ap.parse_args()
     d = np.load(a.prep, allow_pickle=True)
     info = json.loads(str(d["info"]))
@@ -77,7 +79,7 @@ def main() -> int:
         i, j = np.triu_indices(len(x), 1)
         ok = np.abs(x[i] - x[j]) > 0.05
         b = float(np.median((y[i] - y[j])[ok] / (x[i] - x[j])[ok])) if ok.any() else 1.0
-        b = float(np.clip(b, 0.5, 2.0))
+        b = 1.0 if a.scale_only else float(np.clip(b, 0.5, 2.0))
         la = float(np.median(y - b * x))
         C = d["cam_T"].astype(np.float64).mean(0)
         X = d["bg_v"].astype(np.float64)
