@@ -6,6 +6,7 @@ Scene = static points of every frame of a joint 4RC run (people and EXCLUDE left
   objects  SAM 3 labels ({prefix}NN.objects.npz), one part per name across cuts (door, railing, gun, ...)
   planes   dominant planes of the rest (RANSAC, scripts/s4_fill_test.py)
   chunks   what is left, k-means into 8 pieces
+Points (and cells, by their centre) the film sees through in 2+ choose frames are dropped (free-space carving).
 Each part has three versions, as point sets (the renderer z-buffers points):
   box     oriented bounding box (PCA axes, 2-98 % extent), cost 1
   coarse  occupied cells in the part's own axes at 1/6 of its longest side, never thicker than the part, cost 4
@@ -174,9 +175,42 @@ def main() -> int:
     for j in range(8):
         if (lab == j).sum() > 300:
             parts[f"chunk{j}"] = rest[lab == j]
+    # free-space carving (choose frames only, so the judge frames stay unseen): a point the film sees through
+    # (clearly in front of the observed surface) in 2+ frames is noise (smoke, a floating 4RC point)
+    O, V = np.stack(obs), np.stack(valid)
+    cams0 = [cam(z, i) for i in range(len(fr))]
+    cfr = [i for i in range(len(fr)) if i % 2 == 0]
+
+    def seen_through(P):
+        through = np.zeros(len(P), int)
+        for i in cfr:
+            w2c, K = cams0[i]
+            cc = P @ w2c[:3, :3].T + w2c[:3, 3]
+            with np.errstate(all="ignore"):
+                u = np.floor((K[0, 0] * cc[:, 0] / cc[:, 2] + K[0, 2]) / RSTEP).astype(int)
+                v = np.floor((K[1, 1] * cc[:, 1] / cc[:, 2] + K[1, 2]) / RSTEP).astype(int)
+            ok = (cc[:, 2] > 0.05) & (u >= 0) & (u < O.shape[2]) & (v >= 0) & (v < O.shape[1])
+            k = np.flatnonzero(ok)
+            seen = V[i][v[k], u[k]]
+            through[k[seen & (cc[k, 2] < 0.85 * O[i][v[k], u[k]])]] += 1
+        return through >= 2
+
+    for n in list(parts):
+        P = parts[n]
+        parts[n] = P[~seen_through(P)]
+        print("carve", n, len(P), "->", len(parts[n]), flush=True)
+        if len(parts[n]) < 300:
+            del parts[n]
     names = list(parts)
     vers = {n: {"box": box_of(parts[n]), "coarse": voxels_of(parts[n], 6), "fine": voxels_of(parts[n], 24)}
             for n in names}
+    for n in names:  # the same carving for the cells: a cell the film sees through is not part of the version
+        for L in ("coarse", "fine"):
+            vv = vers[n][L]
+            X = vv["centers"] @ vv["R"] + vv["c"]
+            keep = ~seen_through(X)
+            if keep.sum() >= 1:
+                vv["centers"] = vv["centers"][keep]
     print("parts", {n: len(parts[n]) for n in names}, flush=True)
 
     # per frame, per part, per level depth maps (z-buffer = min over parts)
@@ -187,6 +221,9 @@ def main() -> int:
             D[(n, L)] = render(vers[n][L], cams, w, h)
         print("rendered", n, flush=True)
     obs, valid = np.stack(obs), np.stack(valid)
+    for n in names:  # how much of the picture each version puts clearly in front of what the film shows
+        res_front = {L: round(float(np.mean((D[(n, L)] < 0.85 * obs) & valid)), 3) for L in LEVELS}
+        print("front", n, res_front, flush=True)
     choose = np.arange(len(fr)) % 2 == 0
     judge = ~choose
 
