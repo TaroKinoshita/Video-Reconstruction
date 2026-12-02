@@ -53,7 +53,11 @@ def pairs(d, people, f, W, H):
             win = zb[vi:vi + 3, max(0, ui - 2):ui + 3]
             win = win[np.isfinite(win)]
             if len(win):
-                out.append((lab, int(t), float(np.median(win)), float(np.median(c[sel, 2]))))
+                zf = float(np.median(win))
+                ray = np.array([(np.median(u[sel]) - W / 2) / f, (vf + DOWN - H / 2) / f, 1.0])
+                Bw = T + R @ (ray * zf)  # background point below the feet
+                Fw = V[s][sel].astype(np.float64).mean(0)  # the feet
+                out.append((lab, int(t), zf, float(np.median(c[sel, 2])), Bw, Fw))
     return out
 
 
@@ -63,6 +67,8 @@ def main() -> int:
     ap.add_argument("people")
     ap.add_argument("out")
     ap.add_argument("--report")
+    ap.add_argument("--local", type=float, default=0.0, help="instead of one curve: move the background only near "
+                    "where people stand, by the feet-minus-floor offsets, Gaussian falloff of this radius (metres)")
     ap.add_argument("--scale-only", action="store_true", help="b = 1: one scale factor (the 50-shot check found the "
                     "free power law unstable: most fits ended at the 0.5 / 2.0 limits and the mean score dropped)")
     a = ap.parse_args()
@@ -73,7 +79,23 @@ def main() -> int:
     pp = pairs(d, np.load(a.people), f, W, H)
     out = {k: d[k] for k in d.files}
     rep = {"pairs": len(pp)}
-    if len(pp) >= MIN_PAIRS:
+    if a.local > 0 and len(pp) >= MIN_PAIRS:
+        B = np.array([p[4] for p in pp])
+        D = np.array([p[5] - p[4] for p in pp])
+        X = d["bg_v"].astype(np.float64)
+        num = np.zeros_like(X)
+        den = np.zeros(len(X))
+        for b, dv in zip(B, D):
+            wgt = np.exp(-0.5 * (np.linalg.norm(X - b, axis=1) / a.local) ** 2)
+            num += wgt[:, None] * dv
+            den += wgt
+        # full offset at a contact, fading with distance (the weight sum caps at 1 so many contacts do not add up)
+        X = X + num / np.maximum(den, 1e-9)[:, None] * np.minimum(den, 1.0)[:, None]
+        out["bg_v"] = X.astype(d["bg_v"].dtype)
+        rep.update({"mode": "local", "radius_m": a.local,
+                    "offset_median_m": round(float(np.median(np.linalg.norm(D, axis=1))), 3),
+                    "moved_vertices_share": round(float((np.minimum(den, 1) > 0.1).mean()), 3)})
+    elif len(pp) >= MIN_PAIRS:
         x = np.log([p[2] for p in pp])
         y = np.log([p[3] for p in pp])
         i, j = np.triu_indices(len(x), 1)
