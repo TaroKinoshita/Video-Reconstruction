@@ -128,8 +128,11 @@ def main() -> int:
         cur = nxt
     rep.update({"placed": placed, "not_placed": unplaced, "final_run": str(cur)})
     # 7 scene
+    skip = ",".join(str(u["cut"]) for u in unplaced)
+    rep["left_out_of_scene"] = [u["cut"] for u in unplaced]
     if not (out / "scene" / "multicut.blend").exists():
-        run([PY, ROOT / "scripts/multicut_scene.py", cur, prefix, out / "scene", *ex, "--fuse"], out / "scene.log")
+        run([PY, ROOT / "scripts/multicut_scene.py", cur, prefix, out / "scene", *ex, "--fuse",
+             *(["--skip", skip] if skip else [])], out / "scene.log")
     (out / "pipeline.json").write_text(json.dumps(rep, indent=1), encoding="utf-8")
     print(json.dumps(rep, indent=1))
     return 0

@@ -74,12 +74,18 @@ def main() -> int:
     excl = None
     fuse = "--fuse" in sys.argv
     allf = "--all-frames" in sys.argv or fuse
-    args = [x for x in sys.argv[1:] if x not in ("--all-frames", "--fuse")]
+    skip = set()
+    argv = sys.argv[1:]
+    if "--skip" in argv:  # cuts that were not placed: left out of the scene (their place is unknown)
+        k = argv.index("--skip")
+        skip = {int(c) for c in argv[k + 1].split(",") if c}
+        argv = argv[:k] + argv[k + 2:]
+    args = [x for x in argv if x not in ("--all-frames", "--fuse")]
     if len(args) > 3:
         e = np.load(args[3])
         ids = json.loads(str(e["id_map"]))
         excl = np.isin(e["masks"], [int(k) for k, v in ids.items() if not str(v).startswith("obs_")])
-    cuts = sorted({c for c, _ in fr})
+    cuts = sorted({c for c, _ in fr} - skip)
     data = {"size": np.array([w, h])}
     films = {}
     step = 4 if allf else 2

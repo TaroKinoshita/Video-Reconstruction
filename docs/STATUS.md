@@ -108,5 +108,5 @@ asks; the user approves downloads and anything sent to outside services.
 
 ## Paused 2026-12-01 (rest50, S3)
 - rest50 done 2026-12-02 09:49: all 50 MAVEBench shots have a no-agent scene; score 78.1 (PLAN_v1_1.md 12.13, work/all50_table.md).
-- S3 next: background depth corrected by people (people as the ruler, R054 and the cut-0 floor both point there); cut 0 placement stays assumed+searched (DESIGN_MULTICUT.md 5.9-5.11). Scene now has fused cut meshes and per-frame people.
+- S3: one command `scripts/multicut_pipeline.py` (DESIGN_MULTICUT.md 6); scenes A and B. Next: GVHMR for cuts without a body (B cut 3) so they can be placed; per-place background fixes.
 - exp3 (12.10 rules, 20 runs) done: 16/20 submitted, system 81.2 vs no-agent 80.6 on the 10 shots (PLAN_v1_1.md 12.12).
