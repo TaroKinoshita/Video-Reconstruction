@@ -99,9 +99,37 @@ def vertex_normals(V, F):
     return unit(N)
 
 
-def jacket(Vs, F, lab, off=0.025):
-    """Torso, hips and arms as a second layer, pushed out along the normals. Returns (verts per frame, faces)."""
+def loosen(Vs, F, lab, off=0.018, rounds=14):
+    """Cloth does not follow the body's every hollow: smooth the dressed part of the body and let it stand off a little.
+    The edge to hands, feet and head stays where it is. Vs [T,N,3] -> same shape."""
+    dressed = ~np.isin(lab, ["head", "lhand", "rhand", "lfoot", "rfoot"])
+    e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]])
+    e = e[dressed[e].all(1)]
+    n = np.bincount(e.ravel(), minlength=len(lab)).astype(float)
+    soft = dressed.astype(float)  # fades out towards the bare parts
+    for _ in range(6):
+        s = np.zeros(len(lab))
+        for a, b in (F[:, [0, 1]].T, F[:, [1, 2]].T, F[:, [2, 0]].T):
+            np.add.at(s, a, soft[b])
+        soft = np.where(dressed, np.minimum(soft, s / np.maximum(np.bincount(F.ravel(), minlength=len(lab)), 1)), 0)
+    out = []
+    for V in Vs:
+        X = V.copy()
+        for _ in range(rounds):
+            A = np.stack([np.bincount(e[:, 0], X[e[:, 1], k], len(lab)) + np.bincount(e[:, 1], X[e[:, 0], k], len(lab)) for k in range(3)], 1)
+            X = np.where((n > 0)[:, None], A / np.maximum(n, 1)[:, None], X)
+        X = X + off * vertex_normals(X, F)
+        out.append(V + soft[:, None] * (X - V))
+    return np.stack(out)
+
+
+def jacket(Vs, F, lab, suit=None, off=0.025):
+    """Torso, hips and arms as a second layer, pushed out along the normals. Returns (verts per frame, faces).
+    suit: suit_coords of the body, to leave the shirt's V open at the front."""
     on = np.isin(lab, ["torso", "larm", "rarm", "lfore", "rfore"])
+    if suit is not None:  # a suit jacket covers the hips
+        on |= (lab == "hips") | (np.isin(lab, ["lthigh", "rthigh"]) & (suit[:, 1] > -0.12))
+        on &= ~((suit[:, 2] > 0.5) & (suit[:, 1] > 0.3) & (suit[:, 0] < 0.15 * (suit[:, 1] - 0.32) + 0.01))
     f = F[on[F].all(1)]
     ids = np.unique(f)
     new = -np.ones(len(lab), int)

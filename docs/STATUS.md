@@ -1,4 +1,12 @@
-# Status (2026-12-01): MAVE reproduction, experiment 2 done
+# Status (2026-12-04): measured cameras and people, set written by the LLM
+
+- Current approach and results: `docs/PLAN_v1_1.md` 12.25. Scenes: `evaluation/recipes/matrix_A` (rooftop, 6 of 8 cuts)
+  and `matrix_B` (subway, all 11 parts) -> `runs/movie/stageA|stageB/scene.blend`; rebuild with `go.sh prep` there.
+- Film vs render: `runs/look/matrix_film_opus_ours.mp4`, `runs/look/subway_film_ours.mp4`.
+- Next: V2V camera test (prepared, paid GPU, waits for the user's OK). Then a film scene not used for development.
+- Review by GPT asked for on 2026-12-03: `docs/REVIEW_GPT_2026-12-03.md`.
+
+## Before 2026-12-03: MAVE reproduction
 
 ## Now (2026-11-30)
 

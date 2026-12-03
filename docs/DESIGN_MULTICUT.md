@@ -338,3 +338,7 @@ GVHMR の体（関節）を 4RC の同じ画素の奥行きと比べ、カット
 ### 10.4 置き直しをパイプラインに入れた／カット 2（2026-12-03）
 - `multicut_pipeline.py` の手順 6b：つながった・置いたカットを丸ごと置き直す（確かめコマで上がるときだけ）。B（`runs/movie/s3/B_v2`）：カット 0 0.36→0.46、寄りのカット 3 0.05→0.19、カット 2 はそのまま。絵（`B_v2/scene/sheet_cut3.jpg`）では他のカットの柱が少し多く入る程度。
 - カット 2 にコマを増やす：4RC は 1 回 30 枚まで（それ以上は黙って間引き、次の手順が落ちた。パイプラインは 30 超を最初に止めるようにした）。カット 3 を外して 0〜2 だけにしても、カット 2 は 10→11 枚、一致は上下まちまち（`B_012`）。カット 2 が合わないのはコマ数ではなく、静的な面が少ない画のため。ここで止める。
+
+## 2026-12-04: scene B was cut wrongly
+
+All results above for scene B used 4 cuts; the clip has 10 (dark cuts were missed). Measured again with the right cuts: PLAN_v1_1.md 12.25.

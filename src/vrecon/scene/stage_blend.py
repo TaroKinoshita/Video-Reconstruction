@@ -135,6 +135,15 @@ class Help:
                     setattr(ob, attr, c not in cuts)
                     ob.keyframe_insert(attr, frame=a)
 
+    def wild(self, ob_or_col, cut, first, last):
+        """A wild wall: taken away for frames first..last of a cut, while the camera is behind it."""
+        a, n = slots[cut]
+        for ob in (ob_or_col.objects if hasattr(ob_or_col, "objects") else [ob_or_col]):
+            for attr in ("hide_render", "hide_viewport"):
+                for f, v in ((1, False), (a + first, True), (a + last + 1, False)):
+                    setattr(ob, attr, v)
+                    ob.keyframe_insert(attr, frame=f)
+
 
 def animated(name, V, F, ts, a, n, col, rgb=None, colour=None, rough=0.7):
     me = bpy.data.meshes.new(name)

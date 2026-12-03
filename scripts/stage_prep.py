@@ -4,6 +4,7 @@
 
 SHOTS.npz   (scripts/stage_shots.py) per-cut cameras (Blender axes, metres, floor at z = 0): s{c}_cam [N,4,4], s{c}_pts, s{c}_col, info.shots
 PLACE.json  {"cuts": {"0": {"yaw_deg": .., "xy": [..], "why": "..", "people": {"obs_0": "neo"},
+            "scale": 1.1 (by shared columns), "continues": 6,
             "airborne": true, "touching": true, "slow": 4}}, "people": {...}}: where each cut's own world sits in the
             common one (turn about z, then shift). Measured or assumed, "why" says which.
 BODY_DIR_PREFIX + "00" ...: gpu/body/run_sam3dbody.py output (OpenGL camera axes).
@@ -93,7 +94,7 @@ def body(folder: str, label: str, C, lens35: float, aspect: float, p: dict):
         k = np.interp(ts, np.array(ts)[ok], np.clip(k[ok], 0.8 * med, 1.25 * med))
         k = np.array([np.median(k[max(0, i - 3):i + 4]) for i in range(len(k))])
     else:
-        k = np.ones(len(ts))
+        k = np.full(len(ts), p.get("scale", 1.0))
     return ts, k, Vs, Ks
 
 
@@ -145,10 +146,19 @@ def main() -> int:
     data, meta = {}, {"cuts": {}, "people": pl["people"], "size": size, "fps": fps}
     for key, p in pl["cuts"].items():
         c = int(key)
-        P = place(p)
-        C = P @ shots[f"s{c}_cam"]
+        s = p.get("scale", 1.0)
+        C0 = shots[f"s{c}_cam"].copy()
+        C0[:, :3, 3] *= s
+        if "continues" in p:  # the same take goes on: first camera = the other cut's last one, level and turned only
+            E = data[f"cam_{p['continues']}"][-1]
+            a, b = -E[:2, 2], -C0[0, :2, 2]
+            P = place({"yaw_deg": np.degrees(np.arctan2(a[1], a[0]) - np.arctan2(b[1], b[0]))})
+            P[:2, 3] = (E[:3, 3] - P[:3, :3] @ C0[0, :3, 3])[:2]  # the height stays with this cut's own floor
+        else:
+            P = place(p)
+        C = P @ C0
         data[f"cam_{c}"] = C
-        data[f"pts_{c}"] = (shots[f"s{c}_pts"] @ P[:3, :3].T + P[:3, 3]).astype(np.float32)
+        data[f"pts_{c}"] = (s * shots[f"s{c}_pts"] @ P[:3, :3].T + P[:3, 3]).astype(np.float32)
         data[f"col_{c}"] = shots[f"s{c}_col"]
         who = p.get("people") or {"obs_0": p.get("person", f"person_{c}")}  # mask label -> person
         meta["cuts"][key] = {"frames": len(C), "lens_35mm": info[c]["lens_35mm"], "why": p.get("why", ""),
@@ -181,11 +191,15 @@ def main() -> int:
     lab = garment.part_labels(hold[best[0]][0][best[1]], hold[best[0]][1][best[1]])  # same topology in every cut
     for c, (V, K, F, w, ts) in hold.items():
         data[f"body_{c}_col"] = garment.colours(V[0], K[0], lab, w)
+        data[f"body_{c}_v"] = garment.loosen(V, F, lab).astype(np.float32)
+        V = data[f"body_{c}_v"].astype(np.float64)
         if w.get("shirt"):
-            data[f"suit_{c}"] = garment.suit_coords(V[0], K[0], lab)
+            data[f"suit_{c}"] = garment.suit_coords(hold[c][0][0], K[0], lab)
+        if not (w.get("coat") or w.get("jacket")):
+            continue
+        data[f"jacket_{c}_v"], data[f"jacket_{c}_f"] = garment.jacket(V, F, lab, data.get(f"suit_{c}"))
         if not w.get("coat"):
             continue
-        data[f"jacket_{c}_v"], data[f"jacket_{c}_f"] = garment.jacket(V, F, lab)
         G, GF = garment.skirt(V, K, w["coat"])
         data[f"skirt_{c}_v"], data[f"skirt_{c}_f"] = cloth(V, F, G, GF, ts, 56, pl["cuts"][c.split("p")[0]].get("slow", 1.0)), GF
     for key, e in pl.get("closeups", {}).items():  # a close-up of a pose another cut shows: camera in front of the hand

@@ -4,7 +4,8 @@
 
 Reads DIR/shots_TAG.json, TAG_shotNN.mp4, TAG_shotNN.masks.npz, rc_TAGNN/4rc.npz; BODY_DIR_PREFIX + "00" ... (may be missing).
   up     the floor: the best plane below the camera whose normal is within 30 degrees of the camera's own up
-         (no such plane with 5 % of the points: the camera's up, floor 1.5 m below; info says "floor": null)
+         (no such plane with 10 % of the points: the first camera's up, floor under the first body's ankles, or 1.5 m
+         below the camera without a body; info says "floor": null)
   scale  metres per 4RC unit: body depth / 4RC depth on that person's mask, median over frames
 Writes the format scripts/stage_prep.py reads. Prints per cut the walls' direction (yaw, mod 90), to place cuts by.
 """
@@ -109,9 +110,15 @@ def main() -> int:
         up /= np.linalg.norm(up)
         eye = c2w[0, :3, 3]
         nrm, lev, share = floor_plane(P, up, eye)
-        found = lev is not None and share > 0.05
+        found = lev is not None and share > 0.1
         if not found:
-            nrm, lev = up, float(eye @ up) - 1.5
+            up = -c2w[0, :3, 1]  # the camera may tilt away later
+            first = sorted(Path(f"{bodies}{k:02d}").glob("f*.json"))[:1]
+            drop = 1.5
+            if first:
+                K = np.array(json.loads(first[0].read_text("utf-8"))["metadata"]["people"][0]["keypoints_3d"])
+                drop = 0.08 + float(max(K[13, 1], K[14, 1]))  # OpenCV camera axes: y down
+            nrm, lev = up, float(eye @ up) - drop
         y = c2w[0, :3, 2] - (c2w[0, :3, 2] @ nrm) * nrm  # first camera looks along +y
         y /= np.linalg.norm(y)
         R = np.stack([np.cross(y, nrm), y, nrm])
