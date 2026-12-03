@@ -110,3 +110,4 @@ asks; the user approves downloads and anything sent to outside services.
 - rest50 done 2026-12-02 09:49: all 50 MAVEBench shots have a no-agent scene; score 78.1 (PLAN_v1_1.md 12.13, work/all50_table.md).
 - S3: one command `scripts/multicut_pipeline.py` (DESIGN_MULTICUT.md 6); scenes A and B. Next: GVHMR for cuts without a body (B cut 3) so they can be placed; per-place background fixes.
 - Agent (from parts) on 15 shots with the sky dome: 76.54 vs no-agent 75.81 (+0.7); scene guard adopted (PLAN_v1_1.md 12.15-12.19). Depth-by-people closed (12.14).
+- exp6 (2026-12-03): 50 shots with agent + guard 79.24 vs no-agent 78.73; 3-run spread about 1 point, as large as the gain. 9 runs not submitted (rule deadlock, next). PLAN_v1_1.md 12.20.

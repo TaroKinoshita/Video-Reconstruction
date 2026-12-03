@@ -33,7 +33,7 @@ def measure(depth: np.ndarray, ev, rng) -> dict:
     all_n = all_d = 0
     for j in range(T):
         r = cv2.resize(depth[j], (w, h), interpolation=cv2.INTER_NEAREST)
-        valid = np.isfinite(obs[j]) & (obs[j] > 0) & ~ev["person_px"][j].astype(bool) & ~ev["sky_px"][j].astype(bool)
+        valid = np.isfinite(obs[j]) & (obs[j] > 0) & ~ev["person_px"][j].astype(bool) & ~(ev["sky_px"][j].astype(bool) if "sky_px" in ev.files else False)  # older evidence has no sky mask
         cov_d += int(valid.sum())
         all_n += int((r > 0).sum())
         all_d += r.size
