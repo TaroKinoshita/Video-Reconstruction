@@ -443,7 +443,12 @@ def unbuildable(ev: dict, P: np.ndarray, people: dict | None, layer: bool = Fals
     structure, and requiring it only deadlocks the run: explaining it is allowed instead."""
     if P is None or len(P) < 20:
         return None
-    sc = {"primitives": [fit_box(P)]}
+    return box_fails(ev, fit_box(P), people, layer)
+
+
+def box_fails(ev: dict, box: dict, people: dict | None, layer: bool = False) -> str | None:
+    """Which hard check a box fails on its own (video above PHI_HARD, a visible person, sky), or None."""
+    sc = {"primitives": [box]}
     for i in video_consistency(ev, sc):
         if not i["justifiable"]:
             return f"in front of the observed surface on {i['phi']:.0%} of its pixels"
@@ -526,6 +531,16 @@ def coverage(ev: dict, scene: dict, mesh_vox: set | None, people: dict | None = 
                 must = False
             elif len(Pb) >= 20:  # a shape known to pass the hard checks: the agent may start from it
                 b = fit_box(Pb, "")
+                if kind != "layer" and callable(ev.get("ground")):
+                    # a box through a standing thing's visible points floats when only its top is seen: try the
+                    # upright box from the ground to its top, and give that one when it also passes
+                    lo, hi = np.percentile(Pb, 3, 0), np.percentile(Pb, 97, 0)
+                    g = float(ev["ground"](np.array([(lo[0] + hi[0]) / 2]), np.array([(lo[1] + hi[1]) / 2]))[0])
+                    if np.isfinite(g) and lo[2] > g + 0.1 and hi[2] > g:
+                        up = {"name": "", "type": "box", "center": [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (g + hi[2]) / 2],
+                              "size": [max(hi[0] - lo[0], 0.1), max(hi[1] - lo[1], 0.1), hi[2] - g], "rotation": [0.0, 0.0, 0.0]}
+                        if box_fails(ev, up, people) is None:
+                            b = up
                 hint = {k: [round(float(v), 2) for v in b[k]] for k in ("center", "size", "rotation")}
         iid = f"coverage:{st['class']}:{kind}:({c[0]:.0f},{c[1]:.0f},{c[2]:.0f})"
         info = {k: v for k, v in st.items() if k not in ("height_grid_2_5m",)}
