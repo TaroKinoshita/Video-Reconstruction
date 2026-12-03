@@ -4,7 +4,7 @@
 
 1. Scene type from the segmenter's labels: in a built scene (walls outnumber trunks) the imagined trees, canopies and
    the forest wall (a green curtain in front of the sky and the far houses) are removed.
-2. Remove primitives that fail a hard check on their own (video above PHI_HARD, a visible person, sky).
+Measured parts stay even when they fail a check: removing them lost the lamp post of S044 (PLAN_v1_1 12.24).
 No boxes are added: the backdrop mesh already carries the film's surfaces and colours, and plain boxes covered them
 (runs/look/real_blend_prebuilt.jpg).
 Everything goes through Session.edit, so each step is a revision the agent (and a human) can see and undo.
@@ -18,19 +18,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from vrecon.agent.session import Session  # noqa: E402
-
-HARD = ("video:hides_person:", "video:in_sky:")
-
-
-def hard_failing(res: dict) -> set[str]:
-    out = set()
-    for i in res["issues"]:
-        if i.get("justifiable", True) or not i.get("primitive"):
-            continue
-        if i["id"].startswith(HARD) or i["id"].startswith("video:"):
-            out.add(i["primitive"])
-    return out
-
 
 NATURE_TRUNK_SHARE = 0.5  # trunk points / (trunk + wall points) at or above this: a nature scene
 
@@ -51,7 +38,7 @@ def scene_type(ev: dict) -> dict:
 
 def main() -> int:
     s = Session(Path(sys.argv[1]))
-    rep = {"removed": []}
+    rep = {}
     st = scene_type(s.c["ev"])
     rep["scene"] = st
     if st["type"] == "built":
@@ -64,13 +51,6 @@ def main() -> int:
         if sc.get("fixed", {}).get("forest_wall"):
             s.edit([{"op": "fixed", "forest_wall": False}])
             rep["forest_wall_off"] = True
-    for _ in range(3):
-        bad = hard_failing(s.verify(max_issues=10000))
-        bad &= {p["name"] for p in s.scene()["primitives"]}
-        if not bad:
-            break
-        s.edit([{"op": "remove", "names": sorted(bad)}])
-        rep["removed"] += sorted(bad)
     res = s.verify(max_issues=10000)
     rep["open_hard_after"] = sum(1 for i in res["issues"] if not i.get("justifiable", True))
     rep["primitives_after"] = len(s.scene()["primitives"])

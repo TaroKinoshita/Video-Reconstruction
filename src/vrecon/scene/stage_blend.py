@@ -1,0 +1,310 @@
+"""Blender-side builder: measured cameras and bodies (scripts/stage_prep.py) + a set written freely as a bpy script.
+
+    blender -b --factory-startup -P src/vrecon/scene/stage_blend.py -- STAGE.npz SET.py OUT.blend
+        [--stills DIR cut:frame[:turn_deg[:dolly]] ...]
+
+SET.py defines build(h): h gives helpers (box, cyl, mat, poly, ...) in the set's own axes; it may use bpy as it likes.
+Cuts follow each other on one timeline (markers switch the cameras); a person's body shows only in its own cut.
+--stills renders the given film frames; turn_deg orbits the camera about the person, to look from where the film never did.
+"""
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+import bpy
+import numpy as np
+from mathutils import Matrix, Vector
+
+argv = sys.argv[sys.argv.index("--") + 1:]
+d = np.load(argv[0])
+info = json.loads(str(d["info"]))
+out = argv[2]
+bpy.ops.wm.read_factory_settings(use_empty=True)
+sc = bpy.context.scene
+sc.render.resolution_x, sc.render.resolution_y = 1280, 534
+sc.render.fps = 24
+
+
+def collection(name, parent=None):
+    c = bpy.data.collections.new(name)
+    (parent or sc.collection).children.link(c)
+    return c
+
+
+class Help:
+    """Building helpers for set scripts. root: an empty; everything built is parented to it (the set's own axes)."""
+
+    def __init__(self):
+        self.col = collection("Set")
+        self.root = bpy.data.objects.new("SetRoot", None)
+        self.col.objects.link(self.root)
+        self.mats, self.d, self.info = {}, d, info
+
+    def origin(self, xy, yaw_deg):
+        self.root.location = (*xy, 0)
+        self.root.rotation_euler = (0, 0, np.radians(yaw_deg))
+
+    def group(self, name):
+        c = collection(name, self.col)
+        return c
+
+    def mat(self, name, rgb, rough=0.8, metal=0.0, noise=0.0, scale=3.0, alpha=1.0, spec=0.3):
+        if name in self.mats:
+            return self.mats[name]
+        m = bpy.data.materials.new(name)
+        m.use_nodes = True
+        nt = m.node_tree
+        b = nt.nodes["Principled BSDF"]
+        b.inputs["Base Color"].default_value = (*rgb, 1)
+        b.inputs["Roughness"].default_value = rough
+        b.inputs["Metallic"].default_value = metal
+        b.inputs["Specular IOR Level"].default_value = spec
+        b.inputs["Alpha"].default_value = alpha
+        if noise:
+            tc, no, ra = (nt.nodes.new(t) for t in ("ShaderNodeTexCoord", "ShaderNodeTexNoise", "ShaderNodeMapRange"))
+            no.inputs["Scale"].default_value = scale
+            no.inputs["Detail"].default_value = 8
+            ra.inputs["From Min"].default_value, ra.inputs["From Max"].default_value = 0.3, 0.7
+            ra.inputs["To Min"].default_value, ra.inputs["To Max"].default_value = 1 - noise, 1 + noise
+            mx = nt.nodes.new("ShaderNodeVectorMath")
+            mx.operation = "SCALE"
+            mx.inputs[0].default_value = rgb
+            nt.links.new(tc.outputs["Object"], no.inputs["Vector"])
+            nt.links.new(no.outputs["Fac"], ra.inputs["Value"])
+            nt.links.new(ra.outputs["Result"], mx.inputs["Scale"])
+            nt.links.new(mx.outputs["Vector"], b.inputs["Base Color"])
+        self.mats[name] = m
+        return m
+
+    def mesh(self, name, V, F, mat, group=None):
+        me = bpy.data.meshes.new(name)
+        me.from_pydata([tuple(map(float, v)) for v in V], [], [tuple(map(int, f)) for f in F])
+        me.update()
+        if mat:
+            me.materials.append(mat)
+        ob = bpy.data.objects.new(name, me)
+        (group or self.col).objects.link(ob)
+        ob.parent = self.root
+        return ob
+
+    def boxes(self, name, items, mat, group=None, bevel=0.0):
+        """One object from many boxes: (x0, y0, z0, x1, y1, z1)."""
+        V, F = [], []
+        for x0, y0, z0, x1, y1, z1 in items:
+            k = len(V)
+            V += [(x, y, z) for z in (z0, z1) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
+            F += [(k, k + 3, k + 2, k + 1), (k + 4, k + 5, k + 6, k + 7)] + \
+                 [(k + i, k + (i + 1) % 4, k + 4 + (i + 1) % 4, k + 4 + i) for i in range(4)]
+        ob = self.mesh(name, V, F, mat, group)
+        if bevel:
+            m = ob.modifiers.new("bevel", "BEVEL")
+            m.width, m.segments = bevel, 2
+        return ob
+
+    def box(self, name, b, mat, group=None, bevel=0.0, yaw=0.0, pivot=None):
+        ob = self.boxes(name, [b], mat, group, bevel)
+        if yaw:
+            p = Vector(pivot or (b[0], b[1], 0))
+            ob.matrix_local = Matrix.Translation(p) @ Matrix.Rotation(np.radians(yaw), 4, "Z") @ Matrix.Translation(-p)
+        return ob
+
+    def tube(self, name, pts, r, mat, group=None):
+        cu = bpy.data.curves.new(name, "CURVE")
+        cu.dimensions, cu.bevel_depth, cu.bevel_resolution = "3D", r, 3
+        for line in (pts if isinstance(pts[0][0], (list, tuple)) else [pts]):
+            s = cu.splines.new("POLY")
+            s.points.add(len(line) - 1)
+            for p, q in zip(s.points, line):
+                p.co = (*q, 1)
+        cu.materials.append(mat)
+        ob = bpy.data.objects.new(name, cu)
+        (group or self.col).objects.link(ob)
+        ob.parent = self.root
+        return ob
+
+    def only_in(self, ob_or_col, cuts):
+        """Show objects only in these cuts (effects, things that moved between cuts)."""
+        obs = ob_or_col.objects if hasattr(ob_or_col, "objects") else [ob_or_col]
+        for ob in obs:
+            for c, (a, n) in slots.items():
+                for attr in ("hide_render", "hide_viewport"):
+                    setattr(ob, attr, c not in cuts)
+                    ob.keyframe_insert(attr, frame=a)
+
+
+def animated(name, V, F, ts, a, n, col, rgb=None, colour=None, rough=0.7):
+    me = bpy.data.meshes.new(name)
+    me.vertices.add(len(V[0]))
+    me.vertices.foreach_set("co", V[0].ravel())
+    me.loops.add(3 * len(F))
+    me.loops.foreach_set("vertex_index", F.astype(np.int32).ravel())
+    me.polygons.add(len(F))
+    me.polygons.foreach_set("loop_start", np.arange(0, 3 * len(F), 3, dtype=np.int32))
+    me.update(calc_edges=True)
+    me.polygons.foreach_set("use_smooth", np.ones(len(F), bool))
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Specular IOR Level"].default_value = 0.15
+    if rgb is not None:
+        at = me.color_attributes.new("col", "FLOAT_COLOR", "POINT")
+        at.data.foreach_set("color", np.c_[rgb, np.ones(len(rgb), np.float32)].astype(np.float32).ravel())
+        vc = m.node_tree.nodes.new("ShaderNodeVertexColor")
+        vc.layer_name = "col"
+        m.node_tree.links.new(vc.outputs["Color"], b.inputs["Base Color"])
+    else:
+        b.inputs["Base Color"].default_value = (*colour, 1)
+    me.materials.append(m)
+    ob = bpy.data.objects.new(name, me)
+    col.objects.link(ob)
+    ob.shape_key_add(name="Basis", from_mix=False)
+    for j, t in enumerate(ts):
+        k = ob.shape_key_add(name=f"f{int(t):04d}", from_mix=False)
+        k.data.foreach_set("co", V[j].ravel())
+        for tt, val in ((ts[j - 1] if j else None, 0.0), (t, 1.0), (ts[j + 1] if j < len(ts) - 1 else None, 0.0)):
+            if tt is not None:
+                k.value = val
+                k.keyframe_insert("value", frame=a + int(tt))
+    for fc in me.shape_keys.animation_data.action.fcurves:
+        for kp in fc.keyframe_points:
+            kp.interpolation = "LINEAR"
+    for attr in ("hide_render", "hide_viewport"):
+        for fr, v in ((0, True), (a, False), (a + n, True)):
+            setattr(ob, attr, v)
+            ob.keyframe_insert(attr, frame=fr)
+    return ob
+
+
+def suit(ob, uvw, shirt, tie):
+    """Shirt and tie on the body's material, drawn from garment.suit_coords."""
+    me = ob.data
+    at = me.color_attributes.new("suit", "FLOAT_COLOR", "POINT")
+    at.data.foreach_set("color", np.c_[uvw, np.ones(len(uvw), np.float32)].astype(np.float32).ravel())
+    nt = me.materials[0].node_tree
+    b, base = nt.nodes["Principled BSDF"], next(n for n in nt.nodes if n.type == "VERTEX_COLOR")
+    vc, sp = nt.nodes.new("ShaderNodeVertexColor"), nt.nodes.new("ShaderNodeSeparateColor")
+    vc.layer_name = "suit"
+    nt.links.new(vc.outputs["Color"], sp.inputs[0])
+
+    def m(op, *xs):
+        n = nt.nodes.new("ShaderNodeMath")
+        n.operation = op
+        for i, x in enumerate(xs):
+            if isinstance(x, (int, float)):
+                n.inputs[i].default_value = x
+            else:
+                nt.links.new(x, n.inputs[i])
+        return n.outputs[0]
+
+    x, hh, front = sp.outputs[0], sp.outputs[1], m("GREATER_THAN", sp.outputs[2], 0.5)
+    on = m("MULTIPLY", front, m("MULTIPLY", m("GREATER_THAN", hh, 0.36), m("LESS_THAN", hh, 1.03)))
+    col = base.outputs["Color"]
+    for rgb, half in ((shirt, m("MULTIPLY", m("SUBTRACT", hh, 0.34), 0.14)), (tie, m("SUBTRACT", 0.042, m("MULTIPLY", hh, 0.024)))):
+        mx = nt.nodes.new("ShaderNodeMix")
+        mx.data_type = "RGBA"
+        nt.links.new(m("MULTIPLY", on, m("LESS_THAN", x, half)), mx.inputs["Factor"])
+        nt.links.new(col, mx.inputs[6])
+        mx.inputs[7].default_value = (*rgb, 1)
+        col = mx.outputs[2]
+    nt.links.new(col, b.inputs["Base Color"])
+
+
+slots, start = {}, 1
+for key in sorted(info["cuts"], key=int):
+    slots[int(key)] = (start, info["cuts"][key]["frames"])
+    start += info["cuts"][key]["frames"]
+sc.frame_start, sc.frame_end = 1, start - 1
+cams, people = collection("Cameras"), collection("People")
+cam_obs = {}
+for c, (a, n) in slots.items():
+    cd = bpy.data.cameras.new(f"Cam_{c}")
+    cd.sensor_width, cd.lens = 36, info["cuts"][str(c)]["lens_35mm"]
+    cd.clip_start, cd.clip_end = 0.05, 2000
+    ob = bpy.data.objects.new(f"Cam_{c}", cd)
+    ob.rotation_mode = "QUATERNION"
+    cams.objects.link(ob)
+    q0 = None
+    for i in range(n):
+        M = Matrix(d[f"cam_{c}"][i].tolist())
+        q = M.to_quaternion()
+        if q0 is not None and q0.dot(q) < 0:
+            q.negate()
+        q0 = q
+        ob.location, ob.rotation_quaternion = M.to_translation(), q
+        ob.keyframe_insert("location", frame=a + i)
+        ob.keyframe_insert("rotation_quaternion", frame=a + i)
+    mk = sc.timeline_markers.new(f"cut{c}", frame=a)
+    mk.camera = ob
+    cam_obs[c] = ob
+    if f"body_{c}_v" not in d.files:
+        continue
+    who = info["cuts"][str(c)]["person"]
+    pc = collection(f"{who}_cut{c}", people)
+    ts = d[f"body_{c}_t"]
+    bo = animated(f"{who}_{c}_body", d[f"body_{c}_v"], d[f"body_{c}_f"], ts, a, n, pc, rgb=d[f"body_{c}_col"])
+    if f"suit_{c}" in d.files:
+        suit(bo, d[f"suit_{c}"], info["people"][who]["shirt"], info["people"][who].get("tie", [0.01] * 3))
+    coat = info.get("people", {}).get(who, {}).get("coat_colour", [0.01, 0.01, 0.01])
+    for g in ("jacket", "skirt"):
+        if f"{g}_{c}_v" in d.files:
+            o = animated(f"{who}_{c}_{g}", d[f"{g}_{c}_v"], d[f"{g}_{c}_f"], ts, a, n, pc, colour=coat, rough=0.55)
+            m = o.modifiers.new("thick", "SOLIDIFY")
+            m.thickness = 0.008
+
+for e in info.get("extras", []):
+    k, (a, n) = f"extra{e['cut']}_{e['from']}", slots[e["cut"]]
+    eo = animated(k, d[k + "_v"], d[k + "_f"], [0], a, n, people, rgb=d[k + "_col"])
+    if k + "_suit" in d.files:
+        w = info["people"][info["cuts"][str(e["from"])]["person"]]
+        suit(eo, d[k + "_suit"], w["shirt"], w.get("tie", [0.01] * 3))
+
+spec = importlib.util.spec_from_file_location("set_script", argv[1])
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+h = Help()
+h.slots, h.sc, h.cams = slots, sc, cam_obs
+mod.build(h)
+sc.render.engine = "BLENDER_EEVEE_NEXT"
+sc.eevee.taa_render_samples = 24
+sc.frame_set(1)
+sc.camera = cam_obs[min(slots)]
+bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
+print("saved", out)
+
+if "--movie" in argv:  # every frame of the timeline at half size, as PNG files
+    sc.render.resolution_x, sc.render.resolution_y = 640, 268
+    sc.eevee.taa_render_samples = 12
+    sc.render.image_settings.file_format = "PNG"
+    sc.render.filepath = str(Path(argv[argv.index("--movie") + 1]) / "f")
+    if "--range" in argv:
+        k = argv.index("--range")
+        sc.frame_start, sc.frame_end = int(argv[k + 1]), int(argv[k + 2])
+    bpy.ops.render.render(animation=True)
+
+if "--stills" in argv:
+    args = argv[argv.index("--stills") + 1:]
+    sc.render.resolution_x, sc.render.resolution_y = 640, 267
+    sc.render.image_settings.file_format = "PNG"
+    for s in args[1:]:
+        p = s.split(":")
+        c, t = int(p[0]), int(p[1])
+        turn, dolly = (float(p[2]) if len(p) > 2 else 0.0), (float(p[3]) if len(p) > 3 else 1.0)
+        a, n = slots[c]
+        sc.timeline_markers.clear()
+        sc.frame_set(a + t)
+        cam = cam_obs[c]
+        if turn or dolly != 1:
+            K = d[f"kp_{c}"][int(np.argmin(np.abs(d[f"body_{c}_t"] - t)))]
+            o = Vector(((K[9] + K[10]) / 2).tolist())
+            M = Matrix.Translation(o) @ Matrix.Rotation(np.radians(turn), 4, "Z") @ Matrix.Translation(-o) @ \
+                cam.matrix_world
+            M.translation = o + dolly * (M.translation - o)
+            cd = cam.data.copy()
+            cam = bpy.data.objects.new("novel", cd)
+            sc.collection.objects.link(cam)
+            cam.matrix_world = M
+        sc.camera = cam
+        sc.render.filepath = str(Path(args[0]) / (s.replace(":", "_") + ".png"))
+        bpy.ops.render.render(write_still=True)

@@ -1,0 +1,155 @@
+{
+ "cuts": {
+  "0": {
+   "yaw_deg": -0.5,
+   "xy": [
+    1.4,
+    11.15
+   ],
+   "person": "agent",
+   "why": "assumed: the agent stands where cut 4 sees him; turn set by the glass building's pillar and left edge"
+  },
+  "1": {
+   "yaw_deg": 80.7,
+   "xy": [
+    1.25,
+    6.79
+   ],
+   "person": "neo",
+   "why": "assumed: Neo stands where cut 4 starts; the camera looks back along the roof"
+  },
+  "4": {
+   "yaw_deg": 0,
+   "xy": [
+    0,
+    0
+   ],
+   "person": "neo",
+   "why": "reference",
+   "planted": true
+  },
+  "7": {
+   "yaw_deg": 174.6,
+   "xy": [
+    0.32,
+    5.9
+   ],
+   "person": "neo",
+   "why": "assumed: Neo lies where cut 4 ends, head away from the agent"
+  }
+ },
+ "people": {
+  "neo": {
+   "top": [
+    0.028,
+    0.022,
+    0.024
+   ],
+   "legs": [
+    0.016,
+    0.016,
+    0.018
+   ],
+   "shoes": [
+    0.006,
+    0.006,
+    0.006
+   ],
+   "skin": [
+    0.52,
+    0.31,
+    0.23
+   ],
+   "hair": [
+    0.008,
+    0.006,
+    0.005
+   ],
+   "glasses": true,
+   "coat": 1.28,
+   "coat_colour": [
+    0.008,
+    0.009,
+    0.009
+   ],
+   "boots": [
+    0.004,
+    0.004,
+    0.004
+   ],
+   "belt": [
+    0.05,
+    0.055,
+    0.05
+   ]
+  },
+  "agent": {
+   "top": [
+    0.035,
+    0.045,
+    0.04
+   ],
+   "legs": [
+    0.03,
+    0.035,
+    0.03
+   ],
+   "shoes": [
+    0.006,
+    0.006,
+    0.006
+   ],
+   "skin": [
+    0.56,
+    0.33,
+    0.24
+   ],
+   "hair": [
+    0.05,
+    0.02,
+    0.01
+   ],
+   "glasses": true,
+   "shirt": [
+    0.62,
+    0.68,
+    0.62
+   ],
+   "tie": [
+    0.01,
+    0.025,
+    0.02
+   ]
+  }
+ },
+ "extras": [
+  {
+   "cut": 4,
+   "from": 0,
+   "sample": -1,
+   "why": "the agent seen far away in cut 4"
+  }
+ ],
+ "closeups": {
+  "2": {
+   "from": 0,
+   "sample": -1,
+   "frames": 18,
+   "person": "agent",
+   "hand": "rmid",
+   "dist": 0.5,
+   "lens_35mm": 62,
+   "why": "assumed: the pose at the end of cut 0, camera straight in front of the gun"
+  },
+  "3": {
+   "from": 0,
+   "sample": -1,
+   "frames": 6,
+   "person": "agent",
+   "hand": "rmid",
+   "dist": 0.5,
+   "lens_35mm": 62,
+   "why": "assumed: the pose at the end of cut 0, camera straight in front of the gun"
+  }
+ }
+}
