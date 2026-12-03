@@ -1,0 +1,39 @@
+{
+ "about": "Does a camera edit in the 3D scene survive generation? Same scene, motion, seed and picture; only the camera differs.",
+ "defaults": {
+  "sample_size": [
+   544,
+   1280
+  ],
+  "num_inference_steps": 30,
+  "guidance_scale": 1.0,
+  "control_context_scale": 1.0,
+  "seeds": [
+   43
+  ],
+  "negative_prompt": ""
+ },
+ "prompt": "<Picture 1> shows the place, the light, the colours and the clothes: a flat concrete rooftop, a green glass tower, pale green overcast sky, a person with short dark hair in a long black coat, black trousers and black boots. Keep this look.\n<Video 1> is a grey clay 3D render of the shot: follow it for the camera, the position, size, pose and outline of the person and of everything in the set, and every motion, frame by frame. Do not copy its grey look and do not copy the camera of the picture.\nExactly one person is in the shot, wearing small dark sunglasses. In slow motion the person bends far backwards over their feet, arms spread, the long coat hanging below. The feet stay where they are. Do not add other people. Realistic film footage, sharp, natural cloth and skin.",
+ "jobs": [
+  {
+   "id": "source",
+   "scene": "source",
+   "control": "../../../runs/v2v_A/source_clay.mp4",
+   "control_kind": "clay",
+   "ref_images": [
+    "../../../runs/v2v_A/ref_roof.png"
+   ],
+   "prompt": "@prompt"
+  },
+  {
+   "id": "turn35",
+   "scene": "turn35",
+   "control": "../../../runs/v2v_A/turn35_clay.mp4",
+   "control_kind": "clay",
+   "ref_images": [
+    "../../../runs/v2v_A/ref_roof.png"
+   ],
+   "prompt": "@prompt"
+  }
+ ]
+}
