@@ -422,6 +422,38 @@ def on_sky(ev: dict, X: np.ndarray, kf_idx: np.ndarray) -> np.ndarray:
     return hit
 
 
+def fit_box(P: np.ndarray, name: str = "_probe") -> dict:
+    """The simplest box through points P: own (PCA) axes, 3-97 % extents, at least 0.1 m thick."""
+    P = np.asarray(P, np.float64)
+    c0 = np.median(P, 0)
+    _, _, Vt = np.linalg.svd(P - c0, full_matrices=False)
+    R = Vt.T
+    if np.linalg.det(R) < 0:
+        R[:, 2] *= -1
+    L = (P - c0) @ R
+    lo, hi = np.percentile(L, 3, 0), np.percentile(L, 97, 0)
+    c = c0 + ((lo + hi) / 2) @ R.T
+    return {"name": name, "type": "box", "center": c.tolist(), "size": np.maximum(hi - lo, 0.1).tolist(),
+            "rotation": prims.euler_from(R)}
+
+
+def unbuildable(ev: dict, P: np.ndarray, people: dict | None) -> str | None:
+    """Why the simplest box through a structure's own points would itself fail a hard (non-justifiable) check, or
+    None. Then the two rules (build it / never in front of the film, a person or the sky) cannot both hold for that
+    structure, and requiring it only deadlocks the run: explaining it is allowed instead."""
+    if P is None or len(P) < 20:
+        return None
+    sc = {"primitives": [fit_box(P)]}
+    for i in video_consistency(ev, sc):
+        if not i["justifiable"]:
+            return f"in front of the observed surface on {i['phi']:.0%} of its pixels"
+    if people and people_hidden(ev, sc, people):
+        return "in front of a person the film shows"
+    if in_sky(ev, sc):
+        return "on sky"
+    return None
+
+
 def coverage(ev: dict, scene: dict, mesh_vox: set | None, people: dict | None = None) -> tuple[list[dict], dict]:
     """Uncovered observed points, grouped as the structures tool groups them (support layers, columns such as
     trunks and posts, wider wall-like groups, masses), so each issue is one thing the agent can build."""
@@ -481,10 +513,19 @@ def coverage(ev: dict, scene: dict, mesh_vox: set | None, people: dict | None = 
                 else:
                     must = False  # building any of it would hide a visible person: explaining it is allowed
         thru = 0.0
-        if must and kind != "layer" and P_own is not None:
+        if must and P_own is not None:  # layers too: a floor other keyframes see past is not a floor
             thru = seen_through(ev, P_own.astype(np.float64))
             if thru > TRANSIENT_SHARE:
                 must = False  # other keyframes see past it: not a solid; explaining it is allowed
+        why_not, hint = None, None
+        if must and P_own is not None:
+            Pb = P_own if rest_box is None else P_own[~front_pt]
+            why_not = unbuildable(ev, Pb, people)
+            if why_not:
+                must = False
+            elif len(Pb) >= 20:  # a shape known to pass the hard checks: the agent may start from it
+                b = fit_box(Pb, "")
+                hint = {k: [round(float(v), 2) for v in b[k]] for k in ("center", "size", "rotation")}
         iid = f"coverage:{st['class']}:{kind}:({c[0]:.0f},{c[1]:.0f},{c[2]:.0f})"
         info = {k: v for k, v in st.items() if k not in ("height_grid_2_5m",)}
         if kind == "layer":
@@ -505,7 +546,13 @@ def coverage(ev: dict, scene: dict, mesh_vox: set | None, people: dict | None = 
                                   f"{views} keyframes): building it would hide them, so it may be justified instead."
                                   if hidden >= HIDES_IF_BUILT_PX else "")
                                + (f" Other keyframes see past {thru:.0%} of its points: it is not a solid (a passing "
-                                  f"artefact), so it may be justified." if thru > TRANSIENT_SHARE else "")})
+                                  f"artefact), so it may be justified." if thru > TRANSIENT_SHARE else "")
+                               + (f" A box through its own points would be {why_not}, so it cannot be built as it "
+                                  f"stands: build what fits, or justify it." if why_not else "")
+                               + (f" A box through its points that passes the video, person and sky checks on its "
+                                  f"own: center {hint['center']}, size {hint['size']}, rotation {hint['rotation']}."
+                                  if hint else ""),
+                       "unbuildable": why_not, "build_hint": hint})
     return issues, summary
 
 
