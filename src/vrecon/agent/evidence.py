@@ -322,6 +322,8 @@ def extract_structures(ev: dict, with_points: bool = False) -> list[dict]:
                     "extent_min": lo.round(2).tolist(), "extent_max": hi.round(2).tolist(),
                     "area_m2": round(len({(int(a // 1), int(b // 1)) for a, b in P[:, :2]}) * 1.0, 1),
                     "height_grid_2_5m": grid[:80]})
+        if with_points:  # layers too: the checks test whether a surface through them can be built
+            out[-1]["_P"] = P
     sem_all = ev["Q_sem"] if "Q_sem" in ev else np.full(len(X), -1)
     for lab in ("trunk", "wall"):  # what a segmenter recognised: grouped on its own
         m = sem_all == SEM.index(lab)

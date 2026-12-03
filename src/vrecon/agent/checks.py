@@ -423,7 +423,7 @@ def on_sky(ev: dict, X: np.ndarray, kf_idx: np.ndarray) -> np.ndarray:
 
 
 def fit_box(P: np.ndarray, name: str = "_probe") -> dict:
-    """The simplest box through points P: own (PCA) axes, 3-97 % extents, at least 0.1 m thick."""
+    """The simplest box through points P: own (PCA) axes, 3-97 % extents, at least 2 cm thick (thicker sticks out in front of a floor seen at a grazing angle)."""
     P = np.asarray(P, np.float64)
     c0 = np.median(P, 0)
     _, _, Vt = np.linalg.svd(P - c0, full_matrices=False)
@@ -433,11 +433,11 @@ def fit_box(P: np.ndarray, name: str = "_probe") -> dict:
     L = (P - c0) @ R
     lo, hi = np.percentile(L, 3, 0), np.percentile(L, 97, 0)
     c = c0 + ((lo + hi) / 2) @ R.T
-    return {"name": name, "type": "box", "center": c.tolist(), "size": np.maximum(hi - lo, 0.1).tolist(),
+    return {"name": name, "type": "box", "center": c.tolist(), "size": np.maximum(hi - lo, 0.02).tolist(),
             "rotation": prims.euler_from(R)}
 
 
-def unbuildable(ev: dict, P: np.ndarray, people: dict | None) -> str | None:
+def unbuildable(ev: dict, P: np.ndarray, people: dict | None, layer: bool = False) -> str | None:
     """Why the simplest box through a structure's own points would itself fail a hard (non-justifiable) check, or
     None. Then the two rules (build it / never in front of the film, a person or the sky) cannot both hold for that
     structure, and requiring it only deadlocks the run: explaining it is allowed instead."""
@@ -447,7 +447,8 @@ def unbuildable(ev: dict, P: np.ndarray, people: dict | None) -> str | None:
     for i in video_consistency(ev, sc):
         if not i["justifiable"]:
             return f"in front of the observed surface on {i['phi']:.0%} of its pixels"
-    if people and people_hidden(ev, sc, people):
+    # a floor under a person is never the thing that hides them (sunk feet are the human check's matter)
+    if people and not layer and people_hidden(ev, sc, people):
         return "in front of a person the film shows"
     if in_sky(ev, sc):
         return "on sky"
@@ -520,7 +521,7 @@ def coverage(ev: dict, scene: dict, mesh_vox: set | None, people: dict | None = 
         why_not, hint = None, None
         if must and P_own is not None:
             Pb = P_own if rest_box is None else P_own[~front_pt]
-            why_not = unbuildable(ev, Pb, people)
+            why_not = unbuildable(ev, Pb, people, layer=kind == "layer")
             if why_not:
                 must = False
             elif len(Pb) >= 20:  # a shape known to pass the hard checks: the agent may start from it
