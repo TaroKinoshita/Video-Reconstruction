@@ -112,29 +112,68 @@ def loosen(Vs, F, lab, off=0.018, rounds=14):
         for a, b in (F[:, [0, 1]].T, F[:, [1, 2]].T, F[:, [2, 0]].T):
             np.add.at(s, a, soft[b])
         soft = np.where(dressed, np.minimum(soft, s / np.maximum(np.bincount(F.ravel(), minlength=len(lab)), 1)), 0)
+    room = np.ones(len(lab))  # trousers hang wider than a shirt fits
+    for part, k in (("thigh", 1.5), ("shin", 2.0), ("fore", 1.2)):
+        room[np.isin(lab, ["l" + part, "r" + part])] = k
     out = []
     for V in Vs:
         X = V.copy()
         for _ in range(rounds):
             A = np.stack([np.bincount(e[:, 0], X[e[:, 1], k], len(lab)) + np.bincount(e[:, 1], X[e[:, 0], k], len(lab)) for k in range(3)], 1)
             X = np.where((n > 0)[:, None], A / np.maximum(n, 1)[:, None], X)
-        X = X + off * vertex_normals(X, F)
+        X = X + (off * room)[:, None] * vertex_normals(X, F)
         out.append(V + soft[:, None] * (X - V))
     return np.stack(out)
 
 
-def jacket(Vs, F, lab, suit=None, off=0.025):
-    """Torso, hips and arms as a second layer, pushed out along the normals. Returns (verts per frame, faces).
-    suit: suit_coords of the body, to leave the shirt's V open at the front."""
-    on = np.isin(lab, ["torso", "larm", "rarm", "lfore", "rfore"])
-    if suit is not None:  # a suit jacket covers the hips
-        on |= (lab == "hips") | (np.isin(lab, ["lthigh", "rthigh"]) & (suit[:, 1] > -0.12))
-        on &= ~((suit[:, 2] > 0.5) & (suit[:, 1] > 0.3) & (suit[:, 0] < 0.15 * (suit[:, 1] - 0.32) + 0.01))
-    f = F[on[F].all(1)]
-    ids = np.unique(f)
-    new = -np.ones(len(lab), int)
-    new[ids] = np.arange(len(ids))
-    return np.stack([V[ids] + off * vertex_normals(V, F)[ids] for V in Vs]).astype(np.float32), new[f]
+def clip_mesh(F, s):
+    """The part of a mesh where the per-vertex field s is above zero, cut along a clean line through the triangles.
+    Returns (i, j, w, faces): new vertex = (1 - w) * V[i] + w * V[j], which holds for every pose of the body."""
+    key, I, J, W, out = {}, [], [], [], []
+
+    def vert(i, j):
+        k = (i, j) if i <= j else (j, i)
+        if k not in key:
+            key[k] = len(I)
+            I.append(k[0])
+            J.append(k[1])
+            W.append(0.0 if i == j else s[k[0]] / (s[k[0]] - s[k[1]]))
+        return key[k]
+
+    for f in F[(s[F] > 0).any(1)].tolist():
+        poly = []
+        for i, j in zip(f, f[1:] + f[:1]):
+            if s[i] > 0:
+                poly.append(vert(i, i))
+            if (s[i] > 0) != (s[j] > 0):
+                poly.append(vert(i, j))
+        out += [(poly[0], poly[k], poly[k + 1]) for k in range(1, len(poly) - 1)]
+    return np.array(I), np.array(J), np.array(W), np.array(out, int)
+
+
+def jacket(Vs, F, lab, V0, K0, suit=None, off=0.025):
+    """Torso, arms and hips as a second layer, pushed out along the normals, with clean hems. V0, K0: the pose the labels
+    come from. suit: suit_coords of the body, to leave the shirt's V open at the front. Returns (verts per frame, faces)."""
+    def along(a, b):
+        a, b = K0[KP[a]], K0[KP[b]]
+        return (V0 - a) @ (b - a) / ((b - a) @ (b - a))
+
+    s = np.where(np.isin(lab, ["torso", "larm", "rarm", "hips"]), 0.2, -0.2)
+    for sd in "lr":
+        on = np.isin(lab, [sd + "fore", sd + "hand"])
+        s[on] = np.clip(0.95 - along(sd + "elb", sd + "wri"), -0.2, 0.2)[on]
+        on = lab == sd + "thigh"
+        s[on] = np.clip(0.3 - along(sd + "hip", sd + "kne"), -0.2, 0.2)[on] if suit is not None else -0.2
+    if suit is None:  # a coat's upper part ends above the belt; its lower part is the hanging cloth
+        on, pel = np.isin(lab, ["torso", "hips"]), pt(K0, "pelvis")
+        s[on] = np.clip(0.8 - (V0 - K0[69]) @ (pel - K0[69]) / ((pel - K0[69]) @ (pel - K0[69])), -0.2, 0.2)[on]
+    if suit is not None:
+        x, h = suit[:, 0], suit[:, 1]
+        s = np.minimum(s, np.where(suit[:, 2] > 0.5, np.clip(x - 0.15 * (h - 0.32) - 0.01, -0.2, 0.2), 0.2))
+    i, j, w, f = clip_mesh(F, s)
+    w = w[:, None]
+    X = [V + off * vertex_normals(V, F) for V in Vs]
+    return np.stack([(1 - w) * x[i] + w * x[j] for x in X]).astype(np.float32), f
 
 
 def label_pose(Ks):

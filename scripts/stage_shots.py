@@ -110,7 +110,7 @@ def main() -> int:
         up /= np.linalg.norm(up)
         eye = c2w[0, :3, 3]
         nrm, lev, share = floor_plane(P, up, eye)
-        found = lev is not None and share > 0.1
+        found = lev is not None and share > 0.1 and eye @ nrm - lev > 0.25  # a camera does not lie in the floor
         if not found:
             up = -c2w[0, :3, 1]  # the camera may tilt away later
             first = sorted(Path(f"{bodies}{k:02d}").glob("f*.json"))[:1]
@@ -118,6 +118,7 @@ def main() -> int:
             if first:
                 K = np.array(json.loads(first[0].read_text("utf-8"))["metadata"]["people"][0]["keypoints_3d"])
                 drop = 0.08 + float(max(K[13, 1], K[14, 1]))  # OpenCV camera axes: y down
+                drop = drop if drop > 0.25 else 1.5  # the person stands higher than the camera
             nrm, lev = up, float(eye @ up) - drop
         y = c2w[0, :3, 2] - (c2w[0, :3, 2] @ nrm) * nrm  # first camera looks along +y
         y /= np.linalg.norm(y)

@@ -82,6 +82,8 @@ def body(folder: str, label: str, C, lens35: float, aspect: float, p: dict):
         q = v[v[:, 1] < np.percentile(v[:, 1], 3)]  # lowest in the picture: are the feet inside the frame?
         inside = (np.abs(lens * q[:, 1] / q[:, 2]) < 0.5 * aspect).mean() > 0.5
         k = -T[2] / low if low < -0.05 and inside and not p.get("airborne") else np.nan
+        if np.isfinite(k) and -low < 0.08 * np.linalg.norm(np.median(d, 0)[:2]):
+            k = float(np.clip(k, 0.9, 1.1))  # seen flat from afar, the floor says little about distance: the body's own size
         ts.append(t)
         Vs.append((d, T, F))
         ks.append(k if 0.5 < k < 2.0 else np.nan)
@@ -176,6 +178,10 @@ def main() -> int:
             F = Vs[0][2]
             V = np.stack([T + s * d for s, (d, T, _) in zip(k, Vs)])
             K = np.stack([T + s * q for s, q, (_, T, _) in zip(k, Ks, Vs)])
+            if not p.get("airborne") and np.linalg.norm(np.median(V[:, :, :2], (0, 1)) - C[0, :2, 3]) > 12:
+                drop = np.percentile(V[:, :, 2], 0.3, axis=1)  # far away: stand on the floor
+                V[:, :, 2] -= drop[:, None]
+                K[:, :, 2] -= drop[:, None]
             if p.get("planted"):
                 C, V, K, meta["cuts"][key]["planted_shift_m"] = planted(C, V, K, ts)
                 data[f"cam_{c}"] = C
@@ -188,7 +194,8 @@ def main() -> int:
     best = max(((c, garment.label_pose(h[1])) for c, h in hold.items()),
                key=lambda q: min(np.linalg.norm(hold[q[0]][1][q[1]][i] - hold[q[0]][1][q[1]][j]) for i in (41, 62)
                                  for j in (0, 9, 10, 69, 11, 12)))
-    lab = garment.part_labels(hold[best[0]][0][best[1]], hold[best[0]][1][best[1]])  # same topology in every cut
+    V0, K0 = hold[best[0]][0][best[1]], hold[best[0]][1][best[1]]
+    lab = garment.part_labels(V0, K0)  # same topology in every cut
     for c, (V, K, F, w, ts) in hold.items():
         data[f"body_{c}_col"] = garment.colours(V[0], K[0], lab, w)
         data[f"body_{c}_v"] = garment.loosen(V, F, lab).astype(np.float32)
@@ -197,7 +204,7 @@ def main() -> int:
             data[f"suit_{c}"] = garment.suit_coords(hold[c][0][0], K[0], lab)
         if not (w.get("coat") or w.get("jacket")):
             continue
-        data[f"jacket_{c}_v"], data[f"jacket_{c}_f"] = garment.jacket(V, F, lab, data.get(f"suit_{c}"))
+        data[f"jacket_{c}_v"], data[f"jacket_{c}_f"] = garment.jacket(V, F, lab, V0, K0, data.get(f"suit_{c}"))
         if not w.get("coat"):
             continue
         G, GF = garment.skirt(V, K, w["coat"])
@@ -205,11 +212,16 @@ def main() -> int:
     for key, e in pl.get("closeups", {}).items():  # a close-up of a pose another cut shows: camera in front of the hand
         c, src = int(key), str(e["from"])
         V, K = hold[src][0][e.get("sample", -1)], hold[src][1][e.get("sample", -1)]
-        hand, face = K[garment.KP[e["hand"]]], K[0]
-        out_ = garment.unit(hand - face)
-        hand = hand + [0, 0, e.get("raise", 0.0)]  # what the hand holds sits above it
-        eye = hand + e["dist"] * out_
-        z = -garment.unit(hand + 0.15 * (face - hand) - eye)
+        if "part" in e:  # a close-up of the clothes: a point of the body, seen from a direction
+            at = K[garment.KP[e["part"]]]
+            eye = at + e["dist"] * garment.unit(np.array(e["from_dir"], float))
+            z = garment.unit(eye - at)
+        else:
+            hand, face = K[garment.KP[e["hand"]]], K[0]
+            out_ = garment.unit(hand - face)
+            hand = hand + [0, 0, e.get("raise", 0.0)]  # what the hand holds sits above it
+            eye = hand + e["dist"] * out_
+            z = -garment.unit(hand + 0.15 * (face - hand) - eye)
         x = garment.unit(np.cross([0, 0, 1.0], z))
         M = np.eye(4)
         M[:3, :3], M[:3, 3] = np.stack([x, np.cross(z, x), z], 1), eye
@@ -224,6 +236,9 @@ def main() -> int:
         V, K, F, w, ts = hold[str(e["from"])]
         v = V[e.get("sample", -1)]
         v = v - [0, 0, v[:, 2].min()]
+        if "to" in e:  # somewhere else, turned
+            a, m = np.radians(e.get("turn_deg", 0)), np.median(v, 0) * [1, 1, 0]
+            v = (v - m) @ np.array([[np.cos(a), np.sin(a), 0], [-np.sin(a), np.cos(a), 0], [0, 0, 1]]) + [*e["to"], 0]
         n = f"extra{e['cut']}_{e['from']}"
         data[n + "_v"], data[n + "_f"], data[n + "_col"] = v[None].astype(np.float32), F, data[f"body_{e['from']}_col"]
         if f"suit_{e['from']}" in data:

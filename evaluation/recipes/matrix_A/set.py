@@ -174,45 +174,21 @@ def build(h):
     # pistols: in the agent's hand (cut 0), in Neo's hands at the start of cut 1, dropped on the floor (cut 7)
     import numpy as np
     from mathutils import Matrix, Vector
-    gunm = M("gun", (.012, .013, .014), .35, metal=.5)
-
-    def pistol(name):
-        g = h.boxes(name, [(-.016, -.03, .02, .016, .19, .055), (-.013, -.03, -.09, .013, .02, .02), (-.005, .02, -.025, .005, .07, -.018)], gunm, bevel=.004)
-        g.parent = None
-        return g
-
-    def in_hand(name, cut, wrist, elbow, mid, until=None, aim=None):
-        g = pistol(name)
-        a, n = h.slots[cut]
-        K, ts = h.d[f"kp_{cut}"], h.d[f"body_{cut}_t"]
-        g.rotation_mode = "QUATERNION"
-        for k, t in zip(K, ts):
-            y = Vector((k[wrist] - k[elbow]).tolist()).normalized()
-            if aim is not None:
-                y = (aim - Vector(k[mid].tolist())).normalized()
-            x = y.cross(Vector((0, 0, 1))).normalized()
-            R = Matrix((x, y, x.cross(y))).transposed()
-            g.location = Vector(((k[mid] * .6 + k[wrist] * .4)).tolist()) + R @ Vector((0, .05, .04))
-            g.rotation_quaternion = R.to_quaternion()
-            g.keyframe_insert("location", frame=a + int(t))
-            g.keyframe_insert("rotation_quaternion", frame=a + int(t))
-        h.only_in(g, [cut])
-        if until is not None:
-            for at in ("hide_render", "hide_viewport"):
-                setattr(g, at, True)
-                g.keyframe_insert(at, frame=a + until)
-
-    in_hand("AgentPistol", 0, 41, 8, 29)
-    in_hand("CloseupPistol2", 2, 41, 8, 29, aim=Vector(h.d["cam_2"][0][:3, 3].tolist()))
-    in_hand("CloseupPistol3", 3, 41, 8, 29, aim=Vector(h.d["cam_3"][0][:3, 3].tolist()))
-    in_hand("NeoPistolR", 1, 41, 8, 29, until=10)
-    in_hand("NeoPistolL", 1, 62, 7, 50, until=10)
+    h.in_hand(h.pistol("AgentPistol"), 0)
+    for c in (2, 3):
+        h.in_hand(h.pistol(f"CloseupPistol{c}"), c, aim=h.d[f"cam_{c}"][0][:3, 3])
+    for sd in "rl":
+        h.in_hand(h.pistol("NeoPistol" + sd), 1, sd, last=9)
+    K = h.d["kp_4"]  # bullets pass over Neo while he leans back (slow-motion wakes)
+    mx, my = ((K[-1][9] + K[-1][10]) / 2)[:2]
+    for k, (dx, z, f0, f1) in enumerate(((.25, 1.35, 120, 200), (-.3, 1.5, 150, 235))):
+        h.wake(f"Wake{k}", 4, (mx + dx, my + 4.5, z), (mx + dx * 1.4, my - 5, z - .05), f0, f1, r=.04, rgb=(.10, .42, .34))
     f = 39.007 / 36 * 1280
     C = h.d["cam_7"][50]
     for nm, (px, py), yaw in (("FloorPistolL", (360, 490), -60), ("FloorPistolR", (940, 485), 100)):
         w_ = C[:3, :3] @ np.array([(px - 640) / f, -(py - 267) / f, -1])
         p = C[:3, 3] - C[2, 3] / w_[2] * w_
-        g = pistol(nm)
+        g = h.pistol(nm)
         g.matrix_world = Matrix.Translation((*p[:2].tolist(), .02)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @ Matrix.Rotation(math.radians(90), 4, "Y")
         h.only_in(g, [7])
 

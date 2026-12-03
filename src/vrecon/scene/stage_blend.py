@@ -144,6 +144,82 @@ class Help:
                     setattr(ob, attr, v)
                     ob.keyframe_insert(attr, frame=f)
 
+    def pistol(self, name):
+        """A plain pistol, barrel along +y, grip below the origin."""
+        g = self.boxes(name, [(-.016, -.03, .02, .016, .19, .055), (-.013, -.03, -.09, .013, .02, .02),
+                              (-.005, .02, -.025, .005, .07, -.018)], self.mat("gun", (.012, .013, .014), .35, metal=.5), bevel=.004)
+        g.parent = None
+        return g
+
+    def in_hand(self, ob, cut, side="r", pid=None, aim=None, first=0, last=None):
+        """Put an object (its +y pointing ahead) in a person's hand for frames first..last of a cut. It points along the
+        forearm, or at `aim` (a point, or another person's id: their head). Returns the positions of y = 0.22 (the muzzle)."""
+        elbow, wrist, mid = (8, 41, 29) if side == "r" else (7, 62, 50)
+        pid = pid or str(cut)
+        a, n = slots[cut]
+        K, ts = d[f"kp_{pid}"], d[f"body_{pid}_t"]
+        ob.rotation_mode = "QUATERNION"
+        tips = []
+        for i, (k, t) in enumerate(zip(K, ts)):
+            hand = k[mid] * .6 + k[wrist] * .4
+            to = k[wrist] - k[elbow]
+            if isinstance(aim, str):
+                to = d[f"kp_{aim}"][int(np.argmin(np.abs(d[f"body_{aim}_t"] - t)))][0] - hand
+            elif aim is not None:
+                to = np.asarray(aim) - hand
+            y = Vector(to.tolist()).normalized()
+            x = y.cross(Vector((0, 0, 1))).normalized()
+            R = Matrix((x, y, x.cross(y))).transposed()
+            ob.location = Vector(hand.tolist()) + R @ Vector((0, .05, .04))
+            ob.rotation_quaternion = R.to_quaternion()
+            ob.keyframe_insert("location", frame=a + int(t))
+            ob.keyframe_insert("rotation_quaternion", frame=a + int(t))
+            tips.append((int(t), ob.location + R @ Vector((0, .22, .04)), y))
+        self.during(ob, cut, first, n - 1 if last is None else last)
+        return tips
+
+    def during(self, ob, cut, first, last):
+        """Show an object only in frames first..last of a cut."""
+        a, n = slots[cut]
+        for attr in ("hide_render", "hide_viewport"):
+            for f, v in ((0, True), (a + first, False), (a + last + 1, True)):
+                setattr(ob, attr, v)
+                ob.keyframe_insert(attr, frame=f)
+
+    def glow(self, name, rgb, power, alpha=1.0):
+        m = self.mat(name, rgb, alpha=alpha)
+        b = m.node_tree.nodes["Principled BSDF"]
+        b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = (*rgb, 1), power
+        return m
+
+    def flash(self, name, cut, tips, frame, size=.16, frames=2):
+        """Muzzle flash with its light at the muzzle positions in_hand returned."""
+        _, p, y = min(tips, key=lambda q: abs(q[0] - frame))
+        rng, V, F = np.random.default_rng(frame), [], []
+        q = y.to_track_quat("Y", "Z")
+        for _ in range(9):
+            e = Vector((rng.normal() * .35, 1, rng.normal() * .35)).normalized() * size * float(rng.uniform(.6, 1.5))
+            s = e.cross(Vector((rng.normal(), rng.normal(), rng.normal()))).normalized() * size * .16
+            k = len(V)
+            V += [p + q @ v for v in (Vector((0, 0, 0)), e * .45 + s, e, e * .45 - s)]
+            F.append((k, k + 1, k + 2, k + 3))
+        ob = self.mesh(name, V, F, self.glow("flash", (1.0, .78, .42), 9))
+        li = bpy.data.lights.new(name, "POINT")
+        li.energy, li.color, li.shadow_soft_size = 35, (1, .75, .4), .05
+        lo = bpy.data.objects.new(name + "Light", li)
+        lo.location = p + y * .1
+        self.col.objects.link(lo)
+        for o in (ob, lo):
+            self.during(o, cut, frame, frame + frames - 1)
+
+    def wake(self, name, cut, p0, p1, first, last, r=.035, step=.07, rgb=(.10, .25, .34)):
+        """A slow-motion bullet's wake: a row of thin rings from p0 to p1."""
+        p0, p1 = Vector(p0), Vector(p1)
+        y, n = (p1 - p0).normalized(), int((p1 - p0).length / step)
+        q = y.to_track_quat("Z", "Y")
+        rings = [[tuple(p0 + y * step * i + q @ Vector((r * np.cos(t), r * np.sin(t), 0))) for t in np.linspace(0, 2 * np.pi, 13)] for i in range(n)]
+        self.during(self.tube(name, rings, .004, self.glow("wake", rgb, .9, .5)), cut, first, last)
+
 
 def animated(name, V, F, ts, a, n, col, rgb=None, colour=None, rough=0.7):
     me = bpy.data.meshes.new(name)
@@ -268,7 +344,8 @@ for e in info.get("extras", []):
     k, (a, n) = f"extra{e['cut']}_{e['from']}", slots[e["cut"]]
     eo = animated(k, d[k + "_v"], d[k + "_f"], [0], a, n, people, rgb=d[k + "_col"])
     if k + "_suit" in d.files:
-        w = info["people"][info["cuts"][str(e["from"])]["person"]]
+        src = str(e["from"])
+        w = info["people"][info["cuts"][src.split("p")[0]]["bodies"][src]]
         suit(eo, d[k + "_suit"], w["shirt"], w.get("tie", [0.01] * 3))
 
 spec = importlib.util.spec_from_file_location("set_script", argv[1])
@@ -307,8 +384,11 @@ if "--stills" in argv:
         sc.frame_set(a + t)
         cam = cam_obs[c]
         if turn or dolly != 1:
-            K = d[f"kp_{c}"][int(np.argmin(np.abs(d[f"body_{c}_t"] - t)))]
-            o = Vector(((K[9] + K[10]) / 2).tolist())
+            if f"kp_{c}" in d.files:
+                K = d[f"kp_{c}"][int(np.argmin(np.abs(d[f"body_{c}_t"] - t)))]
+                o = Vector(((K[9] + K[10]) / 2).tolist())
+            else:  # a scene without measured people: the set script says where to look
+                o = Vector(getattr(h, "pivot", None) or cam.matrix_world @ Vector((0, 0, -5)))
             M = Matrix.Translation(o) @ Matrix.Rotation(np.radians(turn), 4, "Z") @ Matrix.Translation(-o) @ \
                 cam.matrix_world
             M.translation = o + dolly * (M.translation - o)

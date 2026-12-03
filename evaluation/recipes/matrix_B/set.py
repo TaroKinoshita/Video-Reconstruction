@@ -160,10 +160,30 @@ def build(h):
     h.wild(wg, 7, 26, 66)
     h.wild(over, 7, 0, 42)
 
-    # flying bullets' wakes in the slow-motion take, gun flashes are left to the effects stage
+    # guns, flashes and the slow bullets' wakes (frames from the film)
+    h.in_hand(h.pistol("Agent2"), 2, aim=(0, -8, 1.5), first=8)
+    h.in_hand(h.pistol("Neo3"), 3, pid="3p1", aim=(0, 18, 1.4), first=2)
+    h.flash("Flash4", 4, h.in_hand(h.pistol("Agent4"), 4), 18, .3)
+    h.in_hand(h.pistol("Neo5"), 5)
+    a6 = h.in_hand(h.pistol("Agent6"), 6, aim="6p1")
+    n6 = h.in_hand(h.pistol("Neo6"), 6, pid="6p1", aim="6")
+    h.flash("Flash6a", 6, n6, 3, .14, 2)
+    h.flash("Flash6b", 6, n6, 5, .24, 3)
+    h.flash("Flash6c", 6, a6, 51, .2, 2)
+    n7 = h.in_hand(h.pistol("Neo7"), 7, aim="7p1")
+    a7 = h.in_hand(h.pistol("Agent7"), 7, pid="7p1", aim="7")
+    h.flash("Flash7", 7, a7, 86, .2, 3)
+    for cut, tips, f0, f1 in ((6, n6, 8, 52), (7, a7, 0, 48), (7, n7, 0, 80)):
+        _, p, y = min(tips, key=lambda q: abs(q[0] - f0))
+        h.wake(f"Wake{cut}_{f1}", cut, p + y * .5, p + y * 6, f0, f1, r=.035 if cut == 6 else .018, rgb=(.05, .14, .22))
+    h.in_hand(h.pistol("Neo8"), 8, pid="8p1", aim="8")
+    h.in_hand(h.pistol("Agent8"), 8, aim="8p1")
+
     w = bpy.data.worlds.new("Dark")
     w.use_nodes = True
     w.node_tree.nodes["Background"].inputs[0].default_value = (.10, .15, .12, 1)
     w.node_tree.nodes["Background"].inputs[1].default_value = .13
     h.sc.world = w
     h.sc.view_settings.view_transform = "Standard"
+    h.sc.view_settings.look = "Medium High Contrast"
+    h.sc.view_settings.exposure = -.25

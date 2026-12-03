@@ -8,8 +8,7 @@
    ],
    "scale": 0.95,
    "people": {
-    "obs_0": "agent",
-    "obs_1": "neo"
+    "obs_0": "agent"
    },
    "why": "turn, scale and position from the shared columns (rows 4 m apart, 5.9 m along); which column is which: assumed from doors and extinguishers"
   },
@@ -218,5 +217,17 @@
    ],
    "jacket": true
   }
- }
+ },
+ "extras": [
+  {
+   "cut": 0,
+   "from": "3p1",
+   "sample": 4,
+   "to": [
+    -0.22,
+    -4.15
+   ],
+   "why": "Neo fills the left of the picture: only his back is seen, too little to measure; his pose from cut 3"
+  }
+ ]
 }

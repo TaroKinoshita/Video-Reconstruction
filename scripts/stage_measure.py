@@ -1,0 +1,93 @@
+"""Everything the stage needs from a film clip, in one command: cuts, people masks, cameras, bodies (local GPU).
+
+  python scripts/stage_measure.py VIDEO WORK_DIR TAG [--width 1280] [--max-people 4]
+
+Stages whose output exists are skipped (delete it to redo). WORK_DIR must be an ASCII path. Writes what
+scripts/stage_prep.py reads: WORK_DIR/TAG_shotNN.mp4, TAG_shotNN.masks.npz, body_NN/, shots.npz (with the bodies' scale),
+and place0.json: every cut in its own world, people = the tracks that are big enough, to be named and placed.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+LOCAL = Path(os.environ["LOCALAPPDATA"]) / "vrecon"
+
+
+def env(k: str) -> Path:
+    return LOCAL / "envs" / k / "Scripts" / "python.exe"
+
+
+def run(name: str, cmd: list, log: Path, cwd=ROOT) -> None:
+    t = time.time()
+    with open(log, "w", encoding="utf-8") as f:
+        p = subprocess.run([str(c) for c in cmd], cwd=cwd, stdout=f, stderr=subprocess.STDOUT,
+                           env=dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8"))
+    print(f"{name}: exit {p.returncode}, {time.time() - t:.0f} s", flush=True)
+    if p.returncode:
+        raise SystemExit(f"stage failed, see {log}")
+
+
+def big_people(npz: Path, most: int) -> list[str]:
+    """Tracks that are at some time at least 0.4 % of the picture and stay for a fifth of the cut (or 12 frames)."""
+    d = np.load(npz)
+    m, ids = d["masks"], json.loads(str(d["id_map"]))
+    area = {v: (m == int(k)).mean((1, 2)) for k, v in ids.items()}
+    ok = [v for v, a in area.items() if a.max() >= 0.004 and (a > 0.001).sum() >= min(12, 0.2 * len(m))]
+    return sorted(ok, key=lambda v: -area[v].sum())[:most]
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("video")
+    ap.add_argument("dir", type=Path)
+    ap.add_argument("tag")
+    ap.add_argument("--width", type=int, default=1280)
+    ap.add_argument("--max-people", type=int, default=4)
+    a = ap.parse_args()
+    d, g, py = a.dir.resolve(), a.tag, sys.executable
+    d.mkdir(parents=True, exist_ok=True)
+    if not (d / f"shots_{g}.json").exists():
+        run("cuts", [py, "scripts/multishot_cuts.py", a.video, d, g, "--width", a.width], d / "cuts.log")
+    n = len(json.loads((d / f"shots_{g}.json").read_text("utf-8"))["shots"])
+    for k in range(n):
+        v, m, rc = d / f"{g}_shot{k:02d}.mp4", d / f"{g}_shot{k:02d}.masks.npz", d / f"rc_{g}{k:02d}"
+        if not m.exists():
+            run(f"people {k}", [env("observe"), "gpu/observe/run_sam3.py", v, m, "--movers", "person", "--prompt-frame",
+                                "auto", "--min-present", "0.1", "--max-area", "0.9"], d / f"sam{k:02d}.log")
+        if not (rc / "4rc.npz").exists():
+            run(f"camera {k}", [env("4rc"), "inference.py", "--input", rc / "frames", "--save", rc / "4rc.npz"],
+                rc / "4rc.log", LOCAL / "src" / "4RC")
+    shots = [py, "scripts/stage_shots.py", d, g, d / "body_", d / "shots.npz"]
+    if not (d / "place0.json").exists():
+        run("lenses", shots, d / "shots.log")  # without bodies: only the lens is used
+        z = np.load(d / "shots.npz", allow_pickle=True)
+        info, cuts, people = json.loads(str(z["info"]))["shots"], {}, {}
+        for k in range(n):
+            who = big_people(d / f"{g}_shot{k:02d}.masks.npz", a.max_people)
+            N = info[k]["frames"]
+            fr = sorted(set(range(0, N, 2 if N < 60 else 3)) | {N - 1})
+            if who and not (d / f"body_{k:02d}.done").exists():
+                run(f"bodies {k}", [env("body"), "gpu/body/run_sam3dbody.py", d / f"{g}_shot{k:02d}.mp4",
+                                    d / f"{g}_shot{k:02d}.masks.npz", d / f"body_{k:02d}", "--focal",
+                                    info[k]["lens_35mm"] / 36 * int(z["W"]), "--min-area", "0.0008", "--frames", *fr,
+                                    "--labels", *who], d / f"body{k:02d}.log")
+                (d / f"body_{k:02d}.done").touch()
+            cuts[str(k)] = {"yaw_deg": 0, "xy": [0, 0], "why": "its own world", "people": {w: f"c{k}_{w}" for w in who}}
+            people |= {f"c{k}_{w}": {"top": [0.2, 0.2, 0.2], "legs": [0.08, 0.08, 0.1]} for w in who}
+        run("shots", shots, d / "shots.log")
+        (d / "place0.json").write_text(json.dumps({"cuts": cuts, "people": people}, indent=1), encoding="utf-8")
+    print((d / "shots.log").read_text("utf-8"))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

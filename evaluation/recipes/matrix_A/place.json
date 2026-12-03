@@ -153,6 +153,36 @@
    "raise": 0.1,
    "lens_35mm": 62,
    "why": "assumed: the pose at the end of cut 0, camera straight in front of the gun"
+  },
+  "5": {
+   "from": 4,
+   "sample": -12,
+   "frames": 18,
+   "person": "neo",
+   "part": "lhip",
+   "dist": 0.36,
+   "from_dir": [
+    0.2,
+    -0.3,
+    0.9
+   ],
+   "lens_35mm": 60,
+   "why": "assumed: a bullet grazes the clothes while Neo leans back in cut 4; which part is not visible"
+  },
+  "6": {
+   "from": 4,
+   "sample": -6,
+   "frames": 10,
+   "person": "neo",
+   "part": "rkne",
+   "dist": 0.4,
+   "from_dir": [
+    0.2,
+    -0.3,
+    0.9
+   ],
+   "lens_35mm": 60,
+   "why": "assumed: a bullet grazes the clothes while Neo leans back in cut 4; which part is not visible"
   }
  }
 }

@@ -47,10 +47,13 @@ fl.collision.thickness_outer = 0.01
 cloth = anim("cloth", d["cloth_v"], d["cloth_f"])
 g = cloth.vertex_groups.new(name="pin")
 g.add(list(range(pin)), 1.0, "REPLACE")
+for r in range(1, 6):  # a coat lies on the back below its top edge: without this it hangs from one line, like a rope
+    g.add(list(range(r * pin, (r + 1) * pin)), 0.5 - 0.08 * r, "REPLACE")
 c = cloth.modifiers.new("cloth", "CLOTH")
 s = c.settings
 s.quality, s.mass, s.vertex_group_mass, s.air_damping = 8, 0.6, "pin", 4.0
 s.tension_stiffness = s.compression_stiffness = 20
+s.pin_stiffness = 12
 s.shear_stiffness, s.bending_stiffness = 15, 30  # heavy coat cloth: soft cloth crumples into a rope
 if "slow" in d.files and float(d["slow"]) != 1:  # the cloth lives in real time, the film does not
     s.quality = 12

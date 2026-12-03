@@ -18,6 +18,9 @@ sc = bpy.context.scene
 a = next(m.frame for m in sc.timeline_markers if m.name == f"cut{cut}")
 cam = bpy.data.objects[f"Cam_{cut}"]
 for ob in bpy.data.objects:
+    if ob.name.startswith(("Wake", "Flash")):  # light effects, not shapes
+        ob.animation_data_clear()
+        ob.hide_render = True
     if ob.type == "MESH" and any(s.material and s.material.node_tree and any(n.type == "PRINCIPLED_VOLUME" or n.type == "VOLUME_PRINCIPLED"
                                  for n in s.material.node_tree.nodes) for s in ob.material_slots):
         ob.animation_data_clear()
