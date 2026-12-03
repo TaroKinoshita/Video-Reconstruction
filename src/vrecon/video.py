@@ -161,22 +161,42 @@ def frame_changes(frames) -> tuple[list[float], list[float], list[float]]:
     return hist_d, pix_d, [float(f.mean()) for f in small]
 
 
-def detect_shots_fine(frames, hist_cut: float = 0.9, pix_cut: float = 25.0, transition_max: int = 3
-                      ) -> tuple[list[tuple[int, int]], dict]:
+def form_changes(frames) -> list[float]:
+    """Per frame (vs the previous one): change of the brightness pattern with mean and contrast removed, so a dark
+    picture counts as much as a bright one (about 0 for a still shot, 0.8+ for unrelated pictures)."""
+    import cv2
+    import numpy as np
+
+    out, last = [], None
+    for f in frames:
+        g = cv2.resize(np.asarray(f), (160, 90), interpolation=cv2.INTER_AREA).astype(np.float32).mean(2)
+        g = (g - g.mean()) / (g.std() + 3.0)
+        out.append(0.0 if last is None else float(np.abs(g - last).mean()))
+        last = g
+    return out
+
+
+def detect_shots_fine(frames, hist_cut: float = 0.9, pix_cut: float = 25.0, transition_max: int = 3,
+                      form_cut: float = 0.6, form_peak: float = 1.5) -> tuple[list[tuple[int, int]], dict]:
     """Shot boundaries for edited footage (films): a cut where both the colour histogram and the pixels change at once
     (one test alone fires on fast motion or on lighting); no minimum shot length, so cuts a few frames apart are kept.
+    Dark scenes cut between pictures of the same few colours, so a sudden change of the picture's form (brightness
+    pattern with its mean and contrast taken out) that stands out from the frames around it is a cut as well.
     A run of at most `transition_max` frames between two cuts (a white flash, a whip blur, a one-frame dissolve) is a
     transition, not a shot: it is listed in params["transitions"] and still covered by the returned list, so the shots
     tile the video. Returns ([start, end) per shot, params)."""
     hist_d, pix_d, lum = frame_changes(frames)
     n = len(hist_d)
-    cuts = [i for i in range(1, n) if hist_d[i] >= hist_cut and pix_d[i] >= pix_cut]
+    form = form_changes(frames)
+    around = [max([form[j] for j in range(max(1, i - 4), min(n, i + 5)) if abs(j - i) > 1], default=0.0) for i in range(n)]
+    cuts = [i for i in range(1, n) if (hist_d[i] >= hist_cut and pix_d[i] >= pix_cut)
+            or (form[i] >= form_cut and form[i] >= form_peak * around[i])]
     bounds = [0] + cuts + [n]
     shots = [(a, b) for a, b in zip(bounds, bounds[1:]) if b > a]
     transitions = [(a, b) for a, b in shots if b - a <= transition_max and 0 < a and b < n]
-    params = {"detector": "fine (histogram + pixel change)", "hist_cut": hist_cut, "pix_cut": pix_cut,
+    params = {"detector": "fine (histogram + pixel change, or form)", "form_cut": form_cut, "form_peak": form_peak, "hist_cut": hist_cut, "pix_cut": pix_cut,
               "transition_max": transition_max, "transitions": transitions,
-              "cut_scores": {int(i): [round(hist_d[i], 2), round(pix_d[i], 1)] for i in cuts}}
+              "cut_scores": {int(i): [round(hist_d[i], 2), round(pix_d[i], 1), round(form[i], 2)] for i in cuts}}
     return shots, params
 
 

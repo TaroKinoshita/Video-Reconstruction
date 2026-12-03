@@ -137,7 +137,8 @@
    "frames": 18,
    "person": "agent",
    "hand": "rmid",
-   "dist": 0.5,
+   "dist": 0.62,
+   "raise": 0.1,
    "lens_35mm": 62,
    "why": "assumed: the pose at the end of cut 0, camera straight in front of the gun"
   },
@@ -147,7 +148,8 @@
    "frames": 6,
    "person": "agent",
    "hand": "rmid",
-   "dist": 0.5,
+   "dist": 0.62,
+   "raise": 0.1,
    "lens_35mm": 62,
    "why": "assumed: the pose at the end of cut 0, camera straight in front of the gun"
   }

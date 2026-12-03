@@ -2,8 +2,9 @@
 
   python scripts/stage_prep.py SHOTS.npz PLACE.json BODY_DIR_PREFIX VIDEO_PREFIX OUT.npz
 
-SHOTS.npz   per-cut cameras (Blender axes, metres, floor at z = 0): s{c}_cam [N,4,4], s{c}_pts, s{c}_col, info.shots
-PLACE.json  {"cuts": {"0": {"yaw_deg": .., "xy": [..], "why": ".."}}, "labels": {...}}: where each cut's own world sits in the
+SHOTS.npz   (scripts/stage_shots.py) per-cut cameras (Blender axes, metres, floor at z = 0): s{c}_cam [N,4,4], s{c}_pts, s{c}_col, info.shots
+PLACE.json  {"cuts": {"0": {"yaw_deg": .., "xy": [..], "why": "..", "people": {"obs_0": "neo"},
+            "airborne": true, "touching": true}}, "people": {...}}: where each cut's own world sits in the
             common one (turn about z, then shift). Measured or assumed, "why" says which.
 BODY_DIR_PREFIX + "00" ...: gpu/body/run_sam3dbody.py output (OpenGL camera axes).
 Bodies are scaled about the camera so that the lowest point rests on the floor (the picture does not change), with
@@ -64,6 +65,76 @@ def cloth(V, F, G, GF, ts, pin) -> np.ndarray:
     return np.load(cache)["v"]
 
 
+def body(folder: str, label: str, C, lens35: float, p: dict):
+    """One person's samples in a cut: times, scale about the camera per sample, (vertices - camera, camera, faces),
+    keypoints - camera. Feet on the floor unless place.json says "airborne"."""
+    ts, Vs, ks, Ks = [], [], [], []
+    for f in sorted(Path(folder).glob(f"f*_{label}_0.ply")):
+        t = int(f.name[1:5])
+        v, F = read_ply(f)
+        R, T = C[t, :3, :3], C[t, :3, 3]
+        d = v @ R.T
+        kp = json.loads((f.parent / (f.name[:-6] + ".json")).read_text("utf-8"))["metadata"]["people"][0]
+        Ks.append(np.array(kp["keypoints_3d"]) * [1, -1, -1] @ R.T)
+        low = np.percentile(d[:, 2], 0.5)
+        lens = lens35 / 36
+        q = v[v[:, 1] < np.percentile(v[:, 1], 3)]  # lowest in the picture: are the feet inside the frame?
+        inside = (np.abs(lens * q[:, 1] / q[:, 2]) < 0.5 * 534 / 1280).mean() > 0.5
+        k = -T[2] / low if low < -0.05 and inside and not p.get("airborne") else np.nan
+        ts.append(t)
+        Vs.append((d, T, F))
+        ks.append(k if 0.5 < k < 2.0 else np.nan)
+    if not ts:
+        return None
+    k = np.array(ks)
+    ok = np.isfinite(k)
+    if ok.any():
+        med = np.median(k[ok])
+        k = np.interp(ts, np.array(ts)[ok], np.clip(k[ok], 0.8 * med, 1.25 * med))
+        k = np.array([np.median(k[max(0, i - 3):i + 4]) for i in range(len(k))])
+    else:
+        k = np.ones(len(ts))
+    return ts, k, Vs, Ks
+
+
+def meet(a, b) -> np.ndarray:
+    """Factor per sample of b so that the wrists of two people holding each other are equally far from the camera."""
+    ta, ka, _, Ka = a
+    tb, kb, _, Kb = b
+    out = []
+    for t, k, q in zip(tb, kb, Kb):
+        i = int(np.argmin(np.abs(np.array(ta) - t)))
+        pairs = [(ka[i] * Ka[i][m], k * q[n]) for m in (41, 62) for n in (41, 62)]
+        x, y = min(pairs, key=lambda w: np.linalg.norm(w[0] / np.linalg.norm(w[0]) - w[1] / np.linalg.norm(w[1])))
+        out.append(np.linalg.norm(x) / np.linalg.norm(y))
+    out = np.array(out)
+    return np.array([np.median(out[max(0, i - 2):i + 3]) for i in range(len(out))])
+
+
+def planted(C, V, K, ts):
+    """The feet stay where they are: the rest is camera drift (slow) and depth noise (fast). C, V, K, largest shift."""
+    cam = C[ts, :3, 3].copy()
+    feet = (K[:, 13] + K[:, 14]) / 2
+    anchor = np.median(feet[:max(3, len(feet) // 8)], 0)
+    off = np.zeros_like(feet)
+    off[:, :2] = anchor[:2] - feet[:, :2]
+    g = np.exp(-0.5 * (np.arange(-12, 13) / 4.0) ** 2)
+    pad = np.pad(off, ((12, 12), (0, 0)), mode="edge")
+    off = np.stack([np.convolve(pad[:, i], g / g.sum(), "valid") for i in range(3)], 1)
+    full = np.stack([np.interp(np.arange(len(C)), ts, off[:, i]) for i in range(3)], 1)
+    C = C.copy()
+    C[:, :3, 3] += full
+    cam, V, K = cam + off, V + off[:, None], K + off[:, None]
+    d_ = (K[:, 13] + K[:, 14]) / 2 - cam
+    s_ = ((anchor - cam)[:, :2] * d_[:, :2]).sum(1) / (d_[:, :2] ** 2).sum(1)
+    s_ = np.clip(s_, 0.75, 1.3)[:, None, None]
+    V, K = cam[:, None] + s_ * (V - cam[:, None]), cam[:, None] + s_ * (K - cam[:, None])
+    lift = np.percentile(V[:, :, 2], 0.3, axis=1)  # and they stay on the floor
+    V[:, :, 2] -= lift[:, None]
+    K[:, :, 2] -= lift[:, None]
+    return C, V, K, round(float(np.abs(full).max()), 2)
+
+
 def main() -> int:
     shots, pl, bodies, out = np.load(sys.argv[1], allow_pickle=True), json.loads(Path(sys.argv[2]).read_text("utf-8")), \
         sys.argv[3], Path(sys.argv[5])
@@ -77,65 +148,31 @@ def main() -> int:
         data[f"cam_{c}"] = C
         data[f"pts_{c}"] = (shots[f"s{c}_pts"] @ P[:3, :3].T + P[:3, 3]).astype(np.float32)
         data[f"col_{c}"] = shots[f"s{c}_col"]
+        who = p.get("people") or {"obs_0": p.get("person", f"person_{c}")}  # mask label -> person
         meta["cuts"][key] = {"frames": len(C), "lens_35mm": info[c]["lens_35mm"], "why": p.get("why", ""),
-                             "person": p.get("person", f"person_{c}")}
-        ts, Vs, ks, Ks = [], [], [], []
-        for f in sorted(Path(f"{bodies}{c:02d}").glob("f*_0.ply")):
-            t = int(f.name[1:5])
-            v, F = read_ply(f)
-            R, T = C[t, :3, :3], C[t, :3, 3]
-            d = v @ R.T
-            kp = json.loads((f.parent / (f.name[:-6] + ".json")).read_text("utf-8"))["metadata"]["people"][0]
-            Ks.append(np.array(kp["keypoints_3d"]) * [1, -1, -1] @ R.T)
-            low = np.percentile(d[:, 2], 0.5)
-            lens = info[c]["lens_35mm"] / 36
-            q = v[v[:, 1] < np.percentile(v[:, 1], 3)]  # lowest in the picture: are the feet inside the frame?
-            inside = (np.abs(lens * q[:, 1] / q[:, 2]) < 0.5 * 534 / 1280).mean() > 0.5
-            k = -T[2] / low if low < -0.05 and inside else np.nan
-            ts.append(t)
-            Vs.append((d, T))
-            ks.append(k if 0.5 < k < 2.0 else np.nan)
-        if not ts:
-            continue
-        k = np.array(ks)
-        ok = np.isfinite(k)
-        if ok.any():
-            med = np.median(k[ok])
-            k = np.interp(ts, np.array(ts)[ok], np.clip(k[ok], 0.8 * med, 1.25 * med))
-            k = np.array([np.median(k[max(0, i - 3):i + 4]) for i in range(len(k))])
-        else:
-            k = np.ones(len(ts))
-        data[f"body_{c}_t"] = np.array(ts)
-        data[f"body_{c}_v"] = np.stack([T + s * d for s, (d, T) in zip(k, Vs)]).astype(np.float32)
-        data[f"body_{c}_f"] = F
-        w = pl["people"][meta["cuts"][key]["person"]]
-        V, K = data[f"body_{c}_v"].astype(np.float64), np.stack([T + s * q for s, q, (_, T) in zip(k, Ks, Vs)])
-        if p.get("planted"):  # the feet stay where they are: the rest is camera drift (slow) and depth noise (fast)
-            cam = C[ts, :3, 3].copy()
-            feet = (K[:, 13] + K[:, 14]) / 2
-            anchor = np.median(feet[:max(3, len(feet) // 8)], 0)
-            off = np.zeros_like(feet)
-            off[:, :2] = anchor[:2] - feet[:, :2]
-            g = np.exp(-0.5 * (np.arange(-12, 13) / 4.0) ** 2)
-            pad = np.pad(off, ((12, 12), (0, 0)), mode="edge")
-            off = np.stack([np.convolve(pad[:, i], g / g.sum(), "valid") for i in range(3)], 1)
-            full = np.stack([np.interp(np.arange(len(C)), ts, off[:, i]) for i in range(3)], 1)
-            C[:, :3, 3] += full
-            cam, V, K = cam + off, V + off[:, None], K + off[:, None]
-            d_ = (K[:, 13] + K[:, 14]) / 2 - cam
-            s_ = ((anchor - cam)[:, :2] * d_[:, :2]).sum(1) / (d_[:, :2] ** 2).sum(1)
-            s_ = np.clip(s_, 0.75, 1.3)[:, None, None]
-            V, K = cam[:, None] + s_ * (V - cam[:, None]), cam[:, None] + s_ * (K - cam[:, None])
-            lift = np.percentile(V[:, :, 2], 0.3, axis=1)  # and they stay on the floor
-            V[:, :, 2] -= lift[:, None]
-            K[:, :, 2] -= lift[:, None]
-            data[f"body_{c}_v"], data[f"cam_{c}"] = V.astype(np.float32), C
-            meta["cuts"][key]["planted_shift_m"] = round(float(np.abs(full).max()), 2)
-        if len(V) > 2:  # light smoothing over the samples (one-frame estimates shake)
-            V[1:-1], K[1:-1] = (0.2 * x[:-2] + 0.6 * x[1:-1] + 0.2 * x[2:] for x in (V.copy(), K.copy()))
-            data[f"body_{c}_v"] = V.astype(np.float32)
-        data[f"kp_{c}"] = K.astype(np.float32)
-        hold[c] = (V, K, F, w, np.array(ts))
+                             "person": next(iter(who.values()), None), "bodies": {}}
+        first = None
+        for j, (label, name) in enumerate(who.items()):
+            pid = key if j == 0 else f"{key}p{j}"
+            got = body(f"{bodies}{c:02d}", label, C, info[c]["lens_35mm"], p)
+            if got is None:
+                continue
+            ts, k, Vs, Ks = got
+            if first is not None and p.get("touching"):
+                k = k * meet(first, (ts, k, Vs, Ks))
+            first = first or (ts, k, Vs, Ks)
+            F = Vs[0][2]
+            V = np.stack([T + s * d for s, (d, T, _) in zip(k, Vs)])
+            K = np.stack([T + s * q for s, q, (_, T, _) in zip(k, Ks, Vs)])
+            if p.get("planted"):
+                C, V, K, meta["cuts"][key]["planted_shift_m"] = planted(C, V, K, ts)
+                data[f"cam_{c}"] = C
+            if len(V) > 2:  # light smoothing over the samples (one-frame estimates shake)
+                V[1:-1], K[1:-1] = (0.2 * x[:-2] + 0.6 * x[1:-1] + 0.2 * x[2:] for x in (V.copy(), K.copy()))
+            data[f"body_{pid}_t"], data[f"body_{pid}_f"] = np.array(ts), F
+            data[f"body_{pid}_v"], data[f"kp_{pid}"] = V.astype(np.float32), K.astype(np.float32)
+            meta["cuts"][key]["bodies"][pid] = name
+            hold[pid] = (V, K, F, pl["people"][name], np.array(ts))
     best = max(((c, garment.label_pose(h[1])) for c, h in hold.items()),
                key=lambda q: min(np.linalg.norm(hold[q[0]][1][q[1]][i] - hold[q[0]][1][q[1]][j]) for i in (41, 62)
                                  for j in (0, 9, 10, 69, 11, 12)))
@@ -150,11 +187,12 @@ def main() -> int:
         G, GF = garment.skirt(V, K, w["coat"])
         data[f"skirt_{c}_v"], data[f"skirt_{c}_f"] = cloth(V, F, G, GF, ts, 56), GF
     for key, e in pl.get("closeups", {}).items():  # a close-up of a pose another cut shows: camera in front of the hand
-        c, src = int(key), e["from"]
+        c, src = int(key), str(e["from"])
         V, K = hold[src][0][e.get("sample", -1)], hold[src][1][e.get("sample", -1)]
         hand, face = K[garment.KP[e["hand"]]], K[0]
         out_ = garment.unit(hand - face)
-        eye = hand + e["dist"] * out_ + np.array([0, 0, e.get("raise", 0.0)])
+        hand = hand + [0, 0, e.get("raise", 0.0)]  # what the hand holds sits above it
+        eye = hand + e["dist"] * out_
         z = -garment.unit(hand + 0.15 * (face - hand) - eye)
         x = garment.unit(np.cross([0, 0, 1.0], z))
         M = np.eye(4)
@@ -164,9 +202,10 @@ def main() -> int:
         if f"suit_{src}" in data:
             data[f"suit_{c}"] = data[f"suit_{src}"]
         data[f"body_{c}_col"], data[f"kp_{c}"] = data[f"body_{src}_col"], K[None].astype(np.float32)
-        meta["cuts"][key] = {"frames": e["frames"], "lens_35mm": e["lens_35mm"], "why": e["why"], "person": e["person"]}
+        meta["cuts"][key] = {"frames": e["frames"], "lens_35mm": e["lens_35mm"], "why": e["why"], "person": e["person"],
+                             "bodies": {key: e["person"]}}
     for e in pl.get("extras", []):  # a person another cut shows, standing in this cut on one pose, feet on the floor
-        V, K, F, w, ts = hold[e["from"]]
+        V, K, F, w, ts = hold[str(e["from"])]
         v = V[e.get("sample", -1)]
         v = v - [0, 0, v[:, 2].min()]
         n = f"extra{e['cut']}_{e['from']}"

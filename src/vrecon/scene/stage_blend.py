@@ -238,20 +238,19 @@ for c, (a, n) in slots.items():
     mk = sc.timeline_markers.new(f"cut{c}", frame=a)
     mk.camera = ob
     cam_obs[c] = ob
-    if f"body_{c}_v" not in d.files:
-        continue
-    who = info["cuts"][str(c)]["person"]
-    pc = collection(f"{who}_cut{c}", people)
-    ts = d[f"body_{c}_t"]
-    bo = animated(f"{who}_{c}_body", d[f"body_{c}_v"], d[f"body_{c}_f"], ts, a, n, pc, rgb=d[f"body_{c}_col"])
-    if f"suit_{c}" in d.files:
-        suit(bo, d[f"suit_{c}"], info["people"][who]["shirt"], info["people"][who].get("tie", [0.01] * 3))
-    coat = info.get("people", {}).get(who, {}).get("coat_colour", [0.01, 0.01, 0.01])
-    for g in ("jacket", "skirt"):
-        if f"{g}_{c}_v" in d.files:
-            o = animated(f"{who}_{c}_{g}", d[f"{g}_{c}_v"], d[f"{g}_{c}_f"], ts, a, n, pc, colour=coat, rough=0.55)
-            m = o.modifiers.new("thick", "SOLIDIFY")
-            m.thickness = 0.008
+    for pid, who in info["cuts"][str(c)].get("bodies", {}).items():
+        w = info["people"][who]
+        pc = collection(f"{who}_cut{c}", people)
+        ts = d[f"body_{pid}_t"]
+        bo = animated(f"{who}_{c}_body", d[f"body_{pid}_v"], d[f"body_{pid}_f"], ts, a, n, pc, rgb=d[f"body_{pid}_col"])
+        if f"suit_{pid}" in d.files:
+            suit(bo, d[f"suit_{pid}"], w["shirt"], w.get("tie", [0.01] * 3))
+        for g in ("jacket", "skirt"):
+            if f"{g}_{pid}_v" in d.files:
+                o = animated(f"{who}_{c}_{g}", d[f"{g}_{pid}_v"], d[f"{g}_{pid}_f"], ts, a, n, pc,
+                             colour=w.get("coat_colour", [0.01] * 3), rough=0.55)
+                m = o.modifiers.new("thick", "SOLIDIFY")
+                m.thickness = 0.008
 
 for e in info.get("extras", []):
     k, (a, n) = f"extra{e['cut']}_{e['from']}", slots[e["cut"]]
