@@ -383,7 +383,9 @@ class Session:
     # ---------- render
     def render(self, view: str = "source", frame: int = 0, azimuth: float = 45.0, elevation: float = 35.0,
                distance: float | None = None, target: list[float] | None = None, highlight: list[str] | None = None,
-               hide: list[str] | None = None, width: int = 960) -> dict:
+               hide: list[str] | None = None, width: int = 960, mark_box: list[list[float]] | None = None) -> dict:
+        """mark_box = [lo, hi]: the observed static points inside that world box are drawn as green dots on the film
+        half of the source view (an issue's extent_min / extent_max shows which thing in the film it is about)."""
         ev, sc = self.c["ev"], self.scene()
         W, H = (int(v) for v in ev["size"])
         frame = int(np.clip(frame, 0, len(ev["cam_T"]) - 1))
@@ -403,6 +405,19 @@ class Session:
             v = render.View(ev["cam_R"][frame], ev["cam_T"][frame], float(ev["f"]) * w / W, w, h)
             img = render.draw(v, sc, ground, pts, bd, label_names=highlight or (), hide=tuple(hide or ()))
             film = self._film(frame, w, h)
+            if film is not None and mark_box is not None:
+                film = film.copy()
+                lo, hi = (np.asarray(b, float) for b in mark_box)
+                X = ev["Q"].astype(np.float64)
+                X = X[np.all((X >= lo) & (X <= hi), 1)][::2]
+                c = (X - ev["cam_T"][frame]) @ ev["cam_R"][frame]
+                c = c[c[:, 2] > 0.05]
+                fw = float(ev["f"]) * w / W
+                u = (fw * c[:, 0] / c[:, 2] + w / 2).astype(int)
+                v = (fw * c[:, 1] / c[:, 2] + h / 2).astype(int)
+                ok = (u >= 0) & (u < w) & (v >= 0) & (v < h)
+                for a, b in zip(u[ok][:3000], v[ok][:3000]):
+                    cv2.circle(film, (int(a), int(b)), 1, (0, 255, 0), -1)
             img = np.concatenate([film, img], 1) if film is not None else img
         else:
             h = int(width * 0.6)

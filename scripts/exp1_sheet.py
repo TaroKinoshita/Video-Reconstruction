@@ -39,12 +39,12 @@ def copy_run(src: Path, scene: Path, name: str) -> Session:
 
 
 sysd, empd = W / f"{args.exp}_system_{args.rep}", W / f"{args.exp}_empty_{args.rep}"
-for d in (sysd, empd):
-    if not d.is_dir():
-        sys.exit(f"missing run dir {d}")
+if not sysd.is_dir():
+    sys.exit(f"missing run dir {sysd}")
 variants = [("own parts, no agent (rev 0000)", copy_run(sysd, sysd / "revisions" / "scene_0000.json", "noagent")),
-            (f"own parts + agent ({args.rep})", copy_run(sysd, sysd / "scene.json", "system")),
-            (f"agent from empty = MAVE ({args.rep})", copy_run(empd, empd / "scene.json", "empty"))]
+            (f"own parts + agent ({args.exp} {args.rep})", copy_run(sysd, sysd / "scene.json", "system"))]
+if empd.is_dir():  # the from-empty run exists only in experiments that had one
+    variants.append((f"agent from empty = MAVE ({args.rep})", copy_run(empd, empd / "scene.json", "empty")))
 n = len(variants[0][1].c["ev"]["cam_T"])
 frames = np.linspace(0, n - 1, args.frames + 2)[1:-1].astype(int)
 rows = []

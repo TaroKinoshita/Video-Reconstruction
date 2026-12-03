@@ -321,7 +321,8 @@ def extract_structures(ev: dict, with_points: bool = False) -> list[dict]:
                     "residual_m": round(float(np.median(np.abs(r[keep]))), 3),
                     "extent_min": lo.round(2).tolist(), "extent_max": hi.round(2).tolist(),
                     "area_m2": round(len({(int(a // 1), int(b // 1)) for a, b in P[:, :2]}) * 1.0, 1),
-                    "height_grid_2_5m": grid[:80]})
+                    "height_grid_2_5m": grid[:80],
+                    "keyframes_seen": sorted({int(ev["kf"][k]) for k in ev["Q_kf"][cls == 0][comp]})[:12]})
         if with_points:  # layers too: the checks test whether a surface through them can be built
             out[-1]["_P"] = P
     sem_all = ev["Q_sem"] if "Q_sem" in ev else np.full(len(X), -1)

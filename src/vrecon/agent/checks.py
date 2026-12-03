@@ -549,7 +549,9 @@ def coverage(ev: dict, scene: dict, mesh_vox: set | None, people: dict | None = 
         issues.append({"id": iid, "check": "coverage", **info, "center": [round(float(v), 2) for v in c],
                        "distance_from_camera_path_m": round(near, 1), "justifiable": not must,
                        "person_px_hidden_if_built": hidden, "seen_through_share": round(thru, 3), "keyframes_hiding_a_person": views,
-                       "text": f"Observed {st['class']} {kind}"
+                       "text": (f"See it first: render source at a frame from keyframes_seen with mark_box "
+                                f"[extent_min, extent_max]. " if st.get("keyframes_seen") else "")
+                               + f"Observed {st['class']} {kind}"
                                + (f" recognised as {st['recognised']}" if st.get("recognised") else "")
                                + f" ({st['points']} points) around "
                                f"{[round(float(v), 1) for v in c]}, extent {st['extent_min']} to {st['extent_max']}, "

@@ -12,6 +12,7 @@ people). Steps (each skipped when its output exists, so a stopped run resumes):
   5 people   multicut_people.py (scale and up per cut from the bodies)
   6 place    every cut outside the reference group that has GVHMR is placed by multicut_place.py (turn and position
              searched, both kept as assumptions in place.json), one after the other on the same run
+  6b refine  multicut_rigidfit.py: each linked / placed cut re-placed as a whole when held-out frames agree better
   7 scene    multicut_scene.py --fuse: Blender scene + sheets next to the film
 Writes OUT_DIR/pipeline.json with what was linked, what was placed and what could not be.
 """
@@ -132,6 +133,16 @@ def main() -> int:
         placed.append({"cut": c, "anchor": anchor, "identity": idrep, **{k: v for k, v in json.loads((nxt / "place.json").read_text(encoding="utf-8")).items()
                                     if k in ("measured", "assumed")}})
         cur = nxt
+    # 6b re-place every linked or placed cut as a whole (6 DoF) against the others; kept per cut only when it
+    # raises agreement on held-out frames (multicut_rigidfit.py, DESIGN_MULTICUT 10.3)
+    inside = sorted(set(main_g) | {p["cut"] for p in placed})
+    if len(inside) >= 2:
+        ref_dir = out / "refined"
+        if not (ref_dir / "rigidfit.json").exists():
+            run([PY, ROOT / "scripts/multicut_rigidfit.py", cur, prefix, ref_dir, "--cuts", ",".join(map(str, inside)),
+                 *(["--exclude", a.exclude] if a.exclude else [])], out / "refined.log")
+        rep["refined"] = json.loads((ref_dir / "rigidfit.json").read_text(encoding="utf-8"))
+        cur = ref_dir
     rep.update({"placed": placed, "not_placed": unplaced, "final_run": str(cur)})
     # 7 scene
     skip = ",".join(str(u["cut"]) for u in unplaced)
