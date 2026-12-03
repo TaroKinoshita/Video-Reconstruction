@@ -112,3 +112,4 @@ asks; the user approves downloads and anything sent to outside services.
 - Agent (from parts) on 15 shots with the sky dome: 76.54 vs no-agent 75.81 (+0.7); scene guard adopted (PLAN_v1_1.md 12.15-12.19). Depth-by-people closed (12.14).
 - exp6 (2026-12-03): 50 shots with agent + guard 79.24 vs no-agent 78.73; 3-run spread about 1 point, as large as the gain. 10 runs not submitted (rule deadlock, next). PLAN_v1_1.md 12.20.
 - exp7 (2026-12-03): rule fix (unbuildable release, build hint, see-through for floors); 7 of the 10 stuck runs submit, the other 3 on a rerun after the floor fix, mean 73.35 vs 72.77 before and 73.12 no-agent (PLAN_v1_1.md 12.21). Judge looks from the .blend, not from the agent render (12.23).
+- exp9 (2026-12-03): the agent sees a still of the real .blend (PLAN_v1_1.md 12.24). 2 shots: no visual gain; its plain boxes look worse than the film-coloured backdrop.

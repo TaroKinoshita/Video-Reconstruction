@@ -22,7 +22,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from vrecon.agent import checks, prims, render
+from vrecon.agent import checks, prims, realview, render
 from vrecon.agent import evidence as evmod
 
 _CACHE: dict = {}
@@ -419,6 +419,9 @@ class Session:
                 for a, b in zip(u[ok][:3000], v[ok][:3000]):
                     cv2.circle(film, (int(a), int(b)), 1, (0, 255, 0), -1)
             img = np.concatenate([film, img], 1) if film is not None else img
+            if self.run.get("prep"):  # the .blend as a person would see it, left of the labelled drawing
+                real = cv2.resize(realview.still(self.run, sc, frame, w, (W, H)), (w, h), interpolation=cv2.INTER_AREA)
+                img = np.concatenate([img[:, :-w], real, img[:, -w:]], 1)
         else:
             h = int(width * 0.6)
             cams = ev["cam_T"]
@@ -442,8 +445,12 @@ class Session:
         path.write_bytes(buf.tobytes())
         self._log("render", {"view": view, "frame": frame, "path": path.name})
         scale = (W / (width // 2)) if view == "source" else None
-        return {"path": str(path), "note": (f"left: the film; right: the scene from the shot's camera; a point (x, y) "
-                                            f"in either half is video pixel ({scale:.2f} x, {scale:.2f} y) for "
+        panels = ("left: the film; middle: the real scene as rendered (system meshes with film colours, your "
+                  "primitives in their own colours, people); right: the same scene as a drawing with names, where the "
+                  "backdrop is only sparse dots. Judge what is missing from the middle picture"
+                  if self.run.get("prep") else "left: the film; right: the scene from the shot's camera")
+        return {"path": str(path), "note": (f"{panels}; a point (x, y) measured from its own picture's left edge "
+                                            f"is video pixel ({scale:.2f} x, {scale:.2f} y) for "
                                             f"pixel_to_world" if view == "source"
                                             else "yellow: camera path, dot: camera at this frame") +
                 "; colours: brown trunks/posts, green foliage, grey other, coloured dots people"}
@@ -492,7 +499,8 @@ class Session:
 
 
 def init_run(run_dir: str | Path, evidence: str, people: str, parts: str, video: str | None, mode: str,
-             task: str = "", fps: float | None = None, target_min: float = 15, limit_min: float = 30) -> dict:
+             task: str = "", fps: float | None = None, target_min: float = 15, limit_min: float = 30,
+             prep: str | None = None) -> dict:
     """mode 'empty': cameras and people only, as MAVE eq. 7; 'system': start from the system's parts."""
     d = Path(run_dir)
     d.mkdir(parents=True, exist_ok=True)
@@ -509,6 +517,8 @@ def init_run(run_dir: str | Path, evidence: str, people: str, parts: str, video:
     ab = lambda x: str(Path(x).resolve()) if x else None  # noqa: E731  (the tool server runs in the run folder)
     run = {"evidence": ab(evidence), "people": ab(people), "parts": ab(parts), "video": ab(video), "mode": mode,
            "task": task, "fps": fps, "budget_min": {"target": target_min, "limit": limit_min}, "started": time.time()}
+    if prep:  # source renders then also show the real .blend (realview.py)
+        run["prep"] = ab(prep)
     (d / "run.json").write_text(json.dumps(run, indent=1), encoding="utf-8")
     (d / "scene.json").write_text(json.dumps(sc, indent=1), encoding="utf-8")
     (d / "revisions").mkdir(exist_ok=True)

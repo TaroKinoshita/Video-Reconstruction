@@ -93,7 +93,7 @@ def cmd_evidence(a) -> int:
 def cmd_init(a) -> int:
     from vrecon.agent.session import init_run
     print(json.dumps(init_run(a.run, a.evidence, a.people, a.parts, a.video, a.mode, a.task, a.fps,
-                              a.target, a.limit)))
+                              a.target, a.limit, a.prep)))
     return 0
 
 
@@ -223,13 +223,12 @@ def cmd_blend(a) -> int:
     run = Path(a.run).resolve()
     meta = json.loads((run / "run.json").read_text(encoding="utf-8"))
     spec = run / "spec.json"
+    from vrecon.agent import realview
     sc = json.loads((run / "scene.json").read_text(encoding="utf-8"))
-    sc["up_R"] = np.load(meta["evidence"])["up_R"].tolist() if "up_R" in np.load(meta["evidence"]).files else None
     Path(a.out).resolve().parent.mkdir(parents=True, exist_ok=True)
-    spec.write_text(json.dumps(sc), encoding="utf-8")
+    realview.write_spec(sc, meta["evidence"], spec)
     cmd = [a.blender, "-b", "--factory-startup", "-P", str(ROOT / "src/vrecon/scene/mave_blend.py"), "--",
-           str(Path(a.prep).resolve()), str(Path(a.out).resolve()), "--size", str(a.size[0]), str(a.size[1]),
-           "--fps", str(a.fps), "--people-anim", meta["people"], "--parts", meta["parts"], "--spec", str(spec)]
+           *realview.build_args(meta, a.prep, a.out, a.size, a.fps, spec)]
     cmd += a.extra.split() if a.extra else []
     p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     lines = [l for l in (p.stdout + p.stderr).splitlines() if l.startswith(("saved", "Error", "Traceback")) or "Error" in l]
@@ -257,6 +256,7 @@ def main() -> int:
     i.add_argument("--mode", choices=["empty", "system"], default="empty")
     i.add_argument("--task", default="")
     i.add_argument("--fps", type=float, default=None)
+    i.add_argument("--prep", default=None, help="PREP.npz: source renders then also show the real .blend")
     i.add_argument("--target", type=float, default=15)
     i.add_argument("--limit", type=float, default=30)
     r = sub.add_parser("run")

@@ -117,8 +117,8 @@ def render(view: str = "source", frame: int = 0, azimuth: float = 45.0, elevatio
            distance: float | None = None, target: list[float] | None = None,
            highlight: list[str] | None = None, hide: list[str] | None = None,
            mark_box: list[list[float]] | None = None) -> dict:
-    """Draw a diagnostic picture and return its path (open it with Read). view: 'source' (film | scene from the
-    shot camera at frame), 'orbit' (around target at azimuth / elevation / distance), 'top' (plan view).
+    """Draw a diagnostic picture and return its path (open it with Read). view: 'source' (film | real
+    scene | named drawing, from the shot camera at frame; the returned note says which panels there are), 'orbit' (around target at azimuth / elevation / distance), 'top' (plan view).
     highlight: primitive names to label in red; hide: classes not to draw (e.g. ["foliage"]).
     mark_box: [extent_min, extent_max] of an issue: its observed points are drawn as green dots on the film, at a
     frame from the issue's keyframes_seen, so you see which thing in the film the issue is about before you build
