@@ -111,3 +111,4 @@ asks; the user approves downloads and anything sent to outside services.
 - S3: one command `scripts/multicut_pipeline.py` (DESIGN_MULTICUT.md 6); scenes A and B. Next: GVHMR for cuts without a body (B cut 3) so they can be placed; per-place background fixes.
 - Agent (from parts) on 15 shots with the sky dome: 76.54 vs no-agent 75.81 (+0.7); scene guard adopted (PLAN_v1_1.md 12.15-12.19). Depth-by-people closed (12.14).
 - exp6 (2026-12-03): 50 shots with agent + guard 79.24 vs no-agent 78.73; 3-run spread about 1 point, as large as the gain. 10 runs not submitted (rule deadlock, next). PLAN_v1_1.md 12.20.
+- exp7 (2026-12-03): rule fix (unbuildable release, build hint, see-through for floors); the 10 stuck runs all submit, mean 73.35 vs 72.77 before and 73.12 no-agent (PLAN_v1_1.md 12.21). Scenes stay thin.
