@@ -26,7 +26,8 @@
    ],
    "person": "neo",
    "why": "reference",
-   "planted": true
+   "planted": true,
+   "slow": 2
   },
   "7": {
    "yaw_deg": 174.6,

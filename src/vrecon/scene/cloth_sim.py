@@ -3,7 +3,7 @@
     blender -b --factory-startup -P src/vrecon/scene/cloth_sim.py -- IN.npz OUT.npz
 
 IN: body_v [T,N,3], body_f, cloth_v [T,M,3] (a guess per sample; only the first `pin` vertices are followed), cloth_f,
-t [T] film frames, pin. OUT: v [T,M,3]. The cloth settles for 40 frames on the first pose before the shot starts.
+t [T] film frames, pin, slow (slow motion: how many times longer the film shows it than it took). OUT: v [T,M,3]. The cloth settles for 40 frames on the first pose before the shot starts.
 """
 import sys
 
@@ -49,11 +49,18 @@ g = cloth.vertex_groups.new(name="pin")
 g.add(list(range(pin)), 1.0, "REPLACE")
 c = cloth.modifiers.new("cloth", "CLOTH")
 s = c.settings
-s.quality, s.mass, s.vertex_group_mass, s.air_damping = 8, 0.5, "pin", 2.0
+s.quality, s.mass, s.vertex_group_mass, s.air_damping = 8, 0.6, "pin", 4.0
 s.tension_stiffness = s.compression_stiffness = 20
-s.shear_stiffness, s.bending_stiffness = 8, 1.5
+s.shear_stiffness, s.bending_stiffness = 15, 30  # heavy coat cloth: soft cloth crumples into a rope
+if "slow" in d.files and float(d["slow"]) != 1:  # the cloth lives in real time, the film does not
+    s.quality = 12
+    for f, v in ((0, 1.0), (PRE - 1, 1.0), (PRE, 1.0 / float(d["slow"]))):
+        s.time_scale = v
+        s.keyframe_insert("time_scale", frame=f)
 c.collision_settings.collision_quality = 4
 c.collision_settings.distance_min = 0.012
+c.collision_settings.use_self_collision = True
+c.collision_settings.self_distance_min = 0.01
 c.point_cache.frame_start, c.point_cache.frame_end = 0, PRE + int(ts[-1]) + 1
 want = {PRE + int(t): j for j, t in enumerate(ts)}
 out = np.zeros(d["cloth_v"].shape, np.float32)

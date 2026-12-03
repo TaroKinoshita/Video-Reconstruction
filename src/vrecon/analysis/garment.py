@@ -115,7 +115,7 @@ def label_pose(Ks):
                                                                                    K[12])) for K in Ks]))
 
 
-def skirt(Vs, Ks, length, around=56, rows=20, gap_deg=110, floor=0.02, top=0.30):
+def skirt(Vs, Ks, length, around=56, rows=20, gap_deg=110, floor=0.02, top=0.40):
     """First guess of the hanging coat: a tube from `top` metres above the pelvis (the first row is what cloth_sim.py
     pins), open at the front. Returns (verts per frame [T, around * rows, 3], faces)."""
     ang = np.radians(np.linspace(gap_deg / 2, 360 - gap_deg / 2, around))

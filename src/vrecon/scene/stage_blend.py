@@ -22,8 +22,11 @@ info = json.loads(str(d["info"]))
 out = argv[2]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
-sc.render.resolution_x, sc.render.resolution_y = 1280, 534
-sc.render.fps = 24
+W, H = info.get("size", [1280, 534])
+sc.render.resolution_x, sc.render.resolution_y = W, H
+fps = info.get("fps", 24.0)
+sc.render.fps = max(1, round(fps))
+sc.render.fps_base = sc.render.fps / fps
 
 
 def collection(name, parent=None):
@@ -273,7 +276,7 @@ bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
 print("saved", out)
 
 if "--movie" in argv:  # every frame of the timeline at half size, as PNG files
-    sc.render.resolution_x, sc.render.resolution_y = 640, 268
+    sc.render.resolution_x, sc.render.resolution_y = 640, 2 * round(320 * H / W)
     sc.eevee.taa_render_samples = 12
     sc.render.image_settings.file_format = "PNG"
     sc.render.filepath = str(Path(argv[argv.index("--movie") + 1]) / "f")
@@ -284,7 +287,7 @@ if "--movie" in argv:  # every frame of the timeline at half size, as PNG files
 
 if "--stills" in argv:
     args = argv[argv.index("--stills") + 1:]
-    sc.render.resolution_x, sc.render.resolution_y = 640, 267
+    sc.render.resolution_x, sc.render.resolution_y = 640, round(640 * H / W)
     sc.render.image_settings.file_format = "PNG"
     for s in args[1:]:
         p = s.split(":")

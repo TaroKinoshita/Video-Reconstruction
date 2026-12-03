@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from multishot_prep import CAM_CV_TO_BL, interp_c2w, sampled  # noqa: E402
 from vrecon.analysis.from_4d import labels_at_model_pixels, load_4rc  # noqa: E402
 from vrecon.control.core import read_video_rgb  # noqa: E402
+from vrecon.video import frame_rate, probe  # noqa: E402
 
 
 def floor_plane(p: np.ndarray, up: np.ndarray, eye: np.ndarray, seed: int = 0):
@@ -129,6 +130,7 @@ def main() -> int:
                 "travel_m": round(float(np.linalg.norm(np.diff(cam[:, :3, 3], axis=0), axis=1).sum()), 2)}
         infos.append(info)
         print(json.dumps(info), flush=True)
+    data["W"], data["H"], data["fps"] = W, H, float(frame_rate(probe(d / f"{tag}.mp4")))
     data["info"] = np.array(json.dumps({"shots": infos}))
     np.savez_compressed(out, **data)
     return 0

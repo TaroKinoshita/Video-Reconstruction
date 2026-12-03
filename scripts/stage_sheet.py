@@ -42,8 +42,9 @@ def main() -> int:
         c, t = int(p[0]), int(p[1])
         if c not in vids:
             vids[c] = read_video_rgb(f"{vp}{c:02d}.mp4")
-        row = [cv2.resize(vids[c][t], (640, 267), interpolation=cv2.INTER_AREA), rd(f"{c}:{t}")]
-        row.append(rd(v) if len(p) > 2 else np.zeros((267, 640, 3), np.uint8))
+        own = rd(f"{c}:{t}")
+        row = [cv2.resize(vids[c][t], own.shape[1::-1], interpolation=cv2.INTER_AREA), own]
+        row.append(rd(v) if len(p) > 2 else np.zeros_like(own))
         rows.append(np.concatenate(row, 1))
     cv2.imencode(".jpg", np.concatenate(rows)[:, :, ::-1], [1, 90])[1].tofile(sheet)
     return 0

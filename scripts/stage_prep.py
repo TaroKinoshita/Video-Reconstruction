@@ -4,7 +4,7 @@
 
 SHOTS.npz   (scripts/stage_shots.py) per-cut cameras (Blender axes, metres, floor at z = 0): s{c}_cam [N,4,4], s{c}_pts, s{c}_col, info.shots
 PLACE.json  {"cuts": {"0": {"yaw_deg": .., "xy": [..], "why": "..", "people": {"obs_0": "neo"},
-            "airborne": true, "touching": true}}, "people": {...}}: where each cut's own world sits in the
+            "airborne": true, "touching": true, "slow": 4}}, "people": {...}}: where each cut's own world sits in the
             common one (turn about z, then shift). Measured or assumed, "why" says which.
 BODY_DIR_PREFIX + "00" ...: gpu/body/run_sam3dbody.py output (OpenGL camera axes).
 Bodies are scaled about the camera so that the lowest point rests on the floor (the picture does not change), with
@@ -49,14 +49,14 @@ def place(p: dict) -> np.ndarray:
     return M
 
 
-def cloth(V, F, G, GF, ts, pin) -> np.ndarray:
+def cloth(V, F, G, GF, ts, pin, slow=1.0) -> np.ndarray:
     """Cloth simulation in Blender (cached by its inputs)."""
     h = hashlib.sha256(b"".join(np.ascontiguousarray(x).tobytes() for x in (V.astype(np.float32), G, GF, ts))
-                       + (ROOT / "src/vrecon/scene/cloth_sim.py").read_bytes()).hexdigest()[:16]
+                       + (ROOT / "src/vrecon/scene/cloth_sim.py").read_bytes() + str(slow).encode()).hexdigest()[:16]
     cache = Path(tempfile.gettempdir()) / f"vrecon_cloth_{h}.npz"
     if not cache.exists():
         src = cache.with_suffix(".in.npz")
-        np.savez(src, body_v=V.astype(np.float32), body_f=F, cloth_v=G, cloth_f=GF, t=ts, pin=pin)
+        np.savez(src, body_v=V.astype(np.float32), body_f=F, cloth_v=G, cloth_f=GF, t=ts, pin=pin, slow=slow)
         r = subprocess.run([BLENDER, "-b", "--factory-startup", "-P", str(ROOT / "src/vrecon/scene/cloth_sim.py"), "--",
                             str(src), str(cache)], capture_output=True, text=True, encoding="utf-8", errors="replace")
         src.unlink()
@@ -65,7 +65,7 @@ def cloth(V, F, G, GF, ts, pin) -> np.ndarray:
     return np.load(cache)["v"]
 
 
-def body(folder: str, label: str, C, lens35: float, p: dict):
+def body(folder: str, label: str, C, lens35: float, aspect: float, p: dict):
     """One person's samples in a cut: times, scale about the camera per sample, (vertices - camera, camera, faces),
     keypoints - camera. Feet on the floor unless place.json says "airborne"."""
     ts, Vs, ks, Ks = [], [], [], []
@@ -79,7 +79,7 @@ def body(folder: str, label: str, C, lens35: float, p: dict):
         low = np.percentile(d[:, 2], 0.5)
         lens = lens35 / 36
         q = v[v[:, 1] < np.percentile(v[:, 1], 3)]  # lowest in the picture: are the feet inside the frame?
-        inside = (np.abs(lens * q[:, 1] / q[:, 2]) < 0.5 * 534 / 1280).mean() > 0.5
+        inside = (np.abs(lens * q[:, 1] / q[:, 2]) < 0.5 * aspect).mean() > 0.5
         k = -T[2] / low if low < -0.05 and inside and not p.get("airborne") else np.nan
         ts.append(t)
         Vs.append((d, T, F))
@@ -139,8 +139,10 @@ def main() -> int:
     shots, pl, bodies, out = np.load(sys.argv[1], allow_pickle=True), json.loads(Path(sys.argv[2]).read_text("utf-8")), \
         sys.argv[3], Path(sys.argv[5])
     info = json.loads(str(shots["info"]))["shots"]
+    size = [int(shots["W"]), int(shots["H"])] if "W" in shots.files else [1280, 534]
+    fps = float(shots["fps"]) if "fps" in shots.files else 24.0
     hold = {}
-    data, meta = {}, {"cuts": {}, "people": pl["people"]}
+    data, meta = {}, {"cuts": {}, "people": pl["people"], "size": size, "fps": fps}
     for key, p in pl["cuts"].items():
         c = int(key)
         P = place(p)
@@ -154,7 +156,7 @@ def main() -> int:
         first = None
         for j, (label, name) in enumerate(who.items()):
             pid = key if j == 0 else f"{key}p{j}"
-            got = body(f"{bodies}{c:02d}", label, C, info[c]["lens_35mm"], p)
+            got = body(f"{bodies}{c:02d}", label, C, info[c]["lens_35mm"], size[1] / size[0], p)
             if got is None:
                 continue
             ts, k, Vs, Ks = got
@@ -185,7 +187,7 @@ def main() -> int:
             continue
         data[f"jacket_{c}_v"], data[f"jacket_{c}_f"] = garment.jacket(V, F, lab)
         G, GF = garment.skirt(V, K, w["coat"])
-        data[f"skirt_{c}_v"], data[f"skirt_{c}_f"] = cloth(V, F, G, GF, ts, 56), GF
+        data[f"skirt_{c}_v"], data[f"skirt_{c}_f"] = cloth(V, F, G, GF, ts, 56, pl["cuts"][c.split("p")[0]].get("slow", 1.0)), GF
     for key, e in pl.get("closeups", {}).items():  # a close-up of a pose another cut shows: camera in front of the hand
         c, src = int(key), str(e["from"])
         V, K = hold[src][0][e.get("sample", -1)], hold[src][1][e.get("sample", -1)]
