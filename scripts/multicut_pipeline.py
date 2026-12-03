@@ -53,6 +53,8 @@ def main() -> int:
     ap.add_argument("--exclude")
     ap.add_argument("--gvhmr", help="GVHMR prefix: PREFIX%%02d/gvhmr_skeleton.npz (default dirname/gvhmr_<name>)")
     a = ap.parse_args()
+    if a.frames > 30:  # 4RC inference.py keeps at most 30 images (spaced evenly), which breaks the frame index
+        sys.exit("--frames above 30: 4RC keeps only 30 images per joint run; use fewer cuts to give each more")
     out = a.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     prefixes = {a.cut[0][0]}
