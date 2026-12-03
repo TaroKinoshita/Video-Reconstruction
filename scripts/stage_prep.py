@@ -26,6 +26,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from vrecon.analysis import garment  # noqa: E402
+from vrecon.analysis.steady import steady  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 BLENDER = os.environ.get("VRECON_BLENDER", r"C:\Program Files\Blender Foundation\Blender 4.5\blender.exe")
@@ -172,12 +173,21 @@ def main() -> int:
             if got is None:
                 continue
             ts, k, Vs, Ks = got
-            if first is not None and p.get("touching"):
-                k = k * meet(first, (ts, k, Vs, Ks))
-            first = first or (ts, k, Vs, Ks)
             F = Vs[0][2]
             V = np.stack([T + s * d for s, (d, T, _) in zip(k, Vs)])
             K = np.stack([T + s * q for s, q, (_, T, _) in zip(k, Ks, Vs)])
+            eye, low = C[ts, :3, 3], np.percentile(V[:, :, 2], 0.3, axis=1)
+            V, K, rep = steady(V, K, eye, ts, fps, p.get("slow", 1.0))
+            meta["cuts"][key].setdefault("steady", {})[pid] = rep
+            if first is not None and p.get("touching"):  # two people holding each other: the second moves to the first
+                f = meet(first, (ts, np.ones(len(ts)), None, K - eye[:, None]))
+                off = (f - 1)[:, None] * ((K[:, 9] + K[:, 10]) / 2 - eye)
+                V, K = V + off[:, None], K + off[:, None]
+            first = first or (ts, np.ones(len(ts)), None, K - eye[:, None])
+            if not p.get("airborne") and np.median(np.abs(low)) < 0.05:  # was standing on the floor: still does
+                drop = np.percentile(V[:, :, 2], 0.3, axis=1)
+                V[:, :, 2] -= drop[:, None]
+                K[:, :, 2] -= drop[:, None]
             if not p.get("airborne") and np.linalg.norm(np.median(V[:, :, :2], (0, 1)) - C[0, :2, 3]) > 12:
                 drop = np.percentile(V[:, :, 2], 0.3, axis=1)  # far away: stand on the floor
                 V[:, :, 2] -= drop[:, None]
@@ -185,8 +195,9 @@ def main() -> int:
             if p.get("planted"):
                 C, V, K, meta["cuts"][key]["planted_shift_m"] = planted(C, V, K, ts)
                 data[f"cam_{c}"] = C
-            if len(V) > 2:  # light smoothing over the samples (one-frame estimates shake)
-                V[1:-1], K[1:-1] = (0.2 * x[:-2] + 0.6 * x[1:-1] + 0.2 * x[2:] for x in (V.copy(), K.copy()))
+            if len(V) > 4:  # shake of single samples; a local parabola, so fast hands keep their reach
+                V[2:-2], K[2:-2] = ((-3 * x[:-4] + 12 * x[1:-3] + 17 * x[2:-2] + 12 * x[3:-1] - 3 * x[4:]) / 35
+                                    for x in (V.copy(), K.copy()))
             data[f"body_{pid}_t"], data[f"body_{pid}_f"] = np.array(ts), F
             data[f"body_{pid}_v"], data[f"kp_{pid}"] = V.astype(np.float32), K.astype(np.float32)
             meta["cuts"][key]["bodies"][pid] = name
@@ -202,7 +213,8 @@ def main() -> int:
         V = data[f"body_{c}_v"].astype(np.float64)
         if w.get("hair_style") != "none":
             data[f"hair_{c}_v"], data[f"hair_{c}_f"] = garment.hair(V, K, F, lab, w.get("hair_style", "down"), w.get("hair_length", 0.05))
-        data[f"face_{c}_v"], data[f"face_{c}_f"], data[f"face_{c}_col"] = garment.face(V, K, lab, w)
+        if w.get("face", True):
+            data[f"face_{c}_v"], data[f"face_{c}_f"], data[f"face_{c}_col"] = garment.face(V, K, lab, w)
         if w.get("shirt"):
             data[f"suit_{c}"] = garment.suit_coords(hold[c][0][0], K[0], lab)
         if not (w.get("coat") or w.get("jacket")):
@@ -235,7 +247,8 @@ def main() -> int:
         for g in ("hair", "face"):
             if f"{g}_{src}_v" in data:
                 data[f"{g}_{c}_v"], data[f"{g}_{c}_f"] = data[f"{g}_{src}_v"][e.get("sample", -1)][None], data[f"{g}_{src}_f"]
-        data[f"face_{c}_col"] = data[f"face_{src}_col"]
+        if f"face_{src}_col" in data:
+            data[f"face_{c}_col"] = data[f"face_{src}_col"]
         data[f"body_{c}_col"], data[f"kp_{c}"] = data[f"body_{src}_col"], K[None].astype(np.float32)
         meta["cuts"][key] = {"frames": e["frames"], "lens_35mm": e["lens_35mm"], "why": e["why"], "person": e["person"],
                              "bodies": {key: e["person"]}}

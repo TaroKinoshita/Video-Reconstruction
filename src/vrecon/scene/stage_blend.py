@@ -223,6 +223,36 @@ class Help:
         self.during(ob, cut, first, last)
 
 
+def weights(ts, frames):
+    """Share of every sample in every frame: a smooth curve through the samples (Hermite, slopes from both neighbours)."""
+    t, n = np.array(ts, float), len(ts)
+    S = np.zeros((n, n))  # slope at each sample, as shares
+    for j in range(n):
+        p, q = max(0, j - 1), min(n - 1, j + 1)
+        S[j, q] += 1 / (t[q] - t[p])
+        S[j, p] -= 1 / (t[q] - t[p])
+    eye, W = np.eye(n), []
+    for f in frames:
+        j = int(np.clip(np.searchsorted(t, f, "right") - 1, 0, n - 2))
+        h = t[j + 1] - t[j]
+        u = (f - t[j]) / h
+        W.append((2 * u**3 - 3 * u**2 + 1) * eye[j] + (u**3 - 2 * u**2 + u) * h * S[j]
+                 + (3 * u**2 - 2 * u**3) * eye[j + 1] + (u**3 - u**2) * h * S[j + 1])
+    return np.array(W)
+
+
+def seen(ts, n, wait=24):
+    """(frame, hidden): a person not seen for a second, or not yet, or no longer, is not standing there frozen."""
+    if len(ts) < 3:
+        return [(0, False)]
+    step = int(np.median(np.diff(ts)))
+    out = [(0, False)] if ts[0] <= 2 * step else [(0, True), (ts[0], False)]
+    for p, q in zip(ts[:-1], ts[1:]):
+        if q - p > wait:
+            out += [(p + step, True), (q, False)]
+    return out + ([] if n - ts[-1] <= 2 * step else [(ts[-1] + step, True)])
+
+
 def animated(name, V, F, ts, a, n, col, rgb=None, colour=None, rough=0.7):
     me = bpy.data.meshes.new(name)
     me.vertices.add(len(V[0]))
@@ -250,18 +280,32 @@ def animated(name, V, F, ts, a, n, col, rgb=None, colour=None, rough=0.7):
     ob = bpy.data.objects.new(name, me)
     col.objects.link(ob)
     ob.shape_key_add(name="Basis", from_mix=False)
+    ts = [int(t) for t in ts]
+    keys = []
     for j, t in enumerate(ts):
-        k = ob.shape_key_add(name=f"f{int(t):04d}", from_mix=False)
+        k = ob.shape_key_add(name=f"f{t:04d}", from_mix=False)
         k.data.foreach_set("co", V[j].ravel())
-        for tt, val in ((ts[j - 1] if j else None, 0.0), (t, 1.0), (ts[j + 1] if j < len(ts) - 1 else None, 0.0)):
-            if tt is not None:
-                k.value = val
-                k.keyframe_insert("value", frame=a + int(tt))
-    for fc in me.shape_keys.animation_data.action.fcurves:
-        for kp in fc.keyframe_points:
-            kp.interpolation = "LINEAR"
+        k.slider_min = -1.0
+        keys.append(k)
+    if len(ts) == 1:
+        keys[0].value = 1.0
+    else:
+        frames = np.arange(ts[0], ts[-1] + 1)
+        W = weights(ts, frames)
+        for j, k in enumerate(keys):
+            on = np.flatnonzero(np.abs(W[:, j]) > 1e-6)
+            on = np.arange(max(0, on[0] - 1), min(len(frames), on[-1] + 2))
+            k.value = 0.0
+            k.keyframe_insert("value", frame=a + ts[0])
+            fc = me.shape_keys.animation_data.action.fcurves.find(f'key_blocks["{k.name}"].value')
+            fc.keyframe_points.clear()
+            fc.keyframe_points.add(len(on))
+            fc.keyframe_points.foreach_set("co", np.stack([a + frames[on], W[on, j]], 1).astype(np.float32).ravel())
+            for kp in fc.keyframe_points:
+                kp.interpolation = "LINEAR"
+            fc.update()
     for attr in ("hide_render", "hide_viewport"):
-        for fr, v in ((0, True), (a, False), (a + n, True)):
+        for fr, v in [(0, True), *((a + f, v) for f, v in seen(ts, n)), (a + n, True)]:
             setattr(ob, attr, v)
             ob.keyframe_insert(attr, frame=fr)
     return ob
