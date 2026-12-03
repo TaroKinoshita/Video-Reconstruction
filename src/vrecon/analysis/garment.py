@@ -59,20 +59,17 @@ def colours(V, K, lab, w):
         c[np.isin(lab, ["torso", "hips"]) & (np.abs(hh - 0.10) < 0.022)] = w["belt"]
     skin = np.isin(lab, ["head", "lhand", "rhand"])
     c[skin] = w.get("skin", [0.55, 0.33, 0.24])
-    ears, eyes = (K[3] + K[4]) / 2, (K[1] + K[2]) / 2
+    ears = (K[3] + K[4]) / 2
     fwd, up = unit(K[0] - ears), unit(ears - K[69])
     up = unit(up - (up @ fwd) * fwd)
     r = V - ears
     head = lab == "head"
     hair = head & ((r @ up > 0.085) | ((r @ up > 0.055) & (r @ fwd < 0.085)) | ((r @ fwd < 0.012) & (r @ up > -0.045)))
     c[hair] = w.get("hair", [0.015, 0.01, 0.008])
-    if w.get("glasses"):
-        e = V - eyes
-        side = unit(K[1] - K[2])
-        x = e @ side
-        lens = (((np.abs(x) - 0.033) / 0.026) ** 2 + ((e @ up + 0.002) / 0.019) ** 2 < 1) & (r @ fwd > 0.045)
-        rim = (np.abs(e @ up - 0.008) < 0.005) & (np.abs(x) < 0.075)
-        c[head & (lens | rim)] = [0.004, 0.004, 0.004]
+    eyes, gap = (K[1] + K[2]) / 2, np.linalg.norm(K[1] - K[2])
+    e, side = V - eyes, unit(K[1] - K[2])
+    lips = head & (r @ fwd > 0.05) & ((e @ side / 0.025) ** 2 + ((e @ up + 1.07 * gap) / 0.009) ** 2 < 1)
+    c[lips] = np.array(w.get("skin", [0.55, 0.33, 0.24])) * [0.78, 0.55, 0.55]
     if w.get("shirt"):
         c[(seg_dist(V, K[69], ears) < 0.085) & ((V - K[69]) @ up > 0.0) & ~head] = w.get("skin", [0.55, 0.33, 0.24])
     return c.astype(np.float32)
@@ -99,10 +96,122 @@ def vertex_normals(V, F):
     return unit(N)
 
 
-def loosen(Vs, F, lab, off=0.018, rounds=14):
+def head_frame(K):
+    """Between the ears; left, front and up of the head."""
+    ears = (K[3] + K[4]) / 2
+    fwd, up = unit(K[0] - ears), unit(ears - K[69])
+    up = unit(up - (up @ fwd) * fwd)
+    return ears, np.stack([np.cross(fwd, up) * np.sign(np.cross(fwd, up) @ (K[1] - K[2])), fwd, up])
+
+
+def ride(X, v, Vs, head):
+    """Points X fixed to the head of pose v, carried along by the head in every pose Vs."""
+    ids = np.where(head)[0][::7]
+    a = v[ids] - v[ids].mean(0)
+    out = []
+    for V in Vs:
+        b = V[ids] - V[ids].mean(0)
+        U, _, Vt = np.linalg.svd(a.T @ b)
+        R = (U @ np.diag([1, 1, np.linalg.det(U @ Vt)]) @ Vt).T
+        out.append((X - v[ids].mean(0)) @ R.T + V[ids].mean(0))
+    return np.stack(out).astype(np.float32)
+
+
+def hair(Vs, Ks, F, lab, style="back", length=0.06, n=1500, seed=0):
+    """Hair as small ribbons over the skull. style "back": combed back; "down": from the crown, with a fringe.
+    Returns (verts per frame, faces)."""
+    i = label_pose(Ks)
+    v, ears, A = Vs[i], *head_frame(Ks[i])
+    r = (v - ears) @ A.T
+    x, y, z = r.T
+    head = lab == "head"
+    scalp = head & ((z > 0.085) | ((z > 0.055) & (y < 0.07)) | ((y < 0.0) & (z > -0.045)))
+    rng = np.random.default_rng(seed)
+    area = np.zeros(len(v))
+    np.add.at(area, F.ravel(), np.repeat(np.linalg.norm(np.cross(v[F[:, 1]] - v[F[:, 0]], v[F[:, 2]] - v[F[:, 0]]), axis=1), 3))
+    ids = np.where(scalp)[0]
+    ids = rng.choice(ids, n, p=area[ids] / area[ids].sum())
+    c = np.array([0, 0.005, 0.035])
+    source = np.array([0.0, 0.22, 0.04]) if style == "back" else np.array([0.02, -0.045, 0.17])
+    VV, FF = [], []
+    for q in r[ids] + rng.normal(size=(n, 3)) * 0.003:
+        o, rad = unit(q - c), np.linalg.norm(q - c)
+        flow = q - source
+        flow = unit(flow - (flow @ o) * o) + rng.normal(size=3) * 0.10 + [0, 0, 0.0 if style == "back" else -0.2]
+        ln = length * (0.75 if style != "back" and q[1] > 0.035 else 1) * rng.uniform(0.65, 1.2)
+        w, lift, base = rng.uniform(0.005, 0.010), rng.uniform(0.001, 0.005 if style == "back" else 0.008), len(VV)
+        for s in range(5):
+            o = unit(q - c)
+            side = unit(np.cross(o, flow))
+            m = c + o * (rad + 0.002 + lift * (0.3, 0.8, 1, 0.9, 0.5)[s])
+            wd = w * (1, 1, 0.85, 0.55, 0.1)[s]
+            VV += [m - side * wd, m + side * wd]
+            flow = flow - (flow @ o) * o
+            q = m + unit(flow) * ln / 4
+        FF += [t for s in range(4) for t in ((base + 2 * s, base + 2 * s + 1, base + 2 * s + 3), (base + 2 * s, base + 2 * s + 3, base + 2 * s + 2))]
+    return ride(np.array(VV) @ A + ears, v, Vs, head), np.array(FF)
+
+
+def face(Vs, Ks, lab, w):
+    """Eyes and brows as thin patches lying on the face, or sunglasses. Returns (verts per frame, faces, colours)."""
+    i = label_pose(Ks)
+    v, ears, A = Vs[i], *head_frame(Ks[i])
+    r = (v - ears) @ A.T
+    head = lab == "head"
+    q = r[head & (r[:, 1] > 0.03)]
+    le, re = (Ks[i][1] - ears) @ A.T, (Ks[i][2] - ears) @ A.T
+    mid, half = (le + re) / 2, abs(le[0] - re[0]) / 2
+    skin, dark = np.array(w.get("skin", [0.55, 0.33, 0.24])), np.array(w.get("hair", [0.015, 0.01, 0.008]))
+
+    def depth(x, z):
+        d = np.hypot(q[:, 0] - x, q[:, 2] - z)
+        j = np.argsort(d)[:60]
+        j = j[q[j, 1] > q[j, 1].max() - 0.02][:6]
+        g = 1 / (d[j] + 1e-4)
+        return (q[j, 1] * g).sum() / g.sum()
+
+    V, F, C = [], [], []
+
+    def patch(cx, cz, a, b, rgb, off, bend=0.0, lie=True, y0=0.0, power=2.0):
+        """A rounded patch a x b around (cx, cz); bend lifts its ends."""
+        k = len(V)
+        for rr in (0.0, 0.5, 1.0):
+            for t in np.linspace(0, 2 * np.pi, 20, endpoint=False) if rr else [0.0]:
+                ct, st = np.cos(t), np.sin(t)
+                x = cx + rr * a * np.sign(ct) * abs(ct) ** (2 / power)
+                z = cz + rr * b * np.sign(st) * abs(st) ** (2 / power) + bend * ((x - cx) / a) ** 2
+                V.append([x, (depth(x, z) if lie else y0 - 2.2 * x * x) + off, z])
+                C.append(rgb)
+        for t in range(20):
+            u = (t + 1) % 20
+            F.extend([(k, k + 1 + t, k + 1 + u), (k + 1 + t, k + 21 + t, k + 21 + u), (k + 1 + t, k + 21 + u, k + 1 + u)])
+
+    for sx in (-1, 1):
+        cx = mid[0] + sx * half
+        patch(cx, mid[2] + 0.019, 0.017, 0.0028, 0.6 * dark + 0.1 * skin, 0.0012, bend=-0.003)
+        if w.get("glasses"):
+            continue
+        patch(cx, mid[2], 0.0145, 0.0058, 0.25 * skin, 0.0008)
+        patch(cx, mid[2] - 0.0006, 0.0125, 0.0042, np.array([0.45, 0.42, 0.40]), 0.0014)
+        patch(cx, mid[2], 0.0048, 0.0044, np.array([0.02, 0.013, 0.009]), 0.0020)
+    if w.get("glasses"):
+        black, y0 = np.array([0.004, 0.004, 0.004]), depth(mid[0], mid[2] + 0.004) + 0.009
+        for sx in (-1, 1):
+            patch(mid[0] + sx * (half + 0.001), mid[2] - 0.002, 0.026, 0.0165, black, 0.0, lie=False, y0=y0, power=2.8)
+            k = len(V)  # temple, back to the ear
+            x0 = mid[0] + sx * (half + 0.025)
+            for x, y, z in ((x0, y0 - 2.2 * x0 * x0, mid[2] + 0.004), (sx * 0.079, 0.0, mid[2] + 0.004)):
+                V.extend([[x, y, z - 0.0025], [x, y, z + 0.0025]])
+                C.extend([black, black])
+            F.extend([(k, k + 2, k + 3), (k, k + 3, k + 1)])
+        patch(mid[0], mid[2] + 0.005, half - 0.018, 0.002, black, 0.0, lie=False, y0=y0)
+    return ride(np.array(V) @ A + ears, v, Vs, head), np.array(F), np.array(C, np.float32)
+
+
+def loosen(Vs, F, lab, off=0.018, rounds=14, shoes=True):
     """Cloth does not follow the body's every hollow: smooth the dressed part of the body and let it stand off a little.
-    The edge to hands, feet and head stays where it is. Vs [T,N,3] -> same shape."""
-    dressed = ~np.isin(lab, ["head", "lhand", "rhand", "lfoot", "rfoot"])
+    The edge to hands, head (and bare feet) stays where it is. Vs [T,N,3] -> same shape."""
+    dressed = ~np.isin(lab, ["head", "lhand", "rhand"] + ([] if shoes else ["lfoot", "rfoot"]))
     e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]])
     e = e[dressed[e].all(1)]
     n = np.bincount(e.ravel(), minlength=len(lab)).astype(float)
@@ -113,7 +222,7 @@ def loosen(Vs, F, lab, off=0.018, rounds=14):
             np.add.at(s, a, soft[b])
         soft = np.where(dressed, np.minimum(soft, s / np.maximum(np.bincount(F.ravel(), minlength=len(lab)), 1)), 0)
     room = np.ones(len(lab))  # trousers hang wider than a shirt fits
-    for part, k in (("thigh", 1.5), ("shin", 2.0), ("fore", 1.2)):
+    for part, k in (("thigh", 1.5), ("shin", 2.0), ("fore", 1.2), ("foot", 0.7)):
         room[np.isin(lab, ["l" + part, "r" + part])] = k
     out = []
     for V in Vs:

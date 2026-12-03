@@ -156,7 +156,7 @@ def build(h):
     # the fight is lit green: a wall wash by the doors and a soft light over the floor, only in those cuts
     for k, (loc, e, rgb, size) in enumerate((((-2.9, 3.0, 2.9), 110, (.12, 1.0, .50), .4), ((-3.2, 8.0, 2.8), 70, (.12, 1.0, .50), .4),
                                              ((0, 5.5, 3.1), 90, (.45, 1.0, .80), 1.6))):
-        h.only_in(light(f"FightLight{k}", "POINT", loc, e, rgb, size), [6, 7, 8])
+        h.only_in(light(f"FightLight{k}", "POINT", loc, e * .4, rgb, size), [6, 7, 8])
     h.wild(wg, 7, 26, 66)
     h.wild(over, 7, 0, 42)
 
@@ -186,4 +186,4 @@ def build(h):
     h.sc.world = w
     h.sc.view_settings.view_transform = "Standard"
     h.sc.view_settings.look = "Medium High Contrast"
-    h.sc.view_settings.exposure = -.25
+    h.sc.view_settings.exposure = .25

@@ -218,7 +218,9 @@ class Help:
         y, n = (p1 - p0).normalized(), int((p1 - p0).length / step)
         q = y.to_track_quat("Z", "Y")
         rings = [[tuple(p0 + y * step * i + q @ Vector((r * np.cos(t), r * np.sin(t), 0))) for t in np.linspace(0, 2 * np.pi, 13)] for i in range(n)]
-        self.during(self.tube(name, rings, .004, self.glow("wake", rgb, .9, .5)), cut, first, last)
+        ob = self.tube(name, rings, .004, self.glow("wake", rgb, .5, .3))
+        ob.visible_shadow = False
+        self.during(ob, cut, first, last)
 
 
 def animated(name, V, F, ts, a, n, col, rgb=None, colour=None, rough=0.7):
@@ -333,6 +335,10 @@ for c, (a, n) in slots.items():
         bo = animated(f"{who}_{c}_body", d[f"body_{pid}_v"], d[f"body_{pid}_f"], ts, a, n, pc, rgb=d[f"body_{pid}_col"])
         if f"suit_{pid}" in d.files:
             suit(bo, d[f"suit_{pid}"], w["shirt"], w.get("tie", [0.01] * 3))
+        if f"hair_{pid}_v" in d.files:
+            animated(f"{who}_{c}_hair", d[f"hair_{pid}_v"], d[f"hair_{pid}_f"], ts, a, n, pc, colour=w.get("hair", [0.015, 0.01, 0.008]), rough=0.45)
+        if f"face_{pid}_v" in d.files:
+            animated(f"{who}_{c}_face", d[f"face_{pid}_v"], d[f"face_{pid}_f"], ts, a, n, pc, rgb=d[f"face_{pid}_col"], rough=0.3)
         for g in ("jacket", "skirt"):
             if f"{g}_{pid}_v" in d.files:
                 o = animated(f"{who}_{c}_{g}", d[f"{g}_{pid}_v"], d[f"{g}_{pid}_f"], ts, a, n, pc,
@@ -354,6 +360,32 @@ spec.loader.exec_module(mod)
 h = Help()
 h.slots, h.sc, h.cams = slots, sc, cam_obs
 mod.build(h)
+
+
+def clear_camera(margin=0.15):
+    """Take away a standing part of the set (column, post: over 1 m tall, under 2 m wide) while the camera is inside it."""
+    bpy.context.view_layer.update()
+    for ob in [o for o in sc.objects if o.type == "MESH" and people not in o.users_collection]:
+        B = np.array(ob.bound_box)
+        lo, hi = B.min(0), B.max(0)
+        if (hi - lo)[2] < 1 or max((hi - lo)[:2]) > 2 or any(people.children.get(c.name) for c in ob.users_collection):
+            continue
+        inv = np.array(ob.matrix_world.inverted())
+        for c, (a, n) in slots.items():
+            q = d[f"cam_{c}"][:n, :3, 3] @ inv[:3, :3].T + inv[:3, 3]
+            inside = np.flatnonzero(((q > lo - margin) & (q < hi + margin)).all(1))
+            for run in np.split(inside, np.flatnonzero(np.diff(inside) > 1) + 1) if len(inside) else []:
+                f0, f1 = a + int(run[0]), a + int(run[-1]) + 1
+                for attr in ("hide_render", "hide_viewport"):
+                    cu = ob.animation_data and ob.animation_data.action and ob.animation_data.action.fcurves.find(attr)
+                    was = [bool(cu.evaluate(f)) if cu else False for f in (f0 - 1, f1)]
+                    for f, v in ((f0 - 1, was[0]), (f0, True), (f1, was[1])):
+                        setattr(ob, attr, v)
+                        ob.keyframe_insert(attr, frame=f)
+                print("camera inside", ob.name, "cut", c, "frames", run[0], run[-1])
+
+
+clear_camera()
 sc.render.engine = "BLENDER_EEVEE_NEXT"
 sc.eevee.taa_render_samples = 24
 sc.frame_set(1)

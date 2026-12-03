@@ -198,8 +198,11 @@ def main() -> int:
     lab = garment.part_labels(V0, K0)  # same topology in every cut
     for c, (V, K, F, w, ts) in hold.items():
         data[f"body_{c}_col"] = garment.colours(V[0], K[0], lab, w)
-        data[f"body_{c}_v"] = garment.loosen(V, F, lab).astype(np.float32)
+        data[f"body_{c}_v"] = garment.loosen(V, F, lab, shoes=not w.get("barefoot")).astype(np.float32)
         V = data[f"body_{c}_v"].astype(np.float64)
+        if w.get("hair_style") != "none":
+            data[f"hair_{c}_v"], data[f"hair_{c}_f"] = garment.hair(V, K, F, lab, w.get("hair_style", "down"), w.get("hair_length", 0.05))
+        data[f"face_{c}_v"], data[f"face_{c}_f"], data[f"face_{c}_col"] = garment.face(V, K, lab, w)
         if w.get("shirt"):
             data[f"suit_{c}"] = garment.suit_coords(hold[c][0][0], K[0], lab)
         if not (w.get("coat") or w.get("jacket")):
@@ -229,6 +232,10 @@ def main() -> int:
         data[f"body_{c}_t"], data[f"body_{c}_v"], data[f"body_{c}_f"] = np.array([0]), V[None].astype(np.float32), hold[src][2]
         if f"suit_{src}" in data:
             data[f"suit_{c}"] = data[f"suit_{src}"]
+        for g in ("hair", "face"):
+            if f"{g}_{src}_v" in data:
+                data[f"{g}_{c}_v"], data[f"{g}_{c}_f"] = data[f"{g}_{src}_v"][e.get("sample", -1)][None], data[f"{g}_{src}_f"]
+        data[f"face_{c}_col"] = data[f"face_{src}_col"]
         data[f"body_{c}_col"], data[f"kp_{c}"] = data[f"body_{src}_col"], K[None].astype(np.float32)
         meta["cuts"][key] = {"frames": e["frames"], "lens_35mm": e["lens_35mm"], "why": e["why"], "person": e["person"],
                              "bodies": {key: e["person"]}}

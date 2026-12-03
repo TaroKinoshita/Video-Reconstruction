@@ -82,7 +82,9 @@
     0.05,
     0.055,
     0.05
-   ]
+   ],
+   "hair_style": "back",
+   "hair_length": 0.05
   },
   "agent": {
    "top": [
@@ -120,7 +122,9 @@
     0.01,
     0.025,
     0.02
-   ]
+   ],
+   "hair_style": "back",
+   "hair_length": 0.05
   }
  },
  "extras": [

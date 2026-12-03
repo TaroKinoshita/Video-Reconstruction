@@ -171,7 +171,9 @@
     0.008,
     0.006,
     0.005
-   ]
+   ],
+   "hair_style": "down",
+   "hair_length": 0.05
   },
   "agent": {
    "top": [
@@ -215,7 +217,9 @@
     0.04,
     0.028
    ],
-   "jacket": true
+   "jacket": true,
+   "hair_style": "back",
+   "hair_length": 0.05
   }
  },
  "extras": [
