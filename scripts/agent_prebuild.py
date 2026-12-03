@@ -2,12 +2,11 @@
 
   python scripts/agent_prebuild.py RUN_DIR
 
-1. Remove primitives that fail a hard check on their own (in front of the observed surface on more than PHI_HARD of
-   their pixels, in front of a visible person, on sky). Repeated until none is left (removing one can change none of
-   the others, but the loop is cheap and safe).
-2. Add the build hint of every must-build coverage issue (a box that passes the hard checks on its own) as a
-   primitive named Auto_<class>_NN.
-3. Verify again; any added box that now fails a hard check (together with the scene) is removed.
+1. Scene type from the segmenter's labels: in a built scene (walls outnumber trunks) the imagined trees, canopies and
+   the forest wall (a green curtain in front of the sky and the far houses) are removed.
+2. Remove primitives that fail a hard check on their own (video above PHI_HARD, a visible person, sky).
+No boxes are added: the backdrop mesh already carries the film's surfaces and colours, and plain boxes covered them
+(runs/look/real_blend_prebuilt.jpg).
 Everything goes through Session.edit, so each step is a revision the agent (and a human) can see and undo.
 Prints a summary as JSON.
 """
@@ -33,9 +32,38 @@ def hard_failing(res: dict) -> set[str]:
     return out
 
 
+NATURE_TRUNK_SHARE = 0.5  # trunk points / (trunk + wall points) at or above this: a nature scene
+
+
+def scene_type(ev: dict) -> dict:
+    """From the segmenter's labels on the static points (evidence Q_sem): built (walls, maybe ceilings) or nature
+    (trunks). The starting parts were made with a forest vocabulary; in a built scene the trees and canopies the
+    system imagined outside the view do not belong."""
+    from vrecon.agent.evidence import SEM
+    sem = ev.get("Q_sem")
+    if sem is None:
+        return {"type": "unknown"}
+    n = {lab: int((sem == k).sum()) for k, lab in enumerate(SEM)}
+    share = n["trunk"] / max(n["trunk"] + n["wall"], 1)
+    return {"type": "nature" if share >= NATURE_TRUNK_SHARE else "built", "trunk_share": round(share, 3),
+            "ceiling_points": n["ceiling"], "counts": n}
+
+
 def main() -> int:
     s = Session(Path(sys.argv[1]))
-    rep = {"removed": [], "added": [], "dropped_after_adding": []}
+    rep = {"removed": []}
+    st = scene_type(s.c["ev"])
+    rep["scene"] = st
+    if st["type"] == "built":
+        sc = s.scene()
+        drop = sorted(p["name"] for p in sc["primitives"]
+                      if p.get("imagined") or p.get("class") in ("canopy", "foliage"))
+        if drop:
+            s.edit([{"op": "remove", "names": drop}])
+            rep["removed_not_built_scene"] = len(drop)
+        if sc.get("fixed", {}).get("forest_wall"):
+            s.edit([{"op": "fixed", "forest_wall": False}])
+            rep["forest_wall_off"] = True
     for _ in range(3):
         bad = hard_failing(s.verify(max_issues=10000))
         bad &= {p["name"] for p in s.scene()["primitives"]}
@@ -43,24 +71,6 @@ def main() -> int:
             break
         s.edit([{"op": "remove", "names": sorted(bad)}])
         rep["removed"] += sorted(bad)
-    res = s.verify(max_issues=10000)
-    adds = []
-    for n, i in enumerate(i for i in res["issues"] if i["id"].startswith("coverage") and i.get("build_hint")
-                          and not i.get("justifiable", True)):
-        cls = {"support": "ground", "vertical": "wall", "ceiling": "ceiling"}.get(i.get("class"), "prop")
-        h = i["build_hint"]
-        adds.append({"name": f"Auto_{cls}_{n:02d}", "type": "box", "center": h["center"], "size": h["size"],
-                     "rotation": h["rotation"], "class": cls, "colour": [0.55, 0.52, 0.48], "imagined": False})
-    if adds:
-        r = s.edit([{"op": "add", "primitives": adds}])
-        if r.get("applied"):
-            rep["added"] = [p["name"] for p in adds]
-        else:
-            rep["add_problems"] = r.get("problems")
-    bad = hard_failing(s.verify(max_issues=10000)) & set(rep["added"])
-    if bad:
-        s.edit([{"op": "remove", "names": sorted(bad)}])
-        rep["dropped_after_adding"] = sorted(bad)
     res = s.verify(max_issues=10000)
     rep["open_hard_after"] = sum(1 for i in res["issues"] if not i.get("justifiable", True))
     rep["primitives_after"] = len(s.scene()["primitives"])
