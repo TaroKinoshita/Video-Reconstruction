@@ -123,6 +123,8 @@ class Help:
         b.inputs["Metallic"].default_value = metal
         b.inputs["Specular IOR Level"].default_value = spec
         b.inputs["Alpha"].default_value = alpha
+        if alpha < 1:
+            m.surface_render_method = "BLENDED"  # clear, without grain
         if noise:
             tc, no, ra = (nt.nodes.new(t) for t in ("ShaderNodeTexCoord", "ShaderNodeTexNoise", "ShaderNodeMapRange"))
             no.inputs["Scale"].default_value = scale
@@ -138,6 +140,10 @@ class Help:
             nt.links.new(mx.outputs["Vector"], b.inputs["Base Color"])
         self.mats[name] = m
         return m
+
+    def stuff(self, name, kind, rgb):
+        """A material by kind (scene/materials.py: wood, fabric, plaster, metal, ...) in any colour."""
+        return materials.stuff(self, name, kind, rgb)
 
     def mesh(self, name, V, F, mat, group=None):
         me = bpy.data.meshes.new(name)
@@ -391,6 +397,21 @@ def stripes(ob, up, rgb, every, share):
     nt.links.new(mx.outputs[2], b.inputs["Base Color"])
 
 
+def folds(ob, rest, strength=0.35):
+    """Cloth: a soft sheen and shallow folds that stay where they are on the garment."""
+    at = ob.data.attributes.new("rest", "FLOAT_VECTOR", "POINT")
+    at.data.foreach_set("vector", np.asarray(rest, np.float32).ravel())
+    nt = ob.data.materials[0].node_tree
+    b, a, mp, no, bu = nt.nodes["Principled BSDF"], *(nt.nodes.new("ShaderNode" + k) for k in ("Attribute", "Mapping", "TexNoise", "Bump"))
+    a.attribute_name = "rest"
+    mp.inputs["Scale"].default_value = (1, 1, 0.45)
+    no.inputs["Scale"].default_value, no.inputs["Detail"].default_value, no.inputs["Distortion"].default_value = 9, 2, 0.8
+    bu.inputs["Strength"].default_value, bu.inputs["Distance"].default_value = strength, 0.02
+    for p, q in ((a.outputs["Vector"], mp.inputs[0]), (mp.outputs[0], no.inputs["Vector"]), (no.outputs["Fac"], bu.inputs["Height"]), (bu.outputs[0], b.inputs["Normal"])):
+        nt.links.new(p, q)
+    b.inputs["Sheen Weight"].default_value = 0.05
+
+
 def wear(name, pid, ts, a, n, col, seen, w):
     """Everything this person wears, each thing an object of its own."""
     for k in sorted(d):
@@ -401,6 +422,8 @@ def wear(name, pid, ts, a, n, col, seen, w):
             if m_[1] != "shoes" and 100 < len(d[g + "_f"]) < 2000:
                 sm = o.modifiers.new("smooth", "SUBSURF")  # few, level rows; rounded when shown
                 sm.levels = sm.render_levels = 1
+            if m_[1] != "shoes":
+                folds(o, d[k][0])
             if m_[1] in ("top", "sleeves") and w.get("stripes"):
                 stripes(o, d[g + "_up"], *w["stripes"])
 
@@ -512,14 +535,19 @@ for e in info.get("extras", []):
         w = info["people"][info["cuts"][src.split("p")[0]]["bodies"][src]]
         suit(eo, d[k + "_suit"], w["shirt"], w.get("tie", [0.01] * 3))
 
-spec = importlib.util.spec_from_file_location("props", Path(__file__).with_name("set_props.py"))
-props = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(props)
+def beside(name):
+    spec = importlib.util.spec_from_file_location(name, Path(__file__).with_name(name + ".py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+props, materials = beside("set_props"), beside("materials")
 spec = importlib.util.spec_from_file_location("set_script", argv[1])
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 h = Help()
-h.slots, h.sc, h.cams, h.props = slots, sc, cam_obs, props
+h.slots, h.sc, h.cams, h.props, h.materials = slots, sc, cam_obs, props, materials
 mod.build(h)
 
 
@@ -721,11 +749,51 @@ def clear_camera(margin=0.15):
                 print("camera inside", ob.name, "cut", c, "frames", run[0], run[-1])
 
 
+def tone():
+    """Colours and lamps corrected against the film (scripts/stage_tone.py)."""
+    f = Path(argv[1]).with_suffix(".tone.json")
+    if not f.exists():
+        return
+    t = json.loads(f.read_text("utf-8"))
+    sc.view_settings.gamma = 1 / t.get("contrast", 1.0)  # the film stock's contrast
+    for m in bpy.data.materials:
+        k = t["materials"].get(materials.key(m.name))
+        b = k and m.node_tree and m.node_tree.nodes.get("Principled BSDF")
+        if b:
+            i = b.inputs["Base Color"]
+            if i.is_linked:
+                m.node_tree.links.new(materials.mixed(m.node_tree, 1.0, i.links[0].from_socket, k, "MULTIPLY"), i)
+            else:
+                i.default_value = (*[min(0.9, x * y) for x, y in zip(i.default_value, k)], 1)
+    for o in sc.objects:
+        k = o.type == "LIGHT" and t["lights"].get(materials.key(o.name))
+        if k:
+            e = max(max(x * y for x, y in zip(o.data.color, k)), 1e-6)
+            o.data.color, o.data.energy = [x * y / e for x, y in zip(o.data.color, k)], o.data.energy * e
+    w = sc.world and sc.world.node_tree.nodes.get("Background")
+    if w and "world" in t["lights"]:
+        w.inputs[0].default_value = (*[x * y for x, y in zip(w.inputs[0].default_value, t["lights"]["world"])], 1)
+
+
 in_step()
 fit_set()
 clear_camera()
+tone()
+above = bpy.data.collections.new("NotLitByAreaLamps")  # a lamp right under the ceiling would burn a patch into it
+for o in bpy.data.objects:
+    if o.type == "MESH" and o.name.startswith(("ceiling", "cornice")):
+        above.objects.link(o)
+for e in above.collection_objects:
+    e.light_linking.link_state = "EXCLUDE"
+for o in bpy.data.objects:
+    if o.type == "LIGHT" and o.data.type == "AREA" and len(above.objects):
+        o.light_linking.receiver_collection = above
 sc.render.engine = "BLENDER_EEVEE_NEXT"
-sc.eevee.taa_render_samples = 24
+sc.eevee.taa_render_samples = 40
+sc.eevee.use_shadows = sc.eevee.use_raytracing = sc.eevee.use_fast_gi = True  # light bounces off walls and floor
+sc.eevee.shadow_ray_count = 2
+sc.eevee.shadow_pool_size = "1024"
+sc.eevee.light_threshold = 0.001  # many weak lamps: each of them reaches the walls
 sc.frame_set(1)
 sc.camera = cam_obs[min(slots)]
 bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)

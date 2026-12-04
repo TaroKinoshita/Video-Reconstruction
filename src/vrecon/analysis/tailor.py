@@ -372,7 +372,9 @@ def collar(C, off, stand, fall, gap, thick=0.003, cols=33):
     at = lambda out, rise: o + (R[:, None] + off + out) * d + rise
     G = [at(0, -0.4 * lift), at(0.001, 0.6 * lift), at(0.004, lift), at(0.009, 0.8 * lift)]
     for u in (0.3, 0.65, 1.0):  # down and out until it lies on what is below
-        P = at(0.009 + 0.55 * u * fall * tip, (0.8 - u) * lift) - 0.85 * u * fall * tip * T.up
+        b = a + np.sign(np.pi - a) * 0.38 * u * np.exp(-((near / 0.5) ** 2))  # the points spread apart
+        e = np.cos(b)[:, None] * front + np.sin(b)[:, None] * side
+        P = o + (R[:, None] + off + 0.009 + 0.55 * u * fall * tip) * e + (0.8 - u) * lift - 0.85 * u * fall * tip * T.up
         f, _ = C.look(P)
         G.append(np.where((f < off + 0.003)[:, None], C.lay(P, off + 0.003), P))
     G = np.stack(G)
@@ -425,6 +427,7 @@ def dress(V, K, F, lab, w):
     out, covered = {}, np.zeros(len(V), bool)
     TR, AR, LE = ["torso", "hips"], ["torso", "larm", "rarm", "lfore", "rfore"], ["hips", "lthigh", "rthigh", "lshin", "rshin"]
     neck = unit(T.up + 0.35 * T.front)  # necks lean forward
+    h = (V - T.pel) @ T.up / T.size
     wide = 0.5 * np.linalg.norm(K[5] - K[6]) + 0.01
 
     def along(P, a, b):
@@ -440,7 +443,8 @@ def dress(V, K, F, lab, w):
             s = np.full(len(P), 9.0)
             for side in "lr":
                 t, d, L = along(P, side + "sho", side + "wri")
-                off = np.maximum(wide - np.abs(q[:, 0]), d - 0.13)  # metres from being an arm at all
+                S = K[KP[side + "sho"]]
+                off = np.maximum((S - P) @ unit(unit(K[KP[side + "wri"]] - S) + T.up), d - 0.13)  # metres from being an arm: nearer to it than to the side
                 off = np.where(t > 0, off, 9)
                 limb |= (off < 0) & (t > 0.3)
                 s = np.minimum(s, np.maximum((arm if arm is not None else 0.0) * L - t * L, off))
@@ -450,7 +454,7 @@ def dress(V, K, F, lab, w):
                     t, d, L = along(P, side + "hip", side + "ank")
                     s = np.where(h < 0, np.minimum(s, (leg - t) * L), s)
             if throat is not None:  # the hole for the neck
-                s = np.where(h > 0.8, np.minimum(s, throat - (P - K[69]) @ neck), s)
+                s = np.where(h > 0.8, np.minimum(s, np.maximum(throat - (P - K[69]) @ neck, np.abs(q[:, 0]) - 0.095)), s)
             if front is not None:
                 s = np.where((q[:, 1] > 0) & ~limb, np.minimum(s, np.abs(q[:, 0]) - front(h)), s)
             return s
@@ -485,15 +489,20 @@ def dress(V, K, F, lab, w):
             parts.append(strip(body, np.array([1 - cut - 0.03, 1 - cut]), -nw - 0.012, nw + 0.012, o + 0.001, 0.003, 9))
             out["trim"] = (*join(*parts), trim, TR)
             if 0 < s1 < 0.5:
-                P, f, _ = body.cut(o + 0.003, lambda P: np.minimum(deep(P), np.where(np.maximum(along(P, "lsho", "lwri")[0], along(P, "rsho", "rwri")[0]) > 0.1, 0.014 - deep(P), -1)), AR)
+                def band(P):
+                    t = np.maximum(along(P, "lsho", "lwri")[0], along(P, "rsho", "rwri")[0])
+                    return np.where((t > 0.1) & ((P - T.pel) @ T.up > 0.5 * T.size), np.minimum(deep(P), 0.014 - deep(P)), -1)
+                P, f, _ = body.cut(o + 0.003, band, AR)
                 if len(f):
                     out["cuffs"] = (P, f, trim, AR)
     if shirt:
-        out["collar"] = (*collar(body, 0.006, 0.028, 0.034, 0.008), shirt, ["torso", "head"])
+        out["collar"] = (*collar(body, 0.005, 0.017, 0.029, 0.003), shirt, ["torso", "head"])
         if w.get("tie") is not None:
-            blade = strip(body, np.linspace(0.34, 0.93, 14), -np.linspace(0.036, 0.013, 14), np.linspace(0.036, 0.013, 14), 0.010, 0.005)
-            knot = strip(body, np.linspace(0.92, 0.985, 5), -np.array([.012, .017, .020, .020, .016]), np.array([.012, .017, .020, .020, .016]), 0.013, 0.010)
+            blade = strip(body, np.linspace(0.34, 0.95, 14), -np.linspace(0.044, 0.016, 14), np.linspace(0.044, 0.016, 14), 0.010, 0.005)
+            knot = strip(body, np.linspace(0.94, 1.03, 5), -np.array([.014, .019, .023, .024, .020]), np.array([.014, .019, .023, .024, .020]), 0.013, 0.010)
             out["tie"] = (*join(blade, knot), w["tie"], TR)
+    if w.get("skirt"):  # what a skirt hides of the body
+        covered[np.isin(lab, ["hips", "lthigh", "rthigh", "torso"]) & (h < w.get("top_hem", 0.0) + 0.1) & (h > -0.6)] = True
     if w.get("belt") is not None:
         P, f, _ = hang.cut(0.016, where(w.get("waist", 0.2) - 0.06, w.get("waist", 0.2) + 0.02), TR)
         out["belt"] = (P, f, w["belt"], TR)
@@ -553,7 +562,7 @@ def locks(V, K, F, lab, style, seed=0):
     full = style == "curls"
     f = np.clip(y / 0.07, 0, 1)
     f = f * f * (3 - 2 * f)
-    line = (1 - f) * (0.020 if not full else -0.035) + f * ((0.094 + 0.016 * np.exp(-((np.abs(x) - 0.048) / 0.016) ** 2)) if not full else 0.090)
+    line = (1 - f) * (0.020 if not full else -0.035) + f * ((0.094 + 0.016 * np.exp(-((np.abs(x) - 0.048) / 0.016) ** 2)) if not full else 0.100 + 0.012 * np.exp(-((np.abs(x) - 0.045) / 0.02) ** 2))
     line = np.where(y < -0.015, np.interp(y, [-0.06, -0.015], [-0.065 if not full else -0.105, 0.0 if not full else -0.06]), line)
     s = np.where(np.linalg.norm(r - [0, 0, 0.02], axis=1) < 0.19, np.clip(z - line, -0.2, 0.2), -0.2)
     from vrecon.analysis.garment import clip_mesh
@@ -564,6 +573,7 @@ def locks(V, K, F, lab, style, seed=0):
     c = np.array([0, 0, 0.02])
     thick = 0.002 + e * ((0.008 + 0.018 * np.clip(q[:, 1] / 0.08, 0, 1) * np.clip((q[:, 2] - 0.07) / 0.05, 0, 1)) if not full else 0.016)  # combed up at the front
     cap = q + thick[:, None] * unit(q - c)
+    r_cap = cap
     rng = np.random.default_rng(seed)
     P, G = [cap], [faces]
     n0 = len(cap)
@@ -573,11 +583,11 @@ def locks(V, K, F, lab, style, seed=0):
     pick = rng.choice(src, 230 if not full else 190, p=area / area.sum(), replace=False) if len(src) > 230 else src
     for m in pick:
         o = unit(cap[m] - c)
-        if full:  # a small roll lying on the head
+        if full and r_cap[m, 2] < 0.075:  # a small roll lying on the head
             ax = unit(np.cross(o, rng.normal(size=3)))
             b = np.cross(ax, o)
-            R, rr = rng.uniform(0.008, 0.013), rng.uniform(0.0045, 0.0065)
-            at = cap[m] + o * R * 0.35
+            R, rr = rng.uniform(0.010, 0.016), rng.uniform(0.005, 0.008)
+            at = cap[m] + o * R * 0.1
             t = np.linspace(0, 2 * np.pi, 9)[:-1]
             ring = [(at + ax * 0.004 * np.sin(u) + R * (np.cos(u) * o + np.sin(u) * b), np.cos(u) * o + np.sin(u) * b) for u in t]
             pts = np.array([p + rr * (np.cos(v) * d + np.sin(v) * ax * 1.5) for p, d in ring for v in np.linspace(0, 2 * np.pi, 6)[:-1]])
@@ -586,10 +596,12 @@ def locks(V, K, F, lab, style, seed=0):
                  [(a * 5 + v, ((a + 1) % 8) * 5 + (v + 1) % 5, ((a + 1) % 8) * 5 + v) for a in k for v in range(5)]
         else:  # a lock combed back from the forehead
             p, flow, pts = cap[m].copy(), np.array([0.10 * rng.normal() - 0.35, -1, 0.25]), []
-            ln, wd = rng.uniform(0.06, 0.10), rng.uniform(0.007, 0.012)
+            ln, wd = rng.uniform(0.06, 0.10), rng.uniform(0.007, 0.012) * (1.4 if full else 1)
             for u in (0, 0.25, 0.5, 0.75, 1):
                 o = unit(p - c)
                 flow = unit(flow - (flow @ o) * o)
+                if full:  # waves
+                    flow = unit(flow + 0.55 * np.sin(9 * u + 40 * cap[m, 0]) * np.cross(o, flow))
                 sd = np.cross(o, flow)
                 base = c + o * max(np.linalg.norm(p - c), np.linalg.norm(cap[m] - c) * 0.96)
                 g = wd * np.sin(np.pi * (0.18 + 0.78 * u))

@@ -62,7 +62,59 @@ def lathe(h, name, profile, mat, n=16, at=(0, 0, 0)):
     return ob
 
 
-def leaves(h, name, at, size, mat, count=120, leaf=0.16, seed=1):
+def swept(h, name, pts, radii, mat, n=10, flat=1.0, steps=6):
+    """A thing that grows along a bent line and gets thicker and thinner: carved legs, arms, scrolls, animals. flat < 1: not round."""
+    from mathutils import Vector
+    P = [Vector(p) for p in pts]
+    C, R = [], []
+    for i in range(len(P) - 1):
+        a, b, c, d = P[max(i - 1, 0)], P[i], P[i + 1], P[min(i + 2, len(P) - 1)]
+        for k in range(steps + (i == len(P) - 2)):
+            t = k / steps
+            C.append(.5 * ((2 * b) + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
+            R.append(radii[i] + (radii[i + 1] - radii[i]) * t * t * (3 - 2 * t))
+    V, F, x = [], [], None
+    for i, (p, r) in enumerate(zip(C, R)):
+        z = (C[min(i + 1, len(C) - 1)] - C[max(i - 1, 0)]).normalized()
+        x = z.orthogonal() if x is None else x - z * x.dot(z)
+        x = x.normalized()
+        y = z.cross(x)
+        V += [p + r * (math.cos(2 * math.pi * k / n) * x + flat * math.sin(2 * math.pi * k / n) * y) for k in range(n)]
+    for i in range(len(C) - 1):
+        F += [(i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k) for k in range(n)]
+    F += [tuple(range(n))[::-1], tuple(range(len(V) - n, len(V)))]
+    ob = h.mesh(name, V, F, mat)
+    ob["hard"] = True
+    for p in ob.data.polygons:
+        p.use_smooth = len(p.vertices) == 4
+    return ob
+
+
+def joined(h, name, parts):
+    """Several meshes become one object (the legs of a chair)."""
+    me = parts[0].data
+    V, F, M = [], [], []
+    for o in parts:
+        k = len(V)
+        V += [o.matrix_local @ v.co for v in o.data.vertices]
+        F += [tuple(i + k for i in p.vertices) for p in o.data.polygons]
+        M += [p.use_smooth for p in o.data.polygons]
+    ob = h.mesh(name, V, F, me.materials[0])
+    ob.data.polygons.foreach_set("use_smooth", M)
+    ob["hard"] = True
+    for o in parts:
+        bpy.data.objects.remove(o)
+    return ob
+
+
+def cutout(h, name, shapes, deep=.002):
+    """Flat drawn shapes in front of a picture or a sign: [(material, [(x, z), ...])], in the plane y = 0, one a little before the other."""
+    return [h.mesh(f"{name}_{i}", [(x, y, z) for y in (-deep * (i + 2), -deep * (i + 1)) for x, z in pts],
+                   [tuple(range(len(pts))), tuple(range(len(pts), 2 * len(pts)))[::-1]] + [(k, (k + len(pts)), (k + 1) % len(pts) + len(pts), (k + 1) % len(pts)) for k in range(len(pts))], m)
+            for i, (m, pts) in enumerate(shapes)]
+
+
+def leaves(h, name, at, size, mat, count=120, leaf=0.16, seed=1, broad=.3):
     """A bush: leaves (two bent triangles each) filling a rounded space of size (x, y, z) around at."""
     r, V, F = random.Random(seed), [], []
     for _ in range(count):
@@ -76,19 +128,19 @@ def leaves(h, name, at, size, mat, count=120, leaf=0.16, seed=1):
         s = (-o[1], o[0], r.uniform(-.3, .3))
         i = len(V)
         mid = [p[j] + o[j] * l * .5 for j in range(3)]
-        V += [p, [mid[j] + s[j] * l * .3 for j in range(3)], [p[j] + o[j] * l for j in range(3)], [mid[j] - s[j] * l * .3 for j in range(3)], [mid[0], mid[1], mid[2] + .12 * l]]
+        V += [p, [mid[j] + s[j] * l * broad for j in range(3)], [p[j] + o[j] * l for j in range(3)], [mid[j] - s[j] * l * broad for j in range(3)], [mid[0], mid[1], mid[2] + .12 * l]]
         F += [(i, i + 1, i + 4), (i + 1, i + 2, i + 4), (i + 2, i + 3, i + 4), (i + 3, i, i + 4)]
     ob = h.mesh(name, V, F, mat)
     ob["hard"] = True
     return ob
 
 
-def potted(h, name, at, pot, pot_r, pot_h, size, leaf_mat, count=130, leaf=.16, stems=5, seed=1):
+def potted(h, name, at, pot, pot_r, pot_h, size, leaf_mat, count=130, leaf=.16, stems=5, seed=1, broad=.3):
     """A plant in a pot; size: how wide, deep and tall the green is, above the pot."""
     soil = h.mat("soil", (.03, .02, .012), .95)
     parts = [lathe(h, name + "_pot", [(pot_r * .68, 0), (pot_r * .95, pot_h * .82), (pot_r * 1.08, pot_h * .83), (pot_r * 1.08, pot_h), (pot_r * .9, pot_h), (pot_r * .88, pot_h * .9)], pot),
              lathe(h, name + "_soil", [(pot_r * .88, pot_h * .85), (pot_r * .88, pot_h * .91)], soil),
-             leaves(h, name + "_leaves", (0, 0, pot_h + size[2] / 2), size, leaf_mat, count, leaf, seed)]
+             leaves(h, name + "_leaves", (0, 0, pot_h + size[2] / 2), size, leaf_mat, count, leaf, seed, broad)]
     r = random.Random(seed)
     lines = [[(0, 0, pot_h * .9), (r.uniform(-.1, .1) * size[0], r.uniform(-.1, .1) * size[1], pot_h + size[2] * .4),
               (r.uniform(-.35, .35) * size[0], r.uniform(-.35, .35) * size[1], pot_h + size[2] * .85)] for _ in range(stems)]
@@ -98,20 +150,24 @@ def potted(h, name, at, pot, pot_r, pot_h, size, leaf_mat, count=130, leaf=.16, 
 
 def curtain(h, name, at, yaw, width, height, mat, folds=7, deep=.07, thick=.012):
     """A hanging curtain with folds, thick enough to have a back."""
-    n = folds * 8 + 1
-    V = []
-    for z in (0, height * .5, height):
+    n, rows, r = folds * 8 + 1, 10, random.Random(name)
+    V, way = [], [r.uniform(-1, 1) for _ in range(folds + 2)]
+    for j in range(rows + 1):
+        z = height * j / rows
+        low = 1 - j / rows  # folds are tight at the rail, wander and open up towards the floor
         for s in (-thick, thick):
             for i in range(n):
                 u = i / (n - 1)
-                V.append((width * (u - .5), deep * math.sin(2 * math.pi * folds * u) * (1.1 - .3 * z / height) + s, z))
+                a = u * folds
+                w = way[int(a)] * (1 - a % 1) + way[int(a) + 1] * (a % 1)
+                V.append((width * (u - .5) * (1 + .06 * low), deep * math.sin(2 * math.pi * (a + .22 * low * w)) * (.75 + .35 * low + .2 * w * low) + s, z))
     F = []
-    for k in (0, 2):
+    for k in range(0, 2 * rows, 2):
         a, b = k * n, (k + 1) * n
         F += [(a + i, a + i + 1, a + i + 1 + 2 * n, a + i + 2 * n) for i in range(n - 1)]
         F += [(b + i + 1, b + i, b + i + 2 * n, b + i + 1 + 2 * n) for i in range(n - 1)]
         F += [(b, a, a + 2 * n, b + 2 * n), (a + n - 1, b + n - 1, b + 3 * n - 1, a + 3 * n - 1)]
-    F += [(n + i, n + i + 1, i + 1, i) for i in range(n - 1)] + [(4 * n + i, 4 * n + i + 1, 5 * n + i + 1, 5 * n + i) for i in range(n - 1)]
+    F += [(n + i, n + i + 1, i + 1, i) for i in range(n - 1)] + [(2 * rows * n + i, 2 * rows * n + i + 1, 2 * rows * n + n + i + 1, 2 * rows * n + n + i) for i in range(n - 1)]
     ob = h.mesh(name, V, F, mat)
     ob["hard"] = True
     for p in ob.data.polygons:
@@ -137,6 +193,27 @@ def chair(h, name, at, yaw, wood, seat, w=.56, d=.5, sit=.46, tall=1.05, arms=Tr
     if arms:
         bars += [(s - .02, -b + .06, sit + .2, s + .02, b, sit + .24) for s in (-a + .02, a - .02)] + [(s - .016, -b + .08, sit, s + .016, -b + .11, sit + .2) for s in (-a + .02, a - .02)]
     return whole(h, name, at, yaw, [h.boxes(name + "_frame", legs + bars, wood, bevel=.008), h.box(name + "_seat", (-a + .03, -b + .02, sit, a - .03, b - .05, sit + .05), seat, bevel=.02)])
+
+
+def carved_chair(h, name, at, yaw, wood, seat, w=.60, d=.52, sit=.45, tall=1.08):
+    """An old armchair: bent legs, curved arms, a vase-shaped board in the back."""
+    a, b = w / 2, d / 2
+    S, parts = (lambda k, p, r, **q: swept(h, f"{name}_{k}", p, r, wood, 8, **q)), []
+    for s in (-1, 1):
+        parts += [S("l", [(s * (a - .04), -b + .04, sit - .02), (s * (a + .005), -b - .01, sit - .12), (s * (a - .05), -b + .05, .14), (s * (a - .01), -b, .015)], [.035, .032, .015, .028]),
+                  S("b", [(s * (a - .05), b + .07, .015), (s * (a - .05), b, sit * .6), (s * (a - .05), b - .01, sit + .15), (s * (a - .09), b + .06, tall - .14), (s * (a - .12), b + .09, tall - .02)], [.02, .022, .022, .018, .02]),
+                  S("a", [(s * (a - .05), b - .01, sit + .24), (s * (a + .01), 0, sit + .25), (s * (a + .01), -b + .12, sit + .22), (s * (a + .03), -b + .07, sit + .16)], [.016, .020, .022, .018]),
+                  S("u", [(s * (a - .02), -b + .16, sit - .02), (s * (a + .015), -b + .20, sit + .10), (s * (a + .005), -b + .13, sit + .21)], [.018, .015, .016])]
+    parts.append(S("t", [(-a + .10, b + .085, tall - .04), (-a * .45, b + .10, tall - .01), (0, b + .10, tall + .025), (a * .45, b + .10, tall - .01), (a - .10, b + .085, tall - .04)], [.018, .026, .032, .026, .018], flat=.6))
+    prof = [(.05, sit + .02), (.045, sit + .10), (.085, sit + .26), (.05, sit + .40), (.075, tall - .10), (.09, tall - .02)]
+    back = lambda z: b - .012 + .10 * ((z - sit) / (tall - sit)) ** 1.6
+    n = len(prof)
+    V = [(x * s, back(z) + y, z) for y in (-.009, .009) for s in (-1, 1) for x, z in prof]
+    F = [(i, n + i, n + i + 1, i + 1) for i in range(n - 1)] + [(2 * n + i + 1, 3 * n + i + 1, 3 * n + i, 2 * n + i) for i in range(n - 1)]
+    F += [(i + 1, 2 * n + i + 1, 2 * n + i, i) for i in range(n - 1)] + [(n + i, 3 * n + i, 3 * n + i + 1, n + i + 1) for i in range(n - 1)] + [(0, 2 * n, 3 * n, n), (n - 1, 2 * n - 1, 4 * n - 1, 3 * n - 1)]
+    parts.append(h.mesh(name + "_v", V, F, wood))
+    return whole(h, name, at, yaw, [joined(h, name + "_frame", parts), h.box(name + "_rail", (-a + .01, -b + .01, sit - .08, a - .01, b, sit), wood, bevel=.015),
+                                    h.box(name + "_seat", (-a + .03, -b + .03, sit - .005, a - .03, b - .03, sit + .055), seat, bevel=.025)])
 
 
 def sofa(h, name, at, yaw, w, cloth, wood, d=.9):
@@ -188,13 +265,25 @@ def glazed(h, name, at, yaw, w, tall, frame, glass, rows=4, cols=2, bar=.05, pan
     z0 = max(.09, panel)
     B += [(-a, -t * .6, z0 + (tall - z0) * i / rows - bar / 4, a, t * .6, z0 + (tall - z0) * i / rows + bar / 4) for i in range(1, rows)]
     B += [(-a + w * i / cols - bar / 4, -t * .6, z0, -a + w * i / cols + bar / 4, t * .6, tall) for i in range(1, cols)]
-    return whole(h, name, at, yaw, [h.boxes(name + "_frame", B, frame), h.box(name + "_glass", (-a + .05, -.004, z0, a - .05, .004, tall - .05), glass)])
+    pane = h.box(name + "_glass", (-a + .05, -.004, z0, a - .05, .004, tall - .05), glass)
+    pane.visible_shadow = False  # light comes through without grain
+    return whole(h, name, at, yaw, [h.boxes(name + "_frame", B, frame), pane])
 
 
-def wall_light(h, name, at, yaw, arms, metal, shade, power=12, colour=(1, .72, .42)):
+def wall_light(h, name, at, yaw, arms, metal, shade, power=12, colour=(1, .72, .42), drops=None):
     """A wall lamp with candle shades; arms: [(sideways, out, up)] of each shade."""
     parts = [lathe(h, name + "_plate", [(.05, -.1), (.06, 0), (.03, .12)], metal, 10)]
     parts.append(h.tube(name + "_arms", [[(0, 0, 0), (x * .6, -y, -.06), (x, -y, z)] for x, y, z in arms], .008, metal))
+    if drops:  # strings of glass beads between and under the arms
+        B, q = [], [(0, 0, .10)] + [(x, -y, z) for x, y, z in arms]
+        for k in range(len(q)):
+            for m in range(k + 1, len(q)):
+                B += [tuple(q[k][i] + (q[m][i] - q[k][i]) * t / 9 - (i == 2) * .36 * (t / 9) * (1 - t / 9) for i in range(3)) for t in range(1, 9)]
+            B += [(q[k][0], q[k][1], q[k][2] - .03 - .022 * t) for t in range(4)]
+        o = [(0, 0, 1), (1, 0, 0), (0, 1, 0), (-1, 0, 0), (0, -1, 0), (0, 0, -1)]
+        parts.append(h.mesh(name + "_drops", [tuple(p[i] + .009 * v[i] for i in range(3)) for p in B for v in o],
+                            [(6 * k + a, 6 * k + b, 6 * k + c) for k in range(len(B)) for a, b, c in ((0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 1), (5, 2, 1), (5, 3, 2), (5, 4, 3), (5, 1, 4))], drops))
+        parts[-1]["hard"] = True
     for i, (x, y, z) in enumerate(arms):
         parts.append(lathe(h, f"{name}_shade{i}", [(.055, z + .04), (.035, z + .14)], shade, 12, (x, -y, 0)))
         li = bpy.data.lights.new(f"{name}_light{i}", "POINT")
@@ -216,6 +305,72 @@ def lamp(h, name, at, size, power, colour=(1, .9, .78), aim=(0, 0, -1)):
     h.col.objects.link(o)
     o.parent = h.root
     return o
+
+
+def pediment(h, name, at, yaw, w, rise, deep, mat, gap=.12):
+    """The broken, curved top of a tall cabinet: two waves that rise to a rosette on either side of the middle, a mould along them."""
+    parts, n = [], 16
+    for i, s in enumerate((-1, 1)):
+        u = [k / n for k in range(n + 1)]
+        C = [(s * (w / 2 - (w / 2 - gap) * t), rise * (.16 + .84 * t * t * (3 - 2 * t))) for t in u]
+        V = [(x, y, z) for y in (-deep / 2, deep / 2) for lo in (0, 1) for x, z in ((x, z if lo else 0) for x, z in C)]
+        m = n + 1
+        F = [f for k in range(n) for f in ((k, k + 1, m + k + 1, m + k), (2 * m + k + 1, 2 * m + k, 3 * m + k, 3 * m + k + 1), (m + k, m + k + 1, 3 * m + k + 1, 3 * m + k))]
+        F += [(0, m, 3 * m, 2 * m), (n, 2 * m + n, 3 * m + n, m + n)]
+        parts.append(h.mesh(f"{name}_board{i}", V, F if s > 0 else [f[::-1] for f in F], mat))
+        parts.append(swept(h, f"{name}_mould{i}", [(x, -deep / 2, z) for x, z in C[::2]], [.022] * len(C[::2]), mat, 8))
+        rose = lathe(h, f"{name}_rosette{i}", [(.052, 0), (.055, .02), (.035, .032), (.02, .03), (.004, .045)], mat, 16)
+        rose.rotation_euler, rose.location = (math.pi / 2, 0, 0), (s * gap, -deep / 2, rise - .03)
+        parts.append(rose)
+    parts.append(h.box(f"{name}_block", (-gap * .45, -deep / 2, 0, gap * .45, deep / 2, rise * .55), mat, bevel=.008))
+    parts.append(lathe(h, f"{name}_finial", [(.03, 0), (.045, .05), (.02, .09), (.028, .12), (.005, .18)], mat, 12, (0, 0, rise * .55)))
+    return whole(h, name, at, yaw, parts)
+
+
+def scatter(h, name, area, z, n, mats, seed=1, tall=.3, keep=()):
+    """n small things standing about on a table, mantel or shelf. area (x0, y0, x1, y1); mats: dark, metal, china, paper and colours;
+    keep: places already taken (x, y, radius)."""
+    r, taken = random.Random(seed), list(keep)
+    kinds = ["books", "box", "bowl", "vase", "frame", "jar", "figure", "papers", "dish"]
+    r.shuffle(kinds)
+    out, k = [], 0
+    for i in range(n * 8):
+        if k == n:
+            break
+        what = kinds[k % len(kinds)]
+        R = {"books": .12, "papers": .12, "bowl": .08, "frame": .08, "dish": .06}.get(what, .055)
+        if min(area[2] - area[0], area[3] - area[1]) < 2 * R:
+            R = min(area[2] - area[0], area[3] - area[1]) / 2 - .001
+        x, y = r.uniform(area[0] + R, area[2] - R), r.uniform(area[1] + R, area[3] - R)
+        if any(math.hypot(x - a, y - b) < R + c for a, b, c in taken):
+            continue
+        taken.append((x, y, R))
+        m, g, f = r.choice(mats), f"{name}_{what}{k}", R / .08
+        t = min(tall, {"vase": r.uniform(.14, .24), "jar": r.uniform(.07, .12), "figure": r.uniform(.12, .2)}.get(what, .2))
+        if what == "books":
+            parts, b = [], 0
+            for j in range(r.randint(2, 3)):
+                w, d, e = R * r.uniform(1.1, 1.5), R * r.uniform(.8, 1.1), r.uniform(.018, .035)
+                o = h.box(f"{g}_{j}", (-w / 2, -d / 2, b, w / 2, d / 2, b + e), mats[(k + j) % len(mats)], bevel=.002)
+                o.rotation_euler = (0, 0, r.uniform(-.2, .2))
+                parts, b = parts + [o], b + e
+        elif what in ("box", "papers"):
+            parts = [h.box(g + "_b", (-R, -.6 * R, 0, R, .6 * R, .004 if what == "papers" else R * .7), m, bevel=.003 if what == "box" else 0)]
+            if what == "box":
+                parts.append(h.box(g + "_lid", (-R * 1.04, -.64 * R, R * .7, R * 1.04, .64 * R, R * .95), m, bevel=.004))
+        elif what == "frame":
+            out.append(picture(h, g, (x, y, z + .08), r.uniform(-35, 35), .12, .16, m, mats[k % len(mats)], .015))
+            out[-1].rotation_euler[0] = -.15
+            k += 1
+            continue
+        else:
+            prof = {"bowl": [(.04, 0), (.025, .012), (.06, .035), (.075, .06), (.068, .06), (.03, .02)], "dish": [(.03, 0), (.055, .01), (.058, .014), (.03, .008)],
+                    "vase": [(.028, 0), (.05, t * .3), (.042, t * .6), (.018, t * .8), (.028, t)], "jar": [(.035, 0), (.045, t * .3), (.04, t * .7), (.03, t * .75), (.032, t * .8), (.008, t * .95), (.012, t)],
+                    "figure": [(.035, 0), (.03, .012), (.016, .02), (.026, t * .35), (.015, t * .6), (.02, t * .7), (.016, t * .85), (.004, t)]}[what]
+            parts = [lathe(h, g + "_b", [(a * min(1, f * 1.4), b) for a, b in prof], m, 16)]
+        out.append(whole(h, g, (x, y, z), r.uniform(0, 360), parts))
+        k += 1
+    return out
 
 
 def books(h, name, at, yaw, width, mats, tall=.22, deep=.15, seed=1):
