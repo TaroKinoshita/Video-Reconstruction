@@ -4,7 +4,7 @@
 
 Every spot of a part is looked up in all film frames that see it (not behind something, not next to an edge of something
 nearer, no people there). The sharpest views count most, and what differs from most views (passers-by, flashes, smoke) does
-not count. Spots no frame sees take their neighbours' colours. What lies behind everything becomes the sky. WORK/skins.json.
+not count. In a film of several cuts every cut keeps its own light: it has its own picture where it saw the part. Spots no frame sees take their neighbours' colours. What lies behind everything becomes the sky. WORK/skins.json.
 """
 import json
 import sys
@@ -39,6 +39,11 @@ folk = layers(d["zp"], torch.tensor(v["folk"]), 2, 0.05) if "zp" in d.files else
 del rgb
 
 
+cut = torch.tensor(d["where"][:, 0], device=G)
+cuts = sorted(set(d["where"][:, 0].tolist()))
+cuts = cuts if len(cuts) > 1 else []
+
+
 def colours(P, n=None, far=False, at=None, K=0):
     """P [K,3] points (or directions, far=True), n normals -> colours [K,3] and how well seen [K]."""
     S, C = [], []
@@ -67,14 +72,20 @@ def colours(P, n=None, far=False, at=None, K=0):
             if at is not None:
                 see &= face > 0.15
             w = f[i] / dist * face.abs()
-        S.append(w * see)
+        rim = (1 - g.abs()).min(1).values  # towards the rim of a picture it counts less, so that no border shows
+        S.append(w * see * (0.4 + 0.6 * (rim / 0.25).clamp(0, 1)))
         C.append(s[:, :3])
     S, C = torch.nan_to_num(torch.stack(S)), torch.nan_to_num(torch.stack(C))
+    own = [mix(S[cut == c], C[cut == c], 5) for c in cuts] if at is None else []
+    return *mix(S, C, 5 if at is None else 9), own
+
+
+def mix(S, C, sharp):
     top = S.max(0).values
     S = S / top.clamp(min=1e-6)
     any_ = torch.where(S[..., None] > 0.15, C, torch.nan)
     m = torch.nan_to_num(any_.nanmedian(0).values)
-    w = S ** (5 if at is None else 9) * torch.exp(-0.5 * ((C - m[None]) ** 2).sum(-1) / 0.12**2) + 1e-6 * S
+    w = S**sharp * torch.exp(-0.5 * ((C - m[None]) ** 2).sum(-1) / 0.12**2) + 1e-6 * S
     return (w[..., None] * C).sum(0) / w.sum(0).clamp(min=1e-9)[:, None], top
 
 
@@ -94,14 +105,36 @@ def spread(img, seen):
     return torch.where(seen[None], img, out)
 
 
-def save(img, name, seen=None):
-    if seen is not None:  # small gaps are filled, large unseen areas fade out
+def grow(img, have, n=6):
+    """Every piece of the map goes on a few pixels past its border, so that no seam shows."""
+    for _ in range(n):
+        w = F.avg_pool2d(have.float()[None, None], 3, 1, 1)[0]
+        x = F.avg_pool2d((img * have)[None], 3, 1, 1)[0] / w.clamp(min=1e-6)
+        img = torch.where(have[None], img, torch.where(w > 0, x, img))
+        have = have | (w[0] > 0)
+    return img, have
+
+
+def over(all_, img, seen, map_, r=None):
+    """One cut's own picture on the common one, with a soft border."""
+    img, have = grow(img, seen)
+    r = r or max(2, img.shape[1] // 100)
+    a, m = seen.float()[None, None], map_.float()[None, None]
+    hole = F.max_pool2d(((map_ & ~seen).float())[None, None], 3, 1, 1)  # inside the map only
+    a = 1 - F.avg_pool2d(F.max_pool2d(hole, 2 * r + 1, 1, r), 2 * r + 1, 1, r)[0]
+    return torch.where(have[None], img * a + all_ * (1 - a), all_)
+
+
+def save(img, name, seen=None, map_=None):
+    if seen is not None:  # small gaps are filled, large unseen areas fade out; only the map's own pixels have a say
         k = max(2, img.shape[1] // 128)
-        big = F.max_pool2d(seen.float()[None, None], 2 * k + 1, 1, k)
-        soft = -F.max_pool2d(-big, 2 * k + 1, 1, k)
-        soft = F.avg_pool2d(F.pad(soft, (2, 2, 2, 2), mode="replicate"), 5, 1)[0]
+        a, m = seen.float()[None, None], map_.float()[None, None]
+        big = F.max_pool2d(a, 2 * k + 1, 1, k)
+        soft = -F.max_pool2d(-torch.where(m > 0, big, torch.ones_like(big)), 2 * k + 1, 1, k)
+        soft = F.avg_pool2d(soft * m, 5, 1, 2) / F.avg_pool2d(m, 5, 1, 2).clamp(min=1e-6)
+        soft = grow(soft[0] * map_, map_)[0]
         img = torch.cat([img[[2, 1, 0]], soft])
-        (work / name).write_bytes(cv2.imencode(".png", (img.clamp(0, 1) * 255).round().byte().permute(1, 2, 0).cpu().numpy())[1].tobytes())
+        (work / name).write_bytes(cv2.imencode(".png", (img.clamp(0, 1) * 255).round().byte().permute(1, 2, 0).cpu().numpy(), [cv2.IMWRITE_PNG_COMPRESSION, 1])[1].tobytes())
         return name
     a = (img.clamp(0, 1) * 255).round().byte().permute(1, 2, 0).cpu().numpy()[:, :, ::-1]
     (work / name).write_bytes(cv2.imencode(".png", a)[1].tobytes())
@@ -124,7 +157,7 @@ for k, name in enumerate(d["names"]):
         c = np.linalg.norm(c - eyes, axis=1)
         dist = c[np.isfinite(c)] if np.isfinite(c).any() else dist
     per_m = np.sqrt(area.sum() / ua.sum())  # metres across the whole map
-    T = int(2 ** np.clip(np.ceil(np.log2(per_m * float(f.max()) / np.percentile(dist, 20))), 6, 12))
+    T = int(2 ** np.clip(np.ceil(np.log2(per_m * float(f.max()) / np.percentile(dist, 20))), 6, 11 if cuts else 12))
     idx = np.full((T, T), -1, np.int32)
     q = np.round(np.c_[U[..., 0].ravel() * T - 0.5, (1 - U[..., 1].ravel()) * T - 0.5] * 16).astype(np.int32).reshape(-1, 3, 2)
     for i, t in enumerate(q):
@@ -155,31 +188,66 @@ for k, name in enumerate(d["names"]):
     nn = (n / np.maximum(2 * area, 1e-12)[:, None])[t]
     img, seen = torch.zeros(3, T, T, device=G), torch.zeros(T, T, dtype=torch.bool, device=G)
     step = 24_000_000 // N
+    many = cuts if not live else []
+    im_, se_ = torch.zeros(len(many), 3, T, T, device=G, dtype=torch.half), torch.zeros(len(many), T, T, dtype=torch.bool, device=G)
     for i in range(0, len(X), step):
         if live:
-            c, top = colours(None, at=lambda j: where(j, i, i + step), K=len(X[i:i + step]))
+            c, top, own = colours(None, at=lambda j: where(j, i, i + step), K=len(X[i:i + step]))
         else:
-            c, top = colours(torch.tensor(X[i:i + step], dtype=torch.float32, device=G), torch.tensor(nn[i:i + step], dtype=torch.float32, device=G))
+            c, top, own = colours(torch.tensor(X[i:i + step], dtype=torch.float32, device=G), torch.tensor(nn[i:i + step], dtype=torch.float32, device=G))
         yy, xx = torch.tensor(y[i:i + step], device=G), torch.tensor(x[i:i + step], device=G)
         img[:, yy, xx], seen[yy, xx] = c.T, top > 0
+        for j, (c, top) in enumerate(own):
+            im_[j, :, yy, xx], se_[j, yy, xx] = c.T.half(), top > 0
     share = float(seen.sum()) / max(len(X), 1)
-    if share < 0.01:
+    map_ = torch.tensor(idx >= 0, device=G)
+    if live and share > 0.1:  # what the film never shows of a person is like the nearest part it does show
+        rest, at = torch.tensor(X, dtype=torch.float32, device=G), torch.tensor(np.c_[y, x], device=G)
+        got = seen[at[:, 0], at[:, 1]]
+        src = torch.nonzero(got)[:, 0]
+        src = src[torch.randperm(len(src), device=G)[:12000]]
+        cs = img[:, at[src, 0], at[src, 1]].T
+        for part in torch.nonzero(~got)[:, 0].split(8000):
+            dd, ii = torch.cdist(rest[part], rest[src]).topk(12, largest=False)
+            ww = 1 / (dd + 0.01) ** 2
+            img[:, at[part, 0], at[part, 1]] = ((cs[ii] * ww[..., None]).sum(1) / ww.sum(1, keepdim=True)).T
+        seen[at[:, 0], at[:, 1]] = True
+    if share < (1e-4 if "solid" in d.files and d["solid"][k] else 0.01):
         continue
-    parts[str(name)] = save(spread(img, seen), f"skin{k}.png", seen)
+    all_ = spread(*grow(img, seen))
+    show = map_ if "solid" in d.files and d["solid"][k] else seen  # measured surfaces have no material of their own
+    parts[str(name)] = save(all_, f"skin{k}_0001.png", show, map_)
+    own = {}
+    for j, c in enumerate(many):
+        if se_[j].sum() > 0.003 * map_.sum():
+            own[c] = save(over(all_, im_[j].float(), se_[j], map_), f"skin{k}_{len(own) + 2:04d}.png", show, map_)
+    if own:
+        parts[str(name)] = [f"skin{k}_0001.png", {str(c): i + 1 for i, c in enumerate(own)}]
+    del im_, se_
     print(name, T, f"{100 * share:.0f} % seen", flush=True)
-T = 2048
+T = 1024 if cuts else 2048
 lon, lat = np.meshgrid((np.arange(2 * T) + 0.5) / T * np.pi - np.pi, np.pi / 2 - (np.arange(T) + 0.5) / T * np.pi)
 D = np.stack([np.cos(lat) * np.cos(lon), -np.cos(lat) * np.sin(lon), np.sin(lat)], -1).reshape(-1, 3)  # Blender's equirectangular axes
 img, seen = torch.zeros(3, T * 2 * T, device=G), torch.zeros(2 * T * T, dtype=torch.bool, device=G)
 step = 24_000_000 // N
+im_, se_ = torch.zeros(len(cuts), 3, 2 * T * T, device=G, dtype=torch.half), torch.zeros(len(cuts), 2 * T * T, dtype=torch.bool, device=G)
 for i in range(0, len(D), step):
-    c, top = colours(torch.tensor(D[i:i + step], dtype=torch.float32, device=G), far=True)
+    c, top, own = colours(torch.tensor(D[i:i + step], dtype=torch.float32, device=G), far=True)
     img[:, i:i + step], seen[i:i + step] = c.T, top > 0
+    for j, (c, top) in enumerate(own):
+        im_[j, :, i:i + step], se_[j, i:i + step] = c.T.half(), top > 0
 img, seen = img.reshape(3, T, 2 * T), seen.reshape(T, 2 * T)
 sky = None
 if seen.float().mean() > 0.001:
     k = T  # wrapped round, so that the seam does not show
     a, b = torch.cat([img[:, :, -k:], img, img[:, :, :k]], 2), torch.cat([seen[:, -k:], seen, seen[:, :k]], 1)
-    sky = save(spread(a, b)[:, :, k:-k], "sky.png")
+    all_ = spread(a, b)[:, :, k:-k]
+    sky, own = save(all_, "sky_0001.png"), {}
+    for j, c in enumerate(cuts):
+        s = se_[j].reshape(T, 2 * T)
+        if s.any():
+            own[c] = save(over(all_, im_[j].reshape(3, T, 2 * T).float(), s, torch.ones_like(s)), f"sky_{len(own) + 2:04d}.png")
+    if own:
+        sky = [sky, {str(c): i + 1 for i, c in enumerate(own)}]
     print("sky", f"{100 * float(seen.float().mean()):.1f} % seen")
 (work / "skins.json").write_text(json.dumps({"parts": parts, "sky": sky}), encoding="utf-8")

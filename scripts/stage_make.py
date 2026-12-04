@@ -1,0 +1,79 @@
+"""A film clip in, a Blender scene out. One command, nothing to set for the clip.
+
+  python scripts/stage_make.py VIDEO NAME [--set SET.py]
+
+Measures cuts, people, cameras and bodies (stage_measure.py), makes the set from the measured depth (stage_autoset.py; or takes
+a drawn one, --set), and puts the film's colours on everything (stage_skin.py). Steps that are done are skipped.
+Results: runs/auto/NAME/scene.blend (editable) and compare.mp4 (film | scene). Work files: %LOCALAPPDATA%/vrecon/work/NAME (ASCII).
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from vrecon.control.core import encode_mp4, read_video_rgb  # noqa: E402
+
+BLENDER = os.environ.get("VRECON_BLENDER", r"C:\Program Files\Blender Foundation\Blender 4.5\blender.exe")
+LOCAL = Path(os.environ["LOCALAPPDATA"]) / "vrecon"
+PY = sys.executable
+
+
+def step(name, done, *cmds):
+    if done is not None and Path(done).exists():
+        print(f"{name}: done before", flush=True)
+        return
+    t = time.time()
+    for c in cmds:
+        r = subprocess.run([str(x) for x in c], cwd=ROOT, env=dict(os.environ, PYTHONUTF8="1"), capture_output=True, text=True,
+                           encoding="utf-8", errors="replace")
+        if r.returncode or done is not None and c is cmds[-1] and not Path(done).exists():
+            raise SystemExit(f"{name} failed\n" + (r.stdout + r.stderr)[-3000:])
+    print(f"{name}: {time.time() - t:.0f} s", flush=True)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("video")
+    ap.add_argument("name")
+    ap.add_argument("--set", type=Path)
+    a = ap.parse_args()
+    d, o, g = LOCAL / "work" / a.name, ROOT / "runs/auto" / a.name, a.name
+    o.mkdir(parents=True, exist_ok=True)
+    step("measuring", d / "place0.json", [PY, "scripts/stage_measure.py", a.video, d, g])
+    n = len(json.loads((d / f"shots_{g}.json").read_text("utf-8"))["shots"])
+    for k in range(n):
+        step(f"sky {k}", d / f"{g}_shot{k:02d}.sem.npz",
+             [LOCAL / "envs/sem/Scripts/python.exe", "gpu/observe/run_mask2former.py", d / f"{g}_shot{k:02d}.mp4", d / f"{g}_shot{k:02d}.sem.npz"])
+    if not (o / "place.json").exists():
+        (o / "place.json").write_text((d / "place0.json").read_text("utf-8"), encoding="utf-8")
+    prep = [PY, "scripts/stage_prep.py", d / "shots.npz", o / "place.json", d / "body_", d / f"{g}_shot", o / "stage.npz"]
+    step("people and cameras", o / "stage.npz", prep)
+    if not a.set and not any(k.startswith("auto_") for k in np.load(o / "stage.npz").files):
+        step("set", None, [PY, "scripts/stage_autoset.py", o / "stage.npz", d, g])
+    step("scene", o / "plain.blend", [BLENDER, "-b", "--factory-startup", "-P", ROOT / "src/vrecon/scene/stage_blend.py", "--", o / "stage.npz",
+                                      (a.set or ROOT / "src/vrecon/scene/auto_set.py").resolve(), o / "plain.blend"])
+    step("film colours", o / "scene.blend", [PY, "scripts/stage_skin.py", o / "stage.npz", o / "plain.blend", d / f"{g}_shot", o / "scene.blend",
+                                             "--movie", o / "movie"])
+    F, k, out = sorted((o / "movie").glob("f*.png")), 0, []
+    cuts = json.loads(str(np.load(o / "stage.npz")["info"]))["cuts"]
+    for c in sorted(cuts, key=int):
+        for x in read_video_rgb(d / f"{g}_shot{int(c):02d}.mp4")[:cuts[c]["frames"]]:
+            if k < len(F):
+                r = cv2.imdecode(np.fromfile(F[k], np.uint8), 1)[:, :, ::-1]
+                out.append(np.concatenate([cv2.resize(x, r.shape[1::-1], interpolation=cv2.INTER_AREA), r], 1))
+            k += 1
+    encode_mp4(np.stack(out), str(o / "compare.mp4"), fps=float(np.load(d / "shots.npz")["fps"]))
+    print("finished:", o / "compare.mp4")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

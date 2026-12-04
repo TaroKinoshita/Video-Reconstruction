@@ -8,6 +8,7 @@ set without people at the frames, the cameras, and the scene with the maps. wear
 """
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -31,8 +32,14 @@ def clear(ob):
 
 if mode == "dump":
     sc.frame_set(1)
-    parts = [o for o in sc.objects if o.get("still") and o.type in ("MESH", "CURVE", "FONT") and o.visible_get() and not o.hide_render
+    parts = [o for o in sc.objects if o.get("still") and o.type in ("MESH", "CURVE", "FONT") and (o.get("own_map") or o.visible_get() and not o.hide_render)
              and not clear(o) and not o.get("sudden")]
+    for o in parts:  # shown in some cuts only
+        for at in ("hide_render", "hide_viewport") if o.get("own_map") else ():
+            cu = o.animation_data and o.animation_data.action and o.animation_data.action.fcurves.find(at)
+            if cu:
+                cu.mute = True
+            setattr(o, at, False)
     bpy.ops.object.select_all(action="DESELECT")
     for o in parts:
         o.select_set(True)
@@ -52,17 +59,18 @@ if mode == "dump":
     out, names = {}, []
     for o in parts + folk:
         me = o.data
-        if not len(me.polygons) or len(me.polygons) > MOST:
+        if not len(me.polygons) or len(me.polygons) > MOST and not o.get("own_map"):
             print("not mapped:", o.name, len(me.polygons))
             continue
         bpy.ops.object.select_all(action="DESELECT")
         o.select_set(True)
         bpy.context.view_layer.objects.active = o
         me.uv_layers.active = me.uv_layers.get("film") or me.uv_layers.new(name="film", do_init=False)
-        bpy.ops.object.mode_set(mode="EDIT")
-        bpy.ops.mesh.select_all(action="SELECT")
-        bpy.ops.uv.smart_project(angle_limit=np.radians(40), island_margin=0.002, scale_to_bounds=False)
-        bpy.ops.object.mode_set(mode="OBJECT")
+        if not o.get("own_map"):
+            bpy.ops.object.mode_set(mode="EDIT")
+            bpy.ops.mesh.select_all(action="SELECT")
+            bpy.ops.uv.smart_project(angle_limit=np.radians(40), island_margin=0.002, scale_to_bounds=False)
+            bpy.ops.object.mode_set(mode="OBJECT")
         me = o.data
         me.calc_loop_triangles()
         M, n = np.array(o.matrix_world), len(me.loop_triangles)
@@ -77,7 +85,7 @@ if mode == "dump":
             out[f"I{len(names)}"] = vi[L].reshape(-1, 3)
         out[f"P{len(names)}"], out[f"U{len(names)}"] = V[vi[L]].reshape(-1, 3, 3).astype(np.float32), uv.reshape(-1, 2)[L].reshape(-1, 3, 2).astype(np.float32)
         names.append(o.name)
-    for o in folk:
+    for o in folk + parts:
         for at in ("hide_render", "hide_viewport"):
             cu = o.animation_data and o.animation_data.action and o.animation_data.action.fcurves.find(at)
             if cu:
@@ -108,7 +116,7 @@ if mode == "dump":
         z = np.array(im.pixels[:], np.float32).reshape(H, W, -1)[::-1, :, 0]
         bpy.data.images.remove(im)
         p.unlink()
-        return z
+        return np.where(z > 0.99 * sc.camera.data.clip_end, 1e10, z)  # nothing there: sky
 
     shape = {o.name: [] for o in folk if o.name in names}
     for o in folk:
@@ -144,17 +152,43 @@ if mode == "dump":
         lens.append(c.data.lens / c.data.sensor_width * W)
         a, k = [m for m in marks if m[0] <= f][-1]
         where.append((int(k.replace("cut", "")), f - a))
-    np.savez(work / "dump.npz", z=np.array(Z), zp=np.array(ZP), cam=np.array(C), f=np.array(lens), where=np.array(where), names=np.array(names), **out)
+    np.savez(work / "dump.npz", z=np.array(Z), zp=np.array(ZP), cam=np.array(C), f=np.array(lens), where=np.array(where), names=np.array(names),
+             solid=np.array([bool(sc.objects[k].get("own_map")) for k in names]), **out)
     print("dumped", len(names), "parts,", len(Z), "depths")
 
 if mode == "wear":
     todo, gain = json.loads((work / "skins.json").read_text("utf-8")), 2.0 ** -sc.view_settings.exposure
 
-    def film(nt, path, uv):
+    marks = sorted((m.frame, m.name.replace("cut", "")) for m in sc.timeline_markers if m.camera)
+    final = "--again" not in rest
+    tex = Path(rest[0]).with_suffix("").with_name(Path(rest[0]).stem + "_tex")  # pictures that change from cut to cut
+    if final and tex.exists():
+        shutil.rmtree(tex)
+
+    def film(nt, f, uv):
         n = nt.nodes.new("ShaderNodeTexImage" if uv else "ShaderNodeTexEnvironment")
+        f, own = f if isinstance(f, list) else (f, None)
+        path = work / f
+        if own and final:
+            tex.mkdir(exist_ok=True)
+            for p in work.glob(f.replace("_0001.png", "_*.png")):
+                if int(p.stem[-4:]) <= len(own) + 1:
+                    shutil.copy(p, tex / p.name)
+            path = tex / f
         n.image = bpy.data.images.load(str(path))
         n.image.alpha_mode = "CHANNEL_PACKED"
-        n.image.pack()
+        if own:
+            n.image.source = "SEQUENCE"
+            u = n.image_user
+            u.frame_duration, u.frame_start, u.use_auto_refresh = 1, 1, True
+            for a, c in marks:
+                u.frame_offset = own.get(c, 0)
+                u.keyframe_insert("frame_offset", frame=a)
+            for fc in nt.animation_data.action.fcurves:
+                for k in fc.keyframe_points:
+                    k.interpolation = "CONSTANT"
+        elif final:
+            n.image.pack()
         if uv:
             u = nt.nodes.new("ShaderNodeUVMap")
             u.uv_map = "film"
@@ -168,7 +202,7 @@ if mode == "wear":
         if not o.inputs[0].links:
             return
         was, new, link = o.inputs[0].links[0].from_socket, nt.nodes.new, nt.links.new
-        t, e, mx = film(nt, work / f, True), new("ShaderNodeEmission"), new("ShaderNodeMixShader")
+        t, e, mx = film(nt, f, True), new("ShaderNodeEmission"), new("ShaderNodeMixShader")
         # the film's light is in its colours already; only nearness to feet and things darkens a floor
         ao, g, up, near, flat, st = (new(k) for k in ("ShaderNodeAmbientOcclusion", "ShaderNodeNewGeometry", "ShaderNodeSeparateXYZ",
                                                       "ShaderNodeMapRange", "ShaderNodeMath", "ShaderNodeMix"))
@@ -204,7 +238,7 @@ if mode == "wear":
         nt = sc.world.node_tree
         o = next(n for n in nt.nodes if n.type == "OUTPUT_WORLD")
         was = o.inputs[0].links[0].from_socket if o.inputs[0].links else None
-        t, b, lp, mx = film(nt, work / todo["sky"], False), nt.nodes.new("ShaderNodeBackground"), nt.nodes.new("ShaderNodeLightPath"), nt.nodes.new("ShaderNodeMixShader")
+        t, b, lp, mx = film(nt, todo["sky"], False), nt.nodes.new("ShaderNodeBackground"), nt.nodes.new("ShaderNodeLightPath"), nt.nodes.new("ShaderNodeMixShader")
         b.inputs[1].default_value = gain
         nt.links.new(t.outputs[0], b.inputs[0])
         nt.links.new(lp.outputs["Is Camera Ray"], mx.inputs[0])
@@ -213,7 +247,8 @@ if mode == "wear":
         nt.links.new(b.outputs[0], mx.inputs[2])
         nt.links.new(mx.outputs[0], o.inputs[0])
     sc.use_nodes = False  # bloom and grading are in the film's colours
-    bpy.ops.wm.save_as_mainfile(filepath=rest[0], compress=True)
+    if "--again" not in rest:
+        bpy.ops.wm.save_as_mainfile(filepath=rest[0], compress=True)
     print("painted", len(todo["parts"]), "parts")
     if "--again" in rest:  # the painted scene at the film's frames, to be laid over the film
         sc.render.image_settings.file_format = "PNG"

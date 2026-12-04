@@ -1,8 +1,9 @@
 # Status (2026-12-04): measured cameras and people, set written by the LLM
 
-**Paused 2026-12-04, pick up here: `docs/PLAN_v1_1.md` 12.31** (what works, what is untested, next steps in order).
-The film's own colours are now painted on every scene by one command, `scripts/stage_skin.py`; no per-clip settings. The user wants
-generic mechanisms only, no per-scene fixes. No job is running. RunPod stays off.
+**Now: a film clip in, a Blender scene out, one command, nothing set per clip: `scripts/stage_make.py VIDEO NAME`.**
+How it works and its limits: `docs/AUTO_SCENE.md`. Next steps in order: `docs/PLAN_v1_1.md` 12.32. The set is made from measured depth and painted
+with the film's own colours. Good on one clip used in development; three unused clips are being tried, no results yet.
+Generic mechanisms only, no per-scene fixes. RunPod stays off.
 
 - Current approach and results: `docs/PLAN_v1_1.md` 12.25-12.30. Scenes: `evaluation/recipes/matrix_A` (rooftop, all 8 cuts, 4 of them close-ups placed by assumption)
   and `matrix_B` (subway, all 11 parts) -> `runs/movie/stageA|stageB/scene.blend`; rebuild with `go.sh prep` there.

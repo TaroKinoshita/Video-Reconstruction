@@ -58,8 +58,10 @@ def settle(ours, film, ok, folk, off):
     k = w / 320
     u = cv2.GaussianBlur(u * good[..., None], (0, 0), k) / (cv2.GaussianBlur(good, (0, 0), k)[..., None] + 0.05)
     mx, my = gx + u[..., 0], gy + u[..., 1]
-    return (cv2.remap(film, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE),
-            cv2.remap(ok.astype(np.uint8), mx, my, cv2.INTER_NEAREST) > 0, cv2.remap(folk.astype(np.uint8), mx, my, cv2.INTER_NEAREST) > 0)
+    bent = cv2.remap(film, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    far = np.abs(cv2.GaussianBlur(bent, (0, 0), w / 160).astype(np.float32) - cv2.GaussianBlur(ours, (0, 0), w / 160)).mean(2)
+    off[-1] = (off[-1], float(np.median(far[ok])) if ok.any() else 0.0)
+    return (bent, cv2.remap(ok.astype(np.uint8), mx, my, cv2.INTER_NEAREST) > 0, cv2.remap(folk.astype(np.uint8), mx, my, cv2.INTER_NEAREST) > 0)
 
 
 def main() -> int:
@@ -71,7 +73,7 @@ def main() -> int:
     ap.add_argument("--movie", type=Path)
     ap.add_argument("--turn", nargs="*", default=[], help="FRAME:DEGREES:DISTANCE, stills beside the film's camera (needs --movie)")
     ap.add_argument("--frames", type=int, default=60)
-    ap.add_argument("--rounds", type=int, default=2, help="how often the film is laid on the painted scene and painted again")
+    ap.add_argument("--rounds", type=int, default=1, help="how often the film is laid on the painted scene and painted again")
     a = ap.parse_args()
     work = LOCAL / "work" / ("skin_" + str(zlib.crc32(str(a.out.resolve()).encode())))
     work.mkdir(parents=True, exist_ok=True)
@@ -84,7 +86,7 @@ def main() -> int:
         first[c], n = n, n + cuts[c]["frames"]
     good = [c for c in first if f"pts_{c}" in d.files and Path(f"{a.video}{int(c):02d}.mp4").exists()]
     total = sum(cuts[c]["frames"] for c in good)
-    pick = [(c, int(t)) for c in good for t in np.linspace(0, cuts[c]["frames"] - 1, max(4, round(a.frames * cuts[c]["frames"] / total))).round()]
+    pick = [(c, int(t)) for c in good for t in np.linspace(0, cuts[c]["frames"] - 1, max(5, round(a.frames * cuts[c]["frames"] / total))).round()]
     call([BLENDER, "-b", a.scene.resolve(), "-P", ROOT / "src/vrecon/scene/stage_skin.py", "--", "dump", work, *[first[c] + t for c, t in pick]],
          work / "dump.npz")
     rgb, ok, folk = [], [], []
@@ -105,16 +107,29 @@ def main() -> int:
             ok.append(free)
             folk.append(cv2.erode(p, np.ones((2 * round(w / 640) + 1,) * 2, np.uint8)) > 0)
     frames = [first[c] + t for c, t in pick]
+    z = np.load(work / "dump.npz")
+    if "zp" in z.files:  # a person who stands elsewhere than in the film gets no colours from that frame
+        hit = []
+        for p, a0, b0 in zip(folk, z["z"], z["zp"]):
+            o = cv2.resize((b0 < 0.995 * a0).astype(np.uint8), p.shape[::-1], interpolation=cv2.INTER_NEAREST) > 0
+            hit.append((o & p).sum() / max((o | p).sum(), 1))
+        need = min(0.55, float(np.median(hit)))
+        folk = [p & (h >= need) for p, h in zip(folk, hit)]
+        print(f"people: {sum(h >= need for h in hit)} of {len(hit)} frames used")
     for k in range(a.rounds + 1):
         x = [rgb, ok, folk]
         if k:  # the film's frames are laid on what they painted together, so that they agree to the pixel
             off = []
             x = [list(q) for q in zip(*(settle(read(work / f"r{f:04d}.png"), *q, off) for f, q in zip(frames, zip(rgb, ok, folk))))]
-            print(f"round {k}: film and scene {np.median(off):.1f} px apart (1280 wide)")
+            px, tone = np.array(off).T
+            good_ = (px <= max(4, np.median(px))) & (tone <= max(20, np.median(tone)))  # the others do not fit the scene
+            x[1] = [o & g for o, g in zip(x[1], good_)]
+            print(f"round {k}: film and scene {np.median(px):.1f} px apart (1280 wide), {good_.sum()} of {len(px)} frames used")
         np.savez(work / "film.npz", rgb=np.stack(x[0]), ok=np.stack(x[1]), folk=np.stack(x[2]))
         (work / "skins.json").unlink(missing_ok=True)
         log = call([LOCAL / "envs/match/Scripts/python.exe", "gpu/match/paint.py", work], work / "skins.json")
         if k < a.rounds:
+            (work / f"r{frames[-1]:04d}.png").unlink(missing_ok=True)
             call([BLENDER, "-b", work / "mapped.blend", "-P", ROOT / "src/vrecon/scene/stage_skin.py", "--", "wear", work, work / "round.blend",
                   "--again", *frames], work / f"r{frames[-1]:04d}.png")
     print(log[-3000:])
