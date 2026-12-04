@@ -374,13 +374,18 @@ def coat_tail(Vs, Ks, lab, off=0.014, start=-0.15, length=0.13, around=40):
     return np.stack([tube(*trunk_axes(K), rows, r + (off * np.minimum(0.1 + np.arange(8) / 4, 1.1))[:, None]) for K, r in zip(Ks, R)]).astype(np.float32), tube_faces(8, around)
 
 
-def cover(S, Vs, lab, around=48, off=0.015):
-    """Push a skirt (rings of `around` points) out of the body where it cuts into it."""
+def cover(S, Vs, lab, around=48, off=0.015, others=None):
+    """Push a skirt (rings of `around` points) out of the body where it cuts into it; hands push it in, and so do other people
+    (others: their points per sample)."""
+    from vrecon.analysis.contact import lift, press
+    feet = np.isin(lab, ["lshin", "rshin", "lfoot", "rfoot"])
+    hands = np.isin(lab, ["lhand", "rhand", "lfore", "rfore"])
     out, keep = S.copy(), np.isin(lab, ["torso", "hips", "lthigh", "rthigh", "lshin", "rshin"])
     for t, V in enumerate(Vs):
         R = S[t].reshape(-1, around, 3)
         mid, B = R.mean(1), V[keep][::2]
         far = 0.17 + np.r_[0, np.cumsum(np.linalg.norm(np.diff(mid, axis=0), axis=1))]  # cloth is only as long as it is: a raised leg comes out of it
+        hard = np.zeros(R.shape[:2])
         for r in range(len(R)):
             down = unit(mid[min(r + 1, len(R) - 1)] - mid[max(r - 1, 0)])
             front = unit(R[r, 0] - mid[r] - ((R[r, 0] - mid[r]) @ down) * down)
@@ -388,10 +393,13 @@ def cover(S, Vs, lab, around=48, off=0.015):
             d = R[r] - mid[r]
             n = np.linalg.norm(d, axis=1)
             push = np.maximum(np.minimum(E, far[r]) - n, 0)  # a knee lifts the cloth beside it too
+            hard[r] = np.minimum(E, far[r])
             push = np.max([np.roll(push, k) * np.cos(k * 0.17) ** 2 for k in range(-9, 10)], 0)
             E = np.where(push > 0, n + push, np.minimum(E, far[r]))
             tight = (0.0, 0.0, 0.4, 0.7, 0.9)[r] if r < 5 else 1.0  # closed at the waist
             out[t].reshape(-1, around, 3)[r] = mid[r] + d * ((tight * np.maximum(n, E) + (1 - tight) * E) / np.maximum(n, 1e-6))[:, None]
+        R = press(out[t].reshape(-1, around, 3), hard, V[hands] if others is None else np.concatenate([V[hands], others[t]]))
+        out[t] = lift(R, V[feet]).reshape(-1, 3)
     return out
 
 

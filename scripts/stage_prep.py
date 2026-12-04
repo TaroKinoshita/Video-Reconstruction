@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from vrecon.analysis import campath, film_lock, garment, skirt_fit, tailor  # noqa: E402
+from vrecon.analysis import campath, contact, film_lock, garment, skirt_fit, tailor  # noqa: E402
 from vrecon.control.core import read_video_rgb  # noqa: E402
 from vrecon.analysis.steady import carry_on, steady  # noqa: E402
 
@@ -284,12 +284,30 @@ def main() -> int:
                                  for j in (0, 9, 10, 69, 11, 12)))
     V0, K0 = hold[best[0]][0][best[1]], hold[best[0]][1][best[1]]
     lab = garment.tidy(garment.part_labels(V0, K0), hold[best[0]][2])  # same topology in every cut
+    sewn = {c: tailor.sew(V, K, F, lab, w) for c, (V, K, F, w, _) in hold.items()}
+    for key in pl["cuts"]:  # arms and hands stay outside of bodies and what they wear
+        ids = [c for c in hold if c.split("p")[0] == key]
+        group = []
+        for c in ids:
+            V, K, F, w, ts = hold[c]
+            thick = contact.thickness(sewn[c][0], F, [g[0] for g in sewn[c][2].values()])
+            if f"skirt_{c}_v" in data:
+                thick = np.where(np.isin(lab, ["hips", "lthigh", "rthigh"]), np.maximum(thick, 0.022), thick)
+            group.append((V, K, data[f"cam_{key}"][ts, :3, 3], ts, thick))
+        if not ids:
+            continue
+        got, rep = contact.part(group, hold[ids[0]][2], lab)
+        for c, (V, K), r in zip(ids, got, rep):
+            hold[c] = (V, K, *hold[c][2:])
+            ts_ = np.asarray(hold[c][4])
+            data[f"body_{c}_v"], data[f"kp_{c}"] = V.astype(np.float32), K.astype(np.float32)
+            print(f"{hold[c][3].get('name', c)}: hands and forearms in something in {(r[0] > 0.01).sum()} of {len(V)} samples, at most {r[0].max():.3f} m; now {(r[1] > 0.01).sum()}, {r[1].max():.3f} m (frames {ts_[r[1] > 0.01].tolist()[:12]})")
     for c, (V, K, F, w, ts) in hold.items():
         skin = w.get("skin", [0.55, 0.33, 0.24])
         data[f"body_{c}_col"] = garment.colours(V[0], K[0], lab, {"skin": skin, "top": skin, "legs": skin, "shoes": skin, "hair": w.get("hair", [0.015, 0.01, 0.008]),
                                                                   "bald": w.get("hair_style") in ("short", "curls")})
         pose = garment.label_pose(K)
-        wear, hidden = tailor.outfit(V, K, F, lab, w)
+        wear, hidden = tailor.outfit(V, K, F, lab, w, sewn[c])
         data[f"body_{c}_hidden"] = hidden  # the skin under the clothes
         bare, V = V, garment.loosen(V, F, lab, shoes=not w.get("barefoot"), off=0.008, rounds=4)
         shoes = garment.outfit(bare, V, F, lab, V0, K0, {**w, "top": None, "shirt": None, "legs": None, "belt": None, "extras": []}, K)
@@ -298,7 +316,9 @@ def main() -> int:
             for k, x in zip(("v", "f", "rgb", "up", "hidden"), got):
                 data[f"wear_{c}_{item}_{k}"] = x
         if f"skirt_{c}_v" in data:
-            data[f"skirt_{c}_v"] = garment.cover(data[f"skirt_{c}_v"], V, lab)
+            data[f"skirt_{c}_v"] = garment.cover(data[f"skirt_{c}_v"], V, lab, others=[
+                np.concatenate([np.zeros((0, 3))] + [h[0][np.argmin(np.abs(h[4] - t))][::4] for q, h in hold.items() if q != c and q.split("p")[0] == c.split("p")[0]
+                                                     and np.abs(h[4] - t).min() < 4]) for t in ts])
             if w.get("sash"):  # a band over the seam of skirt and bodice
                 S = data[f"skirt_{c}_v"].reshape(len(V), -1, 48, 3)
                 mid = S[:, :3].mean(2, keepdims=True)

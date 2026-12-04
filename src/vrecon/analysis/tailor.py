@@ -540,8 +540,8 @@ def dress(V, K, F, lab, w):
     return out, covered
 
 
-def outfit(Vs, Ks, F, lab, w):
-    """{name: (verts per frame, faces, colour, height per vertex)} and the covered part of the body."""
+def sew(Vs, Ks, F, lab, w):
+    """The clothes on the neutral pose: that pose (points, keypoints), the garments, the covered part of the body."""
     def bent(K):  # cut on the pose that is nearest to the neutral one
         pel, down, _ = trunk_axes(K)
         side = unit(K[5] - K[6])
@@ -549,7 +549,12 @@ def outfit(Vs, Ks, F, lab, w):
         return sum(to(s + "sho", s + "elb", 0.62 * down + 0.78 * g * side) + 0.5 * to(s + "elb", s + "wri", down) + to(s + "hip", s + "kne", down) for s, g in (("l", 1), ("r", -1)))
     pose = int(np.argmax([bent(K) for K in Ks]))
     V, K = neutral(np.asarray(Vs[pose], float), np.asarray(Ks[pose], float), F, lab)
-    made, covered = dress(V, K, F, lab, w)
+    return (V, K, *dress(V, K, F, lab, w))
+
+
+def outfit(Vs, Ks, F, lab, w, sewn=None):
+    """{name: (verts per frame, faces, colour, height per vertex)} and the covered part of the body."""
+    V, K, made, covered = sewn or sew(Vs, Ks, F, lab, w)
     pel, out = pt(K, "pelvis"), {}
     for name, (P, f, rgb, parts, *under) in made.items():
         G = carry(P, np.flatnonzero(np.isin(lab, parts)), V, Vs)
