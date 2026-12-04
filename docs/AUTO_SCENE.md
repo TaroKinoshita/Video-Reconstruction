@@ -11,7 +11,7 @@
 3. ここで止まる。**LLM が計画して組む**：
    - 映画のコマ、plan.png、plan.json を見て、`evaluation/recipes/名前/set.py` を書く。冒頭に計画を書く（大きく映る物／小さく映る物／映らない所）。
    - 見本は `evaluation/recipes/F062/set.py`（室内）と `matrix_A/set.py`（屋上）。
-   - 共通の部品は `src/vrecon/scene/props.py`：壁と窓、カーテン、椅子、机、ソファ、鉢植え、額、壁の灯り、ろくろ形、柄の材質。足りない部品はここに足す。
+   - 共通の部品は `src/vrecon/scene/set_props.py`：壁と窓、カーテン、椅子、机、ソファ、鉢植え、額、壁の灯り、ろくろ形、柄の材質。足りない部品はここに足す。
    - 映らない側の壁、天井、窓の外も作って、空間を閉じる。
    - `runs/auto/名前/place.json` の `people` に服を書く（見本 `evaluation/recipes/F062/place.json`）。見間違いの人はここから消し、`stage.npz` を消して次へ。
 4. 同じコマンドをもう一度動かすと `scene.blend` と `compare.mp4`（左が映画、右が場面）ができる。

@@ -491,7 +491,7 @@ for e in info.get("extras", []):
         w = info["people"][info["cuts"][src.split("p")[0]]["bodies"][src]]
         suit(eo, d[k + "_suit"], w["shirt"], w.get("tie", [0.01] * 3))
 
-spec = importlib.util.spec_from_file_location("props", Path(__file__).with_name("props.py"))
+spec = importlib.util.spec_from_file_location("props", Path(__file__).with_name("set_props.py"))
 props = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(props)
 spec = importlib.util.spec_from_file_location("set_script", argv[1])
