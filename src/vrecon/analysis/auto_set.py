@@ -2,7 +2,7 @@
 
 Frames are taken one after the other, each adds only what the ones before did not show. A surface is cut where the depth
 jumps; behind every cut a strip of background goes on, so that no hole opens when the camera moves a little. People are
-taken out and what is behind them is filled in. Sky is left out (scene/stage_skin.py paints it).
+taken out and what is behind them is filled in. Sky is left out.
 """
 from __future__ import annotations
 

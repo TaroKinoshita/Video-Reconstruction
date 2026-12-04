@@ -3,6 +3,7 @@
 **Now: every scene is built from separate, editable objects in a closed place; people wear removable clothes; no film pictures pasted.**
 Procedure (measure, floor plan, the LLM plans and writes the set, build, check from all sides): `docs/AUTO_SCENE.md`. First scene made this way: F062,
 `runs/auto/F062/scene.blend`, rebuilt with clothes, materials, light and checks that work for any clip (`docs/PLAN_v1_1.md` 12.34). Next: R224 and R089 the same way. The depth-surface and painting method is abandoned.
+Cleaned up 2026-12-05: code of abandoned methods (`multishot_*` except prep and cuts, `multicut_*`, `v3_run`, `v4_refine`, `stage_skin`, ...) is only in git history (commit c7f23d3); their outputs under `runs/` are gone. Older sections and docs still name them.
 Generic mechanisms only, no per-scene fixes. RunPod stays off.
 
 - Current approach and results: `docs/PLAN_v1_1.md` 12.25-12.30. Scenes: `evaluation/recipes/matrix_A` (rooftop, all 8 cuts, 4 of them close-ups placed by assumption)

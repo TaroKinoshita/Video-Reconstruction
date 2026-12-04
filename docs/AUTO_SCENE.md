@@ -66,4 +66,4 @@ missing（映画にあるのに無い）、floating（浮いている）、bare�
 
 ## やめた方式
 
-奥行きを面にして映画の色を貼る方式（`stage_autoset.py`、`stage_skin.py`、`scene/auto_set.py`、`plan_set.lowpoly`）。映画のカメラの角度でしか成り立たず、「編集できる場面」にならない。コードは残してあるが、この手順では使わない。
+奥行きを面にして映画の色を貼る方式。映画のカメラの角度でしか成り立たず、「編集できる場面」にならない。コードは 2026-12-05 に消した（commit c7f23d3 にある）。複数カットの古い方式（`multishot_*`、`multicut_*`。今も使う `multishot_prep`、`multishot_cuts` は残した）も同じ。
