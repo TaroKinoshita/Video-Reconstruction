@@ -1,5 +1,9 @@
 # Status (2026-12-04): measured cameras and people, set written by the LLM
 
+**Paused 2026-12-04, pick up here: `docs/PLAN_v1_1.md` 12.31** (what works, what is untested, next steps in order).
+The film's own colours are now painted on every scene by one command, `scripts/stage_skin.py`; no per-clip settings. The user wants
+generic mechanisms only, no per-scene fixes. No job is running. RunPod stays off.
+
 - Current approach and results: `docs/PLAN_v1_1.md` 12.25-12.30. Scenes: `evaluation/recipes/matrix_A` (rooftop, all 8 cuts, 4 of them close-ups placed by assumption)
   and `matrix_B` (subway, all 11 parts) -> `runs/movie/stageA|stageB/scene.blend`; rebuild with `go.sh prep` there.
 - Film vs render: `runs/look/matrix_film_opus_ours.mp4`, `runs/look/subway_film_ours.mp4`.
