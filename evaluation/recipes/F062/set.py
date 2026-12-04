@@ -138,7 +138,7 @@ def build(h):
     marble = S("white_marble", "marble", (.55, .53, .5))
     P.whole(h, "fireplace", (-7.2, 0, 0), 90, [h.boxes("mantel", [(-.95, -.3, 0, -.62, 0, 1.05), (.62, -.3, 0, .95, 0, 1.05), (-.95, -.3, .85, .95, 0, 1.05), (-1.05, -.38, 1.05, 1.05, 0, 1.12)], marble, bevel=.01),
             h.box("hearth", (-.62, -.05, 0, .62, -.01, .85), black), h.box("hearthstone", (-1.0, -.75, 0, 1.0, -.3, .03), marble)])
-    P.picture(h, "mirror", (-7.2, 0, 1.95), 90, 1.2, 1.2, gilt, M("mirror", (.7, .7, .7), .05, metal=1), .08)
+    P.mirror(h, "mirror", (-7.2, 0, 1.95), 90, 1.2, 1.2, gilt)
     P.sofa(h, "sofa", (-6.6, 3.2, 0), 90, 2.0, S("sofa", "fabric", (.30, .24, .14)), dark)
     P.table(h, "coffee_table", (-5.5, 3.2, 0), 90, 1.1, .55, .45, dark, dark)
     P.whole(h, "door", (-3.35, -6.24, 0), 180, [h.boxes("door_leaf", [(-.5, -.03, 0, .5, .03, 2.2)], white), h.boxes("door_panels", [(-.36, -.045, a, .36, -.03, b) for a, b in ((.2, .9), (1.05, 2.0))], trim, bevel=.01),
@@ -182,7 +182,8 @@ def build(h):
         P.lamp(h, f"door_light{i}", (2.35, y, 1.6), 1.6, 14, (1, .84, .6), (-1, 0, -.15))
     P.lamp(h, "window_light", (-4.1, 5.9, 1.7), 1.5, 22, (.85, .92, 1), (0, -1, -.1))
     for n, y in (("a", 4.4), ("b", 2.7), ("c", 1.2), ("d", -.8)):  # along the wall, one by one: the film decides how strong each is
-        P.lamp(h, f"wall_wash_{n}", (-2.4, y, 3.1), .9, 30, (1, .86, .70), (.75, 0, -.6))
+        P.lamp(h, f"wall_wash_{n}", (-2.1, y, 1.1), .9, 10, (1, .88, .76), (1, 0, 0), ("wall_", "dado", "panel", "picture", "pilaster", "skirting"))
+    P.lamp(h, "corner_wash", (-.8, 4.1, 1.2), .9, 10, (1, .88, .76), (0, 1, 0), ("wall_", "dado", "panel", "picture", "pilaster"))
     P.lamp(h, "day", (5.0, -1.0, 4.5), 3, 160, (1, .85, .6), (-.6, 0, -.8))
     h.soft_edges()
     w = bpy.data.worlds.new("World")

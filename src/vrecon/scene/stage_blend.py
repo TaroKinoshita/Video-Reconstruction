@@ -412,6 +412,13 @@ def folds(ob, rest, strength=0.35):
     b.inputs["Sheen Weight"].default_value = 0.05
 
 
+def under(o, hidden, name):
+    vg = o.vertex_groups.new(name="under clothes")
+    vg.add(np.flatnonzero(hidden).tolist(), 1.0, "REPLACE")
+    m = o.modifiers.new(name, "MASK")
+    m.vertex_group, m.invert_vertex_group = vg.name, True
+
+
 def wear(name, pid, ts, a, n, col, seen, w):
     """Everything this person wears, each thing an object of its own."""
     for k in sorted(d):
@@ -419,6 +426,8 @@ def wear(name, pid, ts, a, n, col, seen, w):
         if m_:
             g = k[:-2]
             o = animated(f"{name}_{m_[1]}", d[k], d[g + "_f"], ts, a, n, col, colour=d[g + "_rgb"].tolist(), rough=0.35 if m_[1] == "shoes" else 0.75, seen=seen)
+            if g + "_hidden" in d.files:
+                under(o, d[g + "_hidden"], "under the jacket (off: whole shirt)")
             if m_[1] != "shoes" and 100 < len(d[g + "_f"]) < 2000:
                 sm = o.modifiers.new("smooth", "SUBSURF")  # few, level rows; rounded when shown
                 sm.levels = sm.render_levels = 1
@@ -496,10 +505,7 @@ for c, (a, n) in slots.items():
         seen = info["cuts"][str(c)].get("seen", {}).get(pid)
         bo = animated(f"{who}_{c}_body", d[f"body_{pid}_v"], d[f"body_{pid}_f"], ts, a, n, pc, rgb=d[f"body_{pid}_col"], seen=seen)
         if f"body_{pid}_hidden" in d.files:  # skin under clothes is masked, not cut away: switch the modifier off to undress
-            vg = bo.vertex_groups.new(name="under clothes")
-            vg.add(np.flatnonzero(d[f"body_{pid}_hidden"]).tolist(), 1.0, "REPLACE")
-            mk_ = bo.modifiers.new("under clothes (off: bare skin)", "MASK")
-            mk_.vertex_group, mk_.invert_vertex_group = vg.name, True
+            under(bo, d[f"body_{pid}_hidden"], "under clothes (off: bare skin)")
         wear(f"{who}_{c}", pid, ts, a, n, pc, seen, w)
         if f"suit_{pid}" in d.files:
             suit(bo, d[f"suit_{pid}"], w["shirt"], w.get("tie", [0.01] * 3))
@@ -781,13 +787,19 @@ clear_camera()
 tone()
 above = bpy.data.collections.new("NotLitByAreaLamps")  # a lamp right under the ceiling would burn a patch into it
 for o in bpy.data.objects:
-    if o.type == "MESH" and o.name.startswith(("ceiling", "cornice")):
+    if o.type == "MESH" and (o.name.startswith(("ceiling", "cornice")) or o.active_material and o.active_material.name == "mirror_glass"):  # nor show in a mirror
         above.objects.link(o)
 for e in above.collection_objects:
     e.light_linking.link_state = "EXCLUDE"
 for o in bpy.data.objects:
     if o.type == "LIGHT" and o.data.type == "AREA" and len(above.objects):
         o.light_linking.receiver_collection = above
+        if o.get("only"):
+            c = bpy.data.collections.new(o.name + "_lights")
+            for q in bpy.data.objects:
+                if q.type == "MESH" and q.name.startswith(tuple(o["only"])):
+                    c.objects.link(q)
+            o.light_linking.receiver_collection = c
 sc.render.engine = "BLENDER_EEVEE_NEXT"
 sc.eevee.taa_render_samples = 40
 sc.eevee.use_shadows = sc.eevee.use_raytracing = sc.eevee.use_fast_gi = True  # light bounces off walls and floor

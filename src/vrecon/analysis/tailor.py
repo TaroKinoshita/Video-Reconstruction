@@ -511,12 +511,17 @@ def dress(V, K, F, lab, w):
         hem, close = w.get("jacket_hem", -0.30), w.get("closes", 0.40)
         opened = lambda h: np.where(h > close, 0.004 + 0.125 * (h - close), -1.0)
         over = hang if "trousers" not in out else hang.but(np.minimum(hang.f, legs.f + 0.002))
-        J = over.limbs("arms", lambda t: np.interp(t, [0.15, 0.4, 1], [0.008, 0.006, 0.012]), 0.04)
+        J = over.limbs("arms", lambda t: np.interp(t, [0.15, 0.4, 1], [0.002, 0.004, 0.012]), 0.032)
+        if top is not None:
+            J = J.but(np.minimum(J.f, body.f + 0.006))  # always outside the shirt
         h = ((J.X - T.pel) @ T.up / T.size).reshape(J.n)  # stands off a little towards the hem
         x = np.abs((J.X - T.pel) @ T.side).reshape(J.n)
         J = J.but(J.f - 0.016 * np.clip((0.15 - h) / 0.4, 0, 1) * (x < wide + 0.06))
         TL = AR + ["hips", "lthigh", "rthigh"]
-        wear("jacket", J, 0.017, where(hem, 1.2, 0.95, front=opened, throat=0.030), rgb, TL)
+        inside = where(hem, 1.2, 0.95, front=opened, throat=0.030)
+        wear("jacket", J, 0.017, inside, rgb, TL)
+        if "top" in out:
+            out["top"] = (*out["top"], inside(out["top"][0]) > 0.04)  # under the jacket the shirt is masked: it would show when the arms move
         z = np.linspace(close, 0.86, 13)
         wide = np.interp(z, [close, 0.66, 0.80, 0.82, 0.86], [0.004, 0.066, 0.092, 0.096, 0.040])
         z2 = np.linspace(0.845, 0.965, 6)
@@ -546,9 +551,9 @@ def outfit(Vs, Ks, F, lab, w):
     V, K = neutral(np.asarray(Vs[pose], float), np.asarray(Ks[pose], float), F, lab)
     made, covered = dress(V, K, F, lab, w)
     pel, out = pt(K, "pelvis"), {}
-    for name, (P, f, rgb, parts) in made.items():
+    for name, (P, f, rgb, parts, *under) in made.items():
         G = carry(P, np.flatnonzero(np.isin(lab, parts)), V, Vs)
-        out[name] = (G, f.astype(np.int32), np.asarray(rgb, np.float32), ((P - pel) @ unit(K[69] - pel)).astype(np.float32))
+        out[name] = (G, f.astype(np.int32), np.asarray(rgb, np.float32), ((P - pel) @ unit(K[69] - pel)).astype(np.float32), *under)
     return out, covered
 
 

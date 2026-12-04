@@ -95,7 +95,11 @@ for t in solid:
                 s[k] = (t.hi if d[k] > 0 else t.lo)[k] - 0.03 * d[k]
                 o = ray(s, d, 0.12, own)
                 held |= o is not None and o not in own
-    if not held and not any(o.name.startswith(("curtain", "net")) for o in own):
+        Q = np.array([inv @ o.matrix_world @ v.co for o in t.parts if o.type == "MESH" for v in o.data.vertices]) if not held else []
+        if len(Q):  # what sticks out furthest on that side touches the wall
+            o = ray(Q[np.argmax(Q @ np.array(d, float))] - 0.03 * np.array(d, float), d, 0.12, own)
+            held |= o is not None and o not in own
+    if not held and t.lo[2] > -0.05 and not any(o.name.startswith(("curtain", "net")) for o in own):
         report.append(("floating", t.name, f"lowest point {t.lo[2]:.2f} m at {mid.round(2).tolist()}", 0))
 
 for t in solid:  # level surfaces at the height of a table, counted by what stands on them

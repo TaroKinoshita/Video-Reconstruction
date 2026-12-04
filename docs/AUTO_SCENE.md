@@ -14,7 +14,8 @@
    - 共通の部品は `src/vrecon/scene/set_props.py`：壁と窓、カーテン、椅子、机、ソファ、鉢植え、額、壁の灯り、ろくろ形、柄の材質。足りない部品はここに足す。
    - 映らない側の壁、天井、窓の外も作って、空間を閉じる。
    - `runs/auto/名前/place.json` の `people` に服を書く（見本 `evaluation/recipes/F062/place.json`）。見間違いの人はここから消し、`stage.npz` を消して次へ。
-4. 同じコマンドをもう一度動かすと `scene.blend` と `compare.mp4`（左が映画、右が場面）ができる。
+4. 同じコマンドをもう一度動かすと、光と色を映画に合わせ（`set.tone.json`）、`scene.blend` と `compare.mp4`（左が映画、右が場面）を作り、直す所の一覧（`CHECK` の行）を出す。
+   灯りや材質を変えたら `set.tone.json` を消してから動かす。光と色は `view_transform = "Standard"` の場面だけ。
 5. **確認**：映画の角度だけでなく、横・後ろ・上からも見る。直して 4 に戻る。
 
 ## プロの場面から取り入れた決まり
@@ -29,7 +30,21 @@ Blender 公式のスプラッシュ画面の場面 5 つ（2.91、3.5、4.1、4.
 
 新しい手本の .blend が手に入ったら、同じ道具で読んでここに足す。
 
-## 人の服（`analysis/garment.py` の `outfit`）
+## 質感（`scene/materials.py`）
+
+`h.stuff(名前, 種類, 色)`。種類は wood、lacquer、fabric、velvet、carpet、plaster、paint、metal、gilt、ceramic、leaf、stone、marble、leather、paper、concrete。1 つのむらから、近い色 2〜3 色・つや・細かい凹凸を作る。
+
+## 光と色（`scripts/stage_tone.py`）
+
+灯りを 1 つずつ描き、足し合わせが映画になるように強さを決める。残った差は材質の色、フィルムのコントラストは表示の gamma に入れる。保存するのは数字だけ。奥の壁は `P.lamp(..., only=(...))` で壁だけを照らす灯りを置くと合いやすい。
+
+## 検査（`scene/stage_check.py`）
+
+missing（映画にあるのに無い）、floating（浮いている）、bare（上に何も無い机や棚）、plain（大きく映るのに形が単純）、open（空間が閉じていない）。目安なので、見て判断する。机の上は `P.scatter` で埋める。
+
+## 人の服（`analysis/tailor.py`）
+
+体をまっすぐ立たせた形で一度だけ服を作り、体の動きで全コマに運ぶ。背広・襟・ネクタイ・ワンピース・髪型の書き方は `evaluation/recipes/F062/place.json` を見本にする。長いコートは新しい作り方では試していない。以下は前からの決まり。
 
 素の体の上に、top、trousers、shoes、jacket、coattail、lapels、tie、skirt、petticoat、sash、ボタンやリボンを別の物として着せる。スカートの広がりは映画の輪郭から測る（`skirt_fit.py`）。
 

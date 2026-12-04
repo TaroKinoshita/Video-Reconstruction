@@ -380,12 +380,16 @@ def cover(S, Vs, lab, around=48, off=0.015):
     for t, V in enumerate(Vs):
         R = S[t].reshape(-1, around, 3)
         mid, B = R.mean(1), V[keep][::2]
+        far = 0.17 + np.r_[0, np.cumsum(np.linalg.norm(np.diff(mid, axis=0), axis=1))]  # cloth is only as long as it is: a raised leg comes out of it
         for r in range(len(R)):
             down = unit(mid[min(r + 1, len(R) - 1)] - mid[max(r - 1, 0)])
             front = unit(R[r, 0] - mid[r] - ((R[r, 0] - mid[r]) @ down) * down)
             E = envelope(B, mid[r], down, front, [0.0], around, 0.7)[0] + off
             d = R[r] - mid[r]
             n = np.linalg.norm(d, axis=1)
+            push = np.maximum(np.minimum(E, far[r]) - n, 0)  # a knee lifts the cloth beside it too
+            push = np.max([np.roll(push, k) * np.cos(k * 0.17) ** 2 for k in range(-9, 10)], 0)
+            E = np.where(push > 0, n + push, np.minimum(E, far[r]))
             tight = (0.0, 0.0, 0.4, 0.7, 0.9)[r] if r < 5 else 1.0  # closed at the waist
             out[t].reshape(-1, around, 3)[r] = mid[r] + d * ((tight * np.maximum(n, E) + (1 - tight) * E) / np.maximum(n, 1e-6))[:, None]
     return out

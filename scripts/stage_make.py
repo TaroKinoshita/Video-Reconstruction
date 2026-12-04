@@ -4,7 +4,7 @@
 
 1. Measures cuts, people, cameras and bodies (stage_measure.py) and draws the floor plan (stage_plan.py). Steps that are done are skipped.
 2. Stops: whoever builds (an LLM) plans from the floor plan and the film, writes evaluation/recipes/NAME/set.py and the wardrobe in place.json.
-3. Run again: builds runs/auto/NAME/scene.blend and compare.mp4 (film | scene). Work files: %LOCALAPPDATA%/vrecon/work/NAME (ASCII).
+3. Run again: fits light and colour to the film, builds runs/auto/NAME/scene.blend and compare.mp4 (film | scene), lists what is still wrong. Work files: %LOCALAPPDATA%/vrecon/work/NAME (ASCII).
 How to build: docs/AUTO_SCENE.md.
 """
 import argparse
@@ -67,6 +67,8 @@ def main() -> int:
     if not recipe.exists():
         print(f"measured. Now plan and build: read {o / 'plan.png'}, {o / 'plan.json'} and the film, write {recipe} (see docs/AUTO_SCENE.md), run this again")
         return 0
+    if not a.set and '"Standard"' in recipe.read_text("utf-8"):  # lamps and colours against the film; delete the file to measure again
+        step("light and colour", recipe.with_suffix(".tone.json"), [PY, "scripts/stage_tone.py", g])
     step("scene", None, [BLENDER, "-b", "--factory-startup", "-P", ROOT / "src/vrecon/scene/stage_blend.py", "--", o / "stage.npz",
                          recipe.resolve(), o / "scene.blend", "--movie", o / "movie"])
     F, k, out = sorted((o / "movie").glob("f*.png")), 0, []
@@ -78,6 +80,9 @@ def main() -> int:
                 out.append(np.concatenate([cv2.resize(x, r.shape[1::-1], interpolation=cv2.INTER_AREA), r], 1))
             k += 1
     encode_mp4(np.stack(out), str(o / "compare.mp4"), fps=float(np.load(d / "shots.npz")["fps"]))
+    r = subprocess.run([BLENDER, "-b", str(o / "scene.blend"), "-P", str(ROOT / "src/vrecon/scene/stage_check.py"), "--", str(o / "plan.json")],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    print("\n".join(x for x in r.stdout.splitlines() if x.startswith("CHECK")) or "check failed\n" + (r.stdout + r.stderr)[-1500:])
     print("finished:", o / "compare.mp4")
     return 0
 

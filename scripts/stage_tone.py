@@ -30,6 +30,8 @@ def solve(P, F, M, ids, people, names, n, keep, steps=30, hard=1.0):
     L, A = np.ones((len(names), 3)), np.ones((n, 3))
     person = np.isin(ids, people)
     ok = (M > 0) & (ids >= 0) & (person == (M == 2))
+    e = np.ones((7, 7), np.uint8)  # not near the edge of a thing: there the film already shows its neighbour
+    ok &= np.array(keep)[ids] | np.array([cv2.erode(i.astype(np.float32), e) == cv2.dilate(i.astype(np.float32), e) for i in ids])
     X, y, own = np.moveaxis(P, 1, -1)[ok].astype(float), F[ok].astype(float) ** (1 / hard), ids[ok]
     f, r, c = np.nonzero(ok)
     h, w = ids.shape[1:]

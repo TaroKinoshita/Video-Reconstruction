@@ -295,7 +295,7 @@ def main() -> int:
         shoes = garment.outfit(bare, V, F, lab, V0, K0, {**w, "top": None, "shirt": None, "legs": None, "belt": None, "extras": []}, K)
         V = shoes.pop("")
         for item, got in {**wear, **shoes}.items():
-            for k, x in zip(("v", "f", "rgb", "up"), got):
+            for k, x in zip(("v", "f", "rgb", "up", "hidden"), got):
                 data[f"wear_{c}_{item}_{k}"] = x
         if f"skirt_{c}_v" in data:
             data[f"skirt_{c}_v"] = garment.cover(data[f"skirt_{c}_v"], V, lab)

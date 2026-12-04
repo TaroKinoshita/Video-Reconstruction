@@ -186,6 +186,17 @@ def picture(h, name, at, yaw, w, t, frame, inside, rim=.06, mount=None):
     return whole(h, name, at, yaw, parts)
 
 
+def mirror(h, name, at, yaw, w, t, frame, rim=.08):
+    """A framed mirror that really shows the room (a plane probe in front of the glass)."""
+    ob = picture(h, name, at, yaw, w, t, frame, h.mat("mirror_glass", (.75, .75, .74), .03, metal=1), rim)
+    p = bpy.data.objects.new(name + "_probe", bpy.data.lightprobes.new(name + "_probe", "PLANE"))
+    h.col.objects.link(p)
+    p.parent = ob
+    p.location, p.rotation_euler, p.scale = (0, -.03, 0), (math.pi / 2, 0, 0), (w / 2, t / 2, 1)
+    p.data.influence_distance = .3
+    return ob
+
+
 def chair(h, name, at, yaw, wood, seat, w=.56, d=.5, sit=.46, tall=1.05, arms=True):
     a, b, l = w / 2, d / 2, .024
     legs = [(x - l, y - l, 0, x + l, y + l, sit if y < 0 else tall - .06) for x in (-a + l, a - l) for y in (-b + l, b - l)]
@@ -295,8 +306,9 @@ def wall_light(h, name, at, yaw, arms, metal, shade, power=12, colour=(1, .72, .
     return whole(h, name, at, yaw, parts)
 
 
-def lamp(h, name, at, size, power, colour=(1, .9, .78), aim=(0, 0, -1)):
-    """A soft area light (size in metres) shining along aim."""
+def lamp(h, name, at, size, power, colour=(1, .9, .78), aim=(0, 0, -1), only=None):
+    """A soft area light (size in metres) shining along aim. only: name beginnings of what it lights, as a studio lights its back wall
+    without touching the actors; it has no shadow then."""
     from mathutils import Vector
     li = bpy.data.lights.new(name, "AREA")
     li.energy, li.color, li.size = power, colour, size
@@ -304,6 +316,8 @@ def lamp(h, name, at, size, power, colour=(1, .9, .78), aim=(0, 0, -1)):
     o.location, o.rotation_euler = at, Vector(aim).to_track_quat("-Z", "Y").to_euler()
     h.col.objects.link(o)
     o.parent = h.root
+    if only:
+        o["only"], li.use_shadow = list(only), False
     return o
 
 
