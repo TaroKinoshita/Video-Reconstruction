@@ -7,6 +7,8 @@ PLACE.json  {"cuts": {"0": {"yaw_deg": .., "xy": [..], "why": "..", "people": {"
             "scale": 1.1 (by shared columns), "continues": 6,
             "airborne": true, "touching": true, "slow": 4}}, "people": {...}}: where each cut's own world sits in the
             common one (turn about z, then shift). Measured or assumed, "why" says which.
+VIDEO_PREFIX + "00.mp4", "00.masks.npz" ...: the film and its people masks; cameras and people are then held to the picture
+            frame by frame (analysis/film_lock.py). "x": do without.
 BODY_DIR_PREFIX + "00" ...: gpu/body/run_sam3dbody.py output (OpenGL camera axes).
 Bodies are scaled about the camera so that the lowest point rests on the floor (the picture does not change), with
 the scale smoothed over time; frames whose feet are outside the picture take their neighbours' scale.
@@ -25,7 +27,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from vrecon.analysis import campath, garment  # noqa: E402
+from vrecon.analysis import campath, film_lock, garment  # noqa: E402
+from vrecon.control.core import read_video_rgb  # noqa: E402
 from vrecon.analysis.steady import carry_on, steady  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,10 +70,36 @@ def cloth(V, F, G, GF, ts, pin, slow=1.0) -> np.ndarray:
     return np.load(cache)["v"]
 
 
+class Film:
+    """A cut's pictures (grey) and people masks; None where there are none."""
+
+    def __init__(self, prefix: str, c: int, frames: int):
+        v, m = Path(f"{prefix}{c:02d}.mp4"), Path(f"{prefix}{c:02d}.masks.npz")
+        self.ok = v.exists() and m.exists()
+        if not self.ok:
+            return
+        rgb = read_video_rgb(v)[:frames]
+        self.ok = len(rgb) == frames
+        self.grey = [(0.3 * x[..., 0] + 0.59 * x[..., 1] + 0.11 * x[..., 2]).astype(np.uint8) for x in rgb]
+        self.H, self.W = self.grey[0].shape
+        z = np.load(m)
+        self.masks, self.ids = z["masks"], {v: int(k) for k, v in json.loads(str(z["id_map"])).items()}
+        self.ok &= self.masks.shape[1:] == (self.H, self.W) and len(self.masks) >= frames
+
+    def sight(self, label: str, ts, trunk, C, lens35: float):
+        """Directions (world) in which the film shows this person's hips at the samples."""
+        n = self.ids.get(label, -1)
+        uv = film_lock.follow(self.grey, lambda t: self.masks[t] == n, ts, trunk)
+        f = lens35 / 36 * self.W
+        d = np.c_[(uv[:, 0] - self.W / 2) / f, -(uv[:, 1] - self.H / 2) / f, -np.ones(len(uv))]
+        d = np.einsum("nj,nkj->nk", d, C[ts, :3, :3])
+        return d / np.linalg.norm(d, axis=1, keepdims=True)
+
+
 def body(folder: str, label: str, C, lens35: float, aspect: float, p: dict):
     """One person's samples in a cut: times, scale about the camera per sample, (vertices - camera, camera, faces),
     keypoints - camera. Feet on the floor unless place.json says "airborne"."""
-    ts, Vs, ks, Ks, seen = [], [], [], [], []
+    ts, Vs, ks, Ks, seen, trunk = [], [], [], [], [], []
     for f in sorted(Path(folder).glob(f"f*_{label}_0.ply")):
         t = int(f.name[1:5])
         v, F = read_ply(f)
@@ -78,6 +107,7 @@ def body(folder: str, label: str, C, lens35: float, aspect: float, p: dict):
         d = v @ R.T
         kp = json.loads((f.parent / (f.name[:-6] + ".json")).read_text("utf-8"))["metadata"]["people"][0]
         Ks.append(np.array(kp["keypoints_3d"]) * [1, -1, -1] @ R.T)
+        trunk.append(np.array(kp["keypoints_2d"])[[5, 6, 9, 10]])
         q2, b = np.array(kp["keypoints_2d"])[:15], np.array(kp["bbox"]).ravel()  # how much of the body the mask's box covers
         lo, hi = q2.min(0), q2.max(0)
         seen.append(float(np.prod(np.clip(np.minimum(hi, b[2:]) - np.maximum(lo, b[:2]), 0, None) / np.maximum(hi - lo, 1))))
@@ -102,7 +132,7 @@ def body(folder: str, label: str, C, lens35: float, aspect: float, p: dict):
     else:
         k = np.full(len(ts), p.get("scale", 1.0))
     seen = np.array(seen)
-    return ts, k, Vs, Ks, np.clip(seen / max(np.percentile(seen, 75), 0.05), 0, 1)
+    return ts, k, Vs, Ks, np.clip(seen / max(np.percentile(seen, 75), 0.05), 0, 1), np.array(trunk)
 
 
 def meet(a, b) -> np.ndarray:
@@ -155,6 +185,13 @@ def main() -> int:
         c = int(key)
         s = p.get("scale", 1.0)
         C0 = campath.smooth(shots[f"s{c}_cam"])
+        film = Film(sys.argv[4], c, len(C0))
+        miss = None
+        if film.ok and film.W:
+            f_ = info[c]["lens_35mm"] / 36 * film.W
+            tr = film_lock.background(film.grey, lambda t: film.masks[t] > 0)
+            C0, *miss = film_lock.lock_camera(C0, f_, (film.W, film.H), tr)
+            miss = [round(x * 1280 / film.W, 2) if x is not None else None for x in miss]
         C0[:, :3, 3] *= s
         if "continues" in p:  # the same take goes on: first camera = the other cut's last one, level and turned only
             E = data[f"cam_{p['continues']}"][-1]
@@ -169,19 +206,20 @@ def main() -> int:
         data[f"col_{c}"] = shots[f"s{c}_col"]
         who = p.get("people") or {"obs_0": p.get("person", f"person_{c}")}  # mask label -> person
         meta["cuts"][key] = {"frames": len(C), "lens_35mm": info[c]["lens_35mm"], "why": p.get("why", ""),
-                             "person": next(iter(who.values()), None), "bodies": {}}
+                             "person": next(iter(who.values()), None), "bodies": {}, "camera_miss_px": miss}
         first = None
         for j, (label, name) in enumerate(who.items()):
             pid = key if j == 0 else f"{key}p{j}"
             got = body(f"{bodies}{c:02d}", label, C, info[c]["lens_35mm"], size[1] / size[0], p)
             if got is None:
                 continue
-            ts, k, Vs, Ks, trust = got
+            ts, k, Vs, Ks, trust, trunk = got
             F = Vs[0][2]
             V = np.stack([T + s * d for s, (d, T, _) in zip(k, Vs)])
             K = np.stack([T + s * q for s, q, (_, T, _) in zip(k, Ks, Vs)])
             eye, low = C[ts, :3, 3], np.percentile(V[:, :, 2], 0.3, axis=1)
-            V, K, rep = steady(V, K, eye, ts, fps, p.get("slow", 1.0), trust)
+            V, K, rep = steady(V, K, eye, ts, fps, p.get("slow", 1.0), trust,
+                              film.sight(label, np.array(ts), trunk, C, info[c]["lens_35mm"]) if film.ok and len(ts) > 4 else None)
             meta["cuts"][key].setdefault("steady", {})[pid] = rep
 
             def inside(q, t, lens=info[c]["lens_35mm"] / 36, tall=size[1] / size[0]):  # where the body is in the picture
@@ -209,12 +247,15 @@ def main() -> int:
                 C, V, K, meta["cuts"][key]["planted_shift_m"] = planted(C, V, K, ts)
                 data[f"cam_{c}"] = C
             if len(V) > 4:  # shake of single samples; a local parabola, so fast hands keep their reach
+                root = ((K[:, 9] + K[:, 10]) / 2)[:, None].copy()  # the hips' path is smooth already, and a step's bob is real
                 for x in (V, K):
+                    x -= root
                     y = x.copy()
                     x[2:-2] = (-3 * y[:-4] + 12 * y[1:-3] + 17 * y[2:-2] + 12 * y[3:-1] - 3 * y[4:]) / 35
                     for i, w in enumerate(((31, 9, -3, -5, 3), (9, 13, 12, 6, -5))):  # the same parabola at the ends
                         x[i] = np.tensordot(w, y[:5], 1) / 35
                         x[-1 - i] = np.tensordot(w, y[::-1][:5], 1) / 35
+                    x += root
             data[f"body_{pid}_t"], data[f"body_{pid}_f"] = np.array(ts), F
             data[f"body_{pid}_v"], data[f"kp_{pid}"] = V.astype(np.float32), K.astype(np.float32)
             meta["cuts"][key]["bodies"][pid] = name
@@ -223,7 +264,7 @@ def main() -> int:
                key=lambda q: min(np.linalg.norm(hold[q[0]][1][q[1]][i] - hold[q[0]][1][q[1]][j]) for i in (41, 62)
                                  for j in (0, 9, 10, 69, 11, 12)))
     V0, K0 = hold[best[0]][0][best[1]], hold[best[0]][1][best[1]]
-    lab = garment.part_labels(V0, K0)  # same topology in every cut
+    lab = garment.tidy(garment.part_labels(V0, K0), hold[best[0]][2])  # same topology in every cut
     for c, (V, K, F, w, ts) in hold.items():
         data[f"body_{c}_col"] = garment.colours(V[0], K[0], lab, w)
         data[f"body_{c}_v"] = garment.loosen(V, F, lab, shoes=not w.get("barefoot")).astype(np.float32)

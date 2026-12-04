@@ -4,8 +4,8 @@ import math
 import random
 
 COLS = [2.4 + 5.9 * k for k in range(-3, 6)]  # columns along the platform
-L, R, WALL, EDGE = -2.0, 2.0, -4.4, 2.75
-CEIL = 3.5
+L, R, WALL, EDGE = -2.0, 2.0, -4.4, 3.4
+CEIL = 3.15
 
 
 def build(h):
@@ -35,11 +35,13 @@ def build(h):
 
     lamp, green, white = glow("lamp", (1.0, .62, .30), 2.2), glow("green", (.03, .6, .2), 1.2), glow("cold", (.35, .7, .85), 1.5)
     y0, y1 = -22, 36
-    h.box("Platform", (WALL - 2.2, y0, -.9, EDGE, y1, 0), floor)
+    h.box("Platform", (-12, y0, -.9, EDGE, y1, 0), floor)
+    h.boxes("Behind", [(-12.3, y0, -1, -12, y1, 7), (-12, y0, 0, WALL - .3, y0 + .2, 7), (-12, y1 - .2, 0, WALL - .3, y1, 7), (-12, y0, 4.5, WALL, y1, 4.7)], night)
+    h.wild(h.box("WallBack", (-6.7, y0, 0, -6.5, y1, CEIL + .4), plaster), 7, 0, 86)  # these two are seen only while the wall is away
     h.boxes("PlatformLip", [(EDGE - .35, y0, 0, EDGE, y1, .012)], M("lip", (.26, .27, .21), .8, noise=.3))
     h.boxes("FloorJoints", [(WALL, y, 0, EDGE, y + .012, .004) for y in range(y0, y1, 2)] + [(x, y0, 0, x + .012, y1, .004) for x in (-1.2, .8)], dirt)
     h.box("TrackBed", (EDGE, y0, -1.5, 8.5, y1, -1.2), track)
-    h.boxes("Rails", [(x, y0, -1.2, x + .07, y1, -1.05) for x in (4.1, 5.55)], steel)
+    h.boxes("Rails", [(x, y0, -1.2, x + .07, y1, -1.05) for x in (4.6, 6.05)], steel)
 
     # columns: a stem with a ridge on every face, a base and a head, both rows
     for x, y in [(x, y) for x in (L, R) for y in COLS]:
@@ -49,9 +51,9 @@ def build(h):
             ridge += [(x - .30, y - .10, 0, x + .30, y + .10, CEIL - .55), (x - .10, y - .30, 0, x + .10, y + .30, CEIL - .55),
                       (x - .36, y - .36, 0, x + .36, y + .36, .10), (x - .36, y - .36, CEIL - .75, x + .36, y + .36, CEIL - .55)]
         cs = [h.boxes(f"Column_{x:+.0f}_{y:.0f}", stem, conc, bevel=.03), h.boxes(f"ColumnRidge_{x:+.0f}_{y:.0f}", ridge, conc, bevel=.02)]
-        if x == R and y == COLS[4]:  # the slow-motion camera passes through here
+        if x == L and y in COLS[3:6]:  # the slow-motion camera goes round behind this row
             for o in cs:
-                h.wild(o, 6, 0, 36)
+                h.wild(o, 7, *((8, 62) if y == COLS[5] else (27, 110)))
     over = h.group("Overhead")
     h.boxes("LongBeams", [(x - .32, y0, CEIL - .55, x + .32, y1, CEIL + .1) for x in (L, R)], beam, bevel=.03, group=over)
     h.boxes("BeamLedges", [(x + s * .32 - .05, y0, CEIL - .42, x + s * .32 + .05, y1, CEIL - .30) for x in (L, R) for s in (-1, 1)], beam, group=over)
@@ -64,11 +66,11 @@ def build(h):
     wg = h.group("WallSide")
     h.box("Wall", (WALL - .3, y0, 0, WALL, y1, CEIL + .3), plaster, wg)
     h.box("WallFoot", (WALL, y0, 0, WALL + .03, y1, .16), dirt, wg)
-    for k, y in enumerate((4.6, 12.0, 14.3, 21.0, 27.5)):
+    for k, y in enumerate((3.9, 6.3, 14.3, 21.0, 27.5)):
         h.box(f"Door{k}", (WALL, y, 0, WALL + .05, y + .95, 2.1), rust, wg)
         h.boxes(f"DoorFrame{k}", [(WALL, y - .09, 0, WALL + .09, y, 2.2), (WALL, y + .95, 0, WALL + .09, y + 1.04, 2.2), (WALL, y - .09, 2.1, WALL + .09, y + 1.04, 2.2)], dirt, wg)
     poster = glow("poster", (.06, .30, .12), .25)
-    for k, y in enumerate((6.4, 13.4, 22.6)):
+    for k, y in enumerate((5.35, 13.4, 22.6)):
         h.box(f"Poster{k}", (WALL, y, 1.15, WALL + .04, y + .6, 1.95), steel, wg)
         h.box(f"PosterPaper{k}", (WALL + .04, y + .05, 1.2, WALL + .05, y + .55, 1.9), poster, wg)
     paints = [M("spray_black", (.012, .014, .012)), M("spray_red", (.22, .03, .05)), M("spray_blue", (.05, .20, .26))]
@@ -81,9 +83,9 @@ def build(h):
         h.tube(f"Graffiti{k}", lines, .014, p, wg)
     h.boxes("FuseBox", [(WALL, 3.0, 1.55, WALL + .16, 3.3, 1.85), (WALL, 3.13, 1.85, WALL + .03, 3.17, CEIL)], steel, wg)
     ext = []
-    for y in (COLS[3], COLS[5]):
+    for y in (COLS[3],):
         ext.append([(L + .36, y - .42, .95), (L + .36, y - .42, 1.45)])
-    h.tube("Extinguishers", ext, .07, red)
+    h.wild(h.tube("Extinguishers", ext, .07, red), 7, 27, 110)
 
     # panelled kiosk front in the left row beside the phone booth, stairs and escalator at the near end
     h.boxes("Kiosk", [(L - .25, y, 0, L + .05, y + .56, CEIL - .55) for y in [-14.8 + .6 * i for i in range(10)]], plaster, bevel=.015)
@@ -113,8 +115,8 @@ def build(h):
     h.boxes("TunnelSignals", [(x, y0 + .05, z, x + .07, y0 + .1, z + .07) for x, z in ((3.6, .4), (4.5, .55), (5.4, .3))], lamp)
     h.box("TunnelFoot", (7.4, y0, -1.5, 7.7, y1, .2), track)
     random.seed(5)
-    for k, y in enumerate([-18.8, -13.4, -8, -2.6, 2.8, 8.2, 13.6, 19, 24.4]):
-        h.box(f"Billboard{k}", (7.25, y, .05, 7.35, y + 4.0, 1.75), glow(f"board{k}", ((.07, .15, .17), (.22, .15, .05))[k % 2], .4))
+    for k, y in enumerate([5.0 + 6.4 * i for i in range(-3, 5)]):
+        h.box(f"Billboard{k}", (7.25, y, .05, 7.35, y + 4.0, 1.75), glow(f"board{k}", ((.07, .15, .17), (.30, .19, .04))[k % 2], .4))
         for j, rgb in enumerate(((.16, .02, .04), (.04, .16, .22), (.25, .28, .24), (.01, .02, .025))):  # torn paper
             V2, F2 = [], []
             for _ in range(60):
@@ -129,7 +131,7 @@ def build(h):
     # litter, bin
     h.boxes("Litter", [(x, y, 0, x + random.uniform(.05, .22), y + random.uniform(.05, .2), random.uniform(.01, .05))
                        for x, y in [(random.uniform(WALL + .3, EDGE - .4), random.uniform(-6, 28)) for _ in range(70)]], M("paper", (.25, .25, .2), .9))
-    h.boxes("Bins", [(R - .45, y, 0, R - .42, y + .5, .8) for y in (9.0, 18.8)] + [(R - .45, 8.5, 0, R + .1, 9.0, .78)], dirt)
+    h.boxes("Bins", [(R - .25, 7.35, 0, R + .25, 7.85, .8)], dirt)
 
     # lamps: bulkhead lights on the beams and the ceiling, with real lights under them
     spots = [(0.2, y, CEIL - .3) for y in (9.5, 17, 25)] + [(L + .5, y, CEIL - .75) for y in (-2, 5, 13, 21)] + [(R + .5, 6, CEIL - .8), (R + .5, -4, CEIL - .8)]
@@ -154,10 +156,11 @@ def build(h):
     light("StairFill", "AREA", (0, -17.1, 3.2), 150, (.5, .9, 1.0), 2.0).rotation_euler = (math.radians(60), 0, 0)
 
     # the fight is lit green: a wall wash by the doors and a soft light over the floor, only in those cuts
-    for k, (loc, e, rgb, size) in enumerate((((-2.9, 3.0, 2.9), 110, (.12, 1.0, .50), .4), ((-3.2, 8.0, 2.8), 70, (.12, 1.0, .50), .4),
-                                             ((0, 5.5, 3.1), 90, (.45, 1.0, .80), 1.6))):
+    for k, (loc, e, rgb, size) in enumerate((((-2.9, 8.5, 2.6), 110, (.12, 1.0, .50), .4), ((-3.2, 13.0, 2.6), 70, (.12, 1.0, .50), .4),
+                                             ((0, 11.0, 2.8), 90, (.45, 1.0, .80), 1.6))):
         h.only_in(light(f"FightLight{k}", "POINT", loc, e * .4, rgb, size), [6, 7, 8])
-    h.wild(wg, 7, 26, 66)
+    h.wild(wg, 7, 20, 110)
+    h.wild(wg, 8, 0, 20)
     h.wild(over, 7, 0, 42)
 
     # guns, flashes and the slow bullets' wakes (frames from the film)

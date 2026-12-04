@@ -18,7 +18,7 @@ BONES = ((9, 11), (11, 13), (10, 12), (12, 14), (5, 9), (6, 10), (5, 7), (6, 8))
 MAIN = list(range(5, 15))
 
 
-def path(X, eye, sec, depth=None, side=0.006, accel=8.0, cut=2.5, trust=None):
+def path(X, eye, sec, depth=None, side=0.006, accel=8.0, cut=2.5, trust=None, least=0.01):
     """Smooth world path through X [N,3] seen from eye [N,3] at times sec; and how far each sample is trusted [N] 0-1."""
     n = len(X)
     if n < 4:
@@ -38,7 +38,7 @@ def path(X, eye, sec, depth=None, side=0.006, accel=8.0, cut=2.5, trust=None):
     S = np.kron(D.T @ D, np.eye(3))
     # a wrong distance also hides the true one: depth noise is judged on the typical distance, not the sample's own
     near = np.array([np.median(dist[max(0, i - 4):i + 5]) for i in range(n)])
-    sd, ss = depth * near + 0.01, side * near + 0.01
+    sd, ss = depth * near + 0.01, side * near + least
     if trust is not None:  # a body seen in part says little about its distance
         sd, ss = sd / np.clip(trust, 0.05, 1) ** 2, ss / np.clip(trust, 0.2, 1)
     P = np.einsum("ni,nj->nij", ray, ray)
@@ -133,9 +133,10 @@ def chain(Q, sec, speed=2.5, most=3.0):
     return out
 
 
-def steady(V, K, eye, ts, fps=24.0, slow=1.0, trust=None):
+def steady(V, K, eye, ts, fps=24.0, slow=1.0, trust=None, sight=None):
     """V [N,M,3], K [N,J,3] world; eye [N,3] camera positions; ts frames; trust [N]: how much of
-    the body was seen (1 = as much as usual in this cut). Returns V, K and a report."""
+    the body was seen (1 = as much as usual in this cut). sight [N,3]: directions in which the film shows the hips, held
+    much tighter than the estimates' own. Returns V, K and a report."""
     n = len(ts)
     if n < 4:
         return V, K, {}
@@ -165,7 +166,10 @@ def steady(V, K, eye, ts, fps=24.0, slow=1.0, trust=None):
         else:
             j = a[-1] if len(a) else b[0]
             Vc[i], Kc[i] = Vc[j], Kc[j]
-    Y, w = path(root, eye, sec, trust=trust)
+    if sight is None:
+        Y, w = path(root, eye, sec, trust=trust)
+    else:
+        Y, w = path(eye + sight * np.linalg.norm(root - eye, axis=1)[:, None], eye, sec, trust=trust, side=0.002, least=0.002)
     rep = {"size_was": [round(float(x), 2) for x in (size.min() / one, size.max() / one)],
            "jumps": [int(t) for t, q in zip(ts, w) if q < 0.25], "poses": [int(t) for t, q in zip(ts, bad) if q],
            "moved_m": round(float(np.linalg.norm(Y - root, axis=1).max()), 2)}

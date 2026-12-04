@@ -44,6 +44,39 @@ def part_labels(V, K):
     return lab
 
 
+def tidy(lab, F):
+    """Every part in one piece: an island of "hand" on a shoulder would be skin there, and a hole in the jacket."""
+    lab = np.array(lab).copy()
+    E = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]])
+    E = np.concatenate([E, E[:, ::-1]])
+    for _ in range(4):
+        piece = np.arange(len(lab))
+        same = E[lab[E[:, 0]] == lab[E[:, 1]]]
+        while True:  # smallest vertex number spreads over each piece
+            new = piece.copy()
+            np.minimum.at(new, same[:, 0], piece[same[:, 1]])
+            new = new[new]
+            if (new == piece).all():
+                break
+            piece = new
+        size = np.bincount(piece, minlength=len(lab))
+        biggest = {}
+        for r in np.unique(piece):
+            if size[r] > size[biggest.get(lab[r], r)] or lab[r] not in biggest:
+                biggest[lab[r]] = r
+        main = np.isin(piece, list(biggest.values()))
+        if main.all():
+            return lab
+        old = lab.copy()
+        for r in np.unique(piece[~main]):
+            on = piece == r
+            near = old[E[on[E[:, 0]] & ~on[E[:, 1]], 1]]
+            if len(near):
+                v, n = np.unique(near, return_counts=True)
+                lab[on] = v[n.argmax()]
+    return lab
+
+
 def colours(V, K, lab, w):
     c = np.tile(np.array(w.get("top", [0.02, 0.02, 0.02]), float), (len(V), 1))
     legs = np.isin(lab, ["lthigh", "rthigh", "lshin", "rshin", "hips"])

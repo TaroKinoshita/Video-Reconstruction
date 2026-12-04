@@ -25,6 +25,8 @@ import torch
 
 ROOT = Path(os.environ["LOCALAPPDATA"]) / "vrecon"
 sys.path.insert(0, str(ROOT / "src" / "sam-3d-body"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from vrecon.analysis.people_masks import own_track  # noqa: E402
 from sam_3d_body import SAM3DBodyEstimator, load_sam_3d_body  # noqa: E402
 
 
@@ -36,6 +38,12 @@ def write_ply(path: Path, V: np.ndarray, F: np.ndarray) -> None:
     verts = np.zeros(len(V), np.dtype([("p", "<f4", 3), ("c", "u1", 4)]))  # same layout as fal's files
     verts["p"], verts["c"] = V, 200
     path.write_bytes(head + verts.tobytes() + faces.tobytes())
+
+
+def stale(f: Path, box) -> bool:
+    """Was this body measured on a mask that had a stray piece of someone else in it?"""
+    b = np.array(json.loads(f.read_text("utf-8"))["metadata"]["people"][0]["bbox"]).ravel()
+    return np.abs(b - box).max() > 0.08 * max(box[2] - box[0], box[3] - box[1])
 
 
 def main() -> int:
@@ -57,6 +65,22 @@ def main() -> int:
         id_map = {n: l for n, l in id_map.items() if ((masks == int(n)).mean(axis=(1, 2)) >= a.min_area).mean() >= 0.5}
     frames = a.frames if a.frames else list(range(len(masks)))
     a.out.mkdir(parents=True, exist_ok=True)
+    own = {}  # (frame, label) -> that person's mask without stray pieces
+    for num, label in id_map.items():
+        M = own_track(masks == int(num))
+        own |= {(i, label): M[i] for i in frames}
+        for i in frames:  # bodies from a worse mask are measured again; the old ones are kept aside
+            f = a.out / f"f{i:04d}_{label}.json"
+            m = M[i]
+            if f.exists() and m.mean() >= a.min_area:
+                ys, xs = np.nonzero(m)
+                if stale(f, np.array([xs.min(), ys.min(), xs.max() + 1, ys.max() + 1], float)):
+                    (a.out / "old").mkdir(exist_ok=True)
+                    for q in (f, a.out / f"{f.stem}_0.ply"):
+                        q.replace(a.out / "old" / q.name)
+    if all((a.out / f"f{i:04d}_{l}.json").exists() for i, l in own if own[i, l].mean() >= a.min_area):
+        print("nothing to do")
+        return 0
     w = ROOT / "weights" / "sam-3d-body-dinov3"
     model, cfg = load_sam_3d_body(str(w / "model.ckpt"), device="cuda", mhr_path=str(w / "assets" / "mhr_model.pt"))
     est = SAM3DBodyEstimator(model, cfg)
@@ -75,7 +99,7 @@ def main() -> int:
             rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
             for num, label in id_map.items():
                 stem = f"f{i:04d}_{label}"
-                m = masks[i] == int(num)
+                m = own[i, label]
                 if m.mean() < a.min_area or (a.out / f"{stem}.json").exists():
                     continue
                 ys, xs = np.nonzero(m)

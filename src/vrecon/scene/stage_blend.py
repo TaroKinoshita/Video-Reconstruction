@@ -9,16 +9,62 @@ Cuts follow each other on one timeline (markers switch the cameras); a person's 
 """
 import importlib.util
 import json
+import re
 import sys
 from pathlib import Path
 
+import bmesh
 import bpy
 import numpy as np
 from mathutils import Matrix, Quaternion, Vector
+from mathutils.bvhtree import BVHTree
 
 argv = sys.argv[sys.argv.index("--") + 1:]
-d = np.load(argv[0])
+
+
+class Stage(dict):
+    files = property(lambda s: list(s))
+
+
+d = Stage(np.load(argv[0]))
 info = json.loads(str(d["info"]))
+fit = Path(argv[1]).with_suffix(".fit.json")  # corrections against the film (scripts/stage_fit.py)
+fit = json.loads(fit.read_text("utf-8")) if fit.exists() else {"fields": [], "cuts": {}}
+spec = importlib.util.spec_from_file_location("set_fit", Path(__file__).parents[1] / "analysis/set_fit.py")
+set_fit = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(set_fit)
+for c_, steps in fit["cuts"].items():  # a whole cut (camera and people) moves in the common world, slowly changing
+    own = re.compile(rf"(?:body|kp|hair|face|jacket|skirt)_({c_}(?:p\d+)?)(_v)?$")
+    low = {k_[5:-2]: np.percentile(d[k_][:, :, 2], 0.3, axis=1) for k_ in d if re.match(rf"body_{c_}(p\d+)?_v$", k_)}
+    for step in steps:
+        n_ = len(d[f"cam_{c_}"])
+        d[f"cam_{c_}"] = set_fit.carry(np.arange(n_), step) @ d[f"cam_{c_}"]
+        for k_ in list(d):
+            m_ = own.match(k_)
+            if m_ and d[k_].ndim == 3 and d[k_].shape[-1] == 3:
+                E_ = set_fit.carry(d[f"body_{m_[1]}_t"], step)
+            elif re.match(rf"pts_{c_}$|extra{c_}_[^_]+_v$", k_):
+                E_ = set_fit.carry(np.array([0]), step)
+            else:
+                continue
+            d[k_] = (d[k_] @ E_[:, :3, :3].transpose(0, 2, 1) + E_[:, None, :3, 3]).reshape(d[k_].shape).astype(d[k_].dtype)
+    for pid_, was in low.items():  # who stood on the floor still does: a little nearer or farther, the rest straight up
+        if np.median(np.abs(was)) > 0.12:
+            continue
+        ts_ = d[f"body_{pid_}_t"]
+        eye_ = d[f"cam_{c_}"][np.clip(ts_.astype(int), 0, len(d[f"cam_{c_}"]) - 1), :3, 3][:, None]
+        now = np.percentile(d[f"body_{pid_}_v"][:, :, 2], 0.3, axis=1)
+        s_ = np.clip(np.median((eye_[:, 0, 2] - was) / np.maximum(eye_[:, 0, 2] - now, 0.1)), 0.9, 1.1)
+        rise = np.median(was - (eye_[:, 0, 2] + s_ * (now - eye_[:, 0, 2])))
+        most_ = 0.008 * np.linalg.norm(d[f"kp_{pid_}"][:, 9] - eye_[:, 0], axis=1)  # about 10 px: the place in the film counts more
+        rise = np.clip(rise, -most_, most_)
+        for k_ in list(d):
+            m_ = own.match(k_)
+            if m_ and m_[1] == pid_ and d[k_].ndim == 3 and d[k_].shape[-1] == 3:
+                q_ = eye_ + s_ * (d[k_] - eye_)
+                q_[:, :, 2] += rise[:, None]
+                d[k_] = q_.astype(d[k_].dtype)
+        print("on the floor again:", pid_, "size", round(float(s_), 2), "up", round(float(rise[0]), 2))
 out = argv[2]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -160,13 +206,15 @@ class Help:
         K, ts = d[f"kp_{pid}"], d[f"body_{pid}_t"]
         ob.rotation_mode = "QUATERNION"
         tips, side_ = [], None
-        for i, (k, t) in enumerate(zip(K, ts)):
-            hand = k[mid] * .6 + k[wrist] * .4
-            to = k[wrist] - k[elbow]
-            if isinstance(aim, str):
-                to = d[f"kp_{aim}"][int(np.argmin(np.abs(d[f"body_{aim}_t"] - t)))][0] - hand
-            elif aim is not None:
-                to = np.asarray(aim) - hand
+        hands, way = K[:, mid] * .6 + K[:, wrist] * .4, K[:, wrist] - K[:, elbow]
+        if isinstance(aim, str):
+            way = np.array([d[f"kp_{aim}"][int(np.argmin(np.abs(d[f"body_{aim}_t"] - t)))][0] for t in ts]) - hands
+        elif aim is not None:
+            way = np.asarray(aim) - hands
+        way = way / np.linalg.norm(way, axis=1, keepdims=True)
+        near = np.exp(-0.5 * ((ts[:, None] - ts[None]) / 3.0) ** 2)  # a forearm is short: its direction shakes, a held gun does not
+        way = near @ way / near.sum(1, keepdims=True)
+        for hand, to, t in zip(hands, way, ts):
             y = Vector(to.tolist()).normalized()
             x = y.cross(Vector((0, 0, 1)))
             if side_ is not None:  # pointing nearly straight up or down, "level" flips: keep the last roll there
@@ -459,6 +507,125 @@ def in_step():
             redraw(f, frames, D[:, i])
 
 
+def fit_set():
+    """Mark what stands still in the set and apply the corrections to it."""
+    bpy.context.view_layer.update()
+    body = set(people.all_objects)
+
+    def moves(ob):
+        while ob:
+            act = ob.animation_data and ob.animation_data.action
+            if act and any(not fc.data_path.startswith("hide_") for fc in act.fcurves) or ob.constraints or ob.parent_type != "OBJECT":
+                return True
+            ob = ob.parent
+        return False
+
+    todo = [o for o in sc.objects if o.type in ("MESH", "CURVE", "FONT", "LIGHT") and o not in body and not o.get("sudden")
+            and not moves(o) and not (o.type == "MESH" and o.data.shape_keys) and not o.particle_systems]
+    for o in todo:
+        o["still"] = True
+    if not fit["fields"]:
+        return
+    def moved(P):
+        for fi in fit["fields"]:
+            P = np.concatenate([set_fit.move(P[i:i + 20000], fi) for i in range(0, len(P), 20000)])
+        return P
+
+    reach = np.concatenate([fi["reach"] for fi in fit["fields"]])
+    spots = np.concatenate([fi["at"] for fi in fit["fields"]])
+    solid = [o for o in todo if o.type != "LIGHT" and o.visible_get()]
+    bpy.ops.object.select_all(action="DESELECT")  # modifiers, curves and letters become plain meshes
+    for o in solid:
+        o.select_set(True)
+    if solid:
+        bpy.context.view_layer.objects.active = solid[0]
+        bpy.ops.object.make_single_user(object=False, obdata=True)
+        bpy.ops.object.convert(target="MESH")
+    count = 0
+    for o in todo:
+        M = np.array(o.matrix_world)
+        if o.type == "LIGHT":
+            o.matrix_world = Matrix.Translation((moved(M[None, :3, 3])[0] - M[:3, 3]).tolist()) @ o.matrix_world
+            continue
+        if o.type != "MESH" or not len(o.data.vertices):
+            continue
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        for _ in range(7):  # long edges get points in between, so that a big wall bends like the sign on it
+            P = np.array([v.co for v in bm.verts]) @ M[:3, :3].T + M[:3, 3]
+            bm.verts.index_update()
+            E = np.array([[v.index for v in e.verts] for e in bm.edges]).reshape(-1, 2)
+            if not len(E) or len(E) > 60000:
+                break
+            far, mid = np.linalg.norm(P[E[:, 0]] - P[E[:, 1]], axis=1), (P[E[:, 0]] + P[E[:, 1]]) / 2
+            near = np.full(len(E), np.inf)
+            for i in range(0, len(E), 5000):  # the finest movement this edge takes part in
+                gap = np.linalg.norm(mid[i:i + 5000, None] - spots[None], axis=2) - far[i:i + 5000, None] / 2
+                near[i:i + 5000] = np.where(gap < 2 * reach, reach, np.inf).min(1)
+            long = np.flatnonzero((far > 0.7 * near) & (far > 0.15))
+            if not len(long):
+                break
+            edges = list(bm.edges)
+            long = [edges[i] for i in long]
+            big = {f for e in long for f in e.link_faces if len(f.verts) > 3}
+            if big:
+                bmesh.ops.triangulate(bm, faces=list(big))
+            bmesh.ops.subdivide_edges(bm, edges=[e for e in long if e.is_valid], cuts=1)
+        P = np.array([v.co for v in bm.verts]) @ M[:3, :3].T + M[:3, 3]
+        P = (moved(P) - M[:3, 3]) @ np.linalg.inv(M[:3, :3]).T
+        for v, p in zip(bm.verts, P):
+            v.co = p
+        bm.to_mesh(o.data)
+        bm.free()
+        count += 1
+    print("set parts", len(todo), "fitted", count)
+    meet_feet([o for o in todo if o.type == "MESH" and len(o.data.vertices)])
+
+
+def meet_feet(parts, reach=0.6):
+    """People stay where the film has them; the floor under them is raised or lowered softly to their soles."""
+    soles = [V[np.arange(len(V)), V[:, :, 2].argmin(1)] for k, V in d.items() if re.match(r"body_.+_v$", k)]
+    if not soles:
+        return
+    soles = np.concatenate(soles).astype(float)
+    V, F, n, own = [], [], 0, []
+    for o in parts:
+        M = np.array(o.matrix_world)
+        P = np.empty(3 * len(o.data.vertices))
+        o.data.vertices.foreach_get("co", P)
+        P = P.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
+        own.append((o, M, P))
+        if ((soles > P.min(0) - 1) & (soles < P.max(0) + 1)).all(1).any():
+            V.extend(P.tolist())
+            F.extend([[i + n for i in f.vertices] for f in o.data.polygons])
+            n += len(P)
+    if not F:
+        return
+    tree, at, gap = BVHTree.FromPolygons(V, F), [], []
+    for q in soles:  # a level surface at most 0.7 m above or below the sole
+        h_ = [tree.ray_cast(Vector((q[0], q[1], q[2] + z)), Vector((0, 0, -1)), 0.7 + z) for z in (0.05, 0.35, 0.7)]
+        g = [q[2] - x[0].z for x in h_ if x[0] is not None and abs(x[1].z) > 0.8]
+        if g:
+            at.append(q)
+            gap.append(min(g, key=abs))
+    if not at:
+        return
+    at, gap = np.array(at), np.array(gap)
+    D = np.exp(-0.5 * ((at[:, None] - at[None]) ** 2).sum(2) / reach**2)
+    gap = np.array([np.median(gap[w > 0.6]) for w in D])  # one lifted foot says nothing
+    for o, M, P in own:
+        if not ((at > P.min(0) - 2 * reach) & (at < P.max(0) + 2 * reach)).all(1).any():
+            continue
+        dz = np.zeros(len(P))
+        for i in range(0, len(P), 4000):
+            w = np.exp(-0.5 * ((P[i:i + 4000, None] - at[None]) ** 2).sum(2) / reach**2)
+            dz[i:i + 4000] = (w @ gap) / np.maximum(w.sum(1), 1e-9) * np.minimum(1.5 * w.max(1), 1)
+        P = P + np.c_[0 * dz, 0 * dz, dz]
+        o.data.vertices.foreach_set("co", ((P - M[:3, 3]) @ np.linalg.inv(M[:3, :3]).T).ravel())
+        o.data.update()
+    print("floor to the soles:", len(at), "spots, gaps", np.percentile(gap, [5, 50, 95]).round(2))
+
+
 def clear_camera(margin=0.15):
     """Take away a standing part of the set (column, post: over 1 m tall, under 2 m wide) while the camera is inside it."""
     bpy.context.view_layer.update()
@@ -483,6 +650,7 @@ def clear_camera(margin=0.15):
 
 
 in_step()
+fit_set()
 clear_camera()
 sc.render.engine = "BLENDER_EEVEE_NEXT"
 sc.eevee.taa_render_samples = 24
