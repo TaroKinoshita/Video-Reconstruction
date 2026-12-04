@@ -94,6 +94,13 @@ def main() -> int:
         v = read_video_rgb(f"{a.video}{int(c):02d}.mp4")
         m = Path(f"{a.video}{int(c):02d}.masks.npz")
         m = np.load(m)["masks"] if m.exists() else None
+        more = Path(f"{a.video}{int(c):02d}.sem.npz")  # people nobody follows (far away, too many) are no background either
+        if more.exists():
+            more = np.load(more)
+            me = next((int(k) for k, x in json.loads(str(more["id_map"])).items() if x == "obs_0"), -1)
+            more = more["masks"] == me
+        else:
+            more = None
         for t in [t for k, t in pick if k == c]:
             im = v[min(t, len(v) - 1)]
             h, w = im.shape[:2]
@@ -101,6 +108,9 @@ def main() -> int:
             if m is not None:
                 p = cv2.resize((m[min(t, len(m) - 1)] > 0).astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST)
                 free = cv2.dilate(p, np.ones((2 * round(w / 120) + 1,) * 2, np.uint8)) == 0
+            if more is not None:
+                q = cv2.resize(more[min(t, len(more) - 1)].astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST)
+                free &= cv2.dilate(q, np.ones((2 * round(w / 120) + 1,) * 2, np.uint8)) == 0
             b = round(w / 200)  # the rim of the picture is dark or soft
             free[:b], free[-b:], free[:, :b], free[:, -b:] = False, False, False, False
             rgb.append(im)

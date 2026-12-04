@@ -2,7 +2,8 @@
 
 **Now: a film clip in, a Blender scene out, one command, nothing set per clip: `scripts/stage_make.py VIDEO NAME`.**
 How it works and its limits: `docs/AUTO_SCENE.md`. Next steps in order: `docs/PLAN_v1_1.md` 12.32. The set is made from measured depth and painted
-with the film's own colours. Good on one clip used in development; three unused clips are being tried, no results yet.
+with the film's own colours. Three unused clips went through with no hand fixes and look close to the film in stills; motion not checked.
+**Paused 2026-12-05, pick up at 12.32** (first: the new skirts come out black). No job is running.
 Generic mechanisms only, no per-scene fixes. RunPod stays off.
 
 - Current approach and results: `docs/PLAN_v1_1.md` 12.25-12.30. Scenes: `evaluation/recipes/matrix_A` (rooftop, all 8 cuts, 4 of them close-ups placed by assumption)

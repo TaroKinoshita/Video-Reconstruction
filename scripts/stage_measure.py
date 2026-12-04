@@ -19,6 +19,10 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
+from mave_pipeline import link_chunks, merge_tracks  # noqa: E402
+from vrecon.control.core import encode_mp4, read_video_rgb  # noqa: E402
+
 LOCAL = Path(os.environ["LOCALAPPDATA"]) / "vrecon"
 
 
@@ -78,6 +82,28 @@ def big_people(npz: Path, most: int) -> list[str]:
     return sorted(ok, key=lambda v: -area[v].sum())[:most]
 
 
+def people_masks(video: Path, out: Path, d: Path, k: int, chunk: int = 80, overlap: int = 8) -> None:
+    """People masks, in pieces that are joined again: tracking slows down tenfold when a long clip fills 8 GB of VRAM."""
+    import cv2
+    v = read_video_rgb(video)
+    n, h, w = v.shape[:3]
+    hs = int(round(h * 480 / w / 2) * 2)
+    small = np.stack([cv2.resize(x, (480, hs), interpolation=cv2.INTER_AREA) for x in v])
+    parts = []
+    for a in [0] + [s for s in range(chunk - overlap, n, chunk - overlap) if s + overlap < n]:
+        b, part = min(a + chunk, n), d / f"people{k:02d}_{a:04d}"
+        if not part.with_suffix(".npz").exists():
+            encode_mp4(small[a:b], part.with_suffix(".mp4"), fps=24)
+            run(f"people {k}, frames {a}-{b}", [env("observe"), "gpu/observe/run_sam3.py", part.with_suffix(".mp4"), part.with_suffix(".npz"),
+                                                "--movers", "person", "--max-objects", "4", "--min-present", "0.1", "--max-area", "0.9"],
+                part.with_suffix(".log"))
+        parts.append((a, b, np.load(part.with_suffix(".npz"))))
+    m = np.stack([cv2.resize(x, (w, h), interpolation=cv2.INTER_NEAREST) for x in link_chunks(parts, n, (hs, 480), overlap)])
+    m = merge_tracks(m, v)
+    np.savez_compressed(out, masks=m, id_map=json.dumps({str(i): f"obs_{i - 1}" for i in range(1, int(m.max()) + 1) if (m == i).any()}),
+                        meta=json.dumps({"tool": "sam3.1 chunked"}))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("video")
@@ -94,8 +120,7 @@ def main() -> int:
     for k in range(n):
         v, m, rc = d / f"{g}_shot{k:02d}.mp4", d / f"{g}_shot{k:02d}.masks.npz", d / f"rc_{g}{k:02d}"
         if not m.exists():
-            run(f"people {k}", [env("observe"), "gpu/observe/run_sam3.py", v, m, "--movers", "person", "--prompt-frame",
-                                "auto", "--min-present", "0.1", "--max-area", "0.9", "--max-objects", "6"], d / f"sam{k:02d}.log")
+            people_masks(v, m, d, k)
             join_parts(m)
         if not (rc / "4rc.npz").exists():
             run(f"camera {k}", [env("4rc"), "inference.py", "--input", rc / "frames", "--save", rc / "4rc.npz"],

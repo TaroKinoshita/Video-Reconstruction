@@ -238,7 +238,7 @@ for i in range(0, len(D), step):
         im_[j, :, i:i + step], se_[j, i:i + step] = c.T.half(), top > 0
 img, seen = img.reshape(3, T, 2 * T), seen.reshape(T, 2 * T)
 sky = None
-if seen.float().mean() > 0.001:
+if seen.float().mean() > 2e-5:
     k = T  # wrapped round, so that the seam does not show
     a, b = torch.cat([img[:, :, -k:], img, img[:, :, :k]], 2), torch.cat([seen[:, -k:], seen, seen[:, :k]], 1)
     all_ = spread(a, b)[:, :, k:-k]

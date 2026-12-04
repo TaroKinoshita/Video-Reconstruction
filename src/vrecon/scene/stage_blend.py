@@ -303,7 +303,7 @@ def redraw(fc, frames, values):
     fc.update()
 
 
-def animated(name, V, F, ts, a, n, col, rgb=None, colour=None, rough=0.7):
+def animated(name, V, F, ts, a, n, col, rgb=None, colour=None, rough=0.7, seen=None):
     me = bpy.data.meshes.new(name)
     me.vertices.add(len(V[0]))
     me.vertices.foreach_set("co", V[0].ravel())
@@ -349,8 +349,10 @@ def animated(name, V, F, ts, a, n, col, rgb=None, colour=None, rough=0.7):
             k.keyframe_insert("value", frame=a + ts[0])
             fc = me.shape_keys.animation_data.action.fcurves.find(f'key_blocks["{k.name}"].value')
             redraw(fc, a + frames[on], W[on, j])
+    s, e = seen or (0, n)
+    s, e = s if s > 5 else 0, e + 1 if e < n - 6 else n  # the film does not show this person before and after
     for attr in ("hide_render", "hide_viewport"):
-        for fr, v in ((0, True), (a, False), (a + n, True)):
+        for fr, v in ((0, True), (a + s, False), (a + e, True)):
             setattr(ob, attr, v)
             ob.keyframe_insert(attr, frame=fr)
     return ob
@@ -421,17 +423,18 @@ for c, (a, n) in slots.items():
         w = info["people"][who]
         pc = collection(f"{who}_cut{c}", people)
         ts = d[f"body_{pid}_t"]
-        bo = animated(f"{who}_{c}_body", d[f"body_{pid}_v"], d[f"body_{pid}_f"], ts, a, n, pc, rgb=d[f"body_{pid}_col"])
+        seen = info["cuts"][str(c)].get("seen", {}).get(pid)
+        bo = animated(f"{who}_{c}_body", d[f"body_{pid}_v"], d[f"body_{pid}_f"], ts, a, n, pc, rgb=d[f"body_{pid}_col"], seen=seen)
         if f"suit_{pid}" in d.files:
             suit(bo, d[f"suit_{pid}"], w["shirt"], w.get("tie", [0.01] * 3))
         if f"hair_{pid}_v" in d.files:
-            animated(f"{who}_{c}_hair", d[f"hair_{pid}_v"], d[f"hair_{pid}_f"], ts, a, n, pc, colour=w.get("hair", [0.015, 0.01, 0.008]), rough=0.45)
+            animated(f"{who}_{c}_hair", d[f"hair_{pid}_v"], d[f"hair_{pid}_f"], ts, a, n, pc, colour=w.get("hair", [0.015, 0.01, 0.008]), rough=0.45, seen=seen)
         if f"face_{pid}_v" in d.files:
-            animated(f"{who}_{c}_face", d[f"face_{pid}_v"], d[f"face_{pid}_f"], ts, a, n, pc, rgb=d[f"face_{pid}_col"], rough=0.3)
+            animated(f"{who}_{c}_face", d[f"face_{pid}_v"], d[f"face_{pid}_f"], ts, a, n, pc, rgb=d[f"face_{pid}_col"], rough=0.3, seen=seen)
         for g in ("jacket", "skirt"):
             if f"{g}_{pid}_v" in d.files:
                 o = animated(f"{who}_{c}_{g}", d[f"{g}_{pid}_v"], d[f"{g}_{pid}_f"], ts, a, n, pc,
-                             colour=w.get("coat_colour", [0.01] * 3), rough=0.55)
+                             colour=w.get("coat_colour", [0.01] * 3), rough=0.55, seen=seen)
                 m = o.modifiers.new("thick", "SOLIDIFY")
                 m.thickness = 0.008
 

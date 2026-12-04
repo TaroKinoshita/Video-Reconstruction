@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from vrecon.analysis import campath, film_lock, garment  # noqa: E402
+from vrecon.analysis import campath, film_lock, garment, skirt_fit  # noqa: E402
 from vrecon.control.core import read_video_rgb  # noqa: E402
 from vrecon.analysis.steady import carry_on, steady  # noqa: E402
 
@@ -257,6 +257,17 @@ def main() -> int:
                         x[-1 - i] = np.tensordot(w, y[::-1][:5], 1) / 35
                     x += root
             data[f"body_{pid}_t"], data[f"body_{pid}_f"] = np.array(ts), F
+            if film.ok and label in film.ids:
+                there = np.flatnonzero((film.masks[:len(C)] == film.ids[label]).mean((1, 2)) > 1e-4)
+                if len(there):  # before and after that the film does not show this person
+                    meta["cuts"][key].setdefault("seen", {})[pid] = [int(there[0]), int(there[-1])]
+                w = pl["people"][name]
+                if "coat" not in w and "dress" not in w:
+                    m = film.masks[np.array(ts)]
+                    got = skirt_fit.fit(K, C[ts], m == film.ids[label], (m > 0) & (m != film.ids[label]), info[c]["lens_35mm"] / 36 * film.W)
+                    if got:
+                        data[f"skirt_{pid}_v"], data[f"skirt_{pid}_f"] = got
+                        print(f"{name}: a skirt or long coat, {len(got[0][0]) // skirt_fit.AROUND} rows")
             data[f"body_{pid}_v"], data[f"kp_{pid}"] = V.astype(np.float32), K.astype(np.float32)
             meta["cuts"][key]["bodies"][pid] = name
             hold[pid] = (V, K, F, pl["people"][name], np.array(ts))
