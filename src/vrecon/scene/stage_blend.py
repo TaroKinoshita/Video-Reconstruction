@@ -398,7 +398,10 @@ def wear(name, pid, ts, a, n, col, seen, w):
         if m_:
             g = k[:-2]
             o = animated(f"{name}_{m_[1]}", d[k], d[g + "_f"], ts, a, n, col, colour=d[g + "_rgb"].tolist(), rough=0.35 if m_[1] == "shoes" else 0.75, seen=seen)
-            if m_[1] == "top" and w.get("stripes"):
+            if m_[1] != "shoes" and 100 < len(d[g + "_f"]) < 2000:
+                sm = o.modifiers.new("smooth", "SUBSURF")  # few, level rows; rounded when shown
+                sm.levels = sm.render_levels = 1
+            if m_[1] in ("top", "sleeves") and w.get("stripes"):
                 stripes(o, d[g + "_up"], *w["stripes"])
 
 
@@ -469,6 +472,11 @@ for c, (a, n) in slots.items():
         ts = d[f"body_{pid}_t"]
         seen = info["cuts"][str(c)].get("seen", {}).get(pid)
         bo = animated(f"{who}_{c}_body", d[f"body_{pid}_v"], d[f"body_{pid}_f"], ts, a, n, pc, rgb=d[f"body_{pid}_col"], seen=seen)
+        if f"body_{pid}_hidden" in d.files:  # skin under clothes is masked, not cut away: switch the modifier off to undress
+            vg = bo.vertex_groups.new(name="under clothes")
+            vg.add(np.flatnonzero(d[f"body_{pid}_hidden"]).tolist(), 1.0, "REPLACE")
+            mk_ = bo.modifiers.new("under clothes (off: bare skin)", "MASK")
+            mk_.vertex_group, mk_.invert_vertex_group = vg.name, True
         wear(f"{who}_{c}", pid, ts, a, n, pc, seen, w)
         if f"suit_{pid}" in d.files:
             suit(bo, d[f"suit_{pid}"], w["shirt"], w.get("tie", [0.01] * 3))

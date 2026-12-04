@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from vrecon.analysis import campath, film_lock, garment, skirt_fit  # noqa: E402
+from vrecon.analysis import campath, film_lock, garment, skirt_fit, tailor  # noqa: E402
 from vrecon.control.core import read_video_rgb  # noqa: E402
 from vrecon.analysis.steady import carry_on, steady  # noqa: E402
 
@@ -288,10 +288,13 @@ def main() -> int:
         skin = w.get("skin", [0.55, 0.33, 0.24])
         data[f"body_{c}_col"] = garment.colours(V[0], K[0], lab, {"skin": skin, "top": skin, "legs": skin, "shoes": skin, "hair": w.get("hair", [0.015, 0.01, 0.008]),
                                                                   "bald": w.get("hair_style") in ("short", "curls")})
-        bare, V = V, garment.loosen(V, F, lab, shoes=not w.get("barefoot"), **w.get("loose", {}))
-        wear = garment.outfit(bare, V, F, lab, V0, K0, w, K)
-        V = wear.pop("")
-        for item, got in wear.items():
+        pose = garment.label_pose(K)
+        wear, hidden = tailor.outfit(V, K, F, lab, w)
+        data[f"body_{c}_hidden"] = hidden  # the skin under the clothes
+        bare, V = V, garment.loosen(V, F, lab, shoes=not w.get("barefoot"), off=0.008, rounds=4)
+        shoes = garment.outfit(bare, V, F, lab, V0, K0, {**w, "top": None, "shirt": None, "legs": None, "belt": None, "extras": []}, K)
+        V = shoes.pop("")
+        for item, got in {**wear, **shoes}.items():
             for k, x in zip(("v", "f", "rgb", "up"), got):
                 data[f"wear_{c}_{item}_{k}"] = x
         if f"skirt_{c}_v" in data:
@@ -304,18 +307,13 @@ def main() -> int:
                 data[f"wear_{c}_sash_v"], data[f"wear_{c}_sash_f"] = band.reshape(len(V), -1, 3).astype(np.float32), garment.tube_faces(3, 48)
                 data[f"wear_{c}_sash_rgb"] = np.array(w["sash"], np.float32)
         if w.get("hair_style") in ("short", "curls"):
-            data[f"hair_{c}_v"], data[f"hair_{c}_f"] = garment.hair_cap(V, K, F, lab, w["hair_style"], V0, K0)
+            P, data[f"hair_{c}_f"] = tailor.locks(bare[pose], K[pose], F, lab, w["hair_style"])
+            data[f"hair_{c}_v"] = garment.ride(P, bare[pose], bare, lab == "head")
         elif w.get("hair_style") != "none":
             data[f"hair_{c}_v"], data[f"hair_{c}_f"] = garment.hair(V, K, F, lab, w.get("hair_style", "down"), w.get("hair_length", 0.05))
         if w.get("face", True):
             data[f"face_{c}_v"], data[f"face_{c}_f"], data[f"face_{c}_col"] = garment.face(V, K, lab, w)
-        suit = garment.suit_coords(V0, K0, lab) if w.get("shirt") else None
-        if not (w.get("coat") or w.get("jacket")):
-            continue
-        data[f"jacket_{c}_v"], data[f"jacket_{c}_f"] = garment.jacket(V, F, lab, V0, K0, suit)
         if not w.get("coat"):
-            data[f"wear_{c}_coattail_v"], data[f"wear_{c}_coattail_f"] = garment.coat_tail(V, K, lab)
-            data[f"wear_{c}_coattail_rgb"] = np.array(w.get("coat_colour", [0.01] * 3), np.float32)
             continue
         G, GF = garment.skirt(V, K, w["coat"])
         data[f"skirt_{c}_v"], data[f"skirt_{c}_f"] = cloth(V, F, G, GF, ts, 56, pl["cuts"][c.split("p")[0]].get("slow", 1.0)), GF

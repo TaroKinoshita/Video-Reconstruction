@@ -1,5 +1,7 @@
 # Status (2026-12-04): measured cameras and people, set written by the LLM
 
+**Paused 2026-12-05 in the middle of work: read `docs/RESUME.md` first.**
+
 **Now: every scene is built from separate, editable objects in a closed place; people wear removable clothes; no film pictures pasted.**
 Procedure (measure, floor plan, the LLM plans and writes the set, build, check from all sides): `docs/AUTO_SCENE.md`. First scene made this way: F062,
 `runs/auto/F062/scene.blend`. Next: R224 and R089 the same way (`docs/PLAN_v1_1.md` 12.33). The depth-surface and painting method is abandoned.
