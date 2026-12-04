@@ -1,6 +1,6 @@
 """Everything the stage needs from a film clip, in one command: cuts, people masks, cameras, bodies (local GPU).
 
-  python scripts/stage_measure.py VIDEO WORK_DIR TAG [--width 1280] [--max-people 4]
+  python scripts/stage_measure.py VIDEO WORK_DIR TAG [--width 1280] [--max-people 8]
 
 Stages whose output exists are skipped (delete it to redo). WORK_DIR must be an ASCII path. Writes what
 scripts/stage_prep.py reads: WORK_DIR/TAG_shotNN.mp4, TAG_shotNN.masks.npz, body_NN/, shots.npz (with the bodies' scale),
@@ -36,6 +36,39 @@ def run(name: str, cmd: list, log: Path, cwd=ROOT) -> None:
         raise SystemExit(f"stage failed, see {log}")
 
 
+def join_parts(npz: Path) -> None:
+    """One person cut in two by the tracker (chest and legs under two numbers) becomes one track again: whenever both
+    are there, one is right above the other."""
+    d = dict(np.load(npz))
+    m, ids = d["masks"], json.loads(str(d["id_map"]))
+    box = {}
+    for n in ids:
+        for t in range(len(m)):
+            ys, xs = np.nonzero(m[t] == int(n))
+            if len(ys) > 0.0008 * m[t].size:
+                box.setdefault(n, {})[t] = np.percentile(xs, [3, 97]).tolist() + np.percentile(ys, [3, 97]).tolist()
+    joined = False
+    for a in list(box):
+        for b in list(box):
+            both = sorted(set(box.get(a, {})) & set(box.get(b, {}))) if int(a) < int(b) else []
+            stacked = 0
+            for t in both:
+                p, q = box[a][t], box[b][t]
+                x = min(p[1], q[1]) - max(p[0], q[0])
+                y = min(p[3], q[3]) - max(p[2], q[2])
+                stacked += x > 0.5 * min(p[1] - p[0], q[1] - q[0]) and abs(y) < 0.3 * min(p[3] - p[2], q[3] - q[2])
+            if len(both) >= 8:
+                print(ids[a], ids[b], "stacked in", stacked, "of", len(both), "frames", flush=True)
+            if len(both) >= 8 and stacked > 0.6 * len(both):
+                m[m == int(b)] = int(a)
+                ids.pop(b)
+                box[a] = {**box.pop(b), **box[a]}
+                joined = True
+    if joined:
+        d["masks"], d["id_map"] = m, np.array(json.dumps(ids))
+        np.savez_compressed(npz, **d)
+
+
 def big_people(npz: Path, most: int) -> list[str]:
     """Tracks that are at some time at least 0.4 % of the picture and stay for a fifth of the cut (or 12 frames)."""
     d = np.load(npz)
@@ -51,7 +84,7 @@ def main() -> int:
     ap.add_argument("dir", type=Path)
     ap.add_argument("tag")
     ap.add_argument("--width", type=int, default=1280)
-    ap.add_argument("--max-people", type=int, default=4)
+    ap.add_argument("--max-people", type=int, default=8)
     a = ap.parse_args()
     d, g, py = a.dir.resolve(), a.tag, sys.executable
     d.mkdir(parents=True, exist_ok=True)
@@ -62,7 +95,8 @@ def main() -> int:
         v, m, rc = d / f"{g}_shot{k:02d}.mp4", d / f"{g}_shot{k:02d}.masks.npz", d / f"rc_{g}{k:02d}"
         if not m.exists():
             run(f"people {k}", [env("observe"), "gpu/observe/run_sam3.py", v, m, "--movers", "person", "--prompt-frame",
-                                "auto", "--min-present", "0.1", "--max-area", "0.9"], d / f"sam{k:02d}.log")
+                                "auto", "--min-present", "0.1", "--max-area", "0.9", "--max-objects", "6"], d / f"sam{k:02d}.log")
+            join_parts(m)
         if not (rc / "4rc.npz").exists():
             run(f"camera {k}", [env("4rc"), "inference.py", "--input", rc / "frames", "--save", rc / "4rc.npz"],
                 rc / "4rc.log", LOCAL / "src" / "4RC")

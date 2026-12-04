@@ -1,6 +1,6 @@
 import numpy as np
 
-from vrecon.analysis.steady import steady
+from vrecon.analysis.steady import carry_on, steady
 
 rng = np.random.default_rng(0)
 BODY = rng.normal(0, 0.35, (70, 3)) * [0.5, 0.4, 1.3]
@@ -49,3 +49,15 @@ def test_wrong_poses_at_the_start_are_replaced():
     M[:2] = root[:2, None] + BODY * [-1, -1, 1]
     _, out, rep = steady(M.copy(), M, eye, ts)
     assert rep["poses"] == [0, 3] and np.abs(out[:2] - K[:2]).max() < 0.1
+
+
+def test_unmeasured_people_carry_on():
+    ts, root, K, _ = walk()
+    keep = (ts < 45) | (ts > 78)
+    keep[-8:] = False  # ends at frame 93, the cut goes on
+    V, out, t = carry_on(K[keep].copy(), K[keep], ts[keep], 118, lambda q, f: "out" if f > 108 else "edge", np.ones(keep.sum()))
+    assert np.diff(t).max() == 3 and t[0] == 0 and 105 <= t[-1] <= 111
+    want = np.stack([0.02 * t, 9 - 0.03 * t, np.ones(len(t))], 1)
+    assert np.abs((out[:, 9] + out[:, 10]) / 2 - want).max() < 0.02
+    _, _, t = carry_on(K[keep].copy(), K[keep], ts[keep], 118, lambda q, f: "in", np.ones(keep.sum()))
+    assert t[-1] == 93  # in the middle of the picture nobody is moved without being seen

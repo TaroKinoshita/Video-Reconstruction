@@ -18,7 +18,7 @@ BONES = ((9, 11), (11, 13), (10, 12), (12, 14), (5, 9), (6, 10), (5, 7), (6, 8))
 MAIN = list(range(5, 15))
 
 
-def path(X, eye, sec, depth=None, side=0.006, accel=8.0, cut=2.5):
+def path(X, eye, sec, depth=None, side=0.006, accel=8.0, cut=2.5, trust=None):
     """Smooth world path through X [N,3] seen from eye [N,3] at times sec; and how far each sample is trusted [N] 0-1."""
     n = len(X)
     if n < 4:
@@ -39,6 +39,8 @@ def path(X, eye, sec, depth=None, side=0.006, accel=8.0, cut=2.5):
     # a wrong distance also hides the true one: depth noise is judged on the typical distance, not the sample's own
     near = np.array([np.median(dist[max(0, i - 4):i + 5]) for i in range(n)])
     sd, ss = depth * near + 0.01, side * near + 0.01
+    if trust is not None:  # a body seen in part says little about its distance
+        sd, ss = sd / np.clip(trust, 0.05, 1) ** 2, ss / np.clip(trust, 0.2, 1)
     P = np.einsum("ni,nj->nij", ray, ray)
     info = P / sd[:, None, None] ** 2 + (np.eye(3) - P) / ss[:, None, None] ** 2
     w, mu, last = np.ones(n), None, False
@@ -131,20 +133,28 @@ def chain(Q, sec, speed=2.5, most=3.0):
     return out
 
 
-def steady(V, K, eye, ts, fps=24.0, slow=1.0):
-    """V [N,M,3], K [N,J,3] world; eye [N,3] camera positions; ts frames. Returns V, K and a report."""
+def steady(V, K, eye, ts, fps=24.0, slow=1.0, trust=None):
+    """V [N,M,3], K [N,J,3] world; eye [N,3] camera positions; ts frames; trust [N]: how much of
+    the body was seen (1 = as much as usual in this cut). Returns V, K and a report."""
     n = len(ts)
     if n < 4:
         return V, K, {}
     sec = np.asarray(ts, float) / fps / slow
     size = sum(np.linalg.norm(K[:, a] - K[:, b], axis=1) for a, b in BONES)
-    one = np.median(size)
+    seen = np.ones(n, bool) if trust is None or (trust > 0.8).sum() < 4 else trust > 0.8
+    one = np.median(size[seen])
     shrunk = np.abs(np.log(size / one)) > 0.25  # a body folded into itself: not a size, a failure
     g = np.where(shrunk, 1.0, one / size)[:, None, None]
     V, K = eye[:, None] + g * (V - eye[:, None]), eye[:, None] + g * (K - eye[:, None])
     root = (K[:, 9] + K[:, 10]) / 2
     Vc, Kc = V - root[:, None], K - root[:, None]
     bad = odd_poses(Kc[:, MAIN], sec) | shrunk | chain(Kc[:, MAIN], sec)
+    if trust is not None and (~bad & (trust > 0.4)).sum() >= 4:  # hardly seen: the pose is a guess
+        bad |= trust <= 0.4
+    good = np.flatnonzero(~bad)
+    for r in np.split(good, np.flatnonzero(np.diff(good) > 1) + 1) if len(good) > n / 2 else []:
+        if len(r) < 3:  # one or two samples left over among wrong ones are no better
+            bad[r] = True
     good = np.flatnonzero(~bad)
     for i in np.flatnonzero(bad) if len(good) else []:
         a, b = good[good < i], good[good > i]
@@ -155,8 +165,60 @@ def steady(V, K, eye, ts, fps=24.0, slow=1.0):
         else:
             j = a[-1] if len(a) else b[0]
             Vc[i], Kc[i] = Vc[j], Kc[j]
-    Y, w = path(root, eye, sec)
+    Y, w = path(root, eye, sec, trust=trust)
     rep = {"size_was": [round(float(x), 2) for x in (size.min() / one, size.max() / one)],
            "jumps": [int(t) for t, q in zip(ts, w) if q < 0.25], "poses": [int(t) for t, q in zip(ts, bad) if q],
            "moved_m": round(float(np.linalg.norm(Y - root, axis=1).max()), 2)}
     return Vc + Y[:, None], Kc + Y[:, None], rep
+
+
+def carry_on(V, K, ts, n, inside, trust, far=4, edge=0.25):
+    """People go on moving while they are not measured, instead of stopping or vanishing.
+
+    Samples hardly seen at the rim of a measured stretch are dropped; a long gap is crossed at the speed the person had
+    on both sides; someone measured up to the picture's edge walks on until outside. inside(points, frame) -> "in",
+    "edge" or "out"; n = frames in the cut. Returns V, K, ts."""
+    ts, step = np.asarray(ts), int(np.median(np.diff(ts))) if len(ts) > 1 else 1
+    if len(ts) < 8:
+        return V, K, ts
+    keep = np.ones(len(ts), bool)
+    if ts[-1] - ts[-2] < 0.75 * step:  # a last sample right after another one: their difference is noise
+        keep[-2] = False
+    runs = np.split(np.arange(len(ts)), np.flatnonzero(np.diff(ts) > far * step) + 1)
+    for r in runs:
+        for q in (r, r[::-1]):
+            open_end = q[0] not in (0, len(ts) - 1) or 0 < ts[q[0]] < n - 1
+            for i in q[:3] if open_end and len(q) > 8 else ():
+                if trust[i] >= edge:
+                    break
+                keep[i] = False
+    V, K, ts = V[keep], K[keep], ts[keep]
+    root = (K[:, 9] + K[:, 10]) / 2
+
+    def speed(i, way):  # over the samples on one side
+        j = np.arange(i, i + 5 * way, way)
+        j = j[(j >= 0) & (j < len(ts))]
+        j = j[np.abs(ts[j] - ts[i]) <= far * 2 * step]
+        return np.polyfit(ts[j], root[j], 1)[0] if len(j) > 2 else np.zeros(3)
+
+    new = []  # frame, sample on the left, on the right, share of the right, where the pelvis is
+    for i in np.flatnonzero(np.diff(ts) > far * step):
+        a, b, v0, v1 = ts[i], ts[i + 1], speed(i, -1), speed(i + 1, 1)
+        for t in range(a + step, b - step // 2, step):
+            u, d = (t - a) / (b - a), b - a
+            p = ((2 * u**3 - 3 * u**2 + 1) * root[i] + (u**3 - 2 * u**2 + u) * d * v0
+                 + (3 * u**2 - 2 * u**3) * root[i + 1] + (u**3 - u**2) * d * v1)
+            new.append((t, i, i + 1, u, p))
+    for i, way in ((0, -1), (len(ts) - 1, 1)):
+        v, t = speed(i, -way), ts[i]
+        if inside(K[i], t) == "in":
+            continue
+        while 0 <= t + way * step < n and inside(K[i] + v * (t - ts[i]), t) != "out":
+            t += way * step
+            new.append((t, i, i, 0.0, root[i] + v * (t - ts[i])))
+    if not new:
+        return V, K, ts
+    mix = lambda X, i, j, u, p: (1 - u) * (X[i] - root[i]) + u * (X[j] - root[j]) + p  # noqa: E731
+    o = np.argsort(np.r_[ts, [q[0] for q in new]], kind="stable")
+    return (np.concatenate([V, [mix(V, *q[1:]) for q in new]])[o], np.concatenate([K, [mix(K, *q[1:]) for q in new]])[o],
+            np.r_[ts, [q[0] for q in new]][o].astype(int))

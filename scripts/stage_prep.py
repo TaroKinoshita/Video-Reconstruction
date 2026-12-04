@@ -25,8 +25,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from vrecon.analysis import garment  # noqa: E402
-from vrecon.analysis.steady import steady  # noqa: E402
+from vrecon.analysis import campath, garment  # noqa: E402
+from vrecon.analysis.steady import carry_on, steady  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 BLENDER = os.environ.get("VRECON_BLENDER", r"C:\Program Files\Blender Foundation\Blender 4.5\blender.exe")
@@ -70,7 +70,7 @@ def cloth(V, F, G, GF, ts, pin, slow=1.0) -> np.ndarray:
 def body(folder: str, label: str, C, lens35: float, aspect: float, p: dict):
     """One person's samples in a cut: times, scale about the camera per sample, (vertices - camera, camera, faces),
     keypoints - camera. Feet on the floor unless place.json says "airborne"."""
-    ts, Vs, ks, Ks = [], [], [], []
+    ts, Vs, ks, Ks, seen = [], [], [], [], []
     for f in sorted(Path(folder).glob(f"f*_{label}_0.ply")):
         t = int(f.name[1:5])
         v, F = read_ply(f)
@@ -78,6 +78,9 @@ def body(folder: str, label: str, C, lens35: float, aspect: float, p: dict):
         d = v @ R.T
         kp = json.loads((f.parent / (f.name[:-6] + ".json")).read_text("utf-8"))["metadata"]["people"][0]
         Ks.append(np.array(kp["keypoints_3d"]) * [1, -1, -1] @ R.T)
+        q2, b = np.array(kp["keypoints_2d"])[:15], np.array(kp["bbox"]).ravel()  # how much of the body the mask's box covers
+        lo, hi = q2.min(0), q2.max(0)
+        seen.append(float(np.prod(np.clip(np.minimum(hi, b[2:]) - np.maximum(lo, b[:2]), 0, None) / np.maximum(hi - lo, 1))))
         low = np.percentile(d[:, 2], 0.5)
         lens = lens35 / 36
         q = v[v[:, 1] < np.percentile(v[:, 1], 3)]  # lowest in the picture: are the feet inside the frame?
@@ -98,7 +101,8 @@ def body(folder: str, label: str, C, lens35: float, aspect: float, p: dict):
         k = np.array([np.median(k[max(0, i - 3):i + 4]) for i in range(len(k))])
     else:
         k = np.full(len(ts), p.get("scale", 1.0))
-    return ts, k, Vs, Ks
+    seen = np.array(seen)
+    return ts, k, Vs, Ks, np.clip(seen / max(np.percentile(seen, 75), 0.05), 0, 1)
 
 
 def meet(a, b) -> np.ndarray:
@@ -150,7 +154,7 @@ def main() -> int:
     for key, p in pl["cuts"].items():
         c = int(key)
         s = p.get("scale", 1.0)
-        C0 = shots[f"s{c}_cam"].copy()
+        C0 = campath.smooth(shots[f"s{c}_cam"])
         C0[:, :3, 3] *= s
         if "continues" in p:  # the same take goes on: first camera = the other cut's last one, level and turned only
             E = data[f"cam_{p['continues']}"][-1]
@@ -172,13 +176,22 @@ def main() -> int:
             got = body(f"{bodies}{c:02d}", label, C, info[c]["lens_35mm"], size[1] / size[0], p)
             if got is None:
                 continue
-            ts, k, Vs, Ks = got
+            ts, k, Vs, Ks, trust = got
             F = Vs[0][2]
             V = np.stack([T + s * d for s, (d, T, _) in zip(k, Vs)])
             K = np.stack([T + s * q for s, q, (_, T, _) in zip(k, Ks, Vs)])
             eye, low = C[ts, :3, 3], np.percentile(V[:, :, 2], 0.3, axis=1)
-            V, K, rep = steady(V, K, eye, ts, fps, p.get("slow", 1.0))
+            V, K, rep = steady(V, K, eye, ts, fps, p.get("slow", 1.0), trust)
             meta["cuts"][key].setdefault("steady", {})[pid] = rep
+
+            def inside(q, t, lens=info[c]["lens_35mm"] / 36, tall=size[1] / size[0]):  # where the body is in the picture
+                q = (q[:15] - C[t, :3, 3]) @ C[t, :3, :3]
+                if (q[:, 2] > -0.2).any():
+                    return "out"
+                u = np.abs(lens * q[:, :2] / -q[:, 2:]) / [0.5, 0.5 * tall]
+                return "out" if u.min(0).max() > 1.25 else "edge" if (u[:, 0] > 0.85).any() else "in"
+            V, K, ts = carry_on(V, K, ts, len(C), inside, trust)
+            eye = C[ts, :3, 3]
             if first is not None and p.get("touching"):  # two people holding each other: the second moves to the first
                 f = meet(first, (ts, np.ones(len(ts)), None, K - eye[:, None]))
                 off = (f - 1)[:, None] * ((K[:, 9] + K[:, 10]) / 2 - eye)
@@ -196,8 +209,12 @@ def main() -> int:
                 C, V, K, meta["cuts"][key]["planted_shift_m"] = planted(C, V, K, ts)
                 data[f"cam_{c}"] = C
             if len(V) > 4:  # shake of single samples; a local parabola, so fast hands keep their reach
-                V[2:-2], K[2:-2] = ((-3 * x[:-4] + 12 * x[1:-3] + 17 * x[2:-2] + 12 * x[3:-1] - 3 * x[4:]) / 35
-                                    for x in (V.copy(), K.copy()))
+                for x in (V, K):
+                    y = x.copy()
+                    x[2:-2] = (-3 * y[:-4] + 12 * y[1:-3] + 17 * y[2:-2] + 12 * y[3:-1] - 3 * y[4:]) / 35
+                    for i, w in enumerate(((31, 9, -3, -5, 3), (9, 13, 12, 6, -5))):  # the same parabola at the ends
+                        x[i] = np.tensordot(w, y[:5], 1) / 35
+                        x[-1 - i] = np.tensordot(w, y[::-1][:5], 1) / 35
             data[f"body_{pid}_t"], data[f"body_{pid}_f"] = np.array(ts), F
             data[f"body_{pid}_v"], data[f"kp_{pid}"] = V.astype(np.float32), K.astype(np.float32)
             meta["cuts"][key]["bodies"][pid] = name

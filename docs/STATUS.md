@@ -1,11 +1,12 @@
 # Status (2026-12-04): measured cameras and people, set written by the LLM
 
-- Current approach and results: `docs/PLAN_v1_1.md` 12.25-12.28. Scenes: `evaluation/recipes/matrix_A` (rooftop, all 8 cuts, 4 of them close-ups placed by assumption)
+- Current approach and results: `docs/PLAN_v1_1.md` 12.25-12.29. Scenes: `evaluation/recipes/matrix_A` (rooftop, all 8 cuts, 4 of them close-ups placed by assumption)
   and `matrix_B` (subway, all 11 parts) -> `runs/movie/stageA|stageB/scene.blend`; rebuild with `go.sh prep` there.
 - Film vs render: `runs/look/matrix_film_opus_ours.mp4`, `runs/look/subway_film_ours.mp4`.
 - Measured stage vs the same LLM alone, 3 shots (12.26): the set looks about equal; measuring wins on people's movement
   between the given frames (2 of 3 shots). Run it on any clip: `scripts/stage_measure.py`, `stage_place.py` (cuts, first draft).
 - Motion is corrected after measuring (12.28): jumps found, rebuilt from neighbours, one body size per cut; check with `scripts/stage_jumps.py`.
+- The finished scene is watched too (12.29): `scene/stage_tracks.py` then `scripts/stage_watch.py` list camera jolts, twitches, loose things and pops.
 - People now get hair, eyes, 3D sunglasses and shoes (12.27); no facial expression, extras are still plain.
 - Next: V2V camera test (prepared, paid GPU, waits for the user's OK). A multi-cut film scene not used for development is still missing.
 - Review by GPT asked for on 2026-12-03: `docs/REVIEW_GPT_2026-12-03.md`.

@@ -14,7 +14,7 @@ from pathlib import Path
 
 import bpy
 import numpy as np
-from mathutils import Matrix, Vector
+from mathutils import Matrix, Quaternion, Vector
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 d = np.load(argv[0])
@@ -159,7 +159,7 @@ class Help:
         a, n = slots[cut]
         K, ts = d[f"kp_{pid}"], d[f"body_{pid}_t"]
         ob.rotation_mode = "QUATERNION"
-        tips = []
+        tips, side_ = [], None
         for i, (k, t) in enumerate(zip(K, ts)):
             hand = k[mid] * .6 + k[wrist] * .4
             to = k[wrist] - k[elbow]
@@ -168,7 +168,10 @@ class Help:
             elif aim is not None:
                 to = np.asarray(aim) - hand
             y = Vector(to.tolist()).normalized()
-            x = y.cross(Vector((0, 0, 1))).normalized()
+            x = y.cross(Vector((0, 0, 1)))
+            if side_ is not None:  # pointing nearly straight up or down, "level" flips: keep the last roll there
+                x = x * x.length + (side_ - y * side_.dot(y)) * (1 - x.length) if x.dot(side_) > 0 else side_ - y * side_.dot(y)
+            x = side_ = x.normalized()
             R = Matrix((x, y, x.cross(y))).transposed()
             ob.location = Vector(hand.tolist()) + R @ Vector((0, .05, .04))
             ob.rotation_quaternion = R.to_quaternion()
@@ -209,6 +212,7 @@ class Help:
         lo = bpy.data.objects.new(name + "Light", li)
         lo.location = p + y * .1
         self.col.objects.link(lo)
+        ob["sudden"] = True
         for o in (ob, lo):
             self.during(o, cut, frame, frame + frames - 1)
 
@@ -219,7 +223,7 @@ class Help:
         q = y.to_track_quat("Z", "Y")
         rings = [[tuple(p0 + y * step * i + q @ Vector((r * np.cos(t), r * np.sin(t), 0))) for t in np.linspace(0, 2 * np.pi, 13)] for i in range(n)]
         ob = self.tube(name, rings, .004, self.glow("wake", rgb, .5, .3))
-        ob.visible_shadow = False
+        ob.visible_shadow, ob["sudden"] = False, True
         self.during(ob, cut, first, last)
 
 
@@ -241,16 +245,14 @@ def weights(ts, frames):
     return np.array(W)
 
 
-def seen(ts, n, wait=24):
-    """(frame, hidden): a person not seen for a second, or not yet, or no longer, is not standing there frozen."""
-    if len(ts) < 3:
-        return [(0, False)]
-    step = int(np.median(np.diff(ts)))
-    out = [(0, False)] if ts[0] <= 2 * step else [(0, True), (ts[0], False)]
-    for p, q in zip(ts[:-1], ts[1:]):
-        if q - p > wait:
-            out += [(p + step, True), (q, False)]
-    return out + ([] if n - ts[-1] <= 2 * step else [(ts[-1] + step, True)])
+def redraw(fc, frames, values):
+    """An animation curve with a value on every frame."""
+    fc.keyframe_points.clear()
+    fc.keyframe_points.add(len(frames))
+    fc.keyframe_points.foreach_set("co", np.stack([frames, values], 1).astype(np.float32).ravel())
+    for kp in fc.keyframe_points:
+        kp.interpolation = "LINEAR"
+    fc.update()
 
 
 def animated(name, V, F, ts, a, n, col, rgb=None, colour=None, rough=0.7):
@@ -298,14 +300,9 @@ def animated(name, V, F, ts, a, n, col, rgb=None, colour=None, rough=0.7):
             k.value = 0.0
             k.keyframe_insert("value", frame=a + ts[0])
             fc = me.shape_keys.animation_data.action.fcurves.find(f'key_blocks["{k.name}"].value')
-            fc.keyframe_points.clear()
-            fc.keyframe_points.add(len(on))
-            fc.keyframe_points.foreach_set("co", np.stack([a + frames[on], W[on, j]], 1).astype(np.float32).ravel())
-            for kp in fc.keyframe_points:
-                kp.interpolation = "LINEAR"
-            fc.update()
+            redraw(fc, a + frames[on], W[on, j])
     for attr in ("hide_render", "hide_viewport"):
-        for fr, v in [(0, True), *((a + f, v) for f, v in seen(ts, n)), (a + n, True)]:
+        for fr, v in ((0, True), (a, False), (a + n, True)):
             setattr(ob, attr, v)
             ob.keyframe_insert(attr, frame=fr)
     return ob
@@ -406,6 +403,62 @@ h.slots, h.sc, h.cams = slots, sc, cam_obs
 mod.build(h)
 
 
+def in_step():
+    """Everything a set script animates on the bodies' samples (clothes, hair, things held) moves on the same smooth
+    curve as the bodies; with straight lines in between, it would shake against them."""
+    for me in bpy.data.meshes:  # shape keys that take turns: 0, 1, 0 in straight lines
+        act = me.shape_keys and me.shape_keys.animation_data and me.shape_keys.animation_data.action
+        hats = []
+        for fc in act.fcurves if act else []:
+            co = np.array([kp.co[:] for kp in fc.keyframe_points])
+            if len(co) <= 3 and fc.data_path.endswith(".value") and abs(co[:, 1].max() - 1) < 1e-4:
+                hats.append((int(round(co[co[:, 1].argmax(), 0])), fc))
+        hats.sort(key=lambda q: q[0])
+        ts = [t for t, _ in hats]
+        if len(ts) < 4 or len(set(ts)) < len(ts) or len(hats) < len(act.fcurves):
+            continue
+        frames = np.arange(ts[0], ts[-1] + 1)
+        W = weights(ts, frames)
+        for k in me.shape_keys.key_blocks:
+            k.slider_min = -1.0
+        for j, (_, fc) in enumerate(hats):
+            on = np.flatnonzero(np.abs(W[:, j]) > 1e-6)
+            on = np.arange(max(0, on[0] - 1), min(len(frames), on[-1] + 2))
+            redraw(fc, frames[on], W[on, j])
+    for ob in sc.objects:  # things keyed as a whole
+        act = ob.type != "CAMERA" and ob.animation_data and ob.animation_data.action
+        fl, fq = ([act.fcurves.find(p, index=i) for i in range(n)] if act else [None]
+                  for p, n in (("location", 3), ("rotation_quaternion", 4)))
+        if None in fl:
+            continue
+        ts = np.array([kp.co[0] for kp in fl[0].keyframe_points]).round().astype(int)
+        turns = None not in fq and all(len(f.keyframe_points) == len(ts) for f in fq)
+        if len(ts) < 5 or any(len(f.keyframe_points) != len(ts) for f in fl) or np.median(np.diff(ts)) > 6 or np.diff(ts).min() < 1:
+            continue
+        frames = np.arange(ts[0], ts[-1] + 1)
+        W = weights(ts.tolist(), frames)
+        Y, m = (np.array([[kp.co[1] for kp in f.keyframe_points] for f in fl]).T), np.zeros(3)
+        if turns:
+            Q = np.array([[kp.co[1] for kp in f.keyframe_points] for f in fq]).T
+            for i in range(1, len(Q)):
+                Q[i] *= -1 if Q[i] @ Q[i - 1] < 0 else 1
+            if ob.type == "MESH" and len(ob.data.vertices):  # the thing's own middle follows the curve: turning about a
+                co = np.empty(3 * len(ob.data.vertices), np.float32)  # far away origin would swing it
+                ob.data.vertices.foreach_get("co", co)
+                m = co.reshape(-1, 3).mean(0) * np.array(ob.scale)
+            Y = Y + np.array([Quaternion(q) @ Vector(m) for q in Q])
+            P = np.pad(Q, ((2, 2), (0, 0)), mode="edge")  # directions from a few points shake more than the body
+            Q = W @ ((P[:-4] + 4 * P[1:-3] + 6 * P[2:-2] + 4 * P[3:-1] + P[4:]) / 16)
+            Q /= np.linalg.norm(Q, axis=1, keepdims=True)
+            for i, f in enumerate(fq):
+                redraw(f, frames, Q[:, i])
+        D = W @ Y
+        if turns:
+            D = D - np.array([Quaternion(q) @ Vector(m) for q in Q])
+        for i, f in enumerate(fl):
+            redraw(f, frames, D[:, i])
+
+
 def clear_camera(margin=0.15):
     """Take away a standing part of the set (column, post: over 1 m tall, under 2 m wide) while the camera is inside it."""
     bpy.context.view_layer.update()
@@ -429,6 +482,7 @@ def clear_camera(margin=0.15):
                 print("camera inside", ob.name, "cut", c, "frames", run[0], run[-1])
 
 
+in_step()
 clear_camera()
 sc.render.engine = "BLENDER_EEVEE_NEXT"
 sc.eevee.taa_render_samples = 24
