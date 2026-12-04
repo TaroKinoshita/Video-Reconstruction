@@ -17,6 +17,18 @@
 4. 同じコマンドをもう一度動かすと `scene.blend` と `compare.mp4`（左が映画、右が場面）ができる。
 5. **確認**：映画の角度だけでなく、横・後ろ・上からも見る。直して 4 に戻る。
 
+## プロの場面から取り入れた決まり
+
+Blender 公式のスプラッシュ画面の場面 5 つ（2.91、3.5、4.1、4.5、5.3）を `scripts/blend_report.py` で読んだ。特に 4.1（家の内部）と 3.5（ローポリの台所）。
+
+1. 置き場を役割で分ける：`h.section("Build" / "Furniture" / "Decorations" / "Lighting" / "Outside")`。1 つの物は 1 つの親にまとめる（`whole`）。
+2. 角は必ず少し丸める：最後に `h.soft_edges()`。
+3. 大きい物は単純に、小物を多く。棚・机・暖炉の上を空にしない。
+4. 映らない外側も単純な箱で閉じる。
+5. 強い灯り 1 つではなく、弱い暖色の灯りを多く。窓の内側にも弱い面の灯りを置く。
+
+新しい手本の .blend が手に入ったら、同じ道具で読んでここに足す。
+
 ## 人の服（`analysis/garment.py` の `outfit`）
 
 素の体の上に、top、trousers、shoes、jacket、coattail、lapels、tie、skirt、petticoat、sash、ボタンやリボンを別の物として着せる。スカートの広がりは映画の輪郭から測る（`skirt_fit.py`）。

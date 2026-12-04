@@ -25,6 +25,7 @@ def build(h):
     shade = h.glow("shade", (1, .62, .30), 2.2)
 
     # the shell
+    h.section("Build")
     h.box("floor_room", (-7.35, -6.35, -.1, 0.0, 6.15, 0), carpet)
     h.box("ceiling_room", (-7.35, -6.35, TALL, 0.05, 6.15, TALL + .12), M("ceiling", (.55, .51, .45), .9))
     X = -.25
@@ -47,6 +48,7 @@ def build(h):
     P.strips(h, "panel_back", (X, 5.35), (X, .05), [(3.35, 3.375, 1.0, 2.95, .02), (4.35, 4.375, 1.0, 2.95, .02), (3.35, 4.375, 2.93, 2.955, .02)], white)
 
     # the wall the film looks at
+    h.section("Furniture")
     sec = [h.boxes("secretary_chest", [(-1.02, 2.25, .06, -.30, 3.45, .78)], red, bevel=.012),
            h.boxes("secretary_feet", [(x, y, 0, x + .08, y + .12, .06) for x in (-1.0, -.4) for y in (2.27, 3.31)], redplain),
            h.boxes("secretary_hutch", [(-.72, 2.31, 1.08, -.29, 3.39, 2.28)], red, bevel=.012),
@@ -65,9 +67,17 @@ def build(h):
     V = [(-1.02, .81), (-.72, .81), (-.72, 1.06)]  # the sloping part between desk and doors
     sec += [h.mesh("secretary_slope", [(x, y, z) for y in (2.33, 3.37) for x, z in V], [(0, 1, 2), (5, 4, 3), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)], red)]
     P.whole(h, "secretary", (0, 0, 0), 0, sec)
+    h.section("Decorations")
     P.whole(h, "tea_things", (0, 0, 0), 0, [
         h.box("tray", (-1.28, 2.55, .836, -1.04, 2.95, .85), brass), P.lathe(h, "teapot", [(.03, 0), (.06, .04), (.055, .09), (.02, .12), (.012, .15)], china, 12, (-1.16, 2.8, .85))]
         + [P.lathe(h, f"cup{i}", [(.018, 0), (.035, .05)], china, 10, (-1.15 - .05 * (i % 2), 2.6 + .07 * i, .85)) for i in range(2)])
+    wax, silver = M("wax", (.7, .64, .5), .6), M("silver", (.6, .6, .6), .25, metal=.9)
+    spines = [M(f"book{i}", c, .7) for i, c in enumerate([(.16, .03, .02), (.04, .07, .05), (.05, .05, .10), (.22, .14, .06), (.30, .25, .18)])]
+    P.lathe(h, "silver_bowl", [(.03, 0), (.02, .015), (.07, .06), (.08, .075)], silver, 14, (-1.14, 3.12, .835))
+    P.books(h, "desk_books", (-.80, 2.42, .835), -90, .10, spines, .17, .12)
+    P.candlestick(h, "candle_desk", (-.98, 3.3, .835), silver, wax, .3)
+    h.box("letters", (-1.20, 3.22, .836, -1.04, 3.34, .85), M("paper", (.62, .58, .5), .9), yaw=12)
+    h.section("Furniture")
     P.chair(h, "chair", (-1.55, 3.35, 0), 52, dark, seat, tall=1.12)
 
     P.whole(h, "console", (0, 0, 0), 0, [
@@ -76,6 +86,8 @@ def build(h):
         h.tube("console_dolphin", [(-.45, 1.22, .72), (-.62, 1.22, .62), (-.60, 1.22, .48), (-.42, 1.22, .38), (-.44, 1.22, .26), (-.60, 1.22, .20)], .06, gilt),
         P.lathe(h, "dolphin_head", [(.03, -.10), (.11, -.04), (.12, .03), (.05, .10)], gilt, 10, (-.62, 1.22, .20)),
         h.box("console_plinth", (-.78, .98, 0, -.32, 1.46, .11), M("green_marble", (.02, .05, .03), .3), bevel=.01)])
+    h.section("Decorations")
+    P.lathe(h, "console_dish", [(.03, 0), (.06, .03), (.065, .035)], china, 14, (-.62, 1.60, .885))
     P.potted(h, "console_plant", (-.6, 1.22, .885), china, .12, .17, (.62, .82, .5), green, 150, .12, seed=4)
     P.picture(h, "picture_rider", (X, 1.36, 1.86), -90, .48, .70, M("frame_grey", (.36, .34, .34), .6), P.pattern(h, "rider", "flowers", [(.36, .42, .48), (.55, .5, .42), (.40, .15, .08), (.6, .58, .52)], 8),
               .05, M("paper", (.62, .58, .5), .9))
@@ -83,9 +95,11 @@ def build(h):
     P.curtain(h, "curtain_opening_right", (-.30, -3.15, .02), -105, .62, 2.85, chintz, 5)
 
     # the corner with the radio
+    h.section("Furniture")
     P.whole(h, "radio", (0, 0, 0), 0, [h.box("radio_body", (-1.36, 4.83, .05, -.62, 5.33, .92), dark, bevel=.01),
             h.boxes("radio_grille", [(-1.28 + .085 * i, 4.815, .12, -1.25 + .085 * i, 4.83, .5) for i in range(7)], M("grille", (.10, .05, .02), .5)),
             h.box("radio_dial", (-1.28, 4.818, .58, -.70, 4.83, .80), M("dial", (.25, .19, .09), .4)), h.box("radio_top", (-1.38, 4.81, .92, -.60, 5.34, .945), dark)])
+    h.section("Decorations")
     P.lathe(h, "vase", [(.05, 0), (.08, .08), (.04, .17), (.06, .22)], china, 12, (-.72, 5.08, .945))
     P.leaves(h, "flowers", (-.72, 5.08, 1.27), (.34, .34, .24), M("petals", (.65, .62, .42), .8), 90, .07, 2)
     P.picture(h, "picture_print", (-.82, 5.35, 1.69), 0, .74, .54, black, M("print", (.22, .21, .19), .9, noise=.5, scale=9), .05, M("paper", (.6, .55, .45), .9))
@@ -96,6 +110,7 @@ def build(h):
         P.glazed(h, f"window{i}", (x, 6.07, .7), 0, .9, 1.9, white, glass)
 
     # the garden room
+    h.section("Build")
     tiles = P.pattern(h, "tiles", "checker", [(.045, .035, .03), (.42, .37, .29)], 2.1, .25)
     h.box("floor_garden_room", (.0, -4.0, -.1, 2.6, 1.75, .10), tiles)
     h.box("step", (-.02, -3.4, 0, .0, .05, .105), M("step", (.02, .018, .016), .4))
@@ -109,14 +124,17 @@ def build(h):
         P.glazed(h, f"glass_door{i}", (2.5, y, .1), -90, .77, 2.0, white, glass, 4, 2, panel=.28)
         P.glazed(h, f"fanlight{i}", (2.5, y, 2.1), -90, .77, .5, white, glass, 1, 2)
         P.curtain(h, f"net{i}", (2.68, y + .12, .12), -90, .46, 2.45, yellow, 5, .03)
+    h.section("Decorations")
     P.potted(h, "big_plant", (1.72, 1.12, .10), terra, .21, .36, (.95, .95, 1.5), green, 190, .24, 7, 7)
 
     # never seen: terrace behind the doors, the rest of the room
+    h.section("Outside")
     h.box("terrace", (2.6, -4.5, -.1, 6.0, 2.5, .05), M("stone", (.26, .24, .2), .9, noise=.15))
     h.box("terrace_wall", (5.9, -4.5, .05, 6.05, 2.5, 1.0), M("stone", (.26, .24, .2)))
     P.leaves(h, "hedge", (6.6, -1, 1.1), (1.0, 7.5, 2.2), green, 500, .35, 9)
     P.table(h, "terrace_table", (4.1, -.4, .05), 0, .9, .9, .74, dark, dark)
     P.chair(h, "terrace_chair", (4.1, .5, .05), 0, dark, yellow, arms=False)
+    h.section("Furniture")
     marble = M("white_marble", (.55, .53, .5), .3)
     P.whole(h, "fireplace", (-7.2, 0, 0), 90, [h.boxes("mantel", [(-.95, -.3, 0, -.62, 0, 1.05), (.62, -.3, 0, .95, 0, 1.05), (-.95, -.3, .85, .95, 0, 1.05), (-1.05, -.38, 1.05, 1.05, 0, 1.12)], marble, bevel=.01),
             h.box("hearth", (-.62, -.05, 0, .62, -.01, .85), black), h.box("hearthstone", (-1.0, -.75, 0, 1.0, -.3, .03), marble)])
@@ -127,12 +145,37 @@ def build(h):
             P.lathe(h, "door_knob", [(.02, 0), (.03, .03), (.01, .05)], brass, 10, (.42, -.07, 1.0))])
     P.picture(h, "picture_back", (-5.3, -6.2, 1.75), 180, 1.0, .75, gilt, M("landscape", (.16, .18, .10), .8, noise=.5, scale=4))
 
+    armchair = M("armchair", (.16, .06, .05), .9)
+    P.sofa(h, "armchair1", (-5.4, 4.75, 0), 20, .95, armchair, dark)
+    P.sofa(h, "armchair2", (-5.0, -1.9, 0), 120, .95, armchair, dark)
+    P.bookcase(h, "bookcase", (-7.2, -2.6, 0), 90, 1.5, 2.2, dark, spines, seed=3)
+    P.bookcase(h, "bookcase2", (-7.2, -4.4, 0), 90, 1.5, 2.2, dark, spines, seed=8)
+    P.table(h, "side_table", (-6.75, 4.75, 0), 0, .5, .5, .6, dark, dark)
+    P.table(h, "hall_table", (-1.6, -5.95, 0), 180, 1.2, .4, .8, dark, dark)
+    h.section("Decorations")
+    P.candlestick(h, "candle1", (-7.0, -.75, 1.12), brass, wax)
+    P.candlestick(h, "candle2", (-7.0, .75, 1.12), brass, wax)
+    P.books(h, "table_books", (-5.45, 3.2, .45), 90, .22, spines, .2, .15, 5)
+    P.lathe(h, "hall_vase", [(.06, 0), (.11, .12), (.05, .26), (.07, .3)], china, 14, (-1.6, -5.97, .8))
+    P.leaves(h, "hall_flowers", (-1.6, -5.97, 1.22), (.4, .3, .28), M("petals", (.65, .62, .42), .8), 90, .08, 6)
+    h.box("hearth_rug", (-6.35, -1.1, 0, -5.2, 1.1, .015), P.pattern(h, "rug", "flowers", [(.16, .03, .03), (.30, .20, .10), (.05, .06, .10), (.36, .28, .18)], 6, .95))
+    h.section("Lighting")
+    P.standing_lamp(h, "table_lamp", (-6.75, 4.75, .6), .55, brass, shade, 12, r=.17)
+    P.standing_lamp(h, "floor_lamp", (-6.7, -5.5, 0), 1.7, brass, shade, 25, r=.24)
+    P.wall_light(h, "mantel_light1", (-7.19, 1.55, 1.95), 90, [(-.12, .14, .1), (.12, .14, .1)], brass, shade, 6)
+    P.wall_light(h, "mantel_light2", (-7.19, -1.4, 1.95), 90, [(-.12, .14, .1), (.12, .14, .1)], brass, shade, 6)
+
     # light: warm studio light from the film's side and above
     P.lamp(h, "key", (-5.2, -2.2, 3.1), 1.2, 170, (1, .88, .74), (.75, .55, -.55))
     P.lamp(h, "fill", (-3.2, 2.0, 3.2), 2.5, 110, (1, .9, .8))
     P.lamp(h, "fill_back", (-3.5, -3.5, 3.2), 2.5, 90, (1, .9, .8))
     P.lamp(h, "garden_light", (1.2, -1.0, 2.9), 1.5, 45, (1, .86, .66))
+    for i, y in enumerate((-2.6, 0.2)):  # daylight through the glass doors, a little on every door
+        P.lamp(h, f"door_light{i}", (2.35, y, 1.6), 1.6, 14, (1, .84, .6), (-1, 0, -.15))
+    P.lamp(h, "window_light", (-4.1, 5.9, 1.7), 1.5, 22, (.85, .92, 1), (0, -1, -.1))
+    P.lamp(h, "wall_wash", (-1.9, 2.2, 3.15), .8, 16, (1, .80, .58), (.7, 0, -.7))
     P.lamp(h, "day", (5.0, -1.0, 4.5), 3, 160, (1, .85, .6), (-.6, 0, -.8))
+    h.soft_edges()
     w = bpy.data.worlds.new("World")
     w.use_nodes = True
     w.node_tree.nodes["Background"].inputs[0].default_value = (.30, .33, .38, 1)

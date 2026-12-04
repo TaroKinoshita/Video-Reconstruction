@@ -98,6 +98,19 @@ class Help:
         c = collection(name, self.col)
         return c
 
+    def section(self, name):
+        """Everything built from here on goes into this folder of the set: Build, Furniture, Decorations, Lighting, Outside."""
+        top = bpy.data.collections["Set"]
+        self.col = top.children.get(name) or collection(name, top)
+
+    def soft_edges(self, most=0.012):
+        """Round every hard edge a little: plain shapes catch the light and stop looking like cardboard."""
+        for ob in bpy.data.collections["Set"].all_objects:
+            if ob.type != "MESH" or ob.get("hard") or len(ob.data.polygons) > 1500 or any(m.type == "BEVEL" for m in ob.modifiers):
+                continue
+            m = ob.modifiers.new("soft edges", "BEVEL")
+            m.width, m.segments, m.limit_method, m.angle_limit = min(most, 0.12 * max(min(ob.dimensions), 0.02)), 2, "ANGLE", 0.7
+
     def mat(self, name, rgb, rough=0.8, metal=0.0, noise=0.0, scale=3.0, alpha=1.0, spec=0.3):
         if name in self.mats:
             return self.mats[name]

@@ -78,7 +78,9 @@ def leaves(h, name, at, size, mat, count=120, leaf=0.16, seed=1):
         mid = [p[j] + o[j] * l * .5 for j in range(3)]
         V += [p, [mid[j] + s[j] * l * .3 for j in range(3)], [p[j] + o[j] * l for j in range(3)], [mid[j] - s[j] * l * .3 for j in range(3)], [mid[0], mid[1], mid[2] + .12 * l]]
         F += [(i, i + 1, i + 4), (i + 1, i + 2, i + 4), (i + 2, i + 3, i + 4), (i + 3, i, i + 4)]
-    return h.mesh(name, V, F, mat)
+    ob = h.mesh(name, V, F, mat)
+    ob["hard"] = True
+    return ob
 
 
 def potted(h, name, at, pot, pot_r, pot_h, size, leaf_mat, count=130, leaf=.16, stems=5, seed=1):
@@ -111,6 +113,7 @@ def curtain(h, name, at, yaw, width, height, mat, folds=7, deep=.07, thick=.012)
         F += [(b, a, a + 2 * n, b + 2 * n), (a + n - 1, b + n - 1, b + 3 * n - 1, a + 3 * n - 1)]
     F += [(n + i, n + i + 1, i + 1, i) for i in range(n - 1)] + [(4 * n + i, 4 * n + i + 1, 5 * n + i + 1, 5 * n + i) for i in range(n - 1)]
     ob = h.mesh(name, V, F, mat)
+    ob["hard"] = True
     for p in ob.data.polygons:
         p.use_smooth = True
     ob.location, ob.rotation_euler = at, (0, 0, math.radians(yaw))
@@ -166,6 +169,7 @@ def wall(h, name, p, q, tall, mat, holes=(), thick=.15, z0=0.0):
         x = b
     B.append((x, 0, z0, n, thick, tall))
     ob = h.boxes(name, [b for b in B if b[3] - b[0] > .001], mat)
+    ob["hard"] = True  # made of touching blocks: rounded, the joints would show
     ob.location, ob.rotation_euler = (*p, 0), (0, 0, math.atan2(q[1] - p[1], q[0] - p[0]))
     return ob
 
@@ -212,3 +216,40 @@ def lamp(h, name, at, size, power, colour=(1, .9, .78), aim=(0, 0, -1)):
     h.col.objects.link(o)
     o.parent = h.root
     return o
+
+
+def books(h, name, at, yaw, width, mats, tall=.22, deep=.15, seed=1):
+    """A row of books, one object per colour."""
+    r, x, rows = random.Random(seed), -width / 2, [[] for _ in mats]
+    while x < width / 2 - .03:
+        w, t = r.uniform(.018, .045), tall * r.uniform(.72, 1)
+        rows[r.randrange(len(mats))].append((x, -deep * r.uniform(.8, 1), 0, x + w - .002, 0, t))
+        x += w
+    return whole(h, name, at, yaw, [h.boxes(f"{name}_{i}", b, m, bevel=.002) for i, (b, m) in enumerate(zip(rows, mats)) if b])
+
+
+def bookcase(h, name, at, yaw, w, tall, wood, mats, shelves=5, deep=.3, seed=1):
+    a, t = w / 2, .03
+    gap = (tall - .1 - t) / shelves
+    e = whole(h, name, at, yaw, [h.boxes(name + "_case", [(-a, -deep, 0, -a + t, 0, tall), (a - t, -deep, 0, a, 0, tall), (-a + t, -.015, 0, a - t, 0, tall), (-a - .02, -deep - .02, tall - t, a + .02, 0, tall + .02)]
+                                        + [(-a + t, -deep + .01, .08 + gap * i, a - t, -.015, .08 + gap * i + t) for i in range(shelves)], wood, bevel=.004)])
+    for i in range(shelves):
+        books(h, f"{name}_books{i}", (0, -.04, .08 + gap * i + t), 0, w - .1 - .25 * ((i + seed) % 3 == 0), mats, min(.24, gap * .8), .18, seed + i).parent = e
+    return e
+
+
+def candlestick(h, name, at, metal, wax, tall=.28):
+    return whole(h, name, at, 0, [lathe(h, name + "_stick", [(.05, 0), (.045, .015), (.012, .04), (.018, tall * .4), (.01, tall * .55), (.022, tall * .62), (.018, tall * .65)], metal, 12),
+                                  lathe(h, name + "_candle", [(.011, tall * .65), (.010, tall)], wax, 8)])
+
+
+def standing_lamp(h, name, at, tall, metal, shade, power=25, colour=(1, .72, .42), r=.2):
+    """A floor lamp, or a table lamp when tall is small."""
+    parts = [lathe(h, name + "_foot", [(r * .7, 0), (r * .65, .02), (.014, .05), (.012, tall - .2)], metal, 14),
+             lathe(h, name + "_shade", [(r, tall - .3), (r * .62, tall)], shade, 18)]
+    li = bpy.data.lights.new(name + "_light", "POINT")
+    li.energy, li.color, li.shadow_soft_size = power, colour, .1
+    o = bpy.data.objects.new(li.name, li)
+    o.location = (0, 0, tall + .08)
+    h.col.objects.link(o)
+    return whole(h, name, at, 0, parts + [o])
