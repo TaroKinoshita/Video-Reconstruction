@@ -1,10 +1,11 @@
-"""A film clip in, a Blender scene out. One command, nothing to set for the clip.
+"""A film clip in, a Blender scene of separate, editable objects out.
 
   python scripts/stage_make.py VIDEO NAME [--set SET.py]
 
-Measures cuts, people, cameras and bodies (stage_measure.py), makes the set from the measured depth (stage_autoset.py; or takes
-a drawn one, --set), and puts the film's colours on everything (stage_skin.py). Steps that are done are skipped.
-Results: runs/auto/NAME/scene.blend (editable) and compare.mp4 (film | scene). Work files: %LOCALAPPDATA%/vrecon/work/NAME (ASCII).
+1. Measures cuts, people, cameras and bodies (stage_measure.py) and draws the floor plan (stage_plan.py). Steps that are done are skipped.
+2. Stops: whoever builds (an LLM) plans from the floor plan and the film, writes evaluation/recipes/NAME/set.py and the wardrobe in place.json.
+3. Run again: builds runs/auto/NAME/scene.blend and compare.mp4 (film | scene). Work files: %LOCALAPPDATA%/vrecon/work/NAME (ASCII).
+How to build: docs/AUTO_SCENE.md.
 """
 import argparse
 import json
@@ -18,7 +19,8 @@ import cv2
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
+from multishot_prep import sampled  # noqa: E402
 from vrecon.control.core import encode_mp4, read_video_rgb  # noqa: E402
 
 BLENDER = os.environ.get("VRECON_BLENDER", r"C:\Program Files\Blender Foundation\Blender 4.5\blender.exe")
@@ -52,16 +54,21 @@ def main() -> int:
     for k in range(n):
         step(f"sky {k}", d / f"{g}_shot{k:02d}.sem.npz",
              [LOCAL / "envs/sem/Scripts/python.exe", "gpu/observe/run_mask2former.py", d / f"{g}_shot{k:02d}.mp4", d / f"{g}_shot{k:02d}.sem.npz"])
+        t = len(read_video_rgb(d / f"{g}_shot{k:02d}.mp4"))
+        step(f"names of things {k}", d / f"{g}_shot{k:02d}.parts.npz",
+             [LOCAL / "envs/sem/Scripts/python.exe", "gpu/observe/run_mask2former.py", d / f"{g}_shot{k:02d}.mp4", d / f"{g}_shot{k:02d}.parts.npz",
+              "--every", "--frames", *sampled(t)])
     if not (o / "place.json").exists():
         (o / "place.json").write_text((d / "place0.json").read_text("utf-8"), encoding="utf-8")
     prep = [PY, "scripts/stage_prep.py", d / "shots.npz", o / "place.json", d / "body_", d / f"{g}_shot", o / "stage.npz"]
     step("people and cameras", o / "stage.npz", prep)
-    if not a.set and not any(k.startswith("auto_") for k in np.load(o / "stage.npz").files):
-        step("set", None, [PY, "scripts/stage_autoset.py", o / "stage.npz", d, g])
-    step("scene", o / "plain.blend", [BLENDER, "-b", "--factory-startup", "-P", ROOT / "src/vrecon/scene/stage_blend.py", "--", o / "stage.npz",
-                                      (a.set or ROOT / "src/vrecon/scene/auto_set.py").resolve(), o / "plain.blend"])
-    step("film colours", o / "scene.blend", [PY, "scripts/stage_skin.py", o / "stage.npz", o / "plain.blend", d / f"{g}_shot", o / "scene.blend",
-                                             "--movie", o / "movie"])
+    step("floor plan", o / "plan.json", [PY, "scripts/stage_plan.py", g])
+    recipe = a.set or ROOT / f"evaluation/recipes/{g}/set.py"
+    if not recipe.exists():
+        print(f"measured. Now plan and build: read {o / 'plan.png'}, {o / 'plan.json'} and the film, write {recipe} (see docs/AUTO_SCENE.md), run this again")
+        return 0
+    step("scene", None, [BLENDER, "-b", "--factory-startup", "-P", ROOT / "src/vrecon/scene/stage_blend.py", "--", o / "stage.npz",
+                         recipe.resolve(), o / "scene.blend", "--movie", o / "movie"])
     F, k, out = sorted((o / "movie").glob("f*.png")), 0, []
     cuts = json.loads(str(np.load(o / "stage.npz")["info"]))["cuts"]
     for c in sorted(cuts, key=int):

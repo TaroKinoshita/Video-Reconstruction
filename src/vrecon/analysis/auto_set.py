@@ -66,7 +66,7 @@ def mesh(d, use, uv, cam, f, size):
 
 def build(depth, uv, people, sky, cams, f, size, most=8, reach=14):
     """depth [n,h,w] along the camera, uv [h,w,2] film pixels, people/sky [n,h,w] bool, cams [n,4,4] of those frames.
-    Returns [(vertices, quads, map)]: the surfaces, and after each its strips of background."""
+    Returns [(vertices, quads, map)] (the surfaces, and after each its strips of background), and the frame of each."""
     n, h, w = depth.shape
     D, J, free = [], [], []
     for z, p, s in zip(depth, people, sky):
@@ -75,7 +75,7 @@ def build(depth, uv, people, sky, cams, f, size, most=8, reach=14):
         d = (1 / np.maximum(z, 0.05)).astype(np.float32)
         d = sharpen(fill(d, ~p & ~s))
         D.append(d), J.append(jumps(d)), free.append(~s)
-    seen, out = [], []
+    seen, out, of = [], [], []
 
     def covered(k):
         """Which pixels of frame k the surfaces of the frames taken already show."""
@@ -106,7 +106,7 @@ def build(depth, uv, people, sky, cams, f, size, most=8, reach=14):
         c4 = np.stack([d[:-1, :-1], d[1:, :-1], d[1:, 1:], d[:-1, 1:]])
         torn = cell(cut, False) & (c4.max(0) > 1.06 * c4.min(0))
         ok = cell(free[k]) & cell(todo)
-        out.append(mesh(d, ok & ~torn, uv, cams[k], f, size))
+        out.append(mesh(d, ok & ~torn, uv, cams[k], f, size)), of.append(k)
         far = cv2.erode(np.where(free[k], d, d.min()), np.ones((2 * reach + 1,) * 2, np.uint8))
         far = cv2.GaussianBlur(far, (0, 0), reach / 2)
         zone = cv2.dilate(torn.astype(np.uint8), np.ones((2 * reach + 1,) * 2, np.uint8)) > 0
@@ -120,7 +120,7 @@ def build(depth, uv, people, sky, cams, f, size, most=8, reach=14):
         rim[p + 1:-p - 1, p + 1:-p - 1] = False
         use = np.pad(ok & zone, p) | rim & np.pad(cell(free[k]), p, mode="edge")
         if use.any():
-            out.append(mesh(grid(back), use, big, cams[k], f, size))
+            out.append(mesh(grid(back), use, big, cams[k], f, size)), of.append(k)
         seen.append(k)
         cover = [covered(j) if j not in seen else cover[j] for j in range(n)]
     near = [cv2.dilate(np.where(a, d, 0).astype(np.float32), np.ones((5, 5), np.uint8)) for d, a in zip(D, free)]
@@ -142,4 +142,6 @@ def build(depth, uv, people, sky, cams, f, size, most=8, reach=14):
         at, q = np.unique(Q, return_inverse=True)
         return V[at], q.reshape(-1, 4), U[at]
 
-    return [o for o in (carve(*o) for o in out) if len(o[1])], seen
+    out = [carve(*o) for o in out]
+    keep = [i for i, o in enumerate(out) if len(o[1])]
+    return [out[i] for i in keep], [of[i] for i in keep]

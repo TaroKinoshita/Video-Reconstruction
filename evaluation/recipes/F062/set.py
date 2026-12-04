@@ -1,0 +1,141 @@
+"""F062, two people dancing in a drawing room. Axes from runs/auto/F062/plan.json: x = into the wall the film looks at, y = along it, to the film's left.
+
+Plan (S = seen large, built with care; B = seen small; U = never seen, built simply):
+  room x -7.2 .. -0.25, y -6.2 .. 6.0, 3.3 m high; the garden room behind the opening, x 0 .. 2.45, one step up
+  S red lacquer secretary, console table with plant, flowered curtain and pilaster, picture, chair, big plant, checkered floor, glass doors
+  B radio cabinet, flowers, framed print, wall light, second curtain
+  U the walls behind the camera with fireplace, sofa, door and window; ceiling; terrace behind the glass doors
+"""
+import bpy
+
+TALL = 3.3
+
+
+def build(h):
+    h.origin((1.4, 7.05), 38)
+    P, M = h.props, h.mat
+    cream, white, trim = M("wall", (.50, .43, .35), .9, noise=.06, scale=30), M("white_wood", (.56, .53, .47), .5), M("trim", (.50, .46, .40), .6)
+    carpet = M("carpet", (.018, .045, .05), .97, noise=.25, scale=60)
+    red = P.pattern(h, "red_lacquer", "flowers", [(.17, .012, .008), (.19, .014, .009), (.16, .011, .008), (.15, .010, .007), (.17, .012, .008), (.20, .016, .009), (.30, .14, .03)], 9, .3)
+    redplain, dark, seat = M("red_plain", (.15, .010, .007), .3), M("dark_wood", (.035, .014, .008), .35), M("red_seat", (.30, .012, .016), .7)
+    gilt, brass, black = M("gilt", (.30, .17, .05), .4, metal=.6), M("brass", (.5, .33, .12), .3, metal=.9), M("black_marble", (.012, .012, .013), .2)
+    green, terra = M("leaf", (.035, .13, .025), .5, noise=.4, scale=8), M("terracotta", (.36, .15, .07), .8)
+    china, glass = M("china", (.6, .62, .66), .2), M("glass", (.75, .85, .88), .05, alpha=.12)
+    chintz = P.pattern(h, "chintz", "flowers", [(.20, .27, .27), (.62, .50, .50), (.55, .48, .13), (.22, .012, .05), (.60, .22, .30), (.10, .20, .10), (.66, .62, .56)], 9.5, .85)
+    shade = h.glow("shade", (1, .62, .30), 2.2)
+
+    # the shell
+    h.box("floor_room", (-7.35, -6.35, -.1, 0.0, 6.15, 0), carpet)
+    h.box("ceiling_room", (-7.35, -6.35, TALL, 0.05, 6.15, TALL + .12), M("ceiling", (.55, .51, .45), .9))
+    X = -.25
+    P.wall(h, "wall_back", (X, 5.35), (X, .05), TALL, cream)
+    P.wall(h, "wall_corner", (-1.4, 5.35), (X + .15, 5.35), TALL, cream)
+    P.wall(h, "wall_return", (-1.4, 6.0), (-1.4, 5.35), TALL, cream)
+    P.wall(h, "wall_window", (-7.2, 6.0), (-1.25, 6.0), TALL, cream, [(2.2, 4.0, .7, 2.6)])
+    P.wall(h, "wall_fireplace", (-7.2, -6.2), (-7.2, 6.0), TALL, cream)
+    P.wall(h, "wall_door", (X, -6.2), (-7.2, -6.2), TALL, cream, [(2.6, 3.6, 0, 2.2)])
+    P.wall(h, "wall_back_right", (X, -3.4), (X, -6.2), TALL, cream)
+    h.box("opening_beam", (X, -3.4, 2.75, X + .15, .05, TALL), cream)
+    for n, p, q in (("back", (X, 5.35), (X, .5)), ("corner", (-1.4, 5.35), (X, 5.35)), ("return", (-1.4, 6.0), (-1.4, 5.35)), ("window", (-7.2, 6.0), (-1.4, 6.0)),
+                    ("fireplace", (-7.2, -6.2), (-7.2, 6.0)), ("door1", (X, -6.2), (-2.85, -6.2)), ("door2", (-3.85, -6.2), (-7.2, -6.2)), ("right", (X, -3.4), (X, -6.2))):
+        l = ((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2) ** .5
+        P.strips(h, f"dado_{n}", p, q, [(0, l, 0, .16, .03), (0, l, .16, .82, .012), (0, l, .82, .88, .045)], white)
+        P.strips(h, f"cornice_{n}", p, q, [(0, l, TALL - .09, TALL, .11), (0, l, TALL - .18, TALL - .09, .06)], white)
+    for y, n in ((.64, "left"), (-3.55, "right")):  # fluted pilasters beside the opening
+        h.boxes(f"pilaster_{n}", [(X - .07, y - .15, 0, X, y + .15, TALL - .18), (X - .11, y - .18, 0, X, y + .18, .22), (X - .11, y - .18, 2.75, X, y + .18, 2.9)]
+                + [(X - .095, y - .13 + i * .065, .28, X - .07, y - .095 + i * .065, 2.7) for i in range(4)], trim, bevel=.006)
+    P.strips(h, "panel_back", (X, 5.35), (X, .05), [(3.35, 3.375, 1.0, 2.95, .02), (4.35, 4.375, 1.0, 2.95, .02), (3.35, 4.375, 2.93, 2.955, .02)], white)
+
+    # the wall the film looks at
+    sec = [h.boxes("secretary_chest", [(-1.02, 2.25, .06, -.30, 3.45, .78)], red, bevel=.012),
+           h.boxes("secretary_feet", [(x, y, 0, x + .08, y + .12, .06) for x in (-1.0, -.4) for y in (2.27, 3.31)], redplain),
+           h.boxes("secretary_hutch", [(-.72, 2.31, 1.08, -.29, 3.39, 2.28)], red, bevel=.012),
+           h.boxes("secretary_doors", [(-.745, 2.35, 1.14, -.72, 2.83, 2.2), (-.745, 2.87, 1.14, -.72, 3.35, 2.2)], red, bevel=.01),
+           h.boxes("secretary_drawers", [(-1.04, 2.31, .12 + .21 * i, -1.02, 3.39, .30 + .21 * i) for i in range(3)], red, bevel=.008),
+           h.boxes("secretary_mouldings", [(-.78, 2.26, 2.26, -.27, 3.44, 2.33), (-.76, 2.28, 1.02, -.28, 3.42, 1.09), (-1.05, 2.22, .77, -.28, 3.48, .81)], redplain, bevel=.012),
+           h.box("secretary_desk", (-1.32, 2.30, .80, -.70, 3.40, .835), redplain, bevel=.006),
+           h.boxes("secretary_pulls", [(-1.06, y, .20 + .21 * i, -1.04, y + .07, .22 + .21 * i) for i in range(3) for y in (2.5, 3.13)] + [(-.765, y, 1.6, -.745, y + .02, 1.7) for y in (2.80, 2.88)], brass)]
+    V = [(-.72, 2.31 + 1.08 * i / 24, 0) for i in range(25)]  # curved pediment
+    top = [2.34 + .26 * max(0, 1 - abs(abs(i - 12) - 3) / 9) ** .6 for i in range(25)]
+    n = 25
+    V = [(x, p[1], z) for x in (-.74, -.62) for lv in (0, 1) for p, z in zip(V, [2.33] * n if lv == 0 else top)]
+    F = [(i + 1, i, n + i, n + i + 1) for i in range(n - 1)] + [(2 * n + i, 2 * n + i + 1, 3 * n + i + 1, 3 * n + i) for i in range(n - 1)] + [(n + i + 1, n + i, 3 * n + i, 3 * n + i + 1) for i in range(n - 1)]
+    sec += [h.mesh("secretary_pediment", V, F + [(0, 2 * n, 3 * n, n), (3 * n - 1, n - 1, 2 * n - 1, 4 * n - 1)], redplain)]
+    sec += [P.lathe(h, f"secretary_finial{i}", [(.03, 0), (.045, .05), (.02, .09), (.005, .14)], redplain, 10, (-.68, y, 2.33 + z)) for i, (y, z) in enumerate(((2.36, .03), (2.85, .22), (3.34, .03)))]
+    V = [(-1.02, .81), (-.72, .81), (-.72, 1.06)]  # the sloping part between desk and doors
+    sec += [h.mesh("secretary_slope", [(x, y, z) for y in (2.33, 3.37) for x, z in V], [(0, 1, 2), (5, 4, 3), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)], red)]
+    P.whole(h, "secretary", (0, 0, 0), 0, sec)
+    P.whole(h, "tea_things", (0, 0, 0), 0, [
+        h.box("tray", (-1.28, 2.55, .836, -1.04, 2.95, .85), brass), P.lathe(h, "teapot", [(.03, 0), (.06, .04), (.055, .09), (.02, .12), (.012, .15)], china, 12, (-1.16, 2.8, .85))]
+        + [P.lathe(h, f"cup{i}", [(.018, 0), (.035, .05)], china, 10, (-1.15 - .05 * (i % 2), 2.6 + .07 * i, .85)) for i in range(2)])
+    P.chair(h, "chair", (-1.55, 3.35, 0), 52, dark, seat, tall=1.12)
+
+    P.whole(h, "console", (0, 0, 0), 0, [
+        h.box("console_top", (-.86, .72, .84, -.27, 1.72, .885), black, bevel=.01),
+        h.boxes("console_apron", [(-.82, .76, .72, -.29, 1.68, .84)] + [(-.83, .8 + .12 * i, .66, -.78, .86 + .12 * i, .73) for i in range(7)], gilt, bevel=.015),
+        h.tube("console_dolphin", [(-.45, 1.22, .72), (-.62, 1.22, .62), (-.60, 1.22, .48), (-.42, 1.22, .38), (-.44, 1.22, .26), (-.60, 1.22, .20)], .06, gilt),
+        P.lathe(h, "dolphin_head", [(.03, -.10), (.11, -.04), (.12, .03), (.05, .10)], gilt, 10, (-.62, 1.22, .20)),
+        h.box("console_plinth", (-.78, .98, 0, -.32, 1.46, .11), M("green_marble", (.02, .05, .03), .3), bevel=.01)])
+    P.potted(h, "console_plant", (-.6, 1.22, .885), china, .12, .17, (.62, .82, .5), green, 150, .12, seed=4)
+    P.picture(h, "picture_rider", (X, 1.36, 1.86), -90, .48, .70, M("frame_grey", (.36, .34, .34), .6), P.pattern(h, "rider", "flowers", [(.36, .42, .48), (.55, .5, .42), (.40, .15, .08), (.6, .58, .52)], 8),
+              .05, M("paper", (.62, .58, .5), .9))
+    P.curtain(h, "curtain_opening", (-.30, .22, .02), -75, .62, 2.85, chintz, 5)
+    P.curtain(h, "curtain_opening_right", (-.30, -3.15, .02), -105, .62, 2.85, chintz, 5)
+
+    # the corner with the radio
+    P.whole(h, "radio", (0, 0, 0), 0, [h.box("radio_body", (-1.36, 4.83, .05, -.62, 5.33, .92), dark, bevel=.01),
+            h.boxes("radio_grille", [(-1.28 + .085 * i, 4.815, .12, -1.25 + .085 * i, 4.83, .5) for i in range(7)], M("grille", (.10, .05, .02), .5)),
+            h.box("radio_dial", (-1.28, 4.818, .58, -.70, 4.83, .80), M("dial", (.25, .19, .09), .4)), h.box("radio_top", (-1.38, 4.81, .92, -.60, 5.34, .945), dark)])
+    P.lathe(h, "vase", [(.05, 0), (.08, .08), (.04, .17), (.06, .22)], china, 12, (-.72, 5.08, .945))
+    P.leaves(h, "flowers", (-.72, 5.08, 1.27), (.34, .34, .24), M("petals", (.65, .62, .42), .8), 90, .07, 2)
+    P.picture(h, "picture_print", (-.82, 5.35, 1.69), 0, .74, .54, black, M("print", (.22, .21, .19), .9, noise=.5, scale=9), .05, M("paper", (.6, .55, .45), .9))
+    P.wall_light(h, "wall_light", (-.78, 5.34, 2.28), 0, [(-.30, .16, .06), (0, .24, .18), (.30, .16, .06)], M("crystal", (.55, .5, .42), .15, metal=.3), shade, 5)
+    P.curtain(h, "curtain_left1", (-1.78, 5.86, .05), 0, .6, 2.9, chintz, 5)
+    P.curtain(h, "curtain_left2", (-5.2, 5.86, .05), 0, .6, 2.9, chintz, 5)
+    for i, x in enumerate((-4.55, -3.65)):
+        P.glazed(h, f"window{i}", (x, 6.07, .7), 0, .9, 1.9, white, glass)
+
+    # the garden room
+    tiles = P.pattern(h, "tiles", "checker", [(.045, .035, .03), (.42, .37, .29)], 2.1, .25)
+    h.box("floor_garden_room", (.0, -4.0, -.1, 2.6, 1.75, .10), tiles)
+    h.box("step", (-.02, -3.4, 0, .0, .05, .105), M("step", (.02, .018, .016), .4))
+    h.box("ceiling_garden_room", (-.1, -4.0, 2.95, 2.7, 1.8, 3.05), M("ceiling2", (.30, .26, .20), .9))
+    P.wall(h, "garden_left", (-.1, 1.7), (2.6, 1.7), 2.95, trim, z0=0)
+    P.wall(h, "garden_right", (2.6, -3.9), (-.1, -3.9), 2.95, trim)
+    P.wall(h, "garden_glass_wall", (2.45, 1.7), (2.45, -3.9), 2.95, white, [(.5, 5.2, .1, 2.6)])
+    yellow = M("net_curtain", (.50, .36, .17), .9)
+    for i in range(6):
+        y = .81 - .783 * i
+        P.glazed(h, f"glass_door{i}", (2.5, y, .1), -90, .77, 2.0, white, glass, 4, 2, panel=.28)
+        P.glazed(h, f"fanlight{i}", (2.5, y, 2.1), -90, .77, .5, white, glass, 1, 2)
+        P.curtain(h, f"net{i}", (2.68, y + .12, .12), -90, .46, 2.45, yellow, 5, .03)
+    P.potted(h, "big_plant", (1.72, 1.12, .10), terra, .21, .36, (.95, .95, 1.5), green, 190, .24, 7, 7)
+
+    # never seen: terrace behind the doors, the rest of the room
+    h.box("terrace", (2.6, -4.5, -.1, 6.0, 2.5, .05), M("stone", (.26, .24, .2), .9, noise=.15))
+    h.box("terrace_wall", (5.9, -4.5, .05, 6.05, 2.5, 1.0), M("stone", (.26, .24, .2)))
+    P.leaves(h, "hedge", (6.6, -1, 1.1), (1.0, 7.5, 2.2), green, 500, .35, 9)
+    P.table(h, "terrace_table", (4.1, -.4, .05), 0, .9, .9, .74, dark, dark)
+    P.chair(h, "terrace_chair", (4.1, .5, .05), 0, dark, yellow, arms=False)
+    marble = M("white_marble", (.55, .53, .5), .3)
+    P.whole(h, "fireplace", (-7.2, 0, 0), 90, [h.boxes("mantel", [(-.95, -.3, 0, -.62, 0, 1.05), (.62, -.3, 0, .95, 0, 1.05), (-.95, -.3, .85, .95, 0, 1.05), (-1.05, -.38, 1.05, 1.05, 0, 1.12)], marble, bevel=.01),
+            h.box("hearth", (-.62, -.05, 0, .62, -.01, .85), black), h.box("hearthstone", (-1.0, -.75, 0, 1.0, -.3, .03), marble)])
+    P.picture(h, "mirror", (-7.2, 0, 1.95), 90, 1.2, 1.2, gilt, M("mirror", (.7, .7, .7), .05, metal=1), .08)
+    P.sofa(h, "sofa", (-6.6, 3.2, 0), 90, 2.0, M("sofa", (.30, .24, .14), .9), dark)
+    P.table(h, "coffee_table", (-5.5, 3.2, 0), 90, 1.1, .55, .45, dark, dark)
+    P.whole(h, "door", (-3.35, -6.24, 0), 180, [h.boxes("door_leaf", [(-.5, -.03, 0, .5, .03, 2.2)], white), h.boxes("door_panels", [(-.36, -.045, a, .36, -.03, b) for a, b in ((.2, .9), (1.05, 2.0))], trim, bevel=.01),
+            P.lathe(h, "door_knob", [(.02, 0), (.03, .03), (.01, .05)], brass, 10, (.42, -.07, 1.0))])
+    P.picture(h, "picture_back", (-5.3, -6.2, 1.75), 180, 1.0, .75, gilt, M("landscape", (.16, .18, .10), .8, noise=.5, scale=4))
+
+    # light: warm studio light from the film's side and above
+    P.lamp(h, "key", (-5.2, -2.2, 3.1), 1.2, 170, (1, .88, .74), (.75, .55, -.55))
+    P.lamp(h, "fill", (-3.2, 2.0, 3.2), 2.5, 110, (1, .9, .8))
+    P.lamp(h, "fill_back", (-3.5, -3.5, 3.2), 2.5, 90, (1, .9, .8))
+    P.lamp(h, "garden_light", (1.2, -1.0, 2.9), 1.5, 45, (1, .86, .66))
+    P.lamp(h, "day", (5.0, -1.0, 4.5), 3, 160, (1, .85, .6), (-.6, 0, -.8))
+    w = bpy.data.worlds.new("World")
+    w.use_nodes = True
+    w.node_tree.nodes["Background"].inputs[0].default_value = (.30, .33, .38, 1)
+    w.node_tree.nodes["Background"].inputs[1].default_value = .42
+    h.sc.world = w
+    h.sc.view_settings.look = "AgX - Medium High Contrast"

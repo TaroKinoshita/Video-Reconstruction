@@ -1,9 +1,8 @@
 # Status (2026-12-04): measured cameras and people, set written by the LLM
 
-**Now: a film clip in, a Blender scene out, one command, nothing set per clip: `scripts/stage_make.py VIDEO NAME`.**
-How it works and its limits: `docs/AUTO_SCENE.md`. Next steps in order: `docs/PLAN_v1_1.md` 12.32. The set is made from measured depth and painted
-with the film's own colours. Three unused clips went through with no hand fixes and look close to the film in stills; motion not checked.
-**Paused 2026-12-05, pick up at 12.32** (first: the new skirts come out black). No job is running.
+**Now: every scene is built from separate, editable objects in a closed place; people wear removable clothes; no film pictures pasted.**
+Procedure (measure, floor plan, the LLM plans and writes the set, build, check from all sides): `docs/AUTO_SCENE.md`. First scene made this way: F062,
+`runs/auto/F062/scene.blend`. Next: R224 and R089 the same way (`docs/PLAN_v1_1.md` 12.33). The depth-surface and painting method is abandoned.
 Generic mechanisms only, no per-scene fixes. RunPod stays off.
 
 - Current approach and results: `docs/PLAN_v1_1.md` 12.25-12.30. Scenes: `evaluation/recipes/matrix_A` (rooftop, all 8 cuts, 4 of them close-ups placed by assumption)

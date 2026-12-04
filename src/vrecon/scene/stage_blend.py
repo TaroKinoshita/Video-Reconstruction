@@ -34,7 +34,7 @@ spec = importlib.util.spec_from_file_location("set_fit", Path(__file__).parents[
 set_fit = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(set_fit)
 for c_, steps in fit["cuts"].items():  # a whole cut (camera and people) moves in the common world, slowly changing
-    own = re.compile(rf"(?:body|kp|hair|face|jacket|skirt)_({c_}(?:p\d+)?)(_v)?$")
+    own = re.compile(rf"(?:body|kp|hair|face|jacket|skirt|wear)_({c_}(?:p\d+)?)(?:_[a-z0-9]+)?(_v)?$")
     low = {k_[5:-2]: np.percentile(d[k_][:, :, 2], 0.3, axis=1) for k_ in d if re.match(rf"body_{c_}(p\d+)?_v$", k_)}
     for step in steps:
         n_ = len(d[f"cam_{c_}"])
@@ -358,6 +358,37 @@ def animated(name, V, F, ts, a, n, col, rgb=None, colour=None, rough=0.7, seen=N
     return ob
 
 
+def stripes(ob, up, rgb, every, share):
+    """Level stripes on a garment; up: height on it in metres, per vertex."""
+    at = ob.data.attributes.new("up", "FLOAT", "POINT")
+    at.data.foreach_set("value", np.asarray(up, np.float32))
+    nt = ob.data.materials[0].node_tree
+    b, a = nt.nodes["Principled BSDF"], nt.nodes.new("ShaderNodeAttribute")
+    a.attribute_name = "up"
+    m = [nt.nodes.new("ShaderNodeMath") for _ in range(3)]
+    for n, op, v in zip(m, ("MULTIPLY", "FRACT", "LESS_THAN"), (1 / every, 0, share)):
+        n.operation, n.inputs[1].default_value = op, v
+    mx = nt.nodes.new("ShaderNodeMix")
+    mx.data_type = "RGBA"
+    nt.links.new(a.outputs["Fac"], m[0].inputs[0])
+    nt.links.new(m[0].outputs[0], m[1].inputs[0])
+    nt.links.new(m[1].outputs[0], m[2].inputs[0])
+    nt.links.new(m[2].outputs[0], mx.inputs["Factor"])
+    mx.inputs[6].default_value, mx.inputs[7].default_value = b.inputs["Base Color"].default_value, (*rgb, 1)
+    nt.links.new(mx.outputs[2], b.inputs["Base Color"])
+
+
+def wear(name, pid, ts, a, n, col, seen, w):
+    """Everything this person wears, each thing an object of its own."""
+    for k in sorted(d):
+        m_ = re.match(rf"wear_{re.escape(pid)}_([a-z0-9]+)_v$", k)
+        if m_:
+            g = k[:-2]
+            o = animated(f"{name}_{m_[1]}", d[k], d[g + "_f"], ts, a, n, col, colour=d[g + "_rgb"].tolist(), rough=0.35 if m_[1] == "shoes" else 0.75, seen=seen)
+            if m_[1] == "top" and w.get("stripes"):
+                stripes(o, d[g + "_up"], *w["stripes"])
+
+
 def suit(ob, uvw, shirt, tie):
     """Shirt and tie on the body's material, drawn from garment.suit_coords."""
     me = ob.data
@@ -425,10 +456,11 @@ for c, (a, n) in slots.items():
         ts = d[f"body_{pid}_t"]
         seen = info["cuts"][str(c)].get("seen", {}).get(pid)
         bo = animated(f"{who}_{c}_body", d[f"body_{pid}_v"], d[f"body_{pid}_f"], ts, a, n, pc, rgb=d[f"body_{pid}_col"], seen=seen)
+        wear(f"{who}_{c}", pid, ts, a, n, pc, seen, w)
         if f"suit_{pid}" in d.files:
             suit(bo, d[f"suit_{pid}"], w["shirt"], w.get("tie", [0.01] * 3))
         if f"hair_{pid}_v" in d.files:
-            animated(f"{who}_{c}_hair", d[f"hair_{pid}_v"], d[f"hair_{pid}_f"], ts, a, n, pc, colour=w.get("hair", [0.015, 0.01, 0.008]), rough=0.45, seen=seen)
+            animated(f"{who}_{c}_hair", d[f"hair_{pid}_v"], d[f"hair_{pid}_f"], ts, a, n, pc, colour=w.get("hair", [0.015, 0.01, 0.008]), rough=0.7, seen=seen)
         if f"face_{pid}_v" in d.files:
             animated(f"{who}_{c}_face", d[f"face_{pid}_v"], d[f"face_{pid}_f"], ts, a, n, pc, rgb=d[f"face_{pid}_col"], rough=0.3, seen=seen)
         for g in ("jacket", "skirt"):
@@ -437,20 +469,36 @@ for c, (a, n) in slots.items():
                              colour=w.get("coat_colour", [0.01] * 3), rough=0.55, seen=seen)
                 m = o.modifiers.new("thick", "SOLIDIFY")
                 m.thickness = 0.008
+                V_ = d[f"{g}_{pid}_v"]
+                if g == "skirt" and w.get("skirt"):
+                    R_ = V_[0].reshape(-1, 48, 3)  # rings of skirt_fit
+                    up = -np.repeat(np.r_[0, np.cumsum(np.linalg.norm(np.diff(R_.mean(1), axis=0), axis=1))], 48)
+                    if w.get("stripes"):
+                        stripes(o, up, *w["stripes"])
+                    if w.get("petticoat"):
+                        Q_ = V_.reshape(len(V_), -1, 48, 3)
+                        mid = Q_.mean(2, keepdims=True)
+                        pv = (mid + 0.93 * (Q_ - mid)).reshape(V_.shape)
+                        animated(f"{who}_{c}_petticoat", pv.astype(np.float32), d[f"{g}_{pid}_f"], ts, a, n, pc, colour=w["petticoat"], seen=seen)
 
 for e in info.get("extras", []):
     k, (a, n) = f"extra{e['cut']}_{e['from']}", slots[e["cut"]]
     eo = animated(k, d[k + "_v"], d[k + "_f"], [0], a, n, people, rgb=d[k + "_col"])
+    src = str(e["from"])
+    wear(k, k, [0], a, n, people, None, info["people"][info["cuts"][src.split("p")[0]]["bodies"][src]])
     if k + "_suit" in d.files:
         src = str(e["from"])
         w = info["people"][info["cuts"][src.split("p")[0]]["bodies"][src]]
         suit(eo, d[k + "_suit"], w["shirt"], w.get("tie", [0.01] * 3))
 
+spec = importlib.util.spec_from_file_location("props", Path(__file__).with_name("props.py"))
+props = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(props)
 spec = importlib.util.spec_from_file_location("set_script", argv[1])
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 h = Help()
-h.slots, h.sc, h.cams = slots, sc, cam_obs
+h.slots, h.sc, h.cams, h.props = slots, sc, cam_obs, props
 mod.build(h)
 
 

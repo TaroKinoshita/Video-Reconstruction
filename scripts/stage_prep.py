@@ -125,6 +125,13 @@ def body(folder: str, label: str, C, lens35: float, aspect: float, p: dict):
         return None
     k = np.array(ks)
     ok = np.isfinite(k)
+    if ok.mean() < 0.5 and not p.get("airborne"):  # feet mostly below the picture: the estimated legs still reach the floor
+        low = np.array([np.percentile(d[:, 2], 0.5) for d, _, _ in Vs])
+        need = np.array([-T[2] for _, T, _ in Vs]) / np.minimum(low, -0.05)
+        near = np.array([np.linalg.norm(np.median(d, 0)[:2]) for d, _, _ in Vs])
+        if np.median(-low / near) > 0.12 and 0.5 < np.median(need) < 2:
+            k = np.clip(need, 0.9 * np.median(need), 1.1 * np.median(need))
+            ok[:] = True
     if ok.any():
         med = np.median(k[ok])
         k = np.interp(ts, np.array(ts)[ok], np.clip(k[ok], 0.8 * med, 1.25 * med))
@@ -264,7 +271,8 @@ def main() -> int:
                 w = pl["people"][name]
                 if "coat" not in w and "dress" not in w:
                     m = film.masks[np.array(ts)]
-                    got = skirt_fit.fit(K, C[ts], m == film.ids[label], (m > 0) & (m != film.ids[label]), info[c]["lens_35mm"] / 36 * film.W)
+                    got = skirt_fit.fit(K, C[ts], m == film.ids[label], (m > 0) & (m != film.ids[label]),
+                                        info[c]["lens_35mm"] / 36 * film.W, sure=w.get("skirt"))
                     if got:
                         data[f"skirt_{pid}_v"], data[f"skirt_{pid}_f"] = got
                         print(f"{name}: a skirt or long coat, {len(got[0][0]) // skirt_fit.AROUND} rows")
@@ -277,19 +285,37 @@ def main() -> int:
     V0, K0 = hold[best[0]][0][best[1]], hold[best[0]][1][best[1]]
     lab = garment.tidy(garment.part_labels(V0, K0), hold[best[0]][2])  # same topology in every cut
     for c, (V, K, F, w, ts) in hold.items():
-        data[f"body_{c}_col"] = garment.colours(V[0], K[0], lab, w)
-        data[f"body_{c}_v"] = garment.loosen(V, F, lab, shoes=not w.get("barefoot")).astype(np.float32)
-        V = data[f"body_{c}_v"].astype(np.float64)
-        if w.get("hair_style") != "none":
+        skin = w.get("skin", [0.55, 0.33, 0.24])
+        data[f"body_{c}_col"] = garment.colours(V[0], K[0], lab, {"skin": skin, "top": skin, "legs": skin, "shoes": skin, "hair": w.get("hair", [0.015, 0.01, 0.008]),
+                                                                  "bald": w.get("hair_style") in ("short", "curls")})
+        bare, V = V, garment.loosen(V, F, lab, shoes=not w.get("barefoot"), **w.get("loose", {}))
+        wear = garment.outfit(bare, V, F, lab, V0, K0, w, K)
+        V = wear.pop("")
+        for item, got in wear.items():
+            for k, x in zip(("v", "f", "rgb", "up"), got):
+                data[f"wear_{c}_{item}_{k}"] = x
+        if f"skirt_{c}_v" in data:
+            data[f"skirt_{c}_v"] = garment.cover(data[f"skirt_{c}_v"], V, lab)
+            if w.get("sash"):  # a band over the seam of skirt and bodice
+                S = data[f"skirt_{c}_v"].reshape(len(V), -1, 48, 3)
+                mid = S[:, :3].mean(2, keepdims=True)
+                R = mid + 1.025 * (S[:, :3] - mid)
+                band = np.concatenate([1.25 * R[:, :1] - 0.25 * R[:, 1:2], R[:, :1], 0.55 * R[:, :1] + 0.45 * R[:, 1:2]], 1)
+                data[f"wear_{c}_sash_v"], data[f"wear_{c}_sash_f"] = band.reshape(len(V), -1, 3).astype(np.float32), garment.tube_faces(3, 48)
+                data[f"wear_{c}_sash_rgb"] = np.array(w["sash"], np.float32)
+        if w.get("hair_style") in ("short", "curls"):
+            data[f"hair_{c}_v"], data[f"hair_{c}_f"] = garment.hair_cap(V, K, F, lab, w["hair_style"], V0, K0)
+        elif w.get("hair_style") != "none":
             data[f"hair_{c}_v"], data[f"hair_{c}_f"] = garment.hair(V, K, F, lab, w.get("hair_style", "down"), w.get("hair_length", 0.05))
         if w.get("face", True):
             data[f"face_{c}_v"], data[f"face_{c}_f"], data[f"face_{c}_col"] = garment.face(V, K, lab, w)
-        if w.get("shirt"):
-            data[f"suit_{c}"] = garment.suit_coords(hold[c][0][0], K[0], lab)
+        suit = garment.suit_coords(V0, K0, lab) if w.get("shirt") else None
         if not (w.get("coat") or w.get("jacket")):
             continue
-        data[f"jacket_{c}_v"], data[f"jacket_{c}_f"] = garment.jacket(V, F, lab, V0, K0, data.get(f"suit_{c}"))
+        data[f"jacket_{c}_v"], data[f"jacket_{c}_f"] = garment.jacket(V, F, lab, V0, K0, suit)
         if not w.get("coat"):
+            data[f"wear_{c}_coattail_v"], data[f"wear_{c}_coattail_f"] = garment.coat_tail(V, K, lab)
+            data[f"wear_{c}_coattail_rgb"] = np.array(w.get("coat_colour", [0.01] * 3), np.float32)
             continue
         G, GF = garment.skirt(V, K, w["coat"])
         data[f"skirt_{c}_v"], data[f"skirt_{c}_f"] = cloth(V, F, G, GF, ts, 56, pl["cuts"][c.split("p")[0]].get("slow", 1.0)), GF
@@ -311,8 +337,8 @@ def main() -> int:
         M[:3, :3], M[:3, 3] = np.stack([x, np.cross(z, x), z], 1), eye
         data[f"cam_{c}"] = np.repeat(M[None], e["frames"], 0)
         data[f"body_{c}_t"], data[f"body_{c}_v"], data[f"body_{c}_f"] = np.array([0]), V[None].astype(np.float32), hold[src][2]
-        if f"suit_{src}" in data:
-            data[f"suit_{c}"] = data[f"suit_{src}"]
+        for k in [k for k in data if k.startswith(f"wear_{src}_")]:
+            data[k.replace(f"wear_{src}_", f"wear_{c}_")] = data[k][e.get("sample", -1)][None] if k.endswith("_v") else data[k]
         for g in ("hair", "face"):
             if f"{g}_{src}_v" in data:
                 data[f"{g}_{c}_v"], data[f"{g}_{c}_f"] = data[f"{g}_{src}_v"][e.get("sample", -1)][None], data[f"{g}_{src}_f"]
@@ -324,14 +350,17 @@ def main() -> int:
     for e in pl.get("extras", []):  # a person another cut shows, standing in this cut on one pose, feet on the floor
         V, K, F, w, ts = hold[str(e["from"])]
         v = V[e.get("sample", -1)]
-        v = v - [0, 0, v[:, 2].min()]
+        down, a, m, to = [0, 0, v[:, 2].min()], 0.0, np.zeros(3), np.zeros(3)
         if "to" in e:  # somewhere else, turned
-            a, m = np.radians(e.get("turn_deg", 0)), np.median(v, 0) * [1, 1, 0]
-            v = (v - m) @ np.array([[np.cos(a), np.sin(a), 0], [-np.sin(a), np.cos(a), 0], [0, 0, 1]]) + [*e["to"], 0]
+            a, m, to = np.radians(e.get("turn_deg", 0)), np.median(v, 0) * [1, 1, 0], np.array([*e["to"], 0])
+        turn = np.array([[np.cos(a), np.sin(a), 0], [-np.sin(a), np.cos(a), 0], [0, 0, 1]])
+        v = (v - down - m) @ turn + to
         n = f"extra{e['cut']}_{e['from']}"
         data[n + "_v"], data[n + "_f"], data[n + "_col"] = v[None].astype(np.float32), F, data[f"body_{e['from']}_col"]
-        if f"suit_{e['from']}" in data:
-            data[n + "_suit"] = data[f"suit_{e['from']}"]
+        for k in [k for k in data if k.startswith(f"wear_{e['from']}_")]:
+            x = data[k]
+            data[k.replace(f"wear_{e['from']}_", f"wear_{n}_")] = \
+                ((x[e.get("sample", -1)] - down - m) @ turn + to)[None].astype(np.float32) if k.endswith("_v") else x
     meta["extras"] = pl.get("extras", [])
     data["info"] = np.array(json.dumps(meta))
     out.parent.mkdir(parents=True, exist_ok=True)

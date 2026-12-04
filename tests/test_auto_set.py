@@ -18,7 +18,7 @@ def test_surfaces_lie_on_what_was_measured():
     z, uv, cam, f = scene()
     no = np.zeros((1, *z.shape), bool)
     parts, used = auto_set.build(z[None], uv, no, no, cam[None], f, (640, 360))
-    assert used == [0] and len(parts) == 2  # the surface, and the background behind it
+    assert used == [0, 0] and len(parts) == 2  # the surface, and the background behind it
     V, Q, M = parts[0]
     assert Q.max() < len(V) == len(M) and M.min() >= 0 and M.max() <= 1
     d = -V[:, 2]
@@ -43,7 +43,7 @@ def test_a_second_frame_adds_only_what_is_new():
     a, b = scene(), scene(0.05)
     no = np.zeros((2, *a[0].shape), bool)
     _, used = auto_set.build(np.stack([a[0], b[0]]), a[1], no, no, np.stack([a[2], b[2]]), a[3], (640, 360))
-    assert len(used) == 1
+    assert len(set(used)) == 1
 
 
 def test_what_the_film_looks_through_is_removed():

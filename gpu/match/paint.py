@@ -201,7 +201,7 @@ for k, name in enumerate(d["names"]):
             im_[j, :, yy, xx], se_[j, yy, xx] = c.T.half(), top > 0
     share = float(seen.sum()) / max(len(X), 1)
     map_ = torch.tensor(idx >= 0, device=G)
-    if live and share > 0.1:  # what the film never shows of a person is like the nearest part it does show
+    if live and share > 0.1 or "whole" in d.files and d["whole"][k] and share > 0.01:  # what the film never shows of a person is like the nearest part it does show
         rest, at = torch.tensor(X, dtype=torch.float32, device=G), torch.tensor(np.c_[y, x], device=G)
         got = seen[at[:, 0], at[:, 1]]
         src = torch.nonzero(got)[:, 0]

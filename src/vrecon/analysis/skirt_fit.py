@@ -29,7 +29,7 @@ def frame(K):
     """Waist, direction down the legs, the person's front, length to the ankles."""
     hips, feet = (K[9] + K[10]) / 2, (K[13] + K[14]) / 2
     up = K[69] - hips
-    waist = hips + 0.13 * up / np.linalg.norm(up)
+    waist = hips + 0.2 * up / np.linalg.norm(up)
     down = feet - waist
     n = np.linalg.norm(down)
     down = down / n
@@ -39,9 +39,12 @@ def frame(K):
     return waist, down, np.cross(down, side), n
 
 
-def fit(K, cams, masks, other, f):
+def fit(K, cams, masks, other, f, sure=None):
     """K [T,70,3], cams [T,4,4], masks [T,H,W] bool (this person), other (somebody else), f in pixels.
-    Returns (vertices [T,N,3], faces), or None when the person wears nothing wide below the waist."""
+    Returns (vertices [T,N,3], faces), or None when the person wears nothing wide below the waist.
+    sure: somebody looked, the person wears a skirt (True) or none (False)."""
+    if sure is False:
+        return None
     T, (H, W) = len(K), masks.shape[1:]
     ext, leg, full = np.full((T, ROWS, 2), np.nan), np.zeros((T, ROWS, 2)), np.full((T, ROWS), np.nan)
     base = []
@@ -95,9 +98,9 @@ def fit(K, cams, masks, other, f):
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         wide_, solid, n_ = np.nanmedian(more, 0), np.nanmedian(full, 0), known.sum(0)
-    yes = (wide_ > 0.16) & (solid > 0.85) & (n_ >= 3)
+    yes = (wide_ > (0.05 if sure else 0.12)) & (solid > 0.85) & (n_ >= 3)
     lo, hi = int(0.28 * ROWS), int(0.5 * ROWS)
-    if yes[lo:hi].mean() < 0.7:  # thighs
+    if yes[lo:hi].mean() < 0.7 and not sure:  # thighs
         return None
     hem = lo
     while hem + 1 < ROWS and (yes[hem + 1] or hem + 2 < ROWS and yes[hem + 2]):
@@ -110,11 +113,13 @@ def fit(K, cams, masks, other, f):
     ext = np.where(np.isfinite(ext).any(0), ext, usual)  # a height never seen well
     top = np.linspace(0, 1, 4)[:, None] if hem >= 4 else None
     if top is not None:  # arms hang beside the waist: it is as narrow as a waist there
-        ext[:, :4] = np.minimum(ext[:, :4], 0.17 + 0.12 * top)
+        ext[:, :4] = np.minimum(ext[:, :4], 0.155 + 0.1 * top)
     ext = np.clip(soft(ext, 1.0), 0.1, WIDEST)
     ext = np.maximum(ext, leg[:, :hem + 1] * np.linspace(0.6, 1, hem + 1)[None, :, None])
     ext = soft(ext.transpose(1, 0, 2), 1.0).transpose(1, 0, 2)
+    ext = np.maximum.accumulate(ext, axis=1)  # cloth falls outwards or straight, never in again
     ang = np.linspace(0, 2 * np.pi, AROUND, endpoint=False)
+    fold = 1 + 0.05 * np.sin(12 * ang) * np.linspace(0, 1, hem + 1)[:, None]
     out = []
     for t, (waist, down, front, wide, deep) in enumerate(base):
         side = np.cross(front, down)
@@ -125,9 +130,9 @@ def fit(K, cams, masks, other, f):
         ring = waist + down * (span * np.arange(hem + 1) / (ROWS - 1))[:, None]
         knee = np.array([abs((K[t][k] - waist) @ deep) for k in (11, 12)]).max() + LEG  # a lifted knee stays inside
         deepest = np.maximum(deepest, np.where(np.arange(hem + 1) > 2, np.minimum(knee, 0.6), 0))
-        P = ring[:, None] + (mid[:, None] + half[:, None] * u)[..., None] * wide + (deepest[:, None] * v)[..., None] * deep
+        P = ring[:, None] + (mid[:, None] + half[:, None] * fold * u)[..., None] * wide + (deepest[:, None] * fold * v)[..., None] * deep
         out.append(P.reshape(-1, 3))
     a = (np.arange(hem)[:, None] * AROUND + np.arange(AROUND)).ravel()
     b = (np.arange(hem)[:, None] * AROUND + (np.arange(AROUND) + 1) % AROUND).ravel()
-    F = np.concatenate([np.stack([a, b, b + AROUND], 1), np.stack([a, b + AROUND, a + AROUND], 1)])
+    F = np.concatenate([np.stack([a, b + AROUND, b], 1), np.stack([a, a + AROUND, b + AROUND], 1)])
     return np.stack(out).astype(np.float32), F.astype(np.int32)

@@ -32,6 +32,8 @@ def main() -> int:
     ap.add_argument("video")
     ap.add_argument("out")
     ap.add_argument("--model", default="facebook/mask2former-swin-large-ade-semantic")
+    ap.add_argument("--every", action="store_true", help="all 150 classes under their own names instead of the groups")
+    ap.add_argument("--frames", type=int, nargs="*", help="only these")
     a = ap.parse_args()
     from transformers import AutoImageProcessor, Mask2FormerForUniversalSegmentation
 
@@ -45,6 +47,8 @@ def main() -> int:
         for g, keys in GROUPS.items():
             if n in keys or any(p in keys for p in parts):
                 lut[i] = order.index(g) + 1
+    if a.every:
+        lut, order = np.arange(1, len(names) + 2, dtype=np.uint16), [names[i] for i in range(len(names))]
     cap = cv2.VideoCapture(a.video)
     frames = []
     while True:
@@ -52,6 +56,7 @@ def main() -> int:
         if not ok:
             break
         frames.append(f[:, :, ::-1])
+    frames = [frames[i] for i in a.frames] if a.frames else frames
     T, H, W = len(frames), *frames[0].shape[:2]
     masks = np.zeros((T, H, W), np.uint16)
     t0 = time.time()
@@ -63,7 +68,7 @@ def main() -> int:
         seg = proc.post_process_semantic_segmentation(out, target_sizes=[(H, W)])[0].cpu().numpy()
         masks[t] = lut[seg]
     id_map = {str(k + 1): g for k, g in enumerate(order)}
-    meta = {"tool": "mask2former", "model": a.model, "groups": GROUPS, "seconds": round(time.time() - t0, 1)}
+    meta = {"tool": "mask2former", "model": a.model, "groups": {} if a.every else GROUPS, "seconds": round(time.time() - t0, 1)}
     np.savez_compressed(a.out, masks=masks, id_map=json.dumps(id_map), meta=json.dumps(meta))
     print(json.dumps({**meta, "share": {g: round(float((masks == k + 1).mean()), 3) for k, g in enumerate(order)}}))
     return 0

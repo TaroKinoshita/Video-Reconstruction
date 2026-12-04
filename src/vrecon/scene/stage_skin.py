@@ -153,7 +153,8 @@ if mode == "dump":
         a, k = [m for m in marks if m[0] <= f][-1]
         where.append((int(k.replace("cut", "")), f - a))
     np.savez(work / "dump.npz", z=np.array(Z), zp=np.array(ZP), cam=np.array(C), f=np.array(lens), where=np.array(where), names=np.array(names),
-             solid=np.array([bool(sc.objects[k].get("own_map")) for k in names]), **out)
+             solid=np.array([bool(sc.objects[k].get("own_map") or sc.objects[k].get("whole")) for k in names]),
+             whole=np.array([bool(sc.objects[k].get("whole")) for k in names]), **out)
     print("dumped", len(names), "parts,", len(Z), "depths")
 
 if mode == "wear":

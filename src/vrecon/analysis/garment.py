@@ -97,7 +97,7 @@ def colours(V, K, lab, w):
     up = unit(up - (up @ fwd) * fwd)
     r = V - ears
     head = lab == "head"
-    hair = head & ((r @ up > 0.085) | ((r @ up > 0.055) & (r @ fwd < 0.085)) | ((r @ fwd < 0.012) & (r @ up > -0.045)))
+    hair = (not w.get("bald")) & head & ((r @ up > 0.085) | ((r @ up > 0.055) & (r @ fwd < 0.085)) | ((r @ fwd < 0.012) & (r @ up > -0.045)))
     c[hair] = w.get("hair", [0.015, 0.01, 0.008])
     eyes, gap = (K[1] + K[2]) / 2, np.linalg.norm(K[1] - K[2])
     e, side = V - eyes, unit(K[1] - K[2])
@@ -293,7 +293,7 @@ def clip_mesh(F, s):
     return np.array(I), np.array(J), np.array(W), np.array(out, int)
 
 
-def jacket(Vs, F, lab, V0, K0, suit=None, off=0.025):
+def jacket(Vs, F, lab, V0, K0, suit=None, off=0.013):
     """Torso, arms and hips as a second layer, pushed out along the normals, with clean hems. V0, K0: the pose the labels
     come from. suit: suit_coords of the body, to leave the shirt's V open at the front. Returns (verts per frame, faces)."""
     def along(a, b):
@@ -311,11 +311,214 @@ def jacket(Vs, F, lab, V0, K0, suit=None, off=0.025):
         s[on] = np.clip(0.8 - (V0 - K0[69]) @ (pel - K0[69]) / ((pel - K0[69]) @ (pel - K0[69])), -0.2, 0.2)[on]
     if suit is not None:
         x, h = suit[:, 0], suit[:, 1]
-        s = np.minimum(s, np.where(suit[:, 2] > 0.5, np.clip(x - 0.15 * (h - 0.32) - 0.01, -0.2, 0.2), 0.2))
+        s = np.minimum(s, np.where(suit[:, 2] > 0.5, np.clip(x - 0.13 * (h - 0.38) - 0.006, -0.2, 0.2), 0.2))
     i, j, w, f = clip_mesh(F, s)
     w = w[:, None]
     X = [V + off * vertex_normals(V, F) for V in Vs]
     return np.stack([(1 - w) * x[i] + w * x[j] for x in X]).astype(np.float32), f
+
+
+def envelope(V, at, down, front, rows, around, reach=0.6, keep=None, band=0.03):
+    """How far the body reaches from an axis, [rows, around]: no hollow between the legs (cloth hangs over them)."""
+    side = np.cross(front, down)
+    q = V if keep is None else V[keep]
+    q = q - at
+    h, x, y = q @ down, q @ front, q @ side
+    ang = np.linspace(0, 2 * np.pi, around, endpoint=False)
+    D = np.cos(ang)[:, None] * x + np.sin(ang)[:, None] * y  # support function: the tight convex outline
+    out = np.zeros((len(rows), around))
+    for r, z in enumerate(rows):
+        on = np.abs(h - z) < band
+        if on.sum() > 8:
+            s = np.minimum(D[:, on].max(1), reach)
+            c = np.cos(ang[:, None] - ang[None])
+            out[r] = np.where(c > 0.2, s[None] / np.maximum(c, 0.2), 9).min(1)  # back from the support function to the outline
+    return out
+
+
+def tube(at, down, front, rows, R):
+    side, ang = np.cross(front, down), np.linspace(0, 2 * np.pi, R.shape[1], endpoint=False)
+    return (at + np.asarray(rows)[:, None, None] * down + R[..., None] * (np.cos(ang)[:, None] * front + np.sin(ang)[:, None] * side)).reshape(-1, 3)
+
+
+def tube_faces(rows, around):
+    a = (np.arange(rows - 1)[:, None] * around + np.arange(around)).ravel()
+    b = (np.arange(rows - 1)[:, None] * around + (np.arange(around) + 1) % around).ravel()
+    return np.concatenate([np.stack([a, b + around, b], 1), np.stack([a, a + around, b + around], 1)])
+
+
+def trunk_axes(K):
+    """Pelvis, down the body, the person's front."""
+    pel = pt(K, "pelvis")
+    down, side = unit(pel - K[69]), K[9] - K[10]
+    return pel, down, np.cross(down, unit(side - (side @ down) * down))
+
+
+def coat_tail(Vs, Ks, lab, off=0.014, start=-0.15, length=0.13, around=40):
+    """The part of a suit jacket that hangs below the waist, over both legs. Returns (verts per frame, faces)."""
+    rows, keep = np.linspace(start, length, 8), np.isin(lab, ["torso", "hips", "lthigh", "rthigh"])
+    out = []
+    for V, K in zip(Vs, Ks):
+        at, down, front = trunk_axes(K)
+        R = envelope(V, at, down, front, rows, around, 0.45, keep)
+        for r in range(1, len(rows)):
+            R[r] = np.maximum(R[r], R[r - 1] - 0.004)
+        out.append(R)
+    R = np.stack(out)
+    P = np.pad(R, ((2, 2), (0, 0), (0, 0)), mode="edge")
+    R = (P[:-4] + 2 * P[1:-3] + 3 * P[2:-2] + 2 * P[3:-1] + P[4:]) / 9
+    return np.stack([tube(*trunk_axes(K), rows, r + (off * np.minimum(0.1 + np.arange(8) / 4, 1.1))[:, None]) for K, r in zip(Ks, R)]).astype(np.float32), tube_faces(8, around)
+
+
+def cover(S, Vs, lab, around=48, off=0.015):
+    """Push a skirt (rings of `around` points) out of the body where it cuts into it."""
+    out, keep = S.copy(), np.isin(lab, ["torso", "hips", "lthigh", "rthigh", "lshin", "rshin"])
+    for t, V in enumerate(Vs):
+        R = S[t].reshape(-1, around, 3)
+        mid, B = R.mean(1), V[keep][::2]
+        for r in range(len(R)):
+            down = unit(mid[min(r + 1, len(R) - 1)] - mid[max(r - 1, 0)])
+            front = unit(R[r, 0] - mid[r] - ((R[r, 0] - mid[r]) @ down) * down)
+            E = envelope(B, mid[r], down, front, [0.0], around, 0.7)[0] + off
+            d = R[r] - mid[r]
+            n = np.linalg.norm(d, axis=1)
+            tight = (0.0, 0.0, 0.4, 0.7, 0.9)[r] if r < 5 else 1.0  # closed at the waist
+            out[t].reshape(-1, around, 3)[r] = mid[r] + d * ((tight * np.maximum(n, E) + (1 - tight) * E) / np.maximum(n, 1e-6))[:, None]
+    return out
+
+
+def hair_cap(Vs, Ks, F, lab, style, V0, K0):
+    """Hair as one closed-looking shell over the skull; style "short" (combed back) or "curls" (full, to the neck)."""
+    ears, A = head_frame(K0)
+    r = (V0 - ears) @ A.T
+    x, y, z = r.T
+    head = np.linalg.norm(r - [0, 0, 0.02], axis=1) < 0.19
+    full = style == "curls"
+    f = np.clip((y - 0.0) / 0.07, 0, 1)  # 0 over the ears, 1 at the forehead
+    line = (1 - f) * (0.035 if not full else -0.03) + f * (0.112 if not full else 0.095)
+    line = np.where(y < -0.02, -0.055 if not full else -0.10, line)
+    s = np.where(head, np.clip(z - line, -0.2, 0.2), -0.2)
+    i, j, w, faces = clip_mesh(F, s)
+    w = w[:, None]
+    q = (1 - w) * r[i] + w * r[j]
+    edge = np.clip(((1 - w[:, 0]) * s[i] + w[:, 0] * s[j]) / 0.035, 0, 1) ** 0.5
+    if full:
+        bump = np.sin(q[:, 0] * 130) * np.sin(q[:, 1] * 120 + 1) * np.sin(q[:, 2] * 125 + 2)
+        thick = 0.005 + edge * (0.016 + 0.010 * bump + 0.014 * np.clip(-q[:, 2] / 0.06 + 0.8, 0, 1))
+    else:
+        bump = np.sin(q[:, 0] * 260 + 8 * q[:, 1])
+        thick = 0.003 + edge * (0.008 + 0.014 * np.clip(q[:, 2] / 0.1, 0, 1) * np.clip(0.5 + q[:, 1] / 0.1, 0, 1) + 0.0016 * bump)
+    X = q + thick[:, None] * unit(q - [0, 0, 0.02])
+    n = int(np.argmin([np.linalg.norm(K - K0) for K in Ks]))
+    rest = Vs[n]
+    e1, B = head_frame(Ks[n])
+    return ride(X @ B + e1, rest, Vs, lab == "head"), faces
+
+
+def pinned(Vs, Ns, dist, K0, Ks, e):
+    """A small thing worn at one spot (where dist is least): "kind" disc (button, brooch), square (pocket square) or bow."""
+    ids = np.argsort(dist)[:14]
+    a, b = e["size"]
+    kind = e.get("kind", "disc")
+    if kind == "bow":
+        flat = [[(0, .25), (1, 1), (1.1, 0), (1, -1), (0, -.25)], [(0, -.25), (-1, -1), (-1.1, 0), (-1, 1), (0, .25)], [(.05, 0), (.55, -2.6), (.25, -2.8), (-.1, 0)],
+                [(.1, 0), (-.25, -2.9), (-.55, -2.7), (-.05, 0)], [(.22, .4), (.22, -.4), (-.22, -.4), (-.22, .4)]]
+    elif kind == "square":
+        flat = [[(-1, -1), (-.8, .5), (-.2, 1), (.1, .4), (.6, .9), (1, -.8)]]
+    else:
+        flat = [[(np.cos(t), np.sin(t)) for t in np.linspace(0, 2 * np.pi, 12, endpoint=False)]]
+    P, F = [], []
+    for n, poly in enumerate(flat):
+        k, m = len(P), len(poly)
+        P += [(a * u, b * v, z + 0.002 * n) for z in (0.0, 0.005) for u, v in poly]
+        F += [f for i in range(1, m - 1) for f in ((k, k + i + 1, k + i), (k + m, k + m + i, k + m + i + 1))]
+        F += [f for i in range(m) for f in ((k + i, k + (i + 1) % m, k + m + (i + 1) % m), (k + i, k + m + (i + 1) % m, k + m + i))]
+    P, out = np.array(P), []
+    for V, N, K in zip(Vs, Ns, Ks):
+        n = unit(N[ids].mean(0))
+        up = K[69] - pt(K, "pelvis")
+        up = unit(up - (up @ n) * n)
+        out.append(V[ids].mean(0) + (e.get("off", 0.008)) * n + P @ np.stack([np.cross(up, n), up, n]))
+    return np.stack(out).astype(np.float32), np.array(F), np.array(e["rgb"], np.float32), np.zeros(len(P), np.float32)
+
+
+def outfit(bare, Vs, F, lab, V0, K0, w, Ks):
+    """Every garment and accessory as its own mesh over the bare body, so that each can be taken off or changed.
+    bare, Vs: the body and its loosened shape [T,N,3]; V0, K0: the pose the labels come from; w: the wardrobe:
+      top, sleeve (0 none .. 1 elbow .. 2 wrist), neck (how far down it is open, 0 .. 1) and neck_width (m), legs (null: bare), leg (0 .. 1 knee .. 2 ankle), shoes, belt, tie,
+      extras [{"name", "kind", "at": [m to the person's left, height 0 pelvis .. 1 neck], "size": [m, m], "rgb"}]: things worn on the chest.
+    Returns {name: (verts per frame, faces, colour, height per vertex)}."""
+    def along(a, b):
+        a, b = K0[KP[a]], K0[KP[b]]
+        return (V0 - a) @ (b - a) / ((b - a) @ (b - a))
+
+    q = suit_coords(V0, K0, lab)
+    pel = pt(K0, "pelvis")
+    x = (V0 - pel - q[:, 1:2] * ((K0[5] + K0[6]) / 2 - pel)) @ unit(K0[5] - K0[6])
+    h, front = q[:, 1], q[:, 2] > 0.5
+    lab = lab.copy()
+    for sd in "lr":  # the side of the chest lies near the arm too
+        on = lab == sd + "arm"
+        lab[on & (seg_dist(V0, pt(K0, sd + "sho"), pt(K0, sd + "elb")) > 0.075) & (along(sd + "sho", sd + "elb") > 0.1)] = "torso"
+    trunk = np.isin(lab, ["torso", "hips"])
+    size = np.linalg.norm(K0[69] - pel)
+    lim = lambda s: np.clip(s, -0.2, 0.2)
+    arm, leg = np.full(len(lab), 9.0), np.full(len(lab), 9.0)
+    for sd in "lr":
+        for out, parts in ((arm, (("arm", "sho", "elb"), ("fore", "elb", "wri"), ("hand", "elb", "wri"))),
+                           (leg, (("thigh", "hip", "kne"), ("shin", "kne", "ank"), ("foot", "kne", "ank")))):
+            for k, (part, a, b) in enumerate(parts):
+                on = lab == sd + part
+                out[on] = (along(sd + a, sd + b) + min(k, 1))[on]
+    N0 = [vertex_normals(V, F) for V in bare]
+    cloth = [V + np.maximum(0, 0.009 - ((V - b) * n).sum(1))[:, None] * n for V, b, n in zip(Vs, bare, N0)]  # never inside the body
+    waist = w.get("waist", 0.16)
+    out = {"": np.stack(cloth)}
+
+    def add(name, s, rgb, off, base=cloth):
+        if rgb is None:
+            return
+        i, j, k, f = clip_mesh(F, s)
+        if not len(f):
+            return
+        k = k[:, None]
+        X = [V + off * n for V, n in zip(base, N0)]
+        out[name] = (np.stack([(1 - k) * v[i] + k * v[j] for v in X]).astype(np.float32), f, np.array(rgb, np.float32),
+                     (((1 - k[:, 0]) * h[i] + k[:, 0] * h[j]) * size).astype(np.float32))
+
+    neck = np.where(front, np.maximum((1 - w.get("neck", 0.0)) - h, (np.abs(x) - w.get("neck_width", 0.0)) / size), 1.0)
+    s = np.where(trunk, lim(np.minimum(h - waist + 0.06, np.minimum(1.06 - h, neck) if w.get("neck") else 1.06 - h)), -0.2)
+    on = arm < 8
+    s[on] = lim(w.get("sleeve", 1.95) - arm)[on]
+    add("top", s, w.get("shirt") or w.get("top", [0.02] * 3), 0.0)
+    s = np.where(trunk, lim(waist - h), -0.2)
+    on = leg < 8
+    s[on] = lim(w.get("leg", 1.93) - leg)[on]
+    s = np.where(np.isin(lab, ["lfoot", "rfoot"]), -0.2, s)
+    add("trousers", s, w.get("legs", [0.02] * 3),
+        (0.003 + w.get("wide_legs", 0.0) * np.where(leg < 8, np.clip(leg * 1.5 - 0.2, 0, 1), 0))[:, None])
+    if not w.get("barefoot"):
+        s = np.where(np.isin(lab, ["lfoot", "rfoot"]), 0.2, -0.2)
+        on = np.isin(lab, ["lshin", "rshin"])
+        s[on] = lim(leg - (1.4 if w.get("boots") else 1.97))[on]
+        if w.get("pumps"):  # open on the instep
+            for a, t in ((13, 15), (14, 18)):
+                d = K0[t] - K0[a]
+                on = (lab == "lfoot" if a == 13 else lab == "rfoot")
+                up = (V0 - K0[a]) @ np.array([0, 0, 1.0]) - ((V0 - K0[a]) @ d / (d @ d)) * d[2]
+                s[on] = lim(8 * (0.005 - up) + np.where((V0 - K0[a]) @ d / (d @ d) > 0.75, 0.2, 0))[on]
+        add("shoes", s, w.get("boots") or w.get("shoes", [0.01] * 3), 0.004)
+    add("belt", np.where(trunk, lim(0.028 - np.abs(h - waist)), -0.2), w.get("belt"), 0.010)
+    if w.get("shirt"):
+        add("tie", np.where(trunk & front & (h > 0.3), lim(np.minimum(0.045 - 0.026 * h - np.abs(x), 1.0 - h)), -0.2), w.get("tie"), 0.008)
+    if w.get("shirt") and w.get("jacket"):
+        a = np.abs(x) - 0.13 * (h - 0.38) - 0.006  # beside the opening, widest at the chest
+        wide = np.interp(h, [0.38, 0.78, 0.86, 1.05], [0.0, 0.062, 0.035, 0.03])
+        add("lapels", np.where((trunk | (arm < 0.2)) & front & (h > 0.38), lim(np.minimum(np.minimum(a + 0.002, wide - a), (1.04 - h) * size)), -0.2),
+            0.8 * np.array(w.get("coat_colour", [0.01] * 3)), 0.019)
+    for e in w.get("extras", []):
+        out[e["name"]] = pinned(cloth, N0, np.where(trunk & front, np.hypot(x - e["at"][0], (h - e["at"][1]) * size), 9), K0, Ks, e)
+    return out
 
 
 def label_pose(Ks):
