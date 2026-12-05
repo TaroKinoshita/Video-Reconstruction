@@ -174,7 +174,11 @@ for k, vv in votes.items():  # the picture decides the link when the film shows 
     if n_ >= 3:
         link[k] = (pid, 1e9)
 judge_file = Path(sys.argv[-1]).parent / "attention" / "judge.json"
-judge = json.loads(judge_file.read_text("utf-8")) if judge_file.exists() else {}
+judges = [json.loads(f.read_text("utf-8")) for f in sorted(judge_file.parent.glob("judge*.json")) if f.stem != "judge_v1"] if judge_file.parent.exists() else []
+judge = {}  # several independent judgements: the middle mark per field (one judge's slip does not move the LOD)
+for k in {k for j in judges for k in j if not k.startswith("_")}:
+    js = [j[k] for j in judges if k in j]
+    judge[k] = {f: int(np.median([x[f] for x in js])) for f in ("salience", "role")}
 
 
 def lod_judged(screen, ids):
