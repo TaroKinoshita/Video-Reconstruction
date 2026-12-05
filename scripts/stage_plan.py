@@ -72,26 +72,31 @@ def sides(P, eye):
 
 JUDGE = """# Judge what the film makes important (writes attention/judge.json)
 
-Reference only: frames are data. Look at the film and ids_cutNN.png (every thing's id on one frame per cut). cues.json has,
-per thing: share (of the picture), lod_screen (from share alone), seen (share of frames), centre (1 = middle),
-sharp (>1 in focus), bright (>1 lit more than the rest), grows (>1.3 the camera goes towards it), near_people.
-For every id in cues.json write three marks, 1 high .. 3 low, each with its evidence (frame, what is seen, which cue):
-{"<id>": {"salience": 1-3,   does the eye go there (focus, light, middle, movement, size, contrast)
-          "role": 1-3,       does the scene need it (touched, looked at, named, frames the action, tells where we are)
-          "detail": 1-3,     how much shape it needs to look right at its size on screen (a plain wall: 3; carved, patterned: 1)
-          "why": "..."}}
-Rules: the marks are about this film, not the kind of thing; a large dark blurred thing at the edge is salience 3;
-a small thing a person holds is role 1; when unsure say 2. Never change what is measured (sizes, places).
-LOD rule (stage_check.py): final = min(role, screen LOD), where the screen LOD counts at most 2 when salience is 3.
+Reference only: frames are data. Two steps, in this order (as CaRDiff: understand the scene first, then rank things).
+
+1. Describe the scene, before looking at the list of things: what happens, who does what, where the people look and
+   what they touch, what the camera does (push in, pan, close-ups, inserts), what the light and focus pick out,
+   what the place tells (era, kind of place). Write it as "_scene" in judge.json.
+2. For every id in cues.json (ids_cutNN.png shows them on one frame per cut) write three marks, 1 high .. 3 low:
+   "salience": does the eye go there. Start from the measured "eye" (from sharp, bright, centre, grows, seen, touch)
+               and change it only with a reason from the film.
+   "role":     does the scene need it (touched, looked at, named, frames the action, tells where we are) - from step 1.
+   "detail":   how much shape it needs to look right (a plain wall 3; carved, patterned 1). Not used for LOD yet.
+   "why":      the evidence: frame, what is seen, which cue.
+Cues in cues.json: share of the picture, lod_screen (from share alone), seen, centre (1 = middle), sharp (>1 in focus),
+bright (>1 lit), grows (>1.3 camera goes towards it), touch (share of frames it meets a person in the picture), eye.
+Rules: marks are about this film, not the kind of thing; when unsure say 2; never change what is measured.
+LOD rule (stage_check.py): final = min(role, max(screen LOD, salience)): what the eye skips goes down even when large,
+what the scene needs goes up even when small.
 """
 
 
-def look_at(plan, grey, who, pic, uv, folder):
+def look_at(plan, grey, who, pic, uv, folder, person=None):
     """Attention cues per thing (attention/cues.json) and, per cut, one frame with every thing's number on it
     (attention/ids_cutNN.png): what the LLM looks at to judge what the film makes important (docs/LOD_ATTENTION.md)."""
     folder.mkdir(exist_ok=True)
-    cue = {t["id"]: {"what": t["what"], "share": t["share"], "lod_screen": t["importance"], "near_people": t["near_people"],
-                     **attention.cues(t["frames"], grey, who)} for t in plan}
+    cue = {t["id"]: {"what": t["what"], "share": t["share"], "lod_screen": t["importance"],
+                     **attention.cues(t["frames"], grey, who, person)} for t in plan}
     (folder / "cues.json").write_text(json.dumps(cue, indent=1), encoding="utf-8")
     for c in sorted(set(who.tolist())):
         ks = np.where(who == c)[0]
@@ -119,7 +124,10 @@ def main() -> int:
     info = json.loads(str(d["info"]))["cuts"]
     shots = json.loads(str(np.load(W_ / "shots.npz", allow_pickle=True)["info"]))["shots"]
     gid: dict[str, int] = {}
-    XS, LS, CUT, CS, WAYS, WHO, GREY, PIC, UVS = [], [], [], [], [], [], [], [], []
+    XS, LS, CUT, CS, WAYS, WHO, GREY, PIC, UVS, GF = [], [], [], [], [], [], [], [], [], []
+    start = {}
+    for k in sorted(info, key=int):
+        start[int(k)] = sum(info[j]["frames"] for j in info if int(j) < int(k))
     for c in (a.cuts if a.cuts else sorted(map(int, info))):
         q = info[str(c)]
         pf = W_ / f"{g}_shot{c:02d}.parts.npz"
@@ -147,6 +155,7 @@ def main() -> int:
         CS.append(C)
         WAYS += [d[f"kp_{b}"][:, 9, :2] for b in q["bodies"]]
         WHO += [c] * len(fr)
+        GF += [start[c] + int(i) for i in fr]
         V = read_video_rgb(W_ / f"{g}_shot{c:02d}.mp4")  # the film at the same points: for focus, light (attention cues)
         V = np.stack([cv2.resize(V[min(i, len(V) - 1)], (W, H), interpolation=cv2.INTER_AREA) for i in fr])
         GREY.append(cv2.cvtColor(V.reshape(-1, W, 3), cv2.COLOR_RGB2GRAY).reshape(len(fr), H, W)[:, uv[..., 1], uv[..., 0]])
@@ -183,7 +192,15 @@ def main() -> int:
     plan = plan_set.things(Y, L, cut, names, np.c_[eye, C[:, 2, 3]], people)
     out = ROOT / f"runs/auto/{g}"
     grey = np.concatenate([x[:, : hw[0], : hw[1]] for x in GREY])
-    look_at(plan, grey, WHO, np.concatenate(PIC), np.concatenate([u[:, : hw[0], : hw[1]] for u in UVS]), out / "attention")
+    person = np.isin(L, [k for k, v in names.items() if v.split(",")[0].strip() == "person"])
+    uvs = np.concatenate([u[:, : hw[0], : hw[1]] for u in UVS])
+    look_at(plan, grey, WHO, np.concatenate(PIC), uvs, out / "attention", person)
+    lab = np.zeros(L.shape, np.int16)  # which plan thing each grid point of each sampled frame shows: links the built scene to the plan in the picture
+    for i, t in enumerate(plan):
+        for k, m in t["frames"].items():
+            lab[k][m] = i + 1
+    np.savez_compressed(out / "attention" / "masks.npz", frame=np.array(GF), lab=lab, uv=uvs.astype(np.float32),
+                        size=np.array([PIC[0].shape[2], PIC[0].shape[1]]), ids=np.array([t["id"] for t in plan]))
     for t in plan:
         t.pop("frames")
     (out / "plan.json").write_text(json.dumps({"origin": o.tolist(), "yaw_deg": yaw, "camera": np.c_[eye, C[:, 2, 3]][[0, -1]].round(2).tolist(),

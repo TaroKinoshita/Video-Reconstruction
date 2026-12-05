@@ -24,12 +24,18 @@
 4. 確かめ：開発用の映像で、今のLODと新しいLODの色分けを並べて目で見る。
 5. ShotVL などのモデルは、2で足りないと分かってから。ダウンロードは使う前に確認する（3Bなら8GBのGPUに載る可能性）。
 
-## 作ったもの（2026-12-06）
-- `src/vrecon/analysis/attention.py`：物ごとの手がかり（映っている割合 seen、中央寄り centre、ピント sharp、明るさ bright、カメラが寄る grows）。
-- `scripts/stage_plan.py`：`runs/auto/NAME/attention/` に cues.json、番号入りの絵 ids_cutNN.png、判定の指示書 brief.md。
-- 判定（LLM）：attention/judge.json に物ごとの salience（目立ち）・role（演出上の重要さ）・detail（形の細かさ）と根拠。
-- `src/vrecon/scene/stage_check.py`：最終LOD = min(role, 画面LOD)、ただし salience 3 なら画面LODは2止まり。lod.json に [最終, 割合, 画面LOD, 対応する図面の物]。
-- ShotVL-3B：ダウンロード7.5GB、そのままでは8GBのGPUにほぼ収まらない（4ビットなら載る見込み、精度は落ちる）。今は使わない。
+## 作ったもの（2026-12-06、見直し後）
+- `src/vrecon/analysis/attention.py`：物ごとの手がかり。seen（映っている割合）、centre（中央寄り）、sharp（ピント）、bright（明るさ）、
+  grows（カメラが寄る）、touch（画面上で人と接している割合。人の奥行きは一番不確かなので、3Dではなく画面で測る。人の後ろの物も数える）、
+  eye（以上からの目立ちの目安 1-3。暗くてボケた物は3、1割未満しか映らない物は1にしない）。
+- `scripts/stage_plan.py`：`attention/` に cues.json、番号入りの絵、指示書 brief.md、masks.npz（各コマのどこに図面のどの物が映っているか）。
+- 指示書（CaRDiff にならう）：①先に場面を説明する（何が起き、誰が何を見て触り、カメラと光が何を拾うか）→ ②物ごとに
+  salience（目立ち、eye から始めて理由があれば変える）、role（場面に要るか、①から）、detail（形の細かさ、まだLODには使わない）と根拠。
+- `src/vrecon/scene/stage_check.py`：最終LOD = min(role, max(画面LOD, salience))。目が行かない物は大きくても下がり、
+  場面に要る物は小さくても上がる。作った場面の物と図面の物の対応は、映画のカメラから見て同じ所に映っているかで決める
+  （箱の重なりは測った箱がぶれて取り違えた：秘書机の部品が「鏡」「洋服だんす」に、植木がカーテンに）。
+- ShotVL-3B：ダウンロード7.5GB、そのままでは8GBのGPUにほぼ収まらない。作り方（撮影の観点の質問）を指示書に取り込む方向。
 
-F062で試した結果（`runs/auto/F062/lod_attention/compare_film.png`）：戸棚の下段 1→2、コンソールの上の小物と乗馬の絵 3→2。
-未解決：plan.json の near_people が全部 False になっている（人の通り道との近さの判定）。
+F062の結果（`runs/auto/F062/lod_attention/compare_film.png`）：1のまま残ったのは踊りの背景のカーテンだけ。
+秘書机（大きいが暗く端）と右の植木（男性の後ろで暗い）は1→2、女性の横のコンソールの小物と乗馬の絵は3→2。
+判定（judge.json）は今回このセッションのClaudeが書いた。手順書に沿えば誰が書いても同じ形になるが、ぶれは未確認。

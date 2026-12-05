@@ -56,8 +56,12 @@ for p in plan["things"]:
     a, half = np.array(p["at"]), np.array(p["size_m"]) / 2
     near = [t for t in things.values() if np.linalg.norm(np.maximum(0, np.maximum(t.lo - a, a - t.hi))) < 0.45 and np.prod((t.hi - t.lo + 0.1) / (2 * half + 0.1)) > 0.08
             and (t in solid or p["what"] in ("wall", "floor", "door", "window", "windowpane", "ceiling", "step", "stairs", "column", "rug"))]
-    for t in near:
-        link.setdefault(t.name, []).append(p["id"])
+    for t in near:  # the plan thing that overlaps it most, weighted by how much the film sees it, stands for it
+        ov = np.prod(np.clip(np.minimum(t.hi, a + half) - np.maximum(t.lo, a - half), 0, None))
+        iou = ov / (np.prod(t.hi - t.lo) + np.prod(2 * half) - ov + 1e-9)
+        score = iou * np.sqrt(p.get("share", 0) + 1e-6)  # labels of small, rarely seen pieces are the least sure
+        if t.name not in link or score > link[t.name][1]:
+            link[t.name] = (p["id"], score)
     if not near:
         report.append(("missing", p["id"], f"{p['what']} {p['size_m']} m at {p['at']}", p.get("share", 0)))
 
@@ -122,6 +126,18 @@ for t in solid:  # level surfaces at the height of a table, counted by what stan
                     report.append(("bare", t.name, f"{f.area:.2f} m2 at height {z:.2f} with {len(on)} things on it", f.area))
 
 owner = {o: t for t in things.values() for o in t.parts}
+mfile = Path(sys.argv[-1]).parent / "attention" / "masks.npz"
+votes = {}  # scene thing -> {plan id: rays}: which plan thing the film shows where the scene thing is seen
+if mfile.exists():
+    MK = np.load(mfile)
+    mW, mH = (int(x) for x in MK["size"])
+    pix = {}
+    for n, g in enumerate(MK["frame"]):  # per sampled film frame, a coarse picture of plan labels in film pixels
+        im = np.zeros((GYM := 72, GXM := 128), np.int16)
+        u = np.clip((MK["uv"][n][..., 0] / mW * GXM).astype(int), 0, GXM - 1)
+        v = np.clip((MK["uv"][n][..., 1] / mH * GYM).astype(int), 0, GYM - 1)
+        im[v, u] = MK["lab"][n]
+        pix[int(g) + 1] = im
 best, GX, GY = {}, 64, 36  # share of the picture each thing really covers (in front of everything else), largest over the film
 for f in np.linspace(sc.frame_start, sc.frame_end, 9).astype(int):
     sc.frame_set(int(f))
@@ -138,6 +154,12 @@ for f in np.linspace(sc.frame_start, sc.frame_end, 9).astype(int):
             t = owner.get(ob.original) if hit else None
             if t is not None:
                 seen[t.name] = seen.get(t.name, 0) + 1
+                if votes is not None and mfile.exists():
+                    near_f = min(pix, key=lambda x: abs(x - f))
+                    lab_ = int(pix[near_f][int(v * 72), int(u * 128)])
+                    if lab_:
+                        pid = str(MK["ids"][lab_ - 1])
+                        votes.setdefault(t.name, {})[pid] = votes.setdefault(t.name, {}).get(pid, 0) + 1
     for k, n in seen.items():
         best[k] = max(best.get(k, 0), n / (GX * GY))
 
@@ -147,30 +169,36 @@ def lod(share):
     return "U" if share == 0 else 1 if share > 0.04 else 2 if share > 0.008 else 3
 
 
+for k, vv in votes.items():  # the picture decides the link when the film shows a plan thing there often enough
+    pid, n_ = max(vv.items(), key=lambda x: x[1])
+    if n_ >= 3:
+        link[k] = (pid, 1e9)
 judge_file = Path(sys.argv[-1]).parent / "attention" / "judge.json"
 judge = json.loads(judge_file.read_text("utf-8")) if judge_file.exists() else {}
 
 
 def lod_judged(screen, ids):
-    """docs/LOD_ATTENTION.md: final = min(role, screen LOD), the screen LOD counting at most 2 when the eye does not go
-    there (salience 3). Without a judgement the screen LOD stands; never seen stays U."""
+    """docs/LOD_ATTENTION.md: final = min(role, max(screen LOD, salience)). What the eye skips goes down even when it is
+    large on screen; what the scene needs goes up even when it is small. Without a judgement the screen LOD stands;
+    never seen stays U. Each scene thing follows one plan thing: the one the film shows where the scene thing is seen
+    from the film's camera (most rays), else the most overlapping box weighted by how much it is seen."""
     J = [judge[i] for i in ids if i in judge]
     if screen == "U" or not J:
         return screen
     sal, role = min(j["salience"] for j in J), min(j["role"] for j in J)
-    return min(role, max(screen, 2) if sal == 3 else screen)
+    return min(role, max(screen, sal))
 
 
 levels, screen_lv = {}, {}
 for t in solid:
     share = best.get(t.name, 0)
     screen_lv[t.name] = lod(share)
-    levels[t.name] = lod_judged(screen_lv[t.name], link.get(t.name, []))
+    levels[t.name] = lod_judged(screen_lv[t.name], [link[t.name][0]] if t.name in link else [])
     if share > 0.01 and t.faces < 60 + 9000 * share:
         report.append(("plain", t.name, f"LOD {levels[t.name]}: {share:.1%} of the picture, {t.faces} faces", share))
     elif levels[t.name] in (3, "U") and t.faces > 20000:
         report.append(("overbuilt", t.name, f"LOD {levels[t.name]}: {share:.1%} of the picture, {t.faces} faces (simplify)", t.faces / 1e6))
-(Path(sys.argv[-1]).parent / "lod.json").write_text(json.dumps({k: [str(v), round(best.get(k, 0), 4), str(screen_lv[k]), link.get(k, [])] for k, v in levels.items()}, indent=0), "utf-8")
+(Path(sys.argv[-1]).parent / "lod.json").write_text(json.dumps({k: [str(v), round(best.get(k, 0), 4), str(screen_lv[k]), link[k][0] if k in link else None] for k, v in levels.items()}, indent=0), "utf-8")
 count = {k: sum(v == k for v in levels.values()) for k in (1, 2, 3, "U")}
 print("LOD", " ".join(f"{k}:{n}" for k, n in count.items()), "| 1 =", ", ".join(sorted(k for k, v in levels.items() if v == 1)))
 if judge:
