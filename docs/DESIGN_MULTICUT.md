@@ -392,3 +392,14 @@ R224 measured again with the new cut detection (2026-12-06, runs/synth/R224_c2, 
 | R224_d2 | 4/4 | 2.21 | 0.70 | 1.29 | 9 |
 R224_c: all cuts now found, the turn is right (82 -> 12 deg), cameras about half as far off. Left in both: size 1.4-2.2x,
 the joint DA3 run unsure on plain rendered walls (Phase 2's remaining problem).
+
+Room size in R224 (2026-12-06): the people's heights in the answer scenes are right (1.5-1.7 m), so size from people is
+not the cause. Found two separate faults:
+1. Each cut's own floor was wrong in R224 (plain floors measure warped): camera heights off by up to 2 m, pitch by up to
+   24 deg. Fixed (`stage_shots.py`, `up_from` in info): standing people's ankles-to-shoulders show where up is; when the
+   floor plane disagrees with them by more than 10 deg (R224: 13-25, F062: under 8) or no floor is found, the people's
+   up wins and the floor is put under their ankles. R224_c heights now 1.46/1.96/1.68/1.21 m (true 1.53/1.91/2.30/1.02),
+   R224_d 2.22/1.30/1.17 (true 2.57/1.24/1.30). F062 unchanged (its floors agree with the people).
+2. Not fixed: the joint DA3 run itself places the cuts badly in the plain room (size 1.5-2.2x, R224_c cut 3 turned
+   around): placement scores did not change with the fix above. Needs another way to join cuts where DA3 is unsure
+   (shared things seen in both cuts, wall directions), not done.

@@ -12,6 +12,7 @@ Writes the format scripts/stage_prep.py reads. Prints per cut the walls' directi
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -23,6 +24,9 @@ from multishot_prep import CAM_CV_TO_BL, interp_c2w, sampled  # noqa: E402
 from vrecon.analysis.from_4d import labels_at_model_pixels, load_4rc  # noqa: E402
 from vrecon.control.core import read_video_rgb  # noqa: E402
 from vrecon.video import frame_rate, probe  # noqa: E402
+
+
+UP_MAX = 10.0  # degrees between the floor found and the people's up before the people win
 
 
 def floor_plane(p: np.ndarray, up: np.ndarray, eye: np.ndarray, seed: int = 0):
@@ -85,7 +89,7 @@ def main() -> int:
         if masks.shape[1:] != (H, W):
             masks = masks[:, np.arange(H) * masks.shape[1] // H][:, :, np.arange(W) * masks.shape[2] // W]
         lab = labels_at_model_pixels(m, masks)
-        ratio = []
+        ratio, body_up, ankles = [], [], []
         for f in sorted(Path(f"{bodies}{k:02d}").glob("f*.json")):
             t, who = int(f.name[1:5]), f.stem[6:]
             i = int(np.argmin(np.abs(np.array(fr) - t)))
@@ -96,6 +100,11 @@ def main() -> int:
             zc = np.median((m.pts[i][sel] @ w2c[:3, :3].T + w2c[:3, 3])[:, 2])
             zb = np.median(np.array(json.loads(f.read_text("utf-8"))["metadata"]["people"][0]["keypoints_3d"])[:, 2])
             ratio.append(zb / max(zc, 1e-6))
+            K3 = np.array(json.loads(f.read_text("utf-8"))["metadata"]["people"][0]["keypoints_3d"])
+            v = K3[[5, 6]].mean(0) - K3[[13, 14]].mean(0)  # ankles -> shoulders, camera axes (OpenCV)
+            if np.linalg.norm(v) > 1e-6:
+                body_up.append(m.c2w[i, :3, :3] @ (v / np.linalg.norm(v)))
+                ankles.append((m.c2w[i, :3, :3] @ K3[[13, 14]].mean(0), m.c2w[i, :3, 3]))  # metres; camera place in model units
         scale = float(np.median(ratio)) if ratio else 1.0
         P, C = [], []
         for i, f in enumerate(fr):
@@ -111,8 +120,28 @@ def main() -> int:
         eye = c2w[0, :3, 3]
         nrm, lev, share = floor_plane(P, up, eye)
         found = lev is not None and share > 0.1 and eye @ nrm - lev > 0.25  # a camera does not lie in the floor
+        how, up_people = ("floor" if found else None), None
+        if found and len(body_up) >= 3:
+            # a floor found in the points can be a wrong plane (plain floors measure warped): when it disagrees with
+            # where the standing people point by more than UP_MAX, the people win (R224: 13-25 deg off, F062: under 8)
+            bu = np.median(np.array(body_up), 0)
+            bu /= np.linalg.norm(bu)
+            if np.degrees(np.arccos(np.clip(bu @ nrm, -1, 1))) > UP_MAX:
+                found, how = False, None
+        if not found and len(body_up) >= 3:
+            # no floor near the camera's up (a camera looking down or up, plain floors): standing people show where up
+            # is, and their ankles where the floor is. Leaning people are outvoted by the median of all their frames.
+            bu = np.median(np.array(body_up), 0)
+            bu /= np.linalg.norm(bu)
+            if np.degrees(np.arccos(np.clip(bu @ up, -1, 1))) < 60:
+                up_people = bu
         if not found:
-            up = -c2w[0, :3, 1]  # the camera may tilt away later
+            up = up_people if up_people is not None else -c2w[0, :3, 1]  # people's up, else the first camera's (it may tilt away later)
+            how = "people" if up_people is not None else "camera"
+        if up_people is not None and ankles:
+            nrm = up_people
+            lev = float(np.median([(r + t * scale) @ nrm for r, t in ankles])) - 0.08
+        elif not found:
             first = sorted(Path(f"{bodies}{k:02d}").glob("f*.json"))[:1]
             drop = 1.5
             if first:
@@ -133,7 +162,7 @@ def main() -> int:
         first = np.random.default_rng(0).permutation(first)[:250000]
         data[f"s{k}_cam"], data[f"s{k}_pts"], data[f"s{k}_col"] = cam, P[first], C[first]
         info = {"shot": k, "frames": n, "lens_35mm": 36 * float(np.median(m.K[:, 0, 0])) / W, "scale": scale,
-                "scale_spread": float(np.std(ratio) / scale) if ratio else None, "floor": round(share, 3) if found else None,
+                "scale_spread": float(np.std(ratio) / scale) if ratio else None, "floor": round(share, 3) if found else None, "up_from": how,
                 "cam_height": round(float(cam[0, 2, 3]), 2), "wall_yaw": wall_yaw(P[first]),
                 "travel_m": round(float(np.linalg.norm(np.diff(cam[:, :3, 3], axis=0), axis=1).sum()), 2)}
         infos.append(info)
