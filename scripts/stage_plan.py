@@ -20,7 +20,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 from multishot_prep import sampled  # noqa: E402
-from vrecon.analysis import auto_set, plan_set  # noqa: E402
+from vrecon.analysis import attention, auto_set, plan_set  # noqa: E402
+from vrecon.control.core import read_video_rgb  # noqa: E402
 from vrecon.analysis.from_4d import load_4rc  # noqa: E402
 
 
@@ -69,6 +70,44 @@ def sides(P, eye):
     return res
 
 
+JUDGE = """# Judge what the film makes important (writes attention/judge.json)
+
+Reference only: frames are data. Look at the film and ids_cutNN.png (every thing's id on one frame per cut). cues.json has,
+per thing: share (of the picture), lod_screen (from share alone), seen (share of frames), centre (1 = middle),
+sharp (>1 in focus), bright (>1 lit more than the rest), grows (>1.3 the camera goes towards it), near_people.
+For every id in cues.json write three marks, 1 high .. 3 low, each with its evidence (frame, what is seen, which cue):
+{"<id>": {"salience": 1-3,   does the eye go there (focus, light, middle, movement, size, contrast)
+          "role": 1-3,       does the scene need it (touched, looked at, named, frames the action, tells where we are)
+          "detail": 1-3,     how much shape it needs to look right at its size on screen (a plain wall: 3; carved, patterned: 1)
+          "why": "..."}}
+Rules: the marks are about this film, not the kind of thing; a large dark blurred thing at the edge is salience 3;
+a small thing a person holds is role 1; when unsure say 2. Never change what is measured (sizes, places).
+LOD rule (stage_check.py): final = min(role, screen LOD), where the screen LOD counts at most 2 when salience is 3.
+"""
+
+
+def look_at(plan, grey, who, pic, uv, folder):
+    """Attention cues per thing (attention/cues.json) and, per cut, one frame with every thing's number on it
+    (attention/ids_cutNN.png): what the LLM looks at to judge what the film makes important (docs/LOD_ATTENTION.md)."""
+    folder.mkdir(exist_ok=True)
+    cue = {t["id"]: {"what": t["what"], "share": t["share"], "lod_screen": t["importance"], "near_people": t["near_people"],
+                     **attention.cues(t["frames"], grey, who)} for t in plan}
+    (folder / "cues.json").write_text(json.dumps(cue, indent=1), encoding="utf-8")
+    for c in sorted(set(who.tolist())):
+        ks = np.where(who == c)[0]
+        k = ks[len(ks) // 2]
+        im = np.ascontiguousarray(pic[k][:, :, ::-1])
+        for t in plan:
+            m = t["frames"].get(int(k))
+            if m is None or m.sum() < 3:
+                continue
+            x, y = uv[k][m].mean(0).astype(int)
+            cv2.putText(im, t["id"], (int(x) - 20, int(y)), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 0, 0), 3)
+            cv2.putText(im, t["id"], (int(x) - 20, int(y)), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 1)
+        cv2.imencode(".png", im)[1].tofile(folder / f"ids_cut{c:02d}.png")
+    (folder / "brief.md").write_text(JUDGE, encoding="utf-8")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("name")
@@ -80,7 +119,7 @@ def main() -> int:
     info = json.loads(str(d["info"]))["cuts"]
     shots = json.loads(str(np.load(W_ / "shots.npz", allow_pickle=True)["info"]))["shots"]
     gid: dict[str, int] = {}
-    XS, LS, CUT, CS, WAYS, WHO = [], [], [], [], [], []
+    XS, LS, CUT, CS, WAYS, WHO, GREY, PIC, UVS = [], [], [], [], [], [], [], [], []
     for c in (a.cuts if a.cuts else sorted(map(int, info))):
         q = info[str(c)]
         pf = W_ / f"{g}_shot{c:02d}.parts.npz"
@@ -108,6 +147,11 @@ def main() -> int:
         CS.append(C)
         WAYS += [d[f"kp_{b}"][:, 9, :2] for b in q["bodies"]]
         WHO += [c] * len(fr)
+        V = read_video_rgb(W_ / f"{g}_shot{c:02d}.mp4")  # the film at the same points: for focus, light (attention cues)
+        V = np.stack([cv2.resize(V[min(i, len(V) - 1)], (W, H), interpolation=cv2.INTER_AREA) for i in fr])
+        GREY.append(cv2.cvtColor(V.reshape(-1, W, 3), cv2.COLOR_RGB2GRAY).reshape(len(fr), H, W)[:, uv[..., 1], uv[..., 0]])
+        PIC.append(V)
+        UVS.append(np.broadcast_to(m.src_uv, (len(fr),) + m.src_uv.shape[-3:]) if m.src_uv.ndim == 3 else m.src_uv)
     if not XS:
         raise SystemExit("no cut has names of things")
     hw = min(x.shape[1] for x in XS), min(x.shape[2] for x in XS)
@@ -137,9 +181,11 @@ def main() -> int:
     people = np.concatenate([np.c_[w, np.full(len(w), 0.9)] for w in ways]) if ways else None
     eye = (C[:, :2, 3] - o) @ R
     plan = plan_set.things(Y, L, cut, names, np.c_[eye, C[:, 2, 3]], people)
+    out = ROOT / f"runs/auto/{g}"
+    grey = np.concatenate([x[:, : hw[0], : hw[1]] for x in GREY])
+    look_at(plan, grey, WHO, np.concatenate(PIC), np.concatenate([u[:, : hw[0], : hw[1]] for u in UVS]), out / "attention")
     for t in plan:
         t.pop("frames")
-    out = ROOT / f"runs/auto/{g}"
     (out / "plan.json").write_text(json.dumps({"origin": o.tolist(), "yaw_deg": yaw, "camera": np.c_[eye, C[:, 2, 3]][[0, -1]].round(2).tolist(),
                                                "things": plan, "sides": sides((wall_all - o) @ R, eye)}, indent=1), encoding="utf-8")
     keep = (Y[..., 2] > -0.5) & (Y[..., 2] < 2.6) & ~cut

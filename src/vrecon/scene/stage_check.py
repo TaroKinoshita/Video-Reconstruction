@@ -51,10 +51,13 @@ report = []
 build = set(bpy.data.collections["Build"].all_objects) if "Build" in bpy.data.collections else set()
 solid = [t for t in things.values() if not set(t.parts) & build]
 
+link = {}  # scene thing -> plan things it stands for (for the attention judgement)
 for p in plan["things"]:
     a, half = np.array(p["at"]), np.array(p["size_m"]) / 2
     near = [t for t in things.values() if np.linalg.norm(np.maximum(0, np.maximum(t.lo - a, a - t.hi))) < 0.45 and np.prod((t.hi - t.lo + 0.1) / (2 * half + 0.1)) > 0.08
             and (t in solid or p["what"] in ("wall", "floor", "door", "window", "windowpane", "ceiling", "step", "stairs", "column", "rug"))]
+    for t in near:
+        link.setdefault(t.name, []).append(p["id"])
     if not near:
         report.append(("missing", p["id"], f"{p['what']} {p['size_m']} m at {p['at']}", p.get("share", 0)))
 
@@ -144,17 +147,35 @@ def lod(share):
     return "U" if share == 0 else 1 if share > 0.04 else 2 if share > 0.008 else 3
 
 
-levels = {}
+judge_file = Path(sys.argv[-1]).parent / "attention" / "judge.json"
+judge = json.loads(judge_file.read_text("utf-8")) if judge_file.exists() else {}
+
+
+def lod_judged(screen, ids):
+    """docs/LOD_ATTENTION.md: final = min(role, screen LOD), the screen LOD counting at most 2 when the eye does not go
+    there (salience 3). Without a judgement the screen LOD stands; never seen stays U."""
+    J = [judge[i] for i in ids if i in judge]
+    if screen == "U" or not J:
+        return screen
+    sal, role = min(j["salience"] for j in J), min(j["role"] for j in J)
+    return min(role, max(screen, 2) if sal == 3 else screen)
+
+
+levels, screen_lv = {}, {}
 for t in solid:
     share = best.get(t.name, 0)
-    levels[t.name] = lod(share)
+    screen_lv[t.name] = lod(share)
+    levels[t.name] = lod_judged(screen_lv[t.name], link.get(t.name, []))
     if share > 0.01 and t.faces < 60 + 9000 * share:
         report.append(("plain", t.name, f"LOD {levels[t.name]}: {share:.1%} of the picture, {t.faces} faces", share))
     elif levels[t.name] in (3, "U") and t.faces > 20000:
         report.append(("overbuilt", t.name, f"LOD {levels[t.name]}: {share:.1%} of the picture, {t.faces} faces (simplify)", t.faces / 1e6))
-(Path(sys.argv[-1]).parent / "lod.json").write_text(json.dumps({k: [str(v), round(best.get(k, 0), 4)] for k, v in levels.items()}, indent=0), "utf-8")
+(Path(sys.argv[-1]).parent / "lod.json").write_text(json.dumps({k: [str(v), round(best.get(k, 0), 4), str(screen_lv[k]), link.get(k, [])] for k, v in levels.items()}, indent=0), "utf-8")
 count = {k: sum(v == k for v in levels.values()) for k in (1, 2, 3, "U")}
 print("LOD", " ".join(f"{k}:{n}" for k, n in count.items()), "| 1 =", ", ".join(sorted(k for k, v in levels.items() if v == 1)))
+if judge:
+    moved = [f"{k} {screen_lv[k]}->{v}" for k, v in levels.items() if v != screen_lv[k]]
+    print("LOD changed by the attention judgement:", ", ".join(moved) or "none")
 
 eye = inv @ (sc.camera.matrix_world.translation)
 out = 0

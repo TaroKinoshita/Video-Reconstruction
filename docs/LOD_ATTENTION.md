@@ -23,3 +23,13 @@
 3. LOD = 画面の大きさ・目立ち・演出上の重要さから決める。「どれだけ細かく作る必要があるか」（無地の壁は目立っても作りは簡単）は別の項目にする。
 4. 確かめ：開発用の映像で、今のLODと新しいLODの色分けを並べて目で見る。
 5. ShotVL などのモデルは、2で足りないと分かってから。ダウンロードは使う前に確認する（3Bなら8GBのGPUに載る可能性）。
+
+## 作ったもの（2026-12-06）
+- `src/vrecon/analysis/attention.py`：物ごとの手がかり（映っている割合 seen、中央寄り centre、ピント sharp、明るさ bright、カメラが寄る grows）。
+- `scripts/stage_plan.py`：`runs/auto/NAME/attention/` に cues.json、番号入りの絵 ids_cutNN.png、判定の指示書 brief.md。
+- 判定（LLM）：attention/judge.json に物ごとの salience（目立ち）・role（演出上の重要さ）・detail（形の細かさ）と根拠。
+- `src/vrecon/scene/stage_check.py`：最終LOD = min(role, 画面LOD)、ただし salience 3 なら画面LODは2止まり。lod.json に [最終, 割合, 画面LOD, 対応する図面の物]。
+- ShotVL-3B：ダウンロード7.5GB、そのままでは8GBのGPUにほぼ収まらない（4ビットなら載る見込み、精度は落ちる）。今は使わない。
+
+F062で試した結果（`runs/auto/F062/lod_attention/compare_film.png`）：戸棚の下段 1→2、コンソールの上の小物と乗馬の絵 3→2。
+未解決：plan.json の near_people が全部 False になっている（人の通り道との近さの判定）。
