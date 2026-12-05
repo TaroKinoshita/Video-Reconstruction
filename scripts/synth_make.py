@@ -29,11 +29,12 @@ def main() -> int:
     ap.add_argument("--cuts", default="4")
     ap.add_argument("--frames", default="48")
     ap.add_argument("--seed", default="1")
+    ap.add_argument("--eevee", default="0", help="1: render with Eevee even if the scene uses Cycles (fast)")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     if not (a.out / "truth.json").exists():
         r = subprocess.run([BLENDER, "-b", "--factory-startup", "--disable-autoexec", a.scene, "-P", str(ROOT / "src/vrecon/scene/synth_cuts.py"), "--",
-                            str(a.out.resolve()), "--cuts", a.cuts, "--frames", a.frames, "--seed", a.seed],
+                            str(a.out.resolve()), "--cuts", a.cuts, "--frames", a.frames, "--seed", a.seed, "--eevee", a.eevee],
                            capture_output=True, text=True, encoding="utf-8", errors="replace")
         print("\n".join(x for x in r.stdout.splitlines() if x.startswith(("cut ", "no place"))))
         if not (a.out / "truth.json").exists():

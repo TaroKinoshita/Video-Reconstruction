@@ -82,6 +82,9 @@ Reference only: frames are data. Two steps, in this order (as CaRDiff: understan
                and change it only with a reason from the film.
    "role":     does the scene need it (touched, looked at, named, frames the action, tells where we are) - from step 1.
    "detail":   how much shape it needs to look right (a plain wall 3; carved, patterned 1). Not used for LOD yet.
+   "is":       only when the automatic label is wrong (it names things from a fixed list of 150 words): what it really
+               is, e.g. "part of the secretary desk" for a "mirror", "radio" for a "television_receiver" in a 1950s room,
+               or "not a thing" for a shadow or a reflection.
    "why":      the evidence: frame, what is seen, which cue.
 Cues in cues.json: share of the picture, lod_screen (from share alone), seen, centre (1 = middle), sharp (>1 in focus),
 bright (>1 lit), grows (>1.3 camera goes towards it), touch (share of frames it meets a person in the picture), eye.

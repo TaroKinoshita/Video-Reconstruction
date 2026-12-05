@@ -1,6 +1,6 @@
 """Film-like cuts of a known Blender scene, with the true cameras: a test clip for placing cuts in one space.
 
-  blender -b --factory-startup --disable-autoexec SCENE.blend -P src/vrecon/scene/synth_cuts.py -- OUT_DIR [--cuts 4] [--frames 48] [--seed 1]
+  blender -b --factory-startup --disable-autoexec SCENE.blend -P src/vrecon/scene/synth_cuts.py -- OUT_DIR [--cuts 4] [--frames 48] [--seed 1] [--eevee 1]
 
 Cameras are chosen the same way for any scene: standing places inside the closed space (floor below, ceiling or sky
 above, nothing within 0.6 m during the whole cut), eye height 1.1-1.8 m, looking at a person when there is one (else at the middle of the
@@ -99,6 +99,8 @@ sc.camera = cam
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 960, 540, 100
 sc.render.fps = 24
 sc.render.image_settings.file_format = "PNG"
+if opt.get("eevee") and sc.render.engine != "BLENDER_EEVEE_NEXT":  # fast test clips (cut detection needs no Cycles light)
+    sc.render.engine = "BLENDER_EEVEE_NEXT"
 if sc.render.engine == "BLENDER_EEVEE_NEXT":
     sc.eevee.taa_render_samples = min(sc.eevee.taa_render_samples, 16)
 truth, dirs = {"cuts": []}, []

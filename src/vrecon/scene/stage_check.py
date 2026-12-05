@@ -51,7 +51,16 @@ report = []
 build = set(bpy.data.collections["Build"].all_objects) if "Build" in bpy.data.collections else set()
 solid = [t for t in things.values() if not set(t.parts) & build]
 
-link = {}  # scene thing -> plan things it stands for (for the attention judgement)
+judge_file = Path(sys.argv[-1]).parent / "attention" / "judge.json"
+judges = [json.loads(f.read_text("utf-8")) for f in sorted(judge_file.parent.glob("judge*.json")) if f.stem != "judge_v1"] if judge_file.parent.exists() else []
+judge = {}  # several independent judgements: the middle mark per field (one judge's slip does not move the LOD)
+for k in {k for j in judges for k in j if not k.startswith("_")}:
+    js = [j[k] for j in judges if k in j]
+    judge[k] = {f: int(np.median([x[f] for x in js])) for f in ("salience", "role")}
+    named = [x["is"] for x in js if x.get("is")]
+    if named:
+        judge[k]["is"] = max(set(named), key=named.count)
+link = {}  # scene thing -> the plan thing it stands for (for the attention judgement)
 for p in plan["things"]:
     a, half = np.array(p["at"]), np.array(p["size_m"]) / 2
     near = [t for t in things.values() if np.linalg.norm(np.maximum(0, np.maximum(t.lo - a, a - t.hi))) < 0.45 and np.prod((t.hi - t.lo + 0.1) / (2 * half + 0.1)) > 0.08
@@ -62,8 +71,8 @@ for p in plan["things"]:
         score = iou * np.sqrt(p.get("share", 0) + 1e-6)  # labels of small, rarely seen pieces are the least sure
         if t.name not in link or score > link[t.name][1]:
             link[t.name] = (p["id"], score)
-    if not near:
-        report.append(("missing", p["id"], f"{p['what']} {p['size_m']} m at {p['at']}", p.get("share", 0)))
+    if not near and judge.get(p["id"], {}).get("is") != "not a thing":
+        report.append(("missing", p["id"], f"{judge.get(p['id'], {}).get('is') or p['what']} {p['size_m']} m at {p['at']}", p.get("share", 0)))
 
 
 def ray(p, d, far, skip=()):
@@ -173,12 +182,6 @@ for k, vv in votes.items():  # the picture decides the link when the film shows 
     pid, n_ = max(vv.items(), key=lambda x: x[1])
     if n_ >= 3:
         link[k] = (pid, 1e9)
-judge_file = Path(sys.argv[-1]).parent / "attention" / "judge.json"
-judges = [json.loads(f.read_text("utf-8")) for f in sorted(judge_file.parent.glob("judge*.json")) if f.stem != "judge_v1"] if judge_file.parent.exists() else []
-judge = {}  # several independent judgements: the middle mark per field (one judge's slip does not move the LOD)
-for k in {k for j in judges for k in j if not k.startswith("_")}:
-    js = [j[k] for j in judges if k in j]
-    judge[k] = {f: int(np.median([x[f] for x in js])) for f in ("salience", "role")}
 
 
 def lod_judged(screen, ids):

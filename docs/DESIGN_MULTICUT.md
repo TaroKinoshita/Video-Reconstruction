@@ -374,3 +374,7 @@ the picture's 6x6 tiles (a person passing the lens changed a part: false cut gon
 above its neighbours (form >= 0.45) is a cut when the whole picture changed (two views of the same room: missed cut found).
 All 5 test clips now give the true cuts; on the real clips on hand (subway B and the measured dev clips, judge clips
 not used) the cuts did not change. Placement of R224_a/R224_c was not measured again (hours of GPU).
+Size per cut (2026-12-06, `stage_place.py --body`): a cut whose people did not set its metres (none measured, or their
+sizes disagree by more than 25 %) took a silent 1.0 (R224_d cut 0: 4x off). Now such a cut takes its size from the joint
+DA3 run, relative to the sure cuts (`size_from` in PLACE.json). F062_a/b unchanged; R224_d not better (0.70 m, size 2.2x):
+there the joint DA3 run itself is unsure (plain rendered walls), a separate problem.

@@ -204,9 +204,15 @@ def tile_changes(frames, grid: int = 6) -> list[float]:
     return out
 
 
+def cut_signals(frames) -> tuple:
+    """The per-frame changes detect_shots_fine decides on (computed once when trying many settings)."""
+    hist_d, pix_d, _ = frame_changes(frames)
+    return hist_d, pix_d, form_changes(frames), tile_changes(frames)
+
+
 def detect_shots_fine(frames, hist_cut: float = 0.9, pix_cut: float = 25.0, transition_max: int = 3,
                       form_cut: float = 0.6, form_peak: float = 1.5, tile_min: float = 0.35,
-                      soft_form: float = 0.45, soft_peak: float = 2.5) -> tuple[list[tuple[int, int]], dict]:
+                      soft_form: float = 0.45, soft_peak: float = 2.5, signals: tuple | None = None) -> tuple[list[tuple[int, int]], dict]:
     """Shot boundaries for edited footage (films): a cut where both the colour histogram and the pixels change at once
     (one test alone fires on fast motion or on lighting); no minimum shot length, so cuts a few frames apart are kept.
     Dark scenes cut between pictures of the same few colours, so a sudden change of the picture's form (brightness
@@ -218,10 +224,8 @@ def detect_shots_fine(frames, hist_cut: float = 0.9, pix_cut: float = 25.0, tran
     picture's tiles (a person passing the lens made a false cut); a cut between two views of the same room can be soft
     in colour and form, so a form change standing far out from its neighbours (`soft_peak` times) above `soft_form`
     is a cut too when the whole picture changed."""
-    hist_d, pix_d, lum = frame_changes(frames)
+    hist_d, pix_d, form, tile = signals if signals is not None else cut_signals(frames)
     n = len(hist_d)
-    form = form_changes(frames)
-    tile = tile_changes(frames)
     around = [max([form[j] for j in range(max(1, i - 4), min(n, i + 5)) if abs(j - i) > 1], default=0.0) for i in range(n)]
     cuts = [i for i in range(1, n) if tile[i] >= tile_min and (
             (hist_d[i] >= hist_cut and pix_d[i] >= pix_cut)

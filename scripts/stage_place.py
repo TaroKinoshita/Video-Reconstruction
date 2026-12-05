@@ -83,6 +83,9 @@ def steadiest(S, runs: list) -> int:
     return cuts[int(np.abs(Y.mean(0)).mean(1).argmax())]
 
 
+SPREAD_MAX = 0.25  # people's sizes in one cut may disagree by this much and still set its metres
+
+
 def solve(S, info, J, ref: int, body: bool = False) -> dict:
     size = {c: J[c][0][2] for c in J}
     if body:  # each cut is already in metres by its people (stage_shots.py): keep that, DA3 only turns and shifts
@@ -91,15 +94,22 @@ def solve(S, info, J, ref: int, body: bool = False) -> dict:
     G = {c: mean_rot([M[:3, :3] @ CV @ S[f"s{c}_cam"][t, :3, :3].T for t, M, _ in J[c]]) for c in J}
     B = G[ref].T
     org = np.median([m * B @ M[:3, 3] - m / size[ref] * S[f"s{ref}_cam"][t, :3, 3] for t, M, _ in J[ref]], 0)
+    # cuts whose metres from people are not sure (no people measured, or their sizes disagree by more than a quarter)
+    # take their size from the joint DA3 run, relative to the sure cuts; a silent 1.0 put R224_d's first cut 4x off
+    sure = [c for c in J if (info[c].get("scale_spread") is not None and info[c]["scale_spread"] <= SPREAD_MAX)]
+    k_sure = float(np.median([m / size[c] for c in sure])) if sure else None
     out = {}
     for c in J:
         R = B @ G[c]
         yaw = np.arctan2(R[1, 0] - R[0, 1], R[0, 0] + R[1, 1])
         Rz = np.array([[np.cos(yaw), -np.sin(yaw), 0], [np.sin(yaw), np.cos(yaw), 0], [0, 0, 1]])
         s = 1.0 if body else m / size[c]
+        from_da3 = body and c not in sure and k_sure is not None
+        if from_da3:
+            s = (m / size[c]) / k_sure
         p = np.median([m * B @ M[:3, 3] - org - s * Rz @ S[f"s{c}_cam"][t, :3, 3] for t, M, _ in J[c]], 0)
         eye = np.median([m * B @ M[:3, 3] - org for _, M, _ in J[c]], 0)
-        out[c] = {"yaw": np.degrees(yaw), "xy": p[:2], "z": p[2], "scale": s, "eye": eye,
+        out[c] = {"yaw": np.degrees(yaw), "xy": p[:2], "z": p[2], "scale": s, "eye": eye, "size_from": "DA3" if from_da3 else "people" if body else "DA3",
                   "tilt": np.degrees(np.arccos(np.clip(R[2, 2], -1, 1)))}
     return out
 
@@ -155,7 +165,7 @@ def main() -> int:
         tilt = float(np.median([x["tilt"] for x in q]))
         ok = bool(np.ptp(ys) < 10 and sp < max(1.0, 0.1 * far) and tilt < 8)
         res[str(c)] = {"yaw_deg": round(float(med), 1), "xy": [round(float(v), 2) for v in np.median([x["xy"] for x in q], 0)],
-                       "scale": round(float(np.median([x["scale"] for x in q])), 3), "measured": ok,
+                       "scale": round(float(np.median([x["scale"] for x in q])), 3), "size_from": q[0]["size_from"], "measured": ok,
                        "why": f"joint DA3 run: turn spread {np.ptp(ys):.0f} deg, position spread {sp:.1f} m, floor tilt {tilt:.0f} deg"}
         line = f"cut {c}: {res[str(c)]}"
         if str(c) in hand and "xy" in hand[str(c)] and "xy" in hand.get(str(ref), {}):
