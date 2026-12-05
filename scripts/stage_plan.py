@@ -1,8 +1,10 @@
 """The floor plan that comes before building: what the film shows, where it stands, how much it matters.
 
-  python scripts/stage_plan.py NAME [--cut 0] [--origin X Y]   (after stage_make.py has measured the clip)
+  python scripts/stage_plan.py NAME [--cuts 0 1 ..] [--origin X Y]   (after stage_make.py has measured the clip)
 
-Writes runs/auto/NAME/plan.json (things in the place's own axes: x along the walls, so that boxes stay straight) and
+All placed cuts make one plan (default: every cut in stage.npz): a thing seen in several cuts is one thing.
+plan_cuts.png: wall points of each cut in its own colour; where two cuts see the same wall their lines must lie on
+each other (if not, the cuts disagree: placement or measurement is wrong). Writes runs/auto/NAME/plan.json (things in the place's own axes: x along the walls, so that boxes stay straight) and
 plan.png (from above, 1 m grid, people's ways in red). --origin: world point that becomes 0,0. Whoever builds the set reads both, looks at
 the film, and writes SET.py: h.origin(origin, yaw_deg) with the numbers of plan.json.
 """
@@ -22,31 +24,84 @@ from vrecon.analysis import auto_set, plan_set  # noqa: E402
 from vrecon.analysis.from_4d import load_4rc  # noqa: E402
 
 
+COLS = [(75, 25, 230), (75, 180, 60), (25, 225, 255), (200, 130, 0), (48, 130, 245), (180, 30, 145), (240, 240, 70), (230, 50, 240)]
+
+
+def agree(P, who, lo, hi, S, path):
+    """Each cut's wall points in its colour; per cut, the share of its points within 0.25 m of another cut's points,
+    among those near another cut at all (within 1 m). Low = the cuts see the same wall in different places."""
+    im = np.full(((hi[1] - lo[1]) * S, (hi[0] - lo[0]) * S, 3), 25, np.uint8)
+    for c in sorted(set(who.tolist())):
+        u = np.stack([(P[who == c, 0] - lo[0]) * S, (hi[1] - P[who == c, 1]) * S], 1).astype(int)
+        u = u[((u >= 0) & (u < im.shape[1::-1])).all(1)]
+        im[u[:, 1], u[:, 0]] = COLS[c % len(COLS)]
+        if len(u):
+            cv2.putText(im, f"cut {c}", tuple(map(int, u[len(u) // 2])), 0, 0.5, COLS[c % len(COLS)], 1)
+        mine, other = P[who == c], P[who != c]
+        if len(mine) and len(other):
+            def near(r):
+                k = np.round(mine / r).astype(int)
+                o2 = {tuple(q) for q in np.round(other / r).astype(int)}
+                return np.array([any((a + i, b + j) in o2 for i in (-1, 0, 1) for j in (-1, 0, 1)) for a, b in k])
+            n1 = near(1.0)
+            share = near(0.25)[n1].mean() if n1.any() else float("nan")
+            print(f"cut {c}: {n1.mean():.0%} of its walls near other cuts, of those {share:.0%} on the same line")
+    cv2.imencode(".png", im)[1].tofile(path)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("name")
-    ap.add_argument("--cut", type=int, default=0)
+    ap.add_argument("--cuts", type=int, nargs="*")
     ap.add_argument("--origin", type=float, nargs=2)
     a = ap.parse_args()
-    g, c, W_ = a.name, a.cut, Path(os.environ["LOCALAPPDATA"]) / "vrecon/work" / a.name
+    g, W_ = a.name, Path(os.environ["LOCALAPPDATA"]) / "vrecon/work" / a.name
     d = np.load(ROOT / f"runs/auto/{g}/stage.npz")
-    q = json.loads(str(d["info"]))["cuts"][str(c)]
-    p = np.load(W_ / f"{g}_shot{c:02d}.parts.npz")
-    names, M = {int(k): v for k, v in json.loads(str(p["id_map"])).items()}, p["masks"]
-    H, W = M.shape[1:]
-    fr = sampled(q["frames"])
-    m = load_4rc(W_ / f"rc_{g}{c:02d}/4rc.npz", W, H, fr)
-    w2c = np.linalg.inv(m.c2w)
-    z = np.einsum("nj,nhwj->nhw", w2c[:, 2, :3], m.pts) + w2c[:, 2, 3][:, None, None]
-    z = z * json.loads(str(np.load(W_ / "shots.npz", allow_pickle=True)["info"]))["shots"][c]["scale"]
-    uv = np.clip(np.round(m.src_uv).astype(int), 0, [W - 1, H - 1])
-    L, C, f = M[:, uv[..., 1], uv[..., 0]].astype(int), d[f"cam_{c}"][fr], q["lens_35mm"] / 36 * W
-    ray = np.stack([(m.src_uv[..., 0] - W / 2) / f, -(m.src_uv[..., 1] - H / 2) / f, -np.ones(z.shape[1:])], -1)
-    X = np.einsum("nhwj,nkj->nhwk", ray * z[..., None], C[:, :3, :3]) + C[:, None, None, :3, 3]
-    cut = np.stack([auto_set.jumps((1 / np.maximum(s, 0.05)).astype(np.float32)) for s in z])
+    info = json.loads(str(d["info"]))["cuts"]
+    shots = json.loads(str(np.load(W_ / "shots.npz", allow_pickle=True)["info"]))["shots"]
+    gid: dict[str, int] = {}
+    XS, LS, CUT, CS, WAYS, WHO = [], [], [], [], [], []
+    for c in (a.cuts if a.cuts else sorted(map(int, info))):
+        q = info[str(c)]
+        pf = W_ / f"{g}_shot{c:02d}.parts.npz"
+        if not pf.exists():
+            print(f"cut {c}: no names of things, left out")
+            continue
+        p = np.load(pf)
+        names, M = {int(k): v for k, v in json.loads(str(p["id_map"])).items()}, p["masks"]
+        H, W = M.shape[1:]
+        fr = sampled(q["frames"])
+        m = load_4rc(W_ / f"rc_{g}{c:02d}/4rc.npz", W, H, fr)
+        w2c = np.linalg.inv(m.c2w)
+        z = np.einsum("nj,nhwj->nhw", w2c[:, 2, :3], m.pts) + w2c[:, 2, 3][:, None, None]
+        z = z * shots[c]["scale"]
+        uv = np.clip(np.round(m.src_uv).astype(int), 0, [W - 1, H - 1])
+        L0, C, f = M[:, uv[..., 1], uv[..., 0]].astype(int), d[f"cam_{c}"][fr], q["lens_35mm"] / 36 * W
+        lut = np.zeros(max(names) + 2 if names else 2, int)  # this cut's label ids -> ids shared by all cuts (by name)
+        for k, v in names.items():
+            lut[k] = gid.setdefault(v, len(gid) + 1)
+        L = np.where(L0 >= 0, lut[np.clip(L0, 0, len(lut) - 1)], 0)
+        ray = np.stack([(m.src_uv[..., 0] - W / 2) / f, -(m.src_uv[..., 1] - H / 2) / f, -np.ones(z.shape[1:])], -1)
+        XS.append(np.einsum("nhwj,nkj->nhwk", ray * z[..., None], C[:, :3, :3]) + C[:, None, None, :3, 3])
+        LS.append(L)
+        CUT.append(np.stack([auto_set.jumps((1 / np.maximum(s, 0.05)).astype(np.float32)) for s in z]))
+        CS.append(C)
+        WAYS += [d[f"kp_{b}"][:, 9, :2] for b in q["bodies"]]
+        WHO += [c] * len(fr)
+    if not XS:
+        raise SystemExit("no cut has names of things")
+    hw = min(x.shape[1] for x in XS), min(x.shape[2] for x in XS)
+    X = np.concatenate([x[:, : hw[0], : hw[1]] for x in XS])
+    L = np.concatenate([x[:, : hw[0], : hw[1]] for x in LS])
+    cut = np.concatenate([x[:, : hw[0], : hw[1]] for x in CUT])
+    C, WHO = np.concatenate(CS), np.array(WHO)
+    names = {v: k for k, v in gid.items()}
     which = lambda *w: np.isin(L, [k for k, v in names.items() if v.split(",")[0].strip() in w]) & ~cut
-    wall = X[which("wall", "building")][::17]
-    wall = wall[(wall[:, 2] > 0.3) & (wall[:, 2] < 3)][:, :2]
+    wall_all = X[which("wall", "building")][::17]
+    wall_who = np.broadcast_to(WHO[:, None, None], L.shape)[which("wall", "building")][::17]
+    keepw = (wall_all[:, 2] > 0.3) & (wall_all[:, 2] < 3)
+    wall_all, wall_who = wall_all[keepw][:, :2], wall_who[keepw]
+    wall = wall_all
 
     def sharp(deg):  # walls seen end-on are thin lines: few places, many points
         r = np.radians(deg)
@@ -58,7 +113,7 @@ def main() -> int:
     R = np.array([[np.cos(r), -np.sin(r)], [np.sin(r), np.cos(r)]])  # world row vectors -> the place's axes
     Y = X.copy()
     Y[..., :2] = (X[..., :2] - o) @ R
-    ways = [(d[f"kp_{b}"][:, 9, :2] - o) @ R for b in q["bodies"]]
+    ways = [(w - o) @ R for w in WAYS]
     people = np.concatenate([np.c_[w, np.full(len(w), 0.9)] for w in ways]) if ways else None
     eye = (C[:, :2, 3] - o) @ R
     plan = plan_set.things(Y, L, cut, names, np.c_[eye, C[:, 2, 3]], people)
@@ -99,7 +154,9 @@ def main() -> int:
     for n, u in todo:
         cv2.putText(im, n, tuple(map(int, u)), 0, 0.5, (255, 255, 255), 1)
     cv2.imencode(".png", im)[1].tofile(out / "plan.png")
-    print("yaw", yaw, "camera", eye[0].round(2))
+    if len(set(WHO.tolist())) > 1:
+        agree(((wall_all - o) @ R), wall_who, lo, hi, S, out / "plan_cuts.png")
+    print("yaw", yaw, "camera", eye[0].round(2), "cuts", sorted(set(WHO.tolist())))
     for t in plan:
         print(t["importance"], t["id"], "at", t["at"], "size", t["size_m"], "share", t["share"])
     return 0
