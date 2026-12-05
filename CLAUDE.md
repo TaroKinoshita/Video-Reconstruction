@@ -3,6 +3,7 @@
 Research / non-commercial project: reconstruct reference video as an editable Blender scene, then V2V generation.
 
 ## Read first
+- `docs/PLAN_v3.md` (Japanese, 2026-12-05): current plan, phases 0-8, rules for reproducible mechanisms; `docs/EVAL_SET.md` = dev/judge clips and checklist.
 - `docs/HANDOFF_2026-12-05.md` (English): full history, current aim (Blender knowledge for Claude through the MCP), open problems. Start here.
 - `docs/PLAN_v2.md` (Japanese): plan after v1.0 (2026-11-19): LLM-built scene, structured and completed by the system, visibly better than a bare LLM after V2V.
 - `docs/AUTO_SCENE.md` (Japanese): the procedure from a film clip to a Blender scene of separate objects (`scripts/stage_make.py`): measure, floor plan, LLM builds, check.
