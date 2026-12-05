@@ -372,7 +372,11 @@ Placement itself (turn) is good when (1) and (2) are right.
 Cut detection fixed (2026-12-06, `vrecon.video.tile_changes`, `detect_shots_fine`): every cut must change at least 35 % of
 the picture's 6x6 tiles (a person passing the lens changed a part: false cut gone), and a form change standing 2.5x
 above its neighbours (form >= 0.45) is a cut when the whole picture changed (two views of the same room: missed cut found).
-All 5 test clips now give the true cuts; on the real clips on hand (subway B and the measured dev clips, judge clips
+Redone without per-clip fitting (2026-12-06, `scripts/cut_bench.py`): the numbers were first chosen on the same 5 clips
+they were judged on. Now chosen on 10 dev answer clips only (runs/synth_cuts/dev, F062/R224 seeds 3-7, plus the 5): zero
+errors for tile_min 0.25-0.35, soft_form 0.45-0.5, soft_peak 2-4; the middle (0.3, 0.45, 3.0) taken. Checked once on
+held-out answer clips of another scene never looked at before (splash 3.5/4.1/4.5, 2 seeds each, 18 cuts): 0 misses,
+0 false cuts. (splash 2.91 failed to render; not used.) Before this, all 5 test clips gave the true cuts; on the real clips on hand (subway B and the measured dev clips, judge clips
 not used) the cuts did not change. Placement of R224_a/R224_c was not measured again (hours of GPU).
 Size per cut (2026-12-06, `stage_place.py --body`): a cut whose people did not set its metres (none measured, or their
 sizes disagree by more than 25 %) took a silent 1.0 (R224_d cut 0: 4x off). Now such a cut takes its size from the joint

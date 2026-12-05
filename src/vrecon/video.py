@@ -211,8 +211,8 @@ def cut_signals(frames) -> tuple:
 
 
 def detect_shots_fine(frames, hist_cut: float = 0.9, pix_cut: float = 25.0, transition_max: int = 3,
-                      form_cut: float = 0.6, form_peak: float = 1.5, tile_min: float = 0.35,
-                      soft_form: float = 0.45, soft_peak: float = 2.5, signals: tuple | None = None) -> tuple[list[tuple[int, int]], dict]:
+                      form_cut: float = 0.6, form_peak: float = 1.5, tile_min: float = 0.3,
+                      soft_form: float = 0.45, soft_peak: float = 3.0, signals: tuple | None = None) -> tuple[list[tuple[int, int]], dict]:
     """Shot boundaries for edited footage (films): a cut where both the colour histogram and the pixels change at once
     (one test alone fires on fast motion or on lighting); no minimum shot length, so cuts a few frames apart are kept.
     Dark scenes cut between pictures of the same few colours, so a sudden change of the picture's form (brightness
