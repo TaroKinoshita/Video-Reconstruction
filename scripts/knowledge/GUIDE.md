@@ -1,4 +1,5 @@
 # How good scenes are built (read from finished Blender scenes)
+Before using a Blender feature, read its manual page: scripts/knowledge/MANUAL_NOTES.md (basics) and manual.py find/show (any page).
 1. Plan first: list every object a photo of this place would show: large, medium, small (30-80 things). Real sizes in metres. Choose the camera like a photographer: eye height or lower, 28-50 mm, something near in the foreground, depth behind, no flat wall straight on.
 2. No object is one box. Furniture = case + plinth + moulded top (3-6 steps in the profile) + recessed or raised panels + handles + gaps between parts. Bevel every edge (2-8 mm). Round things are lathed with a real profile. Legs taper or curve.
 3. Soft things: cloth has folds of unequal width that deepen towards the hem, thickness, and a seam or hem. Cushions bulge, sag where used, have piping.
