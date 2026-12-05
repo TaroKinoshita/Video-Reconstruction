@@ -6,16 +6,16 @@ M=[json.loads(l) for l in open(d+'/manifest.jsonl',encoding='utf8')]
 ids=[i for i,m in enumerate(M) if m['backend']=='blender'] if sys.argv[2]=='all' else [int(x) for x in sys.argv[2].split(',')]
 bad=total=0
 class Far(io.RawIOBase):
-    def __init__(s,url,size): s.u,s.n,s.p,s.got,s.c=url,size,0,0,{}
+    def __init__(s,url,size): s.u,s.n,s.p,s.got,s.c,s.far=url,size,0,0,{},None
     def seekable(s): return True
     def readable(s): return True
     def tell(s): return s.p
     def seek(s,o,w=0): s.p=[0,s.p,s.n][w]+o; return s.p
     def get(s,a,b):
         for t in range(6):
-            r=subprocess.run(['curl','-fsSL','--connect-timeout','20','-r',f'{a}-{b-1}',s.u],capture_output=True)
-            if r.returncode==0 and len(r.stdout)==b-a: s.got+=b-a; return r.stdout
-            time.sleep(4+3*t)
+            r=subprocess.run(['curl','-fsSL','--connect-timeout','6','--max-time','25','-w','%{stderr}%{url_effective}','-r',f'{a}-{b-1}',s.far or s.u],capture_output=True)
+            if r.returncode==0 and len(r.stdout)==b-a: s.got+=b-a; s.far=r.stderr.decode().strip(); return r.stdout
+            s.far=None; time.sleep(2+3*t)
         raise OSError('refused')
     def read(s,k=-1):
         k=s.n-s.p if k is None or k<0 else min(k,s.n-s.p)
