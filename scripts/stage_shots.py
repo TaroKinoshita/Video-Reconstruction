@@ -89,7 +89,7 @@ def main() -> int:
         if masks.shape[1:] != (H, W):
             masks = masks[:, np.arange(H) * masks.shape[1] // H][:, :, np.arange(W) * masks.shape[2] // W]
         lab = labels_at_model_pixels(m, masks)
-        ratio, body_up, ankles = [], [], []
+        ratio, body_up, ankles, stand = [], [], [], []
         for f in sorted(Path(f"{bodies}{k:02d}").glob("f*.json")):
             t, who = int(f.name[1:5]), f.stem[6:]
             i = int(np.argmin(np.abs(np.array(fr) - t)))
@@ -105,6 +105,7 @@ def main() -> int:
             if np.linalg.norm(v) > 1e-6:
                 body_up.append(m.c2w[i, :3, :3] @ (v / np.linalg.norm(v)))
                 ankles.append((m.c2w[i, :3, :3] @ K3[[13, 14]].mean(0), m.c2w[i, :3, 3]))  # metres; camera place in model units
+                stand.append((who, m.c2w[i, :3, :3] @ K3[[13, 14]].mean(0), m.c2w[i, :3, 3], m.c2w[i, :3, :3] @ (K3[6] - K3[5])))
         scale = float(np.median(ratio)) if ratio else 1.0
         P, C = [], []
         for i, f in enumerate(fr):
@@ -161,6 +162,15 @@ def main() -> int:
         _, first = np.unique(np.floor(P / vox).astype(np.int64), axis=0, return_index=True)
         first = np.random.default_rng(0).permutation(first)[:250000]
         data[f"s{k}_cam"], data[f"s{k}_pts"], data[f"s{k}_col"] = cam, P[first], C[first]
+        # where each tracked person stands (floor point) and which way the shoulders point, in the cut's own level
+        # metres: the same person on both sides of a cut joins the two cuts (scripts/stage_place_people.py)
+        ppl = []
+        for w in sorted({x[0] for x in stand}):
+            q = [(R @ (r + t * scale - org), R @ sv) for ww, r, t, sv in stand if ww == w]
+            xy = np.median([g[:2] for g, _ in q], 0)
+            sh = np.angle(np.mean([np.exp(1j * np.arctan2(v[1], v[0])) for _, v in q]), deg=True)
+            ppl.append([xy[0], xy[1], sh, len(q)])
+        data[f"s{k}_people"] = np.array(ppl).reshape(-1, 4)
         info = {"shot": k, "frames": n, "lens_35mm": 36 * float(np.median(m.K[:, 0, 0])) / W, "scale": scale,
                 "scale_spread": float(np.std(ratio) / scale) if ratio else None, "floor": round(share, 3) if found else None, "up_from": how,
                 "cam_height": round(float(cam[0, 2, 3]), 2), "wall_yaw": wall_yaw(P[first]),

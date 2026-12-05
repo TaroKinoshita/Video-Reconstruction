@@ -410,3 +410,13 @@ beat other turns/shifts by only 1.01-1.36x, and the matches it took were wrong (
 F062_a with all cuts: 2 -> 127 deg). Walls alone do not tell where a cut is. Next candidates: shared things (the same
 labelled thing in two cuts, as stage_plan already links them), or the people (the same person seen in two cuts stands
 in one place at the cut).
+
+Tried (2026-12-06, `scripts/stage_place_people.py`, not in the pipeline yet): joining unsure cuts through the people
+(floor spot and shoulder direction of each tracked person, now saved per cut as s{k}_people by stage_shots.py). On F062,
+where placement is right, the same people from different cuts land within about 0.5 m and 30 deg: the cue is real but
+rough. On R224 only 1-2 people are tracked per cut: a single person fits any pairing, so it chose wrong ones
+(R224_d: size 2.2 -> 1.1 but view 11 -> 23 deg; R224_c worse: 1.1 -> 1.4 m). Now a cut is joined only when at least two
+of its people land on placed people; on the R224 tests that never happens, so nothing changes.
+Conclusion for plain rooms: neither walls nor one person tell where a cut is; R224's room size stays off. The
+remaining cue is shared things (the same thing seen in two cuts), which needs labels per cut that the test clips do not
+have yet.
