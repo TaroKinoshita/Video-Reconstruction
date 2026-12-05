@@ -359,3 +359,13 @@ All results above for scene B used 4 cuts; the clip has 10 (dark cuts were misse
 places the cuts and scores them against the true cameras; the table is runs/synth/bench.md. Finished steps are skipped.
 Change placement settings only when the change helps across all places, never for one.
 First place F062_a: size 0.98 x truth, views 1-3 deg off, cameras 0.4-0.8 m off.
+Bench, 2026-12-05 (24-frame cuts, two camera sets per place):
+| place | cuts found | size | cameras off (median m) | worst cut | view off |
+|---|---|---|---|---|---|
+| F062_a | 4/4 | 0.98 | 0.62 | 0.78 | 2 |
+| F062_b | 4/4 | 1.22 | 0.55 | 0.80 | 1 |
+| R224_c | 3/4 | 1.13 | 2.03 | 2.36 | 82 |
+| R224_d | 4/4 | 2.19 | 0.65 | 1.32 | 10 |
+Weak points common to places: (1) cut detection (a person passing the lens made a false cut; two cuts of the same room
+merged), (2) size per cut: in R224_d cuts 2 and 3 move several metres where the true camera moves under 0.4 m.
+Placement itself (turn) is good when (1) and (2) are right.
