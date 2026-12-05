@@ -1,7 +1,10 @@
 """code.py DIR ids : only the .py/.md files out of the big workspace zips, by byte ranges"""
 import sys,os,json,io,zipfile,time,subprocess
-d,ids=sys.argv[1],[int(x) for x in sys.argv[2].split(',')]
+d=sys.argv[1]
 M=[json.loads(l) for l in open(d+'/manifest.jsonl',encoding='utf8')]
+# 'all' = every Blender item; run again to go on where it stopped
+ids=[i for i,m in enumerate(M) if m['backend']=='blender'] if sys.argv[2]=='all' else [int(x) for x in sys.argv[2].split(',')]
+bad=total=0
 class Far(io.RawIOBase):
     def __init__(s,url,size): s.u,s.n,s.p,s.got,s.c=url,size,0,0,{}
     def seekable(s): return True
@@ -24,13 +27,15 @@ class Far(io.RawIOBase):
     def readinto(s,b): x=s.read(len(b)); b[:len(x)]=x; return len(x)
 for i in ids:
     o=f'{d}/src/{i}'
-    if os.path.exists(o+'/build_scene.py'): continue
+    if os.path.exists(o+'/.done') or (sys.argv[2]!='all' and os.path.exists(o+'/build_scene.py')): continue
+    if bad>=8 or total>4e9: print('STOPPED: refused 8 times in a row, or 4 GB fetched'); break
     try:
         f=Far(M[i]['workspace_url'],int(M[i]['workspace_bytes'])); z=zipfile.ZipFile(f); n=0
         for e in z.infolist():
             b=os.path.basename(e.filename)
             if b.endswith('.py') and e.file_size<600000:
                 os.makedirs(o,exist_ok=True); open(f'{o}/{b}','wb').write(z.read(e)); n+=1
+        os.makedirs(o,exist_ok=True); open(o+'/.done','w').close(); bad=0; total+=f.got
         print(i,n,'files',f.got//1000,'KB of',f.n//1000,flush=True)
-    except Exception as x: print(i,'failed',repr(x)[:120],flush=True)
+    except Exception as x: bad+=1; print(i,'failed',repr(x)[:120],flush=True)
     time.sleep(1)
