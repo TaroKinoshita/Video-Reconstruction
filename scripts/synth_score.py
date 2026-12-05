@@ -5,7 +5,8 @@
 The placed cameras of every cut (its own cameras from SHOTS.npz, moved by PLACE.json) are laid on the true ones with one
 turn, size and shift for the whole clip (the common space has no fixed origin). Per cut: how far its cameras are from the
 truth (m), how much its view direction is off (deg). OUT.png: top view, true cameras grey, placed ones in colour.
-Assumes the measured cuts are the clip's cuts in order (checks the frame counts).
+Frames are matched to the truth by their place in the clip (shots_*.json next to SHOTS.npz), so a missed or extra cut
+does not stop the score: it shows as error, and the cut count found is printed.
 """
 import json
 import sys
@@ -31,18 +32,18 @@ def main() -> int:
     S = np.load(sys.argv[2], allow_pickle=True)
     info = json.loads(str(S["info"]))["shots"]
     P = json.loads(Path(sys.argv[3]).read_text("utf-8"))["cuts"]
-    if len(info) != len(truth):
-        print(f"measured {len(info)} cuts, the clip has {len(truth)}: cut detection differs, scores would be wrong")
-        return 1
+    spans = json.loads(next(Path(sys.argv[2]).parent.glob("shots_*.json")).read_text("utf-8"))["shots"]
+    TT = np.concatenate([np.array(t["c2w"]) for t in truth])  # true camera of every frame of the clip
+    TC = np.concatenate([[k] * len(t["c2w"]) for k, t in enumerate(truth)])
+    print(f"cuts found {len(spans)} of {len(truth)}" + ("" if len(spans) == len(truth) else ": cut detection is wrong here"))
     A, B, LA, LB, who = [], [], [], [], []
-    for c, t in enumerate(truth):
+    for c, (s0, s1) in enumerate(spans):
         if str(c) not in P or "xy" not in P[str(c)]:
             continue
-        M = S[f"s{c}_cam"]
-        p, look = placed(M, P[str(c)])
-        T = np.array(t["c2w"])[: len(p)]
-        n = min(len(p), len(T))
-        A.append(p[:n, :2]); B.append(T[:n, :2, 3]); LA.append(look[:n, :2]); LB.append(-T[:n, :2, 2]); who += [c] * n
+        p, look = placed(S[f"s{c}_cam"], P[str(c)])
+        n = min(len(p), s1 - s0)
+        T = TT[s0:s0 + n]
+        A.append(p[:n, :2]); B.append(T[:, :2, 3]); LA.append(look[:n, :2]); LB.append(-T[:, :2, 2]); who += list(TC[s0:s0 + n])
     A, B, LA, LB, who = np.concatenate(A), np.concatenate(B), np.concatenate(LA), np.concatenate(LB), np.array(who)
     za, zb = A[:, 0] + 1j * A[:, 1], B[:, 0] + 1j * B[:, 1]  # one similarity in the plane: zb = k za + d
     ma, mb = za.mean(), zb.mean()
@@ -54,7 +55,7 @@ def main() -> int:
     print(f"whole clip: size {abs(k):.2f} x the truth, turned {np.degrees(np.angle(k)):.0f} deg")
     for c in sorted(set(who)):
         m = who == c
-        print(f"cut {c}: cameras {np.median(err[m]):.2f} m off, view {np.median(ang[m]):.0f} deg off, measured {P[str(c)].get('measured', True)}")
+        print(f"true cut {c}: cameras {np.median(err[m]):.2f} m off, view {np.median(ang[m]):.0f} deg off, ")
     print(f"all: {np.median(err):.2f} m, {np.median(ang):.0f} deg")
     if len(sys.argv) > 4:
         W, pts = 700, np.r_[zb, fit]

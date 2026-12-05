@@ -43,9 +43,10 @@ def place(name: str, scene: str, refine: bool, seed: str = "1") -> dict:
             run(PY + ["scripts/stage_place_refine.py", W / "shots.npz", P, O / "place_refined.json"])
         P = O / "place_refined.json"
     s = run(PY + ["scripts/synth_score.py", O / "truth.json", W / "shots.npz", P, O / f"score_{P.stem}.png"])
+    found = re.search(r"cuts found (\d+ of \d+)", s)
     m = re.search(r"size ([\d.]+) x.*?all: ([\d.]+) m, (\d+) deg", s, re.S)
     worst = max((float(x) for x in re.findall(r"cameras ([\d.]+) m off", s)), default=float("nan"))
-    return {"name": name, "size": m.group(1), "pos": m.group(2), "worst": f"{worst:.2f}", "view": m.group(3)} if m else {"name": name, "error": s[-300:]}
+    return {"name": name, "size": m.group(1), "pos": m.group(2), "worst": f"{worst:.2f}", "view": m.group(3), "found": found.group(1) if found else "?"} if m else {"name": name, "error": s[-300:]}
 
 
 def main() -> int:
@@ -53,12 +54,15 @@ def main() -> int:
     ap.add_argument("places", nargs="+")
     ap.add_argument("--refine", action="store_true")
     a = ap.parse_args()
-    rows = ["| place | size vs truth | cameras off (median m) | worst cut (m) | view off (deg) |", "|---|---|---|---|---|"]
+    rows = ["| place | cuts found | size vs truth | cameras off (median m) | worst cut (m) | view off (deg) |", "|---|---|---|---|---|---|"]
     for p in a.places:
         name, scene = p.split("=", 1)
         scene, _, seed = scene.partition("@")
-        r = place(name, scene, a.refine, seed or "1")
-        rows.append(f"| {name} | {r['size']} | {r['pos']} | {r['worst']} | {r['view']} |" if "size" in r else f"| {name} | {r['error']} | | | |")
+        try:
+            r = place(name, scene, a.refine, seed or "1")
+        except SystemExit as e:  # one place failing does not stop the others
+            r = {"name": name, "error": str(e).splitlines()[-1][:120]}
+        rows.append(f"| {name} | {r['found']} | {r['size']} | {r['pos']} | {r['worst']} | {r['view']} |" if "size" in r else f"| {name} | {r['error']} | | | |")
         print(rows[-1], flush=True)
     (ROOT / "runs/synth/bench.md").write_text("\n".join(rows) + "\n", encoding="utf-8")
     print("\n".join(rows))
