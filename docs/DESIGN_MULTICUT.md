@@ -382,3 +382,13 @@ Size per cut (2026-12-06, `stage_place.py --body`): a cut whose people did not s
 sizes disagree by more than 25 %) took a silent 1.0 (R224_d cut 0: 4x off). Now such a cut takes its size from the joint
 DA3 run, relative to the sure cuts (`size_from` in PLACE.json). F062_a/b unchanged; R224_d not better (0.70 m, size 2.2x):
 there the joint DA3 run itself is unsure (plain rendered walls), a separate problem.
+
+R224 measured again with the new cut detection (2026-12-06, runs/synth/R224_c2, R224_d2; same clips and cameras):
+| place | cuts found | size | off median (m) | worst (m) | view off (deg) |
+|---|---|---|---|---|---|
+| R224_c (before) | 3/4 | 1.13 | 2.03 | - | 82 |
+| R224_c2 | 4/4 | 1.44 | 1.11 | 2.53 | 12 |
+| R224_d (before, size fix) | 4/4 | 2.19 | 0.70 | 1.32 | 10 |
+| R224_d2 | 4/4 | 2.21 | 0.70 | 1.29 | 9 |
+R224_c: all cuts now found, the turn is right (82 -> 12 deg), cameras about half as far off. Left in both: size 1.4-2.2x,
+the joint DA3 run unsure on plain rendered walls (Phase 2's remaining problem).
