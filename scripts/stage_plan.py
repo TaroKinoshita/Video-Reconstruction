@@ -49,6 +49,26 @@ def agree(P, who, lo, hi, S, path):
     cv2.imencode(".png", im)[1].tofile(path)
 
 
+def sides(P, eye):
+    """How much of each side of the place the film shows (wall points along it, in the place's axes), and which sides
+    were never faced: the room's box from the walls (5-95 %), each side cut in 0.5 m pieces, a piece is seen when wall
+    points lie within 0.4 m of the side there. Unseen sides are what phase 3 must fill."""
+    if len(P) < 50:
+        return {}
+    lo, hi = np.percentile(P, 5, 0), np.percentile(P, 95, 0)
+    lo, hi = np.minimum(lo, eye.min(0) - 0.5), np.maximum(hi, eye.max(0) + 0.5)
+    res = {}
+    for ax, name in ((0, "x"), (1, "y")):
+        for end, sign in ((lo[ax], "-"), (hi[ax], "+")):
+            near = np.abs(P[:, ax] - end) < 0.4
+            along = P[near, 1 - ax]
+            bins = np.arange(lo[1 - ax], hi[1 - ax] + 0.5, 0.5)
+            seen = np.histogram(along, bins)[0] > 2 if len(bins) > 1 else np.zeros(0, bool)
+            res[sign + name] = {"at_m": round(float(end), 2), "length_m": round(float(hi[1 - ax] - lo[1 - ax]), 1),
+                                "seen": round(float(seen.mean()) if len(seen) else 0.0, 2)}
+    return res
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("name")
@@ -121,7 +141,7 @@ def main() -> int:
         t.pop("frames")
     out = ROOT / f"runs/auto/{g}"
     (out / "plan.json").write_text(json.dumps({"origin": o.tolist(), "yaw_deg": yaw, "camera": np.c_[eye, C[:, 2, 3]][[0, -1]].round(2).tolist(),
-                                               "things": plan}, indent=1), encoding="utf-8")
+                                               "things": plan, "sides": sides((wall_all - o) @ R, eye)}, indent=1), encoding="utf-8")
     keep = (Y[..., 2] > -0.5) & (Y[..., 2] < 2.6) & ~cut
     lo, hi = np.percentile(Y[keep][:, :2], [1, 99], axis=0)
     lo, hi = np.floor(np.minimum(lo, eye.min(0)) - 0.5).astype(int), np.ceil(np.maximum(hi, eye.max(0)) + 0.5).astype(int)

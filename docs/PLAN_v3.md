@@ -31,4 +31,6 @@
 - フェーズ0に着手。
 - フェーズ4の材料：マニュアル検索と基本のまとめ（`scripts/knowledge/MANUAL_NOTES.md`）は完了。
   手本コード（3DCodeFactory）は収集中。GPT向けの指示書は `docs/GPT_MANUAL_BRIEF.md`。
-- フェーズ6はほぼできている。フェーズ1・2は部分的（`scripts/stage_make.py`）。
+- フェーズ6はほぼできている。フェーズ1は部分的（`scripts/stage_make.py`）。
+- フェーズ2：答え付きテスト台（`scripts/synth_bench.py`）、全カットで1枚の図面とカット間の食い違いの絵（`scripts/stage_plan.py`）。
+- フェーズ3：準備のみ（`docs/PHASE3_UNSEEN.md`、`scripts/unseen_prep.py`）。映像から何がありそうか推測してから絵やプロンプトを作る。
