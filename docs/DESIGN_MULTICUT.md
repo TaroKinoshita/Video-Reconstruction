@@ -403,3 +403,10 @@ not the cause. Found two separate faults:
 2. Not fixed: the joint DA3 run itself places the cuts badly in the plain room (size 1.5-2.2x, R224_c cut 3 turned
    around): placement scores did not change with the fix above. Needs another way to join cuts where DA3 is unsure
    (shared things seen in both cuts, wall directions), not done.
+
+Tried and not adopted (2026-12-06, `scripts/stage_place_walls.py`, not in the pipeline): joining cuts by their wall maps
+seen from above (turns along the wall directions, shift by FFT correlation). In rooms the walls are boxes: the best match
+beat other turns/shifts by only 1.01-1.36x, and the matches it took were wrong (R224_d worse: view 11 -> 135 deg;
+F062_a with all cuts: 2 -> 127 deg). Walls alone do not tell where a cut is. Next candidates: shared things (the same
+labelled thing in two cuts, as stage_plan already links them), or the people (the same person seen in two cuts stands
+in one place at the cut).
