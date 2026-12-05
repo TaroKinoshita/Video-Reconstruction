@@ -3,7 +3,7 @@
   blender -b --factory-startup --disable-autoexec SCENE.blend -P src/vrecon/scene/synth_cuts.py -- OUT_DIR [--cuts 4] [--frames 48] [--seed 1]
 
 Cameras are chosen the same way for any scene: standing places inside the closed space (floor below, ceiling or sky
-above, nothing within 0.6 m), eye height 1.1-1.8 m, looking at a person when there is one (else at the middle of the
+above, nothing within 0.6 m during the whole cut), eye height 1.1-1.8 m, looking at a person when there is one (else at the middle of the
 place), lens 24-50 mm, each cut from a direction at least 40 degrees from the others, with a slow push or slide.
 Writes OUT_DIR/cut_NN/0001.png ... and OUT_DIR/truth.json: per cut its first frame in the scene and the camera
 (4x4 world matrix, Blender axes) and lens per frame. The film's own cameras and markers are not used.
@@ -65,7 +65,19 @@ def target(f):
     return sum(P, Vector()) / len(P)
 
 
-def good_place(t):
+def clear(eye, f):
+    """At frame f: nothing within 0.6 m around the eye, and the people (or the middle) in view."""
+    sc.frame_set(f)
+    if any(ray(eye, (math.cos(b), math.sin(b), 0), 0.6) is not None for b in np.linspace(0, 2 * math.pi, 12, endpoint=False)):
+        return False
+    t = target(f)
+    dist = (t - eye).length
+    seen = ray(eye, t - eye, dist)
+    return seen is None or seen >= 0.8 * dist
+
+
+def good_place(t, f0):
+    """Places that stay clear for the whole cut (people move: checked at its first, middle and last frame)."""
     for _ in range(4000):
         r, a = rng.uniform(1.5, 0.45 * span), rng.uniform(0, 2 * math.pi)
         x, y = t.x + r * math.cos(a), t.y + r * math.sin(a)
@@ -76,11 +88,7 @@ def good_place(t):
         up = ray(eye, (0, 0, 1), 50)
         if up is not None and up < 0.4:
             continue
-        if any((d := ray(eye, (math.cos(b), math.sin(b), 0), 0.6)) is not None for b in np.linspace(0, 2 * math.pi, 12, endpoint=False)):
-            continue
-        dist = (t - eye).length
-        seen = ray(eye, t - eye, dist)
-        if seen is not None and seen < 0.8 * dist:
+        if not all(clear(eye, f) for f in (f0, f0 + FRAMES // 2, f0 + FRAMES - 1)):
             continue
         yield eye, a
 
@@ -99,7 +107,7 @@ for k in range(CUTS):
     f0 = sc.frame_start + int(k * max(0, length - FRAMES) / max(1, CUTS - 1))
     t0 = target(f0)
     pick = None
-    for eye, a in good_place(t0):
+    for eye, a in good_place(t0, f0):
         if all(abs((a - b + math.pi) % (2 * math.pi) - math.pi) > math.radians(40) for b in dirs):
             pick = (eye, a)
             break
