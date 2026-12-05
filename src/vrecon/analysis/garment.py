@@ -227,10 +227,6 @@ def face(Vs, Ks, lab, w):
         patch(cx, mid[2], 0.0145, 0.0058, 0.25 * skin, 0.0008)
         patch(cx, mid[2] - 0.0006, 0.0125, 0.0042, np.array([0.45, 0.42, 0.40]), 0.0014)
         patch(cx, mid[2], 0.0048, 0.0044, np.array([0.02, 0.013, 0.009]), 0.0020)
-    if w.get("lips"):
-        nose = (Ks[i][0] - ears) @ A.T
-        for dz, b, k in ((0.0020, 0.0036, 0.9), (-0.0036, 0.0044, 1.0)):
-            patch(nose[0], nose[2] - 0.0285 + dz, 0.023, b, k * np.array(w["lips"]), 0.0010, power=1.5)
     if w.get("glasses"):
         black, y0 = np.array([0.004, 0.004, 0.004]), depth(mid[0], mid[2] + 0.004) + 0.009
         for sx in (-1, 1):

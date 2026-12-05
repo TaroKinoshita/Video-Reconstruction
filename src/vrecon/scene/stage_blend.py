@@ -75,6 +75,16 @@ sc.render.fps = max(1, round(fps))
 sc.render.fps_base = sc.render.fps / fps
 
 
+def beside(name):
+    spec = importlib.util.spec_from_file_location(name, Path(__file__).with_name(name + ".py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+materials = beside("materials")
+
+
 def collection(name, parent=None):
     c = bpy.data.collections.new(name)
     (parent or sc.collection).children.link(c)
@@ -397,21 +407,6 @@ def stripes(ob, up, rgb, every, share):
     nt.links.new(mx.outputs[2], b.inputs["Base Color"])
 
 
-def folds(ob, rest, strength=0.35):
-    """Cloth: a soft sheen and shallow folds that stay where they are on the garment."""
-    at = ob.data.attributes.new("rest", "FLOAT_VECTOR", "POINT")
-    at.data.foreach_set("vector", np.asarray(rest, np.float32).ravel())
-    nt = ob.data.materials[0].node_tree
-    b, a, mp, no, bu = nt.nodes["Principled BSDF"], *(nt.nodes.new("ShaderNode" + k) for k in ("Attribute", "Mapping", "TexNoise", "Bump"))
-    a.attribute_name = "rest"
-    mp.inputs["Scale"].default_value = (1, 1, 0.45)
-    no.inputs["Scale"].default_value, no.inputs["Detail"].default_value, no.inputs["Distortion"].default_value = 9, 2, 0.8
-    bu.inputs["Strength"].default_value, bu.inputs["Distance"].default_value = strength, 0.02
-    for p, q in ((a.outputs["Vector"], mp.inputs[0]), (mp.outputs[0], no.inputs["Vector"]), (no.outputs["Fac"], bu.inputs["Height"]), (bu.outputs[0], b.inputs["Normal"])):
-        nt.links.new(p, q)
-    b.inputs["Sheen Weight"].default_value = 0.05
-
-
 def under(o, hidden, name):
     vg = o.vertex_groups.new(name="under clothes")
     vg.add(np.flatnonzero(hidden).tolist(), 1.0, "REPLACE")
@@ -431,10 +426,10 @@ def wear(name, pid, ts, a, n, col, seen, w):
             if m_[1] != "shoes" and 100 < len(d[g + "_f"]) < 2000:
                 sm = o.modifiers.new("smooth", "SUBSURF")  # few, level rows; rounded when shown
                 sm.levels = sm.render_levels = 1
-            if m_[1] != "shoes":
-                folds(o, d[k][0])
             if m_[1] in ("top", "sleeves") and w.get("stripes"):
                 stripes(o, d[g + "_up"], *w["stripes"])
+            if m_[1] != "shoes":
+                materials.cloth(o, d[k][0], d[f"kp_{pid}"][0] if f"kp_{pid}" in d.files else None)
 
 
 def suit(ob, uvw, shirt, tie):
@@ -503,14 +498,18 @@ for c, (a, n) in slots.items():
         pc = collection(f"{who}_cut{c}", people)
         ts = d[f"body_{pid}_t"]
         seen = info["cuts"][str(c)].get("seen", {}).get(pid)
-        bo = animated(f"{who}_{c}_body", d[f"body_{pid}_v"], d[f"body_{pid}_f"], ts, a, n, pc, rgb=d[f"body_{pid}_col"], seen=seen)
+        kp_, rgb_ = d[f"kp_{pid}"][0], d[f"body_{pid}_col"]
+        rgb_ = materials.lips(materials.blood(rgb_, d[f"body_{pid}_v"][0], materials.face_spots(kp_)), d[f"body_{pid}_v"][0], kp_, w.get("lips"))
+        bo = animated(f"{who}_{c}_body", d[f"body_{pid}_v"], d[f"body_{pid}_f"], ts, a, n, pc, rgb=rgb_, seen=seen)
+        materials.skin(bo, d[f"body_{pid}_v"][0])
         if f"body_{pid}_hidden" in d.files:  # skin under clothes is masked, not cut away: switch the modifier off to undress
             under(bo, d[f"body_{pid}_hidden"], "under clothes (off: bare skin)")
         wear(f"{who}_{c}", pid, ts, a, n, pc, seen, w)
         if f"suit_{pid}" in d.files:
             suit(bo, d[f"suit_{pid}"], w["shirt"], w.get("tie", [0.01] * 3))
         if f"hair_{pid}_v" in d.files:
-            animated(f"{who}_{c}_hair", d[f"hair_{pid}_v"], d[f"hair_{pid}_f"], ts, a, n, pc, colour=w.get("hair", [0.015, 0.01, 0.008]), rough=0.7, seen=seen)
+            ho = animated(f"{who}_{c}_hair", d[f"hair_{pid}_v"], d[f"hair_{pid}_f"], ts, a, n, pc, colour=w.get("hair", [0.015, 0.01, 0.008]), rough=0.7, seen=seen)
+            materials.hair(ho, d[f"hair_{pid}_v"][0])
         if f"face_{pid}_v" in d.files:
             animated(f"{who}_{c}_face", d[f"face_{pid}_v"], d[f"face_{pid}_f"], ts, a, n, pc, rgb=d[f"face_{pid}_col"], rough=0.3, seen=seen)
         for g in ("jacket", "skirt"):
@@ -525,6 +524,7 @@ for c, (a, n) in slots.items():
                     up = -np.repeat(np.r_[0, np.cumsum(np.linalg.norm(np.diff(R_.mean(1), axis=0), axis=1))], 48)
                     if w.get("stripes"):
                         stripes(o, up, *w["stripes"])
+                    materials.cloth(o, V_[0], d[f"kp_{pid}"][0] if w.get("jacket") else None)
                     if w.get("petticoat"):
                         Q_ = V_.reshape(len(V_), -1, 48, 3)
                         mid = Q_.mean(2, keepdims=True)
@@ -541,14 +541,7 @@ for e in info.get("extras", []):
         w = info["people"][info["cuts"][src.split("p")[0]]["bodies"][src]]
         suit(eo, d[k + "_suit"], w["shirt"], w.get("tie", [0.01] * 3))
 
-def beside(name):
-    spec = importlib.util.spec_from_file_location(name, Path(__file__).with_name(name + ".py"))
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    return m
-
-
-props, materials = beside("set_props"), beside("materials")
+props = beside("set_props")
 spec = importlib.util.spec_from_file_location("set_script", argv[1])
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
