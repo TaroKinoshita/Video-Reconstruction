@@ -342,3 +342,14 @@ GVHMR の体（関節）を 4RC の同じ画素の奥行きと比べ、カット
 ## 2026-12-04: scene B was cut wrongly
 
 All results above for scene B used 4 cuts; the clip has 10 (dark cuts were missed). Measured again with the right cuts: PLAN_v1_1.md 12.25.
+
+## 10. PLAN v3 フェーズ2：手のクリックなしで置く（2026-12-05、地下鉄 B で開発、屋上 A は判定用なので開かない）
+
+- 道具：`scripts/stage_place_view.py`（全カットの点とカメラを真上から重ねる。正しく置けていれば、同じ壁が 1 本の線になる）、
+  `stage_place.py --body`（大きさは各カットの人の背丈で決めたメートルのまま。DA3 は回転と位置だけ）、
+  `scripts/stage_place_refine.py`（① 壁を共通の直角の軸にそろえる、最大 15 度 ② 壁の点を、置いたカットの壁に滑らせて重ねる）。
+- 絵：`runs/movie/stageB/place_view/`（hand = 手で決めた置き方、auto = DA3 のまま、auto_body = 人の背丈、auto_refined = ①②の後）。
+- 見た結果：手の置き方は、通路の左右の壁が平行な直線になる。自動はどれも、カットごとに壁が少しずつ曲がって交わる。
+  ①②で少し良くなったが、手の置き方にはまだ届かない。通路の長さも自動は手より約 2 割短い（手の値も「柱の間隔 5.9 m」という仮定）。
+- 原因の見立て：カットごとの壁の向き（`wall_yaw`）が当てにならないカットがある（カット 6 は 45 度＝向きが決まっていない、カット 0 は他と 10 度ずれる）。
+  ①はその値を信じるので、悪いカットを曲げてしまう。

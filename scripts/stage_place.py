@@ -83,8 +83,10 @@ def steadiest(S, runs: list) -> int:
     return cuts[int(np.abs(Y.mean(0)).mean(1).argmax())]
 
 
-def solve(S, info, J, ref: int) -> dict:
+def solve(S, info, J, ref: int, body: bool = False) -> dict:
     size = {c: J[c][0][2] for c in J}
+    if body:  # each cut is already in metres by its people (stage_shots.py): keep that, DA3 only turns and shifts
+        size = {c: float(np.median([z for _, _, z in J[c]])) for c in J}
     m = float(np.median(list(size.values())))  # one size for all: a single cut can be off by a third
     G = {c: mean_rot([M[:3, :3] @ CV @ S[f"s{c}_cam"][t, :3, :3].T for t, M, _ in J[c]]) for c in J}
     B = G[ref].T
@@ -94,7 +96,7 @@ def solve(S, info, J, ref: int) -> dict:
         R = B @ G[c]
         yaw = np.arctan2(R[1, 0] - R[0, 1], R[0, 0] + R[1, 1])
         Rz = np.array([[np.cos(yaw), -np.sin(yaw), 0], [np.sin(yaw), np.cos(yaw), 0], [0, 0, 1]])
-        s = m / size[c]
+        s = 1.0 if body else m / size[c]
         p = np.median([m * B @ M[:3, 3] - org - s * Rz @ S[f"s{c}_cam"][t, :3, 3] for t, M, _ in J[c]], 0)
         eye = np.median([m * B @ M[:3, 3] - org for _, M, _ in J[c]], 0)
         out[c] = {"yaw": np.degrees(yaw), "xy": p[:2], "z": p[2], "scale": s, "eye": eye,
@@ -117,6 +119,7 @@ def main() -> int:
     ap.add_argument("--per", type=int, default=3)
     ap.add_argument("--runs", type=int, default=5)
     ap.add_argument("--compare", type=Path)
+    ap.add_argument("--body", action="store_true", help="keep each cut's own metres (from its people); DA3 gives turn and shift")
     a = ap.parse_args()
     S = np.load(a.shots, allow_pickle=True)
     S = {k: S[k] for k in S.files}
@@ -135,7 +138,7 @@ def main() -> int:
             f.write_text(json.dumps({c: [(t, M.tolist(), z) for t, M, z in q] for c, q in J.items()}), encoding="utf-8")
         runs.append(J)
     ref = a.ref if a.ref is not None else steadiest(S, runs)
-    runs = [solve(S, info, J, ref) for J in runs]
+    runs = [solve(S, info, J, ref, a.body) for J in runs]
     hand = json.loads(a.compare.read_text("utf-8"))["cuts"] if a.compare else {}
     res = {}
     for c in cuts:
