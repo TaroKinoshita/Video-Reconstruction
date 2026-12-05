@@ -9,5 +9,10 @@ Before using a Blender feature, read its manual page: scripts/knowledge/MANUAL_N
 7. Nothing is new or perfectly placed: turn things 2-15 degrees, vary heights, stack, lean, leave one drawer open. Things touch what they stand on; no floating, no sinking.
 8. Light tells the time of day: one clear main source with a direction and a soft shadow, a weak opposite colour as fill, small practical lamps that glow. Dark corners are good. Keep whites below clipping.
 9. Fill the empty surfaces: walls get trim, switches, pictures; floors get boards, rugs, dust; outside the window is something.
+10. Care follows the LOD the check measures (lod.json: how much of the picture each thing really covers).
+   LOD 1 (over 4%): real parts, mouldings, handles, gaps, bevel 2-3 segments, patterned material with bump, small things on it.
+   LOD 2 (0.8-4%): main parts and silhouette right, bevel 1-2 segments, material with colour variation.
+   LOD 3 (under 0.8%): simple shape of the right size and colour, soft edges. U (never seen): simplest closed shape that makes the place plausible
+   from other angles; no fine leaves, carving or patterns. Spend the effort on LOD 1 first.
 # Questions before you stop (answer from your picture, fix every "no")
 Is it clear at first sight what place and time this is? Does every large thing have visible parts and edges that catch light? Is anything floating, sinking or cutting through? Is any large surface plain? Are there three sizes of things? Does cloth look like cloth, plants like plants? Is the light directional, and is nothing burnt out or lost in black? Would a photographer choose this frame?

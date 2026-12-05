@@ -82,7 +82,11 @@ def main() -> int:
     encode_mp4(np.stack(out), str(o / "compare.mp4"), fps=float(np.load(d / "shots.npz")["fps"]))
     r = subprocess.run([BLENDER, "-b", str(o / "scene.blend"), "-P", str(ROOT / "src/vrecon/scene/stage_check.py"), "--", str(o / "plan.json")],
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
-    print("\n".join(x for x in r.stdout.splitlines() if x.startswith("CHECK")) or "check failed\n" + (r.stdout + r.stderr)[-1500:])
+    print("\n".join(x for x in r.stdout.splitlines() if x.startswith(("CHECK", "LOD"))) or "check failed\n" + (r.stdout + r.stderr)[-1500:])
+    (o / "lod").mkdir(exist_ok=True)  # pictures coloured by LOD: did the care go where the film looks?
+    subprocess.run([BLENDER, "-b", str(o / "scene.blend"), "-P", str(ROOT / "src/vrecon/scene/lod_view.py"), "--", str(o / "lod.json"), str((o / "lod" / "view").resolve())],
+                   capture_output=True, text=True, encoding="utf-8", errors="replace")
+    print("LOD pictures:", o / "lod")
     print("finished:", o / "compare.mp4")
     return 0
 

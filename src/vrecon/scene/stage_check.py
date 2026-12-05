@@ -3,7 +3,8 @@
   blender -b SCENE.blend -P src/vrecon/scene/stage_check.py -- PLAN.json
 
 Missing: things the film shows (floor plan) with nothing at that place. Floating: nothing under it and no wall at its side. Bare: tables and
-shelves with nothing on them. Plain: large in the picture but hardly any shape. Open: directions in which one looks out of the closed place.
+shelves with nothing on them. Plain: large in the picture but hardly any shape. Overbuilt: barely or never seen but heavy.
+LOD per thing from how much of the picture it really covers (rays from the scene's own camera, things in front hide it). Open: directions in which one looks out of the closed place.
 """
 import json
 import sys
@@ -11,7 +12,6 @@ from pathlib import Path
 
 import bpy
 import numpy as np
-from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
 
 sc = bpy.context.scene
@@ -118,19 +118,43 @@ for t in solid:  # level surfaces at the height of a table, counted by what stan
                 if len(on) < 2:
                     report.append(("bare", t.name, f"{f.area:.2f} m2 at height {z:.2f} with {len(on)} things on it", f.area))
 
-best = {}
-for f in np.linspace(sc.frame_start, sc.frame_end, 7).astype(int):
+owner = {o: t for t in things.values() for o in t.parts}
+best, GX, GY = {}, 64, 36  # share of the picture each thing really covers (in front of everything else), largest over the film
+for f in np.linspace(sc.frame_start, sc.frame_end, 9).astype(int):
     sc.frame_set(int(f))
-    for t in solid:
-        q = [world_to_camera_view(sc, sc.camera, root @ Vector([(t.lo, t.hi)[b][k] for k, b in enumerate(c)])) for c in np.ndindex(2, 2, 2)]
-        if min(p.z for p in q) > 0:
-            w = min(1, max(p.x for p in q)) - max(0, min(p.x for p in q))
-            h = min(1, max(p.y for p in q)) - max(0, min(p.y for p in q))
-            best[t.name] = max(best.get(t.name, 0), max(w, 0) * max(h, 0))
+    dg.update()
+    cam = sc.camera
+    M = cam.matrix_world
+    c = [M @ v for v in cam.data.view_frame(scene=sc)]  # corners: top right, bottom right, bottom left, top left
+    seen = {}
+    for i in range(GX):
+        for j in range(GY):
+            u, v = (i + 0.5) / GX, (j + 0.5) / GY
+            p = c[3] + (c[0] - c[3]) * u + (c[2] - c[3]) * v
+            hit, _, _, _, ob, _ = sc.ray_cast(dg, M.translation, (p - M.translation).normalized(), distance=1e4)
+            t = owner.get(ob.original) if hit else None
+            if t is not None:
+                seen[t.name] = seen.get(t.name, 0) + 1
+    for k, n in seen.items():
+        best[k] = max(best.get(k, 0), n / (GX * GY))
+
+
+def lod(share):
+    """1 = seen large (real parts, fine edges, patterned material), 2 = seen small (main parts), 3 = barely seen (simple), U = never seen."""
+    return "U" if share == 0 else 1 if share > 0.04 else 2 if share > 0.008 else 3
+
+
+levels = {}
 for t in solid:
     share = best.get(t.name, 0)
+    levels[t.name] = lod(share)
     if share > 0.01 and t.faces < 60 + 9000 * share:
-        report.append(("plain", t.name, f"{share:.1%} of the picture, {t.faces} faces", share))
+        report.append(("plain", t.name, f"LOD {levels[t.name]}: {share:.1%} of the picture, {t.faces} faces", share))
+    elif levels[t.name] in (3, "U") and t.faces > 20000:
+        report.append(("overbuilt", t.name, f"LOD {levels[t.name]}: {share:.1%} of the picture, {t.faces} faces (simplify)", t.faces / 1e6))
+(Path(sys.argv[-1]).parent / "lod.json").write_text(json.dumps({k: [str(v), round(best.get(k, 0), 4)] for k, v in levels.items()}, indent=0), "utf-8")
+count = {k: sum(v == k for v in levels.values()) for k in (1, 2, 3, "U")}
+print("LOD", " ".join(f"{k}:{n}" for k, n in count.items()), "| 1 =", ", ".join(sorted(k for k, v in levels.items() if v == 1)))
 
 eye = inv @ (sc.camera.matrix_world.translation)
 out = 0
@@ -139,7 +163,7 @@ for a in np.linspace(0, 2 * np.pi, 48, endpoint=False):
         out += ray(eye, (np.cos(a) * np.cos(e), np.sin(a) * np.cos(e), np.sin(e)), 60) is None
 if out:
     report.append(("open", "place", f"{out} of 192 directions from the camera hit nothing", 0))
-order = ["missing", "open", "floating", "bare", "plain"]
+order = ["missing", "open", "floating", "bare", "plain", "overbuilt"]
 for r in sorted(report, key=lambda r: (order.index(r[0]), -r[3])):
     print("CHECK", r[0], "|", r[1], "|", r[2])
 print("CHECK total", len(report))
