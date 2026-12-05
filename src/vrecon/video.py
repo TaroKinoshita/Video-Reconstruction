@@ -176,27 +176,64 @@ def form_changes(frames) -> list[float]:
     return out
 
 
+def tile_changes(frames, grid: int = 6) -> list[float]:
+    """Per frame (vs the previous one): the share of the picture's tiles (grid x grid) whose pattern changed (correlation
+    of the mean- and contrast-free pattern under 0.5). A cut changes the whole picture; something passing close to the
+    lens, a door, a flash changes a part. Flat tiles count only when their brightness jumps (flat walls of a render or
+    a dark set would otherwise count noise as change)."""
+    import cv2
+    import numpy as np
+
+    G = [cv2.GaussianBlur(cv2.resize(cv2.cvtColor(np.asarray(f), cv2.COLOR_RGB2GRAY), (192, 108), interpolation=cv2.INTER_AREA)
+                          .astype(np.float32), (0, 0), 1) for f in frames]
+    out = [0.0]
+    for i in range(1, len(G)):
+        a, b = G[i - 1], G[i]
+        H, W = a.shape
+        ch = []
+        for y in range(grid):
+            for x in range(grid):
+                ta = a[y * H // grid:(y + 1) * H // grid, x * W // grid:(x + 1) * W // grid].ravel()
+                tb = b[y * H // grid:(y + 1) * H // grid, x * W // grid:(x + 1) * W // grid].ravel()
+                if max(ta.std(), tb.std()) < 5:
+                    ch.append(abs(ta.mean() - tb.mean()) >= 12)
+                    continue
+                ta, tb = (ta - ta.mean()) / (ta.std() + 2), (tb - tb.mean()) / (tb.std() + 2)
+                ch.append(1 - float(np.mean(ta * tb)) > 0.5)
+        out.append(float(np.mean(ch)))
+    return out
+
+
 def detect_shots_fine(frames, hist_cut: float = 0.9, pix_cut: float = 25.0, transition_max: int = 3,
-                      form_cut: float = 0.6, form_peak: float = 1.5) -> tuple[list[tuple[int, int]], dict]:
+                      form_cut: float = 0.6, form_peak: float = 1.5, tile_min: float = 0.35,
+                      soft_form: float = 0.45, soft_peak: float = 2.5) -> tuple[list[tuple[int, int]], dict]:
     """Shot boundaries for edited footage (films): a cut where both the colour histogram and the pixels change at once
     (one test alone fires on fast motion or on lighting); no minimum shot length, so cuts a few frames apart are kept.
     Dark scenes cut between pictures of the same few colours, so a sudden change of the picture's form (brightness
     pattern with its mean and contrast taken out) that stands out from the frames around it is a cut as well.
     A run of at most `transition_max` frames between two cuts (a white flash, a whip blur, a one-frame dissolve) is a
     transition, not a shot: it is listed in params["transitions"] and still covered by the returned list, so the shots
-    tile the video. Returns ([start, end) per shot, params)."""
+    tile the video. Returns ([start, end) per shot, params).
+    Whole picture (test clips with known cuts, scripts/synth_bench.py): every cut must change at least `tile_min` of the
+    picture's tiles (a person passing the lens made a false cut); a cut between two views of the same room can be soft
+    in colour and form, so a form change standing far out from its neighbours (`soft_peak` times) above `soft_form`
+    is a cut too when the whole picture changed."""
     hist_d, pix_d, lum = frame_changes(frames)
     n = len(hist_d)
     form = form_changes(frames)
+    tile = tile_changes(frames)
     around = [max([form[j] for j in range(max(1, i - 4), min(n, i + 5)) if abs(j - i) > 1], default=0.0) for i in range(n)]
-    cuts = [i for i in range(1, n) if (hist_d[i] >= hist_cut and pix_d[i] >= pix_cut)
-            or (form[i] >= form_cut and form[i] >= form_peak * around[i])]
+    cuts = [i for i in range(1, n) if tile[i] >= tile_min and (
+            (hist_d[i] >= hist_cut and pix_d[i] >= pix_cut)
+            or (form[i] >= form_cut and form[i] >= form_peak * around[i])
+            or (form[i] >= soft_form and form[i] >= soft_peak * around[i]))]
     bounds = [0] + cuts + [n]
     shots = [(a, b) for a, b in zip(bounds, bounds[1:]) if b > a]
     transitions = [(a, b) for a, b in shots if b - a <= transition_max and 0 < a and b < n]
     params = {"detector": "fine (histogram + pixel change, or form)", "form_cut": form_cut, "form_peak": form_peak, "hist_cut": hist_cut, "pix_cut": pix_cut,
               "transition_max": transition_max, "transitions": transitions,
-              "cut_scores": {int(i): [round(hist_d[i], 2), round(pix_d[i], 1), round(form[i], 2)] for i in cuts}}
+              "tile_min": tile_min, "soft_form": soft_form, "soft_peak": soft_peak,
+              "cut_scores": {int(i): [round(hist_d[i], 2), round(pix_d[i], 1), round(form[i], 2), round(tile[i], 2)] for i in cuts}}
     return shots, params
 
 

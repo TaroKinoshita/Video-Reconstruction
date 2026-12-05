@@ -369,3 +369,8 @@ Bench, 2026-12-05 (24-frame cuts, two camera sets per place):
 Weak points common to places: (1) cut detection (a person passing the lens made a false cut; two cuts of the same room
 merged), (2) size per cut: in R224_d cuts 2 and 3 move several metres where the true camera moves under 0.4 m.
 Placement itself (turn) is good when (1) and (2) are right.
+Cut detection fixed (2026-12-06, `vrecon.video.tile_changes`, `detect_shots_fine`): every cut must change at least 35 % of
+the picture's 6x6 tiles (a person passing the lens changed a part: false cut gone), and a form change standing 2.5x
+above its neighbours (form >= 0.45) is a cut when the whole picture changed (two views of the same room: missed cut found).
+All 5 test clips now give the true cuts; on the real clips on hand (subway B and the measured dev clips, judge clips
+not used) the cuts did not change. Placement of R224_a/R224_c was not measured again (hours of GPU).
