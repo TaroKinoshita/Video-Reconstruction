@@ -1,6 +1,6 @@
 """Test bench for placing cuts: every known scene -> test clip -> measure -> place -> score, one table.
 
-  python scripts/synth_bench.py NAME=SCENE.blend [NAME=SCENE.blend ...] [--refine]
+  python scripts/synth_bench.py NAME=SCENE.blend[@SEED] [...] [--refine]   (SEED: another set of cameras in the same place)
 
 Each place gets runs/synth/NAME/ (clip, truth, logs, score pictures). Steps already done are skipped (never redone),
 so adding a place and running again only does the new work. Prints and writes runs/synth/bench.md: one row per place.
@@ -27,12 +27,12 @@ def run(cmd, log: Path | None = None) -> str:
     return r.stdout
 
 
-def place(name: str, scene: str, refine: bool) -> dict:
+def place(name: str, scene: str, refine: bool, seed: str = "1") -> dict:
     O = ROOT / "runs/synth" / name
     tag = "syn" + name.replace("_", "")  # F062_a -> synF062a
     W = Path(os.environ["LOCALAPPDATA"]) / "vrecon/work" / tag
     if not (O / "clip.mp4").exists():
-        run(PY + ["scripts/synth_make.py", scene, O])
+        run(PY + ["scripts/synth_make.py", scene, O, "--frames", "24", "--seed", seed])  # short cuts: measuring takes about 1 min per frame
     if not (W / "shots.npz").exists():
         run(PY + ["scripts/stage_measure.py", O / "clip.mp4", W, tag], O / "measure.log")
     if not (O / "place.json").exists():
@@ -56,7 +56,8 @@ def main() -> int:
     rows = ["| place | size vs truth | cameras off (median m) | worst cut (m) | view off (deg) |", "|---|---|---|---|---|"]
     for p in a.places:
         name, scene = p.split("=", 1)
-        r = place(name, scene, a.refine)
+        scene, _, seed = scene.partition("@")
+        r = place(name, scene, a.refine, seed or "1")
         rows.append(f"| {name} | {r['size']} | {r['pos']} | {r['worst']} | {r['view']} |" if "size" in r else f"| {name} | {r['error']} | | | |")
         print(rows[-1], flush=True)
     (ROOT / "runs/synth/bench.md").write_text("\n".join(rows) + "\n", encoding="utf-8")
