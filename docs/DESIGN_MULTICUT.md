@@ -353,3 +353,9 @@ All results above for scene B used 4 cuts; the clip has 10 (dark cuts were misse
   ①②で少し良くなったが、手の置き方にはまだ届かない。通路の長さも自動は手より約 2 割短い（手の値も「柱の間隔 5.9 m」という仮定）。
 - 原因の見立て：カットごとの壁の向き（`wall_yaw`）が当てにならないカットがある（カット 6 は 45 度＝向きが決まっていない、カット 0 は他と 10 度ずれる）。
   ①はその値を信じるので、悪いカットを曲げてしまう。
+
+## 11. Test bench with known answers (2026-12-05)
+`scripts/synth_bench.py NAME=SCENE.blend ...` makes a test clip from each known scene (synth_cuts.py), measures it,
+places the cuts and scores them against the true cameras; the table is runs/synth/bench.md. Finished steps are skipped.
+Change placement settings only when the change helps across all places, never for one.
+First place F062_a: size 0.98 x truth, views 1-3 deg off, cameras 0.4-0.8 m off.
