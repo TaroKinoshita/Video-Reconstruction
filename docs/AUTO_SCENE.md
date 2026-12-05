@@ -11,7 +11,7 @@
 3. ここで止まる。**LLM が計画して組む**：
    - 映画のコマ、plan.png、plan.json を見て、`evaluation/recipes/名前/set.py` を書く。冒頭に計画を書く（大きく映る物／小さく映る物／映らない所）。
    - 見本は `evaluation/recipes/F062/set.py`（室内）と `matrix_A/set.py`（屋上）。
-   - 共通の部品は `src/vrecon/scene/set_props.py`：壁と窓、カーテン、椅子、机、ソファ、鉢植え、額、壁の灯り、ろくろ形、柄の材質。足りない部品はここに足す。
+   - 共通の部品は `src/vrecon/scene/set_props.py`：壁と窓、カーテン、椅子、机、ソファ、鉢植え、額、壁の灯り、ろくろ形、戸棚（`cabinet`：扉と引き出しの並びを書くだけ）、浮き出し扉（`raised`）、縁の段（`moulding`）、彫り模様（`carving`）、取っ手（`handle`）。足りない部品はここに足す。
    - 映らない側の壁、天井、窓の外も作って、空間を閉じる。
    - `runs/auto/名前/place.json` の `people` に服を書く（見本 `evaluation/recipes/F062/place.json`）。見間違いの人はここから消し、`stage.npz` を消して次へ。
 4. 同じコマンドをもう一度動かすと、光と色を映画に合わせ（`set.tone.json`）、`scene.blend` と `compare.mp4`（左が映画、右が場面）を作り、直す所の一覧（`CHECK` の行）を出す。
@@ -33,6 +33,8 @@ Blender 公式のスプラッシュ画面の場面 5 つ（2.91、3.5、4.1、4.
 ## 質感（`scene/materials.py`）
 
 `h.stuff(名前, 種類, 色)`。種類は wood、lacquer、fabric、velvet、carpet、plaster、paint、metal、gilt、ceramic、leaf、stone、marble、leather、paper、concrete。1 つのむらから、近い色 2〜3 色・つや・細かい凹凸を作る。
+
+花柄（`h.materials.blooms`）と金の絵（`painted`）は、花びら 1 枚ずつ計算で描いた柄（`scene/prints.py`）。カーテンに使うときは `along="UV"`（柄がひだに沿う）。
 
 ## 光と色（`scripts/stage_tone.py`）
 

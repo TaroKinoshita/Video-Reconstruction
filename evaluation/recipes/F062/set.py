@@ -16,12 +16,12 @@ def build(h):
     P, M, S, X_ = h.props, h.mat, h.stuff, h.materials
     cream, white, trim = S("wall", "plaster", (.42, .37, .31)), S("white_wood", "paint", (.50, .47, .42)), S("trim", "paint", (.44, .41, .36))
     carpet = S("carpet", "carpet", (.018, .045, .05))
-    red = X_.painted(h, "red_lacquer", "lacquer", (.13, .010, .008), (.30, .13, .03), .20, .55)
+    red = X_.painted(h, "red_lacquer", "lacquer", (.21, .014, .010), (.34, .155, .035), .20, .28)
     redplain, dark, seat = S("red_plain", "lacquer", (.11, .008, .007)), S("dark_wood", "wood", (.035, .014, .008)), S("red_seat", "velvet", (.30, .012, .016))
     gilt, brass, black = S("gilt", "gilt", (.34, .20, .07)), S("brass", "metal", (.5, .33, .12)), S("black_marble", "marble", (.012, .012, .013))
-    green, terra = S("leaf", "leaf", (.022, .075, .018)), S("terracotta", "stone", (.30, .12, .06))
+    green, terra = S("leaf", "leaf", (.055, .165, .045)), S("terracotta", "stone", (.30, .12, .06))
     china, glass = S("china", "ceramic", (.6, .62, .66)), M("glass", (.75, .85, .88), .05, alpha=.10)
-    chintz = X_.blooms(h, "chintz", "fabric", (.22, .30, .32), [(.66, .60, .56), (.60, .52, .16), (.24, .012, .05), (.62, .30, .38), (.70, .66, .62), (.20, .01, .04)], (.07, .16, .08), .16, .46)
+    chintz = X_.blooms(h, "chintz", "fabric", (.22, .30, .32), [(.66, .60, .56), (.60, .52, .16), (.24, .012, .05), (.62, .30, .38), (.70, .66, .62), (.20, .01, .04)], (.07, .16, .08), .13, .50, along="UV")
     shade = h.glow("shade", (1, .55, .26), 1.1)
 
     # the shell
@@ -49,20 +49,14 @@ def build(h):
 
     # the wall the film looks at
     h.section("Furniture")
-    sec = [h.boxes("secretary_chest", [(-1.02, 2.25, .06, -.30, 3.45, .78)], red, bevel=.012),
-           h.boxes("secretary_feet", [(x, y, 0, x + .08, y + .12, .06) for x in (-1.0, -.4) for y in (2.27, 3.31)], redplain),
-           h.boxes("secretary_hutch", [(-.72, 2.31, 1.08, -.29, 3.39, 2.28)], red, bevel=.012),
-           h.boxes("secretary_doors", [(-.745, 2.35, 1.14, -.72, 2.83, 2.2), (-.745, 2.87, 1.14, -.72, 3.35, 2.2)], red, bevel=.01),
-           h.boxes("secretary_drawers", [(-1.04, 2.31, .12 + .21 * i, -1.02, 3.39, .30 + .21 * i) for i in range(3)], red, bevel=.008),
-           h.boxes("secretary_mouldings", [(-.78, 2.26, 2.26, -.27, 3.44, 2.33), (-.76, 2.28, 1.02, -.28, 3.42, 1.09), (-1.05, 2.22, .77, -.28, 3.48, .81)], redplain, bevel=.012),
-           h.box("secretary_desk", (-1.32, 2.30, .80, -.70, 3.40, .835), redplain, bevel=.006),
-           h.boxes("secretary_pulls", [(-1.06, y, .20 + .21 * i, -1.04, y + .07, .22 + .21 * i) for i in range(3) for y in (2.5, 3.13)] + [(-.765, y, 1.6, -.745, y + .02, 1.7) for y in (2.80, 2.88)], brass)]
-    sec += [h.boxes("secretary_panels", [b for y0 in (2.41, 2.93) for b in ((-.757, y0, 1.22, -.744, y0 + .36, 1.25), (-.757, y0, 2.08, -.744, y0 + .36, 2.11), (-.757, y0, 1.22, -.744, y0 + .025, 2.11), (-.757, y0 + .335, 1.22, -.744, y0 + .36, 2.11))], S("gilt", "gilt", (.34, .20, .07)), bevel=.004)]
-    P.pediment(h, "secretary_pediment", (-.66, 2.85, 2.33), -90, .98, .30, .12, redplain)
-    sec += [P.lathe(h, f"secretary_finial{i}", [(.03, 0), (.045, .05), (.02, .09), (.005, .14)], redplain, 10, (-.68, y, 2.33)) for i, y in enumerate((2.30, 3.40))]
+    P.cabinet(h, "secretary_chest", (-.30, 2.85, 0), -90, 1.20, .72, .81, redplain, brass, [(1, "drawers", 1)] * 3, red, top=P.EDGE)
+    P.cabinet(h, "secretary_hutch", (-.29, 2.85, 1.04), -90, 1.10, .44, 1.32, redplain, brass, [(1, "doors", 2)], red, foot=P.EDGE, arch=.10)
+    sec = [h.box("secretary_desk", (-1.32, 2.30, .80, -.70, 3.40, .835), redplain, bevel=.006)]
+    P.pediment(h, "secretary_pediment", (-.66, 2.85, 2.36), -90, 1.06, .30, .12, redplain)
+    sec += [P.lathe(h, f"secretary_finial{i}", [(.03, 0), (.045, .05), (.02, .09), (.005, .14)], redplain, 10, (-.68, y, 2.36)) for i, y in enumerate((2.28, 3.42))]
     V = [(-1.02, .81), (-.72, .81), (-.72, 1.06)]  # the sloping part between desk and doors
     sec += [h.mesh("secretary_slope", [(x, y, z) for y in (2.33, 3.37) for x, z in V], [(0, 1, 2), (5, 4, 3), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)], red)]
-    P.whole(h, "secretary", (0, 0, 0), 0, sec)
+    P.whole(h, "secretary_top", (0, 0, 0), 0, sec)
     h.section("Decorations")
     P.whole(h, "tea_things", (0, 0, 0), 0, [
         h.box("tray", (-1.28, 2.55, .836, -1.04, 2.95, .85), brass), P.lathe(h, "teapot", [(.03, 0), (.06, .04), (.055, .09), (.02, .12), (.012, .15)], china, 12, (-1.16, 2.8, .85))]
@@ -70,7 +64,6 @@ def build(h):
     wax, silver = M("wax", (.7, .64, .5), .6), M("silver", (.6, .6, .6), .25, metal=.9)
     spines = [M(f"book{i}", c, .7) for i, c in enumerate([(.16, .03, .02), (.04, .07, .05), (.05, .05, .10), (.22, .14, .06), (.30, .25, .18)])]
     P.lathe(h, "silver_bowl", [(.03, 0), (.02, .015), (.07, .06), (.08, .075)], silver, 14, (-1.14, 3.12, .835))
-    P.books(h, "desk_books", (-.80, 2.42, .835), -90, .10, spines, .17, .12)
     P.candlestick(h, "candle_desk", (-.98, 3.3, .835), silver, wax, .3)
     h.box("letters", (-1.20, 3.22, .836, -1.04, 3.34, .85), S("paper", "paper", (.62, .58, .5)), yaw=12)
     h.section("Furniture")
@@ -78,14 +71,15 @@ def build(h):
 
     P.whole(h, "console", (0, 0, 0), 0, [
         h.box("console_top", (-.86, .72, .84, -.27, 1.72, .885), black, bevel=.01),
-        h.boxes("console_apron", [(-.82, .76, .72, -.29, 1.68, .84)] + [(-.83, .8 + .12 * i, .66, -.78, .86 + .12 * i, .73) for i in range(7)], gilt, bevel=.015),
+        h.boxes("console_apron", [(-.82, .76, .74, -.29, 1.68, .84)], gilt, bevel=.015),
         P.swept(h, "dolphin_body", [(-.56, 1.10, .74), (-.50, 1.02, .62), (-.52, 1.16, .50), (-.54, 1.36, .42), (-.55, 1.38, .28), (-.56, 1.24, .19), (-.58, 1.08, .20), (-.59, 1.00, .17)], [.03, .045, .06, .085, .10, .115, .09, .035], gilt, 14),
         P.swept(h, "dolphin_tail", [(-.54, .92, .72), (-.54, 1.02, .66), (-.54, 1.12, .70), (-.54, 1.24, .73)], [.01, .05, .05, .01], gilt, 10, flat=.35),
         *[P.swept(h, f"dolphin_fin{i}", [(-.56 + .08 * s, y, z), (-.56 + .14 * s, y + .03, z + .05), (-.56 + .15 * s, y + .10, z + .12)], [.02, .04, .004], gilt, 8, flat=.3) for i, (s, y, z) in enumerate(((1, 1.2, .24), (-1, 1.2, .24), (-1, 1.38, .40)))],
         h.box("console_plinth", (-.78, .94, 0, -.32, 1.50, .10), S("green_marble", "marble", (.02, .05, .03)), bevel=.01)])
+    P.whole(h, "console_carving", (-.82, 1.22, .785), -90, [P.carving(h, "console_scrolls", (0, 0, 0), .92, .15, gilt, 5)])
     h.section("Decorations")
     P.lathe(h, "console_dish", [(.03, 0), (.06, .03), (.065, .035)], china, 14, (-.62, 1.60, .885))
-    P.potted(h, "console_plant", (-.6, 1.22, .885), china, .12, .17, (.66, .86, .52), green, 300, .13, seed=4, broad=.36)
+    P.potted(h, "console_plant", (-.6, 1.22, .885), china, .12, .17, (.72, .86, .52), green, 640, .115, seed=4, broad=.42)
     P.picture(h, "picture_rider", (X, 1.36, 1.86), -90, .48, .70, S("frame_grey", "wood", (.36, .34, .34)), S("rider_sky", "paper", (.34, .42, .48)), .05, S("paper", "paper", (.62, .58, .5)))
     horse = [(-.13, -.02), (-.15, .04), (-.12, .05), (-.02, .03), (.05, .05), (.08, .12), (.13, .10), (.15, .05), (.11, .05), (.09, -.01), (.10, -.10), (.13, -.17), (.10, -.17), (.06, -.08), (.03, -.04),
              (-.05, -.04), (-.07, -.10), (-.06, -.18), (-.09, -.18), (-.11, -.09)]
@@ -125,7 +119,7 @@ def build(h):
         P.glazed(h, f"fanlight{i}", (2.5, y, 2.1), -90, .77, .5, white, glass, 1, 1)
         P.curtain(h, f"net{i}", (2.68, y + .12, .12), -90, .46, 2.45 if i == 0 else 1.98, yellow, 5, .03)
     h.section("Decorations")
-    P.potted(h, "big_plant", (1.72, 1.12, .10), terra, .21, .36, (1.05, 1.05, 1.6), green, 330, .25, 9, 7, .42)
+    P.potted(h, "big_plant", (1.72, 1.12, .10), terra, .21, .36, (1.05, 1.05, 1.6), green, 620, .22, 9, 7, .42)
 
     # never seen: terrace behind the doors, the rest of the room
     h.section("Outside")
@@ -160,7 +154,7 @@ def build(h):
     P.leaves(h, "hall_flowers", (-1.6, -5.97, 1.22), (.4, .3, .28), M("petals", (.65, .62, .42), .8), 90, .08, 6)
     h.box("hearth_rug", (-6.35, -1.1, 0, -5.2, 1.1, .015), X_.blooms(h, "rug", "carpet", (.16, .03, .03), [(.30, .20, .10), (.05, .06, .10), (.36, .28, .18)], (.08, .07, .04), .2, .4))
     small = [china, brass, dark, redplain, S("paper", "paper", (.62, .58, .5)), S("jade", "ceramic", (.10, .22, .16)), S("delft", "ceramic", (.12, .18, .36))] + spines[:3]
-    for n, area, z, count, keep in (("desk_small", (-1.26, 2.36, -.82, 3.36), .836, 7, [(-1.16, 2.75, .26), (-1.14, 3.12, .09), (-.98, 3.3, .06), (-.8, 2.42, .12), (-1.12, 3.28, .1)]),
+    for n, area, z, count, keep in (("desk_small", (-1.26, 2.36, -.82, 3.36), .836, 7, [(-1.16, 2.75, .26), (-1.14, 3.12, .09), (-.98, 3.3, .06), (-1.12, 3.28, .1)]),
                                     ("radio_small", (-1.30, 4.86, -.66, 5.28), .946, 4, [(-.72, 5.08, .12)]), ("console_small", (-.82, .78, -.32, 1.66), .886, 4, [(-.6, 1.22, .2), (-.62, 1.60, .08)]),
                                     ("coffee_small", (-5.72, 2.7, -5.28, 3.7), .451, 5, [(-5.45, 3.2, .18)]), ("mantel_small", (-7.15, -.95, -6.88, .95), 1.121, 7, [(-7, -.75, .07), (-7, .75, .07)]),
                                     ("side_small", (-6.95, 4.55, -6.55, 4.95), .601, 2, [(-6.75, 4.75, .13)]), ("hall_small", (-2.15, -6.1, -1.05, -5.8), .801, 4, [(-1.6, -5.97, .14)]),

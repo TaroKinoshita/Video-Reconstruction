@@ -114,66 +114,191 @@ def cutout(h, name, shapes, deep=.002):
             for i, (m, pts) in enumerate(shapes)]
 
 
+def leaf_at(V, F, p, way, long, wide, droop=.3, up=(0, 0, 1)):
+    """One leaf: pointed, folded along its middle vein, its tip hanging. Adds to V and F."""
+    from mathutils import Vector
+    p, d = Vector(p), Vector(way).normalized()
+    s = d.cross(Vector(up))
+    s = (s if s.length > 1e-3 else d.orthogonal()).normalized()
+    n, k = s.cross(d), len(V)
+    V.append(p)
+    for t, w in ((.22, .72), (.5, 1), (.78, .62)):
+        c = p + d * long * t - Vector((0, 0, droop * long * t * t))
+        V += [c - s * wide * w / 2 + n * wide * .16 * w, c, c + s * wide * w / 2 + n * wide * .16 * w]
+    V.append(p + d * long - Vector((0, 0, droop * long)))
+    F += [(k, k + 2, k + 1), (k, k + 3, k + 2)] + [(k + 3 * r + a, k + 3 * r + a + 1, k + 3 * r + a + 4, k + 3 * r + a + 3) for r in (0, 1) for a in (1, 2)] + [(k + 7, k + 8, k + 10), (k + 8, k + 9, k + 10)]
+
+
+def foliage(h, name, V, F, mat):
+    ob = h.mesh(name, V, F, mat)
+    ob["hard"] = True
+    for p in ob.data.polygons:
+        p.use_smooth = True
+    return ob
+
+
 def leaves(h, name, at, size, mat, count=120, leaf=0.16, seed=1, broad=.3):
-    """A bush: leaves (two bent triangles each) filling a rounded space of size (x, y, z) around at."""
+    """A bush, a hedge or a bunch of petals: leaves filling a rounded space of size (x, y, z) around at."""
     r, V, F = random.Random(seed), [], []
     for _ in range(count):
         a, u, k = r.uniform(0, 2 * math.pi), r.uniform(-1, 1), r.uniform(0.55, 1)
         c = math.sqrt(1 - u * u)
         d = (c * math.cos(a), c * math.sin(a), u)
-        p = [at[i] + d[i] * k * size[i] / 2 for i in range(3)]
-        o = [d[0] + r.uniform(-.5, .5), d[1] + r.uniform(-.5, .5), r.uniform(-.7, .4)]
-        n = math.sqrt(sum(x * x for x in o))
-        o, l = [x / n for x in o], leaf * r.uniform(.7, 1.3)
-        s = (-o[1], o[0], r.uniform(-.3, .3))
-        i = len(V)
-        mid = [p[j] + o[j] * l * .5 for j in range(3)]
-        V += [p, [mid[j] + s[j] * l * broad for j in range(3)], [p[j] + o[j] * l for j in range(3)], [mid[j] - s[j] * l * broad for j in range(3)], [mid[0], mid[1], mid[2] + .12 * l]]
-        F += [(i, i + 1, i + 4), (i + 1, i + 2, i + 4), (i + 2, i + 3, i + 4), (i + 3, i, i + 4)]
-    ob = h.mesh(name, V, F, mat)
-    ob["hard"] = True
-    return ob
+        l = leaf * r.uniform(.7, 1.3)
+        leaf_at(V, F, [at[i] + d[i] * k * size[i] / 2 for i in range(3)], (d[0] + r.uniform(-.5, .5), d[1] + r.uniform(-.5, .5), r.uniform(-.5, .5)), l, l * broad * 2, r.uniform(.1, .5))
+    return foliage(h, name, V, F, mat)
 
 
 def potted(h, name, at, pot, pot_r, pot_h, size, leaf_mat, count=130, leaf=.16, stems=5, seed=1, broad=.3):
-    """A plant in a pot; size: how wide, deep and tall the green is, above the pot."""
+    """A plant in a pot: stems that branch out of the soil, leaves along them. size: how wide, deep and tall the green is, above the pot."""
+    from mathutils import Vector
     soil = h.mat("soil", (.03, .02, .012), .95)
-    parts = [lathe(h, name + "_pot", [(pot_r * .68, 0), (pot_r * .95, pot_h * .82), (pot_r * 1.08, pot_h * .83), (pot_r * 1.08, pot_h), (pot_r * .9, pot_h), (pot_r * .88, pot_h * .9)], pot),
+    r, V, F, lines = random.Random(seed), [], [], []
+    each = 9
+    n = max(stems, round(count / each))
+    for i in range(n):  # the tips of the stems fill the plant's outline evenly
+        u, a = (i + .5) / n, i * 2.39996
+        z = -.35 + 1.35 * u
+        c = math.sqrt(max(.04, 1 - z * z)) * r.uniform(.75, 1)
+        tip = Vector((size[0] / 2 * c * math.cos(a), size[1] / 2 * c * math.sin(a), pot_h + size[2] * (.35 + .65 * z) * r.uniform(.9, 1)))
+        root = Vector((pot_r * .5 * math.cos(a), pot_r * .5 * math.sin(a), pot_h * .9))
+        mid = Vector((tip.x * .35, tip.y * .35, max(tip.z, pot_h) * .62 + pot_h * .38 + size[2] * .08))
+        P = [(1 - t) ** 2 * root + 2 * t * (1 - t) * mid + t * t * tip for t in [k / 8 for k in range(9)]]
+        lines.append([tuple(p) for p in P])
+        for k in range(each):
+            t = .42 + .58 * k / (each - 1)
+            j = min(7, int(t * 8))
+            p, g = P[j].lerp(P[j + 1], t * 8 - j), (P[j + 1] - P[j]).normalized()
+            side = g.cross(Vector((0, 0, 1)))
+            side = (side if side.length > .05 else Vector((math.cos(a), math.sin(a), 0))).normalized()
+            q = Vector((side.x, side.y, 0)) * (1 if k % 2 else -1)
+            l = leaf * r.uniform(.7, 1.15) * (1 - .25 * (t > .95))
+            leaf_at(V, F, p, g * (.5 + 1.4 * (k == each - 1)) + q * .9 + Vector((r.uniform(-.3, .3), r.uniform(-.3, .3), r.uniform(-.05, .5))), l, l * broad * 1.5, r.uniform(.15, .55))
+    parts = [lathe(h, name + "_pot", [(pot_r * .68, 0), (pot_r * .95, pot_h * .82), (pot_r * 1.08, pot_h * .83), (pot_r * 1.08, pot_h), (pot_r * .9, pot_h), (pot_r * .88, pot_h * .9)], pot, 28),
              lathe(h, name + "_soil", [(pot_r * .88, pot_h * .85), (pot_r * .88, pot_h * .91)], soil),
-             leaves(h, name + "_leaves", (0, 0, pot_h + size[2] / 2), size, leaf_mat, count, leaf, seed, broad)]
-    r = random.Random(seed)
-    lines = [[(0, 0, pot_h * .9), (r.uniform(-.1, .1) * size[0], r.uniform(-.1, .1) * size[1], pot_h + size[2] * .4),
-              (r.uniform(-.35, .35) * size[0], r.uniform(-.35, .35) * size[1], pot_h + size[2] * .85)] for _ in range(stems)]
-    parts.append(h.tube(name + "_stems", lines, .008, h.mat("stem", (.05, .07, .02), .8)))
+             foliage(h, name + "_leaves", V, F, leaf_mat), h.tube(name + "_stems", lines, max(.003, leaf * .025), h.mat("stem", (.05, .07, .02), .8))]
     return whole(h, name, at, 0, parts)
 
 
-def curtain(h, name, at, yaw, width, height, mat, folds=7, deep=.07, thick=.012):
-    """A hanging curtain with folds, thick enough to have a back."""
-    n, rows, r = folds * 8 + 1, 10, random.Random(name)
-    V, way = [], [r.uniform(-1, 1) for _ in range(folds + 2)]
+def curtain(h, name, at, yaw, width, height, mat, folds=7, deep=.07, thick=.004):
+    """A hanging curtain: pinched at the rail, deep folds that bend over themselves, wandering towards the hem. Its UVs are metres of cloth."""
+    n, rows, r = folds * 12 + 1, 26, random.Random(name)
+    way, big = [r.uniform(-1, 1) for _ in range(folds + 2)], [r.uniform(.7, 1.25) for _ in range(folds + 2)]
+    mix = lambda q, a: q[int(a)] * (1 - a % 1) + q[int(a) + 1] * (a % 1)
+    V, U = [], []
     for j in range(rows + 1):
         z = height * j / rows
-        low = 1 - j / rows  # folds are tight at the rail, wander and open up towards the floor
-        for s in (-thick, thick):
-            for i in range(n):
-                u = i / (n - 1)
-                a = u * folds
-                w = way[int(a)] * (1 - a % 1) + way[int(a) + 1] * (a % 1)
-                V.append((width * (u - .5) * (1 + .06 * low), deep * math.sin(2 * math.pi * (a + .22 * low * w)) * (.75 + .35 * low + .2 * w * low) + s, z))
-    F = []
-    for k in range(0, 2 * rows, 2):
-        a, b = k * n, (k + 1) * n
-        F += [(a + i, a + i + 1, a + i + 1 + 2 * n, a + i + 2 * n) for i in range(n - 1)]
-        F += [(b + i + 1, b + i, b + i + 2 * n, b + i + 1 + 2 * n) for i in range(n - 1)]
-        F += [(b, a, a + 2 * n, b + 2 * n), (a + n - 1, b + n - 1, b + 3 * n - 1, a + 3 * n - 1)]
-    F += [(n + i, n + i + 1, i + 1, i) for i in range(n - 1)] + [(2 * rows * n + i, 2 * rows * n + i + 1, 2 * rows * n + n + i + 1, 2 * rows * n + n + i) for i in range(n - 1)]
+        low = 1 - j / rows
+        full = min(1, .45 + 4 * low)
+        x0, y0, u = None, None, 0
+        for i in range(n):
+            a = i / (n - 1) * folds
+            g = 2 * math.pi * (a + .20 * low * mix(way, a) + .05 * math.sin(5 * low + 3 * mix(way, a)))
+            x = width * (a / folds - .5) * (1 + .06 * low) - .16 * width / folds * full * math.sin(2 * g)
+            y = deep * full * mix(big, a) * math.sin(g) + .12 * deep * math.sin(2.7 * g + 4 * low)
+            u += 0 if x0 is None else math.hypot(x - x0, y - y0)
+            x0, y0 = x, y
+            V.append((x, y, z + .010 * (j == 0) * math.sin(g)))
+            U.append((u, z))
+    F = [(j * n + i, j * n + i + 1, j * n + n + i + 1, j * n + n + i) for j in range(rows) for i in range(n - 1)]
     ob = h.mesh(name, V, F, mat)
     ob["hard"] = True
+    uv = ob.data.uv_layers.new(name="cloth")
+    for l in ob.data.loops:
+        uv.data[l.index].uv = U[l.vertex_index]
     for p in ob.data.polygons:
         p.use_smooth = True
+    s = ob.modifiers.new("thickness", "SOLIDIFY")
+    s.thickness, s.offset = 2 * thick, 0
     ob.location, ob.rotation_euler = at, (0, 0, math.radians(yaw))
     return ob
+
+
+def moulding(h, name, b, profile, mat):
+    """A moulded slab round a thing's top, waist or foot: b = (x0, y0, x1, y1); profile: [(how far out, height)] from below."""
+    V = [p for o, z in profile for p in ((b[0] - o, b[1] - o, z), (b[2] + o, b[1] - o, z), (b[2] + o, b[3], z), (b[0] - o, b[3], z))]
+    n = len(profile)
+    F = [(4 * k + i, 4 * k + (i + 1) % 4, 4 * k + 4 + (i + 1) % 4, 4 * k + 4 + i) for k in range(n - 1) for i in range(4)] + [(3, 2, 1, 0), tuple(range(4 * n - 4, 4 * n))]
+    ob = h.mesh(name, V, F, mat)
+    ob["hard"] = True
+    return ob
+
+
+CROWN = [(0, 0), (.012, .004), (.012, .016), (.018, .022), (.030, .030), (.050, .050), (.058, .062), (.058, .078), (.066, .082), (.066, .096)]
+FOOT = [(.028, 0), (.028, .05), (.022, .062), (.012, .070), (.008, .082), (0, .088)]
+EDGE = [(0, 0), (.010, .003), (.022, .012), (.026, .020), (.026, .030), (.018, .036)]
+
+
+def raised(h, name, at, w, t, mat, field=None, rim=.07, deep=.022, arch=0.0):
+    """A door or drawer front with a moulded, raised panel; at: its lower middle, on the face of the case (front towards -y).
+    field: what the panel is made of when it is not the same; arch: how high the panel's top is bowed, metres."""
+    n = 14
+
+    def ring(inset, y, bow):
+        a, top = w / 2 - inset, t - inset
+        X = [a - 2 * a * i / n for i in range(n + 1)]
+        c = lambda x: math.cos(math.pi * x / a) * .5 + .5 if a else 0  # shoulders, then a rounded head
+        return [(at[0] - a, at[1] + y, at[2] + inset), (at[0] + a, at[1] + y, at[2] + inset)] + [(at[0] + x, at[1] + y, at[2] + top - bow * (1 - c(x))) for x in X]
+
+    rim = min(rim, .3 * min(w, t))
+    R = [(0, 0, 0), (0, -deep * .8, 0), (.004, -deep, 0), (rim - .012, -deep, arch), (rim - .008, -deep * 1.45, arch), (rim, -deep * 1.45, arch), (rim + .006, -deep * .35, arch), (rim + .012, -deep * .30, arch), (rim * 1.45 + .012, -deep * .95, arch)]
+    V = [p for q in R for p in ring(*q)]
+    m = n + 3
+    F = [(k * m + i, k * m + (i + 1) % m, k * m + m + (i + 1) % m, k * m + m + i) for k in range(len(R) - 1) for i in range(m)]
+    F += [tuple(range(len(V) - m, len(V))), tuple(range(m))[::-1]]
+    ob = h.mesh(name, V, F, mat)
+    ob["hard"] = True
+    if field:
+        ob.data.materials.append(field)
+        for p in ob.data.polygons[(len(R) - 2) * m:-1]:
+            p.material_index = 1
+    return ob
+
+
+def carving(h, name, at, w, t, mat, n=5):
+    """A carved band on a board: scrolls curling to both sides of a leaf, n times; at: its middle, on the face (front towards -y)."""
+    parts, u = [], w / n
+    for i in range(n):
+        x, y, z = at[0] - w / 2 + u * (i + .5), at[1], at[2]
+        for s in (-1, 1):
+            P = [(.04, -.42), (.20, -.10), (.36, .22), (.46, .02), (.38, -.12), (.31, .02)]
+            parts.append(swept(h, f"{name}_s{i}{s}", [(x + s * a * u, y - .006, z + b * t) for a, b in P], [t * k for k in (.05, .09, .10, .08, .06, .04)], mat, 6, steps=3))
+        for a in (-.9, 0, .9):
+            parts.append(swept(h, f"{name}_l{i}{a}", [(x, y - .004, z - .36 * t), (x + .10 * u * a, y - .016, z + .06 * t), (x + .17 * u * a, y - .008, z + (.48 - .14 * abs(a)) * t)], [t * .04, t * .13, t * .02], mat, 6, flat=.6, steps=3))
+    return joined(h, name, parts)
+
+
+def handle(h, name, at, metal, w=.09):
+    """A hanging handle on its two rosettes and a back plate; at: its middle, on the face (front towards -y)."""
+    x, y, z = at
+    R = [(x + s * w * .5 + .013 * math.cos(a), y - .004, z + .013 * math.sin(a)) for s in (-1, 1) for a in [k * math.pi / 5 for k in range(10)]]
+    B = [(p[0], p[1] + d, p[2]) for d in (.004, -.004) for p in R]
+    disc = h.mesh(name + "_rosettes", B, [f for s in (0, 10) for f in ([tuple(s + i for i in range(10))[::-1], tuple(20 + s + i for i in range(10))] + [(s + i, s + (i + 1) % 10, 20 + s + (i + 1) % 10, 20 + s + i) for i in range(10)])], metal)
+    bow = swept(h, name + "_bow", [(x - w * .5, y - .012, z), (x - w * .46, y - .020, z - .022), (x, y - .022, z - .034), (x + w * .46, y - .020, z - .022), (x + w * .5, y - .012, z)], [.003, .004, .006, .004, .003], metal, 8, steps=4)
+    return joined(h, name, [disc, bow])
+
+
+def cabinet(h, name, at, yaw, w, d, tall, wood, metal, rows, field=None, top=CROWN, foot=FOOT, arch=0.0):
+    """Any chest, cupboard or sideboard. at: the middle of its back on the floor. rows, from below: (share of the height, "drawers" or "doors", how many side by side)."""
+    z0, z1 = foot[-1][1] if foot else 0, tall - (top[-1][1] if top else 0)
+    a = w / 2
+    parts = [h.box(name + "_case", (-a, -d, z0, a, 0, z1), wood)]
+    parts += [moulding(h, f"{name}_{k}", (-a, -d, a, 0), [(o, z + q) for o, q in p], wood) for k, p, z in (("foot", foot, 0), ("top", top, z1)) if p]
+    z, total, g = z0 + .012, sum(r[0] for r in rows), .010
+    for i, (share, kind, n) in enumerate(rows):
+        t, u = (z1 - z0 - .024) * share / total, (w - .03) / n
+        for k in range(n):
+            x = -a + .015 + u * (k + .5)
+            door = kind == "doors"
+            parts.append(raised(h, f"{name}_{kind[:-1]}{i}{k}", (x, -d, z + g / 2), u - g, t - g, wood, field, .065 if door else .028, .022, arch if door else 0))
+            if door:
+                s = (1 if k % 2 == 0 else -1) if n > 1 else 1
+                parts.append(handle(h, f"{name}_handle{i}{k}", (x + s * (u / 2 - .035), -d - .022, z + t * .5), metal, .03))
+            else:
+                for j, q in enumerate((-.28, .28) if u > .55 else (0,)):
+                    parts.append(handle(h, f"{name}_handle{i}{k}{j}", (x + q * u, -d - .021, z + t * .58), metal))
+        z += t
+    return whole(h, name, at, yaw, parts)
 
 
 def picture(h, name, at, yaw, w, t, frame, inside, rim=.06, mount=None):

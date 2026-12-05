@@ -3,9 +3,15 @@
 Read from finished Blender scenes: a surface is never one flat colour. One pattern (noise, stretched along the grain) drives two or three
 near colours, the roughness and a small bump together. Everything is computed from the object's own position, so nothing needs unwrapping.
 """
+import importlib.util
 import re
+from pathlib import Path
 
 import bpy
+
+_s = importlib.util.spec_from_file_location("prints", Path(__file__).with_name("prints.py"))  # Blender runs these files outside the package
+prints = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(prints)
 
 # stretch of the pattern per axis, pattern per metre, detail, darkest and lightest share of the colour, roughness from and to, bump (strength, metres)
 KINDS = {
@@ -56,7 +62,20 @@ def surface(nt, b, kind, rgb=None):
         el[2].color = (*[min(1, c * hi) for c in rgb], 1)
         del mid
         link(nt, no.outputs["Fac"], ramp.inputs[0])
-        link(nt, ramp.outputs[0], b.inputs["Base Color"])
+        out = ramp.outputs[0]
+        if kind == "wood":  # rings are broad, fibres are fine: two layers
+            m2, fi = nt.nodes.new("ShaderNodeMapping"), nt.nodes.new("ShaderNodeTexNoise")
+            m2.inputs["Scale"].default_value = (1, 1, .012)
+            fi.inputs["Scale"].default_value, fi.inputs["Detail"].default_value = 420, 2
+            link(nt, tc.outputs["Object"], m2.inputs[0])
+            link(nt, m2.outputs[0], fi.inputs["Vector"])
+            out = mixed(nt, maths(nt, "MULTIPLY", fi.outputs["Fac"], .8), out, (.45, .42, .40), "MULTIPLY")
+        if kind == "leaf":  # no two leaves are the same green
+            ge, hs = nt.nodes.new("ShaderNodeNewGeometry"), nt.nodes.new("ShaderNodeHueSaturation")
+            link(nt, maths(nt, "MULTIPLY_ADD", ge.outputs["Random Per Island"], 1.1, .55), hs.inputs["Value"])
+            link(nt, out, hs.inputs["Color"])
+            out = hs.outputs[0]
+        link(nt, out, b.inputs["Base Color"])
     ra, bu = nt.nodes.new("ShaderNodeMapRange"), nt.nodes.new("ShaderNodeBump")
     ra.inputs["From Min"].default_value, ra.inputs["From Max"].default_value = 0.3, 0.7
     ra.inputs["To Min"].default_value, ra.inputs["To Max"].default_value = r1, r0
@@ -102,63 +121,38 @@ def mixed(nt, share, a, b, how="MIX"):
     return n.outputs[2]
 
 
-def blooms(h, name, kind, ground, colours, leaf, size=.15, cover=.4):
-    """Printed flowers with rings of petals in several colours among leaves; size: one flower, metres."""
-    m = h.mat(name, ground)
-    nt, b = m.node_tree, m.node_tree.nodes["Principled BSDF"]
-    surface(nt, b, kind)
-    tc, no, add = (nt.nodes.new("ShaderNode" + k) for k in ("TexCoord", "TexNoise", "VectorMath"))
-    no.inputs["Scale"].default_value, no.inputs["Detail"].default_value = 1.6 / size, 3
-    add.operation, add.inputs[1].default_value = "MULTIPLY_ADD", (size * .9,) * 3
-    link(nt, tc.outputs["Object"], no.inputs["Vector"])
-    link(nt, no.outputs["Color"], add.inputs[0])
-    link(nt, tc.outputs["Object"], add.inputs[2])
-    out = ground
-    for what, scale, reach in (("leaf", 1.9 / size, cover * 1.05), ("flower", .85 / size, cover)):
-        v = nt.nodes.new("ShaderNodeTexVoronoi")
-        v.inputs["Scale"].default_value = scale
-        link(nt, add.outputs[0], v.inputs["Vector"])
-        on = maths(nt, "LESS_THAN", v.outputs["Distance"], reach)
-        sp, ramp = nt.nodes.new("ShaderNodeSeparateColor"), nt.nodes.new("ShaderNodeValToRGB")
-        link(nt, v.outputs["Color"], sp.inputs[0])
-        ramp.color_ramp.interpolation = "CONSTANT"
-        C = [leaf, [.6 * x for x in leaf], [1.5 * x for x in leaf]] if what == "leaf" else colours
-        el = ramp.color_ramp.elements
-        while len(el) < len(C):
-            el.new(0.5)
-        for i, c in enumerate(C):
-            el[i].position, el[i].color = i / len(C), (*c, 1)
-        link(nt, sp.outputs[0], ramp.inputs[0])
-        wave = maths(nt, "SINE", maths(nt, "MULTIPLY_ADD", v.outputs["Distance"], 34, maths(nt, "MULTIPLY", no.outputs["Fac"], 22)))
-        petal = mixed(nt, maths(nt, "MULTIPLY_ADD", wave, .32, .32), ramp.outputs[0], (.30, .22, .20) if what == "flower" else (.4, .4, .4), "MULTIPLY")
-        out = mixed(nt, on, out, petal)
-    link(nt, out, b.inputs["Base Color"])
-    return m
-
-
-def painted(h, name, kind, ground, line, size=.22, cover=.5):
-    """Thin painted branches and leaves (gold on lacquer, a toile print); size: metres from one curl to the next."""
+def printed(h, name, kind, ground, tile, size, along="Object"):
+    """A drawn pattern (scene/prints.py) on a surface. size: metres of one tile; along "UV" follows the folds of a curtain."""
     m = h.mat(name, ground)
     nt, b = m.node_tree, m.node_tree.nodes["Principled BSDF"]
     surface(nt, b, kind, ground)
-    base = b.inputs["Base Color"].links[0].from_socket
-    tc = nt.nodes.new("ShaderNodeTexCoord")
-
-    def noise(scale, detail, shift):
-        n, mp = nt.nodes.new("ShaderNodeTexNoise"), nt.nodes.new("ShaderNodeMapping")
-        n.inputs["Scale"].default_value, n.inputs["Detail"].default_value = scale, detail
-        mp.inputs["Location"].default_value = (shift,) * 3
-        link(nt, tc.outputs["Object"], mp.inputs[0])
-        link(nt, mp.outputs[0], n.inputs["Vector"])
-        return n.outputs["Fac"]
-
-    near = lambda f, w: maths(nt, "LESS_THAN", maths(nt, "ABSOLUTE", maths(nt, "SUBTRACT", f, .5)), w)
-    where = maths(nt, "GREATER_THAN", noise(.55 / size, 0, 5), 1 - cover)
-    v = nt.nodes.new("ShaderNodeTexVoronoi")
-    v.inputs["Scale"].default_value = 9 / size
-    link(nt, tc.outputs["Object"], v.inputs["Vector"])
-    stems = near(noise(1.0 / size, 0, 0), .006)
-    spots = maths(nt, "MULTIPLY", maths(nt, "LESS_THAN", v.outputs["Distance"], .30), near(noise(1.0 / size, 0, 0), .09))
-    on = maths(nt, "MULTIPLY", where, maths(nt, "MAXIMUM", stems, spots))
-    link(nt, mixed(nt, on, base, line), b.inputs["Base Color"])
+    under = b.inputs["Base Color"].links[0].from_socket
+    im = bpy.data.images.new(name, tile.shape[1], tile.shape[0], alpha=True, float_buffer=False)
+    t = tile.copy()
+    t[..., :3] = t[..., :3].clip(0, 1) ** (1 / 2.2)  # the file holds screen colours
+    im.alpha_mode = "CHANNEL_PACKED"
+    im.pixels.foreach_set(t.astype("f").ravel())
+    im.pack()
+    tc, mp, tx = (nt.nodes.new("ShaderNode" + k) for k in ("TexCoord", "Mapping", "TexImage"))
+    mp.inputs["Scale"].default_value = (1 / size,) * 3
+    tx.image = im
+    if along == "Object":
+        tx.projection, tx.projection_blend = "BOX", .1
+    link(nt, tc.outputs[along], mp.inputs[0])
+    link(nt, mp.outputs[0], tx.inputs[0])
+    link(nt, mixed(nt, tx.outputs["Alpha"], under, tx.outputs["Color"]), b.inputs["Base Color"])
     return m
+
+
+def blooms(h, name, kind, ground, colours, leaf, size=.15, cover=.4, along="Object"):
+    """Printed flowers in several colours among leaves; size: one flower, metres; cover: how much of the cloth they fill."""
+    if name in h.mats:
+        return h.mats[name]
+    return printed(h, name, kind, ground, prints.bouquets(colours, leaf, 16, .085 * (cover / .4) ** .5), size * 5.5, along)
+
+
+def painted(h, name, kind, ground, line, size=.22, cover=.5):
+    """Thin painted branches and leaves (gold on lacquer, a toile print); size: metres from one branch to the next."""
+    if name in h.mats:
+        return h.mats[name]
+    return printed(h, name, kind, ground, prints.sprigs(line, max(2, round(10 * cover))), size * 2.6)
