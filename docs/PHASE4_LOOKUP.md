@@ -41,3 +41,18 @@ runs/knowledge_pilot/D01_A (bare), D01_B (knowledge), D01_pair_top1_bottom2.png 
 - Reading: a single plain cabinet is too easy: bare Claude already bevels, splits parts and gets grain direction right.
   The weaknesses seen in the film baselines (flat materials, no detail in a full room) are not tested by D01.
   One pair is a development signal only. Next test should be a cluttered room corner judged by look.
+
+## Second test: lived-in reading corner (D02, 2026-12-06)
+Same setup as D01; a closed room corner, late afternoon, film-like, 6 renders each, 960x540 Cycles. Outputs:
+runs/knowledge_pilot/D02_A (bare), D02_B (knowledge), D02_pair_top1_bottom2.png (top A bare, bottom B knowledge),
+D02_blind/ (X = B, Y = A, given to a blind judge sub-agent).
+- Blind judge: knowledge wins, slightly. Knowledge better on materials (floor, rug, curtain fabric), soft things
+  (simulated cushion, draped throw, pleated curtains) and detail (fuller bookshelf). Bare better on mood and light
+  (warmer, more like a film), but loses half the room to darkness. My own look agrees.
+- Cards that changed what is seen: pressure_cushion, tablecloth_drape + cloth_cache_static_pose (soft things),
+  backlit_sheet (curtains glowing in the sun), procedural_wood, sheen_surface, procedural_sky. These are the weak
+  points of the film baselines (flat materials, no soft detail).
+- Both still fail the same way: rug patterns fake (dots / plain oval), plant leaves flat ovals, plain walls,
+  window outside weak. No card helped there (plants, rug patterns, wall wear are thin in the 25% corpus).
+- Cost: knowledge 708 s, 164k tokens, ~19 tool calls; bare 439 s, 115k tokens, ~12.
+- One pair: a development signal, not proof. It says the knowledge works where it has cards, and not yet on mood.
