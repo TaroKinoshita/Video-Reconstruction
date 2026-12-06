@@ -20,7 +20,10 @@ Sources:
 - GPT notes: the user hands them over later.
 
 Open before building:
-1. Quality check of the samples: a function from a poor scene is still found. Plan: rank by the item's preview
-   (judged by look), keep only scenes that pass, and show the preview with each hit.
-2. Take scene 4722 out of the library before any test (near-copy of a test subject).
+1. Quality check of the samples (done 2026-12-06 for 320 scenes): `previews.py "$K"` fetches each collected scene's
+   preview and makes sheets of 24; judged by eye, 55 of 320 failed (toy/cartoon look, diorama on a plinth, no
+   materials, almost empty, too dark). The list is `scripts/knowledge/sample_check.json`; `look_up.py` skips those
+   scenes and marks hits whose look is not checked yet (about 200 previews did not download; new scenes keep
+   arriving). Run `previews.py` again and add new fails to the list before a test.
+2. Scene 4722 (near-copy of a test subject) is in the fail list, so it is never found.
 3. Judge clips stay unseen: the look-up uses object words only, never their frames.

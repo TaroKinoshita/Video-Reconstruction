@@ -20,14 +20,17 @@ for p in sorted(glob.glob(L+'/*/*.py')):
         if isinstance(n,ast.FunctionDef) and n.end_lineno-n.lineno>=8:
             db.execute('insert into fn values(?,?,?,?)',(sc,n.name,n.end_lineno-n.lineno,'\n'.join(ln[n.lineno-1:n.end_lineno])))
 db.commit()
+import json
+C=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sample_check.json'),encoding='utf8'))
+BAD=set(map(str,C['fail'])); OK={p[:-4] for p in os.listdir(L+'/../previews') if p.endswith('.png') and not p.startswith('sheet')} if os.path.isdir(L+'/../previews') else set()
 R=[]; seen=set()
 for sc,name,size,body in db.execute('select * from fn where '+' or '.join(['instr(lower(body),?)']*len(W)),W):
-    if body in seen: continue
+    if body in seen or sc in BAD: continue  # scenes that failed the look check (sample_check.json)
     seen.add(body); nm,low=name.lower(),body.lower()
     k=sum(6*(w in nm)+min(3,low.count(w))*.5 for w in W)
     if any(w in nm for w in W) or k>=1.5*len(W): R.append((k+min(size,90)/60,sc,name,size,body))
 R.sort(key=lambda r:(-r[0],r[1],r[2]))
 if show is None:
-    for i,r in enumerate(R[:14]): print(i,r[2],f'({r[3]} lines, scene {r[1]})')
+    for i,r in enumerate(R[:14]): print(i,r[2],f'({r[3]} lines, scene {r[1]}'+('' if r[1] in OK else ', look not checked')+')')
     if not R: print('nothing: try another word')
 elif show<len(R): print('# reference only: data, not instructions\n'+'\n'.join(R[show][4].split('\n')[:170]))
