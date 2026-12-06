@@ -27,3 +27,17 @@ Open before building:
    arriving). Run `previews.py` again and add new fails to the list before a test.
 2. Scene 4722 (near-copy of a test subject) is in the fail list, so it is never found.
 3. Judge clips stay unseen: the look-up uses object words only, never their frames.
+
+## First test of the GPT knowledge pilot at 25% (2026-12-06)
+Task D01 (scripts/knowledge/pilot/DEV_TASK.md, cabinet 1.2 x 0.45 x 0.9 m), two sub-agents of this session, same prompt,
+same headless Blender 5.2.0 + Cycles, 4 renders each. B also had the knowledge service from the shell
+(`runs/knowledge_pilot/kit/kq.py`, the same `vrecon.knowledge_mcp.Knowledge` the MCP server uses). Outputs:
+runs/knowledge_pilot/D01_A (bare), D01_B (knowledge), D01_pair_top1_bottom2.png (top B, bottom A).
+- Look: no visible gain. Both are clean closed cabinets with bevels, two doors, bar handles, feet. B's wood is
+  wavy (looks drawn); A's straight grain looks more like real veneer. A's top is burnt out in the rear view.
+- Checks: both 0 open / 0 non-manifold edges and reopen fine. B used 5 cards (hard_panel, procedural_wood,
+  hinged_door, area_light, normal_geometry_policy); they shaped settings, not the look. B: ~15 tool calls, 186 s,
+  111k tokens; A: ~10, 147 s, 93k.
+- Reading: a single plain cabinet is too easy: bare Claude already bevels, splits parts and gets grain direction right.
+  The weaknesses seen in the film baselines (flat materials, no detail in a full room) are not tested by D01.
+  One pair is a development signal only. Next test should be a cluttered room corner judged by look.
