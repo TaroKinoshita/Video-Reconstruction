@@ -1,3 +1,12 @@
+# Status (2026-12-06): phases 1-3 of docs/PLAN_v3.md
+
+Current state, by phase, in `docs/PLAN_v3.md` ("今の位置（2026-12-06）"). In short:
+- Phase 1: LOD from where people look (measured cues + an LLM judgement, median of several), `docs/LOD_ATTENTION.md`.
+- Phase 2: cut detection chosen on dev clips and right on held-out clips; per-cut floors follow standing people.
+  Open: joining cuts in plain rooms (size 1.5-2.2x off in R224); two tries recorded and not adopted.
+- Phase 3: guess from the film -> build rules by sureness -> trim never-seen things (`scripts/unseen_run.py NAME`).
+  No image generation yet (fal on hold, user's choice).
+
 # Status (2026-12-04): measured cameras and people, set written by the LLM
 
 **Start with `docs/HANDOFF_2026-12-05.md`** (aim, history, next steps).

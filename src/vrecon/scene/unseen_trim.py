@@ -80,7 +80,7 @@ for side, items in groups.items():
     for k, objs, big, vol, mid in items:
         inside = xs[0] - 0.3 <= mid.x <= xs[1] + 0.3 and ys[0] - 0.3 <= mid.y <= ys[1] + 0.3
         drop = False
-        if any(o.type == "LIGHT" for o in objs):  # a lamp is the room's light, which the film shows: kept whole
+        if any(o.type == "LIGHT" for o in objs) and not (sure == "low" and any(w in k for w in OPEN)):  # a lamp is the room's light, which the film shows: kept whole (not a door or window that carries a light on a closed side; its light still stays)
             kept.append(k)
             continue
         if sure == "medium":
