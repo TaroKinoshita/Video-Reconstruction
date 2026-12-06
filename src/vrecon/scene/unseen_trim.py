@@ -8,8 +8,9 @@ the film shows is never changed. A never-seen thing belongs to the side its midd
 plan.json's origin and yaw). Per side:
   high    kept
   medium  things under 1 m (largest size) removed
-  low     the biggest build.json allows ("at most two") kept as plain blocks (one plain material from the walls),
+  low     what build.json allows ("at most two", the named ones first) kept with their own film-style materials,
           the rest removed; doors and windows removed too (closed by the wall: no invented room)
+Lamps (anything holding a light) are always kept whole: the room's light is what the film shows.
 The kept ones are those build.json names (sofa, fireplace, ...), then the biggest. Prints what it did, side by side.
 """
 import json
@@ -53,12 +54,6 @@ def side_of(mid):
     return min(d, key=d.get)
 
 
-plain = bpy.data.materials.new("unseen_plain")
-plain.diffuse_color = (0.72, 0.68, 0.62, 1)
-w = bpy.data.objects.get("wall_back") or next((o for o in bpy.data.objects if o.name.startswith("wall") and o.active_material), None)
-if w and w.active_material:
-    plain = w.active_material  # the room's own wall finish: the block reads as part of the room, not as a guessed thing
-
 unseen = [k for k, v in lod.items() if v[0] == "U"]
 groups = {}
 for k in unseen:
@@ -85,6 +80,9 @@ for side, items in groups.items():
     for k, objs, big, vol, mid in items:
         inside = xs[0] - 0.3 <= mid.x <= xs[1] + 0.3 and ys[0] - 0.3 <= mid.y <= ys[1] + 0.3
         drop = False
+        if any(o.type == "LIGHT" for o in objs):  # a lamp is the room's light, which the film shows: kept whole
+            kept.append(k)
+            continue
         if sure == "medium":
             drop = big < 1.0
         elif sure == "low":
@@ -95,12 +93,7 @@ for side, items in groups.items():
                     bpy.data.objects.remove(o, do_unlink=True)
             removed.add(k)
         else:
-            kept.append(k)
-            if sure == "low":
-                for o in objs:
-                    if o.type == "MESH":
-                        o.data.materials.clear()
-                        o.data.materials.append(plain)
+            kept.append(k)  # its own materials stay: they were made in the film's style (a grey block read as a placeholder)
     print(f"{side} ({sure}): kept {kept}; removed {[t[0] for t in items if t[0] in removed]}", flush=True)
 bpy.ops.wm.save_as_mainfile(filepath=str(out), copy=True)
 print("saved", out)
