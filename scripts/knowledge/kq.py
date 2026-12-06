@@ -5,6 +5,10 @@ import json, re, sys
 from pathlib import Path
 R = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(R / "src"))
+import os
+import vrecon.knowledge_mcp as KM
+if os.environ.get("VRECON_KNOWLEDGE_SNAPSHOT"):  # a frozen copy of GPT's corpus, so a test is not changed mid-run
+    KM.RESEARCH = Path(os.environ["VRECON_KNOWLEDGE_SNAPSHOT"]) / "research"
 from vrecon.knowledge_mcp import Knowledge
 SC = {"sample:" + p.stem: p.read_text("utf-8") for p in sorted((R / "scripts/knowledge/sample_cards").glob("*.md"))}
 k = Knowledge(); S = {"blender_version": "5.2.0", "engine": "CYCLES"}
