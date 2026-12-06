@@ -68,3 +68,24 @@ runs/knowledge_pilot/D02_C, D02_BC_top_B_bottom_C.png, D02_blind2/ (P = C, Q = B
   sources did not make it work harder. The run-to-run spread is large: one run per condition cannot separate a
   small effect from luck. Before more source tests, the builder needs a fixed procedure (per main object: look up,
   then use or say why not) and 2-3 runs per condition.
+
+## Three runs each: bare vs fixed procedure (2026-12-07)
+Procedure: runs/knowledge_pilot/kit/PROCEDURE.md (list main things; per thing one card + one sample search, written
+in lookup.md; simulate soft things when a card says so; one clear sun patch; re-search for the 3 worst faults).
+Bare: D02_A, D02_A2, D02_A3. Procedure: D02_P1, D02_P2, D02_P3. Blind scores 1-10 by one Sonnet judge on all six at
+once (D02_blind3/, key D02_blind3_key.txt):
+| run | score | note |
+|---|---|---|
+| P1 | 7 (1st) | warm glow, believable lamp, full shelf; cushion a flat disc (4 of 6 renders: the 5th run was refused by the permission check) |
+| A  | 7 (2nd) | moody, cinematic, but very dark, side view mostly black |
+| P3 | 6 | coherent room, sun patch; flat walls |
+| P2 | 6 | card tool broke during the run (GPT was rewriting the corpus); lumpy throw, floating books |
+| A3 | 5 | cold window, floating slab, stiff throw |
+| A2 | 4 | blown window, striped floor, toy-like |
+- Mean: procedure 6.3, bare 5.3. Procedure runs are steadier (6-7) than bare (4-7); the best bare run ties the best.
+- What the procedure made happen: real cushion/throw simulations, a planned sun patch (window_sun_patch card),
+  backlit curtains. Samples were still mostly listed and not opened.
+- Problems of the test: one judge; P2 ran without cards; parallel runs locked look_up's index.db ("database is
+  locked"). Procedure runs cost more: 10-19 min and 100-125k tokens vs about 3 min and 90k for bare.
+- Reading: a small, steady gain (about 1 point of 10) with the procedure; not yet a clear win. Rugs, plants, walls,
+  window views are still weak in every run.
