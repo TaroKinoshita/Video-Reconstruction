@@ -1,0 +1,23 @@
+"""kq.py search "words" | get ID [ID ID] | evidence REF : Blender knowledge from the shell.
+GPT's corpus through vrecon.knowledge_mcp.Knowledge (scope fixed to Blender 5.2.0, CYCLES), plus the Claude-made
+cards from good sample scenes in scripts/knowledge/sample_cards/ (IDs "sample:NAME"; each rendered and looked at)."""
+import json, re, sys
+from pathlib import Path
+R = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(R / "src"))
+from vrecon.knowledge_mcp import Knowledge
+SC = {"sample:" + p.stem: p.read_text("utf-8") for p in sorted((R / "scripts/knowledge/sample_cards").glob("*.md"))}
+k = Knowledge(); S = {"blender_version": "5.2.0", "engine": "CYCLES"}
+c, a = sys.argv[1], sys.argv[2:]
+if c == "search":
+    r = k.call("blender_knowledge_search", {"query": " ".join(a), "scope": S})
+    W = [w for w in re.findall(r"[a-z]+", " ".join(a).lower()) if len(w) > 2]
+    hits = sorted(((sum(t.lower().count(w) for w in W), i) for i, t in SC.items()), reverse=True)
+    r["sample_cards"] = [{"id": i, "title": SC[i].splitlines()[0].lstrip("# "), "kind": "sample_card (rendered, look-checked)"} for n, i in hits if n][:3]
+elif c == "get":
+    mine = [i for i in a if i in SC]
+    r = k.call("blender_knowledge_get", {"ids": [i for i in a if i not in SC], "scope": S}) if len(mine) < len(a) else {"units": []}
+    r["sample_cards"] = [{"id": i, "text": SC[i]} for i in mine]
+else:
+    r = k.call("blender_knowledge_evidence", {"reference": a[0]})
+print(json.dumps(r, ensure_ascii=False, indent=1))

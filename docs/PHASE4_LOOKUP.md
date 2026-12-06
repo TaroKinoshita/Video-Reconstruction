@@ -89,3 +89,16 @@ once (D02_blind3/, key D02_blind3_key.txt):
   locked"). Procedure runs cost more: 10-19 min and 100-125k tokens vs about 3 min and 90k for bare.
 - Reading: a small, steady gain (about 1 point of 10) with the procedure; not yet a clear win. Rugs, plants, walls,
   window views are still weak in every run.
+
+## Cards from good sample scenes for the gaps (2026-12-07)
+The tests showed the same failures with and without GPT's cards: plants, rug patterns, walls, window views.
+Builders do not open long sample code, so the method was taken out of look-checked sample scenes, rewritten,
+rendered and looked at, and written as short cards: scripts/knowledge/sample_cards/ (houseplant, ornamental_rug,
+aged_plaster_wall, window_view; each with its test script and render). `scripts/knowledge/kq.py` (the shell
+access used by the test builders; runs/knowledge_pilot/kit/kq.py forwards to it) searches GPT's corpus and these
+cards together; IDs "sample:NAME". GPT's folder is not touched.
+Findings while testing (in the cards): a generated bpy image renders grey unless saved; Boolean apply can leave
+an empty material slot 0 (wall rendered grey); numpy float64 into foreach_set fails.
+look_up.py: one indexer at a time (lock file; others search what is indexed), so parallel builders no longer hit
+"database is locked".
+Not yet checked: whether builders use these cards and whether the room-corner test improves.

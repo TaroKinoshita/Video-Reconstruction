@@ -9,10 +9,14 @@ db=sqlite3.connect(L+'/index.db',timeout=60)
 db.execute('create table if not exists files(f text primary key)')
 db.execute('create table if not exists fn(scene text,name text,size int,body text)')
 old={f for f,in db.execute('select f from files')}
-for p in sorted(glob.glob(L+'/*/*.py')):
+import time
+if os.path.exists(L+'/index.lock') and time.time()-os.path.getmtime(L+'/index.lock')>1800: os.remove(L+'/index.lock')  # left by a stopped run
+try: lk=os.open(L+'/index.lock',os.O_CREAT|os.O_EXCL)  # one indexer at a time; the others search what is indexed
+except FileExistsError: lk=None
+for p in (sorted(glob.glob(L+'/*/*.py')) if lk is not None else []):
     sc,f=os.path.basename(os.path.dirname(p)),os.path.basename(p)
     if sc+'/'+f in old or not os.path.exists(L+'/'+sc+'/.done') : continue
-    db.execute('insert into files values(?)',(sc+'/'+f,))
+    db.execute('insert or ignore into files values(?)',(sc+'/'+f,))
     try: s=open(p,encoding='utf8').read(); t=ast.parse(s)
     except Exception: continue
     ln=s.split('\n')
@@ -20,6 +24,7 @@ for p in sorted(glob.glob(L+'/*/*.py')):
         if isinstance(n,ast.FunctionDef) and n.end_lineno-n.lineno>=8:
             db.execute('insert into fn values(?,?,?,?)',(sc,n.name,n.end_lineno-n.lineno,'\n'.join(ln[n.lineno-1:n.end_lineno])))
 db.commit()
+if lk is not None: os.close(lk); os.remove(L+'/index.lock')
 import json
 C=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sample_check.json'),encoding='utf8'))
 BAD=set(map(str,C['fail'])); OK={p[:-4] for p in os.listdir(L+'/../previews') if p.endswith('.png') and not p.startswith('sheet')} if os.path.isdir(L+'/../previews') else set()
