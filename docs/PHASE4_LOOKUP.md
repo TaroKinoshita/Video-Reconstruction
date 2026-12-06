@@ -20,7 +20,7 @@ Sources:
 - GPT notes: the user hands them over later.
 
 Open before building:
-1. Quality check of the samples (done 2026-12-06 for 320 scenes): `previews.py "$K"` fetches each collected scene's
+1. Quality check of the samples (2026-12-06: 1,008 scenes judged, 171 fail; first 320 by eye, next 688 by a Sonnet sub-agent): `previews.py "$K"` fetches each collected scene's
    preview and makes sheets of 24; judged by eye, 55 of 320 failed (toy/cartoon look, diorama on a plinth, no
    materials, almost empty, too dark). The list is `scripts/knowledge/sample_check.json`; `look_up.py` skips those
    scenes and marks hits whose look is not checked yet (about 200 previews did not download; new scenes keep

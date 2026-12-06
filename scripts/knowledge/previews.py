@@ -1,5 +1,5 @@
 """previews.py DIR : the preview picture of every collected sample scene (DIR/src/N with .done) into DIR/previews/N.png,
-then sheets of 24 (DIR/previews/sheet_XX.png, scene number on each) for the look check. Already fetched ones are kept."""
+then sheets of 24 of the ones not yet judged (sample_check.json "checked") (DIR/previews/sheet_XX.png, scene number on each) for the look check. Already fetched ones are kept."""
 import json, sys, urllib.request
 from pathlib import Path
 import numpy as np, cv2
@@ -11,8 +11,11 @@ for i in ids:
     if not f.exists():
         try: f.write_bytes(urllib.request.urlopen(M[i]["preview_url"], timeout=60).read())
         except Exception as e: print(i, "failed", e, flush=True)
+C = set(json.load(open(Path(__file__).with_name("sample_check.json"), encoding="utf8"))["checked"])
+for f in out.glob("sheet_*.png"): f.unlink()
 T = []
 for i in ids:
+    if i in C: continue  # judged already
     f = out / f"{i}.png"
     if not f.exists(): continue
     im = cv2.imdecode(np.fromfile(f, np.uint8), 1)
