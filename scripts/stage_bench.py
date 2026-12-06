@@ -1,6 +1,8 @@
 """Does measuring help? The same LLM, the same film shot, the same number of renders: with the measured stage, or alone.
 
   python scripts/stage_bench.py init WORK_DIR TAG OUT_DIR      make OUT_DIR/measured and OUT_DIR/bare from a measured shot
+  python scripts/stage_bench.py init-bare VIDEO OUT_DIR         make OUT_DIR/bare only, from a film shot never measured
+                                                               (the bare-Claude baseline of the judge clips, docs/EVAL_SET.md)
   python scripts/stage_bench.py render OUT_DIR/measured        (or bare) build set.py and write sheet.jpg; at most ROUNDS
   python scripts/stage_bench.py final OUT_DIR                  film | A | B at the test frames and turned, order hidden (key.json)
 
@@ -48,6 +50,30 @@ def init(work: Path, tag: str, out: Path) -> None:
     meta = {"cuts": {"0": {"frames": len(v), "lens_35mm": 35.0, "why": "", "person": None, "bodies": {}}}, "people": {},
             "size": [int(z["W"]), int(z["H"])], "fps": float(z["fps"]), "extras": []}
     np.savez_compressed(out / "bare/stage.npz", cam_0=np.repeat(cam[None], len(v), 0), info=np.array(json.dumps(meta)))
+
+
+def init_bare(video: Path, out: Path) -> None:
+    """The bare condition alone: six film frames, a level camera, nothing measured (the film is copied in as src/)."""
+    import shutil
+
+    import cv2
+    from vrecon.control.core import read_video_rgb
+    d = out / "bare"
+    (d / "film").mkdir(parents=True, exist_ok=True)
+    (d / "src").mkdir(exist_ok=True)
+    shutil.copy(video, d / "src" / "clip_shot00.mp4")
+    v = read_video_rgb(d / "src" / "clip_shot00.mp4")
+    r = sh(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", d / "src" / "clip_shot00.mp4"])
+    a, b = (r.stdout.strip() or "24/1").split("/")
+    fr = [int(x) for x in np.linspace(0.04, 0.96, 6) * (len(v) - 1)]
+    for t in fr:
+        cv2.imencode(".jpg", v[t][:, :, ::-1], [1, 92])[1].tofile(d / "film" / f"f{t:04d}.jpg")
+    (d / "info.json").write_text(json.dumps({"work": str(d / "src"), "tag": "clip", "frames": fr, "n": len(v)}), encoding="utf-8")
+    cam = np.eye(4)
+    cam[:3, :3], cam[2, 3] = [[1, 0, 0], [0, 0, -1], [0, 1, 0]], 1.5
+    meta = {"cuts": {"0": {"frames": len(v), "lens_35mm": 35.0, "why": "", "person": None, "bodies": {}}}, "people": {},
+            "size": [int(v.shape[2]), int(v.shape[1])], "fps": float(a) / float(b), "extras": []}
+    np.savez_compressed(d / "stage.npz", cam_0=np.repeat(cam[None], len(v), 0), info=np.array(json.dumps(meta)))
 
 
 def render(d: Path) -> int:
@@ -117,7 +143,9 @@ def final(out: Path) -> None:
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "init":
+    if sys.argv[1] == "init-bare":
+        init_bare(Path(sys.argv[2]), Path(sys.argv[3]))
+    elif sys.argv[1] == "init":
         init(Path(sys.argv[2]), sys.argv[3], Path(sys.argv[4]))
     elif sys.argv[1] == "render":
         raise SystemExit(render(Path(sys.argv[2]).resolve()))

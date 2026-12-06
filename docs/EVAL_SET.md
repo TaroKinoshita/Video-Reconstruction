@@ -28,3 +28,11 @@
 
 判定のしかた：判定用の映像ごとに、この仕組みと素のClaudeで1つずつ作り、元のカメラ＋横・後ろ・上の4枚を並べ、
 ラベルを隠してユーザーが選ぶ。仕組み側は2回作ってブレも見る。
+
+## 素のClaudeの場面（2026-12-06、比べる相手）
+- F007, F028, R204, S010：`runs/judge_bare/<clip>/bare/`（set.py、scene.blend、sheet.jpg）。`scripts/stage_bench.py init-bare` で作り、
+  手順書は `runs/judge_bare/BRIEF.md`（`runs/bench/BRIEF_common.md` + `BRIEF_bare.md` と同じ）。映像の6コマだけ、描画6回まで、
+  このセッションのサブエージェント1人ずつ。使った描画：F007 4回、ほか6回。
+- Matrix A：`runs/movie/bare_A/bare.blend`（2026-11-22、前の手順）。
+- 私（作った側のClaude）は sheet.jpg も場面も見ていない。ただし作り手の報告文に場面の短い説明が書かれていて、それは読んだ（F028, R204, S010, F007）。
+- 「回した視点」の列は6コマ中2コマだけ描く作りなので、残り4コマが黒いのは正常。
