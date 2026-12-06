@@ -35,7 +35,7 @@ def biggest(text: str) -> float:
     if d:
         return max(float(x) for x in d)
     head = re.split(r"about|away|from|distance|-\s*\d", text)[0]
-    d = re.findall(r"(\d+(?:\.\d+)?)\s*m", head)
+    d = re.findall(r"(\d+(?:\.\d+)?)\s*m\b", head)
     return max((float(x) for x in d), default=0.0)
 
 
