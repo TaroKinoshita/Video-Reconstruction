@@ -102,3 +102,26 @@ an empty material slot 0 (wall rendered grey); numpy float64 into foreach_set fa
 look_up.py: one indexer at a time (lock file; others search what is indexed), so parallel builders no longer hit
 "database is locked".
 Not yet checked: whether builders use these cards and whether the room-corner test improves.
+
+## Parts + automatic check: clear gain (2026-12-07)
+Procedure v2 (runs/knowledge_pilot/kit/PROCEDURE2.md): frame-rules card first; tested parts
+(src/vrecon/scene/parts.py: houseplant, rug, aged_wall_material, window_view) called instead of written; a card
+search per other main thing; after each render `src/vrecon/scene/frame_check.py` (floating by surface contact,
+flat-colour objects over 3% of the frame, burnt, dark, flat) and its faults fixed first. GPT's corpus frozen for
+the test (runs/knowledge_pilot/snapshot_1207_0216; 7 entries pointing to unlisted pages dropped).
+Runs D02_Q1-Q3 vs the three bare runs D02_A, A2, A3. Three blind Sonnet judges, each with its own shuffle
+(D02_blind4_1..3, key D02_blind4_key.json). Picture: D02_bare_vs_parts.png (top bare, bottom parts).
+| run | judges | mean |
+|---|---|---|
+| Q2 | 8, 7.5, 8 | 7.8 |
+| Q1 | 7.5, 8, 7 | 7.5 |
+| Q3 | 7, 7, 6 | 6.7 (builder stalled after its 3rd render pair; scored as saved) |
+| A  | 6, 6, 5 | 5.7 |
+| A2 | 4, 4, 4 | 4.0 |
+| A3 | 3.5, 3, 5 | 3.8 |
+- Every judge put all three parts runs above all three bare runs. Mean 7.3 vs 4.5 (procedure v1 was 6.3 vs 5.3).
+- All parts were used in all runs; frame_check ended with 0 faults in Q1 and Q2 (it caught a floating lamp
+  shade in both, fixed). Cost: 6-9 min, about 110k tokens per run (bare about 3 min, 90k).
+- Left weak in every run: armchair (bevelled boxes), cushion, curtains glowing too orange, floor planks regular,
+  picture blank or noisy, book spines plain. Next parts in that order.
+- Caveats: one invented brief, Sonnet judges, n = 3. Not yet a film shot (the Phase 4 exit condition).
