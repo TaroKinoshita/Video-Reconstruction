@@ -56,3 +56,15 @@ D02_blind/ (X = B, Y = A, given to a blind judge sub-agent).
   window outside weak. No card helped there (plants, rug patterns, wall wear are thin in the 25% corpus).
 - Cost: knowledge 708 s, 164k tokens, ~19 tool calls; bare 439 s, 115k tokens, ~12.
 - One pair: a development signal, not proof. It says the knowledge works where it has cards, and not yet on mood.
+
+## Third run: knowledge + sample code (D02_C, 2026-12-07)
+Same D02 prompt; the builder also had `look_up.py` (3DCodeFactory functions, failed-look scenes excluded).
+runs/knowledge_pilot/D02_C, D02_BC_top_B_bottom_C.png, D02_blind2/ (P = C, Q = B).
+- Blind judge: knowledge-only (B) wins clearly. C looks like a clean stylised/game render: evenly lit, plain rug,
+  slab throw, flat walls. C has a real sun patch with window-bar shadows and a fuller bookshelf.
+- The builder used one sample function (bookshelf filling) and listed but skipped the plant/rug ones; it read the
+  pressure_cushion card but did not run the cloth sim. 230 s, 109k tokens (it spent less than B).
+- Reading: the samples did not fill the gaps (plants, rug, walls) because the builder did not use them. Having more
+  sources did not make it work harder. The run-to-run spread is large: one run per condition cannot separate a
+  small effect from luck. Before more source tests, the builder needs a fixed procedure (per main object: look up,
+  then use or say why not) and 2-3 runs per condition.
