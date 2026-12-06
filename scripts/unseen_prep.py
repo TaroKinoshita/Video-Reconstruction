@@ -31,8 +31,16 @@ place's axes: x along the walls). Sides of the place and how much of each the fi
 
 Things seen (most important first): {things}
 
+First the layout, before any thing (a first check guessed a cabinet wall where the room opened into a living room):
+for each unseen side, is it closed near (a wall, how far), or does the space go on (another room, a corridor, an
+opening)? Read it from: where the light comes from and what casts it; floor, ceiling and wall lines and how far they
+run; what is seen through glass, doors and reflections; where people come from or look; how big such houses or places
+usually are and what joins what (a kitchen joins a dining and living space; a hall joins rooms).
+Then the things on each side, inside that layout.
+
 Write runs/auto/{name}/unseen/guess.json, every claim with its evidence from the film (frame, what is visible):
 {{
+ "layout": {{"<side>": {{"open_or_closed": "closed at N m | goes on into ...", "how_sure": "high|medium|low", "why": "..."}}}},
  "place": {{"kind": "...", "era_region": "...", "use": "...", "evidence": ["..."]}},
  "style": {{"materials": ["..."], "colours": ["..."], "condition": "...", "evidence": ["..."]}},
  "light": {{"sources": ["..."], "time_of_day": "...", "evidence": ["..."]}},
