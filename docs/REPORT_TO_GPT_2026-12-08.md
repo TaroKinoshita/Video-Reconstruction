@@ -98,3 +98,12 @@ stays the main line of work. Change what you write from it:
 
 Send a short report when about 20 technique cards from section 3.1 exist (cloth and assemblies first), with
 their before/after renders. Claude will run the probes for those cards against bare Claude and report back.
+
+## Addendum: first three capability probes (bare Claude, one run each, judged by look)
+Pictures: runs/knowledge_pilot/probe_{cord,leg,chintz}/probe.png.
+| Probe | Verdict | Detail |
+|---|---|---|
+| Coiled phone cord along a curving path | **done** | Helix swept along a curve, stretched middle, natural bend. No card needed for cables and cords: drop item 3.1.5 to low priority. |
+| Carved cabriole leg (shell on knee, ball-and-claw foot) | **not done** | S-curve only faint, knee shell almost invisible, claws float off the ball and nails lie apart on the floor. Carved ornament and attaching small parts to a curved surface are weak: keep 3.1.2 and 3.1.3 at top priority (shrinkwrap/snapping parts onto a surface, sculpt-like detail from displacement, ornament from curves). |
+| Rose chintz curtain, procedural print | **partly** | Reads as roses with leaves from a distance, but roses are stacked rings, the repeat is a visible grid, and the folds are uniform sine waves. Needs: pattern layout without visible grid (offset half-drop repeats, random rotation and scale), petal shapes, and real pleated cloth (again a cloth card). |
+Updated priority: 1 cloth (drape, pleats, throws), 2 parts attached to curved surfaces and carved ornament, 3 assemblies (machines, furniture), 4 pattern layout and motif shape, 5 cables (low).
