@@ -150,3 +150,16 @@ Runs D02_Q1-Q3 vs the three bare runs D02_A, A2, A3. Three blind Sonnet judges, 
   check (C2), a cool window fill. No card covered armchair, composition, props or a lived-in look.
 - Conclusion: with the order fixed, the F32 corpus still gives no visible gain on this brief. Not a usage problem only:
   the deciding things (composition, props, mood) are not in the cards. Picture: runs/knowledge_pilot/R50_four.png.
+
+## 2026-12-08: three tasks chosen where cards should help (knowledge on demand vs bare, blind, 3 Sonnet judges)
+Kit: runs/knowledge_pilot/kit/BRIEF_T.md + TASK_{still,machine,film}.md (+ KNOWLEDGE_ON_DEMAND.md for K runs); blind.py.
+- Film set F062 (dev clip, no people; judges saw the film frame). K1,K2 vs B1,B2. Totals out of 50:
+  K1 35/26/25, K2 39/31/30, B1 34/34/26, B2 19/21/20. Mean K 31.0 vs B 25.7. Best run: K2 for 2 of 3 judges.
+  K2 used no card (search gave window-light cards, unfit for a studio room); K1 used room_exposure_vs_fill.
+- Desk machines: K1,K2 vs B1 (B2 stopped by the usage limit after its preview; excluded). K 24.5/26.3/31.5 vs B1 37/29/35.5.
+  Bare better: B1 had the best hard-surface forms. Cards used were lighting only (no fan/radio/phone card fit).
+- Still life: K1 vs B3 (B1 lost renders to a relative-path bug; K2 and B2 stopped by the usage limit). K 38/31/33 vs B 29/22/28.
+  Knowledge better: tablecloth_drape gave a real cloth simulation (judges: folds, light shaft); bare cloth was a smooth sheet.
+- Reading: the corpus helps where a card matches an object that needs a specific technique (cloth simulation), and
+  where a room exposure card fits; it does not help on objects with no card (machines) or on generic rooms.
+  Small samples (1-2 runs per side); a development signal, not a verdict.
