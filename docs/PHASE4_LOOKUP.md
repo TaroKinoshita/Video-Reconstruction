@@ -125,3 +125,16 @@ Runs D02_Q1-Q3 vs the three bare runs D02_A, A2, A3. Three blind Sonnet judges, 
 - Left weak in every run: armchair (bevelled boxes), cushion, curtains glowing too orange, floor planks regular,
   picture blank or noisy, book spines plain. Next parts in that order.
 - Caveats: one invented brief, Sonnet judges, n = 3. Not yet a film shot (the Phase 4 exit condition).
+
+## 2026-12-07: 50% corpus (F32), controlled pair, parts and frame check given to BOTH
+- Same brief (CLAUDE_MCP_TEST_BRIEF default reading corner), same parts (houseplant, rug, aged_wall_material,
+  window_view), same frame_check, 4-render limit, 640x480. Only difference: R50_A had the frozen F32 corpus
+  (runs/knowledge_pilot/snapshot_1207_50pct, via kq.py shell adapter, not MCP); R50_B had none.
+- Cost: A about 12 min / 180k tokens / 4 renders (10 searches, 6 gets); B about 8.5 min / 140k tokens / 3 renders.
+- Three blind Sonnet judges (R50_blind, key R50_blind_key.json): all three picked the BARE run.
+  Totals bare vs knowledge: 39-36, 39-36, 39-33 (mean 39.0 vs 35.0 out of 50).
+- Reasons given: bare had a clearer sun patch with bar shadows, fuller props (picture, mug, book), a side view
+  that reads as a room; the knowledge run's side view was mostly empty wall and its sun patch weak.
+  The knowledge run had better curtains and throw.
+- Reading: with parts and check shared, the corpus gave no visible gain on this brief (one pair = signal only).
+  The earlier 7.3 vs 4.5 came mostly from the parts and the check, not from the cards. Picture: R50_pair.png.
