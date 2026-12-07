@@ -68,3 +68,7 @@
   Python のMCPクライアントで6つとも動作確認。新しいClaudeセッションでの確認はユーザーがつなぐ（外部Claudeは起動しない）：
   `claude mcp add vrecon-build -- <repo>/.venv/Scripts/python.exe -m vrecon.build_mcp`（PYTHONPATH に src）。
   課題：症状の言葉での検索が弱い（GPTに症状の言葉を足すよう依頼済み）。
+- フェーズ7の確認（2026-12-08）：何も知らないサブエージェントに「MCPがある」とだけ伝えて読書コーナーを作らせた（`runs/mcp_test/`、
+  `scripts/mcp_call.py` で本物のMCPの仕組みを通す。セッションに直接つないだのではない）。説明どおり plan_scene → list_parts → 描画 → check_frame →
+  check_views の順に使い、浮いた笠1件・めり込み6件を自分で直した。知識検索は椅子で外れ（無関係なカード）。Git Bash 形式のパスで失敗したのを修正。
+  vrecon-build はこのプロジェクトの設定に登録済み（次の新しいセッションから直接使える）。

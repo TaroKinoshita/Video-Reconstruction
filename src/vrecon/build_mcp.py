@@ -39,7 +39,16 @@ server = MCPServer(
 )
 
 
+def _win(p: str) -> str:
+    """Accept Git Bash paths (/c/Users/...) as well as Windows paths."""
+    m = re.match(r"^/([a-zA-Z])/(.*)$", p or "")
+    return f"{m.group(1).upper()}:/{m.group(2)}" if m and os.name == "nt" else p
+
+
 def _blender(script: str, blend: str, args: list[str], timeout: int = 900) -> str:
+    blend, args = _win(blend), [_win(a) for a in args]
+    if not Path(blend).exists():
+        raise FileNotFoundError(f"No such .blend: {blend}")
     r = subprocess.run([BLENDER, "-b", "--factory-startup", blend, "-P", str(R / "src/vrecon/scene" / script), "--", *args],
                        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
     if r.returncode != 0:
@@ -115,6 +124,7 @@ def get_cards(ids: list[str]) -> dict:
 def check_frame(blend: str, image: str, camera: str = "") -> dict:
     """Automatic check of one rendered view: blend = saved scene, image = the PNG rendered from camera.
     Returns coverage per object and faults (floating, plain, burnt, dark, flat, colour) with fix_words."""
+    image = _win(image)
     out = Path(image).with_suffix(".check.json")
     _blender("frame_check.py", blend, [str(out), camera or "-", image])
     return json.loads(out.read_text("utf-8"))
@@ -124,6 +134,7 @@ def check_frame(blend: str, image: str, camera: str = "") -> dict:
 def check_views(blend: str, out_dir: str, camera: str = "") -> dict:
     """Render the scene from the film camera, the side, behind the camera and above (quick, 480x360) into
     out_dir, and find open room sides and deep intersections. Read the four PNGs and answer the questions."""
+    out_dir = _win(out_dir)
     _blender("view_check.py", blend, [out_dir, camera or "-"])
     res = json.loads((Path(out_dir) / "view_check.json").read_text("utf-8"))
     res["views"] = [str(Path(out_dir) / v) for v in res["views"]]
