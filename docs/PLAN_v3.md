@@ -57,3 +57,14 @@
 2. 地下鉄（開発用、11カット）を最初から通す（`stage_make.py ... Bsub`、数時間）→ 全カットで1枚の図面と食い違いの絵 → フェーズ3の材料。
 3. その後（手で）：地下鉄の食い違いの絵を見る。フェーズ3の推測（guess.json）を地下鉄とF062で書く。答え付きテストで、隠した面の推測が正解と合うかを見る道具を作る。
 4. 遅い所：計測は1コマ約1分（カメラ推定と人の検出）。速くする方法を調べる（コマを間引く、解像度）。
+
+## 今の位置（2026-12-08）
+- フェーズ4：知識（GPTの50%版）の効果を課題4種で比較（`docs/PHASE4_LOOKUP.md`）。布のように技術が要る物でだけ効く。
+  素のClaudeの得意・不得意を小テスト6つで測定：形はだいたいできる、古びた材質の色・布・彫刻が苦手。GPTへの指示は `docs/REPORT_TO_GPT_2026-12-08.md`。
+- フェーズ5：自動チェックに色ずれを追加（`src/vrecon/scene/frame_check.py`）。4方向の確認 `src/vrecon/scene/view_check.py`：
+  正面・横・カメラの後ろ・上を描き、部屋の開き（内側からの光線）と深いめり込み（同じ組の部品は除く）を見つけ、yes/no の質問を出す。
+  F062のセットで「台が戸棚にめり込む」を検出。
+- フェーズ7：MCPサーバー `src/vrecon/build_mcp.py`（plan_scene / list_parts / how_to_build / get_cards / check_frame / check_views）。
+  Python のMCPクライアントで6つとも動作確認。新しいClaudeセッションでの確認はユーザーがつなぐ（外部Claudeは起動しない）：
+  `claude mcp add vrecon-build -- <repo>/.venv/Scripts/python.exe -m vrecon.build_mcp`（PYTHONPATH に src）。
+  課題：症状の言葉での検索が弱い（GPTに症状の言葉を足すよう依頼済み）。
