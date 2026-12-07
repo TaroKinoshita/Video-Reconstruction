@@ -107,3 +107,17 @@ Pictures: runs/knowledge_pilot/probe_{cord,leg,chintz}/probe.png.
 | Carved cabriole leg (shell on knee, ball-and-claw foot) | **not done** | S-curve only faint, knee shell almost invisible, claws float off the ball and nails lie apart on the floor. Carved ornament and attaching small parts to a curved surface are weak: keep 3.1.2 and 3.1.3 at top priority (shrinkwrap/snapping parts onto a surface, sculpt-like detail from displacement, ornament from curves). |
 | Rose chintz curtain, procedural print | **partly** | Reads as roses with leaves from a distance, but roses are stacked rings, the repeat is a visible grid, and the folds are uniform sine waves. Needs: pattern layout without visible grid (offset half-drop repeats, random rotation and scale), petal shapes, and real pleated cloth (again a cloth card). |
 Updated priority: 1 cloth (drape, pleats, throws), 2 parts attached to curved surfaces and carved ornament, 3 assemblies (machines, furniture), 4 pattern layout and motif shape, 5 cables (low).
+
+## Addendum 2: three more probes (bare Claude, one run each)
+Pictures: runs/knowledge_pilot/probe_{chair,fan,books}/probe.png.
+| Probe | Verdict | Detail |
+|---|---|---|
+| Button-tufted club armchair, worn green velvet | **partly** | Form is good (rolled arms, tufted back with diamond creases, tapered legs). Colour came out pale mint, not dark worn velvet; no wear; arm piping is a ring stuck on the end. |
+| 1950s oscillating desk fan | **partly** | Assembly is good: cage of rings and spokes, blades, hub, neck and base all joined. The worn green paint came out as bare speckled metal (wear mask threshold wrong); vent slots stick out instead of being cut in. |
+| Shelf of well-used books | **partly** | Spine lettering, gilt bands, height variety present. All covers came out off-white (material wiring mistake); a horizontal stack intersects the upright books; no corner wear. |
+Pattern over all six probes: Claude gets **form** mostly right (cords, chair, fan, book layout), and fails on
+**worn and coloured materials** (paint wear masks, velvet, aged leather and cloth colours) and on small checks
+(parts intersecting, a wrong node link turning everything white). Carved ornament and cloth remain weak.
+Updated card priority: 1 cloth; 2 worn and aged materials with correct base colour (painted metal wear, velvet
+and fabric sheen, leather and cloth bindings), each with a render at the expected colour; 3 carved ornament and
+parts attached to curved surfaces; 4 pattern layout; assemblies lower than thought; cables low.
