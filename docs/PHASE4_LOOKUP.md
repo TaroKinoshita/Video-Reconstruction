@@ -138,3 +138,15 @@ Runs D02_Q1-Q3 vs the three bare runs D02_A, A2, A3. Three blind Sonnet judges, 
   The knowledge run had better curtains and throw.
 - Reading: with parts and check shared, the corpus gave no visible gain on this brief (one pair = signal only).
   The earlier 7.3 vs 4.5 came mostly from the parts and the check, not from the cards. Picture: R50_pair.png.
+
+## 2026-12-07: knowledge ON DEMAND (look up only for visible faults after a first build), 2 vs 2
+- Kit: runs/knowledge_pilot/kit/BRIEF_R50.md (both) + kit/KNOWLEDGE_ON_DEMAND.md (knowledge runs only): build first
+  without lookups, then search by visible symptom, card values only as a start, max ~8 calls.
+- Runs: bare R50_B (earlier), R50_B2; knowledge R50_C1 (3 calls, 8 min), R50_C2 (6 calls, 10 min). B2 6 min.
+- Three blind Sonnet judges ranked all four (R50_blind2, key R50_blind2_key.json). Totals out of 50:
+  R50_B 40/37/39 (mean 38.7), R50_B2 32/40/38 (36.7), R50_C1 38/37/34 (36.3), R50_C2 35/31/35 (33.7).
+  Bare mean 37.7 vs knowledge 35.0. A bare run was ranked first by every judge.
+- What the lookups changed: sun strength up (both C runs; bare runs did the same without cards), a sun-ray clear-path
+  check (C2), a cool window fill. No card covered armchair, composition, props or a lived-in look.
+- Conclusion: with the order fixed, the F32 corpus still gives no visible gain on this brief. Not a usage problem only:
+  the deciding things (composition, props, mood) are not in the cards. Picture: runs/knowledge_pilot/R50_four.png.
