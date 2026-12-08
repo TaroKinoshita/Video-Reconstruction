@@ -38,6 +38,10 @@ def place(name: str, scene: str, refine: bool, seed: str = "1") -> dict:
     if not (O / "place.json").exists():
         run(PY + ["scripts/stage_place.py", W, tag, W / "shots.npz", O / "place.json", "--body"], O / "place.log")
     P = O / "place.json"
+    if list(W.glob(f"{tag}_shot*.parts.npz")):  # cuts the people could not size: size from shared things
+        if not (O / "place_things.json").exists():
+            run(PY + ["scripts/stage_place_things.py", W, tag, W / "shots.npz", P, O / "place_things.json"], O / "things.log")
+        P = O / "place_things.json"
     if refine:
         if not (O / "place_refined.json").exists():
             run(PY + ["scripts/stage_place_refine.py", W / "shots.npz", P, O / "place_refined.json"])

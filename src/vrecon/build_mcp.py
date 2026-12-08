@@ -9,6 +9,7 @@ Tools
   get_cards       full text of up to 3 cards
   check_frame     automatic check of one rendered view (floating, plain, burnt, dark, flat, colour drift)
   check_views     the scene from four sides (renders + open room, deep intersections) and yes/no questions
+  check_people    people over the whole clip: body through itself / another / the set, feet floating or sunk, sitting on air
 Blender runs headless as a separate process ($VRECON_BLENDER or the default install path). No state is kept here.
 """
 from __future__ import annotations
@@ -71,6 +72,7 @@ def plan_scene() -> dict:
             "For a visible problem, search how_to_build with the symptom words; open at most 3 cards.",
             "At the end run check_views: fix 'open' and 'intersect' findings, then answer the yes/no questions "
             "from the four PNGs and fix every 'no'.",
+            "If the scene has people (collection People), run check_people, look at its pictures and fix every 'no'.",
         ],
         "frame_rules": (CARDS / "film_frame_rules.md").read_text("utf-8"),
     }
@@ -138,6 +140,19 @@ def check_views(blend: str, out_dir: str, camera: str = "") -> dict:
     _blender("view_check.py", blend, [out_dir, camera or "-"])
     res = json.loads((Path(out_dir) / "view_check.json").read_text("utf-8"))
     res["views"] = [str(Path(out_dir) / v) for v in res["views"]]
+    return res
+
+
+@server.tool()
+def check_people(blend: str, out_dir: str, frames: int = 24) -> dict:
+    """Check the people (meshes in child collections of "People") over frames spread across the clip: a body
+    through itself (hand in chest), two people through each other, a body inside furniture or walls, feet floating
+    or sunk. Writes one picture per kind of fault (worst frame, place ringed) into out_dir: look at them."""
+    out_dir = _win(out_dir)
+    _blender("people_check.py", blend, [out_dir, str(frames)])
+    res = json.loads((Path(out_dir) / "people_check.json").read_text("utf-8"))
+    res["pictures"] = [str(p) for p in sorted(Path(out_dir).glob("people_*.png"))]
+    res["faults"] = res["faults"][:40]
     return res
 
 

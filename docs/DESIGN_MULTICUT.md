@@ -420,3 +420,14 @@ of its people land on placed people; on the R224 tests that never happens, so no
 Conclusion for plain rooms: neither walls nor one person tell where a cut is; R224's room size stays off. The
 remaining cue is shared things (the same thing seen in two cuts), which needs labels per cut that the test clips do not
 have yet.
+
+## 12. Size of a cut from shared things (2026-12-08)
+`scripts/stage_place_things.py WORK TAG SHOTS.npz PLACE.json OUT.json` (runs inside `synth_bench.py` when the cuts have
+names of things, `TAG_shot{k}.parts.npz`). A cut the people could not size (size_from not "people") takes its size from
+things a people-sized cut also sees: same name, landing within 1.2 m of it, top height within 15 %; at least two must agree
+(the ceiling counts without a place). Names alone are not enough: F062 has several tables (0.98 / 0.79 / 0.48 m).
+Test `scripts/things_bench.py` (one cut made 0.6-1.8x wrong, the others kept): F062_b 8 of 16 put right (within 2 %),
+8 kept, 0 made wrong; F062_a 16 kept (its cuts face different sides of the room and share nothing).
+R224_c2/d2 unchanged (the old depth-skin test room has nothing with a name and no floor the labeller knows).
+So: it repairs a cut when the cuts see some of the same furniture, and leaves it alone otherwise. Plain rooms with
+nothing shared stay unsolved.
