@@ -11,6 +11,7 @@ Tools
   check_views     the scene from four sides (renders + open room, deep intersections) and yes/no questions
   check_people    people over the whole clip: body through itself / another / the set, feet floating or sunk, sitting on air
   fix_people      move each person as a whole per frame (feet on the floor, out of the set and of each other) -> new .blend
+  fix_poses       take bodies out of themselves and of each other in every pose (limb pushed out, clothes follow) -> new .blend
 Blender runs headless as a separate process ($VRECON_BLENDER or the default install path). No state is kept here.
 """
 from __future__ import annotations
@@ -74,7 +75,7 @@ def plan_scene() -> dict:
             "At the end run check_views: fix 'open' and 'intersect' findings, then answer the yes/no questions "
             "from the four PNGs and fix every 'no'.",
             "If the scene has people (collection People), run check_people, look at its pictures, run fix_people "
-            "for feet / set / people-crossing faults, check again; a body through itself needs the pose fixed.",
+            "for feet / set / people-crossing faults, then fix_poses for 'through itself' / two people crossing, and check again.",
         ],
         "frame_rules": (CARDS / "film_frame_rules.md").read_text("utf-8"),
     }
@@ -166,6 +167,16 @@ def fix_people(blend: str, out_blend: str) -> dict:
     out_blend = str(Path(_win(out_blend)).resolve())
     log = _blender("people_fix.py", blend, [out_blend], timeout=3600)
     return {"out_blend": out_blend, "shifts": [l for l in log.splitlines() if "up/down" in l]}
+
+
+@server.tool()
+def fix_poses(blend: str, out_blend: str) -> dict:
+    """Take each body out of itself (leg through arm, hand in chest) and two people out of each other, in every pose
+    (shape key) of the clip: the limb is pushed out and bends smoothly, the clothes follow. Writes out_blend; the
+    input is not changed. Run check_people on out_blend afterwards."""
+    out_blend = str(Path(_win(out_blend)).resolve())
+    log = _blender("pose_fix.py", blend, [out_blend], timeout=3600)
+    return {"out_blend": out_blend, "poses": [l for l in log.splitlines() if "poses" in l]}
 
 
 def main() -> None:
