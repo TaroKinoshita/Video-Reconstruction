@@ -24,7 +24,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 argv = sys.argv[sys.argv.index("--") + 1:]
-OUT = Path(argv[0])
+OUT = Path(argv[0]).resolve()
 OUT.mkdir(parents=True, exist_ok=True)
 NF = int(argv[1]) if len(argv) > 1 else 24
 REST, DEEP, FLOAT, SINK = 0.25, 0.05, 0.05, 0.04

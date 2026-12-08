@@ -10,6 +10,7 @@ Tools
   check_frame     automatic check of one rendered view (floating, plain, burnt, dark, flat, colour drift)
   check_views     the scene from four sides (renders + open room, deep intersections) and yes/no questions
   check_people    people over the whole clip: body through itself / another / the set, feet floating or sunk, sitting on air
+  fix_people      move each person as a whole per frame (feet on the floor, out of the set and of each other) -> new .blend
 Blender runs headless as a separate process ($VRECON_BLENDER or the default install path). No state is kept here.
 """
 from __future__ import annotations
@@ -72,7 +73,8 @@ def plan_scene() -> dict:
             "For a visible problem, search how_to_build with the symptom words; open at most 3 cards.",
             "At the end run check_views: fix 'open' and 'intersect' findings, then answer the yes/no questions "
             "from the four PNGs and fix every 'no'.",
-            "If the scene has people (collection People), run check_people, look at its pictures and fix every 'no'.",
+            "If the scene has people (collection People), run check_people, look at its pictures, run fix_people "
+            "for feet / set / people-crossing faults, check again; a body through itself needs the pose fixed.",
         ],
         "frame_rules": (CARDS / "film_frame_rules.md").read_text("utf-8"),
     }
@@ -154,6 +156,16 @@ def check_people(blend: str, out_dir: str, frames: int = 24) -> dict:
     res["pictures"] = [str(p) for p in sorted(Path(out_dir).glob("people_*.png"))]
     res["faults"] = res["faults"][:40]
     return res
+
+
+@server.tool()
+def fix_people(blend: str, out_blend: str) -> dict:
+    """Move each person as a whole, frame by frame, so feet stand on the surface below and bodies keep out of the
+    set and of each other (an empty "fix_<person>" carries the shift as keyframes). Writes out_blend; the input is
+    not changed. Does not change poses: run check_people on out_blend afterwards."""
+    out_blend = str(Path(_win(out_blend)).resolve())
+    log = _blender("people_fix.py", blend, [out_blend], timeout=3600)
+    return {"out_blend": out_blend, "shifts": [l for l in log.splitlines() if "up/down" in l]}
 
 
 def main() -> None:
