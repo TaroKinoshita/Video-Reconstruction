@@ -12,6 +12,10 @@ Tools
   check_people    people over the whole clip: body through itself / another / the set, feet floating or sunk, sitting on air
   fix_people      move each person as a whole per frame (feet on the floor, out of the set and of each other) -> new .blend
   fix_poses       take bodies out of themselves and of each other in every pose (limb pushed out, clothes follow) -> new .blend
+  fit_objects     shift / size / turn each thing so it covers the film's own outline of it (SAM outlines) -> new .blend
+  tag_evidence    mark every object "film" / "partly" / "inferred" (seen by the film camera or a guess) -> new .blend
+  judge_prepare   two scenes of one film as blind pictures in both orders, with a brief for a judge
+  judge_score     strict verdict from the judges' answers (both orders agree, film view won, no view lost, sign test)
 Blender runs headless as a separate process ($VRECON_BLENDER or the default install path). No state is kept here.
 """
 from __future__ import annotations
@@ -76,6 +80,11 @@ def plan_scene() -> dict:
             "from the four PNGs and fix every 'no'.",
             "If the scene has people (collection People), run check_people, look at its pictures, run fix_people "
             "for feet / set / people-crossing faults, then fix_poses for 'through itself' / two people crossing, and check again.",
+            "If the film's outlines exist (attention/masks_sam.npz from scripts/refine_masks.py), run fit_objects and "
+            "compare its pictures with the film before keeping its .blend; then check_views again.",
+            "Last, tag_evidence: every object says whether the film shows it or it was inferred.",
+            "To claim one scene is better than another, use judge_prepare, let judges (sub-agents that see only the "
+            "pictures) answer, then judge_score. Only its 'better' counts.",
         ],
         "frame_rules": (CARDS / "film_frame_rules.md").read_text("utf-8"),
     }
@@ -177,6 +186,52 @@ def fix_poses(blend: str, out_blend: str) -> dict:
     out_blend = str(Path(_win(out_blend)).resolve())
     log = _blender("pose_fix.py", blend, [out_blend], timeout=3600)
     return {"out_blend": out_blend, "poses": [l for l in log.splitlines() if "poses" in l]}
+
+
+@server.tool()
+def fit_objects(blend: str, masks: str, out_dir: str) -> dict:
+    """Fit each thing to the film's outline of the same kind of thing (masks.npz grid format; use the SAM outlines
+    attention/masks_sam.npz, Mask2Former's alone cover too little and shrink things). Parts of one piece move together.
+    Writes out_dir/fitted.blend, object_fit.json and fit_<frame>.png; the input is not changed."""
+    out = Path(_win(out_dir)).resolve()
+    log = _blender("object_fit.py", blend, [masks, str(out)], timeout=3600)
+    rep = json.loads((out / "object_fit.json").read_text("utf-8"))
+    return {"fitted_blend": str(out / "fitted.blend"), "kept": [r for r in rep if r.get("kept") is True],
+            "summary": [l for l in log.splitlines() if l.startswith("fitted")]}
+
+
+@server.tool()
+def tag_evidence(blend: str, out_blend: str) -> dict:
+    """Mark every object (outside People) with custom properties evidence = film | partly | inferred and seen_share,
+    from what the scene camera sees over the clip. Writes out_blend, evidence.json and evidence_top.png beside it."""
+    out_blend = str(Path(_win(out_blend)).resolve())
+    _blender("tag_inferred.py", blend, [out_blend])
+    ev = json.loads((Path(out_blend).parent / "evidence.json").read_text("utf-8"))
+    return {"out_blend": out_blend, "counts": {k: v["count"] for k, v in ev.items()},
+            "picture": str(Path(out_blend).parent / "evidence_top.png")}
+
+
+def _judge(args: list[str]) -> str:
+    r = subprocess.run([sys.executable, str(R / "scripts/judge_pairs.py"), *args], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", timeout=3600)
+    if r.returncode != 0:
+        raise RuntimeError(r.stderr[-800:])
+    return r.stdout
+
+
+@server.tool()
+def judge_prepare(blend_a: str, blend_b: str, film_png: str, out_dir: str) -> dict:
+    """Blind pictures of two scenes of the same film (film camera, side, back, top; each in both orders) and the
+    judge's brief out_dir/JUDGE.md. Give judges only out_dir/show and the brief; never key.json."""
+    _judge(["prepare", _win(blend_a), _win(blend_b), _win(film_png), _win(out_dir)])
+    return {"show": str(Path(_win(out_dir)) / "show"), "brief": str(Path(_win(out_dir)) / "JUDGE.md")}
+
+
+@server.tool()
+def judge_score(out_dir: str) -> dict:
+    """Verdict from out_dir/answers/*.json: a view counts only if both orders agree; a scene is better only if it
+    wins the film view, loses no view and wins a one-sided sign test (p <= 0.05)."""
+    return json.loads(_judge(["score", _win(out_dir)]))
 
 
 def main() -> None:
