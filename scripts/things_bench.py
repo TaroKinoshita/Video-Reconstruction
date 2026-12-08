@@ -3,8 +3,9 @@
   python scripts/things_bench.py NAME [NAME ...]     (runs/synth/NAME/place.json, work dir synNAME)
 
 For every cut and every wrong factor (0.6, 0.75, 1.4, 1.8): all other cuts count as sized by people, this one takes the
-wrong size, then stage_place_things.py runs. Right when the size comes back within 10 % of the placed size; "kept" when
-the cut did not find enough shared things (it then stays wrong, as before: no harm). Wrong = a changed size still off.
+wrong size, then stage_place_things.py runs. Scored against the truth (placed camera height / true camera height; the
+people's sizes themselves are up to 30 % off): right = within 12 % of the truth after, better = nearer than before,
+kept = not changed, WORSE = changed and farther from the truth.
 """
 import json
 import os
@@ -13,6 +14,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 WRONG = (0.6, 0.75, 1.4, 1.8)
@@ -24,6 +27,11 @@ def main() -> int:
         tag = "syn" + name.replace("_", "")
         W = Path(os.environ["LOCALAPPDATA"]) / "vrecon/work" / tag
         base = json.loads((ROOT / "runs/synth" / name / "place.json").read_text("utf-8"))
+        S = np.load(W / "shots.npz", allow_pickle=True)
+        truth = json.loads((ROOT / "runs/synth" / name / "truth.json").read_text("utf-8"))["cuts"]
+        # how far each placed cut's size is from the truth: placed camera height / true camera height (floor at 0)
+        off0 = {k: np.median(S[f"s{k}_cam"][:, 2, 3]) * v.get("scale", 1.0) / np.median(np.array(truth[int(k)]["c2w"])[:, 2, 3])
+                for k, v in base["cuts"].items()}
         for k in base["cuts"]:
             for f in WRONG:
                 p = json.loads(json.dumps(base))
@@ -39,11 +47,14 @@ def main() -> int:
                         print(r.stderr[-800:])
                         return 1
                     got = json.loads(o.read_text("utf-8"))["cuts"][k]
-                back = got["scale"] / base["cuts"][k].get("scale", 1.0)
-                res = "kept" if got.get("size_from") != "things" else ("right" if abs(back - 1) < 0.1 else "WRONG")
-                rows.append((name, k, f, round(back, 2), res, (re.findall(rf"cut {k}: [^\n]*", r.stdout) or [""])[-1]))
+                was = off0[k] * f  # size vs truth before and after
+                now = off0[k] * got["scale"] / base["cuts"][k].get("scale", 1.0)
+                how = got.get("size_from")
+                res = ("kept" if how not in ("things", "usual sizes") else "right" if abs(np.log(now)) < np.log(1.12) else
+                       "better" if abs(np.log(now)) < abs(np.log(was)) else "WORSE")
+                rows.append((name, k, f, f"x{was:.2f} -> x{now:.2f} of truth", res, (re.findall(rf"cut {k}: [^\n]*", r.stdout) or [""])[-1]))
                 print(*rows[-1], sep=" | ", flush=True)
-    for res in ("right", "kept", "WRONG"):
+    for res in ("right", "better", "kept", "WORSE"):
         print(res, sum(r[4] == res for r in rows), "of", len(rows))
     return 0
 

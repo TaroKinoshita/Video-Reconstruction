@@ -35,9 +35,40 @@ for c in groups:
     body = next((o for o in meshes if o.name.endswith("_body")), None) or max(meshes, key=lambda o: len(o.data.vertices), default=None)
     if body:
         people.append({"name": c.name, "coll": c, "body": body, "parts": meshes})
+def moves(o):
+    """Worn or carried things (gloves, a coat not filed under People) move with the people; the set stands still."""
+    def anim(idb):
+        return bool(idb and getattr(idb, "animation_data", None) and (idb.animation_data.action or idb.animation_data.drivers))
+    if anim(o) or (o.type == "MESH" and o.data.shape_keys and anim(o.data.shape_keys)):
+        return True
+    if any(m.type in ("ARMATURE", "MESH_CACHE", "MESH_SEQUENCE_CACHE") for m in getattr(o, "modifiers", [])):
+        return True
+    return bool(o.parent and o.parent.type == "ARMATURE") or bool(o.parent and moves(o.parent))
+
+
+# worn things filed outside People (gloves, hair in an old scene): they go with the person whose body is nearest
+sc.frame_set(sc.frame_start)
+_dg = bpy.context.evaluated_depsgraph_get()
+for o in sc.objects:
+    if o.type != "MESH" or o in {x for p in people for x in p["parts"]} or not moves(o):
+        continue
+    c = np.array(o.matrix_world @ (sum((Vector(b) for b in o.bound_box), Vector()) / 8))
+    best = None
+    for p in people:
+        e = p["body"].evaluated_get(_dg)
+        me = e.to_mesh()
+        M = np.array(p["body"].matrix_world)
+        v = np.array([x.co[:] for x in me.vertices]) @ M[:3, :3].T + M[:3, 3]
+        e.to_mesh_clear()
+        d = np.linalg.norm(v - c, axis=1).min()
+        if best is None or d < best[0]:
+            best = (d, p)
+    if best and best[0] < 0.5:
+        best[1]["parts"].append(o)
+
 pset = {o for p in people for o in p["parts"]}
 setobjs = [o for o in sc.objects if o.type in ("MESH", "CURVE") and o not in pset and not o.hide_render
-           and o.visible_get() and not o.name.lower().startswith(("sky", "backdrop"))]
+           and o.visible_get() and not o.name.lower().startswith(("sky", "backdrop")) and not moves(o)]
 
 
 def mesh_world(o, dg):
@@ -84,15 +115,17 @@ for i, f in enumerate(frames):
         v, t = mesh_world(p["body"], dg)
         allv = np.concatenate([v] + [mesh_world(o, dg)[0] for o in p["parts"] if o is not p["body"] and visible(o)])
         now.append({"p": p, "v": v, "t": t, "low": allv[np.argmin(allv[:, 2])], "d": np.zeros(3)})
-    for _ in range(ROUNDS):
+    for rnd in range(ROUNDS):
         for n in now:
             d = n["d"]
             low = n["low"] + d
-            hit = SET.ray_cast(Vector((low[0], low[1], low[2] + SINK)), Vector((0, 0, -1)), SINK + LIFT + 0.5)
+            # up or down once, from the person's own place (searching again from a raised place would climb onto
+            # whatever lies above: rough scanned walls lifted people a metre)
+            hit = SET.ray_cast(Vector((low[0], low[1], low[2] + SINK)), Vector((0, 0, -1)), SINK + LIFT + 0.5) if rnd == 0 else (None,)
             if hit[0] is not None:
                 gap = low[2] - hit[0].z
                 if -SINK < gap < LIFT:
-                    d[2] -= gap - 0.005
+                    d[2] = np.clip(d[2] - (gap - 0.005), -LIFT, SINK)
             out = np.zeros(2)
             for q in n["v"][::12] + d:
                 h = SET.find_nearest(Vector(q), 0.4)

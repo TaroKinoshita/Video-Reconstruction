@@ -13,7 +13,9 @@ Things of one name are split into separate things (joined points seen from above
 thing of a sure cut proposes a size (height ratio); the proposal that puts most of its things within NEAR m of a
 same-named sure thing (the ceiling needs no place) with heights within SPREAD wins, if at least MIN_SHARED agree; the
 size is then the median of their ratios. Otherwise the cut keeps its size and the reason is written. Turn and position
-are not changed. Test: scripts/things_bench.py.
+are not changed. Last resort for a cut that shares nothing: the usual heights of what it sees (TYPICAL: a door 2.05 m,
+a table 0.75 m, ...; no seats), used only when at least MIN_TYPICAL things agree within TYPICAL_SPREAD and they say the
+size is more than TYPICAL_OFF off (rough: it only catches big errors). Test: scripts/things_bench.py.
 """
 from __future__ import annotations
 
@@ -30,6 +32,11 @@ from multishot_prep import sampled  # noqa: E402
 SKIP = {"wall", "floor", "ceiling", "sky", "building", "person", "road", "grass", "sidewalk", "earth", "mountain",
         "house", "skyscraper", "field", "sand", "water", "sea", "rug", "path", "land", "fence", "column", "pillar",
         "railing", "stairs", "stairway", "step", "light"}
+TYPICAL = {"door": 2.05, "table": 0.75, "desk": 0.75, "counter": 0.92, "kitchen island": 0.92, "coffee table": 0.45,
+           "sink": 0.9, "refrigerator": 1.75, "stove": 0.9, "bathtub": 0.55, "wardrobe": 1.9, "washer": 0.9,
+           "dishwasher": 0.85, "ceiling": 2.7}  # usual top heights (m), the last resort. Not seats: chairs, sofas and
+# armchairs are often seen only to the seat, so their measured top is not their back (F062_b: 4 seats said 1.5x wrong)
+MIN_TYPICAL, TYPICAL_SPREAD, TYPICAL_OFF = 3, 0.25, 0.3
 MIN_PTS, MIN_SHARED, SPREAD, CELL, NEAR = 150, 2, 0.15, 8, 1.2
 
 
@@ -166,6 +173,15 @@ def main() -> int:
                     best = (len(ok), r, ok)
         n, r, ok = best
         if n < MIN_SHARED:
+            # nothing shared: the usual heights of what it sees, only when several agree and the size is far off
+            r = np.array([TYPICAL[t[0]] / (t[3] * s) for t in things[c] if t[0] in TYPICAL and t[3] > 0.15])
+            if len(r) >= MIN_TYPICAL:
+                med = float(np.median(r))
+                spread = float(np.median(np.abs(r / med - 1)))
+                if spread < TYPICAL_SPREAD and abs(med - 1) > TYPICAL_OFF:
+                    C[c].update({"scale": round(s * med, 3), "size_from": "usual sizes", "things": f"{len(r)} things of usual size, x{med:.2f}"})
+                    print(f"cut {c}: size x{med:.2f} from the usual sizes of {len(r)} things (spread {spread:.0%})")
+                    continue
             C[c]["things"] = f"{n} shared things in place: size kept"
             print(f"cut {c}: {n} shared things in place, size kept")
             continue

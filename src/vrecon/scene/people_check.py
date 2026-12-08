@@ -8,8 +8,9 @@ at a frame when its body renders there. Per person and frame (FRAMES spread even
                  Pairs of crossing triangles whose corners lie more than REST m apart in the body's first pose; the body
                  is read with its mask modifiers off (clothes hide skin, not the fault).
   through_other: two people's bodies cross.
-  through_set:   body points deeper than DEEP m inside a set object (chair, table, wall).
-  sitting_on_air: hips low (sitting, crouching) and more than 0.25 m above the set surface under them.
+  through_set:   body points deeper than DEEP m inside a set object (chair, table, wall). Things that move (animated,
+                 shape keys, armature: gloves or a coat not filed under People) are worn, not set.
+  sitting_on_air: upper body up, hips low (sitting, crouching) and more than 0.25 m above the set surface under them.
   floating / sunk: the lowest point of the person against the set surface below it (feet, shoes).
 Writes OUTDIR/people_check.json (faults with frames and where, and yes/no questions) and, for the worst frame of each
 kind, OUTDIR/people_<kind>.png from the scene camera with the place marked.
@@ -52,9 +53,21 @@ for p in people:
     p["hips"] = np.where((np.abs(p["rest"][:, 2] - (z0 + .5 * (z1 - z0))) < .04 * (z1 - z0))
                          & (np.linalg.norm(p["rest"][:, :2] - c, axis=1) < .12 * (z1 - z0)))[0]
     p["tall"] = z1 - z0
+    p["head"] = np.where(p["rest"][:, 2] > z0 + .92 * (z1 - z0))[0]
+def moves(o):
+    """Worn or carried things (gloves, a coat not filed under People) move with the people; the set stands still."""
+    def anim(idb):
+        return bool(idb and getattr(idb, "animation_data", None) and (idb.animation_data.action or idb.animation_data.drivers))
+    if anim(o) or (o.type == "MESH" and o.data.shape_keys and anim(o.data.shape_keys)):
+        return True
+    if any(m.type in ("ARMATURE", "MESH_CACHE", "MESH_SEQUENCE_CACHE") for m in getattr(o, "modifiers", [])):
+        return True
+    return bool(o.parent and o.parent.type == "ARMATURE") or bool(o.parent and moves(o.parent))
+
+
 pset = {o for p in people for o in p["parts"]}
 setobjs = [o for o in sc.objects if o.type in ("MESH", "CURVE") and o not in pset and not o.hide_render
-           and o.visible_get() and not o.name.lower().startswith(("sky", "backdrop"))]
+           and o.visible_get() and not o.name.lower().startswith(("sky", "backdrop")) and not moves(o)]
 
 
 def mesh_world(o, dg):
@@ -77,12 +90,13 @@ frames = sorted(set(np.linspace(sc.frame_start, sc.frame_end, NF).round().astype
 faults, worst = [], {}
 sc.frame_set(frames[0])
 dg = bpy.context.evaluated_depsgraph_get()
-setv, sett = [], []
+setv, sett, owner = [], [], []
 for o in setobjs:  # the set does not move here (people do): one tree for all frames
     v, t = mesh_world(o, dg)
     if len(t):
         sett.append(t + sum(len(x) for x in setv))
         setv.append(v)
+        owner += [o.name] * len(t)
 SET = BVHTree.FromPolygons(np.concatenate(setv).tolist(), np.concatenate(sett).tolist()) if setv else None
 
 
@@ -122,20 +136,22 @@ for f in frames:
             if hit[0] is not None:
                 d = Vector(q) - hit[0]
                 if d.dot(hit[1]) < 0 and d.length > DEEP:
-                    deep.append((d.length, q))
+                    deep.append((d.length, q, owner[hit[2]]))
         if len(deep) >= 5:
-            d, q = max(deep, key=lambda x: x[0])
-            add("through_set", p["name"], f, q, d, f"{len(deep)} body points inside the set, deepest {d:.2f} m")
+            d, q, what = max(deep, key=lambda x: x[0])
+            add("through_set", p["name"], f, q, d, f"{len(deep)} body points inside the set, deepest {d:.2f} m in {what}")
         # feet against the surface below
         low = allv[np.argmin(allv[:, 2])]
-        if len(p["hips"]):  # hips low (sitting, crouching) with nothing under them
+        hit = SET.ray_cast(Vector((low[0], low[1], low[2] + 0.5)), Vector((0, 0, -1)), 3.0)
+        grounded = hit[0] is not None and low[2] - hit[0].z < FLOAT * 3  # in the air (a leap, a dive) nobody sits
+        if len(p["hips"]) and grounded:  # upper body up, hips low (sitting, crouching), nothing under the hips
             h = v[p["hips"]].mean(0)
-            if h[2] - low[2] < .35 * p["tall"]:
+            upright = v[p["head"]].mean(0)[2] - h[2] > .25 * p["tall"]
+            if upright and h[2] - low[2] < .35 * p["tall"]:
                 under = SET.ray_cast(Vector((h[0], h[1], h[2])), Vector((0, 0, -1)), 3.0)
                 gap = h[2] - (under[0].z if under[0] is not None else low[2])
                 if gap > .25:
                     add("sitting_on_air", p["name"], f, h, gap, f"hips {gap:.2f} m above the nearest surface below them")
-        hit = SET.ray_cast(Vector((low[0], low[1], low[2] + 0.5)), Vector((0, 0, -1)), 3.0)
         if hit[0] is not None:
             gap = low[2] - hit[0].z
             if gap > FLOAT:

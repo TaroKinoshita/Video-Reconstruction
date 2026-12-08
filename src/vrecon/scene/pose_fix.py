@@ -4,7 +4,11 @@ Writes a new .blend; the input is never changed.
   blender -b --factory-startup SCENE.blend -P pose_fix.py -- OUT.blend
 
 People as in people_check.py. A person's poses are shape keys of the body (one key per pose, "Basis" = rest); the
-clothes carry keys of the same names. For every key: the triangles that cross between parts far apart on the body
+clothes carry keys of the same names. For every key: first, the limb takes the in-between of the nearest sound poses before and after (a measured pose
+that goes wrong is mostly a short slip; a deep crossing has no clear way out for a push), moved so the rest of the body lies on this pose's body, kept if it crosses less. No change is kept that stretches any
+edge more than TEAR times its rest length, or more than the pose already did (a fix that tears the skin is worse than
+the crossing). Then
+the triangles that cross between parts far apart on the body
 (more than REST m in the rest pose) are found and split in two groups by where they lie at rest; the group farther from
 the body's middle moves (a limb moves, not the chest). Its points that lie inside the rest of the body are pushed out
 along that surface (depth + GAP); the push spreads smoothly over the points nearby at rest (within SPREAD m, Gaussian),
@@ -25,7 +29,7 @@ from mathutils.kdtree import KDTree
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 OUT = Path(argv[0]).resolve()
-REST, GAP, SPREAD, ROUNDS, CLOTH = 0.25, 0.01, 0.12, 4, 0.12
+REST, GAP, SPREAD, ROUNDS, CLOTH, TEAR = 0.25, 0.01, 0.12, 4, 0.12, 1.4
 P = bpy.data.collections["People"]
 groups = [c for c in P.children if c.all_objects] or [P]
 
@@ -86,6 +90,42 @@ def store(p, name, V, total):
             blocks[name].data.foreach_set("co", G.ravel())
 
 
+sc = bpy.context.scene
+
+
+def key_frames(body):
+    """Frame of each pose key: where its value curve peaks (keys may be named by the cut's own frame numbers)."""
+    from bpy_extras import anim_utils
+    sk = body.data.shape_keys
+    ad = sk.animation_data
+    out = {}
+    if not (ad and ad.action):
+        return out
+    bag = anim_utils.action_get_channelbag_for_slot(ad.action, ad.action_slot)
+    for fc in bag.fcurves if bag else []:
+        if fc.data_path.startswith('key_blocks["') and fc.data_path.endswith('"].value') and len(fc.keyframe_points):
+            k = max(fc.keyframe_points, key=lambda q: q.co[1])
+            out[int(round(k.co[0]))] = fc.data_path[12:-8]
+    return out
+
+
+def shown(o):
+    return not o.hide_render and all(not c.hide_render for c in o.users_collection)
+
+
+def moves(o):
+    """Worn or carried things (gloves, a coat not filed under People) move with the people; the set stands still."""
+    def anim(idb):
+        return bool(idb and getattr(idb, "animation_data", None) and (idb.animation_data.action or idb.animation_data.drivers))
+    if anim(o) or (o.type == "MESH" and o.data.shape_keys and anim(o.data.shape_keys)):
+        return True
+    if any(m.type in ("ARMATURE", "MESH_CACHE", "MESH_SEQUENCE_CACHE") for m in getattr(o, "modifiers", [])):
+        return True
+    return bool(o.parent and o.parent.type == "ARMATURE") or bool(o.parent and moves(o.parent))
+
+
+worn = [o for o in sc.objects if o.type == "MESH" and o.data.shape_keys and moves(o)
+        and not any(o.name in c.all_objects for c in groups)]
 people = []
 for c in groups:
     meshes = [o for o in c.all_objects if o.type == "MESH"]
@@ -102,33 +142,96 @@ for c in groups:
         g = np.array([v.co[:] for v in o.data.shape_keys.key_blocks[0].data])
         near = [rk.find(Vector(q)) for q in g]
         cloth.append((o.data.shape_keys.key_blocks, np.array([n[1] for n in near]), np.array([n[2] < CLOTH for n in near])))
+    for o in list(worn):  # worn things filed outside People, with the same pose keys: the nearest body at rest
+        g = np.array([v.co[:] for v in o.data.shape_keys.key_blocks[0].data])
+        near = [rk.find(Vector(q)) for q in g[:: max(1, len(g) // 200)]]
+        if np.median([n[2] for n in near]) < CLOTH and o.data.shape_keys.key_blocks[1:2] and o.data.shape_keys.key_blocks[1].name in keys:
+            near = [rk.find(Vector(q)) for q in g]
+            cloth.append((o.data.shape_keys.key_blocks, np.array([n[1] for n in near]), np.array([n[2] < CLOTH for n in near])))
+            worn.remove(o)
     T = tris(body.data)
-    people.append({"name": c.name, "body": body, "keys": keys, "rest": rest, "rk": rk, "T": T, "rc": rest[T].mean(1),
+    E = np.unique(np.sort(np.r_[T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]], 1), axis=0)
+    people.append({"E": E, "name": c.name, "body": body, "keys": keys, "rest": rest, "rk": rk, "T": T, "rc": rest[T].mean(1),
                    "mid": rest.mean(0), "cloth": cloth})
+
+def fit(A, B):
+    """Rotation R and shift t that put points A on points B (least squares)."""
+    ca, cb = A.mean(0), B.mean(0)
+    U, _, Wt = np.linalg.svd((A - ca).T @ (B - cb))
+    R = (U @ Wt).T
+    if np.linalg.det(R) < 0:
+        Wt[-1] *= -1
+        R = (U @ Wt).T
+    return R, cb - ca @ R.T
+
+
+def torn(V, V0, E):
+    """Largest stretch of an edge against V0 (1 = unchanged)."""
+    a = np.linalg.norm(V[E[:, 0]] - V[E[:, 1]], axis=1)
+    b = np.linalg.norm(V0[E[:, 0]] - V0[E[:, 1]], axis=1)
+    r = a / np.maximum(b, 1e-6)
+    return float(np.max(np.maximum(r, 1 / np.maximum(r, 1e-6))))
+
+
+def limb(pairs, rc, mid):
+    """Of the two groups of crossing triangles (split by place at rest), the one farther from the body's middle."""
+    ts = np.array(pairs)
+    ca, cb = rc[ts[:, 0]].mean(0), rc[ts[:, 1]].mean(0)
+    side, tri = np.r_[rc[ts[:, 0]], rc[ts[:, 1]]], np.r_[ts[:, 0], ts[:, 1]]
+    ga = np.linalg.norm(side - ca, axis=1) < np.linalg.norm(side - cb, axis=1)
+    A, B = np.unique(tri[ga]), np.unique(tri[~ga])
+    return A if np.linalg.norm(rc[A].mean(0) - mid) > np.linalg.norm(rc[B].mean(0) - mid) else B
+
 
 for p in people:  # 1. each body out of itself
     T, rc, rest, mid = p["T"], p["rc"], p["rest"], p["mid"]
     before = after = 0
-    for kb in p["keys"][1:]:
-        V = np.array([v.co[:] for v in kb.data])
+    order = [kb for kb in p["keys"][1:]]
+    poses = [np.array([v.co[:] for v in kb.data]) for kb in order]
+    bad = [len(crossing(V, T, rest)) >= 3 for V in poses]
+    for n, kb in enumerate(order):
+        V = poses[n].copy()
         pairs = crossing(V, T, rest)
         if len(pairs) < 3:
             continue
         before += 1
         total = np.zeros_like(V)
+        # a measured pose that goes wrong is mostly a short slip: first give the limb the in-between of the nearest
+        # sound poses before and after (deep crossings have no clear way out for a push)
+        lo = next((i for i in range(n - 1, -1, -1) if not bad[i]), None)
+        hi = next((i for i in range(n + 1, len(order)) if not bad[i]), None)
+        if lo is not None or hi is not None:
+            mov = np.unique(T[limb(pairs, rc, mid)])
+            fixed = np.ones(len(V), bool)
+            fixed[mov] = False
+
+            def here(i):  # a sound pose moved so that its body (all but the limb) lies on this pose's body
+                R, t = fit(poses[i][fixed], V[fixed])
+                return poses[i] @ R.T + t
+            if lo is None or hi is None:
+                tgt = here(lo if hi is None else hi)
+            else:
+                a = (n - lo) / (hi - lo)
+                tgt = (1 - a) * here(lo) + a * here(hi)
+            mk = kd(rest[mov])  # the crossing limb fully, fading over SPREAD from it at rest (so not the head)
+            near = np.array([mk.find(Vector(q))[2] for q in rest])
+            w = np.clip((SPREAD - near) / SPREAD * 2, 0, 1)[:, None]
+            d = w * (tgt - V)
+            V2 = V + d
+            if len(crossing(V2, T, rest)) < len(pairs) and torn(V2, rest, p["E"]) <= max(TEAR, torn(V, rest, p["E"])):
+                V, total = V2, total + d
+                pairs = crossing(V, T, rest)
         for _ in range(ROUNDS):
-            ts = np.array(pairs)
-            # two groups by place at rest: nearer to one end or the other of the crossing pairs
-            ca, cb = rc[ts[:, 0]].mean(0), rc[ts[:, 1]].mean(0)
-            side, tri = np.r_[rc[ts[:, 0]], rc[ts[:, 1]]], np.r_[ts[:, 0], ts[:, 1]]
-            ga = np.linalg.norm(side - ca, axis=1) < np.linalg.norm(side - cb, axis=1)
-            A, B = np.unique(tri[ga]), np.unique(tri[~ga])
-            mov = A if np.linalg.norm(rc[A].mean(0) - mid) > np.linalg.norm(rc[B].mean(0) - mid) else B  # the limb moves
+            if len(pairs) < 3:
+                break
+            mov = limb(pairs, rc, mid)  # the limb moves, not the chest
             far = np.linalg.norm(rc - rc[mov].mean(0), axis=1) > REST * 0.8  # the body without the limb's own surroundings
             push = out_of(V, np.unique(T[mov]), BVHTree.FromPolygons(V.tolist(), T[far].tolist()))
             if not push:
                 break
             d = spread(V, rest, p["rk"], push)
+            if torn(V + d, rest, p["E"]) > max(TEAR, torn(V, rest, p["E"])):
+                break
             V, total = V + d, total + d
             pairs = crossing(V, T, rest)
             if len(pairs) < 3:
@@ -137,17 +240,18 @@ for p in people:  # 1. each body out of itself
         store(p, kb.name, V, total)
     print(f"{p['name']}: poses with the body through itself {before} -> {after} (of {len(p['keys']) - 1})")
 
-sc = bpy.context.scene
 for i in range(len(people)):  # 2. two people: the limb that reaches into the other body comes out of it
     for j in range(i + 1, len(people)):
         a_, b_ = people[i], people[j]
         before = after = 0
-        for kb in a_["keys"][1:]:
-            if kb.name not in b_["keys"] or not kb.name[1:].isdigit():
-                continue
-            sc.frame_set(int(kb.name[1:]) + sc.frame_start)  # the key's frame: where each person stands then
+        fa, fb = key_frames(a_["body"]), key_frames(b_["body"])
+        for fr in sorted(set(fa) & set(fb)):  # frames where both have a pose of their own
+            sc.frame_set(fr)
+            if not (shown(a_["body"]) and shown(b_["body"])):
+                continue  # people of different cuts are never seen together
+            names = (fa[fr], fb[fr])
             off = [np.array(x["body"].matrix_world.translation) for x in (a_, b_)]
-            Vs = [np.array([v.co[:] for v in x["keys"][kb.name].data]) for x in (a_, b_)]
+            Vs = [np.array([v.co[:] for v in x["keys"][nm].data]) for x, nm in zip((a_, b_), names)]
             totals = [np.zeros_like(Vs[0]), np.zeros_like(Vs[1])]
             crossed = False
             for _ in range(ROUNDS):
@@ -171,7 +275,8 @@ for i in range(len(people)):  # 2. two people: the limb that reaches into the ot
                 trees = [BVHTree.FromPolygons((Vs[k] + off[k]).tolist(), (a_, b_)[k]["T"].tolist()) for k in (0, 1)]
                 after += len(trees[0].overlap(trees[1])) >= 3
                 for k in (0, 1):
-                    store((a_, b_)[k], kb.name, Vs[k], totals[k])
-        print(f"{a_['name']} + {b_['name']}: poses crossing each other {before} -> {after}")
+                    store((a_, b_)[k], names[k], Vs[k], totals[k])
+        if before:
+            print(f"{a_['name']} + {b_['name']}: poses crossing each other {before} -> {after}")
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT), copy=True)
 print("saved", OUT)

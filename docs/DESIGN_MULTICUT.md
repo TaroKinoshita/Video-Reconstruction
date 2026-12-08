@@ -431,3 +431,10 @@ Test `scripts/things_bench.py` (one cut made 0.6-1.8x wrong, the others kept): F
 R224_c2/d2 unchanged (the old depth-skin test room has nothing with a name and no floor the labeller knows).
 So: it repairs a cut when the cuts see some of the same furniture, and leaves it alone otherwise. Plain rooms with
 nothing shared stay unsolved.
+Usual sizes (2026-12-08): a cut that shares nothing takes its size from the usual top heights of what it sees (door
+2.05 m, table 0.75 m, counter 0.92 m, ceiling 2.7 m, ...), only when at least 3 agree within 25 % and they say the size
+is more than 30 % off. Seats are left out: chairs, sofas and armchairs are often seen only to the seat (in F062_b four
+seats said 1.5x wrong). things_bench now scores against the truth (placed camera height / true camera height), because
+the people's sizes themselves are up to 30 % off (F062_a cuts 0 and 1: x1.29, x1.32).
+things_bench F062_a + F062_b (32 cases, one cut made 0.6-1.8x wrong): 10 within 12 % of the truth, 4 nearer than before,
+18 left alone, 0 made worse. The usual sizes acted on F062_a cut 1 only, both times to x0.99 of the truth.
