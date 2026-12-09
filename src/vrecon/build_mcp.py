@@ -14,6 +14,7 @@ Tools
   card_gate       must pass before the final render when a card was applied
   save_skill      keep a script + picture that came out right (only after the gate passes)
   find_skills     search those saved scripts before writing a new one
+  check_colors    colour of every object against the film's own labels (median and print ground); fix=True adds gain nodes
   check_frame     automatic check of one rendered view (floating, plain, burnt, dark, flat, colour drift)
   check_views     the scene from four sides (renders + open room, deep intersections) and yes/no questions
   check_people    people over the whole clip: body through itself / another / the set, feet floating or sunk, sitting on air
@@ -86,6 +87,8 @@ def plan_scene() -> dict:
             "Before the first full render, save and run preflight_shot on the main objects; fix every warning "
             "(framing, exposure, washed-out colour). Then camera and lights stay fixed.",
             "Render the film camera at low resolution, run check_frame, fix every fault before anything else.",
+            "If the film's labels exist (WORK/<clip>_shot00.parts.npz), run check_colors on the film camera; fix=True for the "
+            "objects it finds off, then look: print grounds and stripe widths need your own material fix.",
             "Look at the render for what the check cannot see: base colours, cloth folds, contact, mood.",
             "For a visible problem, search how_to_build with the symptom words. To APPLY a card, use_card (never "
             "apply from the search text alone): close every step with mark_step (REQUIRED steps cannot be skipped; "
@@ -240,6 +243,24 @@ def find_skills(query: str) -> list[dict]:
             hits.append((n, {"name": s["name"], "note": s["note"], "cards": s["cards"],
                              "scripts": sorted(str(p) for p in f.parent.glob("step*.py")), "image": str(f.parent / "final.png")}))
     return [h for _, h in sorted(hits, key=lambda x: -x[0])][:5]
+
+
+@server.tool()
+def check_colors(blend: str, film: str, parts: str, out_dir: str, fix: bool = False) -> dict:
+    """Colour of every object against the film where the film's own labels (the shot's parts.npz) show the same kind of
+    thing: median colour and the light part (ground of a print). fix=True also writes out_dir/fixed.blend with one
+    editable "vrecon_color_gain" node per material that was off (half a step; run again to go further). Look at the
+    picture afterwards: patterns (stripe width, print ground) still need your own fix in the material."""
+    r = subprocess.run([sys.executable, "-X", "utf8", str(R / "scripts/color_check.py"), _win(blend), _win(film), _win(parts), _win(out_dir)],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1800)
+    if r.returncode:
+        raise RuntimeError(r.stdout[-800:] + r.stderr[-800:])
+    rows = json.loads((Path(_win(out_dir)) / "color_check.json").read_text("utf-8"))
+    res = {"off": [x for x in rows if x["off"]], "checked": len(rows), "picture": str(Path(_win(out_dir)) / "color_check.png")}
+    if fix:
+        _blender("color_fix.py", blend, [str(Path(_win(out_dir)) / "color_check.json"), str(Path(_win(out_dir)) / "fixed.blend")])
+        res["fixed_blend"] = str(Path(_win(out_dir)) / "fixed.blend")
+    return res
 
 
 @server.tool()
