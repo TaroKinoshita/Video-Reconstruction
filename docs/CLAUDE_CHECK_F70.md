@@ -26,3 +26,15 @@ The query "woven blanket weave not visible" returns `woven_textile_appearance` a
 
 ## Not done
 - No build or blind comparison. That waits for the user's go-ahead.
+
+## "Start here" step 1: retrieval check
+These are the report's four example queries, run with `kq.py search` on snapshot `804fe323…`. Each returns the expected source at rank 1:
+
+| Query | Rank 1 |
+|---|---|
+| alpha convert straight premultiplied edge | `source:compositing/types/color/alpha_convert.html` |
+| plane track deform image output plane mask | `source:compositing/types/tracking/plane_track_deform.html` |
+| cryptomatte render image source matte pick | `source:compositing/types/mask/cryptomatte.html` |
+| vector blur speed depth hidden pixels | `source:compositing/types/filter/blur/vector_blur.html` |
+
+Steps 2 and 3 apply when a shot is being built. The current shot work on F062 is about shape, placement, motion and V2V inputs, so no compositor note was fetched or applied. There are no Blender test results to record: the user stopped the comparison tests.
