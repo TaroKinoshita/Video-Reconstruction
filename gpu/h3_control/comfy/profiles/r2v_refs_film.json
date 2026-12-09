@@ -1,0 +1,9 @@
+{
+ "_about": "r2v_refs.json without a fixed size: generate at the clay video's own size (stage scenes keep the film's aspect, e.g. 1024x736). Otherwise the tennis main setting.",
+ "mode": "r2v",
+ "steps": 30,
+ "scheduler": "beta",
+ "clip": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+ "unet": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+ "ref_image_size": "max"
+}

@@ -1,0 +1,1 @@
+`look.txt` and `action.txt` are written by Claude from development frames of F062 (dev clip, `docs/EVAL_SET.md`), the same role the tennis look and action texts had. These are per-clip text, an output: the prompt structure around them is `scripts/stage_v2v_prep.py`.
