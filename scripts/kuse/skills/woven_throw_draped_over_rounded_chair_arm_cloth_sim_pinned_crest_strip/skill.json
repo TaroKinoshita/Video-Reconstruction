@@ -1,0 +1,8 @@
+{
+ "name": "woven throw draped over rounded chair arm (cloth sim, pinned crest strip)",
+ "note": "Throw 0.95 x 1.0 m, 60x45 grid, cloth 70 frames with self-collision, collision on all chair parts. Pin a strip on the arm crest (group PinArmTop) at its final place, both sides free; bending 0.08 (1.5 looked like a board). Freeze to Throw with Solidify 6 mm + Subsurf 1, keep Throw_SimSource hidden. Passed check_armrest_throw (5/5 crest, both sides, 0 inside). Weak: pale low-contrast weave.",
+ "cards": [
+  "armrest_throw_collision"
+ ],
+ "source": "runs/knowledge_pilot/kuse_retest/runs/B1_assisted"
+}

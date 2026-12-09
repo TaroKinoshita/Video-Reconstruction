@@ -1,0 +1,9 @@
+{
+ "name": "painted metal housing with edge chips and through-cut vents",
+ "note": "Green painted fan motor housing. Two material slots sharing one graph (Edge Band 0/1, bevel faces = slot 2); chips = Generated -> Noise -> Greater Than x Edge Band -> Mix. Values that worked at a ~0.2 m housing, 55 mm lens: bevel 20 mm, noise scale 28, threshold 0.62 (card 15/0.54 turned the rim metal). Vents: hollow shell (Solidify 4 mm), Exact boolean capsule cutters through the wall, dark backing disc. Won 3-0 in the kuse retest.",
+ "cards": [
+  "painted_metal_edge_chips",
+  "through_cut_motor_vents"
+ ],
+ "source": "runs/knowledge_pilot/kuse_retest/runs/A2_assisted"
+}

@@ -58,3 +58,21 @@ The saturation and luminance limits did not separate the "pale paint" cases; the
 ## Not yet done
 
 The matched pairs have not been rerun under this protocol. That rerun is the test of whether this fixes the losses.
+
+## In the build MCP (vrecon-build), 2026-12-09
+
+The mechanism is now part of the build tools that any building session uses, not only the test harness. `plan_scene` and the server instructions give this order:
+
+1. `find_skills` / `list_parts`.
+2. Build.
+3. `preflight_shot` before the first full render.
+4. `check_frame`.
+5. `how_to_build` for a visible fault. To apply a card: `use_card`, then `mark_step` for every step, then `run_card_check`, then `card_gate`, which must pass before the final render.
+6. `check_views`.
+7. `save_skill` for what came out right.
+
+**Skill library.** `scripts/kuse/skills/` keeps the bpy scripts, the final picture and a note with the values that worked. Saving is allowed only after the gate passes. `how_to_build` also returns matching skills. The idea follows SceneCraft's library learning, which reuses what worked instead of re-deriving it.
+
+Seeded with the two assisted runs that passed the gate in the kuse retest:
+- painted housing with edge chips and through-cut vents;
+- throw on a rounded chair arm.
