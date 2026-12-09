@@ -16,7 +16,7 @@ R = Path(__file__).resolve().parents[1]
 async def main():
     env = dict(os.environ, PYTHONPATH=str(R / "src"),
                VRECON_KNOWLEDGE_SNAPSHOT=os.environ.get("VRECON_KNOWLEDGE_SNAPSHOT",
-                                                        str(R / "runs/knowledge_pilot/snapshot_1207_50pct")))
+                                                        str(R / "runs/knowledge_pilot/snapshot_1210_F70")))
     p = StdioServerParameters(command=str(R / ".venv/Scripts/python.exe"), args=["-X", "utf8", "-m", "vrecon.build_mcp"], env=env)
     async with stdio_client(p) as (r, w):
         async with ClientSession(r, w) as s:
