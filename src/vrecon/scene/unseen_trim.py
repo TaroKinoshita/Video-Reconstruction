@@ -66,6 +66,45 @@ for k in unseen:
     mid, size = (lo + hi) / 2, hi - lo
     groups.setdefault(side_of(mid), []).append((k, objs, max(size), size.x * size.y * size.z, mid))
 
+def fill_opening(k, objs):
+    """A removed door or window leaves a hole in its wall: fill it with a thin plate of the nearest wall's material,
+    in the wall's own plane and axes (walls and doors may be turned)."""
+    P = [o.matrix_world @ Vector(c) for o in objs if o.type == "MESH" for c in o.bound_box]
+    if not P:
+        return
+    c = sum(P, Vector()) / len(P)
+    walls = [o for o in bpy.data.objects if o.type == "MESH" and "wall" in o.name.lower() and o not in objs]
+    best, bd, bq = None, 1e9, None
+    for w in walls:
+        ok, q, _, _ = w.closest_point_on_mesh(w.matrix_world.inverted() @ c)
+        if ok and (w.matrix_world @ q - c).length < bd:
+            best, bd, bq = w, (w.matrix_world @ q - c).length, q
+    if best is None or bd > 0.6:
+        return
+    inv = best.matrix_world.inverted()
+    L = [inv @ p for p in P]  # the opening in the wall's own axes
+    lo = Vector([min(p[i] for p in L) for i in range(3)]); hi = Vector([max(p[i] for p in L) for i in range(3)])
+    wb = [Vector(v) for v in best.bound_box]
+    wsize = Vector([max(v[i] for v in wb) - min(v[i] for v in wb) for i in range(3)])
+    thin = min(range(3), key=lambda i: wsize[i] if wsize[i] > 1e-6 else 1e9) if min(wsize) > 1e-6 else min(range(3), key=lambda i: wsize[i])
+    if min(wsize) <= 1e-6:
+        thin = min(range(3), key=lambda i: wsize[i])
+    lo[thin] = hi[thin] = bq[thin]
+    centre, size = (lo + hi) / 2, hi - lo
+    size[thin] = 0.03 / max(best.matrix_world.to_scale()[thin], 1e-6)
+    bpy.ops.mesh.primitive_cube_add(location=(0, 0, 0))
+    f = bpy.context.active_object
+    f.name = f"fill_{k}"
+    f.matrix_world = best.matrix_world @ Matrix.Translation(centre) @ Matrix.Diagonal((*(size / 2), 1))
+    if best.data.materials:
+        f.data.materials.append(best.data.materials[0])
+    for col in list(f.users_collection):
+        col.objects.unlink(f)
+    for col in best.users_collection:
+        col.objects.link(f)
+    f["vrecon_note"] = f"closes the hole left by removed {k}"
+
+
 xs = sorted(v["at_m"] for k, v in sides.items() if k[1] == "x")
 ys = sorted(v["at_m"] for k, v in sides.items() if k[1] == "y")
 removed = set()
@@ -88,6 +127,8 @@ for side, items in groups.items():
         elif sure == "low":
             drop = any(s in k for s in OPEN) or big < 1.0 or len(kept) >= keep_n
         if drop:
+            if any(w in k for w in OPEN) and "curtain" not in k:  # a curtain leaves no hole
+                fill_opening(k, objs)
             for o in objs:
                 if o.name in bpy.data.objects and o.type != "LIGHT":  # the light stays: the room keeps the film's light
                     bpy.data.objects.remove(o, do_unlink=True)

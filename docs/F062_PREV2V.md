@@ -43,3 +43,40 @@ These are mostly for V2V to settle:
 - the room is a little grey.
 
 The cut-joining problem (scale between cuts with no shared object) does not apply to F062, which is one shot.
+
+## Second pass (same day): checks again from the start, V2V inputs
+The result is now `runs/f062_final/scene_t2.blend`. It replaces `scene_d2`.
+
+### Steps lost along the chain, done again
+The object fit had been run on a scene built before the people fix and before the trim of unseen sides. Both were lost and are done again here:
+- **People.** `fix_people` and `fix_poses` were run again.
+  - Before: feet sunk up to 17 cm, and the bodies crossed in 2 poses.
+  - After: no sunk feet and no crossings. Two frames still float, and both are dance kicks.
+- **Unseen sides.** `unseen_trim` was run again, on the user's earlier choice "trim to natural". Bookcases, armchairs, the mirror and the doors on the never-seen sides were removed.
+
+### Bugs found by looking at the pictures, and the fixes
+- **`view_check` rendered the film view four times.** A timeline marker bound to the film camera switched the camera back at render time. The markers are now unbound during the check and restored afterwards.
+- **A removed door left a hole to the outside.**
+  - `unseen_trim` now fills it with a thin plate of the nearest wall's material, in the wall's own plane and axes.
+  - Curtains are skipped, because removing one leaves no hole.
+  - Picture: `docs/media/f062_back_closed_2026-12-10.png`.
+- **Remaining `view_check` findings.** None can be seen:
+  - pilaster in cornice (same trim);
+  - console top 1.5 cm into the dado;
+  - garden floor 5 cm into the garden.
+
+### Mouths are closed
+- Face close-ups at 6 frames: both mouths are closed in all of them, while the film shows them singing.
+- The body model (SAM 3D Body) gives no usable mouth motion. Its 70 keypoints have no lips.
+- `scripts/mouth_measure.py` tries to measure mouth opening from the film without a face model. It looks for dark pixels between the nose and the chin. Its picture shows that it fails:
+  - teeth read as closed;
+  - faces turned away read as open.
+- A face landmark model is needed, for example MediaPipe Face Landmarker. That is a download and waits for the user's approval. Not solved.
+
+### V2V inputs (no GPU needed)
+Files are in `runs/f062_final/v2v_in/`:
+- `clay_turn0.mp4` and `clay_turn30.mp4`: clay renders from `stage_control.py`. The first uses the film camera; the second swings the camera path 30° about the people. 277 frames (17n+5), 1024 × 736, 24 fps.
+- `film_1024x736.mp4`: the film at the same size.
+- `film_clay_turn30_side.mp4`: the three side by side.
+
+People and set line up with the film. Picture: `docs/media/f062_film_clay_turn30_2026-12-10.png`.

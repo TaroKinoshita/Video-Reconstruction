@@ -185,6 +185,9 @@ views = {"main": None,
          "top": clamp(Vector((target.x - look.x * .5, target.y - look.y * .5, rhi.z)))}
 qc = bpy.data.objects.new("_ViewCheckCam", bpy.data.cameras.new("_ViewCheckCam")); sc.collection.objects.link(qc)
 qc.data.lens = 16
+bound = [(m, m.camera) for m in sc.timeline_markers if m.camera]  # camera markers would switch back to the film camera at render
+for m, _ in bound:
+    m.camera = None
 for n, pos in views.items():
     if pos is None:
         sc.camera = cam
@@ -197,6 +200,9 @@ for n, pos in views.items():
     sc.render.filepath = str(out / f"view_{n}.png")
     bpy.ops.render.render(write_still=True)
 bpy.data.objects.remove(qc)
+for m, c in bound:
+    m.camera = c
+sc.camera = cam
 
 questions = [
     "side/back/top: is the room closed (walls, floor, ceiling) with no holes or missing walls?",
