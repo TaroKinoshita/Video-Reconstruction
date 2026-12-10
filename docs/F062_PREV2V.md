@@ -119,3 +119,13 @@ The user found the category colours too alike, for example several yellows. They
 **Job.**
 - `runs/f062_final/v2v_job` has the jobs `source__idclay` and `orbit60__idclay`.
 - The dry run passes: 2 runs.
+
+## Camera move no longer follows the people (user request, same day)
+The user found the up-and-down motion that followed the people unpleasant. It came from turning the camera towards the people's middle in every frame.
+
+Now the moved camera looks at **one fixed point**: the people's middle averaged over the whole clip. It turns towards that point gradually over the move. The orbit60 clay and the job were rebuilt, and the dry run passes.
+
+## Is per-thing colour the best coding for V2V? (search, 2026-12-10)
+- No public study compares per-object, per-category and palette colours for a reference-video model like H3 r2v.
+- Segmentation ControlNets are trained on the ADE20K palette, and colours that do not match it reportedly hurt (one small, unreviewed test). That applies only to models trained on that palette. H3 r2v was not trained on any of these palettes.
+- In this project, only P5 (semantic) was run, with no side-by-side test. So the choice is a reasoned one, not a measured one.

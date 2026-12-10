@@ -91,6 +91,17 @@ sc.view_settings.view_transform = "Standard"
 sc.render.film_transparent = False
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = w, h, 100
 sc.render.image_settings.file_format = "PNG"
+AIM = None
+if a0 != a1 or rise:  # the people's middle over the clip (every 8th frame): a fixed point for the moved camera to look at
+    _pts = []
+    for _i in range(0, count, 8):
+        sc.frame_set(a + first + _i)
+        _dg = bpy.context.evaluated_depsgraph_get()
+        for ob in bpy.data.objects:
+            if ob.type == "MESH" and ob.visible_get() and (ob.name.startswith(("man_", "woman_", "person_"))
+                                                           or (ob.parent and ob.parent.name.startswith("fix_"))):
+                _pts += [ob.matrix_world @ Vector(c) for c in ob.evaluated_get(_dg).bound_box]
+    AIM = sum(_pts, Vector()) / len(_pts) if _pts else o.copy()
 _only = {int(x) for x in __import__("os").environ.get("STAGE_ONLY", "").split(",") if x.strip()}  # preview: these frames only
 for i in range(count):
     if _only and i not in _only:
@@ -115,20 +126,14 @@ for i in range(count):
                 continue
             M = M.copy(); M.translation = piv + dirn * max(0.8, travelled + step_ - 0.35)
             break
-    if a0 != a1 or rise:  # keep the people in the picture: turn the camera towards their current middle, by how far the move has gone
-        dg2 = bpy.context.evaluated_depsgraph_get()
-        pts = [ob.matrix_world @ Vector(c) for ob in bpy.data.objects if ob.type == "MESH" and ob.visible_get()
-               and (ob.name.startswith(("man_", "woman_", "person_")) or (ob.parent and ob.parent.name.startswith("fix_")))
-               for c in ob.evaluated_get(dg2).bound_box]
-        if pts:
-            mid = sum(pts, Vector()) / len(pts)
-            fwd_now = -(M.to_3x3() @ Vector((0, 0, 1)))
-            want = (mid - M.translation).normalized()
-            k = min(1.0, abs(i / max(1, count - 1)) * 3)  # the film's own framing at the start, then the people
-            q = fwd_now.rotation_difference(fwd_now.lerp(want, k).normalized())
-            R = q.to_matrix().to_4x4()
-            loc = M.translation.copy()
-            M = Matrix.Translation(loc) @ R @ Matrix.Translation(-loc) @ M
+    if a0 != a1 or rise:  # look at one fixed point (the people's middle over the whole clip), never follow their motion
+        fwd_now = -(M.to_3x3() @ Vector((0, 0, 1)))
+        want = (AIM - M.translation).normalized()
+        k = i / max(1, count - 1)
+        k = k * k * (3 - 2 * k)
+        q = fwd_now.rotation_difference(fwd_now.lerp(want, k).normalized())
+        loc = M.translation.copy()
+        M = Matrix.Translation(loc) @ q.to_matrix().to_4x4() @ Matrix.Translation(-loc) @ M
     c2.matrix_world = M
     sc.render.filepath = str(Path(out) / f"{i:04d}.png")
     bpy.ops.render.render(write_still=True)
