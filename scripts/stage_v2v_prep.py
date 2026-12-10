@@ -29,6 +29,12 @@ from vrecon.control.core import read_video_rgb  # noqa: E402
 from make_prompts import HOW  # noqa: E402
 
 MAX_REFS, CONTEXT = 8, 0.6
+# the legend of the semantic clay (src/vrecon/scene/stage_control.py with categories; PLAN v2 P5 wording)
+SEMANTIC_HOW = ("<Video 1> is a colour-coded clay 3D render of the shot: follow it for the camera, the position, size and outline "
+                "of every object and person, and every motion, frame by frame. Its colours are labels, not looks: orange = a fully "
+                "clothed person (a smooth clay mannequin only gives the pose and place; draw the person dressed as in the pictures), "
+                "cyan = something a person holds, green = ground, blue-grey = walls, curtains and doors, brown = furniture, "
+                "yellow = small objects, darker green = plants. Do not copy its colours or clay look.")
 ARTICLE = lambda w: ("an " if w[:1] in "aeiou" else "a ") + w  # noqa: E731
 
 
@@ -57,6 +63,7 @@ def main() -> int:
     ap.add_argument("--frames", type=int, help="frames of the clay videos (the film window starts at 0)")
     ap.add_argument("--seen", help="hits.npz of src/vrecon/scene/color_hits.py: scene objects the film camera sees; film things "
                     "whose kind none of them names are left out (a film label alone can be wrong: 'television receiver')")
+    ap.add_argument("--semantic", action="store_true", help="the clay videos are coloured by category (stage_control.py with categories)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     out = Path(a.out); (out / "refs").mkdir(parents=True, exist_ok=True); (out / "controls").mkdir(exist_ok=True)
@@ -134,11 +141,13 @@ def main() -> int:
     jobs = []
     for spec in a.clay:
         name, path = spec.split("=", 1)
-        dst = out / "controls" / f"control_clay_{name}.mp4"
+        kind = "semantic" if a.semantic else "clay"
+        dst = out / "controls" / f"control_{kind}_{name}.mp4"
         shutil.copy(path, dst)
-        jobs.append({"id": f"{name}__clay", "group": "main", "scene": name, "control": f"controls/{dst.name}", "control_kind": "clay",
+        how = SEMANTIC_HOW if a.semantic else HOW["clay"]
+        jobs.append({"id": f"{name}__{kind}", "group": "main", "scene": name, "control": f"controls/{dst.name}", "control_kind": kind,
                      "ref_images": [r["file"] for r in refs],
-                     "prompt": "\n".join([pics, look, HOW["clay"], people + " " + objs, action])})
+                     "prompt": "\n".join([pics, look, how, people + " " + objs, action])})
     (out / "jobs.json").write_text(json.dumps({"about": "r2v jobs written by scripts/stage_v2v_prep.py",
                                                "defaults": {"seeds": [43], "num_inference_steps": 30, "guidance_scale": 1.0,
                                                             "control_context_scale": 1.0, "negative_prompt": ""},

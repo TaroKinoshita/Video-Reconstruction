@@ -80,3 +80,14 @@ Files are in `runs/f062_final/v2v_in/`:
 - `film_clay_turn30_side.mp4`: the three side by side.
 
 People and set line up with the film. Picture: `docs/media/f062_film_clay_turn30_2026-12-10.png`.
+
+## Clay coloured by category (correction, same day)
+- The first V2V inputs above were grey clay, taken from the early tennis setting. That was a mistake: the latest V2V stage (PLAN v2 P5) used clay coloured by category, and that is the setting carried forward here.
+- **`stage_control.py` takes an optional CATEGORIES.json** (things = children of SetRoot).
+  - It colours the clay with the P5 palette: people orange, held things cyan, ground green, structure blue-grey, furniture brown, props yellow, nature green.
+  - Shading stays.
+- **Categories.** `scripts/categorize_blend.py` calls an external `claude -p`, which the project rules forbid. So `runs/f062_final/categories.json` was written in this session from the object names, in the same format.
+- **Prompt.** `stage_v2v_prep.py --semantic` adds the colour legend sentence used in P5.
+- **Job folder `runs/f062_final/v2v_job/`.**
+  - Now holds `control_semantic_source.mp4` and `control_semantic_turn30.mp4`.
+  - Dry run: 2 runs, both pass the H3 checks.
