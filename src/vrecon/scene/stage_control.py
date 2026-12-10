@@ -93,15 +93,26 @@ sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage 
 sc.render.image_settings.file_format = "PNG"
 AIM = None
 if a0 != a1 or rise:  # the people's middle over the clip (every 8th frame): a fixed point for the moved camera to look at
-    _pts = []
-    for _i in range(0, count, 8):
+    _pts, _ts, _mids = [], [], []
+    for _i in list(range(0, count, 4)) + [count - 1]:
         sc.frame_set(a + first + _i)
         _dg = bpy.context.evaluated_depsgraph_get()
-        for ob in bpy.data.objects:
-            if ob.type == "MESH" and ob.visible_get() and (ob.name.startswith(("man_", "woman_", "person_"))
-                                                           or (ob.parent and ob.parent.name.startswith("fix_"))):
-                _pts += [ob.matrix_world @ Vector(c) for c in ob.evaluated_get(_dg).bound_box]
+        _f = [ob.matrix_world @ Vector(c) for ob in bpy.data.objects
+              if ob.type == "MESH" and ob.visible_get() and (ob.name.startswith(("man_", "woman_", "person_"))
+                                                            or (ob.parent and ob.parent.name.startswith("fix_")))
+              for c in ob.evaluated_get(_dg).bound_box]
+        if _f:
+            _pts += _f; _ts.append(_i); _mids.append(sum(_f, Vector()) / len(_f))
     AIM = sum(_pts, Vector()) / len(_pts) if _pts else o.copy()
+    # where to look in each frame: the people's middle, smoothed over about two seconds (sideways only, height fixed),
+    # so the people stay centred while the camera never jiggles with their steps
+    _ts_a = np.array(_ts, float); _m = np.array([[v.x, v.y] for v in _mids])
+    _all = np.arange(count, dtype=float)
+    _raw = np.stack([np.interp(_all, _ts_a, _m[:, j]) for j in (0, 1)], 1) if len(_ts) else np.tile([AIM.x, AIM.y], (count, 1))
+    _sig = 48.0
+    _ker = np.exp(-0.5 * (np.arange(-150, 151) / _sig) ** 2); _ker /= _ker.sum()
+    _pad = np.pad(_raw, ((150, 150), (0, 0)), mode="edge")
+    LOOK = np.stack([np.convolve(_pad[:, j], _ker, mode="valid") for j in (0, 1)], 1)
 _only = {int(x) for x in __import__("os").environ.get("STAGE_ONLY", "").split(",") if x.strip()}  # preview: these frames only
 for i in range(count):
     if _only and i not in _only:
@@ -111,7 +122,7 @@ for i in range(count):
     if a0 != a1 or rise:  # a moved camera must stay inside the room: pull it in towards the people when a wall is between
         dg_ = bpy.context.evaluated_depsgraph_get()
         eye_ = M.translation.copy()
-        piv = Vector((o.x, o.y, eye_.z))
+        piv = Vector((AIM.x, AIM.y, eye_.z))
         d_ = eye_ - piv
         dist, start = d_.length, piv.copy()
         dirn = d_.normalized()
@@ -128,8 +139,8 @@ for i in range(count):
             break
     if a0 != a1 or rise:  # look at one fixed point (the people's middle over the whole clip), never follow their motion
         fwd_now = -(M.to_3x3() @ Vector((0, 0, 1)))
-        want = (AIM - M.translation).normalized()
-        k = i / max(1, count - 1)
+        want = (Vector((LOOK[i][0], LOOK[i][1], AIM.z)) - M.translation).normalized()
+        k = min(1.0, i / max(1, (count - 1) / 3))  # from the film's framing to centred within the first third
         k = k * k * (3 - 2 * k)
         q = fwd_now.rotation_difference(fwd_now.lerp(want, k).normalized())
         loc = M.translation.copy()

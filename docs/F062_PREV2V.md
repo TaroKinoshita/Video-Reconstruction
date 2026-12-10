@@ -129,3 +129,14 @@ Now the moved camera looks at **one fixed point**: the people's middle averaged 
 - No public study compares per-object, per-category and palette colours for a reference-video model like H3 r2v.
 - Segmentation ControlNets are trained on the ADE20K palette, and colours that do not match it reportedly hurt (one small, unreviewed test). That applies only to models trained on that palette. H3 r2v was not trained on any of these palettes.
 - In this project, only P5 (semantic) was run, with no side-by-side test. So the choice is a reasoned one, not a measured one.
+
+## Moved camera keeps the people centred (user request, same day)
+The user found the people off-centre in the moved view. Looking at a single clip-average point left them off-centre because they walk around during the clip.
+
+Now:
+- **Orbit centre:** the camera orbits around the same point it looks at.
+- **Aim, sideways:** the camera aims at the people's middle, smoothed over about two seconds (Gaussian, sigma 48 frames).
+- **Aim, height:** fixed. This keeps the people centred, and the camera does not move with their steps or bob up and down.
+- **Start of the clip:** the camera goes from the film's framing to centred within the first third.
+
+The job was rebuilt and the dry run passes.
