@@ -91,3 +91,31 @@ People and set line up with the film. Picture: `docs/media/f062_film_clay_turn30
 - **Job folder `runs/f062_final/v2v_job/`.**
   - Now holds `control_semantic_source.mp4` and `control_semantic_turn30.mp4`.
   - Dry run: 2 runs, both pass the H3 checks.
+
+## One colour per thing, bold camera move (user request, same day)
+The user found the category colours too alike, for example several yellows. They asked for one clear colour per object and a much bigger camera move.
+
+**Colours: `scripts/stage_colours.py`.**
+- Things the film camera sees (from `color_hits` hits.npz) are coloured biggest first. Each gets the candidate colour (Lab) furthest from every colour already given.
+- People get fixed colours first: orange, then magenta.
+- No other colour may lie within dE 45 of a person's colour.
+- Parts of one thing share its colour.
+- F062: 42 things are seen. The closest pair among them is dE 22.6; the nearest to a person is dE 46.5.
+
+**`stage_control.py`.**
+- It reads `{"colours": ...}`.
+- TURN may be a ramp `A:B:RISE`, eased over the clip.
+- A moved camera is pulled in front of a wall when the wall would hide the people.
+- After the first third of the clip, the moved camera turns towards the people's current middle.
+- `STAGE_ONLY=i,j` renders only those frames, for previews.
+
+**Choosing the move.**
+- +90° ended squeezed against a wall, looking at the floor.
+- -90° and -60° faced the doors at close range.
+- **+60° with a 0.8 m rise kept both people in the picture and showed the room**, so the job uses it.
+
+**Prompt.** `stage_v2v_prep.py --colours` uses the idclay sentence and names each person's colour ("the orange figure is the man, the pink figure is the woman").
+
+**Job.**
+- `runs/f062_final/v2v_job` has the jobs `source__idclay` and `orbit60__idclay`.
+- The dry run passes: 2 runs.

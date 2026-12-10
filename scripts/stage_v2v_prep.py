@@ -63,6 +63,8 @@ def main() -> int:
     ap.add_argument("--frames", type=int, help="frames of the clay videos (the film window starts at 0)")
     ap.add_argument("--seen", help="hits.npz of src/vrecon/scene/color_hits.py: scene objects the film camera sees; film things "
                     "whose kind none of them names are left out (a film label alone can be wrong: 'television receiver')")
+    ap.add_argument("--colours", help="the clay videos have one colour per thing (scripts/stage_colours.py JSON): the prompt "
+                    "says so and names each person's colour")
     ap.add_argument("--semantic", action="store_true", help="the clay videos are coloured by category (stage_control.py with categories)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -141,10 +143,24 @@ def main() -> int:
     jobs = []
     for spec in a.clay:
         name, path = spec.split("=", 1)
-        kind = "semantic" if a.semantic else "clay"
+        kind = "idclay" if a.colours else "semantic" if a.semantic else "clay"
         dst = out / "controls" / f"control_{kind}_{name}.mp4"
         shutil.copy(path, dst)
         how = SEMANTIC_HOW if a.semantic else HOW["clay"]
+        if a.colours:
+            cj = json.loads(Path(a.colours).read_text("utf-8"))["colours"]
+            def cname(rgb):
+                import colorsys
+                h, l, sat = colorsys.rgb_to_hls(*rgb)
+                names = ["red", "orange", "yellow", "lime", "green", "teal", "cyan", "blue", "violet", "magenta", "pink", "red"]
+                return names[int(round(h * 11))]
+            who_col = []
+            for obs, kind_ in who.items():
+                key = next((k for k in cj if k.startswith(f"person:{kind_}_")), None)
+                if key:
+                    who_col.append(f"the {cname(cj[key])} figure is the {kind_}")
+            how = HOW["idclay"] + (" In it " + ", ".join(who_col) + " (a smooth clay mannequin only gives the pose and place; draw "
+                                   "each person dressed as in the pictures)." if who_col else "") + " Do not copy its clay look."
         jobs.append({"id": f"{name}__{kind}", "group": "main", "scene": name, "control": f"controls/{dst.name}", "control_kind": kind,
                      "ref_images": [r["file"] for r in refs],
                      "prompt": "\n".join([pics, look, how, people + " " + objs, action])})
