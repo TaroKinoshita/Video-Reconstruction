@@ -550,6 +550,80 @@ h.slots, h.sc, h.cams, h.props, h.materials = slots, sc, cam_obs, props, materia
 mod.build(h)
 
 
+def box_mesh(name, lo, hi):
+    me = bpy.data.meshes.new(name)
+    x0, y0, z0 = lo
+    x1, y1, z1 = hi
+    V = [(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
+    me.from_pydata(V, [], [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)])
+    return me
+
+
+def wheel_mesh(name, r, w, k=16):
+    me = bpy.data.meshes.new(name)
+    a = np.linspace(0, 2 * np.pi, k, endpoint=False)
+    V = [(r * np.cos(t), y, r * np.sin(t)) for y in (-w / 2, w / 2) for t in a]
+    F = [(i, (i + 1) % k, k + (i + 1) % k, k + i) for i in range(k)] + [tuple(range(k))[::-1], tuple(range(k, 2 * k))]
+    me.from_pydata(V, [], F)
+    return me
+
+
+def vehicles():
+    """Driving vehicles of scripts/stage_vehicles.py (vehicles.json beside stage.npz) as cars that follow their way:
+    body, cabin, four wheels, in the film's colour, heading along +x; shown only on the frames of its cut that show it.
+    Parked ones are things of the floor plan and built by the set script."""
+    f = Path(argv[0]).with_name("vehicles.json")
+    if not f.exists():
+        return
+    vs = [v for v in json.loads(f.read_text("utf-8"))["vehicles"] if v["moving"] and v["cut"] in slots]
+    if not vs:
+        return
+    col = collection("Vehicles")
+    for v in vs:
+        w, l, ht = v["size"]
+        lin = [c ** 2.2 for c in v["rgb"]]
+        paint = h.mat(f"{v['id']}_paint", lin, rough=0.35, spec=0.6)
+        glass, tyre = h.mat("vehicle_glass", (0.02, 0.025, 0.03), rough=0.1, spec=0.8), h.mat("vehicle_tyre", (0.015,) * 3, rough=0.9)
+        r = min(0.36, 0.22 * ht)
+        root = bpy.data.objects.new(v["id"], None)
+        col.objects.link(root)
+        parts = [(box_mesh(v["id"] + "_body", (-l / 2, -w / 2, 0.6 * r), (l / 2, w / 2, 0.55 * ht)), paint),
+                 (box_mesh(v["id"] + "_cabin", (-0.3 * l, -0.45 * w, 0.55 * ht), (0.2 * l, 0.45 * w, ht)), glass)]
+        for i, (x, y) in enumerate(((0.32 * l, 0.42 * w), (0.32 * l, -0.42 * w), (-0.32 * l, 0.42 * w), (-0.32 * l, -0.42 * w))):
+            me = wheel_mesh(f"{v['id']}_wheel{i}", r, 0.22)
+            ob = bpy.data.objects.new(me.name, me)
+            ob.location = (x, y, r)
+            parts.append((ob, tyre))
+        for p, m in parts:
+            ob = p if isinstance(p, bpy.types.Object) else bpy.data.objects.new(p.name, p)
+            ob.data.materials.append(m)
+            col.objects.link(ob)
+            ob.parent = root
+        a, n = slots[v["cut"]]
+        for fr, x, y, z, yaw in v["path"]:
+            root.location, root.rotation_euler = (x, y, z), (0, 0, yaw)
+            root.keyframe_insert("location", frame=a + fr)
+            root.keyframe_insert("rotation_euler", frame=a + fr)
+        s0, s1 = v["seen"]
+        for fr, s in ((1, 0.0), (a + s0, 1.0), (a + s1 + 1, 0.0)):
+            root.scale = (s, s, s)
+            root.keyframe_insert("scale", frame=fr)
+        act = root.animation_data.action
+        try:  # Blender 5: curves live in the slot's channel bag
+            from bpy_extras.anim_utils import action_get_channelbag_for_slot
+            curves = action_get_channelbag_for_slot(act, root.animation_data.action_slot).fcurves
+        except (ImportError, AttributeError):
+            curves = act.fcurves
+        for fc in curves:
+            if fc.data_path == "scale":  # shown or not, no fading in between
+                for kp in fc.keyframe_points:
+                    kp.interpolation = "CONSTANT"
+        print("vehicle", v["id"], "driving, size", v["size"], "frames", a + s0, a + s1)
+
+
+vehicles()
+
+
 def in_step():
     """Everything a set script animates on the bodies' samples (clothes, hair, things held) moves on the same smooth
     curve as the bodies; with straight lines in between, it would shake against them."""

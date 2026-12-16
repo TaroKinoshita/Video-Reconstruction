@@ -62,6 +62,7 @@ def main() -> int:
         (o / "place.json").write_text((d / "place0.json").read_text("utf-8"), encoding="utf-8")
     prep = [PY, "scripts/stage_prep.py", d / "shots.npz", o / "place.json", d / "body_", d / f"{g}_shot", o / "stage.npz"]
     step("people and cameras", o / "stage.npz", prep)
+    step("vehicles", o / "vehicles.json", [PY, "scripts/stage_vehicles.py", g])  # parked or driving; driving ones are animated
     step("floor plan", o / "plan.json", [PY, "scripts/stage_plan.py", g])
     recipe = a.set or ROOT / f"evaluation/recipes/{g}/set.py"
     if not recipe.exists():
@@ -83,6 +84,11 @@ def main() -> int:
     r = subprocess.run([BLENDER, "-b", str(o / "scene.blend"), "-P", str(ROOT / "src/vrecon/scene/stage_check.py"), "--", str(o / "plan.json")],
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
     print("\n".join(x for x in r.stdout.splitlines() if x.startswith(("CHECK", "LOD"))) or "check failed\n" + (r.stdout + r.stderr)[-1500:])
+    r = subprocess.run([BLENDER, "-b", str(o / "scene.blend"), "-P", str(ROOT / "src/vrecon/scene/front_check.py"), "--", str(o / "stage.npz"),
+                        str(o / "front.json"), str(d / f"{g}_shot")], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    print("\n".join(x for x in r.stdout.splitlines() if x.startswith(("CHECK", "FRONT"))) or "front check failed\n" + (r.stdout + r.stderr)[-1500:])
+    if (o / "front.json").exists():  # film | scene with the cells where a set object hides what the film shows
+        subprocess.run([PY, "scripts/stage_front.py", o / "front.json", d / f"{g}_shot", o / "movie", o / "front"], cwd=ROOT)
     (o / "lod").mkdir(exist_ok=True)  # pictures coloured by LOD: did the care go where the film looks?
     subprocess.run([BLENDER, "-b", str(o / "scene.blend"), "-P", str(ROOT / "src/vrecon/scene/lod_view.py"), "--", str(o / "lod.json"), str((o / "lod" / "view").resolve())],
                    capture_output=True, text=True, encoding="utf-8", errors="replace")

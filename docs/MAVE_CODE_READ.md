@@ -94,6 +94,17 @@ Reading:
 
 ## 4. What to take into our pipeline (generic mechanisms)
 
+**Status 2026-12-16: items 1, 2, 3, 5 and 7 are in the stage pipeline** (procedure in `docs/AUTO_SCENE.md`,
+"MAVE のコードから取り入れた仕組み"; tests `tests/test_mave_mechanisms.py`). Item 4 is covered for walls only (a measured
+wall not built is a `CHECK missing | wallN`). Items 6 and 8 are not done.
+First results:
+- F062 front check: 2 of 45 things flagged. The chair stands in front of the dark desk, where the film shows no
+  chair; the film's chair is further right. A real fault; pictures in `runs/auto/F062/front/`.
+- F062 walls: 8 measured. With the set's origin, 7 match walls the hand-built set already has.
+- F062 people: no body was found fitted to someone else (a clean clip). Smoothing per part changes the body by
+  14 px on the median sample. On the frames with the largest change, the old and new bodies lie on the film
+  about equally well.
+
 Ranked by how much each would help the stage approach. None is a per-clip patch.
 
 1. **Depth front test per object in `stage_check`.**

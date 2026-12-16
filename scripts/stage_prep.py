@@ -29,7 +29,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from vrecon.analysis import campath, contact, film_lock, garment, skirt_fit, tailor  # noqa: E402
 from vrecon.control.core import read_video_rgb  # noqa: E402
-from vrecon.analysis.steady import carry_on, steady  # noqa: E402
+from vrecon.analysis.steady import carry_on, smooth_parts, steady  # noqa: E402
+from vrecon.analysis.body_check import boxes as mask_boxes, wrong_bodies  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 BLENDER = os.environ.get("VRECON_BLENDER", r"C:\Program Files\Blender Foundation\Blender 4.5\blender.exe")
@@ -99,7 +100,7 @@ class Film:
 def body(folder: str, label: str, C, lens35: float, aspect: float, p: dict):
     """One person's samples in a cut: times, scale about the camera per sample, (vertices - camera, camera, faces),
     keypoints - camera. Feet on the floor unless place.json says "airborne"."""
-    ts, Vs, ks, Ks, seen, trunk = [], [], [], [], [], []
+    ts, Vs, ks, Ks, seen, trunk, necks = [], [], [], [], [], [], []
     for f in sorted(Path(folder).glob(f"f*_{label}_0.ply")):
         t = int(f.name[1:5])
         v, F = read_ply(f)
@@ -108,6 +109,7 @@ def body(folder: str, label: str, C, lens35: float, aspect: float, p: dict):
         kp = json.loads((f.parent / (f.name[:-6] + ".json")).read_text("utf-8"))["metadata"]["people"][0]
         Ks.append(np.array(kp["keypoints_3d"]) * [1, -1, -1] @ R.T)
         trunk.append(np.array(kp["keypoints_2d"])[[5, 6, 9, 10]])
+        necks.append(np.array(kp["keypoints_2d"])[69][:2] if len(kp["keypoints_2d"]) > 69 else np.full(2, np.nan))
         q2, b = np.array(kp["keypoints_2d"])[:15], np.array(kp["bbox"]).ravel()  # how much of the body the mask's box covers
         lo, hi = q2.min(0), q2.max(0)
         seen.append(float(np.prod(np.clip(np.minimum(hi, b[2:]) - np.maximum(lo, b[:2]), 0, None) / np.maximum(hi - lo, 1))))
@@ -139,7 +141,7 @@ def body(folder: str, label: str, C, lens35: float, aspect: float, p: dict):
     else:
         k = np.full(len(ts), p.get("scale", 1.0))
     seen = np.array(seen)
-    return ts, k, Vs, Ks, np.clip(seen / max(np.percentile(seen, 75), 0.05), 0, 1), np.array(trunk)
+    return ts, k, Vs, Ks, np.clip(seen / max(np.percentile(seen, 75), 0.05), 0, 1), np.array(trunk), np.array(necks)
 
 
 def meet(a, b) -> np.ndarray:
@@ -215,18 +217,22 @@ def main() -> int:
         meta["cuts"][key] = {"frames": len(C), "lens_35mm": info[c]["lens_35mm"], "why": p.get("why", ""),
                              "person": next(iter(who.values()), None), "bodies": {}, "camera_miss_px": miss}
         first = None
+        boxes = mask_boxes(film.masks[:len(C)], film.ids) if film.ok else {}  # each person's mask box per frame
         for j, (label, name) in enumerate(who.items()):
             pid = key if j == 0 else f"{key}p{j}"
             got = body(f"{bodies}{c:02d}", label, C, info[c]["lens_35mm"], size[1] / size[0], p)
             if got is None:
                 continue
-            ts, k, Vs, Ks, trust, trunk = got
+            ts, k, Vs, Ks, trust, trunk, necks = got
             F = Vs[0][2]
             V = np.stack([T + s * d for s, (d, T, _) in zip(k, Vs)])
             K = np.stack([T + s * q for s, q, (_, T, _) in zip(k, Ks, Vs)])
             eye, low = C[ts, :3, 3], np.percentile(V[:, :, 2], 0.3, axis=1)
+            wrong, rep_w = wrong_bodies(ts, necks, label, boxes) if boxes else (None, {})  # bodies fitted to someone else
             V, K, rep = steady(V, K, eye, ts, fps, p.get("slow", 1.0), trust,
-                              film.sight(label, np.array(ts), trunk, C, info[c]["lens_35mm"]) if film.ok and len(ts) > 4 else None)
+                              film.sight(label, np.array(ts), trunk, C, info[c]["lens_35mm"]) if film.ok and len(ts) > 4 else None,
+                              wrong=wrong)
+            rep["wrong_body"] = rep_w
             meta["cuts"][key].setdefault("steady", {})[pid] = rep
 
             def inside(q, t, lens=info[c]["lens_35mm"] / 36, tall=size[1] / size[0]):  # where the body is in the picture
@@ -253,6 +259,8 @@ def main() -> int:
             if p.get("planted"):
                 C, V, K, meta["cuts"][key]["planted_shift_m"] = planted(C, V, K, ts)
                 data[f"cam_{c}"] = C
+            V, K, rep_p = smooth_parts(V, K, np.asarray(ts))  # torso and head turns smoothed harder than the limbs
+            meta["cuts"][key]["steady"][pid]["parts"] = rep_p
             if len(V) > 4:  # shake of single samples; a local parabola, so fast hands keep their reach
                 root = ((K[:, 9] + K[:, 10]) / 2)[:, None].copy()  # the hips' path is smooth already, and a step's bob is real
                 for x in (V, K):

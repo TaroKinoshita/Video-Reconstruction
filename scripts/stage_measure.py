@@ -82,8 +82,9 @@ def big_people(npz: Path, most: int) -> list[str]:
     return sorted(ok, key=lambda v: -area[v].sum())[:most]
 
 
-def people_masks(video: Path, out: Path, d: Path, k: int, chunk: int = 80, overlap: int = 8) -> None:
-    """People masks, in pieces that are joined again: tracking slows down tenfold when a long clip fills 8 GB of VRAM."""
+def people_masks(video: Path, out: Path, d: Path, k: int, chunk: int = 80, overlap: int = 8, prompt: str = "person", kind: str = "people") -> None:
+    """People masks (or other movers: prompt, kind), in pieces that are joined again: tracking slows down tenfold when a long
+    clip fills 8 GB of VRAM."""
     import cv2
     v = read_video_rgb(video)
     n, h, w = v.shape[:3]
@@ -91,11 +92,11 @@ def people_masks(video: Path, out: Path, d: Path, k: int, chunk: int = 80, overl
     small = np.stack([cv2.resize(x, (480, hs), interpolation=cv2.INTER_AREA) for x in v])
     parts = []
     for a in [0] + [s for s in range(chunk - overlap, n, chunk - overlap) if s + overlap < n]:
-        b, part = min(a + chunk, n), d / f"people{k:02d}_{a:04d}"
+        b, part = min(a + chunk, n), d / f"{kind}{k:02d}_{a:04d}"
         if not part.with_suffix(".npz").exists():
             encode_mp4(small[a:b], part.with_suffix(".mp4"), fps=24)
-            run(f"people {k}, frames {a}-{b}", [env("observe"), "gpu/observe/run_sam3.py", part.with_suffix(".mp4"), part.with_suffix(".npz"),
-                                                "--movers", "person", "--max-objects", "4", "--min-present", "0.1", "--max-area", "0.9"],
+            run(f"{kind} {k}, frames {a}-{b}", [env("observe"), "gpu/observe/run_sam3.py", part.with_suffix(".mp4"), part.with_suffix(".npz"),
+                                                "--movers", prompt, "--max-objects", "4", "--min-present", "0.1", "--max-area", "0.9"],
                 part.with_suffix(".log"))
         parts.append((a, b, np.load(part.with_suffix(".npz"))))
     m = np.stack([cv2.resize(x, (w, h), interpolation=cv2.INTER_NEAREST) for x in link_chunks(parts, n, (hs, 480), overlap)])

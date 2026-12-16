@@ -133,10 +133,11 @@ def chain(Q, sec, speed=2.5, most=3.0):
     return out
 
 
-def steady(V, K, eye, ts, fps=24.0, slow=1.0, trust=None, sight=None):
+def steady(V, K, eye, ts, fps=24.0, slow=1.0, trust=None, sight=None, wrong=None):
     """V [N,M,3], K [N,J,3] world; eye [N,3] camera positions; ts frames; trust [N]: how much of
     the body was seen (1 = as much as usual in this cut). sight [N,3]: directions in which the film shows the hips, held
-    much tighter than the estimates' own. Returns V, K and a report."""
+    much tighter than the estimates' own. wrong [N] bool: samples whose body belongs to someone else (body_check.py),
+    rebuilt from their neighbours and left out of the path. Returns V, K and a report."""
     n = len(ts)
     if n < 4:
         return V, K, {}
@@ -150,6 +151,9 @@ def steady(V, K, eye, ts, fps=24.0, slow=1.0, trust=None, sight=None):
     root = (K[:, 9] + K[:, 10]) / 2
     Vc, Kc = V - root[:, None], K - root[:, None]
     bad = odd_poses(Kc[:, MAIN], sec) | shrunk | chain(Kc[:, MAIN], sec)
+    if wrong is not None and wrong.any():
+        bad |= wrong
+        trust = np.where(wrong, 0.01, 1.0 if trust is None else trust)
     if trust is not None and (~bad & (trust > 0.4)).sum() >= 4:  # hardly seen: the pose is a guess
         bad |= trust <= 0.4
     good = np.flatnonzero(~bad)
@@ -226,3 +230,81 @@ def carry_on(V, K, ts, n, inside, trust, far=4, edge=0.25):
     o = np.argsort(np.r_[ts, [q[0] for q in new]], kind="stable")
     return (np.concatenate([V, [mix(V, *q[1:]) for q in new]])[o], np.concatenate([K, [mix(K, *q[1:]) for q in new]])[o],
             np.r_[ts, [q[0] for q in new]][o].astype(int))
+
+
+TORSO = [5, 6, 9, 10, 69]
+HEAD = [0, 1, 2, 3, 4]
+NECK = 69
+TORSO_SIGMA, HEAD_SIGMA = 3.2, 3.2  # frames (MAVE whitemodel.py: root 4.5, torso 3.2, head 3.2, limbs 1.0)
+
+
+def _quat(R):
+    """Unit quaternion (w, x, y, z) of a rotation matrix."""
+    w = np.sqrt(max(0.0, 1 + np.trace(R))) / 2
+    if w > 1e-3:
+        return np.array([w, (R[2, 1] - R[1, 2]) / (4 * w), (R[0, 2] - R[2, 0]) / (4 * w), (R[1, 0] - R[0, 1]) / (4 * w)])
+    i = int(np.argmax(np.diag(R)))
+    j, k = (i + 1) % 3, (i + 2) % 3
+    s = np.sqrt(max(1e-12, 1 + R[i, i] - R[j, j] - R[k, k])) * 2
+    q = np.zeros(4)
+    q[0], q[1 + i], q[1 + j], q[1 + k] = (R[k, j] - R[j, k]) / s, s / 4, (R[j, i] + R[i, j]) / s, (R[k, i] + R[i, k]) / s
+    return q / np.linalg.norm(q)
+
+
+def _mat(q):
+    w, x, y, z = q / np.linalg.norm(q)
+    return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)],
+                     [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)],
+                     [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)]])
+
+
+def _smooth_turns(Rs, ts, sigma):
+    """Rotations [N,3,3] at frames ts, averaged over a Gaussian window of `sigma` frames (quaternions, signs aligned)."""
+    q = np.array([_quat(R) for R in Rs])
+    for i in range(1, len(q)):
+        if q[i] @ q[i - 1] < 0:
+            q[i] = -q[i]
+    t = np.asarray(ts, float)
+    out = []
+    for i in range(len(q)):
+        w = np.exp(-0.5 * ((t - t[i]) / sigma) ** 2)
+        m = (w[:, None] * np.where((q @ q[i] < 0)[:, None], -q, q)).sum(0)
+        out.append(_mat(m))
+    return np.array(out)
+
+
+def smooth_parts(V, K, ts, torso_sigma=TORSO_SIGMA, head_sigma=HEAD_SIGMA):
+    """The torso's turn and the head's turn smoothed over time, harder than the limbs (MAVE: in close shots the body model
+    fits the upper body from little, hips off screen, shoulders cut by the frame). The torso's smoothing turns the whole
+    body about the hips, so arms and legs stay attached; the head's turns the head about the neck (vertices weighted by
+    how far they are into the head, from a pose where the hands are away from it). V [N,M,3], K [N,J,3] world,
+    ts frames. Returns V, K and a report (largest turn taken away, degrees)."""
+    n = len(ts)
+    if n < 5:
+        return V, K, {}
+    V, K = V.copy(), K.copy()
+    root = (K[:, 9] + K[:, 10]) / 2
+    ref = K[0, TORSO] - root[0]
+    Rs = np.array([turn(ref, K[i, TORSO] - root[i]) for i in range(n)])
+    D = np.einsum("nij,nkj->nik", _smooth_turns(Rs, ts, torso_sigma), Rs)  # smoothed @ measured^-1
+    V = root[:, None] + np.einsum("nij,nmj->nmi", D, V - root[:, None])
+    K = root[:, None] + np.einsum("nij,nmj->nmi", D, K - root[:, None])
+    torso_deg = float(np.degrees(np.arccos(np.clip((np.trace(D, axis1=1, axis2=2) - 1) / 2, -1, 1))).max())
+    # head weights from the sample whose wrists are farthest from the head
+    head_c = K[:, HEAD].mean(1)
+    far = np.min([np.linalg.norm(K[:, w] - head_c, axis=1) for w in (41, 62)], axis=0)
+    s = int(np.argmax(far))
+    up = head_c[s] - K[s, NECK]
+    up /= max(np.linalg.norm(up), 1e-9)
+    h = (V[s] - K[s, NECK]) @ up
+    w = np.clip(h / 0.05, 0, 1) * (np.linalg.norm(V[s] - head_c[s], axis=1) < 0.2)
+    neck = K[:, NECK]
+    ref = K[0, HEAD] - neck[0]
+    Rh = np.array([turn(ref, K[i, HEAD] - neck[i]) for i in range(n)])
+    Dh = np.einsum("nij,nkj->nik", _smooth_turns(Rh, ts, head_sigma), Rh)
+    turned = neck[:, None] + np.einsum("nij,nmj->nmi", Dh, V - neck[:, None])
+    V = V + w[None, :, None] * (turned - V)
+    K[:, HEAD] = neck[:, None] + np.einsum("nij,nmj->nmi", Dh, K[:, HEAD] - neck[:, None])
+    head_deg = float(np.degrees(np.arccos(np.clip((np.trace(Dh, axis1=1, axis2=2) - 1) / 2, -1, 1))).max())
+    return V, K, {"torso_turn_removed_deg": round(torso_deg, 1), "head_turn_removed_deg": round(head_deg, 1),
+                  "head_vertices": int((w > 0.5).sum())}

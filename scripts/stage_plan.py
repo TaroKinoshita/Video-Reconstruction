@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 from multishot_prep import sampled  # noqa: E402
 from vrecon.analysis import attention, auto_set, plan_set  # noqa: E402
+from vrecon.analysis import walls as walls_mod  # noqa: E402
 from vrecon.control.core import read_video_rgb  # noqa: E402
 from vrecon.analysis.from_4d import load_4rc  # noqa: E402
 
@@ -127,6 +128,8 @@ def main() -> int:
     info = json.loads(str(d["info"]))["cuts"]
     shots = json.loads(str(np.load(W_ / "shots.npz", allow_pickle=True)["info"]))["shots"]
     gid: dict[str, int] = {}
+    vf = ROOT / f"runs/auto/{g}/vehicles.json"
+    vehicles_ = json.loads(vf.read_text("utf-8"))["vehicles"] if vf.exists() else []
     XS, LS, CUT, CS, WAYS, WHO, GREY, PIC, UVS, GF = [], [], [], [], [], [], [], [], [], []
     start = {}
     for k in sorted(info, key=int):
@@ -154,7 +157,13 @@ def main() -> int:
         ray = np.stack([(m.src_uv[..., 0] - W / 2) / f, -(m.src_uv[..., 1] - H / 2) / f, -np.ones(z.shape[1:])], -1)
         XS.append(np.einsum("nhwj,nkj->nhwk", ray * z[..., None], C[:, :3, :3]) + C[:, None, None, :3, 3])
         LS.append(L)
-        CUT.append(np.stack([auto_set.jumps((1 / np.maximum(s, 0.05)).astype(np.float32)) for s in z]))
+        jumps_ = np.stack([auto_set.jumps((1 / np.maximum(s, 0.05)).astype(np.float32)) for s in z])
+        cars_ = W_ / f"{g}_shot{c:02d}.cars.npz"
+        driving = [int(v["id"].rsplit("_", 1)[1]) for v in vehicles_ if v["cut"] == c and v["moving"]]
+        if driving and cars_.exists():  # a car that drives by is not part of the place: its points are left out
+            cm = np.load(cars_)["masks"]
+            jumps_ |= np.stack([np.isin(cm[min(t, len(cm) - 1)][uv[..., 1], uv[..., 0]], driving) for t in fr])
+        CUT.append(jumps_)
         CS.append(C)
         WAYS += [d[f"kp_{b}"][:, 9, :2] for b in q["bodies"]]
         WHO += [c] * len(fr)
@@ -194,6 +203,12 @@ def main() -> int:
     eye = (C[:, :2, 3] - o) @ R
     plan = plan_set.things(Y, L, cut, names, np.c_[eye, C[:, 2, 3]], people)
     out = ROOT / f"runs/auto/{g}"
+    # walls measured from the film, their openings where the cameras see through them (analysis/walls.py)
+    person_ = np.isin(L, [k for k, v in names.items() if v.split(",")[0].strip() == "person"])
+    seen_pts = [Y[n][::2, ::2][~cut[n][::2, ::2] & ~person_[n][::2, ::2] & np.isfinite(Y[n][::2, ::2]).all(-1)] for n in range(len(Y))]
+    walls = [walls_mod.openings(w, np.c_[eye, C[:, 2, 3]], seen_pts) for w in walls_mod.measured(Y[which("wall", "building")])]
+    out.mkdir(parents=True, exist_ok=True)
+    cv2.imencode(".png", walls_mod.picture(walls))[1].tofile(str(out / "plan_walls.png"))
     grey = np.concatenate([x[:, : hw[0], : hw[1]] for x in GREY])
     person = np.isin(L, [k for k, v in names.items() if v.split(",")[0].strip() == "person"])
     uvs = np.concatenate([u[:, : hw[0], : hw[1]] for u in UVS])
@@ -207,7 +222,8 @@ def main() -> int:
     for t in plan:
         t.pop("frames")
     (out / "plan.json").write_text(json.dumps({"origin": o.tolist(), "yaw_deg": yaw, "camera": np.c_[eye, C[:, 2, 3]][[0, -1]].round(2).tolist(),
-                                               "things": plan, "sides": sides((wall_all - o) @ R, eye)}, indent=1), encoding="utf-8")
+                                               "things": plan, "sides": sides((wall_all - o) @ R, eye),
+                                               "walls": [{k: v for k, v in w.items() if not k.startswith("_")} | {"id": f"wall{i}"} for i, w in enumerate(walls)]}, indent=1), encoding="utf-8")
     keep = (Y[..., 2] > -0.5) & (Y[..., 2] < 2.6) & ~cut
     lo, hi = np.percentile(Y[keep][:, :2], [1, 99], axis=0)
     lo, hi = np.floor(np.minimum(lo, eye.min(0)) - 0.5).astype(int), np.ceil(np.maximum(hi, eye.max(0)) + 0.5).astype(int)
@@ -239,6 +255,14 @@ def main() -> int:
     cv2.circle(im, tuple(map(int, at(eye[:1])[0])), 6, (0, 255, 255), -1)
     for n, u in todo:
         cv2.putText(im, n, tuple(map(int, u)), 0, 0.5, (255, 255, 255), 1)
+    for i, w in enumerate(walls):  # measured walls in white, their openings in orange, with their ids
+        k = 1 if w["axis"] == "x" else 0
+        end = lambda s: np.array([[s, w["at"]] if k else [w["at"], s]])  # noqa: E731
+        a_, b_ = at(end(w["from"]))[0], at(end(w["to"]))[0]
+        cv2.line(im, tuple(map(int, a_)), tuple(map(int, b_)), (255, 255, 255), 3)
+        for h0, h1, _, _ in w["holes"]:
+            cv2.line(im, tuple(map(int, at(end(w["from"] + h0))[0])), tuple(map(int, at(end(w["from"] + h1))[0])), (0, 140, 255), 5)
+        cv2.putText(im, f"wall{i}", tuple(map(int, (a_ + b_) // 2 + 6)), 0, 0.5, (255, 255, 255), 1)
     cv2.imencode(".png", im)[1].tofile(out / "plan.png")
     if len(set(WHO.tolist())) > 1:
         agree(((wall_all - o) @ R), wall_who, lo, hi, S, out / "plan_cuts.png")

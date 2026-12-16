@@ -88,6 +88,25 @@ def ray(p, d, far, skip=()):
             return None
 
 
+for w in plan.get("walls", []):  # measured walls (analysis/walls.py): built where the film shows wall, open at its holes
+    k = 1 if w["axis"] == "x" else 0
+    tests, hits = 0, 0
+    for s in np.linspace(w["from"] + 0.1, w["to"] - 0.1, 9):
+        for z in (0.6, 1.3, 2.0):
+            if z > w["top"] or any(w["from"] + a <= s <= w["from"] + b and lo <= z <= hi for a, b, lo, hi in w["holes"]):
+                continue
+            p = np.array([s, w["at"], z] if k else [w["at"], s, z])
+            for side in (-1, 1):
+                d = np.zeros(3)
+                d[k] = -side
+                q = p.copy()
+                q[k] += 0.3 * side
+                tests += 1
+                hits += ray(q, d, 0.6) is not None
+    if tests and hits < 0.5 * tests / 2:  # from either side, half the samples should meet something near the line
+        report.append(("missing", w["id"], f"measured wall along {w['axis']} at {w['at']} from {w['from']} to {w['to']}, "
+                       f"holes {w['holes']} (build it or say why)", 0.05))
+
 for t in solid:
     mid = (t.lo + t.hi) / 2
     own, held = set(t.parts), False

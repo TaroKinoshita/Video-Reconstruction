@@ -12,11 +12,21 @@
    - 映画のコマ、plan.png、plan.json を見て、`evaluation/recipes/名前/set.py` を書く。冒頭に計画を書く（大きく映る物／小さく映る物／映らない所）。
    - 見本は `evaluation/recipes/F062/set.py`（室内）と `matrix_A/set.py`（屋上）。
    - 共通の部品は `src/vrecon/scene/set_props.py`：壁と窓、カーテン、椅子、机、ソファ、鉢植え、額、壁の灯り、ろくろ形、戸棚（`cabinet`：扉と引き出しの並びを書くだけ）、浮き出し扉（`raised`）、縁の段（`moulding`）、彫り模様（`carving`）、取っ手（`handle`）。足りない部品はここに足す。
+   - `plan.json` の `walls` は映画から測った壁（`plan.png` に白線、開口はオレンジ）。`holes` は映画で向こうが見えた所（扉・窓・ガラス）。そのまま `P.wall(h, 名前, p, q, 高さ, 材質, holes)` で作るか、作らない理由を計画に書く。壁ごとの見え方は `plan_walls.png`（白＝壁が見えた、赤＝向こうが見えた、灰＝映っていない）。
    - 映らない側の壁、天井、窓の外も作って、空間を閉じる。
    - `runs/auto/名前/place.json` の `people` に服を書く（見本 `evaluation/recipes/F062/place.json`）。見間違いの人はここから消し、`stage.npz` を消して次へ。
 4. 同じコマンドをもう一度動かすと、光と色を映画に合わせ（`set.tone.json`）、`scene.blend` と `compare.mp4`（左が映画、右が場面）を作り、直す所の一覧（`CHECK` の行）を出す。
+   `CHECK front` は、映画のカメラから見て、映画で見えている奥より手前に立っている物（大きすぎる・置き場所違い・ない物）。絵は `front/front_物.jpg`（左が映画、右が場面、赤い点がはみ出した所）。`CHECK missing | wallN` は、測った壁を作っていない所。
    灯りや材質を変えたら `set.tone.json` を消してから動かす。光と色は `view_transform = "Standard"` の場面だけ。
 5. **確認**：映画の角度だけでなく、横・後ろ・上からも見る。直して 4 に戻る。
+
+## MAVE のコードから取り入れた仕組み（2026-12-16、`docs/MAVE_CODE_READ.md` 4 章）
+
+1. **奥行きの前出しチェック**（`scene/front_check.py`、`scripts/stage_front.py`）：映画で測った点の奥行きより、物が max(0.15 m, 8 %) 以上手前にある所を、映画のカメラから数える。物の見える所の 10 % 以上かつ 200 画素以上で `CHECK front`。前回から変わった物には (changed)。
+2. **別人の体の差し替え**（`analysis/body_check.py`、`stage_prep.py`）：体の首が自分のマスクの枠（15 % 広げた）の外にあるコマと、追跡のマスクが他の人に乗り移ったコマを見つけ、前後のコマから作り直す。結果は `stage.npz` の info の `steady.*.wrong_body`。
+3. **体の部分ごとの平滑化**（`analysis/steady.py` の `smooth_parts`）：胴の向きと頭の向きを、手足より強く（3.2 コマ）ならす。胴は腰を中心に体全体を回すので、手足は外れない。
+4. **測った壁と開口**（`analysis/walls.py`、`stage_plan.py`）：壁の点から x・y 方向の真っすぐな壁を見つけ、カメラから見た点への光線で、向こうが見えた所を開口にする。光線が届かない所は壁のまま（空間は閉じる）。開口の下に光線が来ていなければ床まで開ける（扉）。
+5. **走る車**（`analysis/vehicles.py`、`scripts/stage_vehicles.py`、`stage_blend.py`）：名前で車・トラック・バスが見えるカットだけ、SAM 3 で車を追い、映画の奥行きから位置を出す。最初と最後の 3 分の 1 の位置が揺れの 3 倍以上（かつ 1 m 以上）離れ、1 回の跳びでない時だけ「走っている」。走る車は形（車体・窓・車輪）を作って道筋どおりに動かし、映るコマだけ見せる。止まっている車は間取りの物として LLM が作る。走る車の点は間取りから外す。
 
 ## プロの場面から取り入れた決まり
 
