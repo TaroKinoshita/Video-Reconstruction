@@ -378,10 +378,12 @@ def animated(name, V, F, ts, a, n, col, rgb=None, colour=None, rough=0.7, seen=N
             k.keyframe_insert("value", frame=a + ts[0])
             fc = me.shape_keys.animation_data.action.fcurves.find(f'key_blocks["{k.name}"].value')
             redraw(fc, a + frames[on], W[on, j])
-    s, e = seen or (0, n)
+    s, e = seen[:2] if seen else (0, n)
+    gone = seen[2] if seen and len(seen) > 2 else []
     s, e = s if s > 5 else 0, e + 1 if e < n - 6 else n  # the film does not show this person before and after
+    keys = [(0, True), (a + s, False)] + [k for g0, g1 in gone for k in ((a + g0, True), (a + g1 + 1, False))] + [(a + e, True)]
     for attr in ("hide_render", "hide_viewport"):
-        for fr, v in ((0, True), (a + s, False), (a + e, True)):
+        for fr, v in keys:
             setattr(ob, attr, v)
             ob.keyframe_insert(attr, frame=fr)
     return ob
@@ -498,6 +500,8 @@ for c, (a, n) in slots.items():
         pc = collection(f"{who}_cut{c}", people)
         ts = d[f"body_{pid}_t"]
         seen = info["cuts"][str(c)].get("seen", {}).get(pid)
+        if seen:  # and the stretches in between where the film loses them (stage_prep: "gone")
+            seen = [*seen[:2], info["cuts"][str(c)].get("gone", {}).get(pid, [])]
         kp_, rgb_ = d[f"kp_{pid}"][0], d[f"body_{pid}_col"]
         rgb_ = materials.lips(materials.blood(rgb_, d[f"body_{pid}_v"][0], materials.face_spots(kp_)), d[f"body_{pid}_v"][0], kp_, w.get("lips"))
         bo = animated(f"{who}_{c}_body", d[f"body_{pid}_v"], d[f"body_{pid}_f"], ts, a, n, pc, rgb=rgb_, seen=seen)
@@ -548,6 +552,7 @@ spec.loader.exec_module(mod)
 h = Help()
 h.slots, h.sc, h.cams, h.props, h.materials = slots, sc, cam_obs, props, materials
 mod.build(h)
+sc["left_out"] = json.dumps(getattr(mod, "LEFT_OUT", {}))  # what the set leaves out on purpose, and why (stage_check)
 
 
 def box_mesh(name, lo, hi):

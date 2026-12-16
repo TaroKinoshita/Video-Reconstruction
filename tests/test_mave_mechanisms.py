@@ -92,3 +92,40 @@ def test_vehicle_driving_and_parked():
     jumpy = parked.copy()
     jumpy[15:, 0] += 4  # one slip of the depth, not driving
     assert not vehicles.moving(t, jumpy, 24.0)[0]
+
+
+def test_gravity_drops_a_wrong_floor_and_uses_walls():
+    from vrecon.analysis import gravity
+    true = gravity._unit([0.05, 0.02, 1])
+    tilt = np.cross([1.0, 0, 0], true)
+    wrong_floor = gravity._unit(true * np.cos(np.radians(20)) + gravity._unit(tilt) * np.sin(np.radians(20)))
+    walls_ = [gravity._unit(np.cross(true, [1, 0, 0])), gravity._unit(np.cross(true, [0, 1, 0]))]
+    up, rep = gravity.fuse([0, 0, 1], wrong_floor, False, walls_, [true] * 5)
+    assert gravity._angle(up, true) < 1.0 and not rep["clues"]["floor"]["used"]
+
+
+def test_gravity_standing_and_upright_planes():
+    from vrecon.analysis import gravity
+    K = np.zeros((70, 3))
+    K[[5, 6]] = [[-0.2, 0, 1.45], [0.2, 0, 1.45]]
+    K[[9, 10]] = [[-0.1, 0, 0.95], [0.1, 0, 0.95]]
+    K[[11, 12]] = [[-0.1, 0, 0.5], [0.1, 0, 0.5]]
+    K[[13, 14]] = [[-0.1, 0, 0.08], [0.1, 0, 0.08]]
+    assert gravity.standing(K)
+    K[[11, 12], 1] = 0.35  # knees bent
+    assert not gravity.standing(K)
+    rng = np.random.default_rng(0)
+    P = np.r_[np.c_[rng.uniform(0, 5, 4000), np.full(4000, 3.0), rng.uniform(0, 2.5, 4000)],
+              np.c_[np.full(4000, 0.0), rng.uniform(0, 3, 4000), rng.uniform(0, 2.5, 4000)]]
+    ns = gravity.walls(P, [0, 0, 1])
+    assert len(ns) == 2 and all(abs(n[2]) < 0.02 for n in ns)
+
+
+def test_raised_level_and_ceiling():
+    rng = np.random.default_rng(5)
+    floor = np.c_[rng.uniform(0, 6, 20000), rng.uniform(0, 6, 20000), rng.normal(0.03, 0.01, 20000)]
+    stage = np.c_[rng.uniform(1, 3, 3000), rng.uniform(4, 6, 3000), rng.normal(0.6, 0.01, 3000)]
+    beam = np.c_[rng.uniform(2, 2.2, 800), rng.uniform(0, 0.2, 800), rng.normal(2.4, 0.01, 800)]
+    ceil = np.c_[rng.uniform(0, 6, 5000), rng.uniform(0, 6, 5000), rng.normal(3.0, 0.01, 5000)]
+    got = walls.levels(np.r_[floor, stage], np.r_[ceil, beam])
+    assert [round(x["z"], 1) for x in got["levels"]] == [0.6] and [round(x["z"], 1) for x in got["ceilings"]] == [3.0]

@@ -4,6 +4,7 @@
 
 Missing: things the film shows (floor plan) with nothing at that place. Floating: nothing under it and no wall at its side. Bare: tables and
 shelves with nothing on them. Plain: large in the picture but hardly any shape. Overbuilt: barely or never seen but heavy.
+Coverage: every measured thing, wall, level and ceiling is built, or named in the set script's LEFT_OUT with a reason.
 LOD per thing from how much of the picture it really covers (rays from the scene's own camera, things in front hide it). Open: directions in which one looks out of the closed place.
 """
 import json
@@ -106,6 +107,15 @@ for w in plan.get("walls", []):  # measured walls (analysis/walls.py): built whe
     if tests and hits < 0.5 * tests / 2:  # from either side, half the samples should meet something near the line
         report.append(("missing", w["id"], f"measured wall along {w['axis']} at {w['at']} from {w['from']} to {w['to']}, "
                        f"holes {w['holes']} (build it or say why)", 0.05))
+
+for kind, sign, items in (("level", -1, plan.get("levels", [])), ("ceiling", 1, plan.get("ceilings", []))):
+    for v in items:  # measured raised floors (stage, steps) and ceilings: something there at that height
+        x0, y0, x1, y1 = v["box"]
+        tests = [np.array([x, y, v["z"] - 0.4 * sign]) for x in np.linspace(x0, x1, 3) for y in np.linspace(y0, y1, 3)]
+        hits = sum(ray(q, (0, 0, sign), 0.6) is not None for q in tests)
+        if hits < 0.5 * len(tests):
+            report.append(("missing", v["id"], f"measured {kind} at height {v['z']} over x {x0}..{x1}, y {y0}..{y1} "
+                           "(build it or say why)", 0.05))
 
 for t in solid:
     mid = (t.lo + t.hi) / 2
@@ -239,6 +249,17 @@ for a in np.linspace(0, 2 * np.pi, 48, endpoint=False):
 if out:
     report.append(("open", "place", f"{out} of 192 directions from the camera hit nothing", 0))
 order = ["missing", "open", "floating", "bare", "plain", "overbuilt"]
+# coverage (after MAVE): everything measured is built or named. The set script names what it leaves out in
+# LEFT_OUT = {"plan id or name of a kind of thing": "why"}; naming is enough, so the list always closes.
+left_out = json.loads(sc.get("left_out", "{}"))
+what = {p["id"]: p["what"] for p in plan["things"]}
+named = [r for r in report if r[0] == "missing" and (r[1] in left_out or what.get(r[1]) in left_out)]
+report = [r for r in report if r not in named]
 for r in sorted(report, key=lambda r: (order.index(r[0]), -r[3])):
     print("CHECK", r[0], "|", r[1], "|", r[2])
+for r in named:
+    print("CHECK named |", r[1], "|", left_out.get(r[1]) or left_out.get(what.get(r[1])))
+measured = len(plan["things"]) + len(plan.get("walls", [])) + len(plan.get("levels", [])) + len(plan.get("ceilings", []))
+gaps = [r[1] for r in report if r[0] == "missing"]
+print(f"COVERAGE {measured - len(gaps)} of {measured} measured things built or named" + (f"; neither: {', '.join(gaps)}" if gaps else ""))
 print("CHECK total", len(report))

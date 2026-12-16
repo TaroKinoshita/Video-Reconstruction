@@ -97,6 +97,11 @@ class Film:
         return d / np.linalg.norm(d, axis=1, keepdims=True)
 
 
+GONE = 6  # frames without a person's mask, inside the span the film shows them, from which their body is hidden (MAVE)
+TALL = (0.8, 2.2)  # a person's height (children allowed, MAVE): outside it the floor put them at a wrong distance
+PULL = 0.25  # moving a body more than this share of its distance to reach the floor is flagged
+
+
 def body(folder: str, label: str, C, lens35: float, aspect: float, p: dict):
     """One person's samples in a cut: times, scale about the camera per sample, (vertices - camera, camera, faces),
     keypoints - camera. Feet on the floor unless place.json says "airborne"."""
@@ -233,6 +238,14 @@ def main() -> int:
                               film.sight(label, np.array(ts), trunk, C, info[c]["lens_35mm"]) if film.ok and len(ts) > 4 else None,
                               wrong=wrong)
             rep["wrong_body"] = rep_w
+            # floor contact as a check (after MAVE): how far the body was moved along the camera ray to stand on the
+            # floor, against its own measured size. Far off: it may stand on something (stairs, a stage, a bed) or
+            # jump; "airborne" in place.json keeps the measured depth, and the set builds the support.
+            rep["floor_pull"] = round(float(np.median(k)), 3)
+            tall = float(np.median(K[:, list(range(5)), 2].max(1) - K[:, [13, 14], 2].min(1))) + 0.15  # eyes to ankles, + head and soles
+            rep["height_m"] = round(tall, 2)
+            rep["floor_pull_note"] = ("measured depth kept (airborne)" if p.get("airborne") else
+                                      "check the support" if abs(rep["floor_pull"] - 1) > PULL or not TALL[0] <= tall <= TALL[1] else "")
             meta["cuts"][key].setdefault("steady", {})[pid] = rep
 
             def inside(q, t, lens=info[c]["lens_35mm"] / 36, tall=size[1] / size[0]):  # where the body is in the picture
@@ -276,6 +289,8 @@ def main() -> int:
                 there = np.flatnonzero((film.masks[:len(C)] == film.ids[label]).mean((1, 2)) > 1e-4)
                 if len(there):  # before and after that the film does not show this person
                     meta["cuts"][key].setdefault("seen", {})[pid] = [int(there[0]), int(there[-1])]
+                    jump = np.flatnonzero(np.diff(there) > GONE)  # the film loses them for a while (off the picture, behind a wall)
+                    meta["cuts"][key].setdefault("gone", {})[pid] = [[int(there[j]) + 1, int(there[j + 1]) - 1] for j in jump]
                 w = pl["people"][name]
                 if "coat" not in w and "dress" not in w:
                     m = film.masks[np.array(ts)]

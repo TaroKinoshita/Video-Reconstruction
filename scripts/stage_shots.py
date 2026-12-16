@@ -3,7 +3,8 @@
   python scripts/stage_shots.py DIR TAG BODY_DIR_PREFIX OUT.npz
 
 Reads DIR/shots_TAG.json, TAG_shotNN.mp4, TAG_shotNN.masks.npz, rc_TAGNN/4rc.npz; BODY_DIR_PREFIX + "00" ... (may be missing).
-  up     the floor: the best plane below the camera whose normal is within 30 degrees of the camera's own up
+  up     the floor: the best plane below the camera whose normal is within 30 degrees of the camera's own up; then
+         one up from that floor, the camera's up, upright walls and people standing straight (analysis/gravity.py)
          (no such plane with 10 % of the points: the first camera's up, floor under the first body's ankles, or 1.5 m
          below the camera without a body; info says "floor": null)
   scale  metres per 4RC unit: body depth / 4RC depth on that person's mask, median over frames
@@ -21,6 +22,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from multishot_prep import CAM_CV_TO_BL, interp_c2w, sampled  # noqa: E402
+from vrecon.analysis import gravity  # noqa: E402
 from vrecon.analysis.from_4d import labels_at_model_pixels, load_4rc  # noqa: E402
 from vrecon.control.core import read_video_rgb  # noqa: E402
 from vrecon.video import frame_rate, probe  # noqa: E402
@@ -89,7 +91,7 @@ def main() -> int:
         if masks.shape[1:] != (H, W):
             masks = masks[:, np.arange(H) * masks.shape[1] // H][:, :, np.arange(W) * masks.shape[2] // W]
         lab = labels_at_model_pixels(m, masks)
-        ratio, body_up, ankles, stand = [], [], [], []
+        ratio, body_up, ankles, stand, straight = [], [], [], [], []
         for f in sorted(Path(f"{bodies}{k:02d}").glob("f*.json")):
             t, who = int(f.name[1:5]), f.stem[6:]
             i = int(np.argmin(np.abs(np.array(fr) - t)))
@@ -100,10 +102,13 @@ def main() -> int:
             zc = np.median((m.pts[i][sel] @ w2c[:3, :3].T + w2c[:3, 3])[:, 2])
             zb = np.median(np.array(json.loads(f.read_text("utf-8"))["metadata"]["people"][0]["keypoints_3d"])[:, 2])
             ratio.append(zb / max(zc, 1e-6))
-            K3 = np.array(json.loads(f.read_text("utf-8"))["metadata"]["people"][0]["keypoints_3d"])
+            person = json.loads(f.read_text("utf-8"))["metadata"]["people"][0]
+            K3 = np.array(person["keypoints_3d"])
             v = K3[[5, 6]].mean(0) - K3[[13, 14]].mean(0)  # ankles -> shoulders, camera axes (OpenCV)
             if np.linalg.norm(v) > 1e-6:
                 body_up.append(m.c2w[i, :3, :3] @ (v / np.linalg.norm(v)))
+                if gravity.standing(K3, person.get("keypoints_2d"), (W, H)):  # straight, feet in the picture: a clue to up
+                    straight.append(body_up[-1])
                 ankles.append((m.c2w[i, :3, :3] @ K3[[13, 14]].mean(0), m.c2w[i, :3, 3]))  # metres; camera place in model units
                 stand.append((who, m.c2w[i, :3, :3] @ K3[[13, 14]].mean(0), m.c2w[i, :3, 3], m.c2w[i, :3, :3] @ (K3[6] - K3[5])))
         scale = float(np.median(ratio)) if ratio else 1.0
@@ -150,6 +155,18 @@ def main() -> int:
                 drop = 0.08 + float(max(K[13, 1], K[14, 1]))  # OpenCV camera axes: y down
                 drop = drop if drop > 0.25 else 1.5  # the person stands higher than the camera
             nrm, lev = up, float(eye @ up) - drop
+        # one up from all the clues, each by how far it can be trusted (analysis/gravity.py, after MAVE): the camera's
+        # up, the floor found, upright walls, people standing straight. A floor found stays the floor (z = 0 is the
+        # floor the set and the people stand on; a street may slope): the joint up is kept as a note ("slope_deg").
+        # Without a floor, the joint up replaces the people's or the camera's alone, at the same floor point.
+        foot = eye - (eye @ nrm - lev) * nrm
+        tol = 0.01 * np.median(np.linalg.norm(P - eye, axis=1))
+        Q = P[np.abs(P @ nrm - lev) < tol] if found else np.zeros((0, 3))
+        u, grav = gravity.fuse(-c2w[0, :3, 1], nrm if found else None, bool(found and gravity.floor_agrees(Q, nrm)),
+                               gravity.walls(P, nrm), straight if len(straight) >= 3 else (body_up if how == "people" else []))
+        grav["slope_deg"] = round(float(np.degrees(np.arccos(np.clip(u @ nrm, -1, 1)))), 2)
+        if not found and grav["slope_deg"] < 15:  # never turn far from the people's or the camera's up
+            nrm, lev, how = u, float(foot @ u), how + "+clues"
         y = c2w[0, :3, 2] - (c2w[0, :3, 2] @ nrm) * nrm  # first camera looks along +y
         y /= np.linalg.norm(y)
         R = np.stack([np.cross(y, nrm), y, nrm])
@@ -173,7 +190,7 @@ def main() -> int:
         data[f"s{k}_people"] = np.array(ppl).reshape(-1, 4)
         info = {"shot": k, "frames": n, "lens_35mm": 36 * float(np.median(m.K[:, 0, 0])) / W, "scale": scale,
                 "scale_spread": float(np.std(ratio) / scale) if ratio else None, "floor": round(share, 3) if found else None, "up_from": how,
-                "cam_height": round(float(cam[0, 2, 3]), 2), "wall_yaw": wall_yaw(P[first]),
+                "cam_height": round(float(cam[0, 2, 3]), 2), "gravity": grav, "standing_samples": len(straight), "wall_yaw": wall_yaw(P[first]),
                 "travel_m": round(float(np.linalg.norm(np.diff(cam[:, :3, 3], axis=0), axis=1).sum()), 2)}
         infos.append(info)
         print(json.dumps(info), flush=True)

@@ -183,3 +183,52 @@ def picture(walls: list[dict], px: int = 24) -> np.ndarray:
         pad = np.full((im.shape[0], width - im.shape[1], 3), 25, np.uint8) if im.shape[1] < width else np.zeros((im.shape[0], 0, 3), np.uint8)
         rows += [np.concatenate([im, pad], 1), np.full((10, width, 3), 25, np.uint8)]
     return np.concatenate(rows) if rows else np.zeros((10, 10, 3), np.uint8)
+
+
+GROUND = ("floor", "rug", "stairs", "step", "stairway", "road", "sidewalk", "grass", "earth", "field", "sand", "path",
+          "runway", "dirt track", "stage", "carpet", "land")
+LEVEL_BIN, LEVEL_SHARE, LEVEL_MIN, MAIN_FLOOR, LEVEL_AREA = 0.05, 0.03, 300, 0.2, 0.5
+
+
+def _peaks(z, need):
+    """Heights (5 cm bins, joined with a neighbour bin) where at least `need` points lie, strongest first, 0.25 m apart."""
+    if len(z) < need:
+        return []
+    lo = np.floor(z.min() / LEVEL_BIN) * LEVEL_BIN
+    h = np.bincount(((z - lo) / LEVEL_BIN).astype(int))
+    h3 = np.convolve(h, [1, 1, 1], "same")
+    out = []
+    for i in np.argsort(-h3):
+        if h3[i] < need:
+            break
+        at = lo + (i + 0.5) * LEVEL_BIN
+        if all(abs(at - a) >= 0.25 for a, _ in out):
+            out.append((float(at), int(h3[i])))
+    return out
+
+
+def _box(P):
+    a, b = np.percentile(P[:, :2], [5, 95], axis=0)
+    return [round(float(x), 2) for x in (a[0], a[1], b[0], b[1])]
+
+
+def levels(ground: np.ndarray, ceiling: np.ndarray) -> dict:
+    """Measured floor levels other than the main floor (z = 0: a stage, steps, a raised floor, a pit) and ceilings, from
+    points named as ground or ceiling (place axes). Each: {"z", "points", "box" [x0, y0, x1, y1] (5-95 % of its
+    points)}. The main floor is the strongest level within 0.3 m of z = 0 (a sloping street measures a little off);
+    levels within MAIN_FLOOR of it are the same floor. A level holds at least max(LEVEL_MIN, LEVEL_SHARE of the ground points)."""
+    out = {"levels": [], "ceilings": []}
+    for key, P, skip in (("levels", ground, MAIN_FLOOR), ("ceilings", ceiling, -1.0)):
+        P = P[np.isfinite(P).all(1)]
+        if len(P) < LEVEL_MIN:
+            continue
+        pk = _peaks(P[:, 2], max(LEVEL_MIN, LEVEL_SHARE * len(P)))
+        main = max([p for p in pk if abs(p[0]) < 0.3], key=lambda p: p[1], default=(0.0, 0))[0]  # the floor measured as z = 0
+        for z, n in pk:
+            if (key == "levels" and abs(z - main) < max(skip, 0.2)) or (key == "ceilings" and z < 1.8):
+                continue
+            on = P[np.abs(P[:, 2] - z) < 1.5 * LEVEL_BIN]
+            box = _box(on)
+            if (box[2] - box[0]) * (box[3] - box[1]) >= LEVEL_AREA:  # a smaller patch is a beam, a top, a step's nose
+                out[key].append({"z": round(z, 2), "points": n, "box": box})
+    return out

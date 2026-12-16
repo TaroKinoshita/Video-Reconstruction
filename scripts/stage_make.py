@@ -62,6 +62,12 @@ def main() -> int:
         (o / "place.json").write_text((d / "place0.json").read_text("utf-8"), encoding="utf-8")
     prep = [PY, "scripts/stage_prep.py", d / "shots.npz", o / "place.json", d / "body_", d / f"{g}_shot", o / "stage.npz"]
     step("people and cameras", o / "stage.npz", prep)
+    for c, cut in json.loads(str(np.load(o / "stage.npz")["info"]))["cuts"].items():  # people moved far to stand on the floor
+        for pid, r in cut.get("steady", {}).items():
+            if r.get("floor_pull_note") == "check the support":
+                print(f"CHECK feet | {pid} | moved {100 * (r['floor_pull'] - 1):+.0f} % along the camera ray to stand on the floor, "
+                      f"{r.get('height_m')} m tall: "
+                      "if they stand on something (stairs, a stage) or jump, set \"airborne\" in place.json and build the support")
     step("vehicles", o / "vehicles.json", [PY, "scripts/stage_vehicles.py", g])  # parked or driving; driving ones are animated
     step("floor plan", o / "plan.json", [PY, "scripts/stage_plan.py", g])
     recipe = a.set or ROOT / f"evaluation/recipes/{g}/set.py"
@@ -83,7 +89,7 @@ def main() -> int:
     encode_mp4(np.stack(out), str(o / "compare.mp4"), fps=float(np.load(d / "shots.npz")["fps"]))
     r = subprocess.run([BLENDER, "-b", str(o / "scene.blend"), "-P", str(ROOT / "src/vrecon/scene/stage_check.py"), "--", str(o / "plan.json")],
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
-    print("\n".join(x for x in r.stdout.splitlines() if x.startswith(("CHECK", "LOD"))) or "check failed\n" + (r.stdout + r.stderr)[-1500:])
+    print("\n".join(x for x in r.stdout.splitlines() if x.startswith(("CHECK", "LOD", "COVERAGE"))) or "check failed\n" + (r.stdout + r.stderr)[-1500:])
     r = subprocess.run([BLENDER, "-b", str(o / "scene.blend"), "-P", str(ROOT / "src/vrecon/scene/front_check.py"), "--", str(o / "stage.npz"),
                         str(o / "front.json"), str(d / f"{g}_shot")], capture_output=True, text=True, encoding="utf-8", errors="replace")
     print("\n".join(x for x in r.stdout.splitlines() if x.startswith(("CHECK", "FRONT"))) or "front check failed\n" + (r.stdout + r.stderr)[-1500:])

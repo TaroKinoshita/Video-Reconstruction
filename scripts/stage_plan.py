@@ -207,6 +207,7 @@ def main() -> int:
     person_ = np.isin(L, [k for k, v in names.items() if v.split(",")[0].strip() == "person"])
     seen_pts = [Y[n][::2, ::2][~cut[n][::2, ::2] & ~person_[n][::2, ::2] & np.isfinite(Y[n][::2, ::2]).all(-1)] for n in range(len(Y))]
     walls = [walls_mod.openings(w, np.c_[eye, C[:, 2, 3]], seen_pts) for w in walls_mod.measured(Y[which("wall", "building")])]
+    lv = walls_mod.levels(Y[which(*walls_mod.GROUND)], Y[which("ceiling")])  # raised floors, steps, ceilings
     out.mkdir(parents=True, exist_ok=True)
     cv2.imencode(".png", walls_mod.picture(walls))[1].tofile(str(out / "plan_walls.png"))
     grey = np.concatenate([x[:, : hw[0], : hw[1]] for x in GREY])
@@ -223,7 +224,9 @@ def main() -> int:
         t.pop("frames")
     (out / "plan.json").write_text(json.dumps({"origin": o.tolist(), "yaw_deg": yaw, "camera": np.c_[eye, C[:, 2, 3]][[0, -1]].round(2).tolist(),
                                                "things": plan, "sides": sides((wall_all - o) @ R, eye),
-                                               "walls": [{k: v for k, v in w.items() if not k.startswith("_")} | {"id": f"wall{i}"} for i, w in enumerate(walls)]}, indent=1), encoding="utf-8")
+                                               "walls": [{k: v for k, v in w.items() if not k.startswith("_")} | {"id": f"wall{i}"} for i, w in enumerate(walls)],
+                                               "levels": [x | {"id": f"level{i}"} for i, x in enumerate(lv["levels"])],
+                                               "ceilings": [x | {"id": f"ceiling{i}"} for i, x in enumerate(lv["ceilings"])]}, indent=1), encoding="utf-8")
     keep = (Y[..., 2] > -0.5) & (Y[..., 2] < 2.6) & ~cut
     lo, hi = np.percentile(Y[keep][:, :2], [1, 99], axis=0)
     lo, hi = np.floor(np.minimum(lo, eye.min(0)) - 0.5).astype(int), np.ceil(np.maximum(hi, eye.max(0)) + 0.5).astype(int)

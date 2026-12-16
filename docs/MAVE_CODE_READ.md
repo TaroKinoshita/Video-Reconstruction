@@ -94,6 +94,13 @@ Reading:
 
 ## 4. What to take into our pipeline (generic mechanisms)
 
+**Status 2026-12-17: all eight items are in the stage pipeline.** Added on 12-17: the coverage list (item 4: things,
+walls, raised levels and ceilings are built or named in the set's `LEFT_OUT`), floor contact as a check (item 6: a
+large floor pull or a height outside 0.8-2.2 m prints `CHECK feet`; "airborne" keeps the measured depth), the
+reference numbers (item 8: gravity from camera 10, floor 3/5, walls 3, standing bodies 4 degrees in
+`analysis/gravity.py`; people hidden over mask gaps over 6 frames). One difference from MAVE: a floor found stays the
+floor (z = 0), and the joint up is only recorded (`slope_deg`), since our sets stand on that floor.
+
 **Status 2026-12-16: items 1, 2, 3, 5 and 7 are in the stage pipeline** (procedure in `docs/AUTO_SCENE.md`,
 "MAVE のコードから取り入れた仕組み"; tests `tests/test_mave_mechanisms.py`). Item 4 is covered for walls only (a measured
 wall not built is a `CHECK missing | wallN`). Items 6 and 8 are not done.
