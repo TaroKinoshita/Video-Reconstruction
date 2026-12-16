@@ -58,12 +58,19 @@ def main() -> int:
         step(f"names of things {k}", d / f"{g}_shot{k:02d}.parts.npz",
              [LOCAL / "envs/sem/Scripts/python.exe", "gpu/observe/run_mask2former.py", d / f"{g}_shot{k:02d}.mp4", d / f"{g}_shot{k:02d}.parts.npz",
               "--every", "--frames", *sampled(t)])
+    shots_info = json.loads(str(np.load(d / "shots.npz", allow_pickle=True)["info"]))["shots"]
+    if not (o / "stage.npz").exists() and not all(x.get("gravity", {}).get("named") for x in shots_info):
+        # up once more, now with the names of things (ground, ceiling, walls: analysis/gravity.py); a clip measured
+        # before is never redone
+        step("up from named ground, ceiling and walls", None, [PY, "scripts/stage_shots.py", d, g, d / "body_", d / "shots.npz"])
     if not (o / "place.json").exists():
         (o / "place.json").write_text((d / "place0.json").read_text("utf-8"), encoding="utf-8")
     prep = [PY, "scripts/stage_prep.py", d / "shots.npz", o / "place.json", d / "body_", d / f"{g}_shot", o / "stage.npz"]
     step("people and cameras", o / "stage.npz", prep)
     for c, cut in json.loads(str(np.load(o / "stage.npz")["info"]))["cuts"].items():  # people moved far to stand on the floor
         for pid, r in cut.get("steady", {}).items():
+            if r.get("height_note") and r.get("floor_pull_note") != "check the support":
+                print(f"CHECK height | {pid} | {r.get('height_m')} m tall: {r['height_note']}")
             if r.get("floor_pull_note") == "check the support":
                 print(f"CHECK feet | {pid} | moved {100 * (r['floor_pull'] - 1):+.0f} % along the camera ray to stand on the floor, "
                       f"{r.get('height_m')} m tall: "
@@ -93,6 +100,10 @@ def main() -> int:
     r = subprocess.run([BLENDER, "-b", str(o / "scene.blend"), "-P", str(ROOT / "src/vrecon/scene/front_check.py"), "--", str(o / "stage.npz"),
                         str(o / "front.json"), str(d / f"{g}_shot")], capture_output=True, text=True, encoding="utf-8", errors="replace")
     print("\n".join(x for x in r.stdout.splitlines() if x.startswith(("CHECK", "FRONT"))) or "front check failed\n" + (r.stdout + r.stderr)[-1500:])
+    r = subprocess.run([BLENDER, "-b", "--factory-startup", str(o / "scene.blend"), "-P", str(ROOT / "src/vrecon/scene/people_check.py"), "--",
+                        str(o / "people")], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    print("\n".join(x for x in r.stdout.splitlines() if x.startswith("CHECK")) or "people: no fault"
+          if r.returncode == 0 else "people check failed\n" + (r.stdout + r.stderr)[-1500:])  # feet, bodies through things
     if (o / "front.json").exists():  # film | scene with the cells where a set object hides what the film shows
         subprocess.run([PY, "scripts/stage_front.py", o / "front.json", d / f"{g}_shot", o / "movie", o / "front"], cwd=ROOT)
     (o / "lod").mkdir(exist_ok=True)  # pictures coloured by LOD: did the care go where the film looks?

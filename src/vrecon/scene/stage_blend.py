@@ -381,11 +381,14 @@ def animated(name, V, F, ts, a, n, col, rgb=None, colour=None, rough=0.7, seen=N
     s, e = seen[:2] if seen else (0, n)
     gone = seen[2] if seen and len(seen) > 2 else []
     s, e = s if s > 5 else 0, e + 1 if e < n - 6 else n  # the film does not show this person before and after
-    keys = [(0, True), (a + s, False)] + [k for g0, g1 in gone for k in ((a + g0, True), (a + g1 + 1, False))] + [(a + e, True)]
+    keys = [(0, True), (a + s, False)] + [(a + e, True)]
+    gaps = [k for g0, g1 in gone for k in ((a + g0, True), (a + g1 + 1, False))]
     for attr in ("hide_render", "hide_viewport"):
-        for fr, v in keys:
+        for fr, v in sorted(keys + (gaps if attr == "hide_render" else [])):
             setattr(ob, attr, v)
             ob.keyframe_insert(attr, frame=fr)
+    if gone:  # hidden in the film's view only while the film loses them (MAVE's people_as_video): they are still there,
+        ob["film_gaps"] = [[a + g0, a + g1] for g0, g1 in gone]  # so a moved camera shows them (stage_control.py)
     return ob
 
 
@@ -555,6 +558,51 @@ mod.build(h)
 sc["left_out"] = json.dumps(getattr(mod, "LEFT_OUT", {}))  # what the set leaves out on purpose, and why (stage_check)
 
 
+def set_boxes():
+    """Every mesh of the set as a box in the set's own axes (the plan's): {"name", "min", "max"}."""
+    bpy.context.view_layer.update()
+    inv = np.array(bpy.data.objects["SetRoot"].matrix_world.inverted())
+    out = []
+    for o in bpy.data.collections["Set"].all_objects:
+        if o.type != "MESH" or o.hide_render:
+            continue
+        q = np.array([list(o.matrix_world @ Vector(c)) for c in o.bound_box]) @ inv[:3, :3].T + inv[:3, 3]
+        out.append({"name": o.name, "min": q.min(0).tolist(), "max": q.max(0).tolist()})
+    return out
+
+
+def complete_set():
+    """What the code adds after the set script (MAVE's complete.auto, analysis/complete.py): measured wall stretches with
+    nothing standing on them, corners left open, measured ceilings with nothing there; each tested against the film
+    (a wall the film sees through keeps only the 1 m pieces it does not). Skipped for whatever the set's LEFT_OUT
+    names ("wall x=3.20", "ceiling z=2.70", or a plan wall id). Plain plaster, in the set's folder "Completed"."""
+    pf, vf = Path(argv[0]).with_name("plan.json"), Path(argv[0]).with_name("views.npz")
+    if not pf.exists() or not vf.exists() or "--no-complete" in argv:
+        return
+    spec_ = importlib.util.spec_from_file_location("complete", Path(__file__).parents[1] / "analysis" / "complete.py")
+    cm = importlib.util.module_from_spec(spec_)
+    spec_.loader.exec_module(cm)
+    plan_ = json.loads(pf.read_text("utf-8"))
+    left = json.loads(sc["left_out"])
+    walls_ = [w for w in plan_.get("walls", []) if w.get("id") not in left and cm.key("wall", w) not in left]
+    ceil_ = [c for c in plan_.get("ceilings", []) if cm.key("ceiling", c) not in left]
+    V = np.load(vf)
+    views = [(V["eye"][n].astype(float), V[f"p{n}"].astype(float)) for n in range(len(V["eye"]))]
+    kept, dropped = cm.checked(cm.proposals(walls_, ceil_, set_boxes(), V["eye"]), views)
+    if not kept and not dropped:
+        return
+    h.section("Completed")
+    plaster = h.mat("completed_plaster", (0.55, 0.52, 0.48), rough=0.85)
+    for i, k in enumerate(kept):
+        h.box(f"auto_{k['kind']}_{i:02d}", (*k["min"], *k["max"]), plaster)
+        print(f"COMPLETED {k['for']} | auto_{k['kind']}_{i:02d} | {k['why']}")
+    for k in dropped:
+        print(f"COMPLETED dropped {k['for']} | {k['why']} | the film sees through it ({k['front_share']:.0%})")
+
+
+complete_set()
+
+
 def box_mesh(name, lo, hi):
     me = bpy.data.meshes.new(name)
     x0, y0, z0 = lo
@@ -574,13 +622,14 @@ def wheel_mesh(name, r, w, k=16):
 
 
 def vehicles():
-    """Driving vehicles of scripts/stage_vehicles.py (vehicles.json beside stage.npz) as cars that follow their way:
-    body, cabin, four wheels, in the film's colour, heading along +x; shown only on the frames of its cut that show it.
-    Parked ones are things of the floor plan and built by the set script."""
+    """Vehicles of scripts/stage_vehicles.py (vehicles.json beside stage.npz) as cars (as MAVE builds them): body, cabin,
+    four wheels, in the film's colour, heading along +x. A driving one follows its way and is shown only on the frames
+    of its cut that show it; a parked one stands where it was measured, as part of the place (the set script does not
+    build it again)."""
     f = Path(argv[0]).with_name("vehicles.json")
     if not f.exists():
         return
-    vs = [v for v in json.loads(f.read_text("utf-8"))["vehicles"] if v["moving"] and v["cut"] in slots]
+    vs = [v for v in json.loads(f.read_text("utf-8"))["vehicles"] if v["cut"] in slots]
     if not vs:
         return
     col = collection("Vehicles")
@@ -605,6 +654,11 @@ def vehicles():
             col.objects.link(ob)
             ob.parent = root
         a, n = slots[v["cut"]]
+        if not v["moving"]:
+            _, x, y, z, yaw = v["path"][0]
+            root.location, root.rotation_euler = (x, y, z), (0, 0, yaw)
+            print("vehicle", v["id"], "parked, size", v["size"])
+            continue
         for fr, x, y, z, yaw in v["path"]:
             root.location, root.rotation_euler = (x, y, z), (0, 0, yaw)
             root.keyframe_insert("location", frame=a + fr)

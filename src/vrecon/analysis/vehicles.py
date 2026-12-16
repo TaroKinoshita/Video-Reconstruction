@@ -1,113 +1,150 @@
-"""Vehicles of a cut: parked or moving, their size and their way, from tracked masks and the film's depth (after MAVE's
-code/pipeline/observe/perception/fuse/tools/vehicles.py). Pure numpy.
+"""Vehicles of a cut: parked or moving, their size and their way, from tracked masks and the film's depth. Follows
+MAVE's code/pipeline/observe/perception/fuse/tools/vehicles.py rule for rule (numbers there); pure numpy.
 
-A track's 3D at a sampled frame is the film's points inside its mask (world, metres). From the frames where it is seen:
-  centre      median of the points' middle half by distance (the near face and stray far points left out);
-  moving      the centre of the last third stands apart from the first third by more than max(MIN_NET m, NOISE_X
-              times the centre's own jitter about its smoothed path), and no single step makes more than JUMP_SHARE of
-              that move (a jump is a tracking or depth slip, not driving); at least MIN_KEYS frames;
-  size        width, length, height from the points: length along the heading (the points' long axis on the ground
-              for a parked car), 5-95 % spreads, clamped to a car's range (CAR_W, CAR_L, CAR_H), the length at least
-              LONGER times the width, and never below the usual car's width and length (most cars are seen in part);
-  path        moving: centre per frame on the ground (z = 0 under the body), smoothed, heading from the smoothed path
-              where it moves at least MIN_SPEED m/s, else the last heading held; parked: one place and heading.
+  split    a track is cut where its mask jumps between consecutive seen frames: centre by more than SPLIT_MOVE of the
+           picture's width, or area by more than SPLIT_AREA times (the tracker handed the id to another vehicle);
+  seen     per sampled frame, the film's points inside the mask, the far tail (beyond the FAR_TAIL percentile of
+           distance from the camera: depth bleeding past the outline) left out;
+  moving   the median centre of the last third of the frames stands apart from the first third's by more than
+           max(MIN_NET m, NOISE_X times the centre's jitter about its 5-sample running median); no step of the
+           3-sample running median carries more than JUMP_SHARE of that move (one jump is a tracking slip); at least
+           MIN_KEYS frames;
+  body     width (median per-frame 5-95 % spread across the heading), length (along it), height (95th percentile above the
+           ground), clamped to WIDTH, LENGTH, HEIGHT; a parked car's heading is its footprint's long axis;
+  centre   the footprint's centre: the seen surface's middle, pushed half a width away from the camera;
+  path     moving: centres median-filtered (5) and smoothed (1 sample), heading from the smoothed motion where it is at
+           least MIN_SPEED m/s and held where slower, never turning more than 90 degrees between samples (a car's length
+           has two ends), smoothed (1.5 samples).
 """
 from __future__ import annotations
 
+import math
+
 import numpy as np
 
-MIN_NET, NOISE_X, JUMP_SHARE, MIN_KEYS, MIN_SPEED = 1.0, 3.0, 0.5, 4, 1.0
+MIN_NET, NOISE_X, JUMP_SHARE, MIN_KEYS, MIN_SPEED = 3.0, 3.0, 0.5, 4, 1.0
 CAR = (1.85, 4.5, 1.5)  # width, length, height (m) of a usual car
-CAR_W, CAR_L, CAR_H, LONGER = (1.4, 2.6), (3.0, 12.0), (1.1, 3.5), 1.6
-MIN_POINTS = 40
+WIDTH, LENGTH, HEIGHT = (1.6, 2.6), (3.5, 12.0), (1.2, 3.5)
+SPLIT_MOVE, SPLIT_AREA, FAR_TAIL, MIN_POINTS = 0.25, 4.0, 85, 15
 
 
-def centre(P: np.ndarray, eye: np.ndarray) -> np.ndarray | None:
-    """Middle of a vehicle's seen points P [M,3] from a camera at eye."""
+def split(frames: list[int], centres: list, areas: list) -> list[list[int]]:
+    """Indices of the pieces of one track (centres as shares of the picture's width, areas in pixels)."""
+    pieces, cur = [], [0] if frames else []
+    for i in range(1, len(frames)):
+        (x0, y0), (x1, y1) = centres[i - 1], centres[i]
+        r = areas[i] / max(areas[i - 1], 1e-9)
+        if math.hypot(x1 - x0, y1 - y0) > SPLIT_MOVE or not 1 / SPLIT_AREA <= r <= SPLIT_AREA:
+            pieces.append(cur)
+            cur = []
+        cur.append(i)
+    if cur:
+        pieces.append(cur)
+    return pieces
+
+
+def seen_points(P: np.ndarray, eye: np.ndarray) -> np.ndarray | None:
+    """A vehicle's seen points at one frame, the far tail left out; None when too few."""
+    P = P[np.isfinite(P).all(1)]
     if len(P) < MIN_POINTS:
         return None
     d = np.linalg.norm(P - eye, axis=1)
-    lo, hi = np.percentile(d, [25, 75])
-    return np.median(P[(d >= lo) & (d <= hi)], axis=0)
+    return P[d <= np.percentile(d, FAR_TAIL)]
 
 
-def _smooth(X: np.ndarray, t: np.ndarray, sigma: float) -> np.ndarray:
-    out = np.empty_like(X)
-    for i in range(len(X)):
-        w = np.exp(-0.5 * ((t - t[i]) / sigma) ** 2)
-        out[i] = (w[:, None] * X).sum(0) / w.sum()
-    return out
+def _running_median(X: np.ndarray, k: int) -> np.ndarray:
+    h = k // 2
+    Xp = np.concatenate([np.repeat(X[:1], h, 0), X, np.repeat(X[-1:], h, 0)])
+    return np.stack([np.median(Xp[i:i + k], 0) for i in range(len(X))])
 
 
-def moving(t: np.ndarray, X: np.ndarray, fps: float) -> tuple[bool, dict]:
-    """Is the vehicle driving? t frames, X [N,3] centres. And the numbers behind the decision."""
-    n = len(t)
-    if n < MIN_KEYS:
+def _gauss(X: np.ndarray, sigma: float) -> np.ndarray:
+    if sigma <= 0 or len(X) < 2:
+        return X.copy()
+    r = int(math.ceil(4 * sigma))
+    w = np.exp(-0.5 * (np.arange(-r, r + 1) / sigma) ** 2)
+    w /= w.sum()
+    Xp = np.concatenate([np.repeat(X[:1], r, 0), X, np.repeat(X[-1:], r, 0)])
+    return np.stack([np.tensordot(w, Xp[i:i + 2 * r + 1], 1) for i in range(len(X))])
+
+
+def moving(C: np.ndarray) -> tuple[bool, dict]:
+    """Is the vehicle driving? C [N,3] centres of its seen points, in time order. And the numbers behind it."""
+    n = len(C)
+    if n < 2:
         return False, {"keys": n}
     third = max(1, n // 3)
-    net = float(np.linalg.norm(X[-third:, :2].mean(0) - X[:third, :2].mean(0)))
-    S = _smooth(X, t.astype(float), 0.4 * fps)
-    jitter = float(np.median(np.linalg.norm(X[:, :2] - S[:, :2], axis=1)))
-    steps = np.linalg.norm(np.diff(X[:, :2], axis=0), axis=1)
-    jump = float(steps.max() / max(net, 1e-6))
-    ok = net > max(MIN_NET, NOISE_X * jitter) and jump <= JUMP_SHARE
-    return bool(ok), {"net_m": round(net, 2), "jitter_m": round(jitter, 3), "largest_step_share": round(jump, 2), "keys": n}
+    net = float(np.linalg.norm(np.median(C[-third:], 0) - np.median(C[:third], 0)))
+    noise = float(np.median(np.linalg.norm(C - _running_median(C, 5), axis=1)))
+    steps = np.linalg.norm(np.diff(_running_median(C, 3), axis=0), axis=1)
+    jump = float(steps.max() / max(net, 1e-6)) if len(steps) else 0.0
+    ok = net > max(MIN_NET, NOISE_X * noise) and jump < JUMP_SHARE and n >= MIN_KEYS
+    return bool(ok), {"net_m": round(net, 2), "noise_m": round(noise, 3), "jump_share": round(jump, 2), "keys": n}
 
 
-def size(points: list[np.ndarray], heading: float | None) -> list[float]:
-    """Width, length, height (m) from all seen points; heading (rad) of the length, or None to take the long axis."""
-    P = np.concatenate(points) if points else np.zeros((0, 3))
-    if len(P) < MIN_POINTS:
-        return list(CAR)
-    xy = P[:, :2] - np.median(P[:, :2], 0)
-    if heading is None:
-        w_, v = np.linalg.eigh(np.cov(xy.T))
-        heading = float(np.arctan2(v[1, -1], v[0, -1]))
-    a = np.array([np.cos(heading), np.sin(heading)])
-    b = np.array([-a[1], a[0]])
-    length = float(np.subtract(*np.percentile(xy @ a, [95, 5])))
-    width = float(np.subtract(*np.percentile(xy @ b, [95, 5])))
-    height = float(np.percentile(P[:, 2], 95))
-    width = float(np.clip(max(width, CAR[0]), *CAR_W))  # a car seen in part is not smaller than a usual car
-    length = float(np.clip(max(length, LONGER * width, CAR[1]), *CAR_L))
-    height = float(np.clip(height, *CAR_H))
-    return [round(width, 2), round(length, 2), round(height, 2)]
+def _spread(x: np.ndarray) -> float:
+    """5-95 % spread (MAVE takes min to max: our depth leaves a few stray points along the line of sight)."""
+    return float(np.subtract(*np.percentile(x, [95, 5])))
 
 
-def long_axis(points: list[np.ndarray]) -> float:
-    P = np.concatenate(points)[:, :2]
-    _, v = np.linalg.eigh(np.cov((P - P.mean(0)).T))
-    return float(np.arctan2(v[1, -1], v[0, -1]))
+def body(seen: list[np.ndarray], heading: float | None, ground: float = 0.0) -> dict:
+    """Width, length, height and heading (rad, of the length) from the seen points per frame."""
+    allp = np.concatenate(seen)
+    height = float(np.clip(np.percentile(allp[:, 2], 95) - ground, *HEIGHT))
+    if heading is None:  # parked: the footprint's long axis
+        xy = allp[:, :2] - allp[:, :2].mean(0)
+        _, v = np.linalg.eigh(np.cov(xy.T))
+        heading = math.atan2(v[1, 1], v[0, 1])
+    a = np.array([math.cos(heading), math.sin(heading)])
+    s = np.array([-a[1], a[0]])
+    length = float(np.clip(_spread(allp[:, :2] @ a) if len(seen) == 1 else np.median([_spread(p[:, :2] @ a) for p in seen]), *LENGTH))
+    width = float(np.clip(np.median([_spread(p[:, :2] @ s) for p in seen]), *WIDTH))
+    return {"size": [round(width, 2), round(length, 2), round(height, 2)], "heading": heading}
 
 
-def path(t: np.ndarray, X: np.ndarray, fps: float) -> list[list[float]]:
-    """[[frame, x, y, z, yaw], ...] of a moving vehicle, on the ground, heading along its way (held where slow)."""
-    S = _smooth(X, t.astype(float), 0.25 * fps)
-    out, yaw = [], None
-    for i in range(len(t)):
-        j0, j1 = max(0, i - 2), min(len(t) - 1, i + 2)
-        v = (S[j1, :2] - S[j0, :2]) / max((t[j1] - t[j0]) / fps, 1e-6)
-        if np.linalg.norm(v) >= MIN_SPEED:
-            yaw = float(np.arctan2(v[1], v[0]))
-        out.append([int(t[i]), *[round(float(x), 3) for x in S[i, :2]], 0.0, yaw])
-    first = next((p[4] for p in out if p[4] is not None), 0.0)
-    for p in out:  # before it first moves fast enough: the first heading it shows
-        if p[4] is None:
-            p[4] = first
-        p[4] = round(p[4], 4)
-    yaws = np.unwrap([p[4] for p in out])
-    for p, y in zip(out, yaws):
-        p[4] = round(float(y), 4)
-    return out
+def centre(P: np.ndarray, eye: np.ndarray, width: float) -> np.ndarray:
+    """The footprint's centre: the seen surface's middle, pushed half a width away from the camera."""
+    mid = np.median(P, 0)
+    away = mid[:2] - eye[:2]
+    away /= max(np.linalg.norm(away), 1e-6)
+    return mid[:2] + away * width / 2
 
 
-def describe(t: np.ndarray, X: np.ndarray, points: list[np.ndarray], fps: float) -> dict:
-    """Everything the scene needs of one vehicle track (frames t, centres X, seen points per frame)."""
-    go, why = moving(t, X, fps)
-    if go:
-        p = path(t, X, fps)
-        return {"moving": True, "why": why, "size": size(points, float(np.median([q[4] for q in p]))), "path": p}
-    yaw = long_axis(points)
-    c = np.median(X, 0)
-    return {"moving": False, "why": why, "size": size(points, yaw),
-            "path": [[int(t[0]), round(float(c[0]), 3), round(float(c[1]), 3), 0.0, round(yaw, 4)]]}
+def steady(t: np.ndarray, xy: np.ndarray) -> tuple[np.ndarray, np.ndarray, float]:
+    """Smoothed footprint centres, heading per sample and overall (t in seconds)."""
+    if len(xy) < 3:
+        step = xy[-1] - xy[0]
+        h = math.atan2(step[1], step[0])
+        return xy, np.full(len(xy), h), h
+    S = _gauss(_running_median(xy, 5), 1.0)
+    v = np.gradient(S, t, axis=0)
+    fast = np.linalg.norm(v, axis=1) >= MIN_SPEED
+    overall = np.median(v[fast], 0) if fast.any() else S[-1] - S[0]
+    h0 = math.atan2(overall[1], overall[0])
+    hs, prev = [], h0
+    for i in range(len(S)):
+        cur = math.atan2(v[i, 1], v[i, 0]) if fast[i] else prev
+        turn = (cur - prev + math.pi) % (2 * math.pi) - math.pi
+        if abs(turn) > math.pi / 2:
+            turn -= math.copysign(math.pi, turn)
+        prev += turn
+        hs.append(prev)
+    return S, _gauss(np.array(hs)[:, None], 1.5)[:, 0], h0
+
+
+def describe(t: np.ndarray, seen: list[np.ndarray], eyes: np.ndarray, fps: float) -> dict:
+    """Everything the scene needs of one vehicle track: frames t, seen points and camera place per frame."""
+    C = np.array([np.median(p, 0) for p in seen])
+    go, why = moving(C)
+    if go and len(seen) >= 2:
+        first = body(seen, None)
+        xy = np.array([centre(p, e, first["size"][0]) for p, e in zip(seen, eyes)])
+        S, hs, h = steady(np.asarray(t, float) / fps, xy)
+        shape = body(seen, h)
+        path = [[int(f), round(float(x), 3), round(float(y), 3), 0.0, round(float(a), 4)] for f, (x, y), a in zip(t, S, hs)]
+        return {"moving": True, "why": why, "size": shape["size"], "path": path}
+    shape = body(seen, None)
+    i = int(np.argmax([len(p) for p in seen]))
+    x, y = centre(seen[i], eyes[i], shape["size"][0])
+    return {"moving": False, "why": why, "size": shape["size"],
+            "path": [[int(t[i]), round(float(x), 3), round(float(y), 3), 0.0, round(shape["heading"], 4)]]}

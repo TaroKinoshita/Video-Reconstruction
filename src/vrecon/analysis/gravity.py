@@ -1,23 +1,35 @@
-"""Which way is up, from several clues weighed by how far each can be trusted (after MAVE's gravity estimate).
+"""Which way is up, from everything the film shows upright or level: MAVE's solve_gravity and its cues
+(code/pipeline/observe/perception/core/whitemodel.py: body_up, ground_up, wall_normals, solve_gravity), rule for rule.
 
-Clues and their spread (degrees, MAVE's values):
-  camera   the camera's own up (films are mostly shot level)                   CAMERA = 10
-  floor    the floor plane's normal; FLOOR_TWO = 3 when the plane fitted to its two halves agrees, else FLOOR = 5
-  walls    walls stand upright: up is at right angles to each wall's normal     WALL = 3 (each wall)
-  bodies   people standing straight (hips and knees over STRAIGHT degrees, ankles inside the picture): the median
-           of their ankle -> shoulder directions                                BODY = 4
-The estimate is the unit vector that best fits all clues together (each weighted 1 / spread^2). A clue further than
-OUTLIER times its spread from the joint estimate is left out and the estimate made again: one wrong plane (a
-plain floor measured warped, a slanted roof taken for a wall) does not pull the rest along.
+Cues, each optional but the cameras':
+  camera   the cameras' mean up                                                   sigma CAMERA = 10 deg
+  bodies   ankles -> neck of people standing straight (hips and knees over STRAIGHT deg) with both ankles in the
+           picture (below 98 % of its height); at least MIN_BODIES samples; their mean, refined within 25 then 12 deg;
+           its roll (the part along the cameras' right) taken out; kept only within BODY_GATE deg of the cameras' up
+                                                                                   sigma BODY = 4 deg
+  ground   up to 3 planes of ground points (floor, road, grass, ...) within GROUND_GATE deg of the first guess, each
+           holding at least max(500, 15 %) of them; their normals weighted by points; sigma GROUND_TWO = 3 deg when
+           several planes agree within AGREE deg, else GROUND = 5
+  ceiling  the same on ceiling points
+  walls    up to 4 planes of points labelled upright (wall, building, house, column, ...), each within WALL_GATE deg of
+           upright under the first guess and holding at least a quarter of the biggest one's points: up is at right
+           angles to each normal                                                  sigma WALL = 3 deg each
+The first guess is the bodies' up, else the cameras'. All cues but the cameras are robust (Cauchy, c = 2 sigma units):
+a ramp labelled ground, a slanted facade, a bent person drop out. Where people stand is never used (stairs, a horse,
+a jump). Planes: RANSAC, PLANE_TOL m, 200 tries.
 """
 from __future__ import annotations
 
+import math
+
 import numpy as np
 
-CAMERA, FLOOR, FLOOR_TWO, WALL, BODY = 10.0, 5.0, 3.0, 3.0, 4.0
-STRAIGHT, OUTLIER = 155.0, 3.0
-WALL_TILT = 20.0  # a plane counts as a wall when its normal is within this of level (by the camera's up)
-WALL_SHARE, WALL_MAX = 0.03, 4  # a wall holds at least this share of the wall points; at most this many walls
+CAMERA, BODY, GROUND, GROUND_TWO, WALL = 10.0, 4.0, 5.0, 3.0, 3.0
+STRAIGHT, MIN_BODIES, BODY_GATE = 155.0, 6, 40.0
+GROUND_GATE, WALL_GATE, AGREE, PLANE_TOL, TRIES, CAUCHY = 25.0, 20.0, 6.0, 0.05, 200, 2.0
+GROUND_LABELS = {"floor", "road", "sidewalk", "grass", "earth", "field", "sand", "path", "rug", "runway", "dirt track", "land"}
+CEILING_LABELS = {"ceiling"}
+UPRIGHT_LABELS = {"wall", "building", "house", "skyscraper", "column", "pillar"}
 
 
 def _unit(v):
@@ -36,8 +48,8 @@ def _joint(a, b, c) -> float:
 
 
 def standing(K3, K2=None, size=None) -> bool:
-    """MHR70 keypoints: hips (shoulder-hip-knee) and knees (hip-knee-ankle) straight on both sides; with 2D keypoints
-    and the picture size [W, H], both ankles inside the picture."""
+    """MHR70 keypoints: hips (shoulder-hip-knee) and knees (hip-knee-ankle) straight on both sides; with 2D keypoints and
+    the picture size [W, H], both ankles inside the picture (above 98 % of its height)."""
     K3 = np.asarray(K3, float)
     for s, h, k, a in ((5, 9, 11, 13), (6, 10, 12, 14)):
         if _joint(K3[s], K3[h], K3[k]) < STRAIGHT or _joint(K3[h], K3[k], K3[a]) < STRAIGHT:
@@ -46,109 +58,154 @@ def standing(K3, K2=None, size=None) -> bool:
         K2 = np.asarray(K2, float)
         W, H = size
         for a in (13, 14):
-            if not (0 <= K2[a, 0] < W and 0 <= K2[a, 1] < H):
+            if not (0 < K2[a, 0] < W and 0 < K2[a, 1] < 0.98 * H):
                 return False
     return True
 
 
-def walls(P: np.ndarray, up: np.ndarray, seed: int = 0, tries: int = 600) -> list[np.ndarray]:
-    """Normals of the upright planes among wall points P (RANSAC, one plane at a time, its points taken away)."""
+def bodies_up(vectors, camera_up, camera_right) -> np.ndarray | None:
+    """The standing people's up (ankles -> neck unit vectors), or None (too few, or too far from the cameras' up)."""
+    if len(vectors) < MIN_BODIES:
+        return None
+    V = np.array([_unit(v) for v in vectors])
+    g = _unit(V.mean(0))
+    for cone in (25, 12):
+        near = V[V @ g > math.cos(math.radians(cone))]
+        if len(near) < 4:
+            break
+        g = _unit(near.mean(0))
+    r = _unit(camera_right)
+    g = _unit(g - (g @ r) * r)  # people's sideways lean is no evidence of the place's roll
+    return g if g @ _unit(camera_up) > math.cos(math.radians(BODY_GATE)) else None
+
+
+def _plane(P, rng, gate_up=None):
+    best, count = None, 0
+    for _ in range(TRIES):
+        a, b, c = P[rng.choice(len(P), 3, replace=False)]
+        n = np.cross(b - a, c - a)
+        if np.linalg.norm(n) < 1e-9:
+            continue
+        n = _unit(n)
+        if gate_up is not None:
+            if n @ gate_up < 0:
+                n = -n
+            if n @ gate_up < math.cos(math.radians(GROUND_GATE)):
+                continue
+        k = int((np.abs((P - a) @ n) < PLANE_TOL).sum())
+        if k > count:
+            best, count = (n, a), k
+    return best, count
+
+
+def level_up(P: np.ndarray, guess, seed: int = 0) -> tuple[np.ndarray | None, float]:
+    """Normal of the level planes among P (ground or ceiling points) and its sigma (deg), or (None, 0)."""
     rng = np.random.default_rng(seed)
-    P = P[rng.permutation(len(P))[:30000]]
-    if len(P) < 300:
+    P = P[np.isfinite(P).all(1)]
+    if len(P) < 3000:
+        return None, 0.0
+    S = P[rng.choice(len(P), min(20000, len(P)), replace=False)]
+    g = _unit(guess)
+    normals, weights, left = [], [], S
+    for _ in range(3):
+        if len(left) < 0.15 * len(S) or len(left) < 500:
+            break
+        best, count = _plane(left, rng, g)
+        if best is None or count < max(500, 0.15 * len(S)):
+            break
+        on = np.abs((left - best[1]) @ best[0]) < PLANE_TOL
+        n = np.linalg.svd(left[on] - left[on].mean(0), full_matrices=False)[2][2]
+        normals.append(n if n @ g > 0 else -n)
+        weights.append(float(on.sum()))
+        left = left[~on]
+    if not normals:
+        return None, 0.0
+    m = _unit(np.average(normals, axis=0, weights=weights))
+    agree = len(normals) > 1 and max(_angle(n, m) for n in normals) < AGREE
+    return m, GROUND_TWO if agree else GROUND
+
+
+def walls(P: np.ndarray, guess, seed: int = 0) -> list[np.ndarray]:
+    """Normals of the big upright planes among the points labelled upright."""
+    rng = np.random.default_rng(seed)
+    P = P[np.isfinite(P).all(1)]
+    if len(P) < 3000:
         return []
-    up = _unit(up)
-    tol = 0.01 * np.median(np.linalg.norm(P - np.median(P, 0), axis=1)) + 1e-6
-    need, out, left = WALL_SHARE * len(P), [], P
-    for _ in range(WALL_MAX):
-        if len(left) < need:
-            break
-        best, keep = None, None
-        for _ in range(tries):
-            a, b, c = left[rng.choice(len(left), 3, replace=False)]
-            n = np.cross(b - a, c - a)
-            if np.linalg.norm(n) < 1e-12:
-                continue
-            n = _unit(n)
-            if abs(n @ up) > np.sin(np.radians(WALL_TILT)):
-                continue
-            on = np.abs((left - a) @ n) < tol
-            if best is None or on.sum() > keep.sum():
-                best, keep = n, on
-        if best is None or keep.sum() < need:
-            break
-        Q = left[keep]
-        n = np.linalg.svd(Q - Q.mean(0), full_matrices=False)[2][-1]
-        out.append(_unit(n))
-        left = left[~keep]
-    return out
-
-
-def floor_agrees(Q: np.ndarray, n: np.ndarray) -> bool:
-    """The floor's inlier points Q split in two halves (along their longest spread): do the halves' planes agree
-    within FLOOR_TWO degrees?"""
-    if len(Q) < 200:
-        return False
-    c = Q.mean(0)
-    d = np.linalg.svd(Q - c, full_matrices=False)[2][0]
-    s = (Q - c) @ d
-    ns = []
-    for half in (Q[s < 0], Q[s >= 0]):
-        if len(half) < 100:
-            return False
-        m = np.linalg.svd(half - half.mean(0), full_matrices=False)[2][-1]
-        ns.append(m)
-    return _angle(ns[0], ns[1]) < FLOOR_TWO
-
-
-def fuse(camera_up, floor=None, floor_two=False, wall_normals=(), body_ups=()):
-    """(up, report). floor: the floor's normal or None; body_ups: ankle -> shoulder directions of standing people."""
-    cam = _unit(camera_up)
-    clues = [("camera", "along", cam, CAMERA)]
-    if floor is not None:
-        f = _unit(floor) * np.sign(_unit(floor) @ cam or 1)
-        clues.append(("floor", "along", f, FLOOR_TWO if floor_two else FLOOR))
-    for i, n in enumerate(wall_normals):
-        clues.append((f"wall{i}", "across", _unit(n), WALL))
-    if len(body_ups) >= 3:
-        b = np.median(np.array([_unit(v) for v in body_ups]), 0)
-        clues.append(("bodies", "along", _unit(b) * np.sign(_unit(b) @ cam or 1), BODY))
-    used = list(clues)
+    S = P[rng.choice(len(P), min(30000, len(P)), replace=False)]
+    least = max(500, 0.05 * len(S))
+    found, left = [], S
     for _ in range(4):
-        u = _solve(used, cam)
-        off = [(c, _miss(c, u)) for c in used]
-        bad = [c for c, m in off if m > OUTLIER * c[3] and c[0] != "camera"]
-        if not bad:
+        if len(left) < least:
             break
-        worst = max(bad, key=lambda c: _miss(c, u) / c[3])
-        used = [c for c in used if c is not worst]
-    u = _solve(used, cam)
-    rep = {"up": [round(float(x), 5) for x in u],
-           "clues": {c[0]: {"spread_deg": c[3], "off_deg": round(_miss(c, u), 2), "used": any(c is k for k in used)} for c in clues}}
+        best, count = _plane(left, rng)
+        if best is None or count < least:
+            break
+        on = np.abs((left - best[1]) @ best[0]) < PLANE_TOL
+        n = np.linalg.svd(left[on] - left[on].mean(0), full_matrices=False)[2][2]
+        if abs(float(n @ _unit(guess))) < math.sin(math.radians(WALL_GATE)):
+            found.append((n, int(on.sum())))
+        left = left[~on]
+    if not found:
+        return []
+    most = max(k for _, k in found)
+    return [n for n, k in found if k >= 0.25 * most]
+
+
+def _basis(v):
+    a = _unit(np.cross(v, [1.0, 0.0, 0.0] if abs(v[0]) < 0.9 else [0.0, 1.0, 0.0]))
+    return a, np.cross(v, a)
+
+
+def _cauchy(r, c=CAUCHY):
+    return np.sign(r) * c * np.sqrt(np.log1p((r / c) ** 2))
+
+
+def solve(camera_up, people_up=None, ground=(None, 0.0), ceiling=(None, 0.0), wall_normals=()) -> tuple[np.ndarray, dict]:
+    """(up, report): one robust least squares over the cues (see the module text)."""
+    cam = _unit(camera_up)
+    guess = _unit(people_up) if people_up is not None else cam
+    e1, e2 = _basis(guess)
+
+    def toward(u, v, s):
+        off = u - v
+        return [off @ e1 / math.radians(s), off @ e2 / math.radians(s)]
+
+    def up_of(x):
+        return _unit(guess + x[0] * e1 + x[1] * e2)
+
+    def res(x):
+        u = up_of(x)
+        r = toward(u, cam, CAMERA)
+        if people_up is not None:
+            r += list(_cauchy(np.array(toward(u, _unit(people_up), BODY))))
+        for n, s in (ground, ceiling):
+            if n is not None:
+                r += list(_cauchy(np.array(toward(u, _unit(n), s))))
+        r += [float(_cauchy(float(_unit(w) @ u) / math.radians(WALL))) for w in wall_normals]
+        return np.array(r)
+
+    x = np.zeros(2)
+    for _ in range(50):  # Gauss-Newton on the robust residuals, x bounded to +-0.6 as MAVE's least_squares
+        r = res(x)
+        J = np.stack([(res(x + h) - r) / 1e-6 for h in (np.array([1e-6, 0]), np.array([0, 1e-6]))], 1)
+        step = np.linalg.lstsq(J, -r, rcond=None)[0]
+        x_new = np.clip(x + step, -0.6, 0.6)
+        if (res(x_new) ** 2).sum() > (r ** 2).sum():
+            step *= 0.25
+            x_new = np.clip(x + step, -0.6, 0.6)
+            if (res(x_new) ** 2).sum() > (r ** 2).sum():
+                break
+        if np.linalg.norm(x_new - x) < 1e-9:
+            x = x_new
+            break
+        x = x_new
+    u = up_of(x)
+    rep = {"up": [round(float(v), 5) for v in u], "camera_off_deg": round(_angle(u, cam), 2)}
+    if people_up is not None:
+        rep["bodies_off_deg"] = round(_angle(u, people_up), 2)
+    for name, (n, s) in (("ground", ground), ("ceiling", ceiling)):
+        if n is not None:
+            rep[f"{name}_off_deg"], rep[f"{name}_sigma"] = round(_angle(u, n), 2), s
+    if len(wall_normals):
+        rep["walls_off_deg"] = [round(abs(90 - _angle(u, w)), 2) for w in wall_normals]
     return u, rep
-
-
-def _miss(c, u) -> float:
-    name, kind, v, s = c
-    return _angle(u, v) if kind == "along" else abs(90.0 - _angle(u, v))
-
-
-def _solve(clues, start):
-    """Minimise sum over 'along' clues w |u - v|^2 + over 'across' clues w (u.v)^2 on the unit sphere (a few
-    fixed-point steps from the camera's up)."""
-    u = _unit(start)
-    for _ in range(20):
-        M, b = np.zeros((3, 3)), np.zeros(3)
-        for _, kind, v, s in clues:
-            w = 1.0 / np.radians(s) ** 2
-            if kind == "along":
-                M += w * np.eye(3)
-                b += w * v
-            else:
-                M += w * np.outer(v, v)
-        lam = np.linalg.eigvalsh(M).max()  # u = argmin u'Mu - 2b'u on |u| = 1: shift to keep it a contraction
-        u_new = _unit(np.linalg.solve(M + lam * np.eye(3), b + lam * u))
-        if np.linalg.norm(u_new - u) < 1e-9:
-            break
-        u = u_new
-    return u

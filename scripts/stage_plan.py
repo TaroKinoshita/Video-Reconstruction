@@ -159,10 +159,11 @@ def main() -> int:
         LS.append(L)
         jumps_ = np.stack([auto_set.jumps((1 / np.maximum(s, 0.05)).astype(np.float32)) for s in z])
         cars_ = W_ / f"{g}_shot{c:02d}.cars.npz"
-        driving = [int(v["id"].rsplit("_", 1)[1]) for v in vehicles_ if v["cut"] == c and v["moving"]]
+        driving = [v for v in vehicles_ if v["cut"] == c and v["moving"]]
         if driving and cars_.exists():  # a car that drives by is not part of the place: its points are left out
             cm = np.load(cars_)["masks"]
-            jumps_ |= np.stack([np.isin(cm[min(t, len(cm) - 1)][uv[..., 1], uv[..., 0]], driving) for t in fr])
+            jumps_ |= np.stack([np.isin(cm[min(t, len(cm) - 1)][uv[..., 1], uv[..., 0]],
+                                        [v["track"] for v in driving if v["seen"][0] <= t <= v["seen"][1]]) for t in fr])
         CUT.append(jumps_)
         CS.append(C)
         WAYS += [d[f"kp_{b}"][:, 9, :2] for b in q["bodies"]]
@@ -206,8 +207,23 @@ def main() -> int:
     # walls measured from the film, their openings where the cameras see through them (analysis/walls.py)
     person_ = np.isin(L, [k for k, v in names.items() if v.split(",")[0].strip() == "person"])
     seen_pts = [Y[n][::2, ::2][~cut[n][::2, ::2] & ~person_[n][::2, ::2] & np.isfinite(Y[n][::2, ::2]).all(-1)] for n in range(len(Y))]
-    walls = [walls_mod.openings(w, np.c_[eye, C[:, 2, 3]], seen_pts) for w in walls_mod.measured(Y[which("wall", "building")])]
-    lv = walls_mod.levels(Y[which(*walls_mod.GROUND)], Y[which("ceiling")])  # raised floors, steps, ceilings
+    walls = [walls_mod.openings(w, np.c_[eye, C[:, 2, 3]], seen_pts) for w in walls_mod.measured(Y[which(*walls_mod.WALL_LABELS)])]
+    # kinds of things the film shows (MAVE's coverage: at least max(100, 0.1 %) of the points; not wall, ceiling,
+    # person, sky, nor the structure the measured walls and levels stand for): each built or named in LEFT_OUT
+    cnt = np.bincount(L[~cut].ravel().astype(np.int64))
+    need = max(100, 0.001 * int((~cut).sum()))
+    kinds_seen = {}
+    structure = set(walls_mod.WALL_LABELS) | set(walls_mod.SUPPORT_LABELS)  # checked as measured walls and levels
+    for k_, c_ in enumerate(cnt):
+        n_ = names.get(k_, "").split(",")[0].strip()
+        if c_ >= need and n_ and n_ not in ("wall", "ceiling", "person", "sky", "?") and n_ not in structure:
+            kinds_seen[n_] = kinds_seen.get(n_, 0) + int(c_)
+    kind_of = np.vectorize(lambda k: names.get(int(k), "").split(",")[0].strip(), otypes=[object])
+    sup = which(*walls_mod.SUPPORT_LABELS)
+    lv = {"levels": walls_mod.levels(Y[sup][::3], kind_of(L[sup][::3])),  # floors, landings, steps (MAVE)
+          "ceilings": walls_mod.ceilings(Y[which(*walls_mod.CEILING_LABELS)][::3])}
+    np.savez_compressed(ROOT / f"runs/auto/{g}/views.npz", eye=np.c_[eye, C[:, 2, 3]].astype(np.float32),  # what each sampled
+                        **{f"p{n}": q[::2].astype(np.float32) for n, q in enumerate(seen_pts)})  # frame saw (front tests)
     out.mkdir(parents=True, exist_ok=True)
     cv2.imencode(".png", walls_mod.picture(walls))[1].tofile(str(out / "plan_walls.png"))
     grey = np.concatenate([x[:, : hw[0], : hw[1]] for x in GREY])
@@ -225,6 +241,7 @@ def main() -> int:
     (out / "plan.json").write_text(json.dumps({"origin": o.tolist(), "yaw_deg": yaw, "camera": np.c_[eye, C[:, 2, 3]][[0, -1]].round(2).tolist(),
                                                "things": plan, "sides": sides((wall_all - o) @ R, eye),
                                                "walls": [{k: v for k, v in w.items() if not k.startswith("_")} | {"id": f"wall{i}"} for i, w in enumerate(walls)],
+                                               "kinds": kinds_seen,
                                                "levels": [x | {"id": f"level{i}"} for i, x in enumerate(lv["levels"])],
                                                "ceilings": [x | {"id": f"ceiling{i}"} for i, x in enumerate(lv["ceilings"])]}, indent=1), encoding="utf-8")
     keep = (Y[..., 2] > -0.5) & (Y[..., 2] < 2.6) & ~cut

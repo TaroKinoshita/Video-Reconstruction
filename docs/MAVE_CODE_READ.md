@@ -94,6 +94,16 @@ Reading:
 
 ## 4. What to take into our pipeline (generic mechanisms)
 
+**Status 2026-12-17 (second pass): each mechanism now follows MAVE's code rule for rule** (the list with numbers is in
+`docs/AUTO_SCENE.md`). Added in the second pass: the 3D jump test of wrong bodies; vehicle track splitting, footprint
+centres, heading that never flips, MAVE's size clamps, parked cars built by code; gravity as MAVE's robust least squares
+over camera, standing people (ankles to neck, roll removed), ground planes, ceiling and named walls; MAVE's walls
+labels, cell-based levels and ceilings; complete.auto (code adds missing wall stretches, corners and ceilings, tested
+against the film, walls cut into 1 m pieces); coverage of kinds of things, front flags and people faults (fixed or
+named); the people check in every run with MAVE's 0.15 m feet limit and the adult height question; people hidden only in
+the film's view while the film loses them. Deliberate differences, each for a reason found on our clips: a floor found
+stays z = 0; no completion right in front of a built wall or in a closed corner; car sizes from 5-95 % spreads.
+
 **Status 2026-12-17: all eight items are in the stage pipeline.** Added on 12-17: the coverage list (item 4: things,
 walls, raised levels and ceilings are built or named in the set's `LEFT_OUT`), floor contact as a check (item 6: a
 large floor pull or a height outside 0.8-2.2 m prints `CHECK feet`; "airborne" keeps the measured depth), the

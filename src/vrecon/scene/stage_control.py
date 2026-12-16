@@ -32,6 +32,11 @@ sc = bpy.context.scene
 a = next(m.frame for m in sc.timeline_markers if m.name == f"cut{cut}")
 cam = bpy.data.objects[f"Cam_{cut}"]
 for ob in bpy.data.objects:
+    if ob.get("film_gaps") and turn not in ("0", "0.0", "0:0"):  # a moved camera sees people the film loses behind a wall
+        for g0, g1 in ob["film_gaps"]:
+            for fr in (g0, g1):
+                ob.hide_render = False
+                ob.keyframe_insert("hide_render", frame=fr)
     if ob.name.startswith(("Wake", "Flash")):  # light effects, not shapes
         ob.animation_data_clear()
         ob.hide_render = True

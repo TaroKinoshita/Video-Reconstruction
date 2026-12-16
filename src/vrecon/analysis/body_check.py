@@ -10,6 +10,8 @@ The body model gets a box per person and frame. Two ways it ends up fitting the 
      width, against its usual box (median of its nearest frames that hold less than FREE of the other).
      Runs of such frames (one-frame gaps joined) up to LONGEST frames, widened by MARGIN; longer runs are a
      different track, not a slip.
+  3. jump: the neck (3D) lies more than max(0.3 m, 10 % of its distance) from the median of its good neighbours
+     (3 samples each side).
 The samples found are rebuilt from their neighbours by analysis/steady.py, like any wrong pose. Pure numpy.
 """
 from __future__ import annotations
@@ -19,6 +21,7 @@ import numpy as np
 PAD = 0.15
 COVER, FREE, AREA_X, SHIFT, SMALLER, NEAR, CONTEXT, LONGEST, MARGIN = 0.6, 0.3, 1.8, 0.5, 0.3, 48, 8, 48, 1
 NECK = 69
+JUMP_M, JUMP_SHARE, JUMP_WINDOW = 0.3, 0.1, 3  # a neck this far from its neighbours' median: a jump
 
 
 def boxes(masks: np.ndarray, ids: dict[str, int], step: int = 2) -> dict[str, dict[int, np.ndarray]]:
@@ -102,13 +105,30 @@ def stray(ts, necks_2d: np.ndarray, own: dict[int, np.ndarray]) -> np.ndarray:
     return out
 
 
-def wrong_bodies(ts, necks_2d: np.ndarray, label: str, all_boxes: dict[str, dict[int, np.ndarray]]) -> tuple[np.ndarray, dict]:
-    """Per sample: does this body belong to someone else? And a report {stray: [frames], taken: [frames]}."""
+def jumps(necks_3d: np.ndarray, eyes: np.ndarray, good: np.ndarray) -> np.ndarray:
+    """Samples whose neck (3D) lies more than max(JUMP_M, JUMP_SHARE of its distance from the camera) from the median
+    of the good samples among its JUMP_WINDOW neighbours on each side (at least two of them)."""
+    out = np.zeros(len(necks_3d), bool)
+    for i in range(len(necks_3d)):
+        w = [j for j in range(max(0, i - JUMP_WINDOW), min(len(necks_3d), i + JUMP_WINDOW + 1)) if good[j] and j != i]
+        if good[i] and len(w) >= 2:
+            mid = np.median(necks_3d[w], axis=0)
+            out[i] = np.linalg.norm(necks_3d[i] - mid) > max(JUMP_M, JUMP_SHARE * float(np.linalg.norm(mid - eyes[i])))
+    return out
+
+
+def wrong_bodies(ts, necks_2d: np.ndarray, label: str, all_boxes: dict[str, dict[int, np.ndarray]],
+                 necks_3d: np.ndarray | None = None, eyes: np.ndarray | None = None) -> tuple[np.ndarray, dict]:
+    """Per sample: does this body belong to someone else, or jump away from its neighbours? And a report
+    {stray, taken, jump: [frames]}. As MAVE: the stray and taken samples first, then the jump test against the good
+    neighbours only; a track with fewer than max(3, 10 %) good samples is left alone."""
     own = all_boxes.get(label, {})
     s = stray(ts, necks_2d, own)
     taken = taken_over(own, [b for k, b in all_boxes.items() if k != label])
     t_ = np.array([int(t) in taken for t in ts], bool)
-    bad = s | t_
-    if bad.sum() > 0.9 * len(ts):  # almost nothing left to rebuild from: leave the track alone
+    j_ = jumps(necks_3d, eyes, ~(s | t_)) if necks_3d is not None and eyes is not None else np.zeros(len(ts), bool)
+    bad = s | t_ | j_
+    if (~bad).sum() < max(3, 0.1 * len(ts)):  # almost nothing left to rebuild from: leave the track alone
         bad[:] = False
-    return bad, {"stray": [int(t) for t, q in zip(ts, s) if q], "taken": [int(t) for t, q in zip(ts, t_) if q]}
+    return bad, {"stray": [int(t) for t, q in zip(ts, s) if q], "taken": [int(t) for t, q in zip(ts, t_) if q],
+                 "jump": [int(t) for t, q in zip(ts, j_) if q]}

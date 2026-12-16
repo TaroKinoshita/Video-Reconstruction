@@ -37,13 +37,14 @@ class Thing:
 
 
 inv = root.inverted()
-things = {}
-for o in bpy.data.collections["Set"].all_objects:
+things, part_boxes = {}, []
+for o in [*bpy.data.collections["Set"].all_objects, *(bpy.data.collections["Vehicles"].all_objects if "Vehicles" in bpy.data.collections else [])]:
     if o.type not in ("MESH", "CURVE") or o.hide_render:
         continue
     t = things.setdefault(top(o).name, Thing(top(o).name))
     q = np.array([inv @ o.matrix_world @ Vector(c) for c in o.bound_box])
     t.lo, t.hi = np.minimum(t.lo, q.min(0)), np.maximum(t.hi, q.max(0))
+    part_boxes.append({"min": q.min(0).tolist(), "max": q.max(0).tolist()})
     t.parts.append(o)
     me = o.evaluated_get(dg).to_mesh()
     t.faces += len(me.polygons)
@@ -108,14 +109,12 @@ for w in plan.get("walls", []):  # measured walls (analysis/walls.py): built whe
         report.append(("missing", w["id"], f"measured wall along {w['axis']} at {w['at']} from {w['from']} to {w['to']}, "
                        f"holes {w['holes']} (build it or say why)", 0.05))
 
-for kind, sign, items in (("level", -1, plan.get("levels", [])), ("ceiling", 1, plan.get("ceilings", []))):
-    for v in items:  # measured raised floors (stage, steps) and ceilings: something there at that height
-        x0, y0, x1, y1 = v["box"]
-        tests = [np.array([x, y, v["z"] - 0.4 * sign]) for x in np.linspace(x0, x1, 3) for y in np.linspace(y0, y1, 3)]
-        hits = sum(ray(q, (0, 0, sign), 0.6) is not None for q in tests)
-        if hits < 0.5 * len(tests):
-            report.append(("missing", v["id"], f"measured {kind} at height {v['z']} over x {x0}..{x1}, y {y0}..{y1} "
-                           "(build it or say why)", 0.05))
+_spec = __import__("importlib.util").util.spec_from_file_location("complete", Path(__file__).parents[1] / "analysis" / "complete.py")
+complete = __import__("importlib.util").util.module_from_spec(_spec)
+_spec.loader.exec_module(complete)
+for k, what_ in complete.uncovered([], plan.get("levels", []), plan.get("ceilings", []), part_boxes):
+    # measured floors, landings, steps and ceilings (MAVE's rule): something stands for it over half its area
+    report.append(("missing", k, f"measured {what_} (build it or say why)", 0.05))
 
 for t in solid:
     mid = (t.lo + t.hi) / 2
@@ -252,14 +251,19 @@ order = ["missing", "open", "floating", "bare", "plain", "overbuilt"]
 # coverage (after MAVE): everything measured is built or named. The set script names what it leaves out in
 # LEFT_OUT = {"plan id or name of a kind of thing": "why"}; naming is enough, so the list always closes.
 left_out = json.loads(sc.get("left_out", "{}"))
+unbuilt = {r[1] for r in report if r[0] == "missing"}
+built_kinds = {p["what"] for p in plan["things"] if p["id"] not in unbuilt}
+for k_, n_ in plan.get("kinds", {}).items():  # every kind of thing the film shows: built (a thing of it), or named
+    if k_ not in built_kinds:
+        report.append(("missing", f"kind {k_}", f"the film shows {k_} ({n_} points), nothing of it is built (build it or say why)", 0.01))
 what = {p["id"]: p["what"] for p in plan["things"]}
-named = [r for r in report if r[0] == "missing" and (r[1] in left_out or what.get(r[1]) in left_out)]
+named = [r for r in report if r[0] == "missing" and (r[1] in left_out or what.get(r[1]) in left_out or r[1].removeprefix("kind ") in left_out)]
 report = [r for r in report if r not in named]
 for r in sorted(report, key=lambda r: (order.index(r[0]), -r[3])):
     print("CHECK", r[0], "|", r[1], "|", r[2])
 for r in named:
-    print("CHECK named |", r[1], "|", left_out.get(r[1]) or left_out.get(what.get(r[1])))
-measured = len(plan["things"]) + len(plan.get("walls", [])) + len(plan.get("levels", [])) + len(plan.get("ceilings", []))
+    print("CHECK named |", r[1], "|", left_out.get(r[1]) or left_out.get(what.get(r[1])) or left_out.get(r[1].removeprefix("kind ")))
+measured = len(plan["things"]) + len(plan.get("walls", [])) + len(plan.get("levels", [])) + len(plan.get("ceilings", [])) + len(plan.get("kinds", {}))
 gaps = [r[1] for r in report if r[0] == "missing"]
 print(f"COVERAGE {measured - len(gaps)} of {measured} measured things built or named" + (f"; neither: {', '.join(gaps)}" if gaps else ""))
 print("CHECK total", len(report))

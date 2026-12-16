@@ -107,18 +107,29 @@ def main() -> int:
             v = K3[[5, 6]].mean(0) - K3[[13, 14]].mean(0)  # ankles -> shoulders, camera axes (OpenCV)
             if np.linalg.norm(v) > 1e-6:
                 body_up.append(m.c2w[i, :3, :3] @ (v / np.linalg.norm(v)))
-                if gravity.standing(K3, person.get("keypoints_2d"), (W, H)):  # straight, feet in the picture: a clue to up
-                    straight.append(body_up[-1])
+                nv = K3[69] - K3[[13, 14]].mean(0)  # ankles -> neck
+                if gravity.standing(K3, person.get("keypoints_2d"), (W, H)) and np.linalg.norm(nv) > 1e-6:  # a clue to up
+                    straight.append(m.c2w[i, :3, :3] @ (nv / np.linalg.norm(nv)))
                 ankles.append((m.c2w[i, :3, :3] @ K3[[13, 14]].mean(0), m.c2w[i, :3, 3]))  # metres; camera place in model units
                 stand.append((who, m.c2w[i, :3, :3] @ K3[[13, 14]].mean(0), m.c2w[i, :3, 3], m.c2w[i, :3, :3] @ (K3[6] - K3[5])))
         scale = float(np.median(ratio)) if ratio else 1.0
-        P, C = [], []
+        P, C, PL = [], [], []
+        pf = d / f"{tag}_shot{k:02d}.parts.npz"  # names of things on the same sampled frames, when already made
+        parts = np.load(pf) if pf.exists() else None
+        if parts is not None and len(parts["masks"]) != len(fr):
+            parts = None
+        kinds = {int(i): v.split(",")[0].strip() for i, v in json.loads(str(parts["id_map"])).items()} if parts is not None else {}
         for i, f in enumerate(fr):
             sel = (lab[i] == 0) & (m.conf[i] >= np.quantile(m.conf[i], 0.4))
             uv = np.rint(m.src_uv[sel]).astype(int)
             P.append(m.pts[i][sel] * scale)
             C.append(rgb[f][np.clip(uv[:, 1], 0, H - 1), np.clip(uv[:, 0], 0, W - 1)] / 255.0)
+            if parts is not None:
+                pm = parts["masks"][i]
+                PL.append(pm[np.clip(uv[:, 1] * pm.shape[0] // H, 0, pm.shape[0] - 1), np.clip(uv[:, 0] * pm.shape[1] // W, 0, pm.shape[1] - 1)])
         P, C = np.concatenate(P), np.concatenate(C)
+        PL = np.concatenate(PL) if PL else None
+        named = lambda group: np.isin(PL, [j for j, v in kinds.items() if v in group])  # noqa: E731
         c2w = interp_c2w(fr, m.c2w, n)
         c2w[:, :3, 3] *= scale
         up = -c2w[:, :3, 1].mean(0)
@@ -155,15 +166,24 @@ def main() -> int:
                 drop = 0.08 + float(max(K[13, 1], K[14, 1]))  # OpenCV camera axes: y down
                 drop = drop if drop > 0.25 else 1.5  # the person stands higher than the camera
             nrm, lev = up, float(eye @ up) - drop
-        # one up from all the clues, each by how far it can be trusted (analysis/gravity.py, after MAVE): the camera's
-        # up, the floor found, upright walls, people standing straight. A floor found stays the floor (z = 0 is the
-        # floor the set and the people stand on; a street may slope): the joint up is kept as a note ("slope_deg").
-        # Without a floor, the joint up replaces the people's or the camera's alone, at the same floor point.
+        # one up from everything the film shows upright or level (analysis/gravity.py = MAVE's solve_gravity): the
+        # cameras' up, people standing straight, the ground and the ceiling planes, upright walls (by their names when
+        # stage_make has named the things; else the floor found and all the static points). A floor found stays the
+        # floor (z = 0 is what the set and the people stand on; a street may slope): the joint up is then a note
+        # ("slope_deg"). Without a floor, the joint up replaces the people's or the camera's alone, at the same point.
         foot = eye - (eye @ nrm - lev) * nrm
         tol = 0.01 * np.median(np.linalg.norm(P - eye, axis=1))
         Q = P[np.abs(P @ nrm - lev) < tol] if found else np.zeros((0, 3))
-        u, grav = gravity.fuse(-c2w[0, :3, 1], nrm if found else None, bool(found and gravity.floor_agrees(Q, nrm)),
-                               gravity.walls(P, nrm), straight if len(straight) >= 3 else (body_up if how == "people" else []))
+        cam_up, cam_right = -c2w[:, :3, 1].mean(0), c2w[:, :3, 0].mean(0)
+        people_up = gravity.bodies_up(straight, cam_up, cam_right)
+        guess = people_up if people_up is not None else gravity._unit(cam_up)
+        if PL is not None:
+            ground, ceiling, upright = P[named(gravity.GROUND_LABELS)], P[named(gravity.CEILING_LABELS)], P[named(gravity.UPRIGHT_LABELS)]
+        else:
+            ground, ceiling, upright = Q, np.zeros((0, 3)), P
+        u, grav = gravity.solve(cam_up, people_up, gravity.level_up(ground, guess), gravity.level_up(ceiling, guess),
+                                gravity.walls(upright, guess))
+        grav["named"] = PL is not None
         grav["slope_deg"] = round(float(np.degrees(np.arccos(np.clip(u @ nrm, -1, 1)))), 2)
         if not found and grav["slope_deg"] < 15:  # never turn far from the people's or the camera's up
             nrm, lev, how = u, float(foot @ u), how + "+clues"

@@ -98,6 +98,7 @@ class Film:
 
 
 GONE = 6  # frames without a person's mask, inside the span the film shows them, from which their body is hidden (MAVE)
+ADULT = (1.45, 2.0)  # outside it MAVE's report asks (a child, or the surface they stand on)
 TALL = (0.8, 2.2)  # a person's height (children allowed, MAVE): outside it the floor put them at a wrong distance
 PULL = 0.25  # moving a body more than this share of its distance to reach the floor is flagged
 
@@ -233,7 +234,7 @@ def main() -> int:
             V = np.stack([T + s * d for s, (d, T, _) in zip(k, Vs)])
             K = np.stack([T + s * q for s, q, (_, T, _) in zip(k, Ks, Vs)])
             eye, low = C[ts, :3, 3], np.percentile(V[:, :, 2], 0.3, axis=1)
-            wrong, rep_w = wrong_bodies(ts, necks, label, boxes) if boxes else (None, {})  # bodies fitted to someone else
+            wrong, rep_w = wrong_bodies(ts, necks, label, boxes, K[:, 69], eye) if boxes else (None, {})  # bodies fitted to someone else
             V, K, rep = steady(V, K, eye, ts, fps, p.get("slow", 1.0), trust,
                               film.sight(label, np.array(ts), trunk, C, info[c]["lens_35mm"]) if film.ok and len(ts) > 4 else None,
                               wrong=wrong)
@@ -244,6 +245,7 @@ def main() -> int:
             rep["floor_pull"] = round(float(np.median(k)), 3)
             tall = float(np.median(K[:, list(range(5)), 2].max(1) - K[:, [13, 14], 2].min(1))) + 0.15  # eyes to ankles, + head and soles
             rep["height_m"] = round(tall, 2)
+            rep["height_note"] = "" if ADULT[0] <= tall <= ADULT[1] else "check: a child, or the floor under them is wrong"
             rep["floor_pull_note"] = ("measured depth kept (airborne)" if p.get("airborne") else
                                       "check the support" if abs(rep["floor_pull"] - 1) > PULL or not TALL[0] <= tall <= TALL[1] else "")
             meta["cuts"][key].setdefault("steady", {})[pid] = rep

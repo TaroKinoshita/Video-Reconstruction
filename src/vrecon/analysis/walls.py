@@ -185,50 +185,89 @@ def picture(walls: list[dict], px: int = 24) -> np.ndarray:
     return np.concatenate(rows) if rows else np.zeros((10, 10, 3), np.uint8)
 
 
-GROUND = ("floor", "rug", "stairs", "step", "stairway", "road", "sidewalk", "grass", "earth", "field", "sand", "path",
-          "runway", "dirt track", "stage", "carpet", "land")
-LEVEL_BIN, LEVEL_SHARE, LEVEL_MIN, MAIN_FLOOR, LEVEL_AREA = 0.05, 0.03, 300, 0.2, 0.5
+
+# MAVE's measured walls, levels and ceilings (code/pipeline/agent/tools/lib/complete.py), with its names of things
+WALL_LABELS = ("wall", "building", "door", "double door", "screen door", "windowpane", "window", "column", "pillar", "glass",
+               "railing", "fence", "curtain", "blind", "stairway", "stairs")
+SUPPORT_LABELS = ("floor", "rug", "road", "sidewalk", "grass", "earth", "field", "sand", "path", "runway", "dirt track",
+                  "land", "stairs", "stairway", "step")
+CEILING_LABELS = ("ceiling", "light", "chandelier")
 
 
-def _peaks(z, need):
-    """Heights (5 cm bins, joined with a neighbour bin) where at least `need` points lie, strongest first, 0.25 m apart."""
-    if len(z) < need:
+def _regions(mask: np.ndarray, eight: bool) -> tuple[np.ndarray, int]:
+    import cv2
+
+    n, lab = cv2.connectedComponents(mask.astype(np.uint8), connectivity=8 if eight else 4)
+    return lab, n - 1
+
+
+def levels(P: np.ndarray, names: np.ndarray | None = None, cell: float = 0.5, step: float = 0.15, least: int = 4) -> list[dict]:
+    """Level surfaces people can stand on (floors, landings, steps), as MAVE measures them: support points binned into
+    `cell` m cells across; a cell with 10 points or more takes its median height, rounded to `step` m; touching cells of
+    one height (8 neighbours) make one region of at least `least` cells: {"z", "min" [x, y], "max" [x, y], "cells",
+    "label"}. The 16 largest, by height. names: the points' kind names (for the label), or None."""
+    P = P[np.isfinite(P).all(1)]
+    if len(P) < 200:
         return []
-    lo = np.floor(z.min() / LEVEL_BIN) * LEVEL_BIN
-    h = np.bincount(((z - lo) / LEVEL_BIN).astype(int))
-    h3 = np.convolve(h, [1, 1, 1], "same")
+    lo = np.floor(P[:, :2].min(0) / cell) * cell
+    cells = np.floor((P[:, :2] - lo) / cell).astype(int)
+    shape = cells.max(0) + 1
+    flat = cells[:, 0] * shape[1] + cells[:, 1]
+    order = np.argsort(flat, kind="stable")
+    flat, z = flat[order], P[order, 2]
+    nm = names[order] if names is not None else None
+    starts = np.flatnonzero(np.r_[True, np.diff(flat) > 0])
+    height, main = np.full(shape, np.nan), np.full(shape, "", object)
+    for a, b in zip(starts, np.r_[starts[1:], len(flat)]):
+        if b - a >= 10:
+            i, j = divmod(int(flat[a]), int(shape[1]))
+            height[i, j] = np.median(z[a:b])
+            if nm is not None:
+                v, c = np.unique(nm[a:b], return_counts=True)
+                main[i, j] = v[c.argmax()]
+    rounded = np.round(height / step) * step
     out = []
-    for i in np.argsort(-h3):
-        if h3[i] < need:
-            break
-        at = lo + (i + 0.5) * LEVEL_BIN
-        if all(abs(at - a) >= 0.25 for a, _ in out):
-            out.append((float(at), int(h3[i])))
-    return out
-
-
-def _box(P):
-    a, b = np.percentile(P[:, :2], [5, 95], axis=0)
-    return [round(float(x), 2) for x in (a[0], a[1], b[0], b[1])]
-
-
-def levels(ground: np.ndarray, ceiling: np.ndarray) -> dict:
-    """Measured floor levels other than the main floor (z = 0: a stage, steps, a raised floor, a pit) and ceilings, from
-    points named as ground or ceiling (place axes). Each: {"z", "points", "box" [x0, y0, x1, y1] (5-95 % of its
-    points)}. The main floor is the strongest level within 0.3 m of z = 0 (a sloping street measures a little off);
-    levels within MAIN_FLOOR of it are the same floor. A level holds at least max(LEVEL_MIN, LEVEL_SHARE of the ground points)."""
-    out = {"levels": [], "ceilings": []}
-    for key, P, skip in (("levels", ground, MAIN_FLOOR), ("ceilings", ceiling, -1.0)):
-        P = P[np.isfinite(P).all(1)]
-        if len(P) < LEVEL_MIN:
-            continue
-        pk = _peaks(P[:, 2], max(LEVEL_MIN, LEVEL_SHARE * len(P)))
-        main = max([p for p in pk if abs(p[0]) < 0.3], key=lambda p: p[1], default=(0.0, 0))[0]  # the floor measured as z = 0
-        for z, n in pk:
-            if (key == "levels" and abs(z - main) < max(skip, 0.2)) or (key == "ceilings" and z < 1.8):
+    for level in np.unique(rounded[np.isfinite(rounded)]):
+        lab, n = _regions(rounded == level, True)
+        for r in range(1, n + 1):
+            ii, jj = np.nonzero(lab == r)
+            if len(ii) < least:
                 continue
-            on = P[np.abs(P[:, 2] - z) < 1.5 * LEVEL_BIN]
-            box = _box(on)
-            if (box[2] - box[0]) * (box[3] - box[1]) >= LEVEL_AREA:  # a smaller patch is a beam, a top, a step's nose
-                out[key].append({"z": round(z, 2), "points": n, "box": box})
+            v, c = np.unique(main[ii, jj], return_counts=True)
+            out.append({"z": round(float(np.median(height[ii, jj])), 2),
+                        "min": [round(float(lo[0] + ii.min() * cell), 2), round(float(lo[1] + jj.min() * cell), 2)],
+                        "max": [round(float(lo[0] + (ii.max() + 1) * cell), 2), round(float(lo[1] + (jj.max() + 1) * cell), 2)],
+                        "cells": int(len(ii)), "label": str(v[c.argmax()])})
+    out.sort(key=lambda x: -x["cells"])
+    return sorted(out[:16], key=lambda x: x["z"])
+
+
+def ceilings(P: np.ndarray) -> list[dict]:
+    """Ceiling rectangles of one height, as MAVE measures them: ceiling / lamp points above 1.8 m in 1 m cells; a cell
+    with 15 points or more takes their 90th percentile height, rounded to 0.3 m; touching cells of one height (4
+    neighbours) make one region of at least 2 cells: {"z", "min", "max", "cells"}."""
+    P = P[np.isfinite(P).all(1) & (P[:, 2] > 1.8)] if len(P) else P
+    if len(P) < 200:
+        return []
+    lo = np.floor(P[:, :2].min(0))
+    cells = np.floor(P[:, :2] - lo).astype(int)
+    shape = cells.max(0) + 1
+    height = np.full(shape, np.nan)
+    flat = cells[:, 0] * shape[1] + cells[:, 1]
+    for f in np.unique(flat):
+        sel = flat == f
+        if sel.sum() >= 15:
+            i, j = divmod(int(f), int(shape[1]))
+            height[i, j] = np.percentile(P[sel, 2], 90)
+    out = []
+    lv = np.round(height / 0.3) * 0.3
+    for level in np.unique(lv[np.isfinite(lv)]):
+        lab, n = _regions(lv == level, False)
+        for r in range(1, n + 1):
+            ii, jj = np.nonzero(lab == r)
+            if len(ii) < 2:
+                continue
+            out.append({"z": round(float(np.nanmedian(height[ii, jj])), 2),
+                        "min": [float(lo[0] + ii.min()), float(lo[1] + jj.min())],
+                        "max": [float(lo[0] + ii.max() + 1), float(lo[1] + jj.max() + 1)], "cells": int(len(ii))})
     return out

@@ -80,32 +80,37 @@ def main() -> int:
         X = np.einsum("nhwj,nkj->nhwk", ray * depth[..., None], C[:, :3, :3]) + C[:, None, None, :3, 3]
         names = parts["masks"]  # names of things on the sampled frames, in the order of fr
         for tid, label in tracks.items():
-            here = np.array([(M[t] == tid).any() for t in range(len(M))])
-            if not here.any():
+            on_all = [t for t in range(len(M)) if (M[t] == tid).any()]
+            if not on_all:
                 continue
             votes = np.concatenate([names[i][M[t] == tid] for i, t in enumerate(fr) if i < len(names) and t < len(M)] or [np.zeros(0, int)])
             named = float(np.isin(votes, list(ids)).mean()) if len(votes) else 0.0
             if named < MIN_KIND:
                 print(f"cut {c} track {label}: not a car by its pixels ({named:.0%}), left out")
                 continue
-            ts, cen, pts = [], [], []
-            for i, t in enumerate(fr):
-                if t >= len(M):
-                    continue
-                sel = M[t][uv[..., 1], uv[..., 0]] == tid
-                P = X[i][sel]
-                cc = vehicles.centre(P, C[i, :3, 3])
-                if cc is not None:
-                    ts.append(t), cen.append(cc), pts.append(P)
-            if len(ts) < 2:
-                continue
-            desc = vehicles.describe(np.array(ts), np.array(cen), pts, fps)
-            col = np.median(np.concatenate([rgb[t][M[t] == tid] for t in here.nonzero()[0][::4]]), 0) / 255.0
             v = votes[np.isin(votes, list(ids))]
             kind = ids[int(np.bincount(v).argmax())] if len(v) else "car"
-            out.append({"id": f"{kind}_{c}_{tid}", "cut": c, "kind": kind, **desc,
-                        "seen": [int(here.nonzero()[0][0]), int(here.nonzero()[0][-1])], "rgb": [round(float(x), 3) for x in col]})
-            print(out[-1]["id"], "driving" if desc["moving"] else "parked", desc["why"], "size", desc["size"])
+            cent, area = [], []
+            for t in on_all:
+                ys, xs = np.nonzero(M[t] == tid)
+                cent.append((xs.mean() / M.shape[2], ys.mean() / M.shape[2]))
+                area.append(len(xs))
+            for k, piece in enumerate(vehicles.split(on_all, cent, area)):  # the tracker may hand the id to another vehicle
+                first, last = on_all[piece[0]], on_all[piece[-1]]
+                ts, seen, eyes = [], [], []
+                for i, t in enumerate(fr):
+                    if not first <= t <= last or t >= len(M):
+                        continue
+                    P = vehicles.seen_points(X[i][M[t][uv[..., 1], uv[..., 0]] == tid], C[i, :3, 3])
+                    if P is not None:
+                        ts.append(t), seen.append(P), eyes.append(C[i, :3, 3])
+                if len(ts) < 2:
+                    continue
+                desc = vehicles.describe(np.array(ts), seen, np.array(eyes), fps)
+                col = np.median(np.concatenate([rgb[t][M[t] == tid] for t in on_all[piece[0]:piece[-1] + 1:4] or [first]]), 0) / 255.0
+                out.append({"id": f"{kind}_{c}_{tid}" + (f"_{k}" if k else ""), "cut": c, "kind": kind, "track": tid, **desc,
+                            "seen": [int(first), int(last)], "rgb": [round(float(x), 3) for x in col]})
+                print(out[-1]["id"], "driving" if desc["moving"] else "parked", desc["why"], "size", desc["size"])
     (o / "vehicles.json").write_text(json.dumps({"vehicles": out}, indent=1), encoding="utf-8")
     print("vehicles:", o / "vehicles.json")
     return 0

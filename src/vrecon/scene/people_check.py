@@ -200,6 +200,17 @@ questions = {
                                                   "questions": questions, "faults": faults}, indent=1), encoding="utf-8")
 for q, ok in questions.items():
     print(("yes  " if ok else "NO   ") + q)
+# as CHECK lines (MAVE's rule: a fault is fixed, or named in the set's LEFT_OUT, by person or "person kind", with why:
+# someone jumping, riding, on something the film does not show)
+left_out = json.loads(sc.get("left_out", "{}"))
+FEET_OFF = 0.15  # MAVE: feet off the surface under them by more than this (the json keeps the finer faults)
+big = [x for x in faults if x["kind"] not in ("floating", "sunk") or x["amount"] > FEET_OFF]
+for (k_, who_), fr_ in sorted({(x["kind"], x["who"]): None for x in big}.items()):
+    frs = sorted({x["frame"] for x in big if x["kind"] == k_ and x["who"] == who_})
+    if k_ == "floating" and len(frs) <= len(frames) * 0.3:
+        continue  # a lifted foot in a few frames is a step, not a fault
+    why = left_out.get(f"{who_} {k_}") or left_out.get(who_)
+    print(f"CHECK {'named' if why else 'people'} | {who_} {k_} | " + (why or f"frames {frs}"))
 for k, fr in kinds.items():
     if fr:
         print(f"{k}: frames {fr}")

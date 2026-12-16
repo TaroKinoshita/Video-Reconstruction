@@ -125,8 +125,11 @@ for k, s in seen.items():
 rows.sort(key=lambda r: (not r["flagged"], not r["changed"], -r["share"]))
 out.write_text(json.dumps({"rule": f"in front of film depth by > max({TOL_M} m, {TOL_SHARE:.0%}); flagged > {SHARE:.0%} and >= {PX} px",
                            "starts": slots, "things": rows, "cells": {k: v for k, v in cells.items()}, "signature": sig}, indent=0), "utf-8")
+left_out = json.loads(sc.get("left_out", "{}"))  # a flag is fixed, or named with why (a false alarm): MAVE's rule
 for r in rows:
-    if r["flagged"]:
+    if r["flagged"] and r["thing"] in left_out:
+        print("CHECK named |", r["thing"], "|", left_out[r["thing"]])
+    elif r["flagged"]:
         print("CHECK", "front", "|", r["thing"], "|", f"{r['share']:.0%} of what the film camera sees of it stands in front of the film's depth "
               f"({r['px']} px){' (changed)' if r['changed'] else ''}")
-print("FRONT", sum(r["flagged"] for r in rows), "of", len(rows), "things flagged")
+print("FRONT", sum(r["flagged"] and r["thing"] not in left_out for r in rows), "of", len(rows), "things flagged and not named")

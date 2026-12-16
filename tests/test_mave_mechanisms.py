@@ -80,28 +80,56 @@ def test_measured_wall_and_its_doorway():
     assert abs(start + a - 2) <= 0.3 and abs(start + b - 3) <= 0.3 and lo == 0 and abs(hi - 2.1) <= 0.3
 
 
+def _car_points(cx, cy, heading, rng, n=300):
+    a = np.array([np.cos(heading), np.sin(heading)])
+    s = np.array([-a[1], a[0]])
+    u, w, z = rng.uniform(-2.2, 2.2, n), rng.uniform(-0.9, 0.9, n), rng.uniform(0.2, 1.45, n)
+    xy = np.array([cx, cy]) + u[:, None] * a + w[:, None] * s
+    return np.c_[xy, z]
+
+
 def test_vehicle_driving_and_parked():
-    t = np.arange(0, 30)
-    drive = np.c_[np.linspace(0, 12, 30), np.zeros(30), np.full(30, 0.8)] + np.random.default_rng(3).normal(0, 0.03, (30, 3))
-    go, why = vehicles.moving(t, drive, 24.0)
-    assert go, why
-    p = vehicles.path(t, drive, 24.0)
-    assert abs(np.median([q[4] for q in p])) < 0.2  # heading along +x
-    parked = np.c_[np.full(30, 5.0), np.zeros(30), np.full(30, 0.8)] + np.random.default_rng(4).normal(0, 0.05, (30, 3))
-    assert not vehicles.moving(t, parked, 24.0)[0]
-    jumpy = parked.copy()
-    jumpy[15:, 0] += 4  # one slip of the depth, not driving
-    assert not vehicles.moving(t, jumpy, 24.0)[0]
+    rng = np.random.default_rng(3)
+    t = np.arange(0, 60, 2)
+    eyes = np.tile([0.0, -10.0, 1.5], (len(t), 1))
+    drive = [_car_points(-8 + 0.5 * i, 5, 0.0, rng) for i in range(len(t))]  # 15 m along +x over 2.5 s
+    d = vehicles.describe(t, drive, eyes, 24.0)
+    assert d["moving"], d["why"]
+    assert all(abs(p[4]) < 0.2 for p in d["path"])  # heading along +x, never flipped
+    assert 1.6 <= d["size"][0] <= 2.6 and 3.5 <= d["size"][1] <= 5.0
+    parked = [_car_points(5, 5, 0.6, rng) for _ in t]
+    p = vehicles.describe(t, parked, eyes, 24.0)
+    assert not p["moving"] and abs(((p["path"][0][4] - 0.6 + np.pi / 2) % np.pi) - np.pi / 2) < 0.15
+    jumpy = [_car_points(5 + (6 if i >= len(t) // 2 else 0), 5, 0.0, rng) for i in range(len(t))]  # one slip, not driving
+    assert not vehicles.describe(t, jumpy, eyes, 24.0)["moving"]
 
 
-def test_gravity_drops_a_wrong_floor_and_uses_walls():
+def test_vehicle_track_split_where_the_mask_jumps():
+    frames = list(range(10))
+    cent = [(0.2, 0.5)] * 5 + [(0.7, 0.5)] * 5
+    assert vehicles.split(frames, cent, [1000] * 10) == [[0, 1, 2, 3, 4], [5, 6, 7, 8, 9]]
+    assert vehicles.split(frames, [(0.2, 0.5)] * 10, [1000] * 5 + [100] * 5) == [[0, 1, 2, 3, 4], [5, 6, 7, 8, 9]]
+
+
+def test_gravity_robust_to_a_wrong_ground_and_uses_walls():
     from vrecon.analysis import gravity
     true = gravity._unit([0.05, 0.02, 1])
-    tilt = np.cross([1.0, 0, 0], true)
-    wrong_floor = gravity._unit(true * np.cos(np.radians(20)) + gravity._unit(tilt) * np.sin(np.radians(20)))
+    tilt = gravity._unit(np.cross([1.0, 0, 0], true))
+    wrong = gravity._unit(true * np.cos(np.radians(20)) + tilt * np.sin(np.radians(20)))
     walls_ = [gravity._unit(np.cross(true, [1, 0, 0])), gravity._unit(np.cross(true, [0, 1, 0]))]
-    up, rep = gravity.fuse([0, 0, 1], wrong_floor, False, walls_, [true] * 5)
-    assert gravity._angle(up, true) < 1.0 and not rep["clues"]["floor"]["used"]
+    up, rep = gravity.solve([0, 0, 1], true, (wrong, 5.0), (None, 0.0), walls_)
+    assert gravity._angle(up, true) < 1.5  # the ramp taken for ground barely pulls (Cauchy: 20 deg off moves it ~1 deg)
+    rng = np.random.default_rng(0)
+    floor = np.c_[rng.uniform(0, 6, 6000), rng.uniform(0, 6, 6000), np.zeros(6000)] @ np.eye(3)
+    n, sigma = gravity.level_up(floor, [0.1, 0, 1])
+    assert gravity._angle(n, [0, 0, 1]) < 0.5 and sigma == 5.0
+
+
+def test_gravity_bodies_up_needs_six_and_drops_roll():
+    from vrecon.analysis import gravity
+    lean = gravity._unit([0.1, 0, 1])  # all lean sideways: roll, taken out
+    assert gravity.bodies_up([lean] * 5, [0, 0, 1], [1, 0, 0]) is None
+    assert gravity._angle(gravity.bodies_up([lean] * 6, [0, 0, 1], [1, 0, 0]), [0, 0, 1]) < 0.01
 
 
 def test_gravity_standing_and_upright_planes():
@@ -121,11 +149,65 @@ def test_gravity_standing_and_upright_planes():
     assert len(ns) == 2 and all(abs(n[2]) < 0.02 for n in ns)
 
 
-def test_raised_level_and_ceiling():
+def test_body_jump_is_wrong():
+    ts = list(range(0, 40, 2))
+    necks = np.array([[0.0, 4.0, 1.5]] * len(ts)) + np.random.default_rng(1).normal(0, 0.01, (len(ts), 3))
+    necks[7] += [1.2, 0, 0]  # the body model put this sample on someone else
+    eyes = np.zeros((len(ts), 3))
+    box = {t: np.array([0.0, 0, 1000, 1000]) for t in ts}
+    bad, rep = body_check.wrong_bodies(ts, np.full((len(ts), 2), 500.0), "a", {"a": box}, necks, eyes)
+    assert rep["jump"] == [ts[7]] and bad.sum() == 1
+
+
+def _views_room(door=True):
+    """A camera at y = 0 looking at a measured wall along x at y = 4 (x 0..6), with a doorway x 2..3 (z 0..2.1):
+    through it the film sees a far wall at y = 8."""
+    rng = np.random.default_rng(7)
+    views = []
+    for ex in np.linspace(1, 5, 6):
+        eye = np.array([ex, 0.0, 1.6])
+        wall = np.c_[rng.uniform(0, 6, 4000), np.full(4000, 4.0), rng.uniform(0, 2.6, 4000)]
+        if door:
+            wall = wall[~((wall[:, 0] > 2) & (wall[:, 0] < 3) & (wall[:, 2] < 2.1))]
+            far = np.c_[rng.uniform(-2, 8, 8000), np.full(8000, 8.0), rng.uniform(0, 2.6, 8000)]
+            s = (4 - eye[1]) / (far[:, 1] - eye[1])
+            X = eye + s[:, None] * (far - eye)
+            far = far[(X[:, 0] > 2) & (X[:, 0] < 3) & (X[:, 2] < 2.1)]
+            wall = np.r_[wall, far]
+        views.append((eye, wall))
+    return views
+
+
+def test_completion_adds_a_missing_wall_and_keeps_the_doorway_open():
+    from vrecon.analysis import complete
+    w = {"axis": "x", "at": 4.0, "from": 0.0, "to": 6.0, "top": 2.6, "points": 9000}
+    eyes = np.array([v[0] for v in _views_room()])
+    props = complete.proposals([w], [], [], eyes)
+    assert len(props) == 1
+    kept, dropped = complete.checked(props, _views_room(door=True))
+    spans = sorted((k["min"][0], k["max"][0]) for k in kept)
+    assert len(spans) == 2 and spans[0][1] <= 2.05 and spans[1][0] >= 2.95  # the doorway stays open
+    kept, _ = complete.checked(props, _views_room(door=False))
+    assert len(kept) == 1 and kept[0]["max"][0] - kept[0]["min"][0] == 6.0
+
+
+def test_completion_leaves_built_and_backed_walls():
+    from vrecon.analysis import complete
+    w = {"axis": "x", "at": 4.0, "from": 0.0, "to": 6.0, "top": 2.6, "points": 9000}
+    eyes = np.array([[3.0, 0.0, 1.6]])
+    built = [{"min": [0.0, 3.95, 0.0], "max": [6.0, 4.1, 2.6]}]
+    assert complete.proposals([w], [], built, eyes) == []
+    behind = [{"min": [0.0, 4.6, 0.0], "max": [6.0, 4.75, 2.8]}]  # the set's wall 0.6 m behind: curtains in front
+    assert complete.proposals([w], [], behind, eyes) == []
+    assert complete.uncovered([w], [], [], built) == [] and len(complete.uncovered([w], [], [], [])) == 1
+
+
+def test_levels_and_ceilings_mave_style():
     rng = np.random.default_rng(5)
-    floor = np.c_[rng.uniform(0, 6, 20000), rng.uniform(0, 6, 20000), rng.normal(0.03, 0.01, 20000)]
-    stage = np.c_[rng.uniform(1, 3, 3000), rng.uniform(4, 6, 3000), rng.normal(0.6, 0.01, 3000)]
-    beam = np.c_[rng.uniform(2, 2.2, 800), rng.uniform(0, 0.2, 800), rng.normal(2.4, 0.01, 800)]
+    floor = np.c_[rng.uniform(0, 6, 20000), rng.uniform(0, 6, 20000), rng.normal(0.0, 0.01, 20000)]
+    stage = np.c_[rng.uniform(1, 3, 4000), rng.uniform(4, 6, 4000), rng.normal(0.6, 0.01, 4000)]
+    P = np.r_[floor[~((floor[:, 0] > 1) & (floor[:, 0] < 3) & (floor[:, 1] > 4))], stage]
+    lv = walls.levels(P, np.array(["floor"] * len(P), object))
+    assert [round(x["z"], 1) for x in lv] == [0.0, 0.6]
     ceil = np.c_[rng.uniform(0, 6, 5000), rng.uniform(0, 6, 5000), rng.normal(3.0, 0.01, 5000)]
-    got = walls.levels(np.r_[floor, stage], np.r_[ceil, beam])
-    assert [round(x["z"], 1) for x in got["levels"]] == [0.6] and [round(x["z"], 1) for x in got["ceilings"]] == [3.0]
+    assert [round(c["z"], 1) for c in walls.ceilings(ceil)] == [3.0]
