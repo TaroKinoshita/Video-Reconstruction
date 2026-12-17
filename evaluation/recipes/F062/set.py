@@ -10,6 +10,15 @@ import bpy
 
 TALL = 3.3
 
+# measured or flagged, not built on purpose (stage_check / front_check COVERAGE): what the film shows there
+LEFT_OUT = {
+    "level z=0.45": "the carpet right in front of the camera; the film shows it flat, the 0.45 m is a depth slip under the skirt",
+    "ceiling z=2.51": "the wall lights at 2.5 m (labelled light), the film shows no ceiling there",
+    "signboard_1": "not a sign: the porch roof seen through the glass over the doors (porch_beam stands for it)",
+    "chair": "placed on the film's chair points; the open carved back and legs are thin, so at their edges the film's depth reads the cabinet behind",
+    "candle_desk": "a thin candle the film's depth does not resolve; there it reads the wall behind",
+}
+
 
 def build(h):
     h.origin((1.4, 7.05), 38)
@@ -67,7 +76,7 @@ def build(h):
     P.candlestick(h, "candle_desk", (-.98, 3.3, .835), silver, wax, .3)
     h.box("letters", (-1.20, 3.22, .836, -1.04, 3.34, .85), S("paper", "paper", (.62, .58, .5)), yaw=12)
     h.section("Furniture")
-    P.carved_chair(h, "chair", (-1.55, 3.35, 0), 52, dark, seat, tall=1.12)
+    P.carved_chair(h, "chair", (-1.35, 3.05, 0), 52, dark, seat, tall=1.12)  # on the film's chair points (front_check flagged 3.35)
 
     P.whole(h, "console", (0, 0, 0), 0, [
         h.box("console_top", (-.86, .72, .84, -.27, 1.72, .885), black, bevel=.01),

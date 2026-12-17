@@ -16,6 +16,9 @@ so the limb bends a little instead of tearing. Up to ROUNDS rounds per key. Ever
 body point nearest to it at rest (when within CLOTH m), so sleeves and trousers go with the arm and leg.
 Then two people: at each key's frame (where each person stands, people_fix shifts included) the person whose crossing
 part is farther from their own middle (a hand, an arm) has it pushed out of the other body the same way.
+Then every frame between two poses (a blend of them, which may cross although neither pose does: an arm swinging past
+the chest): where the body crosses itself it is pushed out the same way, and the push is kept as a key "fix_fNNNN" (the
+clothes get one too) that is on at that frame and fades out over BUMP frames each side.
 Prints per person (and pair) how many poses crossed before and after.
 """
 import sys
@@ -278,5 +281,82 @@ for i in range(len(people)):  # 2. two people: the limb that reaches into the ot
                     store((a_, b_)[k], names[k], Vs[k], totals[k])
         if before:
             print(f"{a_['name']} + {b_['name']}: poses crossing each other {before} -> {after}")
+
+
+def curves(ob):
+    """Value curve of every shape key of ob, by key name."""
+    from bpy_extras import anim_utils
+    ad = ob.data.shape_keys.animation_data
+    if not (ad and ad.action):
+        return {}
+    bag = anim_utils.action_get_channelbag_for_slot(ad.action, ad.action_slot)
+    return {fc.data_path[12:-8]: fc for fc in (bag.fcurves if bag else []) if fc.data_path.endswith('"].value')}
+
+
+def blended(p, fr, base):
+    """The body as it is at frame fr: Basis plus every key's share (the poses between keys are blends)."""
+    V = base.copy()
+    for name, fc in curves(p["body"]).items():
+        w = fc.evaluate(fr)
+        if abs(w) > 1e-6 and name in p["keys"]:
+            V += w * (np.array([v.co[:] for v in p["keys"][name].data]) - base)
+    return V
+
+
+def corrective(p, fr, d):
+    """A key holding the push d, on at frame fr and fading out over BUMP frames each side; the clothes get the same."""
+    def add(ob, delta):
+        kb0 = ob.data.shape_keys.key_blocks[0]
+        k = ob.shape_key_add(name=f"fix_f{fr:04d}", from_mix=False)
+        G = np.array([v.co[:] for v in kb0.data]) + delta
+        k.data.foreach_set("co", G.ravel())
+        k.slider_min = -1.0
+        for f, v in ((fr - BUMP, 0.0), (fr, 1.0), (fr + BUMP, 0.0)):
+            k.value = v
+            k.keyframe_insert("value", frame=f)
+    add(p["body"], d)
+    owner = {o.data.shape_keys: o for o in bpy.data.objects if o.type == "MESH" and o.data.shape_keys}
+    for blocks, idx, ok in p["cloth"]:
+        delta = np.zeros((len(idx), 3))
+        delta[ok] = d[idx[ok]]
+        add(owner[blocks.id_data], delta)
+
+
+BUMP = 2
+for p in people:  # 3. between two poses: the blend may cross although neither pose does (an arm swinging past the chest)
+    base = np.array([v.co[:] for v in p["keys"][0].data])
+    T, rc, rest, mid = p["T"], p["rc"], p["rest"], p["mid"]
+    kf = key_frames(p["body"])
+    if len(kf) < 2:
+        continue
+    before = after = 0
+    for fr in range(min(kf), max(kf) + 1):
+        if fr in kf:
+            continue
+        V = blended(p, fr, base)
+        pairs = crossing(V, T, rest)
+        if len(pairs) < 3:
+            continue
+        before += 1
+        V0, total = V.copy(), np.zeros_like(V)
+        for _ in range(ROUNDS):
+            mov = limb(pairs, rc, mid)
+            far = np.linalg.norm(rc - rc[mov].mean(0), axis=1) > REST * 0.8
+            push = out_of(V, np.unique(T[mov]), BVHTree.FromPolygons(V.tolist(), T[far].tolist()))
+            if not push:
+                break
+            d = spread(V, rest, p["rk"], push)
+            if torn(V + d, rest, p["E"]) > max(TEAR, torn(V0, rest, p["E"])):
+                break
+            V, total = V + d, total + d
+            pairs = crossing(V, T, rest)
+            if len(pairs) < 3:
+                break
+        after += len(pairs) >= 3
+        if np.abs(total).max() > 0:
+            corrective(p, fr, total)
+    if before:
+        print(f"{p['name']}: frames between poses with the body through itself {before} -> {after}")
+
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT), copy=True)
 print("saved", OUT)

@@ -83,8 +83,18 @@ def main() -> int:
         return 0
     if not a.set and '"Standard"' in recipe.read_text("utf-8"):  # lamps and colours against the film; delete the file to measure again
         step("light and colour", recipe.with_suffix(".tone.json"), [PY, "scripts/stage_tone.py", g])
+    for f in (o / "movie").glob("f*.png"):  # this run's pictures only
+        f.unlink()
     step("scene", None, [BLENDER, "-b", "--factory-startup", "-P", ROOT / "src/vrecon/scene/stage_blend.py", "--", o / "stage.npz",
-                         recipe.resolve(), o / "scene.blend", "--movie", o / "movie"])
+                         recipe.resolve(), o / "scene_built.blend"])
+    # people out of the set, off each other, feet on the floor; then limbs out of bodies (people_fix, pose_fix: the
+    # MAVE rule "fix, then check again"). scene_built.blend stays as built.
+    step("people moved", None, [BLENDER, "-b", "--factory-startup", o / "scene_built.blend", "-P", ROOT / "src/vrecon/scene/people_fix.py",
+                                "--", o / "scene_moved.blend"])
+    step("poses fixed", None, [BLENDER, "-b", "--factory-startup", o / "scene_moved.blend", "-P", ROOT / "src/vrecon/scene/pose_fix.py",
+                               "--", o / "scene.blend"])
+    (o / "scene_moved.blend").unlink()
+    step("movie", None, [BLENDER, "-b", o / "scene.blend", "-P", ROOT / "src/vrecon/scene/stage_movie.py", "--", o / "movie"])
     F, k, out = sorted((o / "movie").glob("f*.png")), 0, []
     cuts = json.loads(str(np.load(o / "stage.npz")["info"]))["cuts"]
     for c in sorted(cuts, key=int):
