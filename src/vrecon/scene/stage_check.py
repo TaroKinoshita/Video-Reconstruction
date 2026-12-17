@@ -112,6 +112,14 @@ for w in plan.get("walls", []):  # measured walls (analysis/walls.py): built whe
 _spec = __import__("importlib.util").util.spec_from_file_location("complete", Path(__file__).parents[1] / "analysis" / "complete.py")
 complete = __import__("importlib.util").util.module_from_spec(_spec)
 _spec.loader.exec_module(complete)
+_views = Path(sys.argv[-1]).with_name("views.npz")
+if _views.exists():
+    _V = np.load(_views)
+    if "obj" in _V:  # MAVE's unexplained clusters: told to the builder, not counted (it may be a far part of the film)
+        for c in complete.clusters(_V["obj"].astype(float), _V["obj_label"], part_boxes):
+            print(f"CHECK cluster | {c['id']} {c['label']} | {c['points']} points, x {c['min'][0]}..{c['max'][0]}, "
+                  f"y {c['min'][1]}..{c['max'][1]}, z {c['min'][2]}..{c['max'][2]}, far from every shape (build it, or it is "
+                  f"beyond the set)")
 for k, what_ in complete.uncovered([], plan.get("levels", []), plan.get("ceilings", []), part_boxes):
     # measured floors, landings, steps and ceilings (MAVE's rule): something stands for it over half its area
     report.append(("missing", k, f"measured {what_} (build it or say why)", 0.05))

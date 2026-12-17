@@ -222,7 +222,10 @@ def main() -> int:
     sup = which(*walls_mod.SUPPORT_LABELS)
     lv = {"levels": walls_mod.levels(Y[sup][::3], kind_of(L[sup][::3])),  # floors, landings, steps (MAVE)
           "ceilings": walls_mod.ceilings(Y[which(*walls_mod.CEILING_LABELS)][::3])}
+    obj_ = ~cut & np.isfinite(Y).all(-1) & np.isin(L, [k for k, v in names.items() if v and v.split(",")[0].strip()  # object
+                                                       and v.split(",")[0].strip() not in ("person", "sky", "?")])  # points, for clusters
     np.savez_compressed(ROOT / f"runs/auto/{g}/views.npz", eye=np.c_[eye, C[:, 2, 3]].astype(np.float32),  # what each sampled
+                        obj=Y[obj_][::3].astype(np.float32), obj_label=kind_of(L[obj_][::3]).astype(str),  # labelled points
                         **{f"p{n}": q[::2].astype(np.float32) for n, q in enumerate(seen_pts)})  # frame saw (front tests)
     out.mkdir(parents=True, exist_ok=True)
     cv2.imencode(".png", walls_mod.picture(walls))[1].tofile(str(out / "plan_walls.png"))

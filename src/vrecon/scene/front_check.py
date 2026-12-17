@@ -5,7 +5,7 @@
 For each cut, on FRAMES frames spread over it: the cut's measured film points (stage.npz pts_c: static, people left
 out, already in the common world) are projected into the cut's camera on a GX-wide grid. A cell's film depth is the
 second nearest point in it (a lone near point is noise; farther ones were seen by other frames behind a nearer
-surface). Cells where the film shows a person on that frame are skipped (MASKS_PREFIX + "NN.masks.npz"). Then one
+surface). Cells where the film shows a person (or a tracked vehicle, NN.cars.npz) on that frame are skipped (MASKS_PREFIX + "NN.masks.npz"). Then one
 ray per cell into the scene (set only): when the first object it meets lies nearer than the film depth by more than
 max(TOL_M, TOL_SHARE * depth), that object hides something the film shows there: it is too big, misplaced, or not
 there at all.
@@ -74,6 +74,14 @@ for key, a in slots.items():
     mk = None
     if masks_prefix and Path(f"{masks_prefix}{int(key):02d}.masks.npz").exists():
         mk = np.load(f"{masks_prefix}{int(key):02d}.masks.npz")["masks"]
+    cars_file = Path(f"{masks_prefix}{int(key):02d}.cars.npz") if masks_prefix else None
+    if cars_file is not None and cars_file.exists():  # a vehicle the film shows: its depth is the vehicle's, not the set's
+        ck = np.load(cars_file)["masks"]
+        if mk is None or mk.shape[1:] != ck.shape[1:]:
+            mk = ck if mk is None else mk
+        else:
+            n_ = min(len(mk), len(ck))
+            mk = np.concatenate([np.where(mk[:n_] > 0, mk[:n_], ck[:n_]), mk[n_:]])
     for i in np.linspace(0, n - 1, min(FRAMES, n)).round().astype(int):
         sc.frame_set(int(a + i))
         dg.update()

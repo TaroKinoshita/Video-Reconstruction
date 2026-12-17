@@ -204,3 +204,75 @@ def uncovered(walls: list[dict], levels: list[dict], ceilings: list[dict], thing
         if not area_covered(c, lambda o, z=c["z"]: abs(o["min"][2] - z) <= 0.3):
             out.append((key("ceiling", c), f"x {c['min'][0]:.1f}..{c['max'][0]:.1f}, y {c['min'][1]:.1f}..{c['max'][1]:.1f}"))
     return out
+
+
+# --- unexplained clusters (MAVE complete.auto, for the builder; not part of the coverage gate) -----------------------
+FLOOR_NAMES = {"floor", "rug", "road", "ground", "grass", "sidewalk", "earth", "field", "sand", "path", "dirt track", "land"}
+STRUCTURE_NAMES = {"wall", "building", "ceiling", "column", "door", "windowpane", "railing", "fence", "stairs", "stairway", "step",
+                   "skyscraper", "house", "glass", "curtain", "screen door", "double door", "pillar", "bannister", "booth"}
+IGNORE_NAMES = {"?", "person", "sky"}
+REACH, VOXEL, VOXEL_LEAST, CLUSTER_LEAST, CLUSTERS = 0.4, 0.5, 3, 150, 15
+
+
+def is_object(name: str) -> bool:
+    """MAVE's group_label == 2: neither floor, structure nor ignored."""
+    return name not in IGNORE_NAMES and name not in FLOOR_NAMES and name not in STRUCTURE_NAMES
+
+
+def _components(cells: np.ndarray) -> np.ndarray:
+    """Face-connected groups of occupied voxels (scipy.ndimage.label's default); cells: (n, 3) int, unique."""
+    index = {tuple(c): i for i, c in enumerate(cells.tolist())}
+    group = np.full(len(cells), -1)
+    steps = [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]
+    g = 0
+    for s in range(len(cells)):
+        if group[s] >= 0:
+            continue
+        group[s], todo = g, [s]
+        while todo:
+            c = cells[todo.pop()]
+            for d in steps:
+                j = index.get((c[0] + d[0], c[1] + d[1], c[2] + d[2]))
+                if j is not None and group[j] < 0:
+                    group[j] = g
+                    todo.append(j)
+        g += 1
+    return group
+
+
+def clusters(points: np.ndarray, names: np.ndarray, shapes: list[dict]) -> list[dict]:
+    """Object points above the floor (z > 0.15) further than REACH from every shape's box, in 0.5 m voxels holding
+    at least 3 points, face-connected; groups of at least 150 points, their 3-97 % box and main label, largest 15
+    first. What the set leaves unexplained: something to build, or a far part the film shows."""
+    keep = (points[:, 2] > 0.15) & np.array([is_object(str(n)) for n in names], bool)
+    P, N = points[keep], np.asarray(names)[keep]
+    if len(shapes) and len(P):
+        lo = np.array([s["min"] for s in shapes]) - REACH
+        hi = np.array([s["max"] for s in shapes]) + REACH
+        inside = np.zeros(len(P), bool)
+        for a in range(0, len(P), 20000):
+            b = P[a:a + 20000]
+            inside[a:a + 20000] = ((b[:, None] >= lo[None]) & (b[:, None] <= hi[None])).all(2).any(1)
+        P, N = P[~inside], N[~inside]
+    if not len(P):
+        return []
+    vox = np.floor((P - P.min(0)) / VOXEL).astype(int)
+    cells, which_, count = np.unique(vox, axis=0, return_inverse=True, return_counts=True)
+    which_ = which_.ravel()
+    full = count >= VOXEL_LEAST
+    group = np.full(len(cells), -1)
+    group[full] = _components(cells[full])
+    member_of = group[which_]
+    out = []
+    for g in range(group.max() + 1):
+        m = member_of == g
+        if m.sum() < CLUSTER_LEAST:
+            continue
+        q = P[m]
+        lab, n_ = np.unique(N[m], return_counts=True)
+        out.append({"min": np.round(np.percentile(q, 3, 0), 2).tolist(), "max": np.round(np.percentile(q, 97, 0), 2).tolist(),
+                    "points": int(m.sum()), "label": str(lab[n_.argmax()])})
+    out.sort(key=lambda c: -c["points"])
+    for i, c in enumerate(out[:CLUSTERS]):
+        c["id"] = f"c{i:02d}"
+    return out[:CLUSTERS]

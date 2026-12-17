@@ -211,3 +211,17 @@ def test_levels_and_ceilings_mave_style():
     assert [round(x["z"], 1) for x in lv] == [0.0, 0.6]
     ceil = np.c_[rng.uniform(0, 6, 5000), rng.uniform(0, 6, 5000), rng.normal(3.0, 0.01, 5000)]
     assert [round(c["z"], 1) for c in walls.ceilings(ceil)] == [3.0]
+
+
+def test_unexplained_clusters():
+    from vrecon.analysis import complete
+    rng = np.random.default_rng(3)
+    sofa = np.c_[rng.uniform(0, 2, 2000), rng.uniform(0, 1, 2000), rng.uniform(0.2, 0.9, 2000)]
+    lamp = np.c_[rng.uniform(4, 4.4, 600), rng.uniform(3, 3.4, 600), rng.uniform(0.2, 1.6, 600)]
+    wall = np.c_[rng.uniform(0, 6, 3000), np.full(3000, 5.0), rng.uniform(0, 2.6, 3000)]
+    P = np.r_[sofa, lamp, wall]
+    N = np.array(["sofa"] * 2000 + ["lamp"] * 600 + ["wall"] * 3000)
+    built = [{"min": [0, 0, 0], "max": [2, 1, 0.9]}]
+    c = complete.clusters(P, N, built)
+    assert len(c) == 1 and c[0]["label"] == "lamp" and 3.9 < c[0]["min"][0] < 4.1
+    assert complete.clusters(P, N, built + [{"min": [4, 3, 0], "max": [4.4, 3.4, 1.6]}]) == []
