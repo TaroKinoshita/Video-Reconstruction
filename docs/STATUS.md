@@ -1,3 +1,7 @@
+# Paused on 2026-12-25: read `docs/WRAP_UP_2026-12-25.md` first
+
+What works, what is not shown yet, how to go on, where the data is. Everything below is older.
+
 # Status (2026-12-06): phases 1-3 of docs/PLAN_v3.md
 
 Current state, by phase, in `docs/PLAN_v3.md` ("今の位置（2026-12-06）"). In short:
