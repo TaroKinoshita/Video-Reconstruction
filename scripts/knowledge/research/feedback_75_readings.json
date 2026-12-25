@@ -1,0 +1,98 @@
+[
+  {
+    "page": "editors/video_sequencer/index.html",
+    "findings": "Routes the Video Sequencer's shared introduction, timeline editor, picture preview and combined layout. Refer to the Video Editing chapter for media workflows and use these pages for the UI."
+  },
+  {
+    "page": "editors/video_sequencer/introduction.html",
+    "findings": "The Sequencer view shows strips and the Preview view shows the playhead image. A combined editor shares regions with fewer preview tools, as illustrated in the view-type comparison. Memory and disk caching store frames, while lower-resolution or lower-quality proxies substitute source media to speed up preview playback."
+  },
+  {
+    "page": "editors/video_sequencer/preview/controls/index.html",
+    "findings": "Routes pivot controls for rotation and scaling and snapping controls for screen-space alignment."
+  },
+  {
+    "page": "editors/video_sequencer/preview/controls/pivot_point.html",
+    "findings": "Bounding Box Center uses the bounds of selected image origins, Median Point uses their mean, and 2D Cursor supplies a manually placed shared pivot. Individual Origins applies each transform about that image's origin. The tool gizmo marks the pivot."
+  },
+  {
+    "page": "editors/video_sequencer/preview/controls/snapping.html",
+    "findings": "Snaps image edges, corners or centers to render borders, render center lines or other strips. Ctrl during an image transform temporarily toggles snapping. These targets are spatial."
+  },
+  {
+    "page": "editors/video_sequencer/preview/display/display_mode.html",
+    "findings": "Luma Waveform retains horizontal position from the source image, plots brightness vertically and uses intensity for pixel count. RGB Parade shows separate channel waveforms. Vectorscope angle gives hue and distance gives saturation. Histogram plots per-channel intensity counts across the full frame. The figures map bright sky, darker mountains and sea to distinct waveform heights and show the corresponding vectorscope and histogram of a dark shot."
+  },
+  {
+    "page": "editors/video_sequencer/preview/display/gizmos.html",
+    "findings": "The preview header toggles gizmos globally, with separate switches for navigation and the active tool's gizmo."
+  },
+  {
+    "page": "editors/video_sequencer/preview/display/index.html",
+    "findings": "Routes image preview and scopes, gizmo visibility, and diagnostic overlays."
+  },
+  {
+    "page": "editors/video_sequencer/preview/display/overlays.html",
+    "findings": "The global toggle controls image outlines, 2D Cursor, reference-frame overlay, safe areas, composition guides, metadata and annotations. Individual toggles let a diagnostic overlay remain visible while editing."
+  },
+  {
+    "page": "editors/video_sequencer/preview/header.html",
+    "findings": "Refresh All reloads external files. Sequence Render Image and Sequence Render Animation use preview shading for Scene Strips unless changed to Rendered or the top-level Render workflow is used. Sequence Render Animation takes an active Preview Range into account. Move Origin changes the transform pivot without moving the image. Fit and Fill preserve aspect, Stretch changes it. Preview can display Color & Alpha or color only, and Export Subtitles includes all Text strips."
+  },
+  {
+    "page": "editors/video_sequencer/preview/index.html",
+    "findings": "Routes playback controls, header menus, tools, sidebar, pivot and snapping, scopes and overlays in the picture preview."
+  },
+  {
+    "page": "editors/video_sequencer/preview/introduction.html",
+    "findings": "Preview shows the current edit and supports image transforms and scopes. Use middle mouse to pan, wheel or numpad to zoom, and Home to fit. The supplied diagram distinguishes project dimensions from the scaled source. Footer controls cover transport, synchronization and keying."
+  },
+  {
+    "page": "editors/video_sequencer/preview/sidebar.html",
+    "findings": "Scene Size shows full-resolution media without proxies. Channel 0 shows all channels and a positive value caps the visible stack. Zebras flag brightness past the chosen threshold and Show Missing Media displays magenta. Frame Overlay supports Rectangle, Reference and Current, plus Overlay Lock to pin the reference while scrubbing. The 2D Cursor is centered at zero with edges ±0.5. Guides and Scene Strip Display affect preview presentation. Metadata follows visible unaffected media and can differ from the selected strip's source."
+  },
+  {
+    "page": "editors/video_sequencer/preview/toolbar.html",
+    "findings": "Move and Scale cycle global axis, local axis and unconstrained on repeated X or Y. Rotate honors the pivot and offers 5-degree snapping, with optional 10% increments for Scale. The Transform gizmo's center moves, outside handle rotates, corners scale uniformly and sides scale along one axis. Sample reports coordinates from the top left and source RGBA plus color-managed RGB, HSV and luminance."
+  },
+  {
+    "page": "editors/video_sequencer/sequencer/channels.html",
+    "findings": "Time runs horizontally and higher channels appear in front for visual strips. Overlapping strips require different channels. The Channel region lets you name, mute or lock a whole channel, with strip-level controls available individually."
+  },
+  {
+    "page": "editors/video_sequencer/sequencer/display.html",
+    "findings": "Timeline overlays include cached frames, source paths, durations, trimmed offsets and opacity or volume curves. Thumbnail size tracks vertical zoom and can show only strip ends or run continuously. Waveforms can be global, per-strip or off, with Full amplitude or Half level display."
+  },
+  {
+    "page": "editors/video_sequencer/sequencer/index.html",
+    "findings": "The timeline view groups the channel region, timecode, playhead, strip tracks, scrollbars, toolbar and sidebar. The annotated example identifies aligned Movie and Sound strips in adjacent tracks."
+  },
+  {
+    "page": "editors/video_sequencer/sequencer/introduction.html",
+    "findings": "The Sequencer view is the editing timeline, where strips are placed within stacked channels."
+  },
+  {
+    "page": "editors/video_sequencer/sequencer/navigating.html",
+    "findings": "Frame operations focus selected strips, all content, preview or scene ranges. PageUp and PageDown jump among strip borders and Alt selects centers. Ctrl-E refreshes external files. An active Preview Range limits playback and Sequence Render Animation. Sync Visible Range coordinates horizontal editor views, and Sync Scene Time can follow the active scene strip. Dragging from a strip can solo it temporarily. The playhead frame is synchronized with other editors."
+  },
+  {
+    "page": "editors/video_sequencer/sequencer/sidebar/cache.html",
+    "findings": "Raw caches decoded media for responsive adjustments and Final caches composited frames for playback. Cache overlays show Raw in red below and Final in blue above the affected timeline frames. Prefetch loads upcoming frames in the background, with Scene strips excluded by the documentation."
+  },
+  {
+    "page": "editors/video_sequencer/sequencer/sidebar/index.html",
+    "findings": "Routes preview-frame caching and source proxy settings. Cache controls are global to the editor, and proxy settings include project storage and per-strip controls."
+  },
+  {
+    "page": "editors/video_sequencer/sequencer/sidebar/proxy.html",
+    "findings": "Choose proxy sizes in Preview or configure per-strip sizes, overwrite settings, quality and custom paths in the Sequencer sidebar. Storage can be centralized by project. Rebuild generates proxies and timecode indices, and Preview mode provides Setup and Rebuild through View > Proxy. Use Scene Size for original media inspection."
+  },
+  {
+    "page": "editors/video_sequencer/sequencer/toolbar.html",
+    "findings": "Blade point cuts can be soft, recoverable through handles, or hard, recoverable by changing Hold Offset. Box Blade removes the enclosed content. Remove Gaps ripples only the intersected channels, and Shift suspends it for that gesture. Ignore Selection and Ignore Connections change cut coverage. Slip moves source frames within the strip and C toggles its range limit."
+  },
+  {
+    "page": "editors/video_sequencer/sequencer_preview.html",
+    "findings": "The combined view shares one editor, toolbar and sidebar for the timeline and image. Separate Preview and Sequencer areas give access to tools such as Move and Rotate and let each area be arranged or maximized independently."
+  }
+]

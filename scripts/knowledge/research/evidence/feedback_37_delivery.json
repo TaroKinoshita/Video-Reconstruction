@@ -1,0 +1,12 @@
+{
+  "transport": "local MCP stdio",
+  "query": "book covers came out white",
+  "top_card": "bookbinding_dye_corner_scuff",
+  "units": 458,
+  "corpus_revision": "8cceb16bb06107aa2621364c8c224361081412a50b5d3fca9bbc78261adc7e60",
+  "resolved": [
+    "evidence/feedback_37_renders_5_2_0.json#/comparison",
+    "evidence/feedback_37_renders_5_2_0.json#/records",
+    "evidence/feedback_37_renders_5_2_0.json#/palette_rgb"
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "page": "addons/rigify/basics.html",
+    "findings": "Add a predefined meta-rig, match the geometry, and generate from Armature properties in Object Mode. For Pose Mode fitting, connected children cannot translate independently; scale the parent and apply the fitted pose as rest pose. The manual uses meter-scale proportions. Preserve the editable meta-rig and keep it and the target rig visible for regeneration. Target Rig determines which object is overwritten; an empty target creates a new object even when the name matches. The Advanced panel figure locates the rig, UI script, widget collection, widget update, mirror, and optional post-generation script settings. Mesh binding is separate: deform bones are in DEF and legacy eyes and teeth use Child Of. Upgrading a legacy face can preserve skinning, while poses and animations may need rework. For linked use, group the generated rig and its mesh in a collection, link it, and make a library override. The UI text block links with the rig and needs to be run or loaded after saving and restarting."
+  },
+  {
+    "page": "addons/rigify/bone_positioning.html",
+    "findings": "The front and side views show facial loops, outer edges, and bridging bones. Preserve coincident heads and tails at face merge points or control generation may split or fail. Align the eye bone to the eye pivot, facing forward on Y with length matching the radius, and point the face master upward. Keep the torso spine near the center with a small backward offset. Place slight elbow and knee bends in their intended planes, and cover heel width at its floor contact. Snap finger joints to mesh knuckle-loop centers and verify the curl by scaling the generated finger master. Use the bone roll and Bend Rotation Axis settings if it curls in the wrong plane. The palm figures show spaced heads, which Rigify uses to derive the palm hierarchy."
+  },
+  {
+    "page": "addons/rigify/feature_sets.html",
+    "findings": "Feature Sets extend Rigify with meta-rigs and rig types, installed from ZIP files through Rigify settings. The examples distinguish repackaged legacy rigs with changed names from experimental components. Check a meta-rig's named rig types against available feature sets before regeneration."
+  },
+  {
+    "page": "addons/rigify/index.html",
+    "findings": "The add-on index routes initial fitting, generation and linking, generated animation controls, custom meta-rigs, bundled component types, and Feature Sets to their individual references. It identifies Rigify as a bundled modular rigging add-on with controls in armature, bone, and viewport panels."
+  },
+  {
+    "page": "addons/rigify/introduction.html",
+    "findings": "Rigify generates bones, controls, and animation mechanisms from modular components. Mesh skinning remains a separate step. The manual describes generated rigs as usable without enabling the add-on, regeneration after editing the meta-rig, and animation sharing across characters that use a common meta-rig. It also documents enabling Rigify in Preferences."
+  },
+  {
+    "page": "addons/rigify/rig_types/basic.html",
+    "findings": "Single-bone types are assigned per bone and can have children with other types. basic.copy_chain needs at least two connected bones. Moving basic.pivot's pivot control relocates the pivot; rotating or scaling it transforms children. The master control enables options such as parent switching. The injected and held_object tags make a suitable held-object parent available to sibling finger rigs. basic.raw_copy avoids the normal ORG prefix and can retarget constraints by naming them with an @bone suffix. Explicit root parenting is needed for a parentless raw-copy bone when relinking is enabled and root parenting is desired. basic.super_copy can route CTRL: and DEF: constraints to generated control or deform bones."
+  },
+  {
+    "page": "addons/rigify/rig_types/face.html",
+    "findings": "face.skin_eye needs upper and lower skin chains marked .T and .B, with coincident ends at the eye corners. It generates aim controls and surfaces the lid-follow influence, with optional eye and iris deforms and lid detachment. face.skin_jaw expects each lip loop to contain four chains named by top/bottom and left/right symmetry. It sorts loops by corner-to-center distance and blends jaw and mouth controls across them. face.basic_tongue exposes B-Bone segmentation and the primary control collection."
+  },
+  {
+    "page": "addons/rigify/rig_types/faces.html",
+    "findings": "faces.super_face is the legacy bundled face rig. Its expected sample bones must be parented to the master that carries the face rig type. The manual marks it as being deprecated in favor of the modular skin and face components."
+  },
+  {
+    "page": "addons/rigify/rig_types/index.html",
+    "findings": "Rigify Type is found under Bone properties with a meta-rig bone selected in Pose Mode. This index covers bundled types and links the basic, spine, limb, legacy face, skin, and modular face component references."
+  },
+  {
+    "page": "addons/rigify/rig_types/limbs.html",
+    "findings": "The figures show three connected bones for the arm and four for the leg, plus a separate unconnected heel bone parented to the foot. The paw can include an optional digit. Front paws need slight initial joint bends and rear paws work best with thigh and paw nearly parallel. Separate IK Toe is needed for fully correct IK-FK snapping across leg poses. Finger IK temporarily pins a tip while starting from the FK shape; automatic bend-axis mode recalculates generated roll and manual mode copies meta-rig roll. The legacy super_limb wrapper still appears in the figures. Super Palm starts at the inner palm with the generated main control at the outer palm. Spline Tentacle supports stretch-to-fit, direct tip control, or manual squash and stretch; beyond 180 degrees direct tip control needs an End Twist Estimate to avoid flipping."
+  },
+  {
+    "page": "addons/rigify/rig_types/skin.html",
+    "findings": "Overlapping control nodes from B-Bone skin chains merge. Ownership follows heuristics for hierarchy and symmetry, with Chain Priority as an override. Smooth connections between matching or mirrored ends require enabling the relevant option on both chains. basic_chain bridges points without built-in control interpolation; one segment reduces it to a Stretch To bone. stretchy_chain propagates endpoint and optional middle motion with falloff, optionally measured along the chain, and can share twist or scale with merged chains. An anchor wins the merge as a zero-length chain and can supply constraints; a glue bone must overlap an existing control at its head and can resolve a second control at its tail. The basic parent controller changes child-control locations through its transform without driving their orientations or scales."
+  },
+  {
+    "page": "addons/rigify/rig_types/spines.html",
+    "findings": "super_spine wraps basic spine, head, and tail and needs at least three connected bones for the base. The figures show the minimum chain, a default head-and-spine chain, and an extended chain partitioned into tail, spine, and head. The composite tail bone direction is reversed relative to basic_tail. The last bone is the head and a neck position at the last bone skips neck generation. Tail Position leaves the following bone for hips. Basic Spine can add FK controls; Basic Tail can copy local rotation along selected axes, and Super Head provides follow-torso controls."
+  }
+]

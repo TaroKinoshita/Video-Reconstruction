@@ -1,0 +1,22 @@
+# Build a rounded pipe or trim centerline
+
+- Scope: Blender 5.2.0 LTS, one right angle and two close corners; no manufacturing preset.
+- Keep a separate editable path; choose Arc for explicit circular routing or Fillet for control-point corners.
+- Arc angles use radians; tested pi/2 with radius 1/2 doubled path length.
+- Connect Center adds radial path edges; Invert chooses complementary route, not Reverse.
+- Fillet Radius controls path bend; profile radius controls thickness. Record both.
+- Tested path radius .25 m, profile .035 m; Poly Count 1/8 changed visible corner faceting.
+- Fillet Menu: inputs['Mode'].default_value='Poly' or 'Bézier'.
+- Bezier mode did not convert POLY input; real Bezier input responded to spline evaluation resolution.
+- Limit Radius removed backtracking on two .3 m fillets sharing .4 m, but left one zero-length edge/seam.
+- Reducing radius to .18 m left clearance and removed that selected defect in the render.
+- Inspect the generated path before Curve to Mesh; a checkbox is not mesh validity proof.
+- Hero LOD (inference): preserve bend/section dimensions, silhouette, junction detail and editable paths.
+- Ordinary LOD (inference): reduce path/section samples independently without changing intended clearance.
+- Background LOD (inference): simple sections and fewer samples; retain alternate-view path plausibility.
+- Failure: radius overlaps, coincident tangent samples or low-count chamfer mistaken for a round bend.
+- Visual question: is the bend smooth and free of the selected seam? If no, inspect count/radius/zero edges.
+- Five fillet sweeps rendered; Arc/Bezier-mode type controls numeric-only.
+- Sources: Arc, Fillet Curve; prior Curve to Mesh/Set Spline Resolution prerequisites.
+- Evidence: `../evidence/bends_summary_5_2_0.json`, `../CURVE_BENDS_READING.md`.
+- Pending: arbitrary angles/fields/joins, hollow walls, self-intersections, animation and performance.

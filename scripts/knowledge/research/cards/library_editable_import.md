@@ -1,0 +1,24 @@
+# Import reusable parts with an explicit editing scope
+
+- Scope: Blender 5.2 manual; data-ownership probes in 5.2.0 LTS, no rendering.
+- Start from a clearly rooted Collection; preserve separate prop Objects/parents.
+- Append: `with bpy.data.libraries.load(path, link=False) as (src, dst): ...`.
+- Request explicit data names; afterwards link returned Collection into the intended Scene.
+- Link for source-following reuse; place via a local Collection-instance Object if movement is needed.
+- Marking: `id.asset_mark()` adds metadata; it does not save/publish the asset.
+- Inspect Object, Mesh and Material `library`, `is_editable` and identities separately.
+- Local Object copy: `copy = source.copy()`; place it in a local Collection.
+- Independent shape: `copy.data = source.data.copy()`; Material slots remain shared.
+- Independent finish: copy/remap required Materials explicitly as well.
+- `make_local()` return can remain linked for an indirectly used Object; read back.
+- `reuse_local_id=True` kept Mesh/Material shared across tested repeated imports.
+- Size/origin: preserve source units/origin; one-metre fixture triangle is diagnostic only.
+- Hero LOD (inference): unique needed geometry/materials; preserve editable components.
+- Ordinary LOD (inference): share reusable dependencies unless variation needs a copy.
+- Background LOD (inference): Collection instances can reduce duplication; owner movement is distinct from geometry editing.
+- Failure: local Object or separate names alone do not prove independent editing.
+- Check: edit a research copy's vertex/material; compare other IDs and source values.
+- Visual question: do untouched copies keep their intended shape/finish? If no, inspect sharing.
+- Sources: Asset Libraries Introduction; Link & Append; Library Overrides.
+- Evidence: `../evidence/library_probe_5_2_0.json`; limits in `../LIBRARY_READING.md`.
+- Pending: nested dependencies, images/packing, reload, save/reopen, catalog publishing.

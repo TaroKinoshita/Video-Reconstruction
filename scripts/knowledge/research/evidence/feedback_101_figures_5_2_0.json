@@ -1,0 +1,37 @@
+{
+  "scope": "Blender 5.2 viewport display, navigation, modes and previews",
+  "manual_figure_sha256": {
+    "editors_3dview_display_gizmo_options-all.png": "27e476dc9ae3e19610d405ec7db3410a505a8bfec26f52fc0ab8755c162eb14c",
+    "editors_3dview_display_gizmo_options-rotate.png": "7f4d50d820c999b94658d1a08afd6308a58f9aa81e314e9f706a56aec8601c93",
+    "editors_3dview_display_gizmo_options-scale.png": "90593d46a50afce4577dc07b473ba1fdb449916fdde3fe8e341ab1e3a3f405c1",
+    "editors_3dview_display_gizmo_options-translate.png": "a5baeea95090620b168ce538fb9d3706dc42f2c645e9d392728d8370ad6e48f8",
+    "editors_3dview_introduction_3d-view-header-object-mode.png": "42906fb689dfd5d0b716e093828c2aa0310c2113ea6e2f658c667107cd94a33e",
+    "editors_3dview_modes_menu.png": "e26d221923685a781666fa0f35a1370db25bae08f38d643a026b347d9b3bfc4d",
+    "editors_3dview_navigate_introduction_gizmo.png": "de1229911637af3c4b3906dc639dc069b957eeb14fe7b3e0d79dded0ae7bae33",
+    "editors_3dview_navigate_introduction_gizmo_camera_view.png": "9c656ca310bb715dd0cb9d1ab61d7bb246c5371845dad9042fdc7975cf84be1e",
+    "editors_3dview_navigate_local-view_local1.png": "4896e54d7c0daf83773e137a1d70f0c8a70fed95e376a4a7f3df2fdfe9203c22",
+    "editors_3dview_navigate_local-view_local2.png": "bea5b98e29a8d2311d151c7b69ff87ca3dbd1b8c8a7bdca0c8cf2f7b1e2f6ba4",
+    "editors_3dview_navigate_projections_view-orthographic.png": "da7beac7a5b5a899cc4131500701d1ed1b2d7ca49c2cb8658906e937e50ee2a7",
+    "editors_3dview_navigate_projections_view-perspective.png": "fde0a39ceabd56339908fc7425b5f68b267757c21435cdec41914948c6d8cd57",
+    "editors_3dview_navigate_regions_border1.png": "f66dcdba553f032edb80cb1a6a778cf21dfa88cea9eed100664d2363e1e754e6",
+    "editors_3dview_navigate_regions_border2.png": "b8d3d5dcb17cc93cc0647c49f96b617b3310f6c108d64e4f4316e4ac5d0a28a6",
+    "editors_3dview_navigate_regions_border3.png": "06fe7fb4bbcdb9bda36a7e6088aa9b46f8a3c8d30cf11815b15688d4575a2ef3",
+    "editors_3dview_navigate_regions_render-border-1.png": "a9ddfe6aa6b44d90a43542fd50567ad7621783277d1df352e31bc1bcf2706fdc",
+    "editors_3dview_navigate_regions_render-border-2.png": "fb0f68e0184190410789061df0bd5d525bff5400f7a51b9ca3073b20af81ec4c",
+    "editors_3dview_navigate_views_quad.png": "e88c887f55dfc46ec104e1f1fe23ff2ff92fc6849e171b8175e7d4fbfdbb2d95",
+    "editors_3dview_navigate_walk-fly_view-navigation-panel.png": "72abe5dcd7b86e397ea272d3a1b1ebb49d3166650f74a2df0e2550db16e158ab",
+    "editors_3dview_viewport-render_example-cycles-render.jpg": "b977968c2f18c69dbdaa712cecec8ba028a012230203062a1f46956bb1534e40",
+    "editors_3dview_viewport-render_example-eevee-render.jpg": "3f797ee24bd99a7daac62c3919df126fe58c410c8d81c99a176973cd5c7df969",
+    "editors_3dview_viewport-render_example-workbench-render.jpg": "862f3489de7b7b294e57ec4fdd37069edf02d0482783c1e74f0ab11cdbde8323"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "f6dd5116073f6946235215c67d944db25122d038679e476ba3cca518a1e272fe",
+    "manual_02.png": "35f0b3a493403cabfb0e949f718aa0011e388a33d8cb41f65b14ffb078413003",
+    "manual_03.png": "df7c4a46651793456cdb2ad483cf68a2e90782adcc271e1876b4be926902b9cf",
+    "manual_04.png": "e191fc01429ef400338c164aa5091d7e70dcf1bf8ca48617681bc57a093e6007",
+    "manual_05.png": "98512a9aeb7bf1aaae910b4a9e7aa396ef96edc430e71ecb1d9be6993763821e",
+    "manual_06.png": "e611129c25f8dd8f2a1b34bc1b3ee56ee6ed2034315aed8a51a03657c22f8817",
+    "manual_07.png": "bc4e3f2f7ada8e12439a01a5de70b6d4fb4927221e445675e7a3a3a37ad75abb",
+    "manual_08.png": "8c12c63d1e370ed38ffe389f5fe9553461316a5dca2762ab8e4656e4794b742e"
+  }
+}

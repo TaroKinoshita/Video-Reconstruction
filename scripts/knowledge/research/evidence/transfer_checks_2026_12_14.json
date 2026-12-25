@@ -1,0 +1,154 @@
+{
+  "runtime": "5.2.0 LTS",
+  "uv": {
+    "stretched": {
+      "status": "fail",
+      "object": "Panel",
+      "layer": "UVMap",
+      "image_aspect": 1.0,
+      "limit": 1.2,
+      "usable_triangles": 2,
+      "collapsed_uv_triangles": 0,
+      "degenerate_faces": 0,
+      "above_limit": 2,
+      "peak_ratio": 2.0,
+      "median_ratio": 2.0,
+      "scope": "Named UV coordinates only. Verify shader mapping and intentional distortion separately."
+    },
+    "corrected_aspect": {
+      "status": "pass",
+      "object": "Panel",
+      "layer": "UVMap",
+      "image_aspect": 2,
+      "limit": 1.2,
+      "usable_triangles": 2,
+      "collapsed_uv_triangles": 0,
+      "degenerate_faces": 0,
+      "above_limit": 0,
+      "peak_ratio": 1.0,
+      "median_ratio": 1.0,
+      "scope": "Named UV coordinates only. Verify shader mapping and intentional distortion separately."
+    },
+    "missing": {
+      "status": "fail",
+      "reason": "Missing named UV layer.",
+      "layer": "Missing"
+    },
+    "unknown": {
+      "status": "review",
+      "reason": "Select a mesh object."
+    },
+    "collapsed": {
+      "status": "fail",
+      "reason": "No usable triangles.",
+      "collapsed_uv_triangles": 2
+    }
+  },
+  "woven": {
+    "bands": {
+      "status": "pass",
+      "light": [
+        306,
+        248,
+        8,
+        4
+      ],
+      "dark": [
+        334,
+        248,
+        8,
+        4
+      ],
+      "median_display_luma": [
+        150.64920621979235,
+        110.02640864109993
+      ],
+      "gap": 40.62279757869241,
+      "minimum": 25,
+      "resolution": [
+        640,
+        480
+      ],
+      "scope": "Local band contrast only. Confirm crop placement, texture and folds visually."
+    },
+    "same_band": {
+      "status": "fail",
+      "light": [
+        306,
+        248,
+        8,
+        4
+      ],
+      "dark": [
+        315,
+        248,
+        8,
+        4
+      ],
+      "median_display_luma": [
+        150.64920621979235,
+        149.58100628346205
+      ],
+      "gap": 1.068199936330302,
+      "minimum": 25,
+      "resolution": [
+        640,
+        480
+      ],
+      "scope": "Local band contrast only. Confirm crop placement, texture and folds visually."
+    },
+    "outside": {
+      "status": "review",
+      "reason": "Choose two in-frame rectangles."
+    }
+  },
+  "image": "runs/knowledge_pilot/gpt_woven_validation_2026_12_14/woven.png",
+  "throw_stages": {
+    "scene": "runs/knowledge_pilot/gpt_woven_validation_2026_12_14/material_comparison.blend",
+    "order": "Cumulative, disable Subsurf then Solidify on a disposable copy.",
+    "measurements": {
+      "evaluated": {
+        "status": "fail",
+        "object": "Throw",
+        "layer": "Rest meters",
+        "image_aspect": 1.0,
+        "limit": 1.2,
+        "usable_triangles": 44880,
+        "collapsed_uv_triangles": 0,
+        "degenerate_faces": 0,
+        "above_limit": 8781,
+        "peak_ratio": 36.3400310553963,
+        "median_ratio": 1.0357956637355898,
+        "scope": "Named UV coordinates only. Verify shader mapping and intentional distortion separately."
+      },
+      "disabled_Subsurf": {
+        "status": "fail",
+        "object": "Throw",
+        "layer": "Rest meters",
+        "image_aspect": 1.0,
+        "limit": 1.2,
+        "usable_triangles": 10800,
+        "collapsed_uv_triangles": 420,
+        "degenerate_faces": 0,
+        "above_limit": 1019,
+        "peak_ratio": 5.190647358660933,
+        "median_ratio": 1.0338399405071632,
+        "scope": "Named UV coordinates only. Verify shader mapping and intentional distortion separately."
+      },
+      "disabled_Solidify": {
+        "status": "fail",
+        "object": "Throw",
+        "layer": "Rest meters",
+        "image_aspect": 1.0,
+        "limit": 1.2,
+        "usable_triangles": 5400,
+        "collapsed_uv_triangles": 0,
+        "degenerate_faces": 0,
+        "above_limit": 313,
+        "peak_ratio": 3.9147020523817906,
+        "median_ratio": 1.0073860205594847,
+        "scope": "Named UV coordinates only. Verify shader mapping and intentional distortion separately."
+      }
+    }
+  }
+}

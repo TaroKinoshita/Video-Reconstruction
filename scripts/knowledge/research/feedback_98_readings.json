@@ -1,0 +1,62 @@
+[
+  {
+    "page": "sculpt_paint/sculpting/brushes/boundary.html",
+    "findings": "Boundary finds the nearest open edge to the active vertex, also counting edges next to hidden geometry. The white origin line shows the reach and the cursor color marks the active edge. Bend rotates about local Y and Expand moves along local X, with regular quad topology preferred. Inflate, Grab, Twist and Smooth are additional modes. Boundary Falloff can be Constant across the edge, radius-limited, looped, or looped with alternating direction. Set Boundary Origin Offset relative to radius and choose Cloth Simulation as the deformation target for cloth behavior."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/cloth.html",
+    "findings": "Cloth Brush simulates under the cursor. Local uses a fixed region, Dynamic follows the brush within a fixed radius, and Global simulates the mesh. Simulation Limit is relative to radius, Simulation Falloff defines the transition, and Pin Simulation Boundary restrains boundary vertices. Smaller brushes reduce computation. Persistent reuses a base between strokes; Set Persistent Base updates that base for another layer of deformation. Deformation includes Drag, Push, Pinch Point or Perpendicular, Inflate, Grab, Expand and Snake Hook. Radial and Plane govern force shape. Cloth Mass, Damping and Soft Body Plasticity tune the response. Enable Use Collisions and Collision physics on the other object for interaction."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/elastic_deform.html",
+    "findings": "Elastic Deform gives a soft response under Grab, Bi-scale Grab, Tri-scale Grab, Scale and Twist. The two multiscale grab variants concentrate influence increasingly near the center. Ctrl follows the active vertex normal. Higher Volume Preservation can produce more bulging, so inspect the surrounding form after deformation."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/grab.html",
+    "findings": "Grab moves the vertices captured under the brush at stroke start. Size and Strength pressure and Auto-Smooth are unsupported for this brush, and its Normal Radius setting is visually applied to the cursor. Grab Active Vertex maximizes effect at the selected vertex and displays the actual base cage under the cursor. Grab Silhouette works on the side identified from curvature, view and stroke start, as shown by a leg with only its underside moved. Projected falloff can reach across view depth, and can begin outside the visible mesh in the cape example."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/pose.html",
+    "findings": "Pose provides armature-like geometry deformation. Its origin comes from Topology, Face Sets (one pose segment per set) or Face Sets FK (active set as control). Rotate/Twist uses Ctrl to twist and disables IK segments in that mode; Scale/Translate uses Ctrl to move, and Squash/Stretch scales the axes differently. Set Pose IK Segments, Origin Offset, falloff smoothing and Keep Anchor Point for chain shape. Connected Only limits deformations to attached mesh; when disabled, Max Element Distance governs search for loose parts and affects performance. The tool can target Cloth Simulation."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/rotate.html",
+    "findings": "The Rotate brush takes its initial drag direction as zero and rotates geometry as the cursor moves around the center, supporting a local swirl."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/snake_hook.html",
+    "findings": "Snake Hook dynamically picks up and releases vertices as it pulls a form. Rake rotates geometry with the direction of the stroke. Magnify above 0.5 counters volume loss according to the manual. Radius Falloff applies at the tip, while Elastic deformation influences the whole mesh."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/thumb.html",
+    "findings": "Thumb resembles Grab but constrains movement to the area plane along the surface. It supports reshaping a local surface direction without pulling strongly out of the overall shape."
+  },
+  {
+    "page": "sculpt_paint/sculpting/toolbar.html",
+    "findings": "The toolbar figures organize Brush, primitive tools, gestures, the three filters, single-click Face Set and color actions, and transforms and annotations. Filters are described as acting on unmasked and visible vertices. Interactive primitives are unavailable with Dyntopo or an active Multires modifier."
+  },
+  {
+    "page": "sculpt_paint/sculpting/tools/add_object_tools.html",
+    "findings": "Sculpt Mode can place a cube, cone, cylinder, UV sphere or icosphere interactively. The add tools are unavailable with Dyntopo or an active Multiresolution modifier, so check the topology mode before planning primitive placement."
+  },
+  {
+    "page": "sculpt_paint/sculpting/tools/brush_tool.html",
+    "findings": "The Sculpt Brush tool hosts the currently active sculpt brush. Selecting an asset from the shelf or selector also activates the Brush tool."
+  },
+  {
+    "page": "sculpt_paint/sculpting/tools/color_filter.html",
+    "findings": "Color Filter acts on the active Color Attribute. LMB Fill uses current color and strength, Ctrl-LMB uses secondary color, drag adjusts the strength, and Ctrl-X applies a full-strength fill. Check active versus unified paint color. Hue, Saturation, Value, Brightness, Contrast, Smooth, and individual channel filters operate on the stored colors; the Toolbar reference describes the shared visibility and mask scope."
+  },
+  {
+    "page": "sculpt_paint/sculpting/tools/index.html",
+    "findings": "The Tools index links the individual brush and primitive entry points, gesture tools, Line Project, Mesh/Cloth/Color filters, Face Set editing, Mask by Color and transforms. All its linked tool pages have corresponding close readings."
+  },
+  {
+    "page": "sculpt_paint/sculpting/tools/mesh_filter.html",
+    "findings": "Mesh Filter applies a deformation across the active mesh with visibility, masks and auto-masks considered. Drag direction can invert the effect. Smooth polishes or removes volume, Relax targets quad distribution, Relax Face Sets smooths set boundaries, and Surface Smooth exposes Shape Preservation and Per-Vertex Displacement. Sharpen combines curvature-sensitive creasing with surface polishing and has Smooth Ratio, Intensify Details and Curvature Smooth Iterations. Erase Displacement resets Multires detail and negative effect can increase it. Strength, Deformation Axis, and Local/World/View orientation determine the applied displacement."
+  },
+  {
+    "page": "sculpt_paint/sculpting/tools/transforms.html",
+    "findings": "Sculpt Move, Rotate, Scale and Transform act on the unmasked mesh. In All Vertices mode the transform uses the full eligible mesh, and in Elastic mode the cursor radius sets the influence region for a simulated elastic response. The Sculpt introduction explains the separately managed pivot."
+  }
+]

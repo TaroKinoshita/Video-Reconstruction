@@ -1,0 +1,22 @@
+# Vessel from an editable radial profile
+
+- Status: zero-pitch full-revolution profile checked in Blender 5.2.0; helices and Axis Object modes pending.
+- Build an edge-only XZ profile with radius on X, height on Z and rotation axis Z.
+- Include outer wall, lip, inner wall and base thickness deliberately; one outer curve is not a thick vessel.
+- Diagnostic dimensions: radius up to 0.42, height 1.1, lip radial difference 0.05 scene units; not product standards.
+- Add `obj.modifiers.new(name,'SCREW')`; set `axis='Z'`, `angle=2*math.pi`, `screw_offset=0`, `iterations=1`.
+- Python angle uses radians; do not copy 360 into it as if it were the UI's degree display.
+- Set viewport `steps` and `render_steps` separately. Tested 8 and 48 for each paired render.
+- Set `use_merge_vertices=True` with an appropriate `merge_threshold`; the probe used 0.0001 at identity scale.
+- Axis merge requires zero screw offset; verify evaluated poles rather than relying on coincident-looking vertices.
+- `use_normal_calculate=True` was used for connected edge ordering; inspect actual face orientation separately.
+- `use_smooth_shade=True` smooths shading; it cannot round an 8-sided outline.
+- Important LOD (inference): enough angular divisions for the target camera; retain lip, interior and base profile.
+- Ordinary LOD (inference): reduce angular steps while preserving the visible silhouette and mouth.
+- Background LOD (inference): simplify profile/steps without silently removing meaningful openings or thickness.
+- Failure: angular outline with soft highlights → raise geometric render steps, not only shading smoothness.
+- Failure: unexpected pole gaps → inspect axis alignment, pitch, merge and threshold.
+- Check: is the intended round outline smooth enough? If no, increase actual steps for that view.
+- Check: are lip and inner wall present from above? If no, edit the radial profile; validate another view before delivery.
+- Source: `modeling/modifiers/generate/screw.html`; no imported vessel mesh was used.
+- Evidence: `../evidence/surface_probe_5_2_0.json`, `../evidence/surface_renders_5_2_0.json`; `construction_comparison.png`.

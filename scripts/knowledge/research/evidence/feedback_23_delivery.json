@@ -1,0 +1,8 @@
+{
+  "transport": "MCP stdio",
+  "query": "laplacian deform anchor drift after binding",
+  "card": "laplacian_deform_anchor_transfer",
+  "scope": "tested_runtime_only",
+  "evidence_reference": "evidence/feedback_23_geometry_5_2_0.json#/measurement_summary",
+  "model_calls": 0
+}

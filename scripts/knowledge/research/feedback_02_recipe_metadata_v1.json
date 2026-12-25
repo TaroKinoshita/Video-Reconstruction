@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F02",
+  "status": "served_by_pilot_0.2",
+  "coverage": "Two cards from one controlled pattern study.",
+  "alias_status": "Project vocabulary.",
+  "entries": [
+    {
+      "id": "ornamental_rug",
+      "card": "cards/ornamental_rug.md",
+      "card_sha256": "aec3d887f1218b9987fdb375e5a43060add8d9eda47bb3378e753bccf4e83966",
+      "tags": [
+        "rug",
+        "carpet",
+        "woven cloth",
+        "ornamental rosette",
+        "border",
+        "weave bump"
+      ],
+      "japanese_aliases": [
+        "ラグの柄",
+        "絨毯",
+        "織り目"
+      ],
+      "symptoms": [
+        "Rug looks like dots or a blank medallion."
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "One original procedural atlas study at 800 × 600.",
+      "mandatory_conditions": [
+        "Match the motif pitch to measured rug dimensions and inspect border cropping in the final camera.",
+        "Use named UV binding and pack the original color atlas. Check fine bump with a matched view."
+      ],
+      "application_checks": [
+        "Match the motif pitch to measured rug dimensions and inspect border cropping in the final camera.",
+        "Use named UV binding and pack the original color atlas. Check fine bump with a matched view."
+      ],
+      "source_sha256": {
+        "render/shader_nodes/textures/image.html": "9891879f6fe6ed6cbbd7f11709ab70111f21a16a4c430f672c216ffac4b5823b",
+        "render/shader_nodes/input/uv_map.html": "382e1a6f6df014104412f31aa05eb85ee34502f524f067592e94f111c31606c6"
+      },
+      "detail_notes": "FEEDBACK_02_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_02_READING.md",
+      "claims": [
+        {
+          "id": "packed-physical-pitch-fixture",
+          "statement": "The motif repeated visibly in the scene and the packed atlas and named UV map survived reopening.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_02_renders_5_2_0.json#/surfaces/Rug",
+          "supporting_evidence_refs": [
+            "evidence/feedback_02_renders_5_2_0.json#/records/0",
+            "evidence/feedback_02_renders_5_2_0.json#/matched_detail_difference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "printed_wallpaper",
+      "card": "cards/printed_wallpaper.md",
+      "card_sha256": "3ed06e09e83043881b52ec23d793806740638803b056e656842eef3e5b36f4e6",
+      "tags": [
+        "wallpaper",
+        "printed repeat",
+        "floral motif",
+        "wall pattern",
+        "physical pitch"
+      ],
+      "japanese_aliases": [
+        "壁紙",
+        "壁の柄"
+      ],
+      "symptoms": [
+        "Wall pattern stretches or dominates the room."
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "One original procedural atlas study at 800 × 600.",
+      "mandatory_conditions": [
+        "Match horizontal and vertical physical scale. Set motif phase for the intended visible corners.",
+        "Inspect actual wall dimensions, UV binding and joins. The fixture covers a single panel."
+      ],
+      "application_checks": [
+        "Match horizontal and vertical physical scale. Set motif phase for the intended visible corners.",
+        "Inspect actual wall dimensions, UV binding and joins. The fixture covers a single panel."
+      ],
+      "source_sha256": {
+        "render/shader_nodes/textures/image.html": "9891879f6fe6ed6cbbd7f11709ab70111f21a16a4c430f672c216ffac4b5823b",
+        "render/shader_nodes/input/uv_map.html": "382e1a6f6df014104412f31aa05eb85ee34502f524f067592e94f111c31606c6"
+      },
+      "detail_notes": "FEEDBACK_02_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_02_READING.md",
+      "claims": [
+        {
+          "id": "packed-physical-pitch-fixture",
+          "statement": "The motif repeated visibly in the scene and the packed atlas and named UV map survived reopening.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_02_renders_5_2_0.json#/surfaces/PrintedPaper",
+          "supporting_evidence_refs": [
+            "evidence/feedback_02_renders_5_2_0.json#/records/0"
+          ]
+        }
+      ]
+    }
+  ]
+}

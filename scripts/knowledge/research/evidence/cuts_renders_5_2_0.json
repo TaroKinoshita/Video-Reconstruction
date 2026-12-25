@@ -1,0 +1,443 @@
+{
+  "records": [
+    {
+      "case": "bisect_open",
+      "image": "runs/manual_5_2/experiments/cuts_03/bisect_open.png",
+      "render_invocations": 1,
+      "parameters": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 5,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 4,
+        "nonmanifold_edges": 4,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 3.9999999999999996,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "vertices_coordinates": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            1
+          ],
+          [
+            -1,
+            1,
+            -1
+          ],
+          [
+            -1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            -1
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            -1,
+            -1
+          ],
+          [
+            0,
+            -1,
+            1
+          ]
+        ],
+        "face_centers_and_normals": [
+          {
+            "center": [
+              -1,
+              0,
+              0
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ],
+            "area": 4
+          },
+          {
+            "center": [
+              -0.5,
+              -1,
+              0
+            ],
+            "normal": [
+              0,
+              -1,
+              0
+            ],
+            "area": 2
+          },
+          {
+            "center": [
+              -0.5,
+              0,
+              1
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "area": 2
+          },
+          {
+            "center": [
+              -0.5,
+              1,
+              0
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ],
+            "area": 2
+          },
+          {
+            "center": [
+              -0.5,
+              0,
+              -1
+            ],
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "area": 2
+          }
+        ],
+        "cut_boundary_edges": 4,
+        "face_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "material_face_counts": {
+          "0": 5
+        },
+        "surface_area": 12
+      },
+      "limits": "Simple cube cut by local x=0 plane; cap material assigned explicitly, no claim of automatic UV/color transfer or arbitrary outline filling.",
+      "sha256": "3b4203b00fd9a4f91d4d30ea4d83d91e8fc1b966c5028a7afa4be8b2a4f87033"
+    },
+    {
+      "case": "bisect_capped",
+      "image": "runs/manual_5_2/experiments/cuts_03/bisect_capped.png",
+      "render_invocations": 1,
+      "parameters": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 3.9999999999999996,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "vertices_coordinates": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            1
+          ],
+          [
+            -1,
+            1,
+            -1
+          ],
+          [
+            -1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            -1
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            -1,
+            -1
+          ],
+          [
+            0,
+            -1,
+            1
+          ]
+        ],
+        "face_centers_and_normals": [
+          {
+            "center": [
+              -1,
+              0,
+              0
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ],
+            "area": 4
+          },
+          {
+            "center": [
+              -0.5,
+              -1,
+              0
+            ],
+            "normal": [
+              0,
+              -1,
+              0
+            ],
+            "area": 2
+          },
+          {
+            "center": [
+              -0.5,
+              0,
+              1
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "area": 2
+          },
+          {
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "area": 4
+          },
+          {
+            "center": [
+              -0.5,
+              1,
+              0
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ],
+            "area": 2
+          },
+          {
+            "center": [
+              -0.5,
+              0,
+              -1
+            ],
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "area": 2
+          }
+        ],
+        "cut_boundary_edges": 4,
+        "created_cap_faces": 1,
+        "face_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "material_face_counts": {
+          "0": 5,
+          "1": 1
+        },
+        "surface_area": 16
+      },
+      "limits": "Simple cube cut by local x=0 plane; cap material assigned explicitly, no claim of automatic UV/color transfer or arbitrary outline filling.",
+      "sha256": "0c0cf28dd68d12d355b95aa7957017b80dfed4c37495c86f86bc6ca1bc857d27"
+    }
+  ],
+  "observed_on": "2026-12-06",
+  "manual_source_sha256": {
+    "modeling/meshes/editing/mesh/bisect.html": "8953e67fed17f776dc719f2b29d6303a47cefce3834e8e5cd462a2f8ad4b9307",
+    "modeling/meshes/editing/mesh/delete.html": "bd4a4e31f5e9282ae6f68cde8c2de7711960cb5996288bb003260234febf0b6b",
+    "modeling/meshes/editing/mesh/split.html": "2129d43cc80130f56684601b9a60cefc90d9761ceae547b9eaa8b01fc0624599",
+    "modeling/meshes/editing/mesh/separate.html": "ce8512ef0afe164e6ee471177f6d73b09003b8b00db61e8fd9f67a4962ac2229",
+    "modeling/meshes/editing/face/triangulate_faces.html": "b1832ca3af88ef86dfd70257de005d381b8371bdd934c8fa172a0e9aabb62da5",
+    "modeling/meshes/editing/mesh/knife_topology_tool.html": "e45130cd980200aac315e04eae2d356cb34910df8748fcc2a926940701a7272d",
+    "modeling/modifiers/generate/triangulate.html": "50fa84140f39d82a48a8daef6327915581959ed52c764671a7d80e7224e1954d"
+  },
+  "source_sha256": {
+    "src/vrecon/scene/manual_cuts.py": "81cd54b9fd6e7e660ca4a7254cf9c2c0d22d17fe7619d1d2be183212bfff1d9c",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74",
+    "src/vrecon/scene/manual_editmesh.py": "9d6724bca1d1fca58c029542777b7fba0deb999d4f1b9cc5ba1d1bcab61648dc",
+    "scripts/knowledge/research/checkpoint_cuts.py": "5e1aa7e16b3cef507f39934360845cdebc55f7538f41d9b52275599f8a97f410"
+  },
+  "source_figures_reviewed": {
+    "modeling/meshes/editing/mesh/bisect.html": {
+      "modeling_meshes_editing_mesh_bisect_example.png": "a919ce1d21deb00b4708d96f37794156aa187130cd7298c61e02b34b6eb12e3a",
+      "modeling_meshes_editing_mesh_bisect_uv.jpg": "0d9f981ea1b10e143bcd298db1be06e67cefd3b9bdaf7b58177f5d215d1f24f8"
+    },
+    "modeling/meshes/editing/mesh/delete.html": {
+      "modeling_meshes_editing_mesh_delete_dissolve-example-1.png": "caa1a46ce3bd81c570cf189c2353735d28f1f091da52adb4dc975201e9a54511",
+      "modeling_meshes_editing_mesh_delete_dissolve-example-2.png": "f559f50e1ce9e221415ea22adb6c0f4bf25f13eba8d6ac440386dd26f93d702f",
+      "modeling_meshes_editing_mesh_delete_dissolve-example-3.png": "02d9d8a1f11f7d933d2d8a9784cc49823cc980f9a6d616ee1c636c732ec27906",
+      "modeling_meshes_editing_mesh_delete_dissolve-example-4.png": "63b2cd9e5142bd36c5a7c16f93a9ff3738d90911956478cb2c788d2da771fe1b",
+      "modeling_meshes_editing_mesh_delete_dissolve-faces_before.png": "a78a76c1bfb62b3f0dd03acc1a171f59e5850ca5f5b3b18de9471afa88c42b3e",
+      "modeling_meshes_editing_mesh_delete_dissolve-faces_after.png": "2227c4f29dbe333cd576f0412b45a030a457df28d0cf5e04cb09946d3a3101fc",
+      "modeling_meshes_editing_mesh_delete_limited-dissolve-before.png": "a4e53be70b1c4e3982edb5c34eedae7cb41c450528d7a3084f74b4f996a6d976",
+      "modeling_meshes_editing_mesh_delete_limited-dissolve-after.png": "a4fcf1f1788ac79516aca52005be8c22d72220161dc6448e518a1cf4947831e0",
+      "modeling_meshes_editing_mesh_delete_collapse-before.png": "1a77c189017e496ca0af196871e71fd1c4c96510c3e30610708228836ba00dac",
+      "modeling_meshes_editing_mesh_delete_collapse-after.png": "62ef88f1c2b87bbcc8768009f7d5ac79afdf0c93949ee45aa8416b059b85f61c",
+      "modeling_meshes_editing_mesh_delete_edge-loop-before.png": "7647c6c070b627c45851fd4ac9da47e63a2a7a91a9107a9abfa10058ace142e3",
+      "modeling_meshes_editing_mesh_delete_edge-loop-after.png": "5b7c53838f8d7903f01079fb2e0bb3c54ec911cd8acb5b11b45a0f279ba394ac"
+    },
+    "modeling/meshes/editing/mesh/split.html": {
+      "modeling_meshes_editing_mesh_split_selection.png": "22a32136b4b85e982d4a993a1db0e0c7aa1a7bc53c1420c38a1caa7abe950fdf",
+      "modeling_meshes_editing_mesh_split_faces-by-edges.png": "e00a46bceac7249ad2b8044e20e72632e765945ba064b2cd3c1e891aadefcd1d",
+      "modeling_meshes_editing_mesh_split_faces-and-edges-by-vertices.png": "94c8a67fedfa932d2498fa7a81bbe400fb64fa9b058dcefb92c621468a0c756e"
+    },
+    "modeling/meshes/editing/mesh/separate.html": {
+      "modeling_meshes_editing_mesh_separate_example.png": "d8d44b01f3af1338151e6fa50c862a8068407572845ce68c18e8b8697c6ac6e3"
+    },
+    "modeling/meshes/editing/face/triangulate_faces.html": {},
+    "modeling/meshes/editing/mesh/knife_topology_tool.html": {
+      "modeling_meshes_tools_knife_line-before.png": "67bbd47effb280e31a894c49e6e69455fe914835b7f4cea36e46ffa53bc2242e",
+      "modeling_meshes_tools_knife_line-active.png": "d29f745c7691c40f5153d9ff17be9436210921c3647f1d794bd55d6e3be33a48",
+      "modeling_meshes_tools_knife_line-after.png": "d6f25f06ba68c3bacc12d03778b68f0ef6eca1bfa7021aebea35fc6357468c62",
+      "modeling_meshes_tools_knife-measurement-distance.png": "519036fa95ecb8cab9844ca227f2b26677ac20d1d66f6a790d474c4ed9aa590c",
+      "modeling_meshes_tools_knife-measurement-angles.png": "c12f8d581eb47a0c4c6ff18d556ae96f44c8485b69f76635a0405138a2572a1b",
+      "modeling_meshes_tools_knife-measurement-both.png": "b6ed25aebb6efa191d2d696634b40801f1108717ba6763c3652170145cd2ae31",
+      "modeling_meshes_tools_knife_angle-before.png": "337989d660c18496cee2d776d23d849c4e95bd34858834f04bc541ca258a66f2",
+      "modeling_meshes_tools_knife_angle-after.png": "ce73ecaed56f6eaca080f2e18e2f35e0942ab82ffc9547368ec1fb807337c818",
+      "modeling_meshes_tools_knife_multiple-before.png": "6c2bfac600b227ece5b3d0a0337d0a9644781730c248f6c27e5b92158179aa68",
+      "modeling_meshes_tools_knife_multiple-after.png": "0e9dbbdf28a6c81acfcb941931d66316e96f678a1ef772571e2e97c99eedd40c"
+    },
+    "modeling/modifiers/generate/triangulate.html": {
+      "modeling_modifiers_generate_triangulate_before.png": "e4e8775111cfe4a69e37913d1cd479a1dd313d08ec0dfd4e8a85d3ab7bee79d0",
+      "modeling_modifiers_generate_triangulate_after.png": "e3af5dec2b6282916416e6cca7ed6361227b4cecf6ec8fe0c313ff643aff42ae",
+      "modeling_modifiers_generate_triangulate_panel.png": "dc04327add2af5b7bfd06b54ee706d308433f23030ca95126ef0c20d2bedad04"
+    }
+  },
+  "unique_source_figures_reviewed": 31,
+  "source_contact_sheets_reviewed": {
+    "bisect_0.png": "c0ab32c1e4b8881b4be1b2026077626fab8d1dc2097fb14769f7916c416c07bc",
+    "delete_0.png": "ab6a50f81c1dfae47aa7170be51546cc5bb1080015d5a63ffd39bc30290b6b94",
+    "delete_4.png": "6537ce83288c8c24f144efb02949cfec5af7bd483b1462e0460c198526450f2e",
+    "delete_8.png": "d6577450dadf77c4d39f461bc1921378df538ad6fe092f510159be0fb299102a",
+    "knife_0.png": "434e866ba0b54c440e1059c3f3db0654238592a724d42221febd1b7ab6e3a713",
+    "knife_4.png": "67e6e6173b68bbe998cc2c903633aaa2c72f891df759b5008b93a48d10c949ee",
+    "knife_8.png": "4dd8dcc06042bc880fa3de1964f5db878dd965af63874ea0247e8eb72daf2d69",
+    "separate_0.png": "f47a81f6d7f45dc680929f1d6d3065e3905d6ad159b4e2546d946befa1c50074",
+    "split_0.png": "98459b8b506927e034384e4a20580a7c15cf1c2a1e339064ad8d52af8c0e1eb7",
+    "triangulate_0.png": "8d3278d35ac15c1895566def4d5497db1191d1d9de8363bb73bbfe8589a87e12"
+  },
+  "comparisons_reviewed": {
+    "cuts_comparison.png": "2df7322984cd6120f0d60e932bb6281af98f0fb83887d68ce617c02d9ed02221"
+  },
+  "final_render_invocations": 2,
+  "physical_renderer_invocations_this_batch": 2,
+  "excluded_initial_render_trials": 0,
+  "pre_render_probe_error": "Separate initial mesh.select_all.poll failed in isolated scene; explicit edit_object override fixed it. Failed fixture cleanup verified.",
+  "numeric_execution": "Fourteen BMesh/evaluated cases first pass; two actual Separate cases after one context correction. No interactive Knife experiment.",
+  "probe_sha256": "46a75355a9779c7f781629ac7022976b6b2bffff25da231eead61ddbe73007e7",
+  "summary_sha256": "e56dfef2298650d87f43a330907c6fccd58155a4b17d78e4d61279067be05b33",
+  "api_sha256": "4a0e79dcde6bbcee1e9627f46b9cb08da9ed57f418b0cf7b0cde8afd03ea16ca",
+  "separate_sha256": "359964c081b91736d61744ad286b3206c11032a8c7c6870c25f42d2ca73803da",
+  "final_state": {
+    "version": "5.2.0 LTS",
+    "scene": "Scene",
+    "filepath": "",
+    "object_count": 3,
+    "working_space": "Linear Rec.709",
+    "view_transform": "AgX",
+    "context_mode": "OBJECT",
+    "objects_in_edit_mode": [],
+    "research_names": {
+      "scenes": [],
+      "objects": [],
+      "meshes": [],
+      "materials": [],
+      "lights": [],
+      "cameras": [],
+      "worlds": [],
+      "images": [],
+      "node_groups": []
+    }
+  },
+  "execution": "Unchanged ResearchScene/metrics extracted by AST; full original source submitted through Blender MCP. Scene/view-layer and Separate edit_object overrides explicit.",
+  "limits": [
+    "Simple full-mesh local-plane cut with rectangular cap; explicit cap material, no UI UV/color transfer claim.",
+    "Only two cap appearances rendered. Dissolve/triangulation and actual Separate results are numeric/data evidence."
+  ]
+}

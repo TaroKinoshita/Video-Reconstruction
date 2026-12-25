@@ -1,0 +1,8 @@
+{
+  "transport": "MCP stdio",
+  "query": "transform point versus direction with inverse matrix",
+  "card": "matrix_point_direction_inverse",
+  "scope": "tested_runtime_only",
+  "evidence_reference": "evidence/feedback_27_geometry_5_2_0.json#/measurement_summary",
+  "model_calls": 0
+}

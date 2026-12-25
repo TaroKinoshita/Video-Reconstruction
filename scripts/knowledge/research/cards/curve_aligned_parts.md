@@ -1,0 +1,24 @@
+# Orient repeated parts along a curve
+
+- Scope: Blender 5.2.0 LTS, one open 3D Bezier path and an asymmetric rectangular marker.
+- Keep path editable; Curve to Points -> Instance on Points Points input.
+- Connect Curve to Points Rotation -> Instance on Points Rotation.
+- Tested prototype local Z follows Tangent; local X follows Normal. Model axes/origin deliberately.
+- Prototype .22 x .035 x .075 m is an enlarged diagnostic, not a leaf/fitting production preset.
+- Choose intended roll with Set Curve Normal and Set Curve Tilt before sampling.
+- Normal mode Menu tested 'Minimum Twist', 'Z Up', 'Free'; Tilt is radians, pi/2 tested.
+- Normal method/tilt changed roll without changing the selected sample positions.
+- A circular section can conceal roll; inspect a nonsymmetric marker first.
+- Free +Y was checked only on a planar XZ path; set custom normals after rotations per source.
+- Without Rotation, positions stayed correct but axes did not follow the path.
+- Keep normal method, point sampling and source evaluation as separate decisions.
+- Hero LOD (inference): explicit part axes, controlled roll, accurate path and custom hero parts.
+- Ordinary LOD (inference): share prototype data with measured density and intended roll.
+- Background LOD (inference): fewer simple instances; retain plausible alternate-view structure.
+- Failure: all parts remain world aligned, or frame roll exposes the wrong face.
+- Visual question: do parts follow the path with intended roll? If no, inspect Rotation/axes/mode/tilt.
+- Four Cycles renders checked; no arbitrary no-flip, collision, branching or botanical guarantee.
+- Source Rotation output socket is ROTATION in actual 5.2, despite source's Euler wording.
+- Sources: Curve to Points, Curve Tangent, Normal, Set Curve Normal/Tilt.
+- Evidence: `../evidence/frames_summary_5_2_0.json`, `../evidence/frames_renders_5_2_0.json`.
+- Pending: cyclic seams, vertical/cusp singularities, animation and Free-normal transform ordering.

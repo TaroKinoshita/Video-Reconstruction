@@ -1,0 +1,74 @@
+[
+  {
+    "page": "editors/clip/display/clip_display.html",
+    "findings": "Clip Display RGB switches affect only the preview. Configure actual tracking channels in Track settings for new or existing markers. Render Undistorted and Show Stable apply existing lens and stabilization settings in the preview without modifying footage. Grid compares distorted guides to straight features in the plate. Path colors indicate past red and future blue, and Info reports status. The 3D Markers overlay instead colors reprojected points by agreement with 2D tracks, with green near and red far. Mute Footage makes marker motion easier to isolate."
+  },
+  {
+    "page": "editors/clip/display/gizmo.html",
+    "findings": "The Movie Clip Editor's Gizmos popover toggles navigation handles for zooming and panning independently of clip and mask overlays."
+  },
+  {
+    "page": "editors/clip/display/index.html",
+    "findings": "The Display index routes gizmos, spline and mask overlays, clip preview and tracking marker display to their separate controls."
+  },
+  {
+    "page": "editors/clip/display/mask_display.html",
+    "findings": "Mask Display Spline must be visible to edit curves. Alpha Channel shows a grayscale matte with black excluded and white included. Combined keeps the clip visible and darkens excluded pixels by the blending factor."
+  },
+  {
+    "page": "editors/clip/index.html",
+    "findings": "The Movie Clip Editor index leads to Tracking and Mask mode interface, clip and mask display, and footage, track, stabilization and view panels. Specialized tracking operations are documented in the Motion Tracking chapter."
+  },
+  {
+    "page": "editors/clip/introduction.html",
+    "findings": "The Clip view is for placing markers, Graph plots marker motion speed, and Dope Sheet shows the marker keyframe timeline. Tracking and Mask mode change tool availability. L Toggle Lock Selection pans to follow selected markers; the Track lock stops edits to the active marker. Clips can be video or image sequences. The figures locate the tracking panel and distinct Mask header."
+  },
+  {
+    "page": "editors/clip/sidebar.html",
+    "findings": "The footage proxy panel distinguishes Build Original and Build Undistorted. Build Proxy/Timecode creates selected resolutions and indices; default storage is BL_proxy next to the footage. The chosen Proxy Render Size and Render Undistorted determine which proxy is displayed. The sidebar also exposes clip Action and Slot and a Mask-only 2D cursor with normalized coordinates."
+  },
+  {
+    "page": "editors/compositor.html",
+    "findings": "The Compositor's Node Tree selects a scene tree or reusable group. Pinning keeps that tree in view when changing scenes. Active Node gizmos are available for supported nodes. The bottom Asset Shelf inserts marked node groups; the supplied Map UV illustration shows a compositor tree in context."
+  },
+  {
+    "page": "editors/drivers_editor.html",
+    "findings": "The Drivers Editor curve maps an intermediate driver value on X to the final property on Y. A Drivers sidebar assembles the source properties and intermediate calculation. The cube screenshot illustrates this relation, which uses a different horizontal axis from a time-based Graph Editor curve."
+  },
+  {
+    "page": "editors/file_browser.html",
+    "findings": "The File Browser can be modal or a permanent editor, where media may be dragged into other editors. Search uses implicit wildcards; extension and data-block filters are available. Blend File recursion can expose several data-block types in Append or Link. A single-path operation uses only the last selected, active item. The right pane contains operator options. Thumbnails for data-blocks depend on previews already being generated. The figures show list and image/material preview modes."
+  },
+  {
+    "page": "editors/geometry_node.html",
+    "findings": "Geometry Nodes editor subtype determines whether the group is for a Modifier or a Tool. Pinning holds the group while the active modifier changes, and the Group sidebar edits the interface. Tool Types and Modes determine where it appears, including supported Mesh, Hair Curves, Grease Pencil and Point Cloud objects. Wait for Click supports tools using Mouse Position."
+  },
+  {
+    "page": "editors/index.html",
+    "findings": "The Editor Type selector in each area can switch among general, animation, scripting and data editors. Several areas can show the same editor type concurrently. The illustrated menu lists the editor groups and shortcuts."
+  },
+  {
+    "page": "editors/info_editor.html",
+    "findings": "The Info Editor logs executed operators and messages including warnings and errors. Select and copy the relevant entries for diagnosis. Deleting a log entry removes it from the displayed log. The screenshot shows Python operator lines."
+  },
+  {
+    "page": "editors/properties_editor.html",
+    "findings": "The Properties Editor tabs are context-sensitive and can be individually hidden. Ctrl-F finds a property and jumps to a matching tab. The context path identifies the owner and Pin ID locks the display to a data-block. Sync with Outliner can always follow, never follow or follow an adjacent Outliner only. The figures illustrate icon tabs and the object-to-material path."
+  },
+  {
+    "page": "editors/python_console.html",
+    "findings": "The Console tests snippets and introspects Blender data. C aliases bpy.context for scene, mode, selection and active object, and D aliases bpy.data for file-wide data. dir and completion expose members; Up/Down navigate history and Copy as Script exports it. Clear All clears the view while retaining history. The supplied console screenshots include older displayed shortcuts, so the exact keymap should be checked when it matters."
+  },
+  {
+    "page": "editors/shader_editor.html",
+    "findings": "The Shader Editor switches among Object material, World and Freestyle Line Style. Slot selects the active material assignment, and Pin keeps that data visible across object selection. The sidebar exposes material settings according to the renderer. The figure illustrates the Principled-to-Output tree."
+  },
+  {
+    "page": "editors/spreadsheet.html",
+    "findings": "Spreadsheet can display Original, Evaluated or Viewer Node geometry. Select the nested component, attribute domain and active Viewer Item, and pin the context for comparisons. Show Only Selected is an Edit Mode filter. Rows represent domain elements and columns are attributes. Byte Color displays scene-linear floats with original integers on hover; matrix values appear in tooltips. Volume extent, active voxels, leaf voxels, tiles and estimated size describe different storage quantities. Missing filter columns are ignored."
+  },
+  {
+    "page": "editors/text_editor.html",
+    "findings": "The Text Editor handles internal text data-blocks and external files. The footer shows path and unsaved state, and conflict resolution can reload, make internal or ignore. Alt-P runs a script explicitly; Register and Live Edit have different triggers. The OSL refresh button updates Script node properties and sockets. The empty and loaded header figures show why actions appear only when a text is active."
+  }
+]

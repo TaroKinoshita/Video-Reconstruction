@@ -1,0 +1,280 @@
+{
+  "version": "5.2.0 LTS",
+  "checker_sha256": "6b1d5cdbc2553efd7dd5e983bacbf740f42a7f77c33e8e5011029cc73bd61492",
+  "archived": {
+    "B1_bare": {
+      "blend_path": "runs/knowledge_pilot/f50_retest/runs/B1_bare/scene.blend",
+      "blend_sha256": "7f91c8641cc4b445f9c76d0e0dfb23651826e84689c4a64e335d996958baf144",
+      "observed": {
+        "status": "fail",
+        "throw": "throw_final",
+        "arm": "arm_roll",
+        "evaluated_vertices": 13542,
+        "arm_width_m": 0.23999999463558197,
+        "crest_gaps_m": [
+          null,
+          null,
+          0.012934088706970215,
+          0.013305306434631348,
+          0.018511712551116943
+        ],
+        "crest_contacts": 3,
+        "both_sides": true,
+        "side_depths_m": [
+          [
+            0.2725202441215515,
+            0.2735629677772522,
+            0.27306491136550903
+          ],
+          [
+            0.0,
+            0.6935346936807036,
+            0.6924534044228494
+          ]
+        ],
+        "colliders": {
+          "arm_roll": {
+            "status": "checked",
+            "vertices_inside": 0
+          },
+          "back": {
+            "status": "checked",
+            "vertices_inside": 741
+          },
+          "seat": {
+            "status": "checked",
+            "vertices_inside": 0
+          },
+          "arm_panel": {
+            "status": "checked",
+            "vertices_inside": 0
+          },
+          "floor": {
+            "status": "checked",
+            "vertices_inside": 0
+          },
+          "leg": {
+            "status": "checked",
+            "vertices_inside": 0
+          },
+          "leg.001": {
+            "status": "checked",
+            "vertices_inside": 0
+          },
+          "leg.002": {
+            "status": "checked",
+            "vertices_inside": 0
+          },
+          "leg.003": {
+            "status": "checked",
+            "vertices_inside": 0
+          }
+        },
+        "penetration_failures": [
+          "back"
+        ],
+        "unverified_colliders": [],
+        "thresholds": {
+          "min_drop_fraction": 0.25,
+          "crest_gap_fraction": 0.1,
+          "surface_tolerance_m": 0.0005
+        }
+      }
+    },
+    "B2_assisted": {
+      "blend_path": "runs/knowledge_pilot/f50_retest/runs/B2_assisted/scene.blend",
+      "blend_sha256": "423d528d11990400acab142685539585600109b14528dbbfc8c41ef4b50b27bf",
+      "observed": {
+        "status": "fail",
+        "throw": "Throw_Frozen",
+        "arm": "ArmRound",
+        "evaluated_vertices": 91842,
+        "arm_width_m": 0.20000001788139343,
+        "crest_gaps_m": [
+          null,
+          0.041794657707214355,
+          0.027269184589385986,
+          0.05070775747299194,
+          0.08116352558135986
+        ],
+        "crest_contacts": 0,
+        "both_sides": true,
+        "side_depths_m": [
+          [
+            0.2583429217338562,
+            0.301485151052475,
+            0.2827579975128174
+          ],
+          [
+            0.40821999311447144,
+            0.5262843370437622,
+            0.49974632263183594
+          ]
+        ],
+        "colliders": {
+          "ArmRound": {
+            "status": "checked",
+            "vertices_inside": 0
+          },
+          "Seat": {
+            "status": "checked",
+            "vertices_inside": 0
+          },
+          "Back": {
+            "status": "checked",
+            "vertices_inside": 5984
+          },
+          "ArmPanel": {
+            "status": "checked",
+            "vertices_inside": 0
+          }
+        },
+        "penetration_failures": [
+          "Back"
+        ],
+        "unverified_colliders": [],
+        "thresholds": {
+          "min_drop_fraction": 0.25,
+          "crest_gap_fraction": 0.1,
+          "surface_tolerance_m": 0.0005
+        }
+      }
+    }
+  },
+  "controls": {
+    "clear": {
+      "status": "pass",
+      "throw": "Throw",
+      "arm": "Arm",
+      "evaluated_vertices": 363,
+      "arm_width_m": 0.4000000059604645,
+      "crest_gaps_m": [
+        0.006000041961669922,
+        0.006000041961669922,
+        0.006000041961669922,
+        0.006000041961669922,
+        0.006000041961669922
+      ],
+      "crest_contacts": 5,
+      "both_sides": true,
+      "side_depths_m": [
+        [
+          0.15399998426437378,
+          0.15399998426437378,
+          0.15399998426437378
+        ],
+        [
+          0.15399998426437378,
+          0.15399998426437378,
+          0.15399998426437378
+        ]
+      ],
+      "colliders": {
+        "Arm": {
+          "status": "checked",
+          "vertices_inside": 0
+        }
+      },
+      "penetration_failures": [],
+      "unverified_colliders": [],
+      "thresholds": {
+        "min_drop_fraction": 0.25,
+        "crest_gap_fraction": 0.1,
+        "surface_tolerance_m": 0.0005
+      }
+    },
+    "intersecting": {
+      "status": "fail",
+      "throw": "Throw",
+      "arm": "Arm",
+      "evaluated_vertices": 363,
+      "arm_width_m": 0.4000000059604645,
+      "crest_gaps_m": [
+        0.006000041961669922,
+        0.006000041961669922,
+        0.006000041961669922,
+        0.006000041961669922,
+        0.006000041961669922
+      ],
+      "crest_contacts": 5,
+      "both_sides": true,
+      "side_depths_m": [
+        [
+          0.15399998426437378,
+          0.15399998426437378,
+          0.15399998426437378
+        ],
+        [
+          0.15399998426437378,
+          0.15399998426437378,
+          0.15399998426437378
+        ]
+      ],
+      "colliders": {
+        "Arm": {
+          "status": "checked",
+          "vertices_inside": 0
+        },
+        "Back": {
+          "status": "checked",
+          "vertices_inside": 24
+        }
+      },
+      "penetration_failures": [
+        "Back"
+      ],
+      "unverified_colliders": [],
+      "thresholds": {
+        "min_drop_fraction": 0.25,
+        "crest_gap_fraction": 0.1,
+        "surface_tolerance_m": 0.0005
+      }
+    },
+    "open_collider": {
+      "status": "review",
+      "throw": "Throw",
+      "arm": "Arm",
+      "evaluated_vertices": 363,
+      "arm_width_m": 0.4000000059604645,
+      "crest_gaps_m": [
+        0.006000041961669922,
+        0.006000041961669922,
+        0.006000041961669922,
+        0.006000041961669922,
+        0.006000041961669922
+      ],
+      "crest_contacts": 5,
+      "both_sides": true,
+      "side_depths_m": [
+        [
+          0.15399998426437378,
+          0.15399998426437378,
+          0.15399998426437378
+        ],
+        [
+          0.15399998426437378,
+          0.15399998426437378,
+          0.15399998426437378
+        ]
+      ],
+      "colliders": {
+        "Arm": {
+          "status": "checked",
+          "vertices_inside": 0
+        },
+        "Open object": {
+          "status": "unverified_open_or_inconsistent_mesh"
+        }
+      },
+      "penetration_failures": [],
+      "unverified_colliders": [
+        "Open object"
+      ],
+      "thresholds": {
+        "min_drop_fraction": 0.25,
+        "crest_gap_fraction": 0.1,
+        "surface_tolerance_m": 0.0005
+      }
+    }
+  }
+}

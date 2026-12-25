@@ -1,0 +1,585 @@
+{
+  "version": "5.2.0 LTS",
+  "cases": {
+    "ungrouped": {
+      "vertex_count": 6,
+      "edge_count": 5,
+      "splines": {
+        "0": {
+          "path_ids": [
+            -3,
+            17
+          ],
+          "sample_ids": [
+            102,
+            200,
+            100,
+            202,
+            101,
+            201
+          ],
+          "orders": [
+            2,
+            0,
+            0,
+            2,
+            1,
+            1
+          ],
+          "cyclic": false
+        }
+      },
+      "index_mismatch_count": 0
+    },
+    "grouped_unsorted": {
+      "vertex_count": 6,
+      "edge_count": 4,
+      "splines": {
+        "0": {
+          "path_ids": [
+            17
+          ],
+          "sample_ids": [
+            102,
+            100,
+            101
+          ],
+          "orders": [
+            2,
+            0,
+            1
+          ],
+          "cyclic": false
+        },
+        "1": {
+          "path_ids": [
+            -3
+          ],
+          "sample_ids": [
+            200,
+            202,
+            201
+          ],
+          "orders": [
+            0,
+            2,
+            1
+          ],
+          "cyclic": false
+        }
+      },
+      "index_mismatch_count": 0
+    },
+    "grouped_weighted": {
+      "vertex_count": 6,
+      "edge_count": 4,
+      "splines": {
+        "0": {
+          "path_ids": [
+            17
+          ],
+          "sample_ids": [
+            100,
+            101,
+            102
+          ],
+          "orders": [
+            0,
+            1,
+            2
+          ],
+          "cyclic": false
+        },
+        "1": {
+          "path_ids": [
+            -3
+          ],
+          "sample_ids": [
+            200,
+            201,
+            202
+          ],
+          "orders": [
+            0,
+            1,
+            2
+          ],
+          "cyclic": false
+        }
+      },
+      "index_mismatch_count": 0
+    },
+    "descending": {
+      "vertex_count": 6,
+      "edge_count": 4,
+      "splines": {
+        "0": {
+          "path_ids": [
+            17
+          ],
+          "sample_ids": [
+            102,
+            101,
+            100
+          ],
+          "orders": [
+            2,
+            1,
+            0
+          ],
+          "cyclic": false
+        },
+        "1": {
+          "path_ids": [
+            -3
+          ],
+          "sample_ids": [
+            202,
+            201,
+            200
+          ],
+          "orders": [
+            2,
+            1,
+            0
+          ],
+          "cyclic": false
+        }
+      },
+      "index_mismatch_count": 0
+    },
+    "ties": {
+      "vertex_count": 6,
+      "edge_count": 4,
+      "splines": {
+        "0": {
+          "path_ids": [
+            17
+          ],
+          "sample_ids": [
+            102,
+            100,
+            101
+          ],
+          "orders": [
+            2,
+            0,
+            1
+          ],
+          "cyclic": false
+        },
+        "1": {
+          "path_ids": [
+            -3
+          ],
+          "sample_ids": [
+            200,
+            202,
+            201
+          ],
+          "orders": [
+            0,
+            2,
+            1
+          ],
+          "cyclic": false
+        }
+      },
+      "index_mismatch_count": 0
+    },
+    "permuted": {
+      "vertex_count": 6,
+      "edge_count": 4,
+      "splines": {
+        "0": {
+          "path_ids": [
+            -3
+          ],
+          "sample_ids": [
+            200,
+            201,
+            202
+          ],
+          "orders": [
+            0,
+            1,
+            2
+          ],
+          "cyclic": false
+        },
+        "1": {
+          "path_ids": [
+            17
+          ],
+          "sample_ids": [
+            100,
+            101,
+            102
+          ],
+          "orders": [
+            0,
+            1,
+            2
+          ],
+          "cyclic": false
+        }
+      },
+      "index_mismatch_count": 0
+    },
+    "mesh_direct": {
+      "vertex_count": 0,
+      "edge_count": 0,
+      "splines": {},
+      "index_mismatch_count": 0
+    },
+    "singleton": {
+      "vertex_count": 7,
+      "edge_count": 4,
+      "splines": {
+        "0": {
+          "path_ids": [
+            17
+          ],
+          "sample_ids": [
+            100,
+            101,
+            102
+          ],
+          "orders": [
+            0,
+            1,
+            2
+          ],
+          "cyclic": false
+        },
+        "1": {
+          "path_ids": [
+            -3
+          ],
+          "sample_ids": [
+            200,
+            201,
+            202
+          ],
+          "orders": [
+            0,
+            1,
+            2
+          ],
+          "cyclic": false
+        },
+        "2": {
+          "path_ids": [
+            99
+          ],
+          "sample_ids": [
+            900
+          ],
+          "orders": [
+            0
+          ],
+          "cyclic": false
+        }
+      },
+      "index_mismatch_count": 0
+    },
+    "sorted_ungrouped": {
+      "vertex_count": 6,
+      "edge_count": 5,
+      "splines": {
+        "0": {
+          "path_ids": [
+            -3,
+            17
+          ],
+          "sample_ids": [
+            200,
+            201,
+            202,
+            100,
+            101,
+            102
+          ],
+          "orders": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            2
+          ],
+          "cyclic": false
+        }
+      },
+      "index_mismatch_count": 0
+    },
+    "sorted_grouped": {
+      "vertex_count": 6,
+      "edge_count": 4,
+      "splines": {
+        "0": {
+          "path_ids": [
+            -3
+          ],
+          "sample_ids": [
+            200,
+            201,
+            202
+          ],
+          "orders": [
+            0,
+            1,
+            2
+          ],
+          "cyclic": false
+        },
+        "1": {
+          "path_ids": [
+            17
+          ],
+          "sample_ids": [
+            100,
+            101,
+            102
+          ],
+          "orders": [
+            0,
+            1,
+            2
+          ],
+          "cyclic": false
+        }
+      },
+      "index_mismatch_count": 0
+    },
+    "sample_sorted": {
+      "vertex_count": 6,
+      "edge_count": 4,
+      "splines": {
+        "0": {
+          "path_ids": [
+            -3
+          ],
+          "sample_ids": [
+            200,
+            201,
+            202
+          ],
+          "orders": [
+            0,
+            1,
+            2
+          ],
+          "cyclic": false
+        },
+        "1": {
+          "path_ids": [
+            17
+          ],
+          "sample_ids": [
+            100,
+            101,
+            102
+          ],
+          "orders": [
+            0,
+            1,
+            2
+          ],
+          "cyclic": false
+        }
+      },
+      "index_mismatch_count": 5
+    },
+    "sample_invalid_default": {
+      "vertex_count": 6,
+      "edge_count": 4,
+      "splines": {
+        "0": {
+          "path_ids": [
+            17
+          ],
+          "sample_ids": [
+            100,
+            101,
+            102
+          ],
+          "orders": [
+            0,
+            1,
+            2
+          ],
+          "cyclic": false
+        },
+        "1": {
+          "path_ids": [
+            -3
+          ],
+          "sample_ids": [
+            200,
+            201,
+            202
+          ],
+          "orders": [
+            0,
+            1,
+            2
+          ],
+          "cyclic": false
+        }
+      },
+      "index_mismatch_count": 6
+    },
+    "sample_invalid_clamp": {
+      "vertex_count": 6,
+      "edge_count": 4,
+      "splines": {
+        "0": {
+          "path_ids": [
+            17
+          ],
+          "sample_ids": [
+            100,
+            101,
+            102
+          ],
+          "orders": [
+            0,
+            1,
+            2
+          ],
+          "cyclic": false
+        },
+        "1": {
+          "path_ids": [
+            -3
+          ],
+          "sample_ids": [
+            200,
+            201,
+            202
+          ],
+          "orders": [
+            0,
+            1,
+            2
+          ],
+          "cyclic": false
+        }
+      },
+      "index_mismatch_count": 5
+    },
+    "set_position": {
+      "vertex_count": 6,
+      "edge_count": 4,
+      "splines": {
+        "0": {
+          "path_ids": [
+            17
+          ],
+          "sample_ids": [
+            100,
+            101,
+            102
+          ],
+          "orders": [
+            0,
+            1,
+            2
+          ],
+          "cyclic": false
+        },
+        "1": {
+          "path_ids": [
+            -3
+          ],
+          "sample_ids": [
+            200,
+            201,
+            202
+          ],
+          "orders": [
+            0,
+            1,
+            2
+          ],
+          "cyclic": false
+        }
+      },
+      "index_mismatch_count": 0
+    },
+    "closed_after": {
+      "vertex_count": 6,
+      "edge_count": 6,
+      "splines": {
+        "0": {
+          "path_ids": [
+            17
+          ],
+          "sample_ids": [
+            100,
+            101,
+            102
+          ],
+          "orders": [
+            0,
+            1,
+            2
+          ],
+          "cyclic": true
+        },
+        "1": {
+          "path_ids": [
+            -3
+          ],
+          "sample_ids": [
+            200,
+            201,
+            202
+          ],
+          "orders": [
+            0,
+            1,
+            2
+          ],
+          "cyclic": true
+        }
+      },
+      "index_mismatch_count": 0
+    }
+  },
+  "permutation": {
+    "per_path_ids_equal": true,
+    "spline_zero_path_before": [
+      17
+    ],
+    "spline_zero_path_after": [
+      -3
+    ]
+  },
+  "transfer": {
+    "sorted_index_mismatches": 5,
+    "invalid_index": 99,
+    "unclamped_values": [
+      0
+    ],
+    "clamped_values": [
+      201
+    ]
+  },
+  "position_and_radius": {
+    "position_anchor": [
+      0,
+      0,
+      0.2
+    ],
+    "original_position_as_offset": true,
+    "radius_reader_matches_input": true,
+    "input_radii": [
+      0.019999999552965164,
+      0.029999999329447746,
+      0.03999999910593033
+    ]
+  },
+  "scope": "Six original points/two IDs, one singleton variant; selected point-domain sort/transfer and local-position controls. No general stable-ID lookup, branch junction, leaf geometry, cyclic/animated ordering or separate-Object conversion system."
+}

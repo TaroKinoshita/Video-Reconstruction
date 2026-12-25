@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F27",
+  "status": "served_by_pilot_0.3",
+  "coverage": "The Rotation Utilities family review with twelve pages and eleven figures, plus one evaluated matrix recipe.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "matrix_point_direction_inverse",
+      "card": "cards/matrix_point_direction_inverse.md",
+      "card_sha256": "a24535800e0747f9ca63d6eaa1dcfa50343c0f728499048c57b114c9df657e18",
+      "tags": [
+        "transform point versus direction",
+        "invert matrix singular fallback",
+        "project point negative w"
+      ],
+      "search_phrases": [
+        "transform point versus direction"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "A transformed direction unexpectedly moves or changes length",
+        "A singular inverse appears to leave a point unchanged"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "NOT_APPLICABLE",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Evaluated Geometry Nodes named attributes on one point, two TRS cases and one projective control.",
+      "mandatory_conditions": [
+        "Confirm whether each input represents a point, direction or projected point.",
+        "Check the Invertible output before using the inverse and verify a round trip on known coordinates.",
+        "Check coordinate space, axis conventions and projective W separately before using a camera matrix."
+      ],
+      "application_checks": [
+        "Confirm whether each input represents a point, direction or projected point.",
+        "Check the Invertible output before using the inverse and verify a round trip on known coordinates.",
+        "Check coordinate space, axis conventions and projective W separately before using a camera matrix."
+      ],
+      "detail_notes": "FEEDBACK_27_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_27_READING.md",
+      "source_sha256": {
+        "modeling/geometry_nodes/utilities/matrix/transform_point.html": "7406bd38e3c86e60c2ede241df8671541c2cd883892416647083c0746fdf3093",
+        "modeling/geometry_nodes/utilities/matrix/transform_direction.html": "a343a7393a06bb2ac8b5b54e9ac27edb0028ca28bc49e37eeaf22ec1e5594064",
+        "modeling/geometry_nodes/utilities/matrix/invert_matrix.html": "275fe0ca2199f128d48f3f12aada1c61457bc85e021ca1773524a4a8a00155a4",
+        "modeling/geometry_nodes/utilities/matrix/project_point.html": "28063a080064a335a09b347ae0ea83dd3e2236e71cee5ae6a37fe282f8b5da97"
+      },
+      "claims": [
+        {
+          "id": "point-direction-inversion-and-w",
+          "statement": "Point and direction differ by translation. The zero-scale inverse returned a fallback, and Project Point divided by absolute W for the negative-W control.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/feedback_27_geometry_5_2_0.json#/measurement_summary",
+          "supporting_evidence_refs": [
+            "evidence/feedback_27_geometry_5_2_0.json#/cases"
+          ]
+        }
+      ]
+    }
+  ]
+}

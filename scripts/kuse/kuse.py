@@ -12,7 +12,7 @@ card into an application plan that the builder must close before its final frame
 
 Rules the gate enforces, for any card:
   * every step marked required must be done, or replaced with a reason AND a passing check after it;
-  * a card that names a runnable checker must have a passing (or reviewed) check run on the CURRENT scene.blend;
+  * a card that names a runnable checker must have a passing check on the current scene. Review exits with code 2.
   * every numeric value taken from a card must be marked as card-value or own-value; card values need a
     calibration note (the card's numbers come from its own fixture).
 Corpus snapshot: set VRECON_KNOWLEDGE_SNAPSHOT=<dir containing research/> to freeze the corpus.
@@ -129,7 +129,8 @@ def cmd_brief(cid, out):
             o = marks.get(s["text"])
             if o:
                 s.update(status=o["status"], how=o["how"], value_source=o.get("value_source"))
-        plan["checks"] = old.get("checks", [])
+        if old.get("unit_revision") == plan["unit_revision"]:
+            plan["checks"] = old.get("checks", [])
     pf.write_text(json.dumps(plan, ensure_ascii=False, indent=1), "utf-8")
     md = [f"# Application brief: {cid}", f"corpus {g.get('corpus_revision')} · status {u.get('metadata_status')}", "",
           "## Card", text, "", "## Steps to close (kuse.py mark OUT CARD Sn done|replaced|na \"how\")"]
@@ -181,6 +182,17 @@ def cmd_check(out, cid, args):
     if not p["checkers"]:
         sys.exit(f"{cid} names no runnable checker; verify with your own query and an alternate view, then note it with mark")
     name, rel = next(iter(p["checkers"].items()))
+    before = scene_hash(out)
+    if not before:
+        sys.exit("Save OUT/scene.blend before running a checker.")
+    if "--output" in args or any(arg.startswith("--output=") for arg in args):
+        sys.exit("The checker output path is managed by kuse.")
+    image = None
+    if name == "check_woven_contrast.py":
+        if "--image" not in args or args.index("--image") + 1 >= len(args):
+            sys.exit("Supply --image followed by the final PNG path.")
+        image = Path(args[args.index("--image") + 1]).resolve()
+    image_hash = hashlib.sha256(image.read_bytes()).hexdigest() if image and image.is_file() else None
     n = len(p["checks"]) + 1
     res = Path(out).resolve() / "kuse" / f"check_{cid}_{n}.json"
     cmd = [BLENDER, "-b", "--factory-startup", str((Path(out) / "scene.blend").resolve()), "--python-exit-code", "1",
@@ -188,10 +200,12 @@ def cmd_check(out, cid, args):
     r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     try:
         d = json.loads(res.read_text("utf-8"))
-        status = d.get("status", "unknown")
+        status = d.get("status", "unknown") if r.returncode == 0 else "error"
     except Exception:
         d, status = {"stderr": r.stderr[-1500:], "stdout": r.stdout[-1500:]}, "error"
-    p["checks"].append({"n": n, "checker": name, "args": args, "status": status, "scene": scene_hash(out), "t": time.time(), "file": res.name})
+    p["checks"].append({"n": n, "checker": name, "args": args, "status": status, "scene": before,
+                        "image": str(image) if image else None, "image_sha256": image_hash,
+                        "t": time.time(), "file": res.name})
     pf.write_text(json.dumps(p, ensure_ascii=False, indent=1), "utf-8")
     print(json.dumps({"status": status, "result": d}, ensure_ascii=False, indent=1)[:6000])
 
@@ -199,10 +213,17 @@ def cmd_check(out, cid, args):
 def cmd_gate(out):
     plans = sorted((Path(out) / "kuse").glob("plan_*.json"))
     bad, now = [], scene_hash(out)
+    reviews = []
     for pf in plans:
         p = json.loads(pf.read_text("utf-8")); c = p["card"]
         last = p["checks"][-1] if p["checks"] else None
-        ok_check = bool(last and last["status"] in ("pass", "review") and last["scene"] == now)
+        current = bool(last and now and last["scene"] == now and last["checker"] in p["checkers"])
+        if current and last.get("image"):
+            image = Path(last["image"])
+            if not image.is_file() or hashlib.sha256(image.read_bytes()).hexdigest() != last["image_sha256"]:
+                bad.append(f"{c} image changed since the last check")
+        ok_check = current and last["status"] == "pass"
+        needs_review = current and last["status"] == "review"
         for s in p["steps"]:
             if s["required"] and s["status"] == "todo":
                 bad.append(f"{c} {s['id']} REQUIRED step not closed: {s['text'][:110]}")
@@ -210,15 +231,16 @@ def cmd_gate(out):
                 bad.append(f"{c} {s['id']} replaced, but no passing check on the current scene after it")
             if s["status"] != "todo" and s["numbers"] and not s.get("value_source"):
                 bad.append(f"{c} {s['id']} uses card numbers {s['numbers']}: mark --value-from-card or --value-own")
-        if p["checkers"] and not ok_check:
+        if p["checkers"] and not ok_check and not needs_review:
             why = "never run" if not last else (f"last status {last['status']}" if last["scene"] == now else "scene changed since the last check")
             bad.append(f"{c} checker {list(p['checkers'])[0]}: {why}")
-        if last and last["status"] == "review":
-            print(f"note: {c} check returned review: look at an alternate view and record it")
+        if needs_review:
+            reviews.append(f"{c} unresolved check. Inspect inputs and rerun after resolving the uncertainty.")
     if not plans:
         print("no card plans: gate passes (no card was applied)")
-    print(json.dumps({"gate": "fail" if bad else "pass", "reasons": bad}, ensure_ascii=False, indent=1))
-    sys.exit(1 if bad else 0)
+    state = "fail" if bad else "review" if reviews else "pass"
+    print(json.dumps({"gate": state, "reasons": bad + reviews}, ensure_ascii=False, indent=1))
+    sys.exit({"pass": 0, "fail": 1, "review": 2}[state])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,12 @@
+{
+  "transport": "local MCP stdio",
+  "query": "floral curtain reads as a rigid grid",
+  "top_card": "half_drop_floral_repeat",
+  "units": 501,
+  "corpus_revision": "d5910678b9c475ec244948f936e8432777d7700685b7417a311bacd70efa8df9",
+  "resolved": [
+    "evidence/feedback_41_renders_5_2_0.json#/cases",
+    "evidence/feedback_41_renders_5_2_0.json#/records",
+    "evidence/feedback_41_renders_5_2_0.json#/visual_reading"
+  ]
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "page": "physics/dynamic_paint/brush.html",
+    "findings": "Choose Mesh Volume for inside coverage, Proximity for distance from the brush surface, and Object Center for a cheaper center-distance test. The combined-mode figures distinguish Inner Proximity and Negate Volume. Particle sources have solid and smooth radii, and Project makes proximity directional. Absolute Alpha caps repeated buildup and zero-alpha Smudge can move paint without adding it. The velocity ramp uses units per frame. Wave brush types differ by whether they generate, force or reflect waves."
+  },
+  {
+    "page": "physics/dynamic_paint/canvas.html",
+    "findings": "Each surface has independent timing, format and output. Vertex uses mesh density and point cache. Image Sequences use UVs and image resolution. Paint gives color and wetness, Displace uses intersection depth, Waves propagates disturbances and Weight writes vertex groups in Vertex format. Wetness drives Spread and Drip, and substeps help fast brushes. Add or select the named output layer before using it downstream."
+  },
+  {
+    "page": "physics/dynamic_paint/index.html",
+    "findings": "Routes the Canvas and Brush roles, including contact source, velocity response, wave behavior, output layers and caching."
+  },
+  {
+    "page": "physics/dynamic_paint/introduction.html",
+    "findings": "Dynamic Paint uses a modifier to generate color attributes, texture sequences or displacement from object interaction. One object can act as Canvas and Brush together, but its own brush does not paint its own canvas."
+  },
+  {
+    "page": "physics/particles/emitter/children.html",
+    "findings": "Physics is calculated for parents, then Simple children branch from parent locations and Interpolated children fill between adjacent parents. Display and Render Amount are separate; parent rendering is optional. Clumping, roughness and kink affect strand shape. Spiral can disappear when a strand aligns with its projection axis. The figures compare roundness, clumping and the main kink types."
+  },
+  {
+    "page": "physics/particles/emitter/display.html",
+    "findings": "Use Axis to inspect orientation and Velocity colors to diagnose speed. Display Amount reduces the viewport count and Show Emitter controls viewport visibility. Check the separate Render panel when validating final output and verify the snapshot's wording for Display As None before assuming it affects only the viewport."
+  },
+  {
+    "page": "physics/particles/emitter/emission.html",
+    "findings": "Configure parent count, seed, emission frame range, lifetime and random shortening. Volume emission needs a manifold source. Use Modifier Stack evaluates upstream modifiers and can produce different viewport or render emission when their settings differ. Even Distribution weights faces by area. Jittered, Random and Grid place particles differently."
+  },
+  {
+    "page": "physics/particles/emitter/force_field.html",
+    "findings": "Field Weights filters external effectors and scales gravity or force response. The particle system can also emit up to two force fields per particle. Self Effect lets particles influence their own system and Effector Amount zero allows all as effectors."
+  },
+  {
+    "page": "physics/particles/emitter/index.html",
+    "findings": "Routes emission, cache, launch velocity and rotation, physics modes, rendering, display, children, fields and vertex-group influence."
+  },
+  {
+    "page": "physics/particles/emitter/physics/boids.html",
+    "findings": "Movement limits differ in air and on land. Collision Collection filters deflectors, and relations can be Friend, Neutral or Enemy. The Boid Brain evaluates an ordered rule list with Average, Random or Fuzzy modes. In Fuzzy mode, higher-priority rules can dominate avoidance, separation or flocking. Negative Boid effectors can serve as Goal targets and positive ones as Avoid targets."
+  },
+  {
+    "page": "physics/particles/emitter/physics/fluid.html",
+    "findings": "Legacy particle fluids use SPH with pressure, viscosity, interaction radius and optional springs. These settings are from the particle Physics panel. Check per-option scaling toggles for size or stiffness factors and verify the documented inverse wording for the Viscosity control before tuning."
+  },
+  {
+    "page": "physics/particles/emitter/physics/index.html",
+    "findings": "Routes common particle physics settings and Newtonian, Keyed, Boids and SPH Fluid modes."
+  },
+  {
+    "page": "physics/particles/emitter/physics/introduction.html",
+    "findings": "Common options set size, random size and mass, with optional mass scaling by particle size. No Physics keeps particles on the emitter for their lifetime. Forces, guide paths or lattices offer other control paths."
+  },
+  {
+    "page": "physics/particles/emitter/physics/keyed.html",
+    "findings": "Requires at least two target particle systems and interpolates between them. With Use Timing, each target has its own arrival plus hold time and the emitter Start adds an offset. Without it, lifetime is split across the keys and Loops controls repeats."
+  },
+  {
+    "page": "physics/particles/emitter/physics/newtonian.html",
+    "findings": "Separates Brownian movement, drag and damping. Euler can add energy, Verlet is stable with low dissipation and Midpoint or RK4 offers other cost-accuracy trade-offs. Use subframes for fast motion. Fluid alone exposes adaptive subframes. Deflection can use particle size, kill on impact or filter a Collision Collection."
+  },
+  {
+    "page": "physics/particles/emitter/render.html",
+    "findings": "Object instances one object per particle. Collection can pick individual objects or instance the whole collection, and Use Count controls repetition. Keep transform inheritance and Show Emitter explicit. Path is documented for Hair or Keyed and Steps sets subdivisions as powers of two. Check engine support for the selected mode. Extra switches control parents, unborn and dead particles."
+  },
+  {
+    "page": "physics/particles/emitter/rotation.html",
+    "findings": "Orientation aligns a particle's X axis, and Normal-Tangent also aligns Y with positive UV V. Dynamic enables changing rotation and spin. For Curve Guide alignment use Velocity / Hair orientation, Dynamic and Velocity angular axis. The Axis display helps reveal mistaken orientation."
+  },
+  {
+    "page": "physics/particles/emitter/velocity.html",
+    "findings": "Initial speed can combine normal, tangent and tangent phase, XYZ alignment, source object motion and random variation. Separate direction and inherited motion when adjusting a moving emitter."
+  },
+  {
+    "page": "physics/particles/emitter/vertex_groups.html",
+    "findings": "Vertex groups map Density, Length and child clump, kink, roughness and twist. Influence can be inverted. Clump weight zero removes the clumping contribution, while Twist weight 0.5 is neutral."
+  },
+  {
+    "page": "physics/particles/hair/children.html",
+    "findings": "Routes legacy hair to the shared Emitter Children article for parent interpolation, separate viewport and render amounts, clumping and kink."
+  },
+  {
+    "page": "physics/particles/hair/display.html",
+    "findings": "Separates the viewport hair display from final output. Steps determines strand segments and the editable or simulated control-point count. More control points increase the simulation workload."
+  },
+  {
+    "page": "physics/particles/hair/dynamics.html",
+    "findings": "Quality Steps increases solver work and Pin Goal Strength controls target stiffness. Collision Collection still requires Collision-enabled objects. Tune collision distance and possible impulse clamping for tight contacts. Structure controls mass, bend stiffness and damping, while the volumetric model controls drag, friction and density. The manual calls for one extra baked frame when using motion blur."
+  },
+  {
+    "page": "physics/particles/hair/emission.html",
+    "findings": "Number is the parent strand count and Hair Length sets initial length. Use enough parents to control the groom and fill in density with children. The panel illustrates source and distribution options."
+  },
+  {
+    "page": "physics/particles/hair/index.html",
+    "findings": "Flags the particle Hair system as end of life and routes the newer workflow to Hair Nodes. The listed pages remain relevant when interpreting existing projects with legacy particles."
+  },
+  {
+    "page": "physics/particles/hair/introduction.html",
+    "findings": "Legacy particle hair uses precomputed paths represented by control points and interpolated segments. Children and Particle Edit shape the groom, hair dynamics uses the cloth solver, and Particle Instance can deform mesh geometry along the paths. The illustrated scene shows both fur and grass."
+  },
+  {
+    "page": "physics/particles/hair/render.html",
+    "findings": "Routes legacy Hair path or instanced rendering to the shared render reference and strand Shape controls. Verify engine support when choosing the representation."
+  },
+  {
+    "page": "physics/particles/hair/shape.html",
+    "findings": "Strand Shape changes the root-to-tip interpolation. Root and Tip width multipliers share Radius Scale, and Close Tip forces zero tip thickness."
+  },
+  {
+    "page": "physics/particles/index.html",
+    "findings": "Routes particle systems through Emitter, legacy Hair, texture influence and Particle Edit Mode. The separate Hair Nodes documentation covers the newer object type."
+  },
+  {
+    "page": "physics/particles/introduction.html",
+    "findings": "Emitter systems generate many points or instances with lifetimes and motion inputs. Legacy Hair stores paths for strands. One object can have several systems. The practical workload depends on parents, children and the rendered representation."
+  },
+  {
+    "page": "physics/particles/mode.html",
+    "findings": "Particle Edit supports path, point and tip selection, memory-baked path edits and legacy grooming tools. Auto-Velocity recalculates edited emitter speeds. Preserve Strand Length and Root Positions constrain combing, and Shape Cut trims against a mesh. The manual deprecates this hair workflow in favor of Curves Sculpting and flags cached cloth editing as broken."
+  },
+  {
+    "page": "physics/particles/particle_system_panel.html",
+    "findings": "Select Emitter or Hair and manage one or more systems per object. Settings data-blocks can be shared. Duplicate Settings is needed for an independently editable copy. Advanced exposes additional Hair controls and Regrow recalculates hair each frame. The figures show creation and type selection."
+  },
+  {
+    "page": "physics/particles/texture_influence.html",
+    "findings": "Texture input can vary emission time, lifetime, density and size spatially, as well as velocity, damping, gravity and field influence. Child hair inputs include length, clump, kink and roughness."
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F39",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Ten curve and mesh pages, ten figures and one editable scallop relief technique.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "scallop_knee_relief_depth",
+      "card": "cards/scallop_knee_relief_depth.md",
+      "card_sha256": "e09c81a455ef649df5a7dffc3abd41acdb36dcc2cf8cf5e11c4db2d1921c6fd8",
+      "tags": [
+        "cabriole leg",
+        "carved shell",
+        "fan ribs",
+        "ornament relief",
+        "shape key depth"
+      ],
+      "search_phrases": [
+        "shell carving is almost invisible",
+        "shell relief too shallow",
+        "scallop ribs disappear"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Shell carving is almost invisible",
+        "Scallop ribs disappear at shot distance"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Fixed Cycles CPU test at 640 by 480 on one curved knee insert.",
+      "mandatory_conditions": [
+        "Use a distinct curved fan surface with rounded profiles, sampled crests and valleys, and relief tapered at the hub and rim.",
+        "Keep Basis, editable relief control and separate backing thickness. Inspect fit against the actual shank.",
+        "Compare depth at the intended footprint under matched light. Verify the evaluated geometry and reopen the saved file."
+      ],
+      "application_checks": [
+        "Use a distinct curved fan surface with rounded profiles, sampled crests and valleys, and relief tapered at the hub and rim.",
+        "Keep Basis, editable relief control and separate backing thickness. Inspect fit against the actual shank.",
+        "Compare depth at the intended footprint under matched light. Verify the evaluated geometry and reopen the saved file."
+      ],
+      "detail_notes": "FEEDBACK_39_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_39_READING.md",
+      "source_sha256": {
+        "modeling/curves/introduction.html": "cfcb8248f7e042914ab957ebedaf442e17fff6575aaeb1486858bda4121e3824",
+        "modeling/geometry_nodes/mesh/operations/subdivide_mesh.html": "035a9d9080a449edf325901b332a5a43d68c480567475ab5deed8eaeea2e3bd7",
+        "animation/shape_keys/introduction.html": "44e25a53c72b7c4c3babf00005e0abe0131a090118b1806363ae3f47646cbff3",
+        "render/materials/components/displacement.html": "e265226b314ee68d172bde6b8dc3006fe0a218e744619f3c129713fd471a78c6"
+      },
+      "claims": [
+        {
+          "id": "shape-key-controlled-ribs",
+          "statement": "The saved editable depth varies the evaluated fan relief. The deeper control separates crests from grooves more clearly in the locked side-lit view.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_39_renders_5_2_0.json#/cases",
+          "supporting_evidence_refs": [
+            "evidence/feedback_39_renders_5_2_0.json#/records",
+            "evidence/feedback_39_renders_5_2_0.json#/visual_reading"
+          ]
+        }
+      ]
+    }
+  ]
+}

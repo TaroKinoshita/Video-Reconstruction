@@ -1,0 +1,118 @@
+[
+  {
+    "page": "grease_pencil/modes/edit/grease_pencil_menu.html",
+    "findings": "Use Duplicate for independent copies and Split to separate selected spans. Paste targets the active layer and offers Paste on Back and Keep World Transform. Separate can partition by selection, material, or layer. Merge by Distance normally works on contiguous selected points, with an Unselected option. Reproject Strokes can flatten to the front XZ, side YZ, top XY, or current view plane, or project to a surface with an offset. Cursor rotation and Keep Original are available where documented. The three monkey drawings demonstrate depth scatter and the result of flattening. Outline creates a closed perimeter. Delete Only Strokes preserves fill, Only Fills preserves the outline, and Dissolve reconnects the remaining points. Delete Active Keyframes can target the active layer or all layers."
+  },
+  {
+    "page": "grease_pencil/modes/edit/index.html",
+    "findings": "Edit Mode navigation leads to selection and point, stroke, and object-specific editing references. Use the point and stroke menu references for operator behavior and Tools for interactive editing."
+  },
+  {
+    "page": "grease_pencil/modes/edit/introduction.html",
+    "findings": "Edit Mode exposes stroke and control-point editing through the toolbar, Stroke menu, and context menu. The manual explicitly says multi-object editing is unsupported in this mode, so identify the active Grease Pencil object before choosing the operation."
+  },
+  {
+    "page": "grease_pencil/modes/edit/point_menu.html",
+    "findings": "Extrude continues a stroke at an endpoint and creates an independent stroke when invoked at an interior point. Smooth can change position, radius, or opacity and offers endpoint and shape controls. Moving Auto handles makes them Aligned and moving Vector handles makes them Free. Round, Flat, and Sharp corner types have distinct joins, and the sharp join has a miter limit."
+  },
+  {
+    "page": "grease_pencil/modes/edit/selecting.html",
+    "findings": "Selection domains are Point, Stroke, and Segment. The illustrated segment ends at other strokes. Select Similar can match layer, material, vertex color, radius, or opacity. Select Fill includes the boundary curves belonging to the same fill region. Select Linked under the cursor targets the whole linked stroke and Select More or Less follows connected neighbors. Random selection uses a probability rather than promising a fixed count."
+  },
+  {
+    "page": "grease_pencil/modes/edit/stroke_menu.html",
+    "findings": "Subdivide inserts controls and Subdivide and Smooth can smooth position, radius, and opacity independently. Fixed Simplify alternates point removal while protecting endpoints, Adaptive uses Ramer–Douglas–Peucker, Sample rebuilds with a spacing target, and Merge uses a distance threshold. Outline, Trim to first loop or intersection, and endpoint cap styles have before/after illustrations. Join and Copy creates a new stroke, Leave Gaps skips connecting geometry, and Arrange changes order within a 2D layer. Closing can match density. Switch Direction affects Build Modifier order and Set Start Point changes a cyclic seam. NURBS-to-Bézier conversion requires six points and may truncate points; resolution is sampling between handles. Stroke Type controls stroke/fill components, Reset UVs restores their default mapping, and Join/Separate Fills changes fill-region grouping."
+  },
+  {
+    "page": "grease_pencil/modes/edit/tools/index.html",
+    "findings": "The edit tools index routes to the toolbar inventory and the Pen reference. Pen is listed under Edit Mode rather than handled as a Draw Mode brush."
+  },
+  {
+    "page": "grease_pencil/modes/edit/tools/pen.html",
+    "findings": "Edit Pen constructs and modifies Bézier strokes. Clicking extends with a Vector point, Shift-click adds Auto, Ctrl-click deletes a point or inserts one on a segment, and dragging a segment reshapes it through handles while control point locations stay fixed. Click endpoints to close. Ctrl toggles Free and Align while dragging, Alt moves the whole point, and Shift constrains the handle to 45-degree increments. New points use stroke placement and drawing plane settings."
+  },
+  {
+    "page": "grease_pencil/modes/edit/tools/toolbar.html",
+    "findings": "The illustrated toolbar locates Selection, Pen, Radius, Bend, Shear, Interpolate, Gradient, and Annotate. Radius changes selected point thickness, Gradient sets selected fill gradients, and Interpolate creates a breakdown between two normal keyframes. Bend uses the 3D Cursor and pointer, and Shear uses a screen axis."
+  },
+  {
+    "page": "grease_pencil/modes/index.html",
+    "findings": "The mode overview separates new drawing, brush shaping, point and stroke editing, color attributes, deformation weights, and whole-object placement. Use the mode matching the data to be altered."
+  },
+  {
+    "page": "grease_pencil/modes/sculpting/brushes.html",
+    "findings": "The Essentials brush strip illustrates Smooth, Thickness, Strength, Randomize, Grab, Pull, Twist, Pinch, and Clone. Grab captures a fixed set of points on mouse-down, while Pull follows the brush stroke. Inflate reverses Pinch. Clone requires copied strokes in the clipboard."
+  },
+  {
+    "page": "grease_pencil/modes/sculpting/index.html",
+    "findings": "The Sculpt Mode contents route to introduction and masking, Essentials brush semantics, the toolbar, and brush settings with cursor controls. Masking behavior and brush parameter behavior are documented on separate pages."
+  },
+  {
+    "page": "grease_pencil/modes/sculpting/introduction.html",
+    "findings": "Selection masking restricts sculpting to selected elements and Multiframe extends edits to several frames. Auto-Masking is evaluated at the start of each tool use, has no overlay, and can combine stroke, layer, material, active layer, and active material filters. The popup illustration shows Stroke and Layer enabled together. Ctrl inverts a stroke and U changes active material."
+  },
+  {
+    "page": "grease_pencil/modes/sculpting/tool_settings/brush.html",
+    "findings": "Size is a pixel diameter and strength is per application; both can respond to pressure. Falloff decays from center. Sculpt Strokes attribute filters apply to Smooth and Randomize only, defaulting to position without a filter. The individual channels are position, alpha, thickness, and UV rotation; cursor visibility and ring colors are separate controls."
+  },
+  {
+    "page": "grease_pencil/modes/sculpting/tools.html",
+    "findings": "The Brush tool hosts the sculpting brushes. Freehand, line, polygon, and eraser annotations are listed separately in the toolbar reference."
+  },
+  {
+    "page": "grease_pencil/modes/vertex_paint/brushes.html",
+    "findings": "Paint deposits a color, Blur smooths neighboring color independent of the chosen value, Average paints the sampled average, Smear drags color, and Replace changes points that already have a color."
+  },
+  {
+    "page": "grease_pencil/modes/vertex_paint/editing.html",
+    "findings": "Set Color Attribute assigns the active color to selected vertices. Reset Vertex Color clears the active strokes' attribute and resets all strokes when none are selected. RGB inversion, levels, HSV, and brightness/contrast affect color attributes. Shift-X samples at the cursor. Invocation from the menu can average multiple colors by dragging and sets the primary brush color."
+  },
+  {
+    "page": "grease_pencil/modes/vertex_paint/index.html",
+    "findings": "The Vertex Paint index links masking and multiframe options, brush and tool references, color picker, palette and falloff, and the Paint menu operations for setting, resetting, adjusting, and sampling attributes."
+  },
+  {
+    "page": "grease_pencil/modes/vertex_paint/introduction.html",
+    "findings": "The before/after illustration pairs a black base material stroke with local colored regions. Vertex painting mixes point colors with the material base according to brush settings. Selection masks can restrict painting and Multiframe can extend edits to several frames."
+  },
+  {
+    "page": "grease_pencil/modes/vertex_paint/tool_settings/brush.html",
+    "findings": "Brush Blend and Strength govern application, and Stroke, Fill, or Stroke & Fill selects its target. The manual calls out sRGB in the paint tools versus linear RGB for materials, so matching numeric component values across those contexts is unreliable. Palette, falloff, and pressure are separate settings."
+  },
+  {
+    "page": "grease_pencil/modes/vertex_paint/tools.html",
+    "findings": "The Vertex Paint tool figure shows Brush, Blur, Average, Smear, Replace, and Annotate. This is the location reference; brush semantics and attribute edits are documented on the neighboring pages."
+  },
+  {
+    "page": "grease_pencil/modes/weight_paint/brushes.html",
+    "findings": "Paint sets a target point weight. Blur smooths neighboring weights without using the target value, Average paints the local mean, and Smear drags weights along the brush gesture."
+  },
+  {
+    "page": "grease_pencil/modes/weight_paint/index.html",
+    "findings": "The Weight Paint index connects the mode introduction, brushes, tools, painting settings, and the Weights menu. The Weights menu reference labels its operations as Edit Mode despite its location within this chapter."
+  },
+  {
+    "page": "grease_pencil/modes/weight_paint/introduction.html",
+    "findings": "Grease Pencil weights store the relative influence of bones for cut-out rigging. The viewport colors visualize the active vertex group from blue unweighted to red fully weighted by default. Painting assigns active-group weights and can create a group when needed. The supplied mode menu highlights Weight Paint, and the Multiframe toggle can extend work to several frames."
+  },
+  {
+    "page": "grease_pencil/modes/weight_paint/tool_settings/brush.html",
+    "findings": "Brush Size and Strength control influence area and per-stroke application, with pressure and falloff options. Weight is the target value, Ctrl-RMB samples it under the cursor, and D toggles Add and Subtract."
+  },
+  {
+    "page": "grease_pencil/modes/weight_paint/tool_settings/index.html",
+    "findings": "The Weight Paint Tool Settings index separates the per-brush controls from the Options page covering Auto Normalize."
+  },
+  {
+    "page": "grease_pencil/modes/weight_paint/tool_settings/options.html",
+    "findings": "Auto Normalize maintains a per-point total of one across deform groups during painting and is easiest to reason about after weights have already been normalized. The armature evaluates deform-bone weights relatively, so stored sums need not already be one to produce normalized deformation."
+  },
+  {
+    "page": "grease_pencil/modes/weight_paint/tools.html",
+    "findings": "The mode exposes brushes through the tool and tool settings. The figure shows Brush, Blur, Average, Smear, and Annotate, while the page lists annotation variants separately."
+  },
+  {
+    "page": "grease_pencil/modes/weight_paint/weights_menu.html",
+    "findings": "The Weights menu labels these operators as Edit Mode. Normalize All works across groups per point and respects locked groups, with an optional active-group lock. Normalize instead scales the active group's maximum to one while preserving ratios. Invert follows 1 minus the original weight as shown by its examples; the prose formula is ambiguous. Smooth acts on the active group and Shift-X samples a point weight for the brush."
+  }
+]

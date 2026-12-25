@@ -1,0 +1,21 @@
+# Hinged door — unique mesh and meaningful pivot
+- Scope: simple static local mesh, Blender 5.2.0; no animation/collision certification.
+- Create separate leaf, frame posts, lintel and optional hardware Objects.
+- Fixture leaf .9 × .06 × 2 Blender units; illustrative dimensions, not a manual specification.
+- Establish scene units before treating these as metres; choose measured dimensions for reconstruction.
+- Put leaf origin at the hinge axis, not its center; keep the closed world shape fixed.
+- Tested rebase: `mesh.transform(Translation(-pivot))`; world_matrix = old_world @ Translation(pivot).
+- Make mesh single-user before rebasing; helper refuses shared data.
+- Set explicit rotation axis/mode and angle; fixture opens pi/4 radians around Z.
+- `Object.matrix_world`, `Object.data`, `Mesh.transform`, `Object.rotation_euler` were used.
+- An assembly root may group parts without joining their meshes (project inference).
+- Parent only after deciding local/world placement; arbitrary parent shear is unsupported here.
+- Important LOD (inference): separate leaf, frame profiles, hardware and required gaps.
+- Ordinary LOD (inference): preserve frame/leaf/hinge and visible edge thickness.
+- Background LOD (inference): simplify profiles/hardware while retaining required outline.
+- Applying Location is not equivalent to setting the hinge; it sends the origin to world zero.
+- Failure: leaf separates from frame → inspect origin and local rotation axis before changing dimensions.
+- Check: does the hinge edge stay attached? If no, repair pivot/matrix compensation.
+- Do not claim independent leaf edits until mesh identity is checked.
+- Sources: Object Origin, Transform, Parenting, Apply; `../LAYOUT_READING.md`.
+- Evidence: `../evidence/layout_probe_5_2_0.json#/origin`, `../evidence/layout_renders_5_2_0.json`.

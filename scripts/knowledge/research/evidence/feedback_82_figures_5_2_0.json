@@ -1,0 +1,42 @@
+{
+  "scope": "All Blender 5.2 Fluid articles",
+  "manual_figure_sha256": {
+    "physics_fluid_introduction_fire-example.png": "3568535a14d581c5e4d713762ac0630949381bb092015638d9f5dc666d22bab3",
+    "physics_fluid_introduction_liquid-example.png": "a0f7a3632d98cce29ce8a1f8b6462d6ee7b4adf58f0638a4e1dcf32c606c407d",
+    "physics_fluid_type_domain_gas_noise_base-res-1.png": "c5cc56febf873b2539a0782243a95a3cc39a8335c3a008fafbc55c081650357d",
+    "physics_fluid_type_domain_gas_noise_base-res-2.png": "cecbb539ff1bdae4f5e21dca10509a06161634fb785aee9acb93b7aeef435261",
+    "physics_fluid_type_domain_gas_noise_note-resolution.jpg": "c51ad107eca431925f5fa3aac4d03c1e6a986c3581c93b7833c43540332541a6",
+    "physics_fluid_type_domain_gas_noise_timeanim-0-1.png": "ac5453198b49602fff58df228d9583bba76424c4d924256398528694f20d8b62",
+    "physics_fluid_type_domain_gas_noise_timeanim-1-0.png": "a9e3c72510049e952c2ec2e328ad79134b3c25b03b9e017fa36d3eae7c531e83",
+    "physics_fluid_type_domain_gas_noise_timeanim-10-0.png": "9f1ba9c0b2c771f4515a00884f37cf90c92bae75d66e2cb1bd65319e32520205",
+    "physics_fluid_type_domain_gas_noise_timeanim-2-5.png": "027172c21a3ba3fba7ca8320ac77b8bc71594c641cf5ba36953ad58410ada79f",
+    "physics_fluid_type_domain_gas_viewport-display_colormapping-1.png": "2f9ad855a29924fbf832c3a5d5306e13354fdee4ef297135e118d00cf7fc2069",
+    "physics_fluid_type_domain_gas_viewport-display_colormapping-2.png": "3d08b34e70c168b2175778dbcacdfbe7a8584de012bd653b2205613162de6d47",
+    "physics_fluid_type_domain_liquid_viscosity_0-2.png": "1ad80aa7517011cad2a229aa7c408e07ba8549fec6f905a06e739357734e5736",
+    "physics_fluid_type_domain_liquid_viscosity_0-4.png": "ffde53119b022b36d24fde379d8cf361efead69dfd0244ac294adfb58b0aacc2",
+    "physics_fluid_type_domain_liquid_mesh_concavity-01.png": "e3a36a0651a84c102c397313ec0f60d2a50e167a383e43ed1d3ff9a737809de6",
+    "physics_fluid_type_domain_liquid_mesh_concavity-02.png": "f2e4ba101355b9a19f9651455d46a0054f24e24c6b5d86456590cc001cce098c",
+    "physics_fluid_type_domain_liquid_mesh_concavity-03.png": "3f555075f564d7414941c34b15a0ceb63dba787b19d3febe067ef9a743e6db36",
+    "physics_fluid_type_domain_liquid_mesh_concavity-04.png": "acd90d379a027de2ea51d7d03d064368c2b55d30f72f41544cbab0f9677376fa",
+    "physics_fluid_type_domain_liquid_mesh_concavity-05.png": "d08f03d5dae58f457587a85bb26404edad18f82d6125a1f2088f12e50fbd8159",
+    "physics_fluid_type_domain_liquid_mesh_concavity-06.png": "0b85ccebbb08969406f7e317bfa4261709042b83cc12d028666cc97a8ed592bf",
+    "physics_fluid_type_domain_liquid_mesh_concavity-07.png": "768111ef3581d207b77670232df06cff612f4256b851f490074024bd125192f1",
+    "physics_fluid_type_domain_liquid_mesh_concavity-08.png": "adbe210ee468e779dfedf9ef44658057980537d91d6a00c6166fd6ae6540e9c1",
+    "physics_fluid_type_domain_liquid_mesh_concavity-09.png": "7d853a39d722676469d8f4ae36df4267a865306d4eeca9fb71fbac597aa57494",
+    "physics_fluid_type_domain_liquid_mesh_motionblur-off.png": "f4c038cd90fa88fec9684468bcd29eb7bbba664dd21d20df3006dab4661a5a30",
+    "physics_fluid_type_domain_liquid_mesh_motionblur-on.png": "8cb8bd9ba781711106279ce78b2b66b8e44ec972cc06c76d561a4758f77913d3",
+    "physics_fluid_type_domain_liquid_mesh_smoothing-comparison.png": "e9939e354de0e5b5409004bbe6834600a9b854312807a0f4a4e47da1d79e4bb1",
+    "physics_fluid_type_domain_settings_vorticity-off.png": "9c055add5ef1f5de92b1ccec40f4d52ad2d4e2bfe82d9870dbaa14325617ca48",
+    "physics_fluid_type_domain_settings_vorticity-on.png": "8bd151b25e4182eb6bdfe536ea9edc1705c413d783921f72b331fc793f32c89c",
+    "physics_fluid_type_flow_fuelrate-0-5.png": "80f74f6a81684b05e8ff3e574c73ae2f6b4be698badffc0c3a868355b9dde5aa",
+    "physics_fluid_type_flow_fuelrate-1-0.png": "6bd6c44bb17735ed306feb79d2d715fcc6c153369673be5fe85fbafd4d139371",
+    "physics_fluid_type_flow_substep-off.png": "98c36d8f0170d9c06d4887a504e8db56e7702186ed81a386307ba332e298b788",
+    "physics_fluid_type_flow_substep-on.png": "da42c0518814b13c2d59edc446ca980077eb7315ad48d018b257b53fa03d49b6"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "83146d2ed456e79b2a7dd14b803503e4c4d1db1c7b1041134abc3ad599c24f60",
+    "manual_02.png": "85b624306e0ca13866579b3df98c6463afe375cc4c46c919f7a76250a47d5e33",
+    "manual_03.png": "9eccbd22e61575958fa85225837a399965281d93f126076400c34219f67a16c2",
+    "manual_04.png": "a206700123edf5b37d390cfd5eac04669ad6c721a24e1de78dfc104d6f92be2e"
+  }
+}

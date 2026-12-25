@@ -1,0 +1,15 @@
+{
+  "scope": "Blender 5.2 Texture Paint and Vertex Paint references",
+  "manual_figure_sha256": {
+    "sculpt-paint_texture-paint_introduction_example.png": "78e399b078f3ef779fc49b6ebb199306915e8f581f8f313d1216f5d672a20cb9",
+    "sculpt-paint_texture-paint_introduction_paint-mode.png": "985c401c4ad3e5fbc1941f6cfd0b0ad8e89149d079746c021e2dcbb027f6c33b",
+    "sculpt-paint_texture-paint_tool-settings_brush-settings_popover.png": "391801d22a8529452e96fcc6790c917dd072777b5263c6babf957ea1173e3c16",
+    "sculpt-paint_texture-paint_tool-settings_mask_panel.png": "7b2d1c0eecfb09ae01e51ec1cc8e99d079d6f0032cb50a00b0e482cb6acec32e",
+    "sculpt-paint_texture-paint_tool-settings_texture-slots_panel.png": "2c3f2259d1e1294996d29e8f88887f20d42c8782a27c834ee06c5ed40ce4de12",
+    "sculpt-paint_vertex-paint_introduction_mode-menu.png": "d0db8ddb170948a55fd98d04d7f5b841259e59f8f7e82c103ea575f11037922d",
+    "sculpt-paint_vertex-paint_tool-settings_brush-settings_tab.png": "078027e06b7d7a07986bfee796c880b38a2fd2cac96bef5d77f8e3537d036c31"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "94a7583d4e0da3ec55889bddf26e43bfcdaf7f923eea4bfd1df41143d7b329a9"
+  }
+}

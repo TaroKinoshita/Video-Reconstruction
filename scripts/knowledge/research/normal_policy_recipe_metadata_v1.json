@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "03G",
+  "status": "local_metadata_only_no_server",
+  "coverage": "One new card; 35 of 66 cards normalized across nineteen registries.",
+  "alias_status": "Project vocabulary, not model/retrieval-quality evaluated.",
+  "entries": [
+    {
+      "id": "normal_geometry_policy",
+      "card": "cards/normal_geometry_policy.md",
+      "card_sha256": "214516e5397b862c952625f5c1d4190cee451a8faae3939700d6e221c6124548",
+      "tags": [
+        "normals",
+        "sharp",
+        "crease",
+        "smooth by angle",
+        "edge split",
+        "shading versus geometry"
+      ],
+      "japanese_aliases": [
+        "角を立てたい",
+        "陰影が膨らむ",
+        "シャープが効かない",
+        "クリース",
+        "法線",
+        "接続が切れる"
+      ],
+      "symptoms": [
+        "Sharp RNA looks correct but render is unchanged",
+        "Crease changes outline but shading stays swollen",
+        "Stored crease has no effect",
+        "Shading repair disconnects a solid"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "15 initial cube controls + explicit-normal follow-up; seven retained Cycles diagnostics. Angle asset/Edge Split/vertex crease numeric-only.",
+      "mandatory_conditions": [
+        "Identify desired shading, geometric silhouette or disconnection effect and eligible features before choosing an operation.",
+        "Do not infer rendered improvement from queried normals/assigned sharp flags; preserve the observed Cycles discrepancy and inspect actual output.",
+        "Respect custom-normal data, crease domain/active consumer and closed topology. Whole-cube flat alternatives are not arbitrary curved-edge repairs."
+      ],
+      "source_sha256": {
+        "modeling/meshes/editing/edge/edge_data.html": "139b94bbb38e687509e4b7ed5aa2fa0fbf4157d2299523238f8129aaf761874b",
+        "modeling/meshes/selecting/loops.html": "7e01671df699d709b4c309dccef87d649e7e48cdce27f489b254fe22eee732de",
+        "modeling/meshes/editing/mesh/normals.html": "57713217aef3da00adf218fcd9d191364be76c8b2de15dd29bec3f5005cb7905",
+        "modeling/meshes/editing/vertex/vertex_crease.html": "3ad4f902b09d0919aefac5508a3e2b80b2d46d86f96712be2ddf3a31706d6a5a",
+        "modeling/modifiers/generate/edge_split.html": "8b8216218099f6bd3188da10ed26558faaaf74e36e5e88ad8ec82926aca43a5f",
+        "modeling/modifiers/normals/smooth_by_angle.html": "c6e4982b0f81b8320a4586253be509e730d5da3406755e965d350d60410f692d",
+        "modeling/meshes/editing/face/shading.html": "4ceaa678abd2cf6b713f5d2bfc18785160e9b5a9ffe1157349f6e8721c0c251e"
+      },
+      "detail_notes": "NORMAL_POLICY_READING.md",
+      "pitfalls_and_checks": "NORMAL_POLICY_READING.md",
+      "claims": [
+        {
+          "id": "sharp-render-discrepancy",
+          "statement": "Marked-Sharp queried normals changed but Cycles display PNG equaled Smooth, including explicit refresh control; cause unresolved.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/normal_policy_summary_5_2_0.json#/cases/smooth",
+          "supporting_evidence_refs": [
+            "evidence/normal_policy_summary_5_2_0.json#/cases/sharp",
+            "evidence/normal_policy_image_comparison_5_2_0.json#/smooth_vs_sharp",
+            "evidence/normal_policy_renders_5_2_0.json#/records/0",
+            "evidence/normal_policy_renders_5_2_0.json#/records/1",
+            "evidence/normal_policy_renders_5_2_0.json#/records/5"
+          ]
+        },
+        {
+          "id": "scoped-flat-controls",
+          "statement": "Flat flags and explicit face-corner normals rendered flat whole-cube faces without geometric change, with at most 1/255 display-channel difference.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/normal_policy_summary_5_2_0.json#/cases/flat",
+          "supporting_evidence_refs": [
+            "evidence/normal_policy_summary_5_2_0.json#/cases/custom_faces",
+            "evidence/normal_policy_renders_5_2_0.json#/records/4",
+            "evidence/normal_policy_renders_5_2_0.json#/records/6",
+            "evidence/normal_policy_image_comparison_5_2_0.json#/flat_control_vs_custom_faces"
+          ]
+        },
+        {
+          "id": "split-topology",
+          "statement": "Sharp-only retained a welded cube, while sharp-driven Edge Split produced six disconnected open faces.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/normal_policy_summary_5_2_0.json#/cases/sharp",
+          "supporting_evidence_refs": [
+            "evidence/normal_policy_summary_5_2_0.json#/cases/edge_split"
+          ]
+        },
+        {
+          "id": "angle-policy",
+          "statement": "Installed Smooth by Angle retained or overrode marks according to selected angle/Ignore Sharpness controls.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/normal_policy_summary_5_2_0.json#/cases/angle_keep",
+          "supporting_evidence_refs": [
+            "evidence/normal_policy_summary_5_2_0.json#/cases/angle_override",
+            "evidence/normal_policy_summary_5_2_0.json#/cases/angle_low"
+          ]
+        },
+        {
+          "id": "crease-shape",
+          "statement": "Edge crease 0/1 changed the selected level-2 Catmull-Clark surface, distinct from its face shading.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/normal_policy_summary_5_2_0.json#/cases/crease_zero",
+          "supporting_evidence_refs": [
+            "evidence/normal_policy_summary_5_2_0.json#/cases/crease_one",
+            "evidence/normal_policy_renders_5_2_0.json#/records/2",
+            "evidence/normal_policy_renders_5_2_0.json#/records/3"
+          ]
+        },
+        {
+          "id": "crease-consumer-domain",
+          "statement": "Disabling the crease consumer restored rounding; vertex crease retained corner samples but produced a different surface from edge crease.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/normal_policy_summary_5_2_0.json#/cases/crease_disabled",
+          "supporting_evidence_refs": [
+            "evidence/normal_policy_summary_5_2_0.json#/cases/vertex_crease",
+            "evidence/normal_policy_summary_5_2_0.json#/cases/crease_one"
+          ]
+        },
+        {
+          "id": "normals-orientation",
+          "statement": "Custom shading vectors could oppose face normals on intact geometry; simple winding flip/recalculate changed orientation independently.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/normal_policy_summary_5_2_0.json#/cases/custom",
+          "supporting_evidence_refs": [
+            "evidence/normal_policy_summary_5_2_0.json#/cases/flipped",
+            "evidence/normal_policy_summary_5_2_0.json#/cases/recalculated"
+          ]
+        }
+      ]
+    }
+  ]
+}

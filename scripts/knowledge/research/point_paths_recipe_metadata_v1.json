@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "07F",
+  "status": "local_metadata_only_no_server",
+  "coverage": "One new card; total 29 of 60 cards normalized across thirteen registries.",
+  "alias_status": "Project vocabulary, not model/retrieval-quality evaluated.",
+  "entries": [
+    {
+      "id": "point_groups_to_paths",
+      "card": "cards/point_groups_to_paths.md",
+      "card_sha256": "59afb823dffd0ed159a31d089877b1519888088c8d6715bd9a59c8502dc4c24f",
+      "tags": [
+        "points to curves",
+        "group id",
+        "weight",
+        "sort",
+        "persistent id",
+        "sample index"
+      ],
+      "japanese_aliases": [
+        "点群から曲線",
+        "枝が混ざる",
+        "並び順",
+        "属性がずれる"
+      ],
+      "symptoms": [
+        "Unrelated paths connect",
+        "Groups are correct but point order backtracks",
+        "Index transfer changes after sorting"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "15 numeric point-domain controls; three Cycles CPU grouping/order renders. Transfer/position/closure cases numeric-only.",
+      "mandatory_conditions": [
+        "Point-cloud input, explicit membership and order; spline index is not persistent path identity.",
+        "Carry sample IDs/attributes across sorting; Sample Index is not ID lookup. Separate curves are not separate editable Objects."
+      ],
+      "source_sha256": {
+        "modeling/geometry_nodes/point/points_to_curves.html": "e7995a466af901becf7ba0d107755e6095b2cac22c8207ebdf5006a311ac6aac",
+        "modeling/geometry_nodes/geometry/operations/sort_elements.html": "8a145a6559243c7b60222b9253e68fadf2c7e6dd3374a6c213f640b251446009",
+        "modeling/geometry_nodes/geometry/sample/sample_index.html": "552e45fd8d508778cff85107a8abe7f2e6f5dff522b8cb08855543fed663f79a",
+        "modeling/geometry_nodes/geometry/write/set_position.html": "52a11da14a9367ab9ae4c48774dc4bfe36e0b69c749e38248d5d30810043b625",
+        "modeling/geometry_nodes/mesh/operations/mesh_to_points.html": "00547c7d2397119713c6dd2bb037871a83fe67f63f5f78e9b1af3705315197b8"
+      },
+      "detail_notes": "POINT_PATH_READING.md",
+      "pitfalls_and_checks": "POINT_PATH_READING.md",
+      "claims": [
+        {
+          "id": "group-and-order",
+          "statement": "Group ID and Weight together produced two intended ordered paths; either missing caused mixed/backtracking paths.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/point_paths_summary_5_2_0.json#/cases/grouped_weighted",
+          "supporting_evidence_refs": [
+            "evidence/point_paths_summary_5_2_0.json#/cases/ungrouped",
+            "evidence/point_paths_summary_5_2_0.json#/cases/grouped_unsorted",
+            "evidence/point_paths_renders_5_2_0.json#/records/0",
+            "evidence/point_paths_renders_5_2_0.json#/records/1",
+            "evidence/point_paths_renders_5_2_0.json#/records/2"
+          ]
+        },
+        {
+          "id": "stable-path-identity",
+          "statement": "Input permutation preserved per-path sample sequence but changed output spline numbering.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/point_paths_summary_5_2_0.json#/permutation",
+          "supporting_evidence_refs": [
+            "evidence/point_paths_summary_5_2_0.json#/cases/permuted"
+          ]
+        },
+        {
+          "id": "index-correspondence",
+          "statement": "Reordered Index sampled against original cloud mismatched five of six IDs; invalid index returned default or clamped endpoint values.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/point_paths_summary_5_2_0.json#/transfer"
+        },
+        {
+          "id": "closure-policy",
+          "statement": "Point-cloud cyclic attribute did not close generated paths; explicit Set Cyclic afterwards closed the selected triangles.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/point_paths_summary_5_2_0.json#/cases/closed_after",
+          "supporting_evidence_refs": [
+            "evidence/point_paths_summary_5_2_0.json#/cases/grouped_weighted"
+          ]
+        }
+      ]
+    }
+  ]
+}

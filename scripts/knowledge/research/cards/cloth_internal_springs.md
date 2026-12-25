@@ -1,0 +1,22 @@
+# Internal Cloth springs — eligibility before stiffness
+- Scope: closed local cushion shell, Blender 5.2.0; spring count/connectivity not inspected.
+- Use a known closed oriented source mesh; decide required normal-direction/length constraints.
+- Enable `settings.use_internal_springs`; set creation maximum length/diversion and normal checking.
+- Runtime: `internal_spring_max_length`, `internal_spring_max_diversion`, `internal_spring_normal_check`.
+- Source says length 0 is unlimited; angular diversion is radians. Zero-length setting was not tested.
+- Set internal tension/compression stiffness separately from surface stiffness and their weighted maxima.
+- For surface cloth changes, see [cloth calibration](../../../../docs/CLOTH_MESH_CALIBRATION.md). Calibrate internal springs on the closed shell and preserve its intended pressure response.
+- Fixture: max length .2 m, diversion 0, opposite-normal check, tension/compression/max=100.
+- With the same pressure, raw bounding height=.12577 m vs .18425 m without internal springs.
+- Max corresponding-vertex difference≈.05023 m; these are transient fixture results, not foam properties.
+- A .04 m creation limit produced an exact match to the no-spring control in this shell.
+- That equality does not prove a universal zero-spring count; actual connections were not counted.
+- Important LOD (inference): validate internal constraints against required deformation/outline at target size.
+- Ordinary LOD (inference): simpler constraint/mesh model only after pose comparisons.
+- Background LOD (inference): freeze a suitable simpler shape rather than keep unnecessary dynamics.
+- Failure: enabling has no effect → inspect eligible geometry/length/normals before raising stiffness.
+- Failure: overconstrained box-like form → compare internal/surface constraints and desired deformation.
+- Check: does the enabled configuration change behavior as intended? If no, test eligibility and settings explicitly.
+- Weighted spring groups, diversion/normal sweeps and filled-material calibration remain pending.
+- Sources: Cloth Physical Properties/Internal Springs; `../CUSHION_READING.md`.
+- Evidence: `../evidence/cushion_probe_5_2_0.json#/cases`, `../evidence/cushion_renders_5_2_0.json`.

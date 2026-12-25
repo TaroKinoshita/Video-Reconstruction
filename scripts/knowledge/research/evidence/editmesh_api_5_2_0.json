@@ -1,0 +1,129 @@
+{
+  "version": "5.2.0 LTS",
+  "bmesh_ops": {
+    "extrude_face_region": "BMeshOpFunc bmesh.ops.extrude_face_region(bmesh, geom=[], edges_exclude={}, use_keep_orig=False, use_normal_flip=False, use_normal_from_adjacent=False, use_dissolve_ortho_edges=False, use_select_history=False, skip_input_flip=False)\n  -> dict(geom=[])",
+    "extrude_discrete_faces": "BMeshOpFunc bmesh.ops.extrude_discrete_faces(bmesh, faces=[], use_normal_flip=False, use_select_history=False)\n  -> dict(faces=[])",
+    "inset_region": "BMeshOpFunc bmesh.ops.inset_region(bmesh, faces=[], faces_exclude=[], use_boundary=False, use_even_offset=False, use_interpolate=False, use_relative_offset=False, use_edge_rail=False, thickness=0.0, depth=0.0, use_outset=False)\n  -> dict(faces=[])",
+    "inset_individual": "BMeshOpFunc bmesh.ops.inset_individual(bmesh, faces=[], thickness=0.0, depth=0.0, use_even_offset=False, use_interpolate=False, use_relative_offset=False)\n  -> dict(faces=[])",
+    "solidify": "BMeshOpFunc bmesh.ops.solidify(bmesh, geom=[], thickness=0.0)\n  -> dict(geom=[])"
+  },
+  "mesh_ops": {
+    "extrude_region": [
+      {
+        "name": "use_normal_flip",
+        "type": "BOOLEAN",
+        "default": "False"
+      },
+      {
+        "name": "use_dissolve_ortho_edges",
+        "type": "BOOLEAN",
+        "default": "False"
+      },
+      {
+        "name": "mirror",
+        "type": "BOOLEAN",
+        "default": "False"
+      }
+    ],
+    "extrude_region_move": [
+      {
+        "name": "MESH_OT_extrude_region",
+        "type": "POINTER",
+        "default": ""
+      },
+      {
+        "name": "TRANSFORM_OT_translate",
+        "type": "POINTER",
+        "default": ""
+      }
+    ],
+    "extrude_faces_move": [
+      {
+        "name": "MESH_OT_extrude_faces_indiv",
+        "type": "POINTER",
+        "default": ""
+      },
+      {
+        "name": "TRANSFORM_OT_shrink_fatten",
+        "type": "POINTER",
+        "default": ""
+      }
+    ],
+    "inset": [
+      {
+        "name": "use_boundary",
+        "type": "BOOLEAN",
+        "default": "True"
+      },
+      {
+        "name": "use_even_offset",
+        "type": "BOOLEAN",
+        "default": "True"
+      },
+      {
+        "name": "use_relative_offset",
+        "type": "BOOLEAN",
+        "default": "False"
+      },
+      {
+        "name": "use_edge_rail",
+        "type": "BOOLEAN",
+        "default": "False"
+      },
+      {
+        "name": "thickness",
+        "type": "FLOAT",
+        "default": "0.0"
+      },
+      {
+        "name": "depth",
+        "type": "FLOAT",
+        "default": "0.0"
+      },
+      {
+        "name": "use_outset",
+        "type": "BOOLEAN",
+        "default": "False"
+      },
+      {
+        "name": "use_select_inset",
+        "type": "BOOLEAN",
+        "default": "False"
+      },
+      {
+        "name": "use_individual",
+        "type": "BOOLEAN",
+        "default": "False"
+      },
+      {
+        "name": "use_interpolate",
+        "type": "BOOLEAN",
+        "default": "True"
+      },
+      {
+        "name": "release_confirm",
+        "type": "BOOLEAN",
+        "default": "False"
+      }
+    ],
+    "solidify": [
+      {
+        "name": "thickness",
+        "type": "FLOAT",
+        "default": "0.009999999776482582"
+      }
+    ],
+    "extrude_manifold": [
+      {
+        "name": "MESH_OT_extrude_region",
+        "type": "POINTER",
+        "default": ""
+      },
+      {
+        "name": "TRANSFORM_OT_translate",
+        "type": "POINTER",
+        "default": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "transport": "MCP stdio",
+  "query": "pane shadow override with drawn curtains",
+  "card": "curtains_and_glazing_daylight",
+  "application_conditions": 3,
+  "evidence_reference": "evidence/feedback_16_renders_5_2_0.json#/display_rgb_samples",
+  "broad_query": "window glass and curtain coverage floor sunlight",
+  "broad_candidates": [
+    "pleated_window_curtains",
+    "curtains_and_glazing_daylight",
+    "window_key_practical_balance"
+  ],
+  "model_calls": 0
+}

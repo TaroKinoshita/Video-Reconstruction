@@ -1,0 +1,325 @@
+{
+  "version": "5.2.0 LTS",
+  "modifier_schemas": {
+    "MirrorModifier": [
+      {
+        "id": "use_axis",
+        "type": "BOOLEAN",
+        "description": "Enable axis mirror",
+        "read_only": false
+      },
+      {
+        "id": "use_bisect_axis",
+        "type": "BOOLEAN",
+        "description": "Cuts the mesh across the mirror plane",
+        "read_only": false
+      },
+      {
+        "id": "use_bisect_flip_axis",
+        "type": "BOOLEAN",
+        "description": "Flips the direction of the slice",
+        "read_only": false
+      },
+      {
+        "id": "use_clip",
+        "type": "BOOLEAN",
+        "description": "Prevent vertices from going through the mirror during transform",
+        "read_only": false
+      },
+      {
+        "id": "use_mirror_vertex_groups",
+        "type": "BOOLEAN",
+        "description": "Mirror vertex groups (e.g. .R->.L)",
+        "read_only": false
+      },
+      {
+        "id": "use_mirror_merge",
+        "type": "BOOLEAN",
+        "description": "Merge vertices within the merge threshold",
+        "read_only": false
+      },
+      {
+        "id": "use_mirror_u",
+        "type": "BOOLEAN",
+        "description": "Mirror the U texture coordinate around the flip offset point",
+        "read_only": false
+      },
+      {
+        "id": "use_mirror_v",
+        "type": "BOOLEAN",
+        "description": "Mirror the V texture coordinate around the flip offset point",
+        "read_only": false
+      },
+      {
+        "id": "use_mirror_udim",
+        "type": "BOOLEAN",
+        "description": "Mirror the texture coordinate around each tile center",
+        "read_only": false
+      },
+      {
+        "id": "mirror_offset_u",
+        "type": "FLOAT",
+        "description": "Amount to offset mirrored UVs flipping point from the 0.5 on the U axis",
+        "read_only": false
+      },
+      {
+        "id": "mirror_offset_v",
+        "type": "FLOAT",
+        "description": "Amount to offset mirrored UVs flipping point from the 0.5 point on the V axis",
+        "read_only": false
+      },
+      {
+        "id": "offset_u",
+        "type": "FLOAT",
+        "description": "Mirrored UV offset on the U axis",
+        "read_only": false
+      },
+      {
+        "id": "offset_v",
+        "type": "FLOAT",
+        "description": "Mirrored UV offset on the V axis",
+        "read_only": false
+      },
+      {
+        "id": "merge_threshold",
+        "type": "FLOAT",
+        "description": "Distance within which mirrored vertices are merged",
+        "read_only": false
+      },
+      {
+        "id": "bisect_threshold",
+        "type": "FLOAT",
+        "description": "Distance from the bisect plane within which vertices are removed",
+        "read_only": false
+      },
+      {
+        "id": "mirror_object",
+        "type": "POINTER",
+        "description": "Object to use as mirror",
+        "read_only": false
+      }
+    ],
+    "ArrayModifier": [
+      {
+        "id": "fit_type",
+        "type": "ENUM",
+        "description": "Array length calculation method",
+        "read_only": false,
+        "enum": [
+          "FIXED_COUNT",
+          "FIT_LENGTH",
+          "FIT_CURVE"
+        ]
+      },
+      {
+        "id": "count",
+        "type": "INT",
+        "description": "Number of duplicates to make",
+        "read_only": false
+      },
+      {
+        "id": "fit_length",
+        "type": "FLOAT",
+        "description": "Length to fit array within",
+        "read_only": false
+      },
+      {
+        "id": "curve",
+        "type": "POINTER",
+        "description": "Curve object to fit array length to",
+        "read_only": false
+      },
+      {
+        "id": "use_constant_offset",
+        "type": "BOOLEAN",
+        "description": "Add a constant offset",
+        "read_only": false
+      },
+      {
+        "id": "constant_offset_displace",
+        "type": "FLOAT",
+        "description": "Value for the distance between arrayed items",
+        "read_only": false
+      },
+      {
+        "id": "use_relative_offset",
+        "type": "BOOLEAN",
+        "description": "Add an offset relative to the object's bounding box",
+        "read_only": false
+      },
+      {
+        "id": "relative_offset_displace",
+        "type": "FLOAT",
+        "description": "The size of the geometry will determine the distance between arrayed items",
+        "read_only": false
+      },
+      {
+        "id": "use_merge_vertices",
+        "type": "BOOLEAN",
+        "description": "Merge vertices in adjacent duplicates",
+        "read_only": false
+      },
+      {
+        "id": "use_merge_vertices_cap",
+        "type": "BOOLEAN",
+        "description": "Merge vertices in first and last duplicates",
+        "read_only": false
+      },
+      {
+        "id": "merge_threshold",
+        "type": "FLOAT",
+        "description": "Limit below which to merge vertices",
+        "read_only": false
+      },
+      {
+        "id": "use_object_offset",
+        "type": "BOOLEAN",
+        "description": "Add another object's transformation to the total offset",
+        "read_only": false
+      },
+      {
+        "id": "offset_object",
+        "type": "POINTER",
+        "description": "Use the location and rotation of another object to determine the distance and rotational change between arrayed items",
+        "read_only": false
+      },
+      {
+        "id": "start_cap",
+        "type": "POINTER",
+        "description": "Mesh object to use as a start cap",
+        "read_only": false
+      },
+      {
+        "id": "end_cap",
+        "type": "POINTER",
+        "description": "Mesh object to use as an end cap",
+        "read_only": false
+      },
+      {
+        "id": "offset_u",
+        "type": "FLOAT",
+        "description": "Amount to offset array UVs on the U axis",
+        "read_only": false
+      },
+      {
+        "id": "offset_v",
+        "type": "FLOAT",
+        "description": "Amount to offset array UVs on the V axis",
+        "read_only": false
+      }
+    ],
+    "BooleanModifier": [
+      {
+        "id": "object",
+        "type": "POINTER",
+        "description": "Mesh object to use for Boolean operation",
+        "read_only": false
+      },
+      {
+        "id": "collection",
+        "type": "POINTER",
+        "description": "Use mesh objects in this collection for Boolean operation",
+        "read_only": false
+      },
+      {
+        "id": "operation",
+        "type": "ENUM",
+        "description": "",
+        "read_only": false,
+        "enum": [
+          "INTERSECT",
+          "UNION",
+          "DIFFERENCE"
+        ]
+      },
+      {
+        "id": "operand_type",
+        "type": "ENUM",
+        "description": "",
+        "read_only": false,
+        "enum": [
+          "OBJECT",
+          "COLLECTION"
+        ]
+      },
+      {
+        "id": "double_threshold",
+        "type": "FLOAT",
+        "description": "Threshold for checking overlapping geometry",
+        "read_only": false
+      },
+      {
+        "id": "solver",
+        "type": "ENUM",
+        "description": "Method for calculating booleans",
+        "read_only": false,
+        "enum": [
+          "FLOAT",
+          "EXACT",
+          "MANIFOLD"
+        ]
+      },
+      {
+        "id": "use_self",
+        "type": "BOOLEAN",
+        "description": "Allow self-intersection in operands",
+        "read_only": false
+      },
+      {
+        "id": "use_hole_tolerant",
+        "type": "BOOLEAN",
+        "description": "Better results when there are holes (slower)",
+        "read_only": false
+      },
+      {
+        "id": "material_mode",
+        "type": "ENUM",
+        "description": "Method for setting materials on the new faces",
+        "read_only": false,
+        "enum": [
+          "INDEX",
+          "TRANSFER"
+        ]
+      },
+      {
+        "id": "debug_options",
+        "type": "ENUM",
+        "description": "Debugging options, only when started with '-d'",
+        "read_only": false,
+        "enum": [
+          "SEPARATE",
+          "NO_DISSOLVE",
+          "NO_CONNECT_REGIONS"
+        ]
+      }
+    ]
+  },
+  "asset_operator": [
+    {
+      "id": "rna_type",
+      "type": "POINTER"
+    },
+    {
+      "id": "asset_library_type",
+      "type": "ENUM"
+    },
+    {
+      "id": "asset_library_identifier",
+      "type": "STRING"
+    },
+    {
+      "id": "relative_asset_identifier",
+      "type": "STRING"
+    },
+    {
+      "id": "session_uid",
+      "type": "INT"
+    },
+    {
+      "id": "use_selected_objects",
+      "type": "BOOLEAN"
+    }
+  ],
+  "binary_path": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+  "observed_on": "2026-12-05"
+}

@@ -1,0 +1,14 @@
+{
+  "transport": "local MCP stdio",
+  "queries": {
+    "drawer grooves look too clean": "crevice_grime_local_ao",
+    "hardware leaves a dirt halo": "crevice_grime_local_ao"
+  },
+  "units": 600,
+  "corpus_revision": "e9a1b84903e4852448322681b032066b740ffff9a38a2f773c31ce20cad354a2",
+  "resolved": [
+    "evidence/feedback_46_renders_5_2_0.json#/green_channel_patches",
+    "evidence/feedback_46_renders_5_2_0.json#/records",
+    "evidence/feedback_46_renders_5_2_0.json#/cases"
+  ]
+}

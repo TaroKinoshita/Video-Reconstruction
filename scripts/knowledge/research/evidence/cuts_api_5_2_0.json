@@ -1,0 +1,198 @@
+{
+  "version": "5.2.0 LTS",
+  "bmesh_ops": {
+    "bisect_plane": "BMeshOpFunc bmesh.ops.bisect_plane(bmesh, geom=[], dist=0.0, plane_co=Vector(), plane_no=Vector(), use_snap_center=False, clear_outer=False, clear_inner=False)\n  -> dict(geom_cut=[], geom=[])",
+    "dissolve_edges": "BMeshOpFunc bmesh.ops.dissolve_edges(bmesh, edges=[], use_verts=False, use_face_split=False, angle_threshold=0.0, use_preserve_quads=False)\n  -> dict(region=[])",
+    "dissolve_limit": "BMeshOpFunc bmesh.ops.dissolve_limit(bmesh, angle_limit=0.0, use_dissolve_boundaries=False, verts=[], edges=[], delimit={})\n  -> dict(region=[])",
+    "dissolve_faces": "BMeshOpFunc bmesh.ops.dissolve_faces(bmesh, faces=[], use_verts=False)\n  -> dict(region=[])",
+    "delete": "BMeshOpFunc bmesh.ops.delete(bmesh, geom=[], context='VERTS')\n  -> dict()",
+    "split_edges": "BMeshOpFunc bmesh.ops.split_edges(bmesh, edges=[], verts=[], use_verts=False)\n  -> dict(edges=[])",
+    "split": "BMeshOpFunc bmesh.ops.split(bmesh, geom=[], dest=None, use_only_faces=False)\n  -> dict(geom=[], boundary_map={}, isovert_map={})",
+    "triangulate": "BMeshOpFunc bmesh.ops.triangulate(bmesh, faces=[], quad_method='BEAUTY', ngon_method='BEAUTY')\n  -> dict(edges=[], faces=[], face_map={}, face_map_double={})"
+  },
+  "mesh_ops": {
+    "bisect": [
+      {
+        "name": "plane_co",
+        "type": "FLOAT",
+        "default": "0.0",
+        "enums": null
+      },
+      {
+        "name": "plane_no",
+        "type": "FLOAT",
+        "default": "0.0",
+        "enums": null
+      },
+      {
+        "name": "use_fill",
+        "type": "BOOLEAN",
+        "default": "False",
+        "enums": null
+      },
+      {
+        "name": "clear_inner",
+        "type": "BOOLEAN",
+        "default": "False",
+        "enums": null
+      },
+      {
+        "name": "clear_outer",
+        "type": "BOOLEAN",
+        "default": "False",
+        "enums": null
+      },
+      {
+        "name": "threshold",
+        "type": "FLOAT",
+        "default": "9.999999747378752e-05",
+        "enums": null
+      },
+      {
+        "name": "xstart",
+        "type": "INT",
+        "default": "0",
+        "enums": null
+      },
+      {
+        "name": "xend",
+        "type": "INT",
+        "default": "0",
+        "enums": null
+      },
+      {
+        "name": "ystart",
+        "type": "INT",
+        "default": "0",
+        "enums": null
+      },
+      {
+        "name": "yend",
+        "type": "INT",
+        "default": "0",
+        "enums": null
+      },
+      {
+        "name": "flip",
+        "type": "BOOLEAN",
+        "default": "False",
+        "enums": null
+      },
+      {
+        "name": "cursor",
+        "type": "INT",
+        "default": "5",
+        "enums": null
+      }
+    ],
+    "dissolve_limited": [
+      {
+        "name": "angle_limit",
+        "type": "FLOAT",
+        "default": "0.0872664600610733",
+        "enums": null
+      },
+      {
+        "name": "use_dissolve_boundaries",
+        "type": "BOOLEAN",
+        "default": "False",
+        "enums": null
+      },
+      {
+        "name": "delimit",
+        "type": "ENUM",
+        "default": "",
+        "enums": [
+          "NORMAL",
+          "MATERIAL",
+          "SEAM",
+          "SHARP",
+          "UV"
+        ]
+      }
+    ],
+    "separate": [
+      {
+        "name": "type",
+        "type": "ENUM",
+        "default": "SELECTED",
+        "enums": [
+          "SELECTED",
+          "MATERIAL",
+          "LOOSE"
+        ]
+      }
+    ],
+    "quads_convert_to_tris": [
+      {
+        "name": "quad_method",
+        "type": "ENUM",
+        "default": "BEAUTY",
+        "enums": [
+          "BEAUTY",
+          "FIXED",
+          "FIXED_ALTERNATE",
+          "SHORTEST_DIAGONAL",
+          "LONGEST_DIAGONAL"
+        ]
+      },
+      {
+        "name": "ngon_method",
+        "type": "ENUM",
+        "default": "BEAUTY",
+        "enums": [
+          "BEAUTY",
+          "CLIP"
+        ]
+      }
+    ]
+  },
+  "triangulate_modifier": {
+    "quad_method": {
+      "default": "SHORTEST_DIAGONAL",
+      "enum": [
+        "BEAUTY",
+        "FIXED",
+        "FIXED_ALTERNATE",
+        "SHORTEST_DIAGONAL",
+        "LONGEST_DIAGONAL"
+      ]
+    },
+    "ngon_method": {
+      "default": "BEAUTY",
+      "enum": [
+        "BEAUTY",
+        "CLIP"
+      ]
+    },
+    "min_vertices": {
+      "default": "4",
+      "enum": null
+    }
+  },
+  "additional_property_check": {
+    "triangulate_properties": [
+      "rna_type",
+      "name",
+      "type",
+      "show_viewport",
+      "show_render",
+      "show_in_editmode",
+      "show_on_cage",
+      "show_expanded",
+      "is_active",
+      "use_pin_to_last",
+      "is_override_data",
+      "use_apply_on_spline",
+      "execution_time",
+      "persistent_uid",
+      "quad_method",
+      "ngon_method",
+      "min_vertices",
+      "keep_custom_normals"
+    ],
+    "scene": "Scene",
+    "objects": 3,
+    "research": []
+  }
+}

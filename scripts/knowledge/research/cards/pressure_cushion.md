@@ -1,0 +1,23 @@
+# Pressure-shaped cushion — closed editable shell
+- Scope: local seam-pinned zero-gravity Blender 5.2.0 fixture; no real stuffing/load calibration.
+- Begin with a closed quad shell, actual simulation sampling and consistent normals.
+- Tested cube-derived base: .8 × .6 × .12 m, 386 vertices/384 quads; unit transform/METRIC scale=1.
+- BMesh create_cube + all-edge subdivide (cuts=7, use_grid_fill=True), then mesh-coordinate dimensions.
+- Pin the equatorial side ring explicitly; fixture has 32 full-weight support vertices.
+- Add Cloth, set `use_pressure=True`, `uniform_pressure_force` and `pressure_factor` explicitly.
+- Fixture uniform=.5, scale=.05, quality=8, mass=.01 per vertex, gravity=0; not fabric presets.
+- For remeshing, preserve the effective surface mass first using [cloth calibration](../../../../docs/CLOTH_MESH_CALIBRATION.md). Recalibrate pressure and shell stiffness against bulge and seam shape.
+- Record `use_pressure_volume` with `target_volume`; automatic mode ignores the tested inactive target change.
+- Custom zero is not automatic initial volume. Fluid density=0; no actual fluid simulation.
+- Evaluate frames 1..24 at 24 fps and measure chosen geometry; pressure is not exact volume conservation.
+- Raw regular height=.18425 m vs initial .12; strong uniform=3 yielded +15.55% signed-volume change.
+- Static extraction before display Subsurf preserves editable pose; no Solidify needed for this closed shell.
+- Important LOD (inference): authored silhouette, seam/piping/folds and separately tested compression/contact.
+- Ordinary LOD (inference): simpler closed shell with measured bulge/outline and needed display detail.
+- Background LOD (inference): simplified static cushion preserving required outline/contact cues.
+- Failure: target changes do nothing → check automatic/custom mode before increasing force.
+- Failure: volume looks right but shape wrong → compare bounds/vertices and rendered silhouette.
+- Check: is intended bulge/outline correct? If no, revisit raw topology/constraints/pressure at the chosen frame.
+- Floor offset in tests is presentation only; no physical support/contact or equilibrium certificate.
+- Sources: Cloth Physical Properties, Subdivide; `../CUSHION_READING.md`.
+- Evidence: `../evidence/cushion_probe_5_2_0.json`, `../evidence/cushion_renders_5_2_0.json`.

@@ -1,0 +1,22 @@
+# Procedural daylight sky with one intended solar contribution
+
+- Status: Multiple Scattering sky at two sun elevations rendered in Blender 5.2.0 Cycles; no real weather/solar calibration.
+- Connect `ShaderNodeTexSky` Color → Background Color → World Output Surface.
+- Actual tested enum: `sky_type='MULTIPLE_SCATTERING'`; inspect current options instead of assuming historical identifiers.
+- Python sun angles use radians: `sun_elevation`, `sun_rotation`, `sun_size`; UI descriptions display degrees.
+- Diagnostic elevations 15/60 degrees, rotation 0, Sun Disc True, intensity 1, angular size 0.545 degrees.
+- Other fixed controls: altitude 100, Air/Aerosols/Ozone 1, Ground Albedo 0.3. Values are controls, not measured weather.
+- Current aerosol property is `aerosol_density`; `sun_disc` governs the sky-disc contribution.
+- Altitude is the modeled atmospheric observer height per source, not automatically fitted from the camera's scene Z.
+- Both comparisons use Background Strength 1 and AgX Exposure -6 because these skies are bright; exposure is recorded separately from power.
+- No separate Sun light was added. Avoid accidentally modeling two solar contributions when one was intended.
+- Lower elevation produced longer shadows; higher elevation changed sky/ground illumination and shadow extent under the same exposure.
+- Important LOD (inference): fit meaningful sun direction, shadow structure and visible/reflected sky at the intended camera.
+- Ordinary LOD (inference): retain dominant daylight response while simplifying insignificant surrounding detail.
+- Background LOD (inference): keep required unseen geometry/closures even when the sky provides distant light.
+- Failure: very bright render → inspect known view/exposure and intended sky power before darkening every material.
+- Failure: wrong shadow direction → check sun angles/model and duplicate Sun sources.
+- Check: are sun direction and shadow extent plausible for the reference? If no, fit these controls rather than rotating props.
+- Source: Sky Texture; source identifies legacy/modern models, but cross-version history and physical accuracy are not independently validated.
+- Evidence: `../evidence/world_rna_5_2_0.json`, `../evidence/world_renders_5_2_0.json`; sky_comparison.png.
+- Limits: EEVEE, all sky models/densities, weather/latitude/time fitting and measured spectral accuracy pending.

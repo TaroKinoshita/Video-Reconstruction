@@ -1,0 +1,1661 @@
+{
+  "version": "5.2.0 LTS",
+  "cases": {
+    "bisect_both": {
+      "vertices": 12,
+      "edges": 20,
+      "faces": 10,
+      "component_vertex_counts": [
+        12
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 8,
+      "bounds": [
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "vertices_coordinates": [
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1,
+          1
+        ]
+      ],
+      "face_centers_and_normals": [
+        {
+          "center": [
+            -1,
+            0,
+            0
+          ],
+          "normal": [
+            -1,
+            0,
+            0
+          ],
+          "area": 4
+        },
+        {
+          "center": [
+            0.5,
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "area": 2
+        },
+        {
+          "center": [
+            1,
+            0,
+            0
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ],
+          "area": 4
+        },
+        {
+          "center": [
+            -0.5,
+            -1,
+            0
+          ],
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "area": 2
+        },
+        {
+          "center": [
+            0.5,
+            0,
+            -1
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "area": 2
+        },
+        {
+          "center": [
+            -0.5,
+            0,
+            1
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "area": 2
+        },
+        {
+          "center": [
+            0.5,
+            -1,
+            0
+          ],
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "area": 2
+        },
+        {
+          "center": [
+            0.5,
+            0,
+            1
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "area": 2
+        },
+        {
+          "center": [
+            -0.5,
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "area": 2
+        },
+        {
+          "center": [
+            -0.5,
+            0,
+            -1
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "area": 2
+        }
+      ],
+      "cut_boundary_edges": 0,
+      "face_sizes": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "material_face_counts": {
+        "0": 10
+      },
+      "surface_area": 24
+    },
+    "bisect_open": {
+      "vertices": 8,
+      "edges": 12,
+      "faces": 5,
+      "component_vertex_counts": [
+        8
+      ],
+      "boundary_edges": 4,
+      "nonmanifold_edges": 4,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 3.9999999999999996,
+      "bounds": [
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "vertices_coordinates": [
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1,
+          1
+        ]
+      ],
+      "face_centers_and_normals": [
+        {
+          "center": [
+            -1,
+            0,
+            0
+          ],
+          "normal": [
+            -1,
+            0,
+            0
+          ],
+          "area": 4
+        },
+        {
+          "center": [
+            -0.5,
+            -1,
+            0
+          ],
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "area": 2
+        },
+        {
+          "center": [
+            -0.5,
+            0,
+            1
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "area": 2
+        },
+        {
+          "center": [
+            -0.5,
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "area": 2
+        },
+        {
+          "center": [
+            -0.5,
+            0,
+            -1
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "area": 2
+        }
+      ],
+      "cut_boundary_edges": 4,
+      "face_sizes": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "material_face_counts": {
+        "0": 5
+      },
+      "surface_area": 12
+    },
+    "bisect_capped": {
+      "vertices": 8,
+      "edges": 12,
+      "faces": 6,
+      "component_vertex_counts": [
+        8
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 3.9999999999999996,
+      "bounds": [
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "vertices_coordinates": [
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1,
+          1
+        ]
+      ],
+      "face_centers_and_normals": [
+        {
+          "center": [
+            -1,
+            0,
+            0
+          ],
+          "normal": [
+            -1,
+            0,
+            0
+          ],
+          "area": 4
+        },
+        {
+          "center": [
+            -0.5,
+            -1,
+            0
+          ],
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "area": 2
+        },
+        {
+          "center": [
+            -0.5,
+            0,
+            1
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "area": 2
+        },
+        {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ],
+          "area": 4
+        },
+        {
+          "center": [
+            -0.5,
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "area": 2
+        },
+        {
+          "center": [
+            -0.5,
+            0,
+            -1
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "area": 2
+        }
+      ],
+      "cut_boundary_edges": 4,
+      "created_cap_faces": 1,
+      "face_sizes": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "material_face_counts": {
+        "0": 5,
+        "1": 1
+      },
+      "surface_area": 16
+    },
+    "bisect_reverse": {
+      "vertices": 8,
+      "edges": 12,
+      "faces": 5,
+      "component_vertex_counts": [
+        8
+      ],
+      "boundary_edges": 4,
+      "nonmanifold_edges": 4,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 3.9999999999999996,
+      "bounds": [
+        [
+          0,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "vertices_coordinates": [
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1,
+          1
+        ]
+      ],
+      "face_centers_and_normals": [
+        {
+          "center": [
+            0.5,
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "area": 2
+        },
+        {
+          "center": [
+            1,
+            0,
+            0
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ],
+          "area": 4
+        },
+        {
+          "center": [
+            0.5,
+            0,
+            -1
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "area": 2
+        },
+        {
+          "center": [
+            0.5,
+            -1,
+            0
+          ],
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "area": 2
+        },
+        {
+          "center": [
+            0.5,
+            0,
+            1
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "area": 2
+        }
+      ],
+      "cut_boundary_edges": 4,
+      "face_sizes": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "material_face_counts": {
+        "0": 5
+      },
+      "surface_area": 12
+    },
+    "delete_edge": {
+      "vertices": 6,
+      "edges": 6,
+      "faces": 0,
+      "component_vertex_counts": [
+        6
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 6,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 0,
+      "bounds": [
+        [
+          -1,
+          -0.5,
+          0
+        ],
+        [
+          1,
+          0.5,
+          0
+        ]
+      ],
+      "vertices_coordinates": [
+        [
+          -1,
+          -0.5,
+          0
+        ],
+        [
+          0,
+          -0.5,
+          0
+        ],
+        [
+          1,
+          -0.5,
+          0
+        ],
+        [
+          -1,
+          0.5,
+          0
+        ],
+        [
+          0,
+          0.5,
+          0
+        ],
+        [
+          1,
+          0.5,
+          0
+        ]
+      ],
+      "face_centers_and_normals": [],
+      "face_sizes": [],
+      "material_face_counts": {},
+      "surface_area": 0
+    },
+    "dissolve_flat": {
+      "vertices": 6,
+      "edges": 6,
+      "faces": 1,
+      "component_vertex_counts": [
+        6
+      ],
+      "boundary_edges": 6,
+      "nonmanifold_edges": 6,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 0,
+      "bounds": [
+        [
+          -1,
+          -0.5,
+          0
+        ],
+        [
+          1,
+          0.5,
+          0
+        ]
+      ],
+      "vertices_coordinates": [
+        [
+          -1,
+          -0.5,
+          0
+        ],
+        [
+          0,
+          -0.5,
+          0
+        ],
+        [
+          1,
+          -0.5,
+          0
+        ],
+        [
+          -1,
+          0.5,
+          0
+        ],
+        [
+          0,
+          0.5,
+          0
+        ],
+        [
+          1,
+          0.5,
+          0
+        ]
+      ],
+      "face_centers_and_normals": [
+        {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "area": 2
+        }
+      ],
+      "face_sizes": [
+        6
+      ],
+      "material_face_counts": {
+        "1": 1
+      },
+      "surface_area": 2
+    },
+    "limited_none": {
+      "vertices": 4,
+      "edges": 4,
+      "faces": 1,
+      "component_vertex_counts": [
+        4
+      ],
+      "boundary_edges": 4,
+      "nonmanifold_edges": 4,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 0,
+      "bounds": [
+        [
+          -1,
+          -0.5,
+          0
+        ],
+        [
+          1,
+          0.5,
+          0
+        ]
+      ],
+      "vertices_coordinates": [
+        [
+          -1,
+          -0.5,
+          0
+        ],
+        [
+          1,
+          -0.5,
+          0
+        ],
+        [
+          -1,
+          0.5,
+          0
+        ],
+        [
+          1,
+          0.5,
+          0
+        ]
+      ],
+      "face_centers_and_normals": [
+        {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "area": 2
+        }
+      ],
+      "delimit": [],
+      "face_sizes": [
+        4
+      ],
+      "material_face_counts": {
+        "1": 1
+      },
+      "surface_area": 2
+    },
+    "limited_material": {
+      "vertices": 6,
+      "edges": 7,
+      "faces": 2,
+      "component_vertex_counts": [
+        6
+      ],
+      "boundary_edges": 6,
+      "nonmanifold_edges": 6,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 0,
+      "bounds": [
+        [
+          -1,
+          -0.5,
+          0
+        ],
+        [
+          1,
+          0.5,
+          0
+        ]
+      ],
+      "vertices_coordinates": [
+        [
+          -1,
+          -0.5,
+          0
+        ],
+        [
+          0,
+          -0.5,
+          0
+        ],
+        [
+          1,
+          -0.5,
+          0
+        ],
+        [
+          -1,
+          0.5,
+          0
+        ],
+        [
+          0,
+          0.5,
+          0
+        ],
+        [
+          1,
+          0.5,
+          0
+        ]
+      ],
+      "face_centers_and_normals": [
+        {
+          "center": [
+            -0.5,
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "area": 1
+        },
+        {
+          "center": [
+            0.5,
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "area": 1
+        }
+      ],
+      "delimit": [
+        "MATERIAL"
+      ],
+      "face_sizes": [
+        4,
+        4
+      ],
+      "material_face_counts": {
+        "0": 1,
+        "1": 1
+      },
+      "surface_area": 2
+    },
+    "limited_crease": {
+      "vertices": 6,
+      "edges": 7,
+      "faces": 2,
+      "component_vertex_counts": [
+        6
+      ],
+      "boundary_edges": 6,
+      "nonmanifold_edges": 6,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 0,
+      "bounds": [
+        [
+          -1,
+          -0.5,
+          0
+        ],
+        [
+          1,
+          0.5,
+          0.4000000059604645
+        ]
+      ],
+      "vertices_coordinates": [
+        [
+          -1,
+          -0.5,
+          0
+        ],
+        [
+          0,
+          -0.5,
+          0
+        ],
+        [
+          1,
+          -0.5,
+          0.4000000059604645
+        ],
+        [
+          -1,
+          0.5,
+          0
+        ],
+        [
+          0,
+          0.5,
+          0
+        ],
+        [
+          1,
+          0.5,
+          0.4000000059604645
+        ]
+      ],
+      "face_centers_and_normals": [
+        {
+          "center": [
+            -0.5,
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "area": 1
+        },
+        {
+          "center": [
+            0.5,
+            0,
+            0.20000000298023224
+          ],
+          "normal": [
+            0.371390700340271,
+            0,
+            -0.9284767508506775
+          ],
+          "area": 1.0770329236984253
+        }
+      ],
+      "delimit": [],
+      "face_sizes": [
+        4,
+        4
+      ],
+      "material_face_counts": {
+        "0": 1,
+        "1": 1
+      },
+      "surface_area": 2.0770329236984253
+    },
+    "split_edges": {
+      "vertices": 8,
+      "edges": 8,
+      "faces": 2,
+      "component_vertex_counts": [
+        4,
+        4
+      ],
+      "boundary_edges": 8,
+      "nonmanifold_edges": 8,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 2,
+      "signed_volume": 0,
+      "bounds": [
+        [
+          -1,
+          -0.5,
+          0
+        ],
+        [
+          1,
+          0.5,
+          0
+        ]
+      ],
+      "vertices_coordinates": [
+        [
+          -1,
+          -0.5,
+          0
+        ],
+        [
+          0,
+          -0.5,
+          0
+        ],
+        [
+          1,
+          -0.5,
+          0
+        ],
+        [
+          -1,
+          0.5,
+          0
+        ],
+        [
+          0,
+          0.5,
+          0
+        ],
+        [
+          1,
+          0.5,
+          0
+        ],
+        [
+          0,
+          -0.5,
+          0
+        ],
+        [
+          0,
+          0.5,
+          0
+        ]
+      ],
+      "face_centers_and_normals": [
+        {
+          "center": [
+            -0.5,
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "area": 1
+        },
+        {
+          "center": [
+            0.5,
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "area": 1
+        }
+      ],
+      "face_sizes": [
+        4,
+        4
+      ],
+      "material_face_counts": {
+        "0": 1,
+        "1": 1
+      },
+      "surface_area": 2
+    },
+    "tri_fixed": {
+      "vertices": 4,
+      "edges": 5,
+      "faces": 2,
+      "component_vertex_counts": [
+        4
+      ],
+      "boundary_edges": 4,
+      "nonmanifold_edges": 4,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 0.4000000158945719,
+      "bounds": [
+        [
+          -1,
+          -1,
+          0
+        ],
+        [
+          1,
+          1,
+          0.6000000238418579
+        ]
+      ],
+      "vertices_coordinates": [
+        [
+          -1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          1,
+          0.6000000238418579
+        ],
+        [
+          -1,
+          1,
+          0
+        ]
+      ],
+      "face_centers_and_normals": [
+        {
+          "center": [
+            -0.3333333432674408,
+            0.3333333432674408,
+            0.20000001788139343
+          ],
+          "normal": [
+            -0.2873478829860687,
+            0,
+            0.9578262567520142
+          ],
+          "area": 2.0880613327026367
+        },
+        {
+          "center": [
+            0.3333333432674408,
+            -0.3333333432674408,
+            0.20000001788139343
+          ],
+          "normal": [
+            0,
+            -0.2873478829860687,
+            0.9578262567520142
+          ],
+          "area": 2.0880613327026367
+        }
+      ],
+      "quad_method": "FIXED",
+      "face_sizes": [
+        3,
+        3
+      ],
+      "material_face_counts": {
+        "0": 2
+      },
+      "surface_area": 4.176122665405273,
+      "sample_height": [
+        0.3059999942779541
+      ],
+      "interior_edges": [
+        [
+          [
+            1,
+            1,
+            0.6000000238418579
+          ],
+          [
+            -1,
+            -1,
+            0
+          ]
+        ]
+      ]
+    },
+    "tri_alternate": {
+      "vertices": 4,
+      "edges": 5,
+      "faces": 2,
+      "component_vertex_counts": [
+        4
+      ],
+      "boundary_edges": 4,
+      "nonmanifold_edges": 4,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 0,
+      "bounds": [
+        [
+          -1,
+          -1,
+          0
+        ],
+        [
+          1,
+          1,
+          0.6000000238418579
+        ]
+      ],
+      "vertices_coordinates": [
+        [
+          -1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          1,
+          0.6000000238418579
+        ],
+        [
+          -1,
+          1,
+          0
+        ]
+      ],
+      "face_centers_and_normals": [
+        {
+          "center": [
+            -0.3333333432674408,
+            -0.3333333432674408,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "area": 2
+        },
+        {
+          "center": [
+            0.3333333432674408,
+            0.3333333432674408,
+            0.20000001788139343
+          ],
+          "normal": [
+            0.276172399520874,
+            0.276172399520874,
+            -0.9205746054649353
+          ],
+          "area": 2.172556161880493
+        }
+      ],
+      "quad_method": "ALTERNATE",
+      "face_sizes": [
+        3,
+        3
+      ],
+      "material_face_counts": {
+        "0": 2
+      },
+      "surface_area": 4.172556161880493,
+      "sample_height": [
+        0.021000027656555176
+      ],
+      "interior_edges": [
+        [
+          [
+            -1,
+            1,
+            0
+          ],
+          [
+            1,
+            -1,
+            0
+          ]
+        ]
+      ]
+    },
+    "modifier_min4": {
+      "vertices": 6,
+      "edges": 9,
+      "faces": 4,
+      "component_vertex_counts": [
+        6
+      ],
+      "boundary_edges": 6,
+      "nonmanifold_edges": 6,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 0,
+      "bounds": [
+        [
+          -1,
+          -0.5,
+          0
+        ],
+        [
+          1,
+          0.5,
+          0
+        ]
+      ],
+      "vertices_coordinates": [
+        [
+          -1,
+          -0.5,
+          0
+        ],
+        [
+          0,
+          -0.5,
+          0
+        ],
+        [
+          1,
+          -0.5,
+          0
+        ],
+        [
+          -1,
+          0.5,
+          0
+        ],
+        [
+          0,
+          0.5,
+          0
+        ],
+        [
+          1,
+          0.5,
+          0
+        ]
+      ],
+      "face_centers_and_normals": [
+        {
+          "center": [
+            -0.6666666865348816,
+            -0.1666666716337204,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "area": 0.5
+        },
+        {
+          "center": [
+            0.3333333432674408,
+            -0.1666666716337204,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "area": 0.5
+        },
+        {
+          "center": [
+            -0.3333333432674408,
+            0.1666666716337204,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "area": 0.5
+        },
+        {
+          "center": [
+            0.6666666865348816,
+            0.1666666716337204,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "area": 0.5
+        }
+      ],
+      "minimum": 4,
+      "source_faces": 2,
+      "source_face_sizes": [
+        4,
+        4
+      ],
+      "face_sizes": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "material_face_counts": {
+        "0": 2,
+        "1": 2
+      },
+      "surface_area": 2
+    },
+    "modifier_min5": {
+      "vertices": 6,
+      "edges": 7,
+      "faces": 2,
+      "component_vertex_counts": [
+        6
+      ],
+      "boundary_edges": 6,
+      "nonmanifold_edges": 6,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 0,
+      "bounds": [
+        [
+          -1,
+          -0.5,
+          0
+        ],
+        [
+          1,
+          0.5,
+          0
+        ]
+      ],
+      "vertices_coordinates": [
+        [
+          -1,
+          -0.5,
+          0
+        ],
+        [
+          0,
+          -0.5,
+          0
+        ],
+        [
+          1,
+          -0.5,
+          0
+        ],
+        [
+          -1,
+          0.5,
+          0
+        ],
+        [
+          0,
+          0.5,
+          0
+        ],
+        [
+          1,
+          0.5,
+          0
+        ]
+      ],
+      "face_centers_and_normals": [
+        {
+          "center": [
+            -0.5,
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "area": 1
+        },
+        {
+          "center": [
+            0.5,
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "area": 1
+        }
+      ],
+      "minimum": 5,
+      "source_faces": 2,
+      "source_face_sizes": [
+        4,
+        4
+      ],
+      "face_sizes": [
+        4,
+        4
+      ],
+      "material_face_counts": {
+        "0": 1,
+        "1": 1
+      },
+      "surface_area": 2
+    }
+  },
+  "scope": "14 BMesh/evaluated modifier controls; Separate tested separately. Knife/partial selection, general caps, UV transfer and arbitrary surface simplification unvalidated."
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "page": "render/eevee/index.html",
+    "findings": "EEVEE uses rasterized visibility and approximates light transport with techniques distinct from Cycles. It shares many shader nodes and supports both interactive and final rendering. The tiger screenshot shows an older control layout, and the temple image illustrates appearance rather than a reproducible 5.2 setup."
+  },
+  {
+    "page": "render/eevee/light_probes/index.html",
+    "findings": "Probes recover incoming light at different spatial and angular resolutions when tracing cannot supply it. The three types are Sphere, Plane and Volume. These apply to EEVEE and Material Preview."
+  },
+  {
+    "page": "render/eevee/light_probes/plane.html",
+    "findings": "Captures specular reflection for a smooth plane. The dedicated page restricts it to Screen-Trace. Visible planes have a per-plane scene-render cost, and captures omit reflected reflections and volumes. Adjust alignment, capture visibility or clipping offset when a coincident surface or contact point contaminates the reflection."
+  },
+  {
+    "page": "render/eevee/light_probes/sphere.html",
+    "findings": "Records directional light at one location for smooth or semi-rough reflections. It can supply a missed-ray fallback and blends toward volume lighting for diffuse reflection. Box or sphere influence and falloff can be independent of Custom Parallax. Viewport capture updates on probe changes and final capture starts each frame."
+  },
+  {
+    "page": "render/eevee/light_probes/volume.html",
+    "findings": "Stores baked diffuse irradiance in an XYZ grid and falls back to world diffuse lighting outside a baked volume. Align grids to interiors and refine locally. Bake uses render visibility. Surfel Resolution can sharply increase GPU memory use. Validity rejects trapped samples and dilation replaces them using neighbors. Normal, View and Facing bias trade leak reduction against view dependence or interpolation artifacts. Single Sided materials affect validity and capture-point relocation."
+  },
+  {
+    "page": "render/eevee/limitations/index.html",
+    "findings": "Routes renderer constraints by topic and cross-references the distinct supported-nodes list for shader portability."
+  },
+  {
+    "page": "render/eevee/limitations/limitations.html",
+    "findings": "Screen traces use the front depth layer and miss off-screen, occluded or blended geometry. Overscan helps at borders. Thickness can reduce misses and also distort results. Inspect thin shadow casters for light leaks, and use sample-based depth of field for blended materials. The snapshot also documents single-scatter volumes, approximate refraction, GPU requirements, and limits of 128 sphere and 16 in-frustum plane probes."
+  },
+  {
+    "page": "render/eevee/limitations/nodes_support.html",
+    "findings": "Shader to RGB and Specular BSDF are EEVEE-specific. Shader to RGB transparency depends on the material mode and ray-traced transmission. Bevel, Pointiness, IES, and several specialized BSDFs are unsupported. Light Path outputs partly represent probe capture conditions. Image Texture Smart uses Cubic and Box projection repeats for Clip or Extend in this engine. Check per-node restrictions when moving materials between engines."
+  },
+  {
+    "page": "render/eevee/object_settings/index.html",
+    "findings": "Routes light and shadow linking, shadow terminator controls and per-object render or probe visibility."
+  },
+  {
+    "page": "render/eevee/object_settings/object_data.html",
+    "findings": "Receiver and Shadow Blocker collections define light and shadow linking. Normal Offset reduces low-poly shadow breaks and Geometry Offset extends the set of affected faces. Inspect for light leaks and distorted bump shadows. Camera, Shadow, Raycast and per-probe visibility serve different consumers and propagate to instances as described. Blended materials are excluded from ray casting."
+  },
+  {
+    "page": "render/eevee/render_settings/curves.html",
+    "findings": "Strand renders a roughly pixel-wide line and ignores curve diameter. Strip renders a ribbon with rounded normals. Additional Subdivisions smooth the path beyond its source resolution."
+  },
+  {
+    "page": "render/eevee/render_settings/depth_of_field.html",
+    "findings": "Camera optics set focus, while render controls combine post-process blur and camera jitter samples. Max Size zero disables post-process blur and preserves sample-based operation, which supports blended materials. Sprite Threshold and Neighbor Rejection use scene-referred brightness. Over-blur removes sampling patterns while softening bokeh shape. Jitter Camera may raise actual samples to the next hexagonal pattern."
+  },
+  {
+    "page": "render/eevee/render_settings/film.html",
+    "findings": "Film Transparent supplies an alpha background for compositing. Filter Size trades crisp edges for less aliasing. Overscan expands the internal buffer to reduce perimeter artifacts and increases cost."
+  },
+  {
+    "page": "render/eevee/render_settings/grease_pencil.html",
+    "findings": "Viewport and final SMAA thresholds govern edge treatment. Final SSAA Samples trades render time for smoother strokes. Motion Blur Steps applies when scene motion blur is enabled, and zero disables Grease Pencil blur."
+  },
+  {
+    "page": "render/eevee/render_settings/index.html",
+    "findings": "Routes EEVEE sampling, lighting and ray tracing, volumes, curves, lens and film settings, motion blur, performance and Grease Pencil options."
+  },
+  {
+    "page": "render/eevee/render_settings/light_paths.html",
+    "findings": "Separate surface and volume clamps limit direct and indirect energy, suppressing fireflies at the cost of possible highlight loss. World lighting counts as indirect. Intensity scales direct or indirect lighting after clamping, without changing sampling and ray depth."
+  },
+  {
+    "page": "render/eevee/render_settings/performance.html",
+    "findings": "High Quality Normals improves normal and tangent precision with extra memory. Anisotropic Filtering improves texture sharpness at grazing angles. Shadow and irradiance pools trade GPU memory for capacity. Compositor and Denoise devices are configured separately, and GPU Auto precision uses full precision for final renders and half otherwise."
+  },
+  {
+    "page": "render/eevee/render_settings/raytracing.html",
+    "findings": "Screen-Trace intersects the depth buffer and uses probes off-screen. Precision can trade distance and speed for fewer artifacts. Thickness, Backface and Radiance Scale tune missed hits and light leaks. Spatial Reuse can leak across surfaces and temporal accumulation can bias color. High-roughness materials can transition into Fast GI, which offers ambient occlusion or bounced lighting. The Raytracing overview's wording on planes differs from the dedicated probe page."
+  },
+  {
+    "page": "render/eevee/render_settings/sampling.html",
+    "findings": "Uses TAA with separate viewport and final samples. Viewport zero samples resamples continuously. Temporal reprojection can ghost during movement and jittered shadows are enabled for final renders. Shadow rays reduce noise, shadow steps tune softness and cost, and light-specific Custom Distance can override threshold distance."
+  },
+  {
+    "page": "render/eevee/render_settings/volumes.html",
+    "findings": "Evaluates in-frustum volumes with memory-heavy 3D textures. Steps distributes samples along view depth, Distribution can concentrate them toward the camera, and Max Depth caps surface intersections. A custom Start and End range helps concentrate sampling for world volumes or busy scenes."
+  },
+  {
+    "page": "render/eevee/scene_settings.html",
+    "findings": "Sets a scene-wide resolution for all sphere light probes. The world's internal sphere uses its own world setting."
+  },
+  {
+    "page": "render/index.html",
+    "findings": "Routes render engines, cameras and lighting, shader nodes and materials, color management, Freestyle, view layers and output."
+  },
+  {
+    "page": "render/introduction.html",
+    "findings": "EEVEE provides real-time PBR rendering, Cycles path tracing, and Workbench layout or modeling preview. Cameras, lights and materials determine appearance within engine-specific support. Layers and passes can be composited with live footage."
+  },
+  {
+    "page": "render/render_engines.html",
+    "findings": "Choose based on realism, interactivity and delivery requirements. EEVEE and Cycles can share many materials, but a switch can change material appearance, options and effects. Workbench gives a quick technical or modeling view."
+  },
+  {
+    "page": "render/workbench/color.html",
+    "findings": "Material and Object read viewport colors. Random separates objects visually. Attribute uses the active color attribute and falls back to object viewport color, while Texture uses the active Image Texture and UV map and falls back to material viewport display."
+  },
+  {
+    "page": "render/workbench/display_settings.html",
+    "findings": "Object viewport display sets Shadow, In Front and Color. Material viewport display supplies color and can control metallic and roughness when specular lighting is enabled. World viewport color supplies the background. Workbench uses these display properties instead of evaluating shader graphs."
+  },
+  {
+    "page": "render/workbench/grease_pencil.html",
+    "findings": "Documents separate viewport and final SMAA thresholds, final SSAA sample count, and a motion-blur step setting conditioned on scene blur. Zero steps disables Grease Pencil motion blur as documented."
+  },
+  {
+    "page": "render/workbench/index.html",
+    "findings": "Workbench is used for modeling, layout and animation preview with simplified shading. The figure illustrates random part colors and shadow shading on a detailed model. Workbench can be selected in Render Properties and uses display properties instead of shader nodes."
+  },
+  {
+    "page": "render/workbench/lighting.html",
+    "findings": "Flat provides uniform color, Studio supplies a configurable rig that can follow the view or stay in world space, and MatCap looks up a baked image based on the normal relative to the camera. Workbench uses these settings instead of scene lamps."
+  },
+  {
+    "page": "render/workbench/options.html",
+    "findings": "Use backface culling, X-Ray, outlines, optional shadows and camera-view depth of field for inspection. Studio or a specular MatCap enables highlights. World cavity is more precise and slower, Screen is fast, and Both combines them. Ridge and Valley are separate."
+  },
+  {
+    "page": "render/workbench/performance.html",
+    "findings": "Uses optional higher-precision normals and tangents with a memory cost. Anisotropic filtering ranges from Off to 16× to improve texture clarity at grazing angles."
+  },
+  {
+    "page": "render/workbench/sampling.html",
+    "findings": "Viewport anti-aliasing is a user preference, while viewport-render and final settings are stored per scene. Choose none, a single post-process pass, or multisampling. The viewport progressively accumulates while stationary. Multisampling helps fine details such as strands."
+  }
+]

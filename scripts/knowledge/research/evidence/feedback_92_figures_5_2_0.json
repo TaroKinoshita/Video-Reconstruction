@@ -1,0 +1,25 @@
+{
+  "scope": "Blender 5.2 Add-ons index, Node Wrangler, UI Translations and VR Scene Inspection",
+  "manual_figure_sha256": {
+    "addons_node_node-wrangler_lazy-connect.png": "74786332f73e827552b7e037b681f3591a40745f0cae22caefece2b9a3388791",
+    "addons_node_node-wrangler_menu.png": "813960efa6828025b5e37e3af47a70399422fcf96d4e21b157b83319e377bd7d",
+    "addons_node_node-wrangler_swap_links.png": "fd1cfa817929765da46d3d20800dcd662a0cde180a5b5f93909cd431124633f7",
+    "addons_node_node-wrangler_swap_pbr-setup.jpg": "38f4a10202ae3abfaa692185c2464c8e4cc65810e0bd5230fb5bcb944a8251e4",
+    "addons_3d-view_vr-scene-inspection_action-maps.jpg": "6abf052507f416984315e191a44c9f37d42bde89070112b7954493046433fc61",
+    "addons_3d-view_vr-scene-inspection_landmarks.jpg": "d92367dafe7f61ad990cf97bd5c999693c3fa8a9b2b765657c05caa3282e20c1",
+    "addons_3d-view_vr-scene-inspection_location-scouting-capture.jpg": "9cfc61a004d1b1b338484060afa99693614e73a2ed6a147014e46f85810e29c1",
+    "addons_3d-view_vr-scene-inspection_location-scouting-interface-viewfinder.jpg": "6293d4b0777cfdda89275e5f841bb6fbb79c14fae7a532449719f797e81f9c25",
+    "addons_3d-view_vr-scene-inspection_location-scouting-interface.jpg": "40104624aca85f95072efb3e67e41c99ebf4bab87af8de20c9b912043cd53bbe",
+    "addons_3d-view_vr-scene-inspection_location-scouting-playback.jpg": "f77fba50f629975e719859225ce6f42b7d257347477cfb13db0fa2b4f8e1dcfe",
+    "addons_3d-view_vr-scene-inspection_location-scouting-review.jpg": "9566e4f71e515b2e5968dbcc2247cfc5c8152e6996537fb154f1c13419a735a5",
+    "addons_3d-view_vr-scene-inspection_location-scouting-schematic.jpg": "37a72d3375feaab12076923902ba456dbe9e1452e84463f8881a03b15c4e35a7",
+    "addons_3d-view_vr-scene-inspection_preferences.jpg": "e2f2de5a956ad6ded7b2356c1924aaba3e03d360f0dc8145f2f47ae212d54013",
+    "addons_3d-view_vr-scene-inspection_view.jpg": "2d778c0aa95c12d12d3f01d4387e443588a886017ee056380d0ac7df07719654",
+    "addons_3d-view_vr-scene-inspection_viewport-feedback.jpg": "b7bc3c3bca84de8f6d3039d3e14fbcda8dde0defc10481148da2944d4270d135",
+    "addons_3d-view_vr-scene-inspection_vr-session.jpg": "5850c9640ac5e00f1ff878f2d60572b077442eb39dbbe3e717458ebe5b5a77b4"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "e2186c02d70d31625b318da7468dd09423636cb15b2307fb85010941b76618c6",
+    "manual_02.png": "c1e6c26cec9b22965bd5d436144c011437fda5fad49556f721dcd9307fecf0d4"
+  }
+}

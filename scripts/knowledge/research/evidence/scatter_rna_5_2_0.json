@@ -1,0 +1,626 @@
+{
+  "version": "5.2.0 LTS",
+  "nodes": {
+    "GeometryNodeDistributePointsOnFaces": {
+      "properties": {
+        "distribute_method": {
+          "value": "POISSON",
+          "enum": [
+            "RANDOM",
+            "POISSON"
+          ]
+        }
+      },
+      "inputs": [
+        {
+          "name": "Mesh",
+          "identifier": "Mesh",
+          "type": "NodeSocketGeometry",
+          "enabled": true,
+          "unavailable": false,
+          "default": null
+        },
+        {
+          "name": "Selection",
+          "identifier": "Selection",
+          "type": "NodeSocketBool",
+          "enabled": true,
+          "unavailable": false,
+          "default": true
+        },
+        {
+          "name": "Distance Min",
+          "identifier": "Distance Min",
+          "type": "NodeSocketFloatDistance",
+          "enabled": true,
+          "unavailable": false,
+          "default": 0
+        },
+        {
+          "name": "Density Max",
+          "identifier": "Density Max",
+          "type": "NodeSocketFloat",
+          "enabled": true,
+          "unavailable": false,
+          "default": 10
+        },
+        {
+          "name": "Density",
+          "identifier": "Density",
+          "type": "NodeSocketFloat",
+          "enabled": false,
+          "unavailable": true,
+          "default": 10
+        },
+        {
+          "name": "Density Factor",
+          "identifier": "Density Factor",
+          "type": "NodeSocketFloatFactor",
+          "enabled": true,
+          "unavailable": false,
+          "default": 1
+        },
+        {
+          "name": "Seed",
+          "identifier": "Seed",
+          "type": "NodeSocketInt",
+          "enabled": true,
+          "unavailable": false,
+          "default": 0
+        }
+      ]
+    },
+    "FunctionNodeRandomValue": {
+      "properties": {
+        "data_type": {
+          "value": "FLOAT",
+          "enum": [
+            "FLOAT",
+            "INT",
+            "BOOLEAN",
+            "FLOAT_VECTOR",
+            "FLOAT_COLOR",
+            "QUATERNION",
+            "FLOAT4X4",
+            "STRING",
+            "INT8",
+            "INT16_2D",
+            "INT32_2D",
+            "FLOAT2",
+            "FLOAT4",
+            "BYTE_COLOR"
+          ]
+        }
+      },
+      "inputs": [
+        {
+          "name": "Min",
+          "identifier": "Min",
+          "type": "NodeSocketFloat",
+          "enabled": true,
+          "unavailable": false,
+          "default": 0
+        },
+        {
+          "name": "Max",
+          "identifier": "Max",
+          "type": "NodeSocketFloat",
+          "enabled": true,
+          "unavailable": false,
+          "default": 1
+        },
+        {
+          "name": "ID",
+          "identifier": "ID",
+          "type": "NodeSocketInt",
+          "enabled": true,
+          "unavailable": false,
+          "default": 0
+        },
+        {
+          "name": "Seed",
+          "identifier": "Seed",
+          "type": "NodeSocketInt",
+          "enabled": true,
+          "unavailable": false,
+          "default": 0
+        }
+      ]
+    },
+    "GeometryNodeSetID": {
+      "properties": {},
+      "inputs": [
+        {
+          "name": "Geometry",
+          "identifier": "Geometry",
+          "type": "NodeSocketGeometry",
+          "enabled": true,
+          "unavailable": false,
+          "default": null
+        },
+        {
+          "name": "Selection",
+          "identifier": "Selection",
+          "type": "NodeSocketBool",
+          "enabled": true,
+          "unavailable": false,
+          "default": true
+        },
+        {
+          "name": "ID",
+          "identifier": "ID",
+          "type": "NodeSocketInt",
+          "enabled": true,
+          "unavailable": false,
+          "default": 0
+        }
+      ]
+    },
+    "GeometryNodeInputID": {
+      "properties": {},
+      "inputs": []
+    },
+    "GeometryNodeInputIndex": {
+      "properties": {},
+      "inputs": []
+    },
+    "GeometryNodeStoreNamedAttribute": {
+      "properties": {
+        "data_type": {
+          "value": "FLOAT",
+          "enum": [
+            "FLOAT",
+            "INT",
+            "BOOLEAN",
+            "FLOAT_VECTOR",
+            "FLOAT_COLOR",
+            "QUATERNION",
+            "FLOAT4X4",
+            "STRING",
+            "INT8",
+            "INT16_2D",
+            "INT32_2D",
+            "FLOAT2",
+            "FLOAT4",
+            "BYTE_COLOR"
+          ]
+        },
+        "domain": {
+          "value": "POINT",
+          "enum": [
+            "POINT",
+            "EDGE",
+            "FACE",
+            "CORNER",
+            "CURVE",
+            "INSTANCE",
+            "LAYER"
+          ]
+        }
+      },
+      "inputs": [
+        {
+          "name": "Geometry",
+          "identifier": "Geometry",
+          "type": "NodeSocketGeometry",
+          "enabled": true,
+          "unavailable": false,
+          "default": null
+        },
+        {
+          "name": "Selection",
+          "identifier": "Selection",
+          "type": "NodeSocketBool",
+          "enabled": true,
+          "unavailable": false,
+          "default": true
+        },
+        {
+          "name": "Name",
+          "identifier": "Name",
+          "type": "NodeSocketString",
+          "enabled": true,
+          "unavailable": false,
+          "default": ""
+        },
+        {
+          "name": "Value",
+          "identifier": "Value",
+          "type": "NodeSocketFloat",
+          "enabled": true,
+          "unavailable": false,
+          "default": 0
+        }
+      ]
+    },
+    "GeometryNodeInputNamedAttribute": {
+      "properties": {
+        "data_type": {
+          "value": "FLOAT",
+          "enum": [
+            "FLOAT",
+            "INT",
+            "BOOLEAN",
+            "FLOAT_VECTOR",
+            "FLOAT_COLOR",
+            "QUATERNION",
+            "FLOAT4X4",
+            "STRING",
+            "INT8",
+            "INT16_2D",
+            "INT32_2D",
+            "FLOAT2",
+            "FLOAT4",
+            "BYTE_COLOR"
+          ]
+        }
+      },
+      "inputs": [
+        {
+          "name": "Name",
+          "identifier": "Name",
+          "type": "NodeSocketString",
+          "enabled": true,
+          "unavailable": false,
+          "default": ""
+        }
+      ]
+    },
+    "GeometryNodeDeleteGeometry": {
+      "properties": {
+        "mode": {
+          "value": "ALL",
+          "enum": [
+            "ALL",
+            "EDGE_FACE",
+            "ONLY_FACE"
+          ]
+        },
+        "domain": {
+          "value": "POINT",
+          "enum": [
+            "POINT",
+            "EDGE",
+            "FACE",
+            "CURVE",
+            "INSTANCE",
+            "LAYER"
+          ]
+        }
+      },
+      "inputs": [
+        {
+          "name": "Geometry",
+          "identifier": "Geometry",
+          "type": "NodeSocketGeometry",
+          "enabled": true,
+          "unavailable": false,
+          "default": null
+        },
+        {
+          "name": "Selection",
+          "identifier": "Selection",
+          "type": "NodeSocketBool",
+          "enabled": true,
+          "unavailable": false,
+          "default": true
+        }
+      ]
+    },
+    "FunctionNodeCompare": {
+      "properties": {
+        "operation": {
+          "value": "EQUAL",
+          "enum": [
+            "LESS_THAN",
+            "LESS_EQUAL",
+            "GREATER_THAN",
+            "GREATER_EQUAL",
+            "EQUAL",
+            "NOT_EQUAL",
+            "BRIGHTER",
+            "DARKER"
+          ]
+        },
+        "data_type": {
+          "value": "INT",
+          "enum": [
+            "FLOAT",
+            "INT",
+            "BOOLEAN",
+            "VECTOR",
+            "RGBA",
+            "ROTATION",
+            "MATRIX",
+            "STRING",
+            "MENU",
+            "SHADER",
+            "OBJECT",
+            "IMAGE",
+            "GEOMETRY",
+            "COLLECTION",
+            "TEXTURE",
+            "MATERIAL",
+            "BUNDLE",
+            "CLOSURE",
+            "FONT",
+            "SCENE",
+            "TEXT",
+            "MASK",
+            "SOUND",
+            "INT_VECTOR"
+          ]
+        },
+        "mode": {
+          "value": "ELEMENT",
+          "enum": [
+            "ELEMENT",
+            "LENGTH",
+            "AVERAGE",
+            "DOT_PRODUCT",
+            "DIRECTION"
+          ]
+        }
+      },
+      "inputs": [
+        {
+          "name": "A",
+          "identifier": "A",
+          "type": "NodeSocketInt",
+          "enabled": true,
+          "unavailable": false,
+          "default": 0
+        },
+        {
+          "name": "B",
+          "identifier": "B",
+          "type": "NodeSocketInt",
+          "enabled": true,
+          "unavailable": false,
+          "default": 0
+        }
+      ]
+    },
+    "GeometryNodeInstanceOnPoints": {
+      "properties": {},
+      "inputs": [
+        {
+          "name": "Points",
+          "identifier": "Points",
+          "type": "NodeSocketGeometry",
+          "enabled": true,
+          "unavailable": false,
+          "default": null
+        },
+        {
+          "name": "Selection",
+          "identifier": "Selection",
+          "type": "NodeSocketBool",
+          "enabled": true,
+          "unavailable": false,
+          "default": true
+        },
+        {
+          "name": "Instance",
+          "identifier": "Instance",
+          "type": "NodeSocketGeometry",
+          "enabled": true,
+          "unavailable": false,
+          "default": null
+        },
+        {
+          "name": "Pick Instance",
+          "identifier": "Pick Instance",
+          "type": "NodeSocketBool",
+          "enabled": true,
+          "unavailable": false,
+          "default": false
+        },
+        {
+          "name": "Instance Index",
+          "identifier": "Instance Index",
+          "type": "NodeSocketInt",
+          "enabled": true,
+          "unavailable": false,
+          "default": 0
+        },
+        {
+          "name": "Rotation",
+          "identifier": "Rotation",
+          "type": "NodeSocketRotation",
+          "enabled": true,
+          "unavailable": false,
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Scale",
+          "identifier": "Scale",
+          "type": "NodeSocketVectorXYZ",
+          "enabled": true,
+          "unavailable": false,
+          "default": [
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "GeometryNodeRealizeInstances": {
+      "properties": {},
+      "inputs": [
+        {
+          "name": "Geometry",
+          "identifier": "Geometry",
+          "type": "NodeSocketGeometry",
+          "enabled": true,
+          "unavailable": false,
+          "default": null
+        },
+        {
+          "name": "Selection",
+          "identifier": "Selection",
+          "type": "NodeSocketBool",
+          "enabled": true,
+          "unavailable": false,
+          "default": true
+        },
+        {
+          "name": "Realize All",
+          "identifier": "Realize All",
+          "type": "NodeSocketBool",
+          "enabled": true,
+          "unavailable": false,
+          "default": true
+        },
+        {
+          "name": "Depth",
+          "identifier": "Depth",
+          "type": "NodeSocketInt",
+          "enabled": true,
+          "unavailable": false,
+          "default": 0
+        }
+      ]
+    },
+    "GeometryNodeObjectInfo": {
+      "properties": {
+        "transform_space": {
+          "value": "ORIGINAL",
+          "enum": [
+            "ORIGINAL",
+            "RELATIVE"
+          ]
+        }
+      },
+      "inputs": [
+        {
+          "name": "Object",
+          "identifier": "Object",
+          "type": "NodeSocketObject",
+          "enabled": true,
+          "unavailable": false,
+          "default": null
+        },
+        {
+          "name": "As Instance",
+          "identifier": "As Instance",
+          "type": "NodeSocketBool",
+          "enabled": true,
+          "unavailable": false,
+          "default": false
+        }
+      ]
+    },
+    "GeometryNodeRotateInstances": {
+      "properties": {},
+      "inputs": [
+        {
+          "name": "Instances",
+          "identifier": "Instances",
+          "type": "NodeSocketGeometry",
+          "enabled": true,
+          "unavailable": false,
+          "default": null
+        },
+        {
+          "name": "Selection",
+          "identifier": "Selection",
+          "type": "NodeSocketBool",
+          "enabled": true,
+          "unavailable": false,
+          "default": true
+        },
+        {
+          "name": "Rotation",
+          "identifier": "Rotation",
+          "type": "NodeSocketRotation",
+          "enabled": true,
+          "unavailable": false,
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Pivot Point",
+          "identifier": "Pivot Point",
+          "type": "NodeSocketVectorTranslation",
+          "enabled": true,
+          "unavailable": false,
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Local Space",
+          "identifier": "Local Space",
+          "type": "NodeSocketBool",
+          "enabled": true,
+          "unavailable": false,
+          "default": true
+        }
+      ]
+    },
+    "GeometryNodeScaleInstances": {
+      "properties": {},
+      "inputs": [
+        {
+          "name": "Instances",
+          "identifier": "Instances",
+          "type": "NodeSocketGeometry",
+          "enabled": true,
+          "unavailable": false,
+          "default": null
+        },
+        {
+          "name": "Selection",
+          "identifier": "Selection",
+          "type": "NodeSocketBool",
+          "enabled": true,
+          "unavailable": false,
+          "default": true
+        },
+        {
+          "name": "Scale",
+          "identifier": "Scale",
+          "type": "NodeSocketVectorXYZ",
+          "enabled": true,
+          "unavailable": false,
+          "default": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Center",
+          "identifier": "Center",
+          "type": "NodeSocketVectorTranslation",
+          "enabled": true,
+          "unavailable": false,
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Local Space",
+          "identifier": "Local Space",
+          "type": "NodeSocketBool",
+          "enabled": true,
+          "unavailable": false,
+          "default": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,154 @@
+[
+  {
+    "page": "modeling/geometry_nodes/volume/index.html",
+    "findings": "Divides volume workflows into sparse-grid primitives, read, sample, write and conversion. Choose a grid socket when operating on one field and Volume geometry when carrying named grids."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/operations/clip_grid.html",
+    "findings": "Clips on integer voxel indices, disables outside values and voxelizes any partially clipped tile. Check transform before translating a spatial bounding box into indices."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/operations/field_to_grid.html",
+    "findings": "Samples one or more geometry fields onto a reference topology and retains its alignment. Color plugs in as Vector. Dynamic field sockets produce parallel typed grid outputs."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/operations/grid_dilate_erode.html",
+    "findings": "Changes active topology instead of stored values. Choose 6, 18 or 26 neighbors and a tile mode. Preserve avoids unnecessary voxelization while Expand explicitly expands tiles."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/operations/grid_mean.html",
+    "findings": "Box average over active grid samples. Width is a radius in voxels and Iterations repeats the filter. Suitable for smoothing scalar structure such as density."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/operations/grid_median.html",
+    "findings": "Box median rejects isolated spikes or dips while retaining edges better than averaging. Width and Iterations control scale and repetition."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/operations/grid_to_mesh.html",
+    "findings": "Extracts an isosurface from a float grid. Check the threshold with the grid convention, typically zero for an SDF. Adaptivity reduces polygons as curvature allows."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/operations/grid_to_points.html",
+    "findings": "Returns one point per active voxel or tile. Value is anonymous and X/Y/Z for a tile are minimum indices. Inspect Is Tile and Extent before assuming one output per voxel."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/operations/index.html",
+    "findings": "Routes typed-grid operations from mesh or point conversion to SDF editing and storage operations. Individual grid smoothing differs from geometry-level meshing."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/operations/prune_grid.html",
+    "findings": "Compacts uniform regions. Inactive, Threshold and SDF modes differ in tolerance and narrow-band handling. Threshold can discard small variations and should match the field's useful precision."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/operations/sdf_grid_boolean.html",
+    "findings": "Uses signed interior with intersection, union or ordered difference. Difference inverts the cutter sign and takes a maximum. Retain the output as an SDF until needed for mesh conversion."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/operations/sdf_grid_fillet.html",
+    "findings": "Rounds concave parts of the implicit surface using curvature. Iterations increase the visible fillet and cost. It is intended for inward transitions rather than a blanket bevel."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/operations/sdf_grid_laplacian.html",
+    "findings": "Laplacian flow diffuses fine detail and can shrink the surface under repeated iterations. Evaluate silhouette and thin regions before conversion."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/operations/sdf_grid_mean.html",
+    "findings": "Uses an SDF-specific box mean with a voxel width and iteration count. Broader neighborhoods lose small details."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/operations/sdf_grid_mean_curvature.html",
+    "findings": "Evolves the surface according to mean curvature. Use small iteration counts near difficult joins to avoid silhouette or volume loss."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/operations/sdf_grid_median.html",
+    "findings": "Replaces samples with their neighborhood median. Removes impulses while preserving more sharp structure than a mean. Kernel radius and iteration count are independent."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/operations/sdf_grid_offset.html",
+    "findings": "Positive distance expands and negative contracts the surface while retaining signed-distance semantics. The distance is spatial and independent of a topology expansion in voxels."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/operations/volume_to_mesh.html",
+    "findings": "Extracts by threshold from volume geometry. Grid honors the incoming resolution, Amount follows volume bounds, and Size keeps a fixed voxel scale per grid. Adaptivity separately reduces faces."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/operations/voxelize_grid.html",
+    "findings": "Expands active sparse tiles into individually addressable voxels. Use for operations that specifically require dense values and account for increased cost."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/primitives/cube_grid_topology.html",
+    "findings": "Creates Boolean topology in explicit bounds with XYZ resolution and minimum index. Feed it to Field to Grid for multiple aligned fields."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/primitives/index.html",
+    "findings": "Distinguishes a reusable Boolean voxel layout from a Volume Cube that directly evaluates density."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/primitives/volume_cube.html",
+    "findings": "Evaluates a position-dependent density field. Resolution counts grid points, so 10 gives nine full intervals. Background-equivalent samples can prune and three-axis increases multiply cost."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/read/get_named_grid.html",
+    "findings": "Extracts a named typed grid. Remove can delete the entry from the returned volume, so turn it off when the output volume still needs it."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/read/grid_info.html",
+    "findings": "Reports the index-to-object transform and typed background value. Use them to align grids and interpret values outside the active region."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/read/index.html",
+    "findings": "Routes explicit volume grid extraction, metadata inspection and integer voxel queries."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/read/voxel_index.html",
+    "findings": "Outputs integer XYZ plus tile status and per-axis extents. A tile's minimum cell coordinate does not represent every sample it covers."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/sample/advect_grid.html",
+    "findings": "Backtraces a field through velocity for a time step in seconds on uniform voxels. Higher-order schemes offer more detail with overshoot risk, addressed by Clamp or Revert limiters."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/sample/grid_curl.html",
+    "findings": "Maps a vector grid to a vector curl grid that measures local rotation. Curl is not a scalar measure of expansion."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/sample/grid_divergence.html",
+    "findings": "Maps a vector field to a scalar source or sink measure. Positive means outward flow, negative inward, near zero local balance."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/sample/grid_gradient.html",
+    "findings": "Maps float scalar samples to the direction and rate of increase in a vector grid. Useful for extracting a normal direction from an SDF."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/sample/grid_laplacian.html",
+    "findings": "Returns a scalar second-derivative grid. Positive regions correspond to local valleys and negative to peaks under the documented convention."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/sample/index.html",
+    "findings": "Separates spatial and integer lookup from advection and differential grid operators."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/sample/sample_grid.html",
+    "findings": "Reads at object-space positions. Nearest is discrete, trilinear blends eight neighbors, and triquadratic gives a smoother higher-order result."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/sample/sample_grid_index.html",
+    "findings": "Reads an exact stored value at integer XYZ. Use Voxel Index and integer offsets for adjacent cells without interpolation."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/write/index.html",
+    "findings": "Routes background edits, spatial transform changes and storage of a named grid on Volume geometry."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/write/set_grid_background.html",
+    "findings": "Updates the typed default used outside populated regions. Update Inactive also replaces retained inactive values."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/write/set_grid_transform.html",
+    "findings": "Changes the index-to-object transform. Use Is Valid to catch singular or otherwise unsupported transforms."
+  },
+  {
+    "page": "modeling/geometry_nodes/volume/write/store_named_grid.html",
+    "findings": "Overwrites an existing entry with the same name. Store a compatible grid and use an explicit name so downstream lookup is deterministic."
+  }
+]

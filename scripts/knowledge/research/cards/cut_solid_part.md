@@ -1,0 +1,28 @@
+# Cut a solid part and retain an explicit closed boundary
+
+- Scope: Blender 5.2.0 LTS, simple local cube bisect/cap and two Cycles views.
+- Keep semantic props independent; make plane coordinates and the retained side explicit.
+- Diagnostic source: closed size-2 cube at scale one; local plane point (0,0,0), normal (1,0,0).
+- `bmesh.ops.bisect_plane`: geom=all vertices+edges+faces, dist=1e-6, clear_outer=True, clear_inner=False.
+- This retained x=-1..0; reversing normal retained x=0..1 in the selected fixture.
+- BMesh bisect has no use_fill argument; UI `bpy.ops.mesh.bisect` does.
+- Select only valid boundary BMEdges from result['geom_cut']; do not fill unrelated existing holes.
+- Tested rectangular cap: `bmesh.ops.holes_fill(edges=cut_boundaries, sides=4)` made one face.
+- Explicitly assign cap material; surrounding UI UV/color/material transfer is not reproduced here.
+- Recalculate normals only under an appropriate shell/cavity policy; isolated simple shell tested.
+- Check faces, boundaries, components, degeneracy and orientation together. Open and capped halves both returned volume 4.
+- Result with cap: 8 vertices/6 faces, one component, zero boundary/nonmanifold/zero elements.
+- No clearing merely adds cut topology; it does not split the cube into Objects.
+- Dissolve retains a surface where Delete can remove incident faces; planar simplification can still erase material borders.
+- Limited Dissolve: angle_limit in radians, explicit delimit={'MATERIAL'} retained the tested material boundary.
+- Nonplanar retessellation can change the surface without moving vertices; inspect triangulation diagonals.
+- BMesh alternate triangulation enum is ALTERNATE; UI/modifier uses FIXED_ALTERNATE.
+- Split disconnects within a mesh; Separate LOOSE makes Objects per component, MATERIAL groups by slot.
+- Material groups are not semantic props: tested material-0 output held two disconnected closed cubes.
+- Important LOD (inference): validate cut profile, cap contours, materials, actual tessellation and part ownership.
+- Ordinary LOD (inference): simplify planar internals with explicit discontinuity boundaries and closure checks.
+- Background LOD (inference): reduce unneeded edge density while retaining required geometry and closed space.
+- Check: solid cut side closed? If no, repair eligible caps; volume alone cannot diagnose it.
+- Check: intended shape/materials/independent parts retained? If no, inspect delimiters, diagonal and ownership policy.
+- Limits: transformed/partial-selection cuts, complex caps, UV/custom normals and general simplification unvalidated.
+- Details/checks: `../CUTS_READING.md`; evidence `../evidence/cuts_summary_5_2_0.json`.

@@ -1,0 +1,23 @@
+# Folded Cloth self-contact — explicit region and budget checks
+- Scope: one connected 333-vertex/288-quad strip, Blender 5.2.0; static local fixture.
+- Start with separated lower/upper panels joined by a fold; pin the lower panel explicitly.
+- Fixture: lower Z=.6 m, upper Z=.84 m, fold radius=.12 m, unit transforms/METRIC scale=1.
+- Enable `collision_settings.use_self_collision`; audit `vertex_group_self_collisions` exclusions.
+- No external collider: object collision participation was false in these tests.
+- Fixture regular controls: quality=8, collision_quality=8, self_distance_min=.015 m.
+- Self friction=5, self_impulse_clamp=0 (disabled); these are diagnostics, not cloth presets.
+- At frame 36, regular On sampled 0 below-plane points; Off had 93; all-excluded matched Off.
+- .060 m distance strongly lifted/crumpled the fold; contact distance is not fabric thickness.
+- Joint low budget 2/1 had 4 below-plane points and 13 known-plane edge crossings.
+- Separate 2/8 and 8/1 cases had no sampled failure at that frame; no universal safe minimum follows.
+- Evaluate frames 1..36 sequentially and inspect raw geometry as well as images.
+- Diagnostics sample a fixed-plane footprint, not all triangles or closest-surface distances.
+- Important LOD (inference): test required tight folds/contact with sufficient raw geometry and budgets.
+- Ordinary LOD (inference): simplify only while preserving required layer order and silhouette.
+- Background LOD (inference): frozen simpler fold if required contact/outline survives.
+- Failure: enabled but passing through → inspect exclusions and cache/settings before raising distance.
+- Failure: inflated/crumpled fold → inspect distance relative to mesh/fold scale.
+- For surface mass and stiffness after remeshing, see [cloth calibration](../../../../docs/CLOTH_MESH_CALIBRATION.md). Keep self-contact clearance independently matched to the folds.
+- Check: do geometry checks agree with plausible layer order? If no, repair contact setup and re-evaluate.
+- Source: Cloth Collisions revisit; `../SELF_CONTACT_READING.md`.
+- Evidence: `../evidence/selfcontact_probe_5_2_0.json#/cases`, `../evidence/selfcontact_renders_5_2_0.json`.

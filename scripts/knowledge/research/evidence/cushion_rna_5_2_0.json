@@ -1,0 +1,101 @@
+{
+  "version": "5.2.0 LTS",
+  "properties": {
+    "internal_friction": {
+      "value": 0,
+      "description": "",
+      "type": "FLOAT",
+      "unit": "NONE"
+    },
+    "use_internal_springs": {
+      "value": false,
+      "description": "Simulate an internal volume structure by creating springs connecting the opposite sides of the mesh",
+      "type": "BOOLEAN",
+      "unit": "NONE"
+    },
+    "internal_spring_normal_check": {
+      "value": true,
+      "description": "Require the points the internal springs connect to have opposite normal directions",
+      "type": "BOOLEAN",
+      "unit": "NONE"
+    },
+    "internal_spring_max_length": {
+      "value": 0,
+      "description": "The maximum length an internal spring can have during creation. If the distance between internal points is greater than this, no internal spring will be created between these points. A length of zero means that there is no length limit.",
+      "type": "FLOAT",
+      "unit": "NONE"
+    },
+    "internal_spring_max_diversion": {
+      "value": 0.7853981852531433,
+      "description": "How much the rays used to connect the internal points can diverge from the vertex normal",
+      "type": "FLOAT",
+      "unit": "ROTATION"
+    },
+    "internal_tension_stiffness": {
+      "value": 15,
+      "description": "How much the material resists stretching",
+      "type": "FLOAT",
+      "unit": "NONE"
+    },
+    "internal_tension_stiffness_max": {
+      "value": 15,
+      "description": "Maximum tension stiffness value",
+      "type": "FLOAT",
+      "unit": "NONE"
+    },
+    "internal_compression_stiffness": {
+      "value": 15,
+      "description": "How much the material resists compression",
+      "type": "FLOAT",
+      "unit": "NONE"
+    },
+    "internal_compression_stiffness_max": {
+      "value": 15,
+      "description": "Maximum compression stiffness value",
+      "type": "FLOAT",
+      "unit": "NONE"
+    },
+    "use_pressure": {
+      "value": false,
+      "description": "Simulate pressure inside a closed cloth mesh",
+      "type": "BOOLEAN",
+      "unit": "NONE"
+    },
+    "use_pressure_volume": {
+      "value": false,
+      "description": "Use the Target Volume parameter as the initial volume, instead of calculating it from the mesh itself",
+      "type": "BOOLEAN",
+      "unit": "NONE"
+    },
+    "uniform_pressure_force": {
+      "value": 0,
+      "description": "The uniform pressure that is constantly applied to the mesh, in units of Pressure Scale. Can be negative.",
+      "type": "FLOAT",
+      "unit": "NONE"
+    },
+    "target_volume": {
+      "value": 0,
+      "description": "The mesh volume where the inner/outer pressure will be the same. If set to zero the change in volume will not affect pressure.",
+      "type": "FLOAT",
+      "unit": "NONE"
+    },
+    "pressure_factor": {
+      "value": 1,
+      "description": "Ambient pressure (kPa) that balances out between the inside and outside of the object when it has the target volume",
+      "type": "FLOAT",
+      "unit": "NONE"
+    },
+    "fluid_density": {
+      "value": 0,
+      "description": "Density (kg/l) of the fluid contained inside the object, used to create a hydrostatic pressure gradient simulating the weight of the internal fluid, or buoyancy from the surrounding fluid if negative",
+      "type": "FLOAT",
+      "unit": "NONE"
+    },
+    "vertex_group_pressure": {
+      "value": "",
+      "description": "Vertex Group for where to apply pressure. Zero weight means no pressure while a weight of one means full pressure. Faces with a vertex that has zero weight will be excluded from the volume calculation.",
+      "type": "STRING",
+      "unit": "NONE"
+    }
+  }
+}

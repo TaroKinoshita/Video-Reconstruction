@@ -1,0 +1,15 @@
+{
+  "scope": "Blender 5.2 mesh Sculpting brush types and Essentials assets",
+  "manual_figure_sha256": {
+    "sculpt-paint_sculpting_brushes_overview-add-subtract.png": "be92dae86d82908b8fa5098b4cc465a3a6d3eafacb55c3195a0de015e3d1f43d",
+    "sculpt-paint_sculpting_brushes_overview-contrast.png": "55589259c563d81e6974a1f41899cdbabd19b13b6d3f4ee8b81b4fc3baa2e954",
+    "sculpt-paint_sculpting_brushes_overview-paint.png": "683f092fd7524b1de844c1cb0a88a025154bf03335ef68f45ae3fa4e9c0aa138",
+    "sculpt-paint_sculpting_brushes_overview-simulation.png": "78c9cc7d8d551889e6bf3864d8cf525ed0bfac003a44d401a04a2ee58021005d",
+    "sculpt-paint_sculpting_brushes_overview-transform.png": "66df9d05326955b18b538a93bb4d276081cb25b39e51c71f6151a2c0cc51f3b3",
+    "sculpt-paint_sculpting_brushes_overview-utilities.png": "885d75036de85b55a190ba1626961f9b8544e3c3b703c873b1d35bbddb07686b",
+    "sculpt-paint_sculpt_vdm_example.png": "6d8c1d14b7afc39ced79348fc8a67308c3c8ccaae0c8da90725623ec7d7ab342"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "ff362e058174eab503b4399b72c5007533f10d627c5e81a3ecd5019ad5346a80"
+  }
+}

@@ -1,0 +1,22 @@
+# Stable per-element variation — ID and evaluation stage
+- Scope: six local mesh vertices, Blender 5.2.0; no semantic/cross-version identity guarantee.
+- Random Value defaults to `id` if present, otherwise current Index.
+- Establish ID before topology edits whose survivors must retain variation.
+- Tested: GeometryNodeInputIndex → GeometryNodeSetID before Delete Geometry.
+- Delete selection: Compare INT/EQUAL, Index=0; domain POINT, mode ALL.
+- Random FLOAT [.6,1.4], Seed=17 is evaluated after deletion and stored for readback.
+- With IDs, five surviving values match baseline exactly; without IDs, all five change.
+- Alternative tested: Store Named Attribute before deletion retains saved values without IDs.
+- Reusing a field node alone does not preserve old values; its consumer sets context/domain.
+- A constant Integer ID=42 produces one shared random value; intentional only when desired.
+- Scale bounds are dimensionless fixture factors, not source-recommended production variation.
+- Set ID from Index preserves that established order, not arbitrary upstream semantic identity.
+- Important LOD (inference): persistent per-prop IDs and authored variation for salient items.
+- Ordinary LOD (inference): deterministic variation with tracked seed/ID scope.
+- Background LOD (inference): simplify shape while retaining reproducible placements/variation.
+- Failure: survivors change after edit → inspect ID creation timing and Index fallback.
+- Failure: every prop matches → inspect constant ID and range settings.
+- Check: do intended survivors keep their variation? If no, repair identity/evaluation stage.
+- API: GeometryNodeSetID, GeometryNodeInputID, FunctionNodeRandomValue, GeometryNodeStoreNamedAttribute.
+- Sources: Fields, ID/Index/Set ID, Random Value, Store Named Attribute; `../SCATTER_READING.md`.
+- Evidence: `../evidence/scatter_probe_5_2_0.json#/identity_fields`; three marker renders.

@@ -1,0 +1,1315 @@
+{
+  "build": {
+    "link": {
+      "version": "5.2.0 LTS",
+      "filepath": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\link.blend",
+      "objects": [
+        {
+          "name": "PersistenceProp",
+          "library": "//source.blend",
+          "missing": false,
+          "mesh_missing": false,
+          "editable": false,
+          "linked_packed": false,
+          "vertices": 3,
+          "first_z": 0.10000000149011612,
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "override": false,
+          "reference_location": null
+        }
+      ],
+      "images": [
+        {
+          "name": "PersistenceImage",
+          "filepath": "//texture.png",
+          "library": "//source.blend",
+          "size": [
+            4,
+            4
+          ],
+          "has_data": true,
+          "pixels": [
+            1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "packed": false
+        }
+      ],
+      "libraries": [
+        {
+          "filepath": "//source.blend",
+          "packed": false,
+          "missing": false
+        }
+      ],
+      "assets": [
+        {
+          "name": "PersistenceRoot",
+          "catalog_id": "c5199236-cda5-4eb6-a09e-5d4a0f4e090b",
+          "simple_name": "",
+          "preferred": "APPEND",
+          "use_preferred": true
+        }
+      ],
+      "external_path_audit": [
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\texture.png",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend"
+      ]
+    },
+    "append_external": {
+      "version": "5.2.0 LTS",
+      "filepath": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\append_external.blend",
+      "objects": [
+        {
+          "name": "PersistenceProp",
+          "library": null,
+          "missing": false,
+          "mesh_missing": false,
+          "editable": true,
+          "linked_packed": false,
+          "vertices": 3,
+          "first_z": 0.10000000149011612,
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "override": false,
+          "reference_location": null
+        }
+      ],
+      "images": [
+        {
+          "name": "PersistenceImage",
+          "filepath": "//texture.png",
+          "library": null,
+          "size": [
+            4,
+            4
+          ],
+          "has_data": true,
+          "pixels": [
+            1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "packed": false
+        }
+      ],
+      "libraries": [
+        {
+          "filepath": "//source.blend",
+          "packed": false,
+          "missing": false
+        }
+      ],
+      "assets": [
+        {
+          "name": "PersistenceRoot",
+          "catalog_id": "c5199236-cda5-4eb6-a09e-5d4a0f4e090b",
+          "simple_name": "",
+          "preferred": "APPEND",
+          "use_preferred": true
+        }
+      ],
+      "external_path_audit": [
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\texture.png",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend"
+      ]
+    },
+    "append_packed_image": {
+      "version": "5.2.0 LTS",
+      "filepath": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\append_packed_image.blend",
+      "objects": [
+        {
+          "name": "PersistenceProp",
+          "library": null,
+          "missing": false,
+          "mesh_missing": false,
+          "editable": true,
+          "linked_packed": false,
+          "vertices": 3,
+          "first_z": 0.10000000149011612,
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "override": false,
+          "reference_location": null
+        }
+      ],
+      "images": [
+        {
+          "name": "PersistenceImage",
+          "filepath": "//texture.png",
+          "library": null,
+          "size": [
+            4,
+            4
+          ],
+          "has_data": true,
+          "pixels": [
+            1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "packed": true
+        }
+      ],
+      "libraries": [
+        {
+          "filepath": "//source.blend",
+          "packed": false,
+          "missing": false
+        }
+      ],
+      "assets": [
+        {
+          "name": "PersistenceRoot",
+          "catalog_id": "c5199236-cda5-4eb6-a09e-5d4a0f4e090b",
+          "simple_name": "",
+          "preferred": "APPEND",
+          "use_preferred": true
+        }
+      ],
+      "external_path_audit": [
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend"
+      ]
+    },
+    "packed_library": {
+      "version": "5.2.0 LTS",
+      "filepath": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\packed_library.blend",
+      "objects": [
+        {
+          "name": "PersistenceProp",
+          "library": "//source.blend",
+          "missing": false,
+          "mesh_missing": false,
+          "editable": false,
+          "linked_packed": true,
+          "vertices": 3,
+          "first_z": 0.10000000149011612,
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "override": false,
+          "reference_location": null
+        }
+      ],
+      "images": [
+        {
+          "name": "PersistenceImage",
+          "filepath": "//texture.png",
+          "library": "//source.blend",
+          "size": [
+            4,
+            4
+          ],
+          "has_data": true,
+          "pixels": [
+            1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "packed": false
+        }
+      ],
+      "libraries": [
+        {
+          "filepath": "//source.blend",
+          "packed": false,
+          "missing": false
+        },
+        {
+          "filepath": "//source.blend",
+          "packed": false,
+          "missing": false
+        }
+      ],
+      "assets": [
+        {
+          "name": "PersistenceRoot",
+          "catalog_id": "c5199236-cda5-4eb6-a09e-5d4a0f4e090b",
+          "simple_name": "",
+          "preferred": "APPEND",
+          "use_preferred": true
+        }
+      ],
+      "external_path_audit": [
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\texture.png",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend"
+      ]
+    },
+    "override": {
+      "version": "5.2.0 LTS",
+      "filepath": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\override.blend",
+      "objects": [
+        {
+          "name": "PersistenceProp",
+          "library": "//source.blend",
+          "missing": false,
+          "mesh_missing": false,
+          "editable": false,
+          "linked_packed": false,
+          "vertices": 3,
+          "first_z": 0.10000000149011612,
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "override": false,
+          "reference_location": null
+        },
+        {
+          "name": "PersistenceProp",
+          "library": null,
+          "missing": false,
+          "mesh_missing": false,
+          "editable": true,
+          "linked_packed": false,
+          "vertices": 3,
+          "first_z": 0.10000000149011612,
+          "location": [
+            0.0,
+            0.0,
+            0.75
+          ],
+          "override": true,
+          "reference_location": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "images": [
+        {
+          "name": "PersistenceImage",
+          "filepath": "//texture.png",
+          "library": "//source.blend",
+          "size": [
+            4,
+            4
+          ],
+          "has_data": true,
+          "pixels": [
+            1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "packed": false
+        }
+      ],
+      "libraries": [
+        {
+          "filepath": "//source.blend",
+          "packed": false,
+          "missing": false
+        }
+      ],
+      "assets": [
+        {
+          "name": "PersistenceRoot",
+          "catalog_id": "c5199236-cda5-4eb6-a09e-5d4a0f4e090b",
+          "simple_name": "",
+          "preferred": "APPEND",
+          "use_preferred": true
+        }
+      ],
+      "external_path_audit": [
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\texture.png",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend"
+      ]
+    }
+  },
+  "baseline": {
+    "link": {
+      "version": "5.2.0 LTS",
+      "filepath": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\link.blend",
+      "objects": [
+        {
+          "name": "PersistenceProp",
+          "library": "//source.blend",
+          "missing": false,
+          "mesh_missing": false,
+          "editable": false,
+          "linked_packed": false,
+          "vertices": 3,
+          "first_z": 0.10000000149011612,
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "override": false,
+          "reference_location": null
+        }
+      ],
+      "images": [
+        {
+          "name": "PersistenceImage",
+          "filepath": "//texture.png",
+          "library": "//source.blend",
+          "size": [
+            4,
+            4
+          ],
+          "has_data": true,
+          "pixels": [
+            1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "packed": false
+        }
+      ],
+      "libraries": [
+        {
+          "filepath": "//source.blend",
+          "packed": false,
+          "missing": false
+        }
+      ],
+      "assets": [
+        {
+          "name": "PersistenceRoot",
+          "catalog_id": "c5199236-cda5-4eb6-a09e-5d4a0f4e090b",
+          "simple_name": "",
+          "preferred": "APPEND",
+          "use_preferred": true
+        }
+      ],
+      "external_path_audit": [
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\texture.png",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend"
+      ]
+    },
+    "append_external": {
+      "version": "5.2.0 LTS",
+      "filepath": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\append_external.blend",
+      "objects": [
+        {
+          "name": "PersistenceProp",
+          "library": null,
+          "missing": false,
+          "mesh_missing": false,
+          "editable": true,
+          "linked_packed": false,
+          "vertices": 3,
+          "first_z": 0.10000000149011612,
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "override": false,
+          "reference_location": null
+        }
+      ],
+      "images": [
+        {
+          "name": "PersistenceImage",
+          "filepath": "//texture.png",
+          "library": null,
+          "size": [
+            4,
+            4
+          ],
+          "has_data": true,
+          "pixels": [
+            1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "packed": false
+        }
+      ],
+      "libraries": [],
+      "assets": [
+        {
+          "name": "PersistenceRoot",
+          "catalog_id": "c5199236-cda5-4eb6-a09e-5d4a0f4e090b",
+          "simple_name": "",
+          "preferred": "APPEND",
+          "use_preferred": true
+        }
+      ],
+      "external_path_audit": [
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\texture.png"
+      ]
+    },
+    "append_packed_image": {
+      "version": "5.2.0 LTS",
+      "filepath": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\append_packed_image.blend",
+      "objects": [
+        {
+          "name": "PersistenceProp",
+          "library": null,
+          "missing": false,
+          "mesh_missing": false,
+          "editable": true,
+          "linked_packed": false,
+          "vertices": 3,
+          "first_z": 0.10000000149011612,
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "override": false,
+          "reference_location": null
+        }
+      ],
+      "images": [
+        {
+          "name": "PersistenceImage",
+          "filepath": "//texture.png",
+          "library": null,
+          "size": [
+            4,
+            4
+          ],
+          "has_data": true,
+          "pixels": [
+            1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "packed": true
+        }
+      ],
+      "libraries": [],
+      "assets": [
+        {
+          "name": "PersistenceRoot",
+          "catalog_id": "c5199236-cda5-4eb6-a09e-5d4a0f4e090b",
+          "simple_name": "",
+          "preferred": "APPEND",
+          "use_preferred": true
+        }
+      ],
+      "external_path_audit": [
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend"
+      ]
+    },
+    "packed_library": {
+      "version": "5.2.0 LTS",
+      "filepath": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\packed_library.blend",
+      "objects": [
+        {
+          "name": "PersistenceProp",
+          "library": "//source.blend",
+          "missing": false,
+          "mesh_missing": false,
+          "editable": false,
+          "linked_packed": true,
+          "vertices": 3,
+          "first_z": 0.10000000149011612,
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "override": false,
+          "reference_location": null
+        }
+      ],
+      "images": [
+        {
+          "name": "PersistenceImage",
+          "filepath": "//texture.png",
+          "library": "//source.blend",
+          "size": [
+            4,
+            4
+          ],
+          "has_data": true,
+          "pixels": [
+            1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "packed": false
+        }
+      ],
+      "libraries": [
+        {
+          "filepath": "//source.blend",
+          "packed": false,
+          "missing": false
+        },
+        {
+          "filepath": "//source.blend",
+          "packed": false,
+          "missing": false
+        }
+      ],
+      "assets": [
+        {
+          "name": "PersistenceRoot",
+          "catalog_id": "c5199236-cda5-4eb6-a09e-5d4a0f4e090b",
+          "simple_name": "",
+          "preferred": "APPEND",
+          "use_preferred": true
+        }
+      ],
+      "external_path_audit": [
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\texture.png",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend"
+      ]
+    },
+    "override": {
+      "version": "5.2.0 LTS",
+      "filepath": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\override.blend",
+      "objects": [
+        {
+          "name": "PersistenceProp",
+          "library": "//source.blend",
+          "missing": false,
+          "mesh_missing": false,
+          "editable": false,
+          "linked_packed": false,
+          "vertices": 3,
+          "first_z": 0.10000000149011612,
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "override": false,
+          "reference_location": null
+        },
+        {
+          "name": "PersistenceProp",
+          "library": null,
+          "missing": false,
+          "mesh_missing": false,
+          "editable": true,
+          "linked_packed": false,
+          "vertices": 3,
+          "first_z": 0.10000000149011612,
+          "location": [
+            0.0,
+            0.0,
+            0.75
+          ],
+          "override": true,
+          "reference_location": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "images": [
+        {
+          "name": "PersistenceImage",
+          "filepath": "//texture.png",
+          "library": "//source.blend",
+          "size": [
+            4,
+            4
+          ],
+          "has_data": true,
+          "pixels": [
+            1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "packed": false
+        }
+      ],
+      "libraries": [
+        {
+          "filepath": "//source.blend",
+          "packed": false,
+          "missing": false
+        }
+      ],
+      "assets": [
+        {
+          "name": "PersistenceRoot",
+          "catalog_id": "c5199236-cda5-4eb6-a09e-5d4a0f4e090b",
+          "simple_name": "",
+          "preferred": "APPEND",
+          "use_preferred": true
+        }
+      ],
+      "external_path_audit": [
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\texture.png",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend"
+      ]
+    }
+  },
+  "after_source_change": {
+    "link": {
+      "version": "5.2.0 LTS",
+      "filepath": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\link.blend",
+      "objects": [
+        {
+          "name": "PersistenceProp",
+          "library": "//source.blend",
+          "missing": false,
+          "mesh_missing": false,
+          "editable": false,
+          "linked_packed": false,
+          "vertices": 3,
+          "first_z": 0.30000001192092896,
+          "location": [
+            0.20000000298023224,
+            0.0,
+            0.0
+          ],
+          "override": false,
+          "reference_location": null
+        }
+      ],
+      "images": [
+        {
+          "name": "PersistenceImage",
+          "filepath": "//texture.png",
+          "library": "//source.blend",
+          "size": [
+            4,
+            4
+          ],
+          "has_data": true,
+          "pixels": [
+            1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "packed": false
+        }
+      ],
+      "libraries": [
+        {
+          "filepath": "//source.blend",
+          "packed": false,
+          "missing": false
+        }
+      ],
+      "assets": [
+        {
+          "name": "PersistenceRoot",
+          "catalog_id": "c5199236-cda5-4eb6-a09e-5d4a0f4e090b",
+          "simple_name": "",
+          "preferred": "APPEND",
+          "use_preferred": true
+        }
+      ],
+      "external_path_audit": [
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\texture.png",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend"
+      ]
+    },
+    "append_external": {
+      "version": "5.2.0 LTS",
+      "filepath": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\append_external.blend",
+      "objects": [
+        {
+          "name": "PersistenceProp",
+          "library": null,
+          "missing": false,
+          "mesh_missing": false,
+          "editable": true,
+          "linked_packed": false,
+          "vertices": 3,
+          "first_z": 0.10000000149011612,
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "override": false,
+          "reference_location": null
+        }
+      ],
+      "images": [
+        {
+          "name": "PersistenceImage",
+          "filepath": "//texture.png",
+          "library": null,
+          "size": [
+            4,
+            4
+          ],
+          "has_data": true,
+          "pixels": [
+            1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "packed": false
+        }
+      ],
+      "libraries": [],
+      "assets": [
+        {
+          "name": "PersistenceRoot",
+          "catalog_id": "c5199236-cda5-4eb6-a09e-5d4a0f4e090b",
+          "simple_name": "",
+          "preferred": "APPEND",
+          "use_preferred": true
+        }
+      ],
+      "external_path_audit": [
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\texture.png"
+      ]
+    },
+    "append_packed_image": {
+      "version": "5.2.0 LTS",
+      "filepath": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\append_packed_image.blend",
+      "objects": [
+        {
+          "name": "PersistenceProp",
+          "library": null,
+          "missing": false,
+          "mesh_missing": false,
+          "editable": true,
+          "linked_packed": false,
+          "vertices": 3,
+          "first_z": 0.10000000149011612,
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "override": false,
+          "reference_location": null
+        }
+      ],
+      "images": [
+        {
+          "name": "PersistenceImage",
+          "filepath": "//texture.png",
+          "library": null,
+          "size": [
+            4,
+            4
+          ],
+          "has_data": true,
+          "pixels": [
+            1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "packed": true
+        }
+      ],
+      "libraries": [],
+      "assets": [
+        {
+          "name": "PersistenceRoot",
+          "catalog_id": "c5199236-cda5-4eb6-a09e-5d4a0f4e090b",
+          "simple_name": "",
+          "preferred": "APPEND",
+          "use_preferred": true
+        }
+      ],
+      "external_path_audit": [
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend"
+      ]
+    },
+    "packed_library": {
+      "version": "5.2.0 LTS",
+      "filepath": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\packed_library.blend",
+      "objects": [
+        {
+          "name": "PersistenceProp",
+          "library": "//source.blend",
+          "missing": false,
+          "mesh_missing": false,
+          "editable": false,
+          "linked_packed": true,
+          "vertices": 3,
+          "first_z": 0.10000000149011612,
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "override": false,
+          "reference_location": null
+        }
+      ],
+      "images": [
+        {
+          "name": "PersistenceImage",
+          "filepath": "//texture.png",
+          "library": "//source.blend",
+          "size": [
+            4,
+            4
+          ],
+          "has_data": true,
+          "pixels": [
+            1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "packed": false
+        }
+      ],
+      "libraries": [
+        {
+          "filepath": "//source.blend",
+          "packed": false,
+          "missing": false
+        },
+        {
+          "filepath": "//source.blend",
+          "packed": false,
+          "missing": false
+        }
+      ],
+      "assets": [
+        {
+          "name": "PersistenceRoot",
+          "catalog_id": "c5199236-cda5-4eb6-a09e-5d4a0f4e090b",
+          "simple_name": "",
+          "preferred": "APPEND",
+          "use_preferred": true
+        }
+      ],
+      "external_path_audit": [
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\texture.png",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend"
+      ]
+    },
+    "override": {
+      "version": "5.2.0 LTS",
+      "filepath": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\override.blend",
+      "objects": [
+        {
+          "name": "PersistenceProp",
+          "library": "//source.blend",
+          "missing": false,
+          "mesh_missing": false,
+          "editable": false,
+          "linked_packed": false,
+          "vertices": 3,
+          "first_z": 0.30000001192092896,
+          "location": [
+            0.20000000298023224,
+            0.0,
+            0.0
+          ],
+          "override": false,
+          "reference_location": null
+        },
+        {
+          "name": "PersistenceProp",
+          "library": null,
+          "missing": false,
+          "mesh_missing": false,
+          "editable": true,
+          "linked_packed": false,
+          "vertices": 3,
+          "first_z": 0.30000001192092896,
+          "location": [
+            0.0,
+            0.0,
+            0.75
+          ],
+          "override": true,
+          "reference_location": [
+            0.20000000298023224,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "images": [
+        {
+          "name": "PersistenceImage",
+          "filepath": "//texture.png",
+          "library": "//source.blend",
+          "size": [
+            4,
+            4
+          ],
+          "has_data": true,
+          "pixels": [
+            1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "packed": false
+        }
+      ],
+      "libraries": [
+        {
+          "filepath": "//source.blend",
+          "packed": false,
+          "missing": false
+        }
+      ],
+      "assets": [
+        {
+          "name": "PersistenceRoot",
+          "catalog_id": "c5199236-cda5-4eb6-a09e-5d4a0f4e090b",
+          "simple_name": "",
+          "preferred": "APPEND",
+          "use_preferred": true
+        }
+      ],
+      "external_path_audit": [
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\texture.png",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend"
+      ]
+    }
+  },
+  "missing_source": {
+    "link": {
+      "version": "5.2.0 LTS",
+      "filepath": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\link.blend",
+      "objects": [],
+      "images": [],
+      "libraries": [
+        {
+          "filepath": "//source.blend",
+          "packed": false,
+          "missing": true
+        }
+      ],
+      "assets": [],
+      "external_path_audit": [
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend"
+      ]
+    },
+    "append_external": {
+      "version": "5.2.0 LTS",
+      "filepath": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\append_external.blend",
+      "objects": [
+        {
+          "name": "PersistenceProp",
+          "library": null,
+          "missing": false,
+          "mesh_missing": false,
+          "editable": true,
+          "linked_packed": false,
+          "vertices": 3,
+          "first_z": 0.10000000149011612,
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "override": false,
+          "reference_location": null
+        }
+      ],
+      "images": [
+        {
+          "name": "PersistenceImage",
+          "filepath": "//texture.png",
+          "library": null,
+          "size": [
+            0,
+            0
+          ],
+          "has_data": false,
+          "pixels": [],
+          "packed": false
+        }
+      ],
+      "libraries": [],
+      "assets": [
+        {
+          "name": "PersistenceRoot",
+          "catalog_id": "c5199236-cda5-4eb6-a09e-5d4a0f4e090b",
+          "simple_name": "",
+          "preferred": "APPEND",
+          "use_preferred": true
+        }
+      ],
+      "external_path_audit": [
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\texture.png"
+      ]
+    },
+    "append_packed_image": {
+      "version": "5.2.0 LTS",
+      "filepath": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\append_packed_image.blend",
+      "objects": [
+        {
+          "name": "PersistenceProp",
+          "library": null,
+          "missing": false,
+          "mesh_missing": false,
+          "editable": true,
+          "linked_packed": false,
+          "vertices": 3,
+          "first_z": 0.10000000149011612,
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "override": false,
+          "reference_location": null
+        }
+      ],
+      "images": [
+        {
+          "name": "PersistenceImage",
+          "filepath": "//texture.png",
+          "library": null,
+          "size": [
+            4,
+            4
+          ],
+          "has_data": true,
+          "pixels": [
+            1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "packed": true
+        }
+      ],
+      "libraries": [],
+      "assets": [
+        {
+          "name": "PersistenceRoot",
+          "catalog_id": "c5199236-cda5-4eb6-a09e-5d4a0f4e090b",
+          "simple_name": "",
+          "preferred": "APPEND",
+          "use_preferred": true
+        }
+      ],
+      "external_path_audit": [
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend"
+      ]
+    },
+    "packed_library": {
+      "version": "5.2.0 LTS",
+      "filepath": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\packed_library.blend",
+      "objects": [
+        {
+          "name": "PersistenceProp",
+          "library": "//source.blend",
+          "missing": false,
+          "mesh_missing": false,
+          "editable": false,
+          "linked_packed": true,
+          "vertices": 3,
+          "first_z": 0.10000000149011612,
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "override": false,
+          "reference_location": null
+        }
+      ],
+      "images": [
+        {
+          "name": "PersistenceImage",
+          "filepath": "//texture.png",
+          "library": "//source.blend",
+          "size": [
+            0,
+            0
+          ],
+          "has_data": false,
+          "pixels": [],
+          "packed": false
+        }
+      ],
+      "libraries": [
+        {
+          "filepath": "//source.blend",
+          "packed": false,
+          "missing": false
+        },
+        {
+          "filepath": "//source.blend",
+          "packed": false,
+          "missing": false
+        }
+      ],
+      "assets": [
+        {
+          "name": "PersistenceRoot",
+          "catalog_id": "c5199236-cda5-4eb6-a09e-5d4a0f4e090b",
+          "simple_name": "",
+          "preferred": "APPEND",
+          "use_preferred": true
+        }
+      ],
+      "external_path_audit": [
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\texture.png",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend"
+      ]
+    },
+    "override": {
+      "version": "5.2.0 LTS",
+      "filepath": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\override.blend",
+      "objects": [
+        {
+          "name": "PersistenceProp",
+          "library": null,
+          "missing": false,
+          "mesh_missing": true,
+          "editable": true,
+          "linked_packed": false,
+          "vertices": 0,
+          "first_z": null,
+          "location": [
+            0.0,
+            0.0,
+            0.75
+          ],
+          "override": true,
+          "reference_location": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "images": [],
+      "libraries": [
+        {
+          "filepath": "//source.blend",
+          "packed": false,
+          "missing": true
+        }
+      ],
+      "assets": [],
+      "external_path_audit": [
+        "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend"
+      ]
+    }
+  },
+  "catalog_before": "# Original research catalog, not a registered user library\nVERSION 1\nc5199236-cda5-4eb6-a09e-5d4a0f4e090b:Props/Diagnostics:Diagnostics\n",
+  "source_update": {
+    "version": "5.2.0 LTS",
+    "filepath": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\source.blend",
+    "objects": [
+      {
+        "name": "PersistenceProp",
+        "library": null,
+        "missing": false,
+        "mesh_missing": false,
+        "editable": true,
+        "linked_packed": false,
+        "vertices": 3,
+        "first_z": 0.30000001192092896,
+        "location": [
+          0.20000000298023224,
+          0.0,
+          0.0
+        ],
+        "override": false,
+        "reference_location": null
+      }
+    ],
+    "images": [
+      {
+        "name": "PersistenceImage",
+        "filepath": "//texture.png",
+        "library": null,
+        "size": [
+          4,
+          4
+        ],
+        "has_data": true,
+        "pixels": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "packed": false
+      }
+    ],
+    "libraries": [],
+    "assets": [
+      {
+        "name": "PersistenceRoot",
+        "catalog_id": "c5199236-cda5-4eb6-a09e-5d4a0f4e090b",
+        "simple_name": "",
+        "preferred": "APPEND",
+        "use_preferred": true
+      }
+    ],
+    "external_path_audit": [
+      "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\catalog_09\\texture.png"
+    ]
+  },
+  "catalog_after": "# Renamed catalog; same identity\nVERSION 1\nc5199236-cda5-4eb6-a09e-5d4a0f4e090b:Archive/DiagnosticsRenamed:DiagnosticsRenamed\n",
+  "original_sources_restored": true,
+  "child_processes": 17,
+  "fixture_sha256": {
+    "append_external.blend": "6ebe75fb2d4fafa548ee02c3b546370e572760e1e29074b56b9dbf25ec793ae8",
+    "append_packed_image.blend": "46105f6cb113c25ab2bff3cd0ac4ee92a841eae2efba2c73d21b066671bdef6e",
+    "blender_assets.cats.txt": "b867b7ec22d35497f9752bfbd6f1487aff7519bda77b6346f78feb29c67250c0",
+    "catalog_figure_white.png": "c80d27bfb5279bac123a5e7d63b2590467778f29453b9d827bf8c33b160d65a1",
+    "link.blend": "f70e350b2fabde41bee3c9dece5dc5662f79e8c25d222d5095475f9011f200a4",
+    "override.blend": "9e69e258c2684e30e5ebb9ba079d09087baae29a894f7f8d2ad83c4da71e99d8",
+    "packed_library.blend": "f4708e7731b20fbb1c7382a8c5bd79e4b437701d7f66767bfd36a103fd6a4b5c",
+    "source.blend": "b9e0e145f2eb645ad4c4251bc1f9d2fb6efb435dc1dd4dfc68dd27258bed7ca4",
+    "texture.png": "5959616b9f5aa6a362097ae6f02be196ddca5bfa6a7091e029995f638edc76bc"
+  }
+}

@@ -1,0 +1,21 @@
+# Rough substrate beneath a smoother coat
+
+- Status: matched uncoated/coated dielectric gray spheres rendered in Blender 5.2.0.
+- Keep the object and its intended parts editable; a coat is a shading layer, not a separate mesh shell.
+- Use Principled Base Color, Metallic and Roughness for the base; Coat has independent controls.
+- Diagnostic base: color (0.35,0.35,0.35), Metallic 0, Roughness 0.65.
+- Diagnostic coat: `inputs['Coat Weight'].default_value=1`, `inputs['Coat Roughness'].default_value=0.06`.
+- These values isolate layer behavior; they are not a measured lacquer/ceramic standard.
+- Keep `Coat IOR` and `Coat Tint` deliberate; tint models layer absorption and angle dependence per source.
+- `Normal` and `Coat Normal` are separate inputs. Rough substrate normals need not be copied onto a smooth coating.
+- This batch uses smooth sphere normals; it does not test independent textured base/coat normal maps.
+- The coat adds sharper highlights in the matched render without changing the base roughness value.
+- Important LOD (inference): inspect both broad base response and coat reflection structure at the required camera.
+- Ordinary LOD (inference): simplify microdetail while retaining visibly distinct base/coat behavior.
+- Background LOD (inference): omit a visually insignificant coat only when consistent with the intended appearance.
+- Failure: varnish too rough → inspect Coat Roughness rather than changing only base Roughness.
+- Failure: excessive sharp highlights → inspect Coat Weight/IOR/roughness with the same lighting before altering exposure.
+- Check: does the coat look distinct from the rough base? If no, adjust the correct layer and compare matched renders.
+- Source: `render/shader_nodes/shader/principled.html` (Coat); related Bump layer example in prior reading.
+- Evidence: `../evidence/material_renders_5_2_0.json`; `lobes_comparison.png`.
+- Limits: no measured coating thickness, absorption validation, independent normal render or EEVEE comparison.

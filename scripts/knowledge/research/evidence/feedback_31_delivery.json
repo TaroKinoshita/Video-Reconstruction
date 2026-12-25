@@ -1,0 +1,8 @@
+{
+  "transport": "MCP stdio",
+  "query": "transfer attributes by stable id after reordering points",
+  "card": "transfer_attributes_by_stable_id",
+  "scope": "tested_runtime_only",
+  "evidence_reference": "evidence/feedback_31_geometry_5_2_0.json#/measurement_summary",
+  "model_calls": 0
+}

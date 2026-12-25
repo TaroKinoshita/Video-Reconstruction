@@ -1,0 +1,940 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "runtime": "Blender 5.2.0 LTS",
+  "renderer_source": "src/vrecon/scene/manual_wood_light.py",
+  "evidence_kind": "Original controlled diagnostic renders; no species accuracy, universal material preset, or film reconstruction quality claim",
+  "records": [
+    {
+      "case": "wood_along",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/wood_light_02/wood_along_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "seed": 0,
+      "parameters": {
+        "dimensions": [
+          3,
+          0.9,
+          0.18
+        ],
+        "coordinate_source": "Object, self",
+        "grain_rotation": 0,
+        "bump_distance": 0,
+        "node_links": [
+          [
+            "Principled BSDF",
+            "BSDF",
+            "Material Output",
+            "Surface"
+          ],
+          [
+            "LocalCoordinates",
+            "Object",
+            "GrainOrientation",
+            "Vector"
+          ],
+          [
+            "GrainOrientation",
+            "Vector",
+            "GrainFrequency",
+            "Vector"
+          ],
+          [
+            "GrainFrequency",
+            "Vector",
+            "BroadGrowthPattern",
+            "Vector"
+          ],
+          [
+            "GrainFrequency",
+            "Vector",
+            "FineFibres",
+            "Vector"
+          ],
+          [
+            "FineFibres",
+            "Factor",
+            "SmallFibreContribution",
+            "Value"
+          ],
+          [
+            "BroadGrowthPattern",
+            "Factor",
+            "SharedWoodField",
+            "Value"
+          ],
+          [
+            "SmallFibreContribution",
+            "Value",
+            "SharedWoodField",
+            "Value"
+          ],
+          [
+            "SharedWoodField",
+            "Value",
+            "WoodColors",
+            "Factor"
+          ],
+          [
+            "WoodColors",
+            "Color",
+            "Principled BSDF",
+            "Base Color"
+          ],
+          [
+            "SharedWoodField",
+            "Value",
+            "BoundedRoughness",
+            "Value"
+          ],
+          [
+            "BoundedRoughness",
+            "Value",
+            "Principled BSDF",
+            "Roughness"
+          ]
+        ],
+        "evaluated_geometry": {
+          "vertices": 96,
+          "faces": 98
+        }
+      },
+      "production_preset": false,
+      "png_sha256": "844226d7b5d35c494a4bf500a8e49866ab41b7c350f6d6b76421b2a2eaedae87"
+    },
+    {
+      "case": "wood_flat",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/wood_light_02/wood_flat_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "seed": 0,
+      "parameters": {
+        "dimensions": [
+          3,
+          0.9,
+          0.18
+        ],
+        "coordinate_source": "Object, self",
+        "grain_rotation": 0,
+        "bump_distance": 0,
+        "evaluated_geometry": {
+          "vertices": 96,
+          "faces": 98
+        }
+      },
+      "production_preset": false,
+      "png_sha256": "d7f71a4796debf8f8c1460849458671dd3c6d4bd9fe10c100ccb390d8ff75e68"
+    },
+    {
+      "case": "wood_cross",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/wood_light_02/wood_cross_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "seed": 0,
+      "parameters": {
+        "dimensions": [
+          3,
+          0.9,
+          0.18
+        ],
+        "coordinate_source": "Object, self",
+        "grain_rotation": 1.5707963267948966,
+        "bump_distance": 0,
+        "node_links": [
+          [
+            "Principled BSDF",
+            "BSDF",
+            "Material Output",
+            "Surface"
+          ],
+          [
+            "LocalCoordinates",
+            "Object",
+            "GrainOrientation",
+            "Vector"
+          ],
+          [
+            "GrainOrientation",
+            "Vector",
+            "GrainFrequency",
+            "Vector"
+          ],
+          [
+            "GrainFrequency",
+            "Vector",
+            "BroadGrowthPattern",
+            "Vector"
+          ],
+          [
+            "GrainFrequency",
+            "Vector",
+            "FineFibres",
+            "Vector"
+          ],
+          [
+            "FineFibres",
+            "Factor",
+            "SmallFibreContribution",
+            "Value"
+          ],
+          [
+            "BroadGrowthPattern",
+            "Factor",
+            "SharedWoodField",
+            "Value"
+          ],
+          [
+            "SmallFibreContribution",
+            "Value",
+            "SharedWoodField",
+            "Value"
+          ],
+          [
+            "SharedWoodField",
+            "Value",
+            "WoodColors",
+            "Factor"
+          ],
+          [
+            "WoodColors",
+            "Color",
+            "Principled BSDF",
+            "Base Color"
+          ],
+          [
+            "SharedWoodField",
+            "Value",
+            "BoundedRoughness",
+            "Value"
+          ],
+          [
+            "BoundedRoughness",
+            "Value",
+            "Principled BSDF",
+            "Roughness"
+          ]
+        ],
+        "evaluated_geometry": {
+          "vertices": 96,
+          "faces": 98
+        }
+      },
+      "production_preset": false,
+      "png_sha256": "cfead8738b5988328b073b0ec73c2ef1488c8f427c94d780310ac21d6c9906d1"
+    },
+    {
+      "case": "wood_bump",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/wood_light_02/wood_bump_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "seed": 0,
+      "parameters": {
+        "dimensions": [
+          3,
+          0.9,
+          0.18
+        ],
+        "coordinate_source": "Object, self",
+        "grain_rotation": 0,
+        "bump_distance": 0.002,
+        "node_links": [
+          [
+            "Principled BSDF",
+            "BSDF",
+            "Material Output",
+            "Surface"
+          ],
+          [
+            "LocalCoordinates",
+            "Object",
+            "GrainOrientation",
+            "Vector"
+          ],
+          [
+            "GrainOrientation",
+            "Vector",
+            "GrainFrequency",
+            "Vector"
+          ],
+          [
+            "GrainFrequency",
+            "Vector",
+            "BroadGrowthPattern",
+            "Vector"
+          ],
+          [
+            "GrainFrequency",
+            "Vector",
+            "FineFibres",
+            "Vector"
+          ],
+          [
+            "FineFibres",
+            "Factor",
+            "SmallFibreContribution",
+            "Value"
+          ],
+          [
+            "BroadGrowthPattern",
+            "Factor",
+            "SharedWoodField",
+            "Value"
+          ],
+          [
+            "SmallFibreContribution",
+            "Value",
+            "SharedWoodField",
+            "Value"
+          ],
+          [
+            "SharedWoodField",
+            "Value",
+            "WoodColors",
+            "Factor"
+          ],
+          [
+            "WoodColors",
+            "Color",
+            "Principled BSDF",
+            "Base Color"
+          ],
+          [
+            "SharedWoodField",
+            "Value",
+            "BoundedRoughness",
+            "Value"
+          ],
+          [
+            "BoundedRoughness",
+            "Value",
+            "Principled BSDF",
+            "Roughness"
+          ],
+          [
+            "SharedWoodField",
+            "Value",
+            "WoodRelief",
+            "Height"
+          ],
+          [
+            "WoodRelief",
+            "Normal",
+            "Principled BSDF",
+            "Normal"
+          ]
+        ],
+        "evaluated_geometry": {
+          "vertices": 96,
+          "faces": 98
+        }
+      },
+      "production_preset": false,
+      "png_sha256": "dd33a70a50f7da2b64c2a0b6c512794107ed0ee7d29a72e21047ad25158e8716"
+    },
+    {
+      "case": "wood_excess_bump",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/wood_light_02/wood_excess_bump_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "seed": 0,
+      "parameters": {
+        "dimensions": [
+          3,
+          0.9,
+          0.18
+        ],
+        "coordinate_source": "Object, self",
+        "grain_rotation": 0,
+        "bump_distance": 0.04,
+        "node_links": [
+          [
+            "Principled BSDF",
+            "BSDF",
+            "Material Output",
+            "Surface"
+          ],
+          [
+            "LocalCoordinates",
+            "Object",
+            "GrainOrientation",
+            "Vector"
+          ],
+          [
+            "GrainOrientation",
+            "Vector",
+            "GrainFrequency",
+            "Vector"
+          ],
+          [
+            "GrainFrequency",
+            "Vector",
+            "BroadGrowthPattern",
+            "Vector"
+          ],
+          [
+            "GrainFrequency",
+            "Vector",
+            "FineFibres",
+            "Vector"
+          ],
+          [
+            "FineFibres",
+            "Factor",
+            "SmallFibreContribution",
+            "Value"
+          ],
+          [
+            "BroadGrowthPattern",
+            "Factor",
+            "SharedWoodField",
+            "Value"
+          ],
+          [
+            "SmallFibreContribution",
+            "Value",
+            "SharedWoodField",
+            "Value"
+          ],
+          [
+            "SharedWoodField",
+            "Value",
+            "WoodColors",
+            "Factor"
+          ],
+          [
+            "WoodColors",
+            "Color",
+            "Principled BSDF",
+            "Base Color"
+          ],
+          [
+            "SharedWoodField",
+            "Value",
+            "BoundedRoughness",
+            "Value"
+          ],
+          [
+            "BoundedRoughness",
+            "Value",
+            "Principled BSDF",
+            "Roughness"
+          ],
+          [
+            "SharedWoodField",
+            "Value",
+            "WoodRelief",
+            "Height"
+          ],
+          [
+            "WoodRelief",
+            "Normal",
+            "Principled BSDF",
+            "Normal"
+          ]
+        ],
+        "evaluated_geometry": {
+          "vertices": 96,
+          "faces": 98
+        }
+      },
+      "production_preset": false,
+      "png_sha256": "b893db99e46394c7892ef1807f9269dd16e45610ea988e25da43d71c453c6c4e"
+    },
+    {
+      "case": "area_small_normalized",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/wood_light_02/area_small_normalized_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "seed": 0,
+      "parameters": {
+        "light_energy": 450,
+        "light_normalize": true,
+        "light_size": 0.20000000298023224,
+        "light_shape": "SQUARE",
+        "light_exposure": 0,
+        "light_spread": 3.1415927410125732,
+        "light_position": [
+          -3,
+          -1,
+          4
+        ],
+        "camera_exposure": 0,
+        "evaluated_geometry": {
+          "vertices": 8,
+          "faces": 6
+        }
+      },
+      "production_preset": false,
+      "png_sha256": "73fc45e600533d252478397a130b4b6352ff0126232b2e278d9c5f72b0cd5216"
+    },
+    {
+      "case": "area_large_normalized",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/wood_light_02/area_large_normalized_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "seed": 0,
+      "parameters": {
+        "light_energy": 450,
+        "light_normalize": true,
+        "light_size": 1.2000000476837158,
+        "light_shape": "SQUARE",
+        "light_exposure": 0,
+        "light_spread": 3.1415927410125732,
+        "light_position": [
+          -3,
+          -1,
+          4
+        ],
+        "camera_exposure": 0,
+        "evaluated_geometry": {
+          "vertices": 8,
+          "faces": 6
+        }
+      },
+      "production_preset": false,
+      "png_sha256": "c60e7ff451a4990c480126bfa0011a789720cc8f99f9a3d109b451ca9f117db3"
+    },
+    {
+      "case": "area_small_unnormalized",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/wood_light_02/area_small_unnormalized_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "seed": 0,
+      "parameters": {
+        "light_energy": 450,
+        "light_normalize": false,
+        "light_size": 0.20000000298023224,
+        "light_shape": "SQUARE",
+        "light_exposure": 0,
+        "light_spread": 3.1415927410125732,
+        "light_position": [
+          -3,
+          -1,
+          4
+        ],
+        "camera_exposure": 0,
+        "evaluated_geometry": {
+          "vertices": 8,
+          "faces": 6
+        }
+      },
+      "production_preset": false,
+      "png_sha256": "5422a3c0d7eb696a0d74ee6c7d89904e3843ed222aac8453a34930455e42e181"
+    },
+    {
+      "case": "area_large_unnormalized",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/wood_light_02/area_large_unnormalized_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "seed": 0,
+      "parameters": {
+        "light_energy": 450,
+        "light_normalize": false,
+        "light_size": 1.2000000476837158,
+        "light_shape": "SQUARE",
+        "light_exposure": 0,
+        "light_spread": 3.1415927410125732,
+        "light_position": [
+          -3,
+          -1,
+          4
+        ],
+        "camera_exposure": 0,
+        "evaluated_geometry": {
+          "vertices": 8,
+          "faces": 6
+        }
+      },
+      "production_preset": false,
+      "png_sha256": "80d878d2b2fae6cc5856ac6efabb9b541b6032c4ffa3b17bb6f7e8dca29e2a91"
+    },
+    {
+      "case": "area_exposure_plus1",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/wood_light_02/area_exposure_plus1_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "seed": 0,
+      "parameters": {
+        "light_energy": 450,
+        "light_normalize": true,
+        "light_size": 1.2000000476837158,
+        "light_shape": "SQUARE",
+        "light_exposure": 1,
+        "light_spread": 3.1415927410125732,
+        "light_position": [
+          -3,
+          -1,
+          4
+        ],
+        "camera_exposure": 0,
+        "evaluated_geometry": {
+          "vertices": 8,
+          "faces": 6
+        }
+      },
+      "production_preset": false,
+      "png_sha256": "a299ef9aa0ba0ae5fafc3997658f076591fd826a0e785253c042d70d8ee13b08"
+    },
+    {
+      "case": "wood_bump",
+      "view": "rear",
+      "image": "runs/manual_5_2/experiments/wood_light_02/wood_bump_rear.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "seed": 0,
+      "parameters": {
+        "dimensions": [
+          3,
+          0.9,
+          0.18
+        ],
+        "coordinate_source": "Object, self",
+        "grain_rotation": 0,
+        "bump_distance": 0.002,
+        "node_links": [
+          [
+            "Principled BSDF",
+            "BSDF",
+            "Material Output",
+            "Surface"
+          ],
+          [
+            "LocalCoordinates",
+            "Object",
+            "GrainOrientation",
+            "Vector"
+          ],
+          [
+            "GrainOrientation",
+            "Vector",
+            "GrainFrequency",
+            "Vector"
+          ],
+          [
+            "GrainFrequency",
+            "Vector",
+            "BroadGrowthPattern",
+            "Vector"
+          ],
+          [
+            "GrainFrequency",
+            "Vector",
+            "FineFibres",
+            "Vector"
+          ],
+          [
+            "FineFibres",
+            "Factor",
+            "SmallFibreContribution",
+            "Value"
+          ],
+          [
+            "BroadGrowthPattern",
+            "Factor",
+            "SharedWoodField",
+            "Value"
+          ],
+          [
+            "SmallFibreContribution",
+            "Value",
+            "SharedWoodField",
+            "Value"
+          ],
+          [
+            "SharedWoodField",
+            "Value",
+            "WoodColors",
+            "Factor"
+          ],
+          [
+            "WoodColors",
+            "Color",
+            "Principled BSDF",
+            "Base Color"
+          ],
+          [
+            "SharedWoodField",
+            "Value",
+            "BoundedRoughness",
+            "Value"
+          ],
+          [
+            "BoundedRoughness",
+            "Value",
+            "Principled BSDF",
+            "Roughness"
+          ],
+          [
+            "SharedWoodField",
+            "Value",
+            "WoodRelief",
+            "Height"
+          ],
+          [
+            "WoodRelief",
+            "Normal",
+            "Principled BSDF",
+            "Normal"
+          ]
+        ],
+        "evaluated_geometry": {
+          "vertices": 96,
+          "faces": 98
+        }
+      },
+      "production_preset": false,
+      "png_sha256": "d9cdcf7d67357ae5fbcece1f4949695c6f9ad910874ae831b14856011b368532"
+    }
+  ],
+  "initial_trial": {
+    "case": "wood_along",
+    "view": "front",
+    "image": "runs/manual_5_2/experiments/wood_light_02/wood_along_initial_periodic_front.png",
+    "version": "5.2.0 LTS",
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 32,
+    "resolution": [
+      480,
+      400
+    ],
+    "threads": 4,
+    "view_transform": "AgX",
+    "seed": 0,
+    "parameters": {
+      "dimensions": [
+        3,
+        0.9,
+        0.18
+      ],
+      "coordinate_source": "Object, self",
+      "grain_rotation": 0,
+      "bump_distance": 0,
+      "node_links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "LocalCoordinates",
+          "Object",
+          "GrainOrientation",
+          "Vector"
+        ],
+        [
+          "GrainOrientation",
+          "Vector",
+          "GrainFrequency",
+          "Vector"
+        ],
+        [
+          "GrainFrequency",
+          "Vector",
+          "BroadGrowthPattern",
+          "Vector"
+        ],
+        [
+          "GrainFrequency",
+          "Vector",
+          "FineFibres",
+          "Vector"
+        ],
+        [
+          "FineFibres",
+          "Factor",
+          "SmallFibreContribution",
+          "Value"
+        ],
+        [
+          "BroadGrowthPattern",
+          "Factor",
+          "SharedWoodField",
+          "Value"
+        ],
+        [
+          "SmallFibreContribution",
+          "Value",
+          "SharedWoodField",
+          "Value"
+        ],
+        [
+          "SharedWoodField",
+          "Value",
+          "WoodColors",
+          "Factor"
+        ],
+        [
+          "WoodColors",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "SharedWoodField",
+          "Value",
+          "BoundedRoughness",
+          "Value"
+        ],
+        [
+          "BoundedRoughness",
+          "Value",
+          "Principled BSDF",
+          "Roughness"
+        ]
+      ],
+      "evaluated_geometry": {
+        "vertices": 96,
+        "faces": 98
+      }
+    },
+    "production_preset": false,
+    "assessment": "Initial trial: overly regular stripes; not used as a natural-wood quality example",
+    "renderer_sha256": "47f7115dc4787ef9a2153f77633cd2cb2c05249444f547549f8fd75d2a160cbc",
+    "original_settings": {
+      "mapping_scale": [
+        0.12,
+        2,
+        2
+      ],
+      "wave_distortion": 3,
+      "wave_detail": 3,
+      "wave_detail_scale": 0.7,
+      "wave_weight": 0.85,
+      "fine_noise_weight": 0.15
+    },
+    "png_sha256": "53b83769e65bc3e3b6aeed364485fe11f0b82b0ce1b8d62284e19e288e372d2a",
+    "renderer_source": "runs/manual_5_2/experiments/wood_light_02/initial_periodic_renderer.py"
+  },
+  "supplementary_schema": {
+    "version": "5.2.0 LTS",
+    "noise_normalize": {
+      "exists": true,
+      "value": true
+    },
+    "math_multiply_add": [
+      {
+        "name": "Value",
+        "identifier": "Value",
+        "index": 0
+      },
+      {
+        "name": "Value",
+        "identifier": "Value_001",
+        "index": 1
+      },
+      {
+        "name": "Value",
+        "identifier": "Value_002",
+        "index": 2
+      }
+    ],
+    "mapping_rotation_subtype": "EULER"
+  },
+  "renderer_sha256": "d98f9bf41c392605c2bb5d318b0702b2676d9c0e165683fcd5793db61ecddcf8",
+  "scene_preservation": "Final live check: original Scene, empty filepath, 3 objects, no ManualResearch scenes/materials, no render job.",
+  "comparison_limits": [
+    "Flat versus patterned wood changes color and roughness structure together; not a per-channel ablation.",
+    "Revision changed several documented parameters; no single-parameter attribution.",
+    "Name-only node_links are descriptive; use source/identifiers or indices to reconstruct Math links."
+  ]
+}

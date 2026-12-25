@@ -1,0 +1,178 @@
+[
+  {
+    "page": "editors/texture_node/index.html",
+    "findings": "The Texture Nodes index links the legacy editor setup and seven node families plus groups. Its scope is the Texture data-block system."
+  },
+  {
+    "page": "editors/texture_node/introduction.html",
+    "findings": "Texture Node Editor combines procedural patterns, colors and images in a legacy Texture data-block. Open it manually, choose Brush and enable Use Nodes. Materials for objects, World and Freestyle Line Styles now use shader trees. The remaining legacy consumers include brushes, Displace, particles and fluid emission, but Displace and fire/smoke accept built-in textures only. The figure mixes Checker and Magic and sends the result to Output."
+  },
+  {
+    "page": "editors/texture_node/types/color/combine_color.html",
+    "findings": "Combine Color constructs a color from RGB, HSV, or HSL component values and an Alpha input. The supplied generic node image shows the RGB sockets and opacity."
+  },
+  {
+    "page": "editors/texture_node/types/color/hue_saturation.html",
+    "findings": "Hue/Saturation/Value adjusts HSV with a Factor for influence. Hue wraps, zero saturation removes chroma, and Value controls brightness. An achromatic input cannot gain hue from this adjustment alone. The desaturation and mask figures are compositor examples; Time Curve or keyframes are documented for varying the effect."
+  },
+  {
+    "page": "editors/texture_node/types/color/index.html",
+    "findings": "The Color Nodes index distinguishes channel packing and splitting from inversion, blending, tonal curves and HSV adjustment."
+  },
+  {
+    "page": "editors/texture_node/types/color/invert_color.html",
+    "findings": "Invert Color makes a color negative. The texture-node figure shows one input and one output and the page lists no mode controls."
+  },
+  {
+    "page": "editors/texture_node/types/color/mix_rgb.html",
+    "findings": "Mix blends A as background and B as foreground with Factor. It documents channel arithmetic, contrast and HSV modes as well as foreground alpha and clamping. The blend matrix illustrates mode differences; the contrast and watermark examples are compositor graphs and should be read in that context."
+  },
+  {
+    "page": "editors/texture_node/types/color/rgb_curves.html",
+    "findings": "RGB Curves maps input level on X to output level on Y using combined or separate RGB curves. Factor blends the effect. The examples demonstrate shadow lift, inversion, contrast reduction and channel correction. Tone and Black/White Levels are explicitly compositor-only on the page."
+  },
+  {
+    "page": "editors/texture_node/types/color/separate_color.html",
+    "findings": "Separate Color splits a color by RGB, HSV or HSL and exposes Alpha. The generic node figure illustrates red, green, blue and opacity output."
+  },
+  {
+    "page": "editors/texture_node/types/converter/color_ramp.html",
+    "findings": "Color Ramp maps scalar values to gradient stops and outputs color and alpha. The two compositor figures show a black-to-transparent remap and false color from grayscale. The left and right ends correspond to factor zero and one."
+  },
+  {
+    "page": "editors/texture_node/types/converter/distance.html",
+    "findings": "Distance takes two 3D coordinates and returns a scalar distance. The figure shows one vector socket per point."
+  },
+  {
+    "page": "editors/texture_node/types/converter/index.html",
+    "findings": "The Converter Nodes index covers scalar math and distance, luminance, height-to-normal and scalar-to-color mapping."
+  },
+  {
+    "page": "editors/texture_node/types/converter/math.html",
+    "findings": "The Math page lists scalar arithmetic, comparisons, rounding, ranges, trigonometry and angle conversion. Sockets vary with operation, division by zero returns zero, and clamp limits output. Compare uses Epsilon and trig expects radians. The supplied node image is shared with the Shader editor, so the complete operation list should not be assumed identical at runtime in the legacy editor."
+  },
+  {
+    "page": "editors/texture_node/types/converter/rgb_to_bw.html",
+    "findings": "RGB to BW outputs perceived luminance, distinct from extracting a single channel. The article also notes implicit Color-to-Value conversion in node graphs."
+  },
+  {
+    "page": "editors/texture_node/types/converter/value_to_normal.html",
+    "findings": "Value to Normal derives a normal from a height input. Nabla is the derivative sampling offset, as labeled beneath Val in the node figure."
+  },
+  {
+    "page": "editors/texture_node/types/distort/at.html",
+    "findings": "At samples a texture at specified coordinates. Image X and Y span -1 to 1 in this legacy node. A constant coordinate returns a single sampled color across the result."
+  },
+  {
+    "page": "editors/texture_node/types/distort/index.html",
+    "findings": "The Distort index covers At, Rotate, Scale and Translate, which modify how a texture is sampled."
+  },
+  {
+    "page": "editors/texture_node/types/distort/rotate.html",
+    "findings": "Rotate transforms sampling coordinates about an axis. The Turns socket counts full revolutions, so a quarter turn is 0.25."
+  },
+  {
+    "page": "editors/texture_node/types/distort/scale.html",
+    "findings": "Scale multiplies texture sampling coordinates with a separate factor for each axis, as shown by the X, Y and Z inputs."
+  },
+  {
+    "page": "editors/texture_node/types/distort/translate.html",
+    "findings": "Translate offsets texture sampling coordinates along three axes. The node combines a color input with the offset vector."
+  },
+  {
+    "page": "editors/texture_node/types/groups.html",
+    "findings": "Group nodes encapsulate reusable graphs with editable input/output sockets in the Group Sidebar. Multiple Group Input and Output nodes can simplify wiring. The linked lists distinguish indirect group references and current-file or externally linked/appended groups."
+  },
+  {
+    "page": "editors/texture_node/types/index.html",
+    "findings": "The Type index leads to color, converter, distort, input, output, pattern, generator and group documentation."
+  },
+  {
+    "page": "editors/texture_node/types/input/coordinates.html",
+    "findings": "Coordinates outputs local geometry coordinates relative to the bounding box. The illustrated node has only an output."
+  },
+  {
+    "page": "editors/texture_node/types/input/image.html",
+    "findings": "Image reads an image data-block or external image chosen through its selector and outputs color. The illustration shows New and Open controls."
+  },
+  {
+    "page": "editors/texture_node/types/input/index.html",
+    "findings": "The Input index distinguishes spatial Coordinates, external Image, another Texture data-block, and Time Curve."
+  },
+  {
+    "page": "editors/texture_node/types/input/texture.html",
+    "findings": "Texture loads another built-in or node-based texture from this file or a library. Color 1 represents the white level and Color 2 the black level for grayscale remapping."
+  },
+  {
+    "page": "editors/texture_node/types/input/time.html",
+    "findings": "Time Curve maps frame range on X to an output factor on Y. A reversed range or reversed curve can invert timing, and output bounds may need checking. The illustrated shared examples compare linear motion, slowdown, freeze, acceleration and reversal."
+  },
+  {
+    "page": "editors/texture_node/types/output/index.html",
+    "findings": "The Output index separates the final Texture Output from the preview Viewer."
+  },
+  {
+    "page": "editors/texture_node/types/output/output.html",
+    "findings": "Output receives the final texture color and has an output name inherited from the earlier multiple-output workflow. It is the terminal node shown in the combined graph."
+  },
+  {
+    "page": "editors/texture_node/types/output/viewer.html",
+    "findings": "Viewer inspects an intermediate color result. The preview node is separate from the final Output and has no outgoing socket."
+  },
+  {
+    "page": "editors/texture_node/types/patterns/bricks.html",
+    "findings": "Bricks has independent width, row height, mortar color and thickness. Bias shifts the random brick colors toward either color endpoint. Offset and Squash have separate row frequencies, as shown in the node panel."
+  },
+  {
+    "page": "editors/texture_node/types/patterns/checker.html",
+    "findings": "Checker alternates its two supplied colors, and Size controls the scale. The same node feeds the combined graph in the editor introduction."
+  },
+  {
+    "page": "editors/texture_node/types/patterns/index.html",
+    "findings": "The Pattern index links the Checker and Bricks generators and their distinct scale and color settings."
+  },
+  {
+    "page": "editors/texture_node/types/textures/blend.html",
+    "findings": "Blend delegates its behavior to the legacy built-in Blend reference. The node figure shows gradient type, horizontal/vertical orientation and two color inputs."
+  },
+  {
+    "page": "editors/texture_node/types/textures/clouds.html",
+    "findings": "Clouds delegates to the legacy built-in texture reference. The node figure shows basis, grayscale/color, soft/hard, depth and size, with Color and Normal outputs."
+  },
+  {
+    "page": "editors/texture_node/types/textures/distorted_noise.html",
+    "findings": "Distorted Noise delegates to its built-in legacy counterpart. The node figure shows separate basis selectors and Size and Distortion inputs."
+  },
+  {
+    "page": "editors/texture_node/types/textures/index.html",
+    "findings": "The procedural generator index points to built-in equivalents and documents Color 1/Color 2 remapping. Magic is the stated exception to color remapping."
+  },
+  {
+    "page": "editors/texture_node/types/textures/magic.html",
+    "findings": "Magic delegates to its built-in legacy counterpart. The node figure shows Noise Depth and Turbulence. Its displayed color sockets are subject to the generator index's documented remapping exception."
+  },
+  {
+    "page": "editors/texture_node/types/textures/marble.html",
+    "findings": "Marble delegates to its built-in legacy counterpart. The node figure distinguishes sharpness, noise hardness, basis and waveform, plus Size and Turbulence."
+  },
+  {
+    "page": "editors/texture_node/types/textures/musgrave.html",
+    "findings": "Musgrave delegates to the legacy built-in Musgrave reference. The figure shows Multifractal as one option and sockets for H, Lacunarity, Octaves, intensity scale and Size."
+  },
+  {
+    "page": "editors/texture_node/types/textures/noise.html",
+    "findings": "Noise delegates to its built-in legacy counterpart. The figure shows two color inputs and lacks the basis and sizing controls pictured on Clouds and Distorted Noise."
+  },
+  {
+    "page": "editors/texture_node/types/textures/stucci.html",
+    "findings": "Stucci delegates to its built-in legacy counterpart. The figure shows Plastic and wall variants, noise hardness, basis, Size and Turbulence."
+  },
+  {
+    "page": "editors/texture_node/types/textures/voronoi.html",
+    "findings": "Voronoi delegates to its built-in legacy counterpart. The figure shows distance and color-mode options, four neighbor weights, intensity scale and Size."
+  },
+  {
+    "page": "editors/texture_node/types/textures/wood.html",
+    "findings": "Wood delegates to its built-in legacy counterpart. The figure shows Band Noise, sine/saw/triangle waveform, hardness, Size and Turbulence controls."
+  }
+]

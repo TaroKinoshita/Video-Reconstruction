@@ -1,0 +1,193 @@
+{
+  "version": "5.2.0 LTS",
+  "engine": "CYCLES",
+  "resolution": [
+    640,
+    480
+  ],
+  "reopened": true,
+  "probes": {
+    "equator_x": {
+      "vector": [
+        1,
+        0,
+        0
+      ],
+      "radius": 1.0,
+      "phi_deg": 0.0,
+      "theta_deg": 0.0,
+      "round_trip": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "error": 0.0
+    },
+    "equator_y": {
+      "vector": [
+        0,
+        1,
+        0
+      ],
+      "radius": 1.0,
+      "phi_deg": 90.00000250447816,
+      "theta_deg": 0.0,
+      "round_trip": [
+        -4.371138828673793e-08,
+        1.0,
+        0.0
+      ],
+      "error": 4.371138828673793e-08
+    },
+    "upper": {
+      "vector": [
+        1,
+        0,
+        1
+      ],
+      "radius": 1.4142135381698608,
+      "phi_deg": 0.0,
+      "theta_deg": 44.9999978371445,
+      "round_trip": [
+        1.0,
+        0.0,
+        0.9999999403953552
+      ],
+      "error": 5.960464477539063e-08
+    },
+    "lower": {
+      "vector": [
+        1,
+        0,
+        -1
+      ],
+      "radius": 1.4142135381698608,
+      "phi_deg": 0.0,
+      "theta_deg": -44.9999978371445,
+      "round_trip": [
+        1.0,
+        0.0,
+        -0.9999999403953552
+      ],
+      "error": 5.960464477539063e-08
+    },
+    "pole_top": {
+      "vector": [
+        0,
+        0,
+        1
+      ],
+      "radius": 1.0,
+      "phi_deg": 0.0,
+      "theta_deg": 90.00000250447816,
+      "round_trip": [
+        -4.371138828673793e-08,
+        0.0,
+        1.0
+      ],
+      "error": 4.371138828673793e-08
+    },
+    "pole_bottom": {
+      "vector": [
+        0,
+        0,
+        -1
+      ],
+      "radius": 1.0,
+      "phi_deg": 0.0,
+      "theta_deg": -90.00000250447816,
+      "round_trip": [
+        -4.371138828673793e-08,
+        0.0,
+        -1.0
+      ],
+      "error": 4.371138828673793e-08
+    },
+    "rear_quadrant": {
+      "vector": [
+        -2,
+        -3,
+        4
+      ],
+      "radius": 5.385164737701416,
+      "phi_deg": -123.69006767991696,
+      "theta_deg": 47.968886408957694,
+      "round_trip": [
+        -2.0,
+        -2.999999761581421,
+        3.999999761581421
+      ],
+      "error": 3.371747880871523e-07
+    }
+  },
+  "shader_target_deg": {
+    "colatitude_sent_as_elevation": 70,
+    "converted_to_elevation": 20
+  },
+  "band_half_width_deg": 3.5,
+  "records": [
+    {
+      "case": "colatitude_sent_as_elevation",
+      "image": "runs/knowledge_pilot/feedback_47/colatitude_sent_as_elevation.png",
+      "sha256": "34fb7f4ab0e53f98d273ea82bc769f995d37c9afa65b84dac31285e0a0d97a72",
+      "render_invocations": 1
+    },
+    {
+      "case": "converted_to_elevation",
+      "image": "runs/knowledge_pilot/feedback_47/converted_to_elevation.png",
+      "sha256": "a84d5bf8a74eb1f9e3ade30a75b9529b02a721847511359538f1c493467f15c6",
+      "render_invocations": 1
+    }
+  ],
+  "max_round_trip_error": 3.371747880871523e-07,
+  "blend_sha256": "079808e083a49dcff4b54f1cfa1831959b801fd3250c38fd3e833793701e6840",
+  "script_sha256": "b863af447b0e818e8fffafa52b19bfa84f1054c3a988adf55a5a561dbbf79d97",
+  "visual_reading": "The converted shader target places the stripe near the equator. The unconverted colatitude puts it near the top pole.",
+  "manual_figure_sha256": {
+    "node-types_GeometryNodeCurvesToGreasePencil.png": "b9e3054efddfad115f78df539018c940bb7882741e8149e3e413cfd4d1380e51",
+    "node-types_curves_to_grease_pencil_set_radius_example.jpeg": "ea43d8d7d77bb05348c6185f86de4963cf984dda3f8632167027de52f9e85a76",
+    "modeling_geometry-nodes_curve_curve-fill_example_0.png": "7739f3de6239fd6d1d65639426c7d48935bd557ab7fadbe7ec829eadd5e11f76",
+    "modeling_geometry-nodes_curve_curve-fill_example_1.png": "794f90feb0f9aeedce3de83ef4ea5ed6e78630aacc487b187a62b36127c466d2",
+    "modeling_geometry-nodes_curve_curve-fill_example_2.png": "976ba520c9a0b6cdfdd838bdc1492b5330dcdac3320ffebeeb0f13bc769804f7",
+    "modeling_geometry-nodes_curve_curve-fill_group-id_0.png": "9ce0048a09b66435f37a169f5d80baa0717def8f095267e437e3c726be4445b4",
+    "modeling_geometry-nodes_curve_curve-fill_group-id_1.png": "388e7bcec68397307c8aa0287db8036638c06213796c999c115238abfe4b5a81",
+    "modeling_geometry-nodes_curve_curve-fill_group-id_2.png": "6f4da409c74c88d57492b8fe97b46b24ac026baac512e5a59ea41aa022029bc6",
+    "node-types_GeometryNodeFillCurve.webp": "7efa25bba2bbd555e8c618ae13d91973b5cad78ffbfe02c8d14e1f1ed03943c9",
+    "node-types_GeometryNodeInterpolateCurves.webp": "05e31b1292eb230a9431fb9517a2203f48d0451255466966deb5171310ebe6b0",
+    "node-types_GeometryNodeClusterByConnected.webp": "8610be96b7e4fd7d50a4b68c68504d7f63a78a1b776c4ac7dfd4609d725d76a5",
+    "node-types_GeometryNodeInputMeshEdgeAngle.webp": "203c407490a8c75355c09940fe34b6c6bc1bea92b6c706fc617fa51303383988",
+    "node-types_GeometryNodeEdgeLength.webp": "ea85ffb03dd64a73c12b00eeb97db1dd16a8d441a8f94af0572c354b3f86aa43",
+    "modeling_geometry-nodes_input_edge-vertices_boundary.png": "34be36aacd113dcd0b410dd9354c01fcfe0b84d4449700ad92cae522dd597bb9",
+    "node-types_GeometryNodeInputMeshEdgeNeighbors.webp": "77de2822f90d4b4c6f06cfc4345a5dd782482185273598070abd76ee84ffe825",
+    "node-types_GeometryNodeInputMeshEdgeVertices.webp": "a2d58d380905a6658c88a8375756c09dd77132ecc3cc5068921b312ef945bd22",
+    "node-types_GeometryNodeEdgesToFaceGroups.webp": "41b9b4a674969a1216621a013c875c6a17b338d8a432a98ab1803d3c1360c413",
+    "modeling_geometry-nodes_input_face-area_surface-area.png": "b9f751119f99e88cab6f3f6e1d3f62cdf89830db6abbe2535574c9bf85b5d691",
+    "node-types_GeometryNodeInputMeshFaceArea.webp": "577fd463b0ce2438e9a455073b7aecd92a8f6fa5c5ba236fb334552b3127d88b",
+    "node-types_GeometryNodeFaceCornerAngle.webp": "ad3531eadfd9744b47dbd19fbf79c7d0e02180d735c3369879602e4939f87556",
+    "modeling_geometry-nodes_face-set-boundaries_voronoi-seams.png": "ebf228248181902cf4fdeec0c392f728cbe02fb06159fd6fbe051a6ce5bdf841",
+    "node-types_GeometryNodeMeshFaceSetBoundaries.webp": "e660bf2c64517260e60ed4ae8a0418fc9d395470cf9f1b3ccd433193c54c285e",
+    "modeling_geometry-nodes_input_face-is-planar_simple.png": "e0d55d2236e30f6b71c46fc839b733a2f98a8ae3a98d8b79765643abb20db0e0",
+    "node-types_GeometryNodeInputMeshFaceIsPlanar.webp": "692b51876bb06001ef9aadcea87345298f0f0c7b074596aef4688957eb60b3a6",
+    "node-types_GeometryNodeInputMeshFaceNeighbors.webp": "b4aac4f391b483833eac916094337e02635dbd71fb358fa7aa0d8c59ee269d82",
+    "node-types_GeometryNodeToolFaceSet.webp": "bbd44b8d415e0bb3bd4cae8dd1464d719e73ae3a1b786d0e12975aa1d08a0e6c",
+    "node-types_GeometryNodeIsEdgeBoundary.webp": "84b95464c1ae8ec661c8020a3f9c131e230cc68ff5725fc75c23033d00944ed6",
+    "node-types_GeometryNodeIsEdgeLoose.webp": "03734bf65002e785c3a47990838fda3a20aa0b7718f9a4f152b7ccc71030656a",
+    "node-types_GeometryNodeIsEdgeManifold.webp": "202fd2c1e053d1d544d852b3901e536048d6a998833fa1815957abed50ece179",
+    "node-types_GeometryNodeInputEdgeSmooth.webp": "1c7758b8471ebb60cd0d4ae4ab99ec2b0fac71db87512d851a5d804ed1f54022",
+    "node-types_GeometryNodeInputShadeSmooth.webp": "706f685f116ed4c473528b6b0edc4dc1ccb4300d7e768e3be5a4b3dd6d5b8593",
+    "node-types_GeometryNodeIsUVSplit.webp": "764a734f53c568b1f6eece571651b21260d699c9f6f13d5bb3060fd67621d60f",
+    "node-types_GeometryNodeInputMeshIsland.webp": "4b71cb4fcc8f1aae5a3ccf72b428cc4720fe40333ab90579f851d4a290ace575",
+    "modeling_geometry-nodes_mesh_shortest-edge-paths_distance.png": "98abbc934e3af9b87930e7f744cf54aec0b87f9552f612b8e82799106ddfe109",
+    "modeling_geometry-nodes_shortest_edge_paths_example-1.jpg": "b2986052fd122327ad47aea17774187dc88af20bf3665c56a5294ecabe0486c2",
+    "modeling_geometry-nodes_shortest_edge_paths_example-2.jpg": "cb73699ffeee703dbd37e8ee237d7a98071ca17f1dcd9df7b393669298275fa4",
+    "modeling_geometry-nodes_shortest_edge_paths_example-3.png": "b6bc8227c1ab0c964f7aee502fbb11eb8f43f390ca657ae4f0b89e7d2e600b5a",
+    "node-types_GeometryNodeInputShortestEdgePaths.webp": "8846ea491b4d841d327d84c06f12fc5c707ddc913a928e96ec415673dc5bb272",
+    "node-types_GeometryNodeInputMeshVertexNeighbors.webp": "ff3f35b91d2c128c1dbaed04be43cdd2bfc6b9ff9de77cb07d3ee522f67f4928"
+  },
+  "manual_contact_sheets": {
+    "manual_sheet_01.png": "44847b5acdbdf3734430d27b19548f560016cc199490ef1af22d9027ecb3343b",
+    "manual_sheet_02.png": "9dfa1ada8163e146358ae6ac4e481d94223930c1f718a6ae9278f09b6918a8ec",
+    "manual_sheet_03.png": "1bcb3b270dbb1bd187e38a5001e19f94fb5c078acaaf8181bac3284ef83d9990",
+    "manual_sheet_04.png": "e6f7b368cc7016d4fca9539f027161af15735797d1b954898f8e4878d986e5f3"
+  }
+}

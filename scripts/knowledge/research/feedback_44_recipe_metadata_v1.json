@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F44",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Twelve scene layout and geometry entries, seven figures and one supported shelf placement technique.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "book_stack_supported_clearance",
+      "card": "cards/book_stack_supported_clearance.md",
+      "card_sha256": "eaf314767f6a64ad37e1a1ea9b78a49b270a923101694d3f75ae75c20787876f",
+      "tags": [
+        "book stack",
+        "upright books",
+        "shelf placement",
+        "oriented bounds",
+        "support clearance"
+      ],
+      "search_phrases": [
+        "stacked books intersect the upright row",
+        "horizontal stack intersects upright books",
+        "books float above the shelf"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Stacked books intersect the upright row",
+        "Stack floats above the shelf"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Fixed Cycles CPU renders of a shelf with rotated rectangular volumes at 640 by 480.",
+      "mandatory_conditions": [
+        "Use the actual transformed rectangular bounds in a common frame and preserve independent editable objects.",
+        "Keep the stack at its support height and translate laterally with a verified clearance between upright and stacked boxes.",
+        "Check the base footprint, contact heights and upper center projection. Inspect the shot for visually floating books."
+      ],
+      "application_checks": [
+        "Use the actual transformed rectangular bounds in a common frame and preserve independent editable objects.",
+        "Keep the stack at its support height and translate laterally with a verified clearance between upright and stacked boxes.",
+        "Check the base footprint, contact heights and upper center projection. Inspect the shot for visually floating books."
+      ],
+      "detail_notes": "FEEDBACK_44_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_44_READING.md",
+      "source_sha256": {
+        "scene_layout/object/introduction.html": "a0c297bbd485efa1c477e25c929489cd1001ad2fccf4e5cec976a808f518f002",
+        "scene_layout/object/tools/tool_settings.html": "1565b96259d02da1b9ac4d4c10551bb61cbe8a321cf65777ced70cade41c5acb",
+        "modeling/geometry_nodes/geometry/operations/bounding_box.html": "f263f4fa388dd20d508bd6e8c645dec34f569ef6d9ae146c7117c5027ab12bd4",
+        "modeling/geometry_nodes/geometry/read/position.html": "b64bbdbd19cf96ccbe6bf3a928f5fb1c3fe90559e14dfd0a764e4186684bc1b7"
+      },
+      "claims": [
+        {
+          "id": "support-and-separation",
+          "statement": "Lateral translation removed four overlapping bound pairs and kept all three intended support heights. The lifted control cleared the books but lost shelf support.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_44_renders_5_2_0.json#/cases",
+          "supporting_evidence_refs": [
+            "evidence/feedback_44_renders_5_2_0.json#/records",
+            "evidence/feedback_44_renders_5_2_0.json#/visual_reading"
+          ]
+        }
+      ]
+    }
+  ]
+}

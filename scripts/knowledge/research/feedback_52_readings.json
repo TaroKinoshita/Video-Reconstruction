@@ -1,0 +1,154 @@
+[
+  {
+    "page": "modeling/geometry_nodes/input/constant/boolean.html",
+    "findings": "A reusable true or false literal with no incoming field."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/constant/collection.html",
+    "findings": "One collection datablock reference can feed several dependent nodes."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/constant/color.html",
+    "findings": "A color-picker literal can be created by dragging a swatch. Alpha is preserved or defaults to 1. The example interprets RGB as XYZ."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/constant/font.html",
+    "findings": "Select a shared font datablock for String to Curves or compositor text. Built-in font is the initial value."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/constant/image.html",
+    "findings": "Select or open one image datablock and reuse it across the graph. Use Image Info to inspect dimensions or frame data."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/constant/index.html",
+    "findings": "Indexes literal inputs, including datablock selectors, rotation, strings and numeric values."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/constant/integer.html",
+    "findings": "Supplies a single integer constant for exact counts, indices or switch inputs."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/constant/menu.html",
+    "findings": "The receiving socket defines valid choices. An unconnected Menu display can be undefined; a Menu Switch can provide custom choices."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/constant/object.html",
+    "findings": "Shares an object datablock reference rather than reading that object's geometry by itself."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/constant/rotation.html",
+    "findings": "The three Euler components create a rotation-type value. Distinguish the editable Euler representation from the typed output."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/constant/string.html",
+    "findings": "Centralizes repeated text or attribute names in one constant."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/constant/value.html",
+    "findings": "Outputs one floating-point literal. The example distributes a common value to several linked operations, with Math for proportional variants."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/constant/vector.html",
+    "findings": "The sidebar selects two, three or four components. Additional dimensions expose Z and W as needed."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/gizmo/dial_gizmo.html",
+    "findings": "Angle control has local Position and Up direction. Screen Space keeps the dial size fixed on-screen; otherwise Radius is in Blender units. Join its Transform into the controlled geometry."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/gizmo/index.html",
+    "findings": "Routes angular, linear and combined transformation gizmos and references the wiring guide."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/gizmo/linear_gizmo.html",
+    "findings": "Moves linked values along a specified local direction. Position and draw style control presentation, and its Transform joins the controlled result."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/gizmo/transform_gizmo.html",
+    "findings": "Exposes move, rotation and scale together. Parts can be disabled. Viewport Global orientation overrides the local Rotation input."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/import/csv.html",
+    "findings": "Unique headers become attribute names, first-row values infer Integer or Float, and each data row creates a point. Unsupported text columns are ignored. Delimiter may also be a tab."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/import/index.html",
+    "findings": "Lists supported external import nodes and documents drag-and-drop creating the corresponding path node."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/import/obj.html",
+    "findings": "Returns an instance per OBJ object and only imports mesh geometry. Keep material and texture binding separate."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/import/ply.html",
+    "findings": "Returns one mesh from a PLY sometimes carrying point colors or normals. Confirm which attributes arrived before using them."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/import/stl.html",
+    "findings": "Returns mesh geometry from typically triangular STL data. The format does not supply the material textures needed for reconstruction."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/import/txt.html",
+    "findings": "Loads the entire supported .txt file into one String output."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/import/vdb.html",
+    "findings": "Returns Volume geometry carrying every grid from the external VDB file. Extract an intended field by name."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/index.html",
+    "findings": "Organizes inputs into constants, gizmos, external imports and scene-dependent data."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/scene/3d_cursor.html",
+    "findings": "Tool-only query returns the scene cursor location and typed rotation."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/scene/active_camera.html",
+    "findings": "Reads the current scene camera datablock via an object output. Use Camera Info for lens and projection properties."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/scene/bone_info.html",
+    "findings": "Distinguishes rest, evaluated pose and property transforms. Original and Relative change pose coordinate spaces. Check Exists and avoid whole-armature dependency cycles."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/scene/camera_info.html",
+    "findings": "Returns projection including lens, shift, clipping and sensor effects. Also exposes focus, orthographic state and scale. Read Active Camera explicitly when following the current scene camera."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/scene/collection_children.html",
+    "findings": "Outputs separate collection and object lists. Recursive includes descendants; disabling confines lookup to direct children."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/scene/collection_info.html",
+    "findings": "Separate Children sorts objects and child collections together by name. Renaming requires reevaluation, and Reset Children removes instance child transforms. Original and Relative control space."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/scene/image_info.html",
+    "findings": "Dimensions and effective alpha are frame-specific. Static images report one frame and zero FPS."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/scene/index.html",
+    "findings": "Indexes scene metadata, operators' viewport inputs, rig data and collection information."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/scene/is_viewport.html",
+    "findings": "True in preview and false for the final render. The example changes subdivision via a Boolean switch."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/scene/mouse_position.html",
+    "findings": "Tool-only region pixels count from left and bottom. Region dimensions support normalization and Wait for Click can capture a deliberate position."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/scene/scene_time.html",
+    "findings": "Provides seconds and scene frame. Geometry Nodes evaluations can supply fractional frames for motion blur."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/scene/self_object.html",
+    "findings": "Returns the modifier's object, or the active object in Tool context. Reading its geometry through Object Info would depend on its own unfinished evaluation."
+  },
+  {
+    "page": "modeling/geometry_nodes/input/scene/viewport_transform.html",
+    "findings": "Tool-only projection and view matrices return the viewport camera context, plus an orthographic flag."
+  }
+]

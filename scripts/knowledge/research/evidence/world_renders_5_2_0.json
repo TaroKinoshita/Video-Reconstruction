@@ -1,0 +1,1849 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-06",
+  "runtime": "Blender 5.2.0 LTS",
+  "status": "rendered_and_visually_reviewed",
+  "records": [
+    {
+      "case": "env_base",
+      "image": "runs/manual_5_2/experiments/world_05/env_base_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "fixture": "runs/manual_5_2/experiments/world_05/synthetic_environment.exr",
+        "projection": "EQUIRECTANGULAR",
+        "image_space": "Linear Rec.709",
+        "rotation_z": 0,
+        "coordinate_graph": "World Generated → Vector Mapping → Environment",
+        "background_strength": 1,
+        "sampling_method": "MANUAL",
+        "sample_map_resolution": 256,
+        "use_shadows": true,
+        "camera_only_background": false,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Background",
+              "type": "ShaderNodeBackground"
+            },
+            {
+              "name": "World Output",
+              "type": "ShaderNodeOutputWorld"
+            },
+            {
+              "name": "Environment Texture",
+              "type": "ShaderNodeTexEnvironment"
+            },
+            {
+              "name": "Texture Coordinate",
+              "type": "ShaderNodeTexCoord"
+            },
+            {
+              "name": "Mapping",
+              "type": "ShaderNodeMapping"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Background",
+              "from_socket": "Background",
+              "from_index": 0,
+              "to_node": "World Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            },
+            {
+              "from_node": "Texture Coordinate",
+              "from_socket": "Generated",
+              "from_index": 0,
+              "to_node": "Mapping",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Mapping",
+              "from_socket": "Vector",
+              "from_index": 0,
+              "to_node": "Environment Texture",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Environment Texture",
+              "from_socket": "Color",
+              "from_index": 0,
+              "to_node": "Background",
+              "to_socket": "Color",
+              "to_index": 0
+            }
+          ]
+        },
+        "subjects": [
+          {
+            "vertices": 1986,
+            "faces": 2048,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 1.145733478504142,
+            "bounds": [
+              [
+                -1.45,
+                -0.65,
+                0
+              ],
+              [
+                -0.15,
+                0.65,
+                1.3
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Diffuse"
+            ],
+            "material_face_counts": {
+              "0": 2048
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 1986,
+            "faces": 2048,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 1.14573347693467,
+            "bounds": [
+              [
+                0.150001,
+                -0.65,
+                0
+              ],
+              [
+                1.45,
+                0.65,
+                1.3
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Metal"
+            ],
+            "material_face_counts": {
+              "0": 2048
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.27337502655386886,
+            "bounds": [
+              [
+                -0.225,
+                0.975,
+                0
+              ],
+              [
+                0.225,
+                1.425,
+                1.35
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Diffuse"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          }
+        ],
+        "sampling": {
+          "samples": 64,
+          "use_adaptive_sampling": false,
+          "use_denoising": true,
+          "denoising_use_gpu": false,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+          "denoising_prefilter": "ACCURATE",
+          "use_light_tree": true,
+          "seed": 0
+        },
+        "light_objects": 0,
+        "view": {
+          "view": "AgX",
+          "exposure": 0,
+          "gamma": 1,
+          "look": "None",
+          "display": "sRGB"
+        },
+        "fixture_sha256": "cafa531795cb52b4591f51c3f774da55c2fbe42e90bc37ef2217ecc8c93ee531"
+      },
+      "render_invocations": 1,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 64,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "d4e8e2dcf95b492b6ab2fa365e3d9fe940bc77ae4e289067a31db15cc3e80c57"
+    },
+    {
+      "case": "env_rotated",
+      "image": "runs/manual_5_2/experiments/world_05/env_rotated_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "fixture": "runs/manual_5_2/experiments/world_05/synthetic_environment.exr",
+        "projection": "EQUIRECTANGULAR",
+        "image_space": "Linear Rec.709",
+        "rotation_z": 1.5707963705062866,
+        "coordinate_graph": "World Generated → Vector Mapping → Environment",
+        "background_strength": 1,
+        "sampling_method": "MANUAL",
+        "sample_map_resolution": 256,
+        "use_shadows": true,
+        "camera_only_background": false,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Background",
+              "type": "ShaderNodeBackground"
+            },
+            {
+              "name": "World Output",
+              "type": "ShaderNodeOutputWorld"
+            },
+            {
+              "name": "Environment Texture",
+              "type": "ShaderNodeTexEnvironment"
+            },
+            {
+              "name": "Texture Coordinate",
+              "type": "ShaderNodeTexCoord"
+            },
+            {
+              "name": "Mapping",
+              "type": "ShaderNodeMapping"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Background",
+              "from_socket": "Background",
+              "from_index": 0,
+              "to_node": "World Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            },
+            {
+              "from_node": "Texture Coordinate",
+              "from_socket": "Generated",
+              "from_index": 0,
+              "to_node": "Mapping",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Mapping",
+              "from_socket": "Vector",
+              "from_index": 0,
+              "to_node": "Environment Texture",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Environment Texture",
+              "from_socket": "Color",
+              "from_index": 0,
+              "to_node": "Background",
+              "to_socket": "Color",
+              "to_index": 0
+            }
+          ]
+        },
+        "subjects": [
+          {
+            "vertices": 1986,
+            "faces": 2048,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 1.145733478504142,
+            "bounds": [
+              [
+                -1.45,
+                -0.65,
+                0
+              ],
+              [
+                -0.15,
+                0.65,
+                1.3
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Diffuse"
+            ],
+            "material_face_counts": {
+              "0": 2048
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 1986,
+            "faces": 2048,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 1.1457334769346708,
+            "bounds": [
+              [
+                0.150001,
+                -0.65,
+                0
+              ],
+              [
+                1.45,
+                0.65,
+                1.3
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Metal"
+            ],
+            "material_face_counts": {
+              "0": 2048
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.27337502655386886,
+            "bounds": [
+              [
+                -0.225,
+                0.975,
+                0
+              ],
+              [
+                0.225,
+                1.425,
+                1.35
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Diffuse"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          }
+        ],
+        "sampling": {
+          "samples": 64,
+          "use_adaptive_sampling": false,
+          "use_denoising": true,
+          "denoising_use_gpu": false,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+          "denoising_prefilter": "ACCURATE",
+          "use_light_tree": true,
+          "seed": 0
+        },
+        "light_objects": 0,
+        "view": {
+          "view": "AgX",
+          "exposure": 0,
+          "gamma": 1,
+          "look": "None",
+          "display": "sRGB"
+        },
+        "fixture_sha256": "cafa531795cb52b4591f51c3f774da55c2fbe42e90bc37ef2217ecc8c93ee531"
+      },
+      "render_invocations": 1,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 64,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "7c9453c6cba56c0c918fe6946d15128a36eec2b6d479088872b934697af153c0"
+    },
+    {
+      "case": "camera_background",
+      "image": "runs/manual_5_2/experiments/world_05/camera_background_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "fixture": "runs/manual_5_2/experiments/world_05/synthetic_environment.exr",
+        "projection": "EQUIRECTANGULAR",
+        "image_space": "Linear Rec.709",
+        "rotation_z": 0,
+        "coordinate_graph": "World Generated → Vector Mapping → Environment",
+        "background_strength": 1,
+        "sampling_method": "MANUAL",
+        "sample_map_resolution": 256,
+        "use_shadows": true,
+        "camera_only_background": true,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Background",
+              "type": "ShaderNodeBackground"
+            },
+            {
+              "name": "World Output",
+              "type": "ShaderNodeOutputWorld"
+            },
+            {
+              "name": "Environment Texture",
+              "type": "ShaderNodeTexEnvironment"
+            },
+            {
+              "name": "Texture Coordinate",
+              "type": "ShaderNodeTexCoord"
+            },
+            {
+              "name": "Mapping",
+              "type": "ShaderNodeMapping"
+            },
+            {
+              "name": "Background.001",
+              "type": "ShaderNodeBackground"
+            },
+            {
+              "name": "Light Path",
+              "type": "ShaderNodeLightPath"
+            },
+            {
+              "name": "Mix Shader",
+              "type": "ShaderNodeMixShader"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Texture Coordinate",
+              "from_socket": "Generated",
+              "from_index": 0,
+              "to_node": "Mapping",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Mapping",
+              "from_socket": "Vector",
+              "from_index": 0,
+              "to_node": "Environment Texture",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Environment Texture",
+              "from_socket": "Color",
+              "from_index": 0,
+              "to_node": "Background",
+              "to_socket": "Color",
+              "to_index": 0
+            },
+            {
+              "from_node": "Light Path",
+              "from_socket": "Is Camera Ray",
+              "from_index": 0,
+              "to_node": "Mix Shader",
+              "to_socket": "Fac",
+              "to_index": 0
+            },
+            {
+              "from_node": "Background",
+              "from_socket": "Background",
+              "from_index": 0,
+              "to_node": "Mix Shader",
+              "to_socket": "Shader",
+              "to_index": 1
+            },
+            {
+              "from_node": "Background.001",
+              "from_socket": "Background",
+              "from_index": 0,
+              "to_node": "Mix Shader",
+              "to_socket": "Shader_001",
+              "to_index": 2
+            },
+            {
+              "from_node": "Mix Shader",
+              "from_socket": "Shader",
+              "from_index": 0,
+              "to_node": "World Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            }
+          ]
+        },
+        "subjects": [
+          {
+            "vertices": 1986,
+            "faces": 2048,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 1.1457334785041418,
+            "bounds": [
+              [
+                -1.45,
+                -0.65,
+                0
+              ],
+              [
+                -0.15,
+                0.65,
+                1.3
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Diffuse"
+            ],
+            "material_face_counts": {
+              "0": 2048
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 1986,
+            "faces": 2048,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 1.145733476934671,
+            "bounds": [
+              [
+                0.150001,
+                -0.65,
+                0
+              ],
+              [
+                1.45,
+                0.65,
+                1.3
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Metal"
+            ],
+            "material_face_counts": {
+              "0": 2048
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.27337502655386886,
+            "bounds": [
+              [
+                -0.225,
+                0.975,
+                0
+              ],
+              [
+                0.225,
+                1.425,
+                1.35
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Diffuse"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          }
+        ],
+        "sampling": {
+          "samples": 64,
+          "use_adaptive_sampling": false,
+          "use_denoising": true,
+          "denoising_use_gpu": false,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+          "denoising_prefilter": "ACCURATE",
+          "use_light_tree": true,
+          "seed": 0
+        },
+        "light_objects": 0,
+        "view": {
+          "view": "AgX",
+          "exposure": 0,
+          "gamma": 1,
+          "look": "None",
+          "display": "sRGB"
+        },
+        "fixture_sha256": "cafa531795cb52b4591f51c3f774da55c2fbe42e90bc37ef2217ecc8c93ee531"
+      },
+      "render_invocations": 1,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 64,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "eb54e8bebc68064be4c6692e2ae089aceeb58a5a550e9a2114d121a7d3712a18"
+    },
+    {
+      "case": "env_strength2",
+      "image": "runs/manual_5_2/experiments/world_05/env_strength2_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "fixture": "runs/manual_5_2/experiments/world_05/synthetic_environment.exr",
+        "projection": "EQUIRECTANGULAR",
+        "image_space": "Linear Rec.709",
+        "rotation_z": 0,
+        "coordinate_graph": "World Generated → Vector Mapping → Environment",
+        "background_strength": 2,
+        "sampling_method": "MANUAL",
+        "sample_map_resolution": 256,
+        "use_shadows": true,
+        "camera_only_background": false,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Background",
+              "type": "ShaderNodeBackground"
+            },
+            {
+              "name": "World Output",
+              "type": "ShaderNodeOutputWorld"
+            },
+            {
+              "name": "Environment Texture",
+              "type": "ShaderNodeTexEnvironment"
+            },
+            {
+              "name": "Texture Coordinate",
+              "type": "ShaderNodeTexCoord"
+            },
+            {
+              "name": "Mapping",
+              "type": "ShaderNodeMapping"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Background",
+              "from_socket": "Background",
+              "from_index": 0,
+              "to_node": "World Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            },
+            {
+              "from_node": "Texture Coordinate",
+              "from_socket": "Generated",
+              "from_index": 0,
+              "to_node": "Mapping",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Mapping",
+              "from_socket": "Vector",
+              "from_index": 0,
+              "to_node": "Environment Texture",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Environment Texture",
+              "from_socket": "Color",
+              "from_index": 0,
+              "to_node": "Background",
+              "to_socket": "Color",
+              "to_index": 0
+            }
+          ]
+        },
+        "subjects": [
+          {
+            "vertices": 1986,
+            "faces": 2048,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 1.1457334785041415,
+            "bounds": [
+              [
+                -1.45,
+                -0.65,
+                0
+              ],
+              [
+                -0.15,
+                0.65,
+                1.3
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Diffuse"
+            ],
+            "material_face_counts": {
+              "0": 2048
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 1986,
+            "faces": 2048,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 1.1457334769346708,
+            "bounds": [
+              [
+                0.150001,
+                -0.65,
+                0
+              ],
+              [
+                1.45,
+                0.65,
+                1.3
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Metal"
+            ],
+            "material_face_counts": {
+              "0": 2048
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.27337502655386886,
+            "bounds": [
+              [
+                -0.225,
+                0.975,
+                0
+              ],
+              [
+                0.225,
+                1.425,
+                1.35
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Diffuse"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          }
+        ],
+        "sampling": {
+          "samples": 64,
+          "use_adaptive_sampling": false,
+          "use_denoising": true,
+          "denoising_use_gpu": false,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+          "denoising_prefilter": "ACCURATE",
+          "use_light_tree": true,
+          "seed": 0
+        },
+        "light_objects": 0,
+        "view": {
+          "view": "AgX",
+          "exposure": 0,
+          "gamma": 1,
+          "look": "None",
+          "display": "sRGB"
+        },
+        "fixture_sha256": "cafa531795cb52b4591f51c3f774da55c2fbe42e90bc37ef2217ecc8c93ee531"
+      },
+      "render_invocations": 1,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 64,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "97c2df13939e38d9c02a6952c76ff6c1bc1c20c1239fce78cd473fb51ef87232"
+    },
+    {
+      "case": "world_no_shadow",
+      "image": "runs/manual_5_2/experiments/world_05/world_no_shadow_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "fixture": "runs/manual_5_2/experiments/world_05/synthetic_environment.exr",
+        "projection": "EQUIRECTANGULAR",
+        "image_space": "Linear Rec.709",
+        "rotation_z": 0,
+        "coordinate_graph": "World Generated → Vector Mapping → Environment",
+        "background_strength": 1,
+        "sampling_method": "MANUAL",
+        "sample_map_resolution": 256,
+        "use_shadows": false,
+        "camera_only_background": false,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Background",
+              "type": "ShaderNodeBackground"
+            },
+            {
+              "name": "World Output",
+              "type": "ShaderNodeOutputWorld"
+            },
+            {
+              "name": "Environment Texture",
+              "type": "ShaderNodeTexEnvironment"
+            },
+            {
+              "name": "Texture Coordinate",
+              "type": "ShaderNodeTexCoord"
+            },
+            {
+              "name": "Mapping",
+              "type": "ShaderNodeMapping"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Background",
+              "from_socket": "Background",
+              "from_index": 0,
+              "to_node": "World Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            },
+            {
+              "from_node": "Texture Coordinate",
+              "from_socket": "Generated",
+              "from_index": 0,
+              "to_node": "Mapping",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Mapping",
+              "from_socket": "Vector",
+              "from_index": 0,
+              "to_node": "Environment Texture",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Environment Texture",
+              "from_socket": "Color",
+              "from_index": 0,
+              "to_node": "Background",
+              "to_socket": "Color",
+              "to_index": 0
+            }
+          ]
+        },
+        "subjects": [
+          {
+            "vertices": 1986,
+            "faces": 2048,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 1.1457334785041418,
+            "bounds": [
+              [
+                -1.45,
+                -0.65,
+                0
+              ],
+              [
+                -0.15,
+                0.65,
+                1.3
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Diffuse"
+            ],
+            "material_face_counts": {
+              "0": 2048
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 1986,
+            "faces": 2048,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 1.1457334769346705,
+            "bounds": [
+              [
+                0.150001,
+                -0.65,
+                0
+              ],
+              [
+                1.45,
+                0.65,
+                1.3
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Metal"
+            ],
+            "material_face_counts": {
+              "0": 2048
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.27337502655386886,
+            "bounds": [
+              [
+                -0.225,
+                0.975,
+                0
+              ],
+              [
+                0.225,
+                1.425,
+                1.35
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Diffuse"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          }
+        ],
+        "sampling": {
+          "samples": 64,
+          "use_adaptive_sampling": false,
+          "use_denoising": true,
+          "denoising_use_gpu": false,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+          "denoising_prefilter": "ACCURATE",
+          "use_light_tree": true,
+          "seed": 0
+        },
+        "light_objects": 0,
+        "view": {
+          "view": "AgX",
+          "exposure": 0,
+          "gamma": 1,
+          "look": "None",
+          "display": "sRGB"
+        },
+        "fixture_sha256": "cafa531795cb52b4591f51c3f774da55c2fbe42e90bc37ef2217ecc8c93ee531"
+      },
+      "render_invocations": 1,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 64,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "8fc4432b0ae165c0ddbffb2b99b98e95e696adb377659c8857403595c3c1e1d1"
+    },
+    {
+      "case": "sky_low",
+      "image": "runs/manual_5_2/experiments/world_05/sky_low_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "sky_type": "MULTIPLE_SCATTERING",
+        "sun_elevation": 0.2617993950843811,
+        "sun_rotation": 0,
+        "sun_disc": true,
+        "sun_size": 0.009512044489383698,
+        "altitude": 100,
+        "air": 1,
+        "aerosols": 1,
+        "ozone": 1,
+        "ground_albedo": 0.30000001192092896,
+        "background_strength": 1,
+        "sampling_method": "MANUAL",
+        "sample_map_resolution": 256,
+        "use_shadows": true,
+        "camera_only_background": false,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Background",
+              "type": "ShaderNodeBackground"
+            },
+            {
+              "name": "World Output",
+              "type": "ShaderNodeOutputWorld"
+            },
+            {
+              "name": "Sky Texture",
+              "type": "ShaderNodeTexSky"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Background",
+              "from_socket": "Background",
+              "from_index": 0,
+              "to_node": "World Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            },
+            {
+              "from_node": "Sky Texture",
+              "from_socket": "Color",
+              "from_index": 0,
+              "to_node": "Background",
+              "to_socket": "Color",
+              "to_index": 0
+            }
+          ]
+        },
+        "subjects": [
+          {
+            "vertices": 1986,
+            "faces": 2048,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 1.145733478504142,
+            "bounds": [
+              [
+                -1.45,
+                -0.65,
+                0
+              ],
+              [
+                -0.15,
+                0.65,
+                1.3
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Diffuse"
+            ],
+            "material_face_counts": {
+              "0": 2048
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 1986,
+            "faces": 2048,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 1.1457334769346703,
+            "bounds": [
+              [
+                0.150001,
+                -0.65,
+                0
+              ],
+              [
+                1.45,
+                0.65,
+                1.3
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Metal"
+            ],
+            "material_face_counts": {
+              "0": 2048
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.27337502655386886,
+            "bounds": [
+              [
+                -0.225,
+                0.975,
+                0
+              ],
+              [
+                0.225,
+                1.425,
+                1.35
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Diffuse"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          }
+        ],
+        "sampling": {
+          "samples": 64,
+          "use_adaptive_sampling": false,
+          "use_denoising": true,
+          "denoising_use_gpu": false,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+          "denoising_prefilter": "ACCURATE",
+          "use_light_tree": true,
+          "seed": 0
+        },
+        "light_objects": 0,
+        "view": {
+          "view": "AgX",
+          "exposure": -6,
+          "gamma": 1,
+          "look": "None",
+          "display": "sRGB"
+        }
+      },
+      "render_invocations": 1,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 64,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "83beebcb8cf7e052fe2c43ba9f0e03dc34b8d06a34046a8bef8135dee8ed9f8a"
+    },
+    {
+      "case": "sky_high",
+      "image": "runs/manual_5_2/experiments/world_05/sky_high_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "sky_type": "MULTIPLE_SCATTERING",
+        "sun_elevation": 1.0471975803375244,
+        "sun_rotation": 0,
+        "sun_disc": true,
+        "sun_size": 0.009512044489383698,
+        "altitude": 100,
+        "air": 1,
+        "aerosols": 1,
+        "ozone": 1,
+        "ground_albedo": 0.30000001192092896,
+        "background_strength": 1,
+        "sampling_method": "MANUAL",
+        "sample_map_resolution": 256,
+        "use_shadows": true,
+        "camera_only_background": false,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Background",
+              "type": "ShaderNodeBackground"
+            },
+            {
+              "name": "World Output",
+              "type": "ShaderNodeOutputWorld"
+            },
+            {
+              "name": "Sky Texture",
+              "type": "ShaderNodeTexSky"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Background",
+              "from_socket": "Background",
+              "from_index": 0,
+              "to_node": "World Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            },
+            {
+              "from_node": "Sky Texture",
+              "from_socket": "Color",
+              "from_index": 0,
+              "to_node": "Background",
+              "to_socket": "Color",
+              "to_index": 0
+            }
+          ]
+        },
+        "subjects": [
+          {
+            "vertices": 1986,
+            "faces": 2048,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 1.145733478504142,
+            "bounds": [
+              [
+                -1.45,
+                -0.65,
+                0
+              ],
+              [
+                -0.15,
+                0.65,
+                1.3
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Diffuse"
+            ],
+            "material_face_counts": {
+              "0": 2048
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 1986,
+            "faces": 2048,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 1.1457334769346708,
+            "bounds": [
+              [
+                0.150001,
+                -0.65,
+                0
+              ],
+              [
+                1.45,
+                0.65,
+                1.3
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Metal"
+            ],
+            "material_face_counts": {
+              "0": 2048
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.27337502655386886,
+            "bounds": [
+              [
+                -0.225,
+                0.975,
+                0
+              ],
+              [
+                0.225,
+                1.425,
+                1.35
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Diffuse"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          }
+        ],
+        "sampling": {
+          "samples": 64,
+          "use_adaptive_sampling": false,
+          "use_denoising": true,
+          "denoising_use_gpu": false,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+          "denoising_prefilter": "ACCURATE",
+          "use_light_tree": true,
+          "seed": 0
+        },
+        "light_objects": 0,
+        "view": {
+          "view": "AgX",
+          "exposure": -6,
+          "gamma": 1,
+          "look": "None",
+          "display": "sRGB"
+        }
+      },
+      "render_invocations": 1,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 64,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "23bce6ca0b387575f6f6a5c3ca64c581a30b194d6f662c1152880ce00f78d5f8"
+    },
+    {
+      "case": "sampling_none",
+      "image": "runs/manual_5_2/experiments/world_05/sampling_none_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "fixture": "runs/manual_5_2/experiments/world_05/synthetic_environment.exr",
+        "projection": "EQUIRECTANGULAR",
+        "image_space": "Linear Rec.709",
+        "rotation_z": 0,
+        "coordinate_graph": "World Generated → Vector Mapping → Environment",
+        "background_strength": 1,
+        "sampling_method": "NONE",
+        "sample_map_resolution": 256,
+        "use_shadows": true,
+        "camera_only_background": false,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Background",
+              "type": "ShaderNodeBackground"
+            },
+            {
+              "name": "World Output",
+              "type": "ShaderNodeOutputWorld"
+            },
+            {
+              "name": "Environment Texture",
+              "type": "ShaderNodeTexEnvironment"
+            },
+            {
+              "name": "Texture Coordinate",
+              "type": "ShaderNodeTexCoord"
+            },
+            {
+              "name": "Mapping",
+              "type": "ShaderNodeMapping"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Background",
+              "from_socket": "Background",
+              "from_index": 0,
+              "to_node": "World Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            },
+            {
+              "from_node": "Texture Coordinate",
+              "from_socket": "Generated",
+              "from_index": 0,
+              "to_node": "Mapping",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Mapping",
+              "from_socket": "Vector",
+              "from_index": 0,
+              "to_node": "Environment Texture",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Environment Texture",
+              "from_socket": "Color",
+              "from_index": 0,
+              "to_node": "Background",
+              "to_socket": "Color",
+              "to_index": 0
+            }
+          ]
+        },
+        "subjects": [
+          {
+            "vertices": 1986,
+            "faces": 2048,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 1.1457334785041418,
+            "bounds": [
+              [
+                -1.45,
+                -0.65,
+                0
+              ],
+              [
+                -0.15,
+                0.65,
+                1.3
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Diffuse"
+            ],
+            "material_face_counts": {
+              "0": 2048
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 1986,
+            "faces": 2048,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 1.1457334769346708,
+            "bounds": [
+              [
+                0.150001,
+                -0.65,
+                0
+              ],
+              [
+                1.45,
+                0.65,
+                1.3
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Metal"
+            ],
+            "material_face_counts": {
+              "0": 2048
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.27337502655386886,
+            "bounds": [
+              [
+                -0.225,
+                0.975,
+                0
+              ],
+              [
+                0.225,
+                1.425,
+                1.35
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Diffuse"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          }
+        ],
+        "sampling": {
+          "samples": 16,
+          "use_adaptive_sampling": false,
+          "use_denoising": false,
+          "denoising_use_gpu": false,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+          "denoising_prefilter": "ACCURATE",
+          "use_light_tree": true,
+          "seed": 0
+        },
+        "light_objects": 0,
+        "view": {
+          "view": "AgX",
+          "exposure": 0,
+          "gamma": 1,
+          "look": "None",
+          "display": "sRGB"
+        },
+        "fixture_sha256": "cafa531795cb52b4591f51c3f774da55c2fbe42e90bc37ef2217ecc8c93ee531"
+      },
+      "render_invocations": 1,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 16,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "c360af520f02156835e5c28c699e68c8c3d2479a2cbefb4a327c9d89a644139d"
+    },
+    {
+      "case": "sampling_manual",
+      "image": "runs/manual_5_2/experiments/world_05/sampling_manual_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "fixture": "runs/manual_5_2/experiments/world_05/synthetic_environment.exr",
+        "projection": "EQUIRECTANGULAR",
+        "image_space": "Linear Rec.709",
+        "rotation_z": 0,
+        "coordinate_graph": "World Generated → Vector Mapping → Environment",
+        "background_strength": 1,
+        "sampling_method": "MANUAL",
+        "sample_map_resolution": 256,
+        "use_shadows": true,
+        "camera_only_background": false,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Background",
+              "type": "ShaderNodeBackground"
+            },
+            {
+              "name": "World Output",
+              "type": "ShaderNodeOutputWorld"
+            },
+            {
+              "name": "Environment Texture",
+              "type": "ShaderNodeTexEnvironment"
+            },
+            {
+              "name": "Texture Coordinate",
+              "type": "ShaderNodeTexCoord"
+            },
+            {
+              "name": "Mapping",
+              "type": "ShaderNodeMapping"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Background",
+              "from_socket": "Background",
+              "from_index": 0,
+              "to_node": "World Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            },
+            {
+              "from_node": "Texture Coordinate",
+              "from_socket": "Generated",
+              "from_index": 0,
+              "to_node": "Mapping",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Mapping",
+              "from_socket": "Vector",
+              "from_index": 0,
+              "to_node": "Environment Texture",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Environment Texture",
+              "from_socket": "Color",
+              "from_index": 0,
+              "to_node": "Background",
+              "to_socket": "Color",
+              "to_index": 0
+            }
+          ]
+        },
+        "subjects": [
+          {
+            "vertices": 1986,
+            "faces": 2048,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 1.1457334785041415,
+            "bounds": [
+              [
+                -1.45,
+                -0.65,
+                0
+              ],
+              [
+                -0.15,
+                0.65,
+                1.3
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Diffuse"
+            ],
+            "material_face_counts": {
+              "0": 2048
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 1986,
+            "faces": 2048,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 1.1457334769346705,
+            "bounds": [
+              [
+                0.150001,
+                -0.65,
+                0
+              ],
+              [
+                1.45,
+                0.65,
+                1.3
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Metal"
+            ],
+            "material_face_counts": {
+              "0": 2048
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.27337502655386886,
+            "bounds": [
+              [
+                -0.225,
+                0.975,
+                0
+              ],
+              [
+                0.225,
+                1.425,
+                1.35
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Diffuse"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          }
+        ],
+        "sampling": {
+          "samples": 16,
+          "use_adaptive_sampling": false,
+          "use_denoising": false,
+          "denoising_use_gpu": false,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+          "denoising_prefilter": "ACCURATE",
+          "use_light_tree": true,
+          "seed": 0
+        },
+        "light_objects": 0,
+        "view": {
+          "view": "AgX",
+          "exposure": 0,
+          "gamma": 1,
+          "look": "None",
+          "display": "sRGB"
+        },
+        "fixture_sha256": "cafa531795cb52b4591f51c3f774da55c2fbe42e90bc37ef2217ecc8c93ee531"
+      },
+      "render_invocations": 1,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 16,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "9b83252446c70a6da80256cc2401b92a6299233c3138549576b01bc86f0c7ccf"
+    }
+  ],
+  "render_invocations": 9,
+  "final_png_outputs": 9,
+  "final_live_state": {
+    "version": "5.2.0 LTS",
+    "scene": "Scene",
+    "file": "",
+    "object_count": 3,
+    "working_space": "Linear Rec.709",
+    "research_scenes": [],
+    "research_data": {
+      "objects": [],
+      "meshes": [],
+      "curves": [],
+      "textures": [],
+      "materials": [],
+      "node_groups": [],
+      "lights": [],
+      "cameras": [],
+      "worlds": [],
+      "images": []
+    }
+  },
+  "source_sha256": {
+    "src/vrecon/scene/manual_world.py": "e828fc52e987412597c3e8e8e2b4f61d21fef5b5b68dfed007c2070830803eb4",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74",
+    "src/vrecon/scene/manual_cloth.py": "1d4b8042fbb4511bf5c2f8898c1586ad93c0decaa90de7f4c1a9d7bb14114f31",
+    "src/vrecon/scene/manual_materials.py": "89c8c9b87122e5d20639eb9ab62f5e32915e3f10bc3be657bb0783ad94c9bcb4"
+  },
+  "execution": "Unchanged ResearchScene/ImageScene/sphere/graph_record extracted by AST and concatenated with World module after removing project imports; code directly submitted to Blender MCP.",
+  "source_figures_reviewed": {
+    "render/lights/world.html": {
+      "render_lights_world_environment-lighting.jpg": "7cd3e6236a7630155c1a07364237d67717c2841bf333ccf2f793923709c53a3f"
+    },
+    "render/shader_nodes/textures/environment.html": {
+      "node-types_ShaderNodeTexEnvironment.webp": "1f370681cdc6d8c007adda5c4a216290475099c13da5b475b1cd890357b40415",
+      "render_shader-nodes_textures_environment_example.jpg": "960699e44feff3e0c89f6cc7088bcf15527d52e25dff81850c47f7f084e16232"
+    },
+    "render/shader_nodes/output/world.html": {
+      "node-types_ShaderNodeOutputWorld.webp": "d2ed6bdfd71c35a27364f5e871a083d2221bad7b02660693a096ddf3c34cc5fd"
+    },
+    "render/cycles/world_settings.html": {
+      "render_cycles_world-settings_mist-example1-BI.jpg": "771e3b8e1f4cf4f9434aff50ee9107261f23a97c30a77cf3e365acdd68ec3e03",
+      "render_cycles_world-settings_tricks.png": "54ff1c390fe27df1c6fd31d2ba3989e49c3ff7aa374c32900fb2d4a97952e028",
+      "render_cycles_world-settings_mis-off.jpg": "844ee090d555bc9639abb1f2d8431031fc17af91706ecc378669c6ff2eecd8e4",
+      "render_cycles_world-settings_mis-on.jpg": "a1e9ae3869449c7d80078880ad0000689532d9fbeedc7c824a029036ec8893f0"
+    },
+    "render/shader_nodes/textures/sky.html": {
+      "node-types_ShaderNodeTexSky.webp": "567eaa17e7e3cd6ef0a2c7a81774764fc6f991d4b5ccbed88be5609d282b6648",
+      "render_shader-nodes_textures_sky_example.webp": "f330a4c43c1e64f828839e4fe68a80d890f36446ccd7961ebec49326ee3c66ce"
+    },
+    "render/shader_nodes/shader/background.html": {
+      "node-types_ShaderNodeBackground.webp": "1274dbbbc1a2cff4864564227b146692783c6b5d76a25c2585711dd865d15543"
+    },
+    "render/shader_nodes/input/light_path.html": {
+      "node-types_ShaderNodeLightPath.webp": "fa66e109b925c6e7f0fa062405dede3029ea9837cc305544a55df802863b74ea"
+    },
+    "render/shader_nodes/color/light_falloff.html": {
+      "node-types_ShaderNodeLightFalloff.webp": "f2cd70233da29e425cb546f04b4e562e54c30d8be2a62a31c49ef72829510962"
+    },
+    "render/cycles/render_settings/sampling.html": {},
+    "render/eevee/world_settings.html": {
+      "render_cycles_world-settings_mist-example1-BI.jpg": "771e3b8e1f4cf4f9434aff50ee9107261f23a97c30a77cf3e365acdd68ec3e03"
+    }
+  },
+  "comparisons_reviewed": {
+    "environment_comparison.png": "cd8f8c3db3a9d51978ae28a1670f8d226f798a7794462e1308c40d3489b6d148",
+    "sky_comparison.png": "c980110e13db2f3fbaff732eceaad5d012ed08581b78841cd89d032598e37d67",
+    "strength_shadow_comparison.png": "d1fe05b028c330b88717360f02f681c7c782c709e3167a59bac6038aa99ff209",
+    "world_sampling_comparison.png": "a4aeecf9b4bcbecc3eb5d4eff5e805c29c2f9e54fd1f8141f4eb2ef1f434d12c"
+  },
+  "fixture": {
+    "path": "runs/manual_5_2/experiments/world_05/synthetic_environment.exr",
+    "size": [
+      128,
+      64
+    ],
+    "space": "Linear Rec.709",
+    "format": "32-bit linear EXR",
+    "background_rgb": [
+      0.05,
+      0.07,
+      0.1
+    ],
+    "patch_rgb": [
+      18,
+      12,
+      6
+    ],
+    "patch_pixels_half_open": [
+      [
+        22,
+        43
+      ],
+      [
+        34,
+        55
+      ]
+    ],
+    "pixel_origin": "bottom left",
+    "reloaded_samples": {
+      "(0, 0)": [
+        0.05000000074505806,
+        0.07000000029802322,
+        0.10000000149011612,
+        1
+      ],
+      "(26, 48)": [
+        18,
+        12,
+        6,
+        1
+      ]
+    },
+    "source": "Original synthetic fixture, no real environment or calibration",
+    "observed_on": "2026-12-06",
+    "sha256": "cafa531795cb52b4591f51c3f774da55c2fbe42e90bc37ef2217ecc8c93ee531",
+    "generator_source_sha256": "e828fc52e987412597c3e8e8e2b4f61d21fef5b5b68dfed007c2070830803eb4"
+  },
+  "limits": [
+    "Nine actual Cycles CPU renders; 7 appearance cases at 64 samples/CPU OIDN, 2 raw MIS cases at 16/denoising off.",
+    "Adaptive sampling explicitly off in all renders; assigned adaptive settings were not performance-validated.",
+    "Single scene/seed synthetic map; no measured convergence, timing, memory or universal sampler ranking.",
+    "Zero Light objects; generated environment or built-in procedural sky provides illumination.",
+    "Camera-only background and disabled world shadows are deliberate art controls, not physical geometry changes.",
+    "EEVEE, fog/mist/light groups/caustics and physical environment calibration remain pending."
+  ]
+}

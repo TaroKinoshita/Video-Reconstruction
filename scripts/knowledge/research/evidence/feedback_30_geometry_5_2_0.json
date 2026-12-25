@@ -1,0 +1,159 @@
+{
+  "version": "5.2.0 LTS",
+  "origin": [
+    0,
+    0,
+    5
+  ],
+  "points": {
+    "occluded": [
+      0,
+      0,
+      0
+    ],
+    "visible": [
+      1,
+      0,
+      0
+    ],
+    "miss": [
+      2.6,
+      0,
+      0
+    ]
+  },
+  "cases": {
+    "occluded": {
+      "hit": true,
+      "hit_position": [
+        0.0,
+        0.0,
+        2.0
+      ],
+      "hit_distance": 3.0,
+      "surface_id": 22,
+      "intended_distance": 5.0,
+      "ray_length": 5.000999927520752,
+      "screen_depth": [
+        0.5,
+        0.5,
+        5.0
+      ]
+    },
+    "visible": {
+      "hit": true,
+      "hit_position": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "hit_distance": 5.099019527435303,
+      "surface_id": 11,
+      "intended_distance": 5.099019527435303,
+      "ray_length": 5.100019454956055,
+      "screen_depth": [
+        0.6777777671813965,
+        0.5,
+        5.0
+      ]
+    },
+    "miss": {
+      "hit": false,
+      "hit_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hit_distance": 5.636600971221924,
+      "surface_id": 0,
+      "intended_distance": 5.635601043701172,
+      "ray_length": 5.636600971221924,
+      "screen_depth": [
+        0.9622222185134888,
+        0.5,
+        5.0
+      ]
+    }
+  },
+  "unlinked_source_position": {
+    "occluded": {
+      "hit": true,
+      "hit_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hit_distance": -0.0,
+      "surface_id": 11,
+      "intended_distance": 5.0,
+      "ray_length": 5.000999927520752,
+      "screen_depth": [
+        0.5,
+        0.5,
+        5.0
+      ]
+    },
+    "visible": {
+      "hit": true,
+      "hit_position": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "hit_distance": -0.0,
+      "surface_id": 11,
+      "intended_distance": 5.099019527435303,
+      "ray_length": 5.100019454956055,
+      "screen_depth": [
+        0.6777777671813965,
+        0.5,
+        5.0
+      ]
+    },
+    "miss": {
+      "hit": false,
+      "hit_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hit_distance": 5.636600971221924,
+      "surface_id": 0,
+      "intended_distance": 5.635601043701172,
+      "ray_length": 5.636600971221924,
+      "screen_depth": [
+        0.9622222185134888,
+        0.5,
+        5.0
+      ]
+    }
+  },
+  "reopened": true,
+  "blend_sha256": "cf3b0f3e56053a9dec757f840c61121f38b914d60bb911ec78a40eae0ca0de64",
+  "script_sha256": "2de2516d8c011cd397f4d680eff0cf40907d09c37a4a5c2cc0f499db86f56dcf",
+  "manual_figure_sha256": {
+    "node-types_GeometryNodeAttributeStatistic.webp": "6994ce1c24a4a32ce9375dfb67b9719a9d93d87b66761a33ac5e2b704a9de6c0",
+    "modeling_geometry-nodes_blur_attribute-attribute_example.png": "4c4b3ef39fe5d52cc4c3eff11199c16971acde954fc20ff6f86ff078d98f2243",
+    "node-types_GeometryNodeBlurAttribute.webp": "35ff79d2d0a089bbdd8fc858d7b8969771e0bfb9abd173f79a4535c3a4f3f90d",
+    "modeling_geometry-nodes_attribute_capture-attribute_example.png": "be5fc8158eac7708696cf9ef4cd08c55789a45de57e2be81928cba6ab15f506c",
+    "node-types_GeometryNodeCaptureAttribute.webp": "88a42698c9d2bce5d103e3b3bd717e6cece743172b84a671f3237c0025dd127d",
+    "node-types_GeometryNodeAttributeDomainSize.webp": "8592f2f7ad6a693cd34fed9f66230626bb6b4d6e818a7f57faace37cfbc08c38",
+    "node-types_GeometryNodeGetAttributeNames.webp": "2e0119297cf351f23e33d5c9331233ccd8d2ace9902789e0700fcf396b4efca0",
+    "node-types_GeometryNodeRemoveAttribute.webp": "fd05b5818fea3ccf4eccdb9af105712d5216e4947545eeaae20c32dba232b75c",
+    "node-types_GeometryNodeRenameAttribute.webp": "fffe00d6c2e4004d89392ead39f3f15ffce9b450f2857b58bd939e37a9f9cc24",
+    "node-types_GeometryNodeTransferAttributes.webp": "3aaf8d1898ef5d70194048a5efde97d5a715e4d7d2002d95ba7bbeac7a4667f2",
+    "node-types_GeometryNodeInputMaterialIndex.webp": "ad4911198663465e4ae98189c5390451a045ae1efd8723c52add492d1cb44933",
+    "modeling_geometry-nodes_material_material-selection_node.png": "decb6e4ce5b160960d0365c881855e536d70bc045a68b59ddb1f6005b322c9e8",
+    "node-types_GeometryNodeReplaceMaterial.webp": "1cc35cf3886db16aa798f2e58b0ab54170ed62e54fa46f77b7120a965d3db218",
+    "node-types_GeometryNodeSetMaterial.webp": "6f6bd22d84b1a44c88e0e30a48d27daf051df703182ea36fddbdcb8a1dc995be",
+    "node-types_GeometryNodeSetMaterialIndex.webp": "3a1132f5b7c6872de8ef11fd85b0f2c0af40a0720c172e92b2dd943d451e8dda",
+    "node-types_GeometryNodeGeometryInput.webp": "8daf4b36cccaa7115c98a355ff5333410d9652ade03a2abd6623417200a4ef42",
+    "modeling_geometry-nodes_geometry_geometry-to-instance_instance.png": "8c1d70996ee27ab97a14662e2c0f17c14f6ec3ad8c2a8a177a3c68fe0b95a683",
+    "node-types_GeometryNodeGeometryToInstance.webp": "75b3c5c62ace63d4ca79bd02420a9d9e624b64088297a87a69793e368afb6d61"
+  },
+  "manual_contact_sheets": {
+    "manual_0.png": "df33ee2f3377b5803004fe1dea5ad6fc8346c06e8d5f9a83ea3dfe804626ae0c",
+    "manual_1.png": "ef0bdf9ec806c0b21dee578707e49f4ec651e7edb2e100ffd9daf325d29ad84a",
+    "manual_2.png": "42198ea466bb13f0e18e9be58e17ab7e8a378467f5d0a7a6e3f95d669e1b66d1"
+  }
+}

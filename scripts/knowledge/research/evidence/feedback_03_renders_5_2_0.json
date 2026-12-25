@@ -1,0 +1,152 @@
+{
+  "records": [
+    {
+      "case": "clean",
+      "image": "runs/knowledge_pilot/feedback_03/clean.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "resolution": [
+        800,
+        600
+      ],
+      "samples": 32,
+      "seed": 7,
+      "wear_amount": 0,
+      "sha256": "96125be34556f1f9a7d1211b7fcd0e75f3fe87876703d23a59491e132cb2b607"
+    },
+    {
+      "case": "local_wear",
+      "image": "runs/knowledge_pilot/feedback_03/local_wear.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "resolution": [
+        800,
+        600
+      ],
+      "samples": 32,
+      "seed": 7,
+      "wear_amount": 0.55,
+      "sha256": "ba3c6aa15187cfc93dd1b6920721f725ebbe886272b04be564b06b3959630ca2"
+    },
+    {
+      "case": "heavy_wear",
+      "image": "runs/knowledge_pilot/feedback_03/heavy_wear.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "resolution": [
+        800,
+        600
+      ],
+      "samples": 32,
+      "seed": 7,
+      "wear_amount": 1,
+      "sha256": "02c539a74b3eb934204c0c4e0259f1243898592a44105ffb4e21dc49e7530004"
+    }
+  ],
+  "parts": {
+    "PlasterWall": {
+      "dimensions": [
+        3.799999952316284,
+        0.14000000059604645,
+        2.4000000953674316
+      ],
+      "mesh": "Cube",
+      "nonmanifold_edges": 0
+    },
+    "Floor": {
+      "dimensions": [
+        4.400000095367432,
+        3.200000047683716,
+        0.07999999821186066
+      ],
+      "mesh": "Cube.001",
+      "nonmanifold_edges": 0
+    },
+    "Skirting": {
+      "dimensions": [
+        3.799999952316284,
+        0.03200000151991844,
+        0.10499999672174454
+      ],
+      "mesh": "Cube.002",
+      "nonmanifold_edges": 0
+    },
+    "SwitchPlate": {
+      "dimensions": [
+        0.08299999684095383,
+        0.014000000432133675,
+        0.11999999731779099
+      ],
+      "mesh": "Cube.003",
+      "nonmanifold_edges": 0
+    },
+    "Rocker": {
+      "dimensions": [
+        0.035999998450279236,
+        0.009999999776482582,
+        0.05000000074505806
+      ],
+      "mesh": "Cube.004",
+      "nonmanifold_edges": 0
+    }
+  },
+  "reopened_wear_amount": 0.55,
+  "attribute_name": "WearAmount",
+  "attribute_type": "OBJECT",
+  "mask_height_m": 0.55,
+  "saved_file_reopened": true,
+  "mean_absolute_display_rgb_difference": {
+    "lower": {
+      "xyxy": [
+        70,
+        455,
+        700,
+        488
+      ],
+      "local": 6.210517877184544,
+      "heavy": 12.608786275452943
+    },
+    "upper": {
+      "xyxy": [
+        70,
+        115,
+        700,
+        215
+      ],
+      "local": 0.0022645502645502647,
+      "heavy": 0.004
+    }
+  },
+  "blend_sha256": "734e957cf043c5560e18fe0fe8c9ad641eb05f932c8fb5a0bebb351c4abfe5d7",
+  "source_sha256": {
+    "src/vrecon/scene/manual_wall_wear.py": "abf41cb990dc50827ad130bbd4380e1dc6921ea2b023ce00181480073cd4431f",
+    "src/vrecon/scene/manual_feedback_01.py": "91ff5843b0683bf0600992365a0103c98242224ebf22ab697eaebeef871230c4"
+  },
+  "manual_figure_sha256": {
+    "node-types_ShaderNodeAmbientOcclusion.webp": "58f119c1e9abdb82c387d3d17ff8138e22f08353d8f3cfb500130e17dc9a8325",
+    "render_shader-nodes_input_ao_example.jpg": "fdff27cd7453bb543ba5b079076feb60885f5329cd7b4bbc11133890aa1d8a07",
+    "node-types_ShaderNodeAttribute.webp": "233618e70e90da60cb2258e97d913609870b5c6e204444e3cb8abdade6491060",
+    "node-types_ShaderNodeBevel.webp": "bed3fc0161519c1da04dd644f8883aa0fe2012c9bd7d8d02a6aefcfa44d3991c",
+    "render_shader-nodes_input_bevel_example.jpg": "20c4b9f323638d5841b4f6c67c3410ef33bc6e2ef9c1b391f0b37ed4c7de0bed",
+    "render_shader-nodes_input_bevel_example_setup.png": "0bbff323da8192d9a1323f8152cd77f6046ae58c4142bdee53b0d71c4a1feafb",
+    "node-types_ShaderNodeVertexColor.webp": "7a8bbd636f16f9d1d1a4b11ac11abaae11668f1869fecd7de76f11b95e5e7a1a",
+    "compositing_types_color_bright-contrast_basic-example.png": "1f48bd347df002f0710de8707a4e080c5d4f9731b24554fd388c876c8f09d74a",
+    "compositing_types_color_bright-contrast_clamp-values.png": "fa5ad7f8ed8312a7a64c50703ec544eef620744bea11bd4318882e476974ac6d",
+    "node-types_CompositorNodeBrightContrast.webp": "92d284adc544e622755f8823804e437f889becd63725e741a07f8a3302549d69",
+    "compositing_types_color_gamma_example.jpg": "5817d793802d0ff4c8bee32b42ce7ec6587beb3d3655902382b186a3e68440d6",
+    "node-types_ShaderNodeGamma.webp": "6d6141eac7ec99f51a7833b3f8b89c15dbacf3d4683cb8f43144571845bb16c2",
+    "compositing_types_color_hue-saturation_example.jpg": "87cc15ee8cbea0557721eda69ac5b2e3a1d41e1de70514cd735970a7b502cd44",
+    "compositing_types_input_mask_example.png": "9214112a5807ff7d7c3cbfe6f230d642830c865c90c90b29704308fe9be83a72",
+    "node-types_CompositorNodeHueSat.webp": "ce2195c783106ce7a70fb042b8bb289005689b8e88e829eaf2530fdcc69aa0e6"
+  },
+  "contact_sheet_sha256": {
+    "figures_0.png": "8a1f4ac065f1755981aa3b2a8cd566235b6a962c9a7fe09f496f9ed2387789dd",
+    "figures_1.png": "ce5bbfc205b5257487d9ba58f9253877b47a4641049e1cc08fd09050cc959f3a"
+  }
+}

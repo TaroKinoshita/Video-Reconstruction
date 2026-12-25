@@ -1,0 +1,30 @@
+{
+  "samples": [
+    {
+      "query": "window glass sun patch disappears",
+      "ordered_cards": [
+        "window_sun_patch",
+        "layered_window_exterior",
+        "window_glazing_daylight"
+      ],
+      "workflow_calls": 1,
+      "plain_search_plus_get_calls": 2,
+      "workflow_text_bytes": 16408,
+      "single_card_text_bytes": 6839
+    },
+    {
+      "query": "ガラスを入れると日差しが消える",
+      "ordered_cards": [
+        "window_sun_patch",
+        "layered_window_exterior",
+        "window_glazing_daylight"
+      ],
+      "workflow_calls": 1,
+      "plain_search_plus_get_calls": 2,
+      "workflow_text_bytes": 15634,
+      "single_card_text_bytes": 6065
+    }
+  ],
+  "stdio_checks": "Discovery, two language queries, complete units and a referenced measurement.",
+  "scope": "Measured protocol payloads only. Claude elapsed time, cost and application behavior were not evaluated."
+}

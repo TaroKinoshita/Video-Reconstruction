@@ -1,0 +1,28 @@
+{
+  "uv_mapped_surface": [
+    ["checker", "checkerboard", "texels", "texture", "decal", "uv", "tiles"],
+    ["distorted", "distortion", "warped", "elongated", "squashed", "stretched", "stretching", "stretches", "rectangles", "smeared", "uneven"]
+  ],
+  "woven_textile_appearance": [
+    ["blanket", "throw", "fabric", "textile", "linen", "plaid", "scarf", "upholstery", "weave", "woven"],
+    ["flat", "smooth", "printed", "plastic", "faded", "washed", "blurry", "thread", "yarn", "texture", "contrast"]
+  ],
+  "tablecloth_drape": [
+    ["table", "tabletop", "counter", "countertop", "tablecloth", "worktop"],
+    ["cloth", "tablecloth", "cover", "runner", "fabric", "linen"],
+    ["hovering", "hovers", "floats", "floating", "stiff", "rigid", "board", "clips", "intersects", "drape", "sticking"]
+  ],
+  "armrest_throw_collision": [
+    ["chair", "armrest", "arm", "couch", "sofa"],
+    ["throw", "blanket", "cloth", "quilt"],
+    ["slides", "slipping", "slips", "falls", "penetrates", "intersects", "clips", "sinks", "collision", "floating"]
+  ],
+  "through_cut_motor_vents": [
+    ["grille", "grill", "vents", "vent", "louvers", "ventilation"],
+    ["fake", "blocked", "painted", "solid", "holes", "closed", "slots", "openings", "bars"]
+  ],
+  "painted_metal_edge_chips": [
+    ["enamel", "paint", "lacquer", "painted"],
+    ["chipped", "chipping", "wear", "chips", "worn", "flaking", "scratches", "peeled"]
+  ]
+}

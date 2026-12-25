@@ -1,0 +1,22 @@
+# Preserve linear data and apply a deliberate display view
+
+- Status: one original linear chart rendered, EXR patch values checked, seven display PNGs exported from the same Render Result in Blender 5.2.0.
+- Record image input spaces, file working space, target display, view/look, exposure/gamma and white balance separately.
+- Working space is file-wide: observed `bpy.data.colorspace.working_space='Linear Rec.709'`; it was read only, not converted.
+- Keep an appropriate scene-linear high-precision OpenEXR intermediate when later view/export changes matter.
+- Diagnostic EXR values 0.01/0.18/1/4/16 were preserved within 1e-4; the fixture is emission geometry, not a measured material chart.
+- Use explicit scene view settings and Save as Render behavior for display exports; avoid unintentionally applying a second view to an already transformed input.
+- Actual accepted views include AgX, Standard, Khronos PBR Neutral, ACES 2.0 and False Color; static RNA enumeration alone was incomplete.
+- Hold look/exposure/gamma/white balance fixed when comparing views. The test target is sRGB PNG 8-bit, not HDR delivery.
+- Standard mapped grayscale 1 and 4 both to 255; AgX mapped them to 197/233 in this fixture. Linear EXR retained both values.
+- Exposure scales values by 2**stops before conversion; +1 changed the AgX 0.18 patch code 118→154, not 236.
+- Gamma is an additional post-conversion correction, not the same brightness operation; its diagnostic value 2 gave code 173.
+- False Color is for intensity inspection, not final material color; calibrate actual thresholds rather than guessing raw RGB clipping.
+- Don't infer Khronos material-albedo fidelity from this emissive chart; its source product/gray-lighting conditions are distinct.
+- Detail policy (inference): compare all LODs under the same color contract; exposure/view changes must not silently alter a material-quality score.
+- Failure: flattened highlights → inspect retained linear data, view/exposure and encoding before repainting materials.
+- Failure: inconsistent saved/viewed color → inspect input/output spaces, view application and display assumptions.
+- Check: are compared images under the same known pipeline? If no, fix metadata/interpretation first.
+- Sources: Color Spaces, Displays and Views, OCIO, System Configuration, Emission; hardware/HDR configuration was read only.
+- Evidence: `../evidence/camera_color_renders_5_2_0.json`, `../evidence/camera_color_export_samples_5_2_0.json`; view/exposure sheets.
+- Limits: no custom OCIO conversion, physical display calibration, HDR/codec/player compatibility or production color matching.

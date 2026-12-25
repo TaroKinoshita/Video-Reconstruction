@@ -1,0 +1,122 @@
+{
+  "records": [
+    {
+      "case": "shutter_off",
+      "image": "runs/knowledge_pilot/feedback_25/shutter_off.png",
+      "blur": false,
+      "shutter_frames": 0.25,
+      "deform_motion": true,
+      "render_invocations": 1,
+      "sha256": "4e0bca50c4ddc54401117c5832c796dc889277dc09b7510fc6e1519abe51aa1b"
+    },
+    {
+      "case": "shutter_quarter",
+      "image": "runs/knowledge_pilot/feedback_25/shutter_quarter.png",
+      "blur": true,
+      "shutter_frames": 0.25,
+      "deform_motion": true,
+      "render_invocations": 1,
+      "sha256": "925a9a8c68d479607c4e629b0abad80ad43e49e6d55e42569153deccff84f866"
+    },
+    {
+      "case": "shutter_three_quarters",
+      "image": "runs/knowledge_pilot/feedback_25/shutter_three_quarters.png",
+      "blur": true,
+      "shutter_frames": 0.75,
+      "deform_motion": true,
+      "render_invocations": 1,
+      "sha256": "86cff3f0f0a8bde554e83bbd539a274790404b6ff33df49f9d7e888c1d42eb57"
+    },
+    {
+      "case": "deform_blur_off",
+      "image": "runs/knowledge_pilot/feedback_25/deform_blur_off.png",
+      "blur": true,
+      "shutter_frames": 0.75,
+      "deform_motion": false,
+      "render_invocations": 1,
+      "sha256": "a069a82dcee0e24242ec514b0084e4db02815627aba2cacc09fc33691c8fbf5f"
+    }
+  ],
+  "reopened": true,
+  "version": "5.2.0 LTS",
+  "engine": "CYCLES",
+  "device": "CPU",
+  "samples": 32,
+  "frame": 2,
+  "position": "CENTER",
+  "deform_motion_steps": 3,
+  "width_measurement": {
+    "rows_half_open": {
+      "transform": [
+        107,
+        115
+      ],
+      "deformation": [
+        285,
+        293
+      ]
+    },
+    "display_rgb_threshold": 20,
+    "cases": {
+      "shutter_off": {
+        "transform": {
+          "first_column": 265,
+          "last_column": 374,
+          "width": 110
+        },
+        "deformation": {
+          "first_column": 265,
+          "last_column": 485,
+          "width": 221
+        }
+      },
+      "shutter_quarter": {
+        "transform": {
+          "first_column": 237,
+          "last_column": 401,
+          "width": 165
+        },
+        "deformation": {
+          "first_column": 265,
+          "last_column": 497,
+          "width": 233
+        }
+      },
+      "shutter_three_quarters": {
+        "transform": {
+          "first_column": 181,
+          "last_column": 458,
+          "width": 278
+        },
+        "deformation": {
+          "first_column": 265,
+          "last_column": 524,
+          "width": 260
+        }
+      },
+      "deform_blur_off": {
+        "transform": {
+          "first_column": 181,
+          "last_column": 458,
+          "width": 278
+        },
+        "deformation": {
+          "first_column": 265,
+          "last_column": 485,
+          "width": 221
+        }
+      }
+    }
+  },
+  "blend_sha256": "a4db20cf71218300ae3afa23911e6a0d1f642e204f191006001143e840c1cc9c",
+  "inputs_sha256": {
+    "src/vrecon/scene/manual_motion_blur_channels.py": "6fb09dd59b1cfdcd4bda4b3acb693e22c4d791a168513dfc33fb4a742afb05f2",
+    "src/vrecon/scene/manual_feedback_01.py": "91ff5843b0683bf0600992365a0103c98242224ebf22ab697eaebeef871230c4"
+  },
+  "manual_figure_sha256": {
+    "render_cycles_render-settings_motion-blur_example-cubes.jpg": "a05f65fc95bb737e2cafa175438a30a2fec97ad32c316f9180fab5e87a22489e"
+  },
+  "manual_contact_sheets": {
+    "manual_0.png": "c8cb6340792625fc8a1e01fa0d83aa91c1e0b7427a1a36e4f7459264b26153bd"
+  }
+}

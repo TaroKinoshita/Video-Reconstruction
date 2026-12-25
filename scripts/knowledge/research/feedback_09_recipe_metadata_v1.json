@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F09",
+  "status": "served_by_pilot_0.3",
+  "coverage": "One three-prop composition card.",
+  "alias_status": "Project vocabulary.",
+  "entries": [
+    {
+      "id": "assemble_reading_room_props",
+      "card": "cards/assemble_reading_room_props.md",
+      "card_sha256": "58ed1f96a37cad8de647ed7a550d00076b05db58a16f9a84f3ca5b5b4ad967a0",
+      "tags": [
+        "reading room",
+        "combine props",
+        "append assets",
+        "furnish room",
+        "asset collections",
+        "bookcase rug plant"
+      ],
+      "japanese_aliases": [
+        "読書コーナー",
+        "小物を組み合わせる",
+        "部屋に家具を置く"
+      ],
+      "symptoms": [
+        "Props look good alone but crop or overlap in the room"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "One unglazed diagnostic room appending three original asset groups.",
+      "mandatory_conditions": [
+        "Inspect each asset file for unit scale, existing parenting, datablock dependencies and the objects to append.",
+        "Keep the camera and lighting fixed for the primary comparison. Inspect framing and spatial relationships in a second view.",
+        "Reopen and verify each group, shared and independent mesh counts, and named packed rug texture."
+      ],
+      "application_checks": [
+        "Inspect each asset file for unit scale, existing parenting, datablock dependencies and the objects to append.",
+        "Keep the camera and lighting fixed for the primary comparison. Inspect framing and spatial relationships in a second view.",
+        "Reopen and verify each group, shared and independent mesh counts, and named packed rug texture."
+      ],
+      "source_sha256": {
+        "files/linked_libraries/link_append.html": "69dc769d44cbb6e47e46e9c81368dfd09e006144a2532af3e791ad39f20d3c09",
+        "scene_layout/object/editing/join.html": "bee467918a4ca6346f0b41ea36c8c6c4ce45be9bd8874a17150cb8df6ecd61b0",
+        "scene_layout/object/editing/snap.html": "411549fe2824415214923b69e379894f5b2c25547b8daf2f93ca465482347751",
+        "scene_layout/collections/collections.html": "41f40fa239a37c66ba9ca27f868b1c251daec9dda7076053ab3199c7fb1efe9e"
+      },
+      "detail_notes": "FEEDBACK_09_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_09_READING.md",
+      "claims": [
+        {
+          "id": "local-append-assembly",
+          "statement": "Three locally appended assemblies retained their parts, book/leaf data ownership and packed rug image after reopening.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_09_renders_5_2_0.json#/groups",
+          "supporting_evidence_refs": [
+            "evidence/feedback_09_renders_5_2_0.json#/books",
+            "evidence/feedback_09_renders_5_2_0.json#/leaves",
+            "evidence/feedback_09_renders_5_2_0.json#/rug_uvs",
+            "evidence/feedback_09_renders_5_2_0.json#/records/1",
+            "evidence/feedback_09_renders_5_2_0.json#/records/2"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F04",
+  "status": "served_by_pilot_0.2",
+  "coverage": "Window key and haze comparison.",
+  "alias_status": "Project vocabulary.",
+  "entries": [
+    {
+      "id": "window_sun_patch",
+      "card": "cards/window_sun_patch.md",
+      "card_sha256": "88499ff3f7d5af808197fbdb8794000070eadfa5f20c0721bd0ea014e37180a5",
+      "tags": [
+        "window light",
+        "sun patch",
+        "interior lighting",
+        "fill",
+        "practical lamp",
+        "late afternoon"
+      ],
+      "japanese_aliases": [
+        "窓の光",
+        "日差し",
+        "夕方の室内",
+        "補助光"
+      ],
+      "symptoms": [
+        "Flat room lighting",
+        "Sun patch misses target"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "One static room at 640 × 480 and 16 samples.",
+      "mandatory_conditions": [
+        "Confirm aperture, floor target and exterior line of sight before setting Sun direction.",
+        "Hold the view transform and practical lamp constant. Compare lit and unlit floor boxes before increasing fill."
+      ],
+      "application_checks": [
+        "Confirm aperture, floor target and exterior line of sight before setting Sun direction.",
+        "Hold the view transform and practical lamp constant. Compare lit and unlit floor boxes before increasing fill."
+      ],
+      "source_sha256": {
+        "render/lights/light_object.html": "4ad445f82eda28f55406b97c040c0225cce380ecafd4baba8c0d5829d0661ee9",
+        "render/shader_nodes/color/blackbody.html": "d320b21073ca00d7a11f7d25eb5cb3601db24ed0e2d7c8a63ec9eeaa8ad4401f"
+      },
+      "detail_notes": "FEEDBACK_04_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_04_READING.md",
+      "claims": [
+        {
+          "id": "lighting_comparison",
+          "statement": "Lighting direction moved the patch toward the left sample. Higher fill lowered the lit-to-nearby difference in the measured display pixels.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_04_renders_5_2_0.json#/lighting_comparison"
+        }
+      ]
+    },
+    {
+      "id": "bounded_window_haze",
+      "card": "cards/bounded_window_haze.md",
+      "card_sha256": "de7bba7309a380f92e7d8cae56ee881558fa193c8ea112e2fb5cde7bc63ea47d",
+      "tags": [
+        "haze",
+        "volume scatter",
+        "fog",
+        "light shaft",
+        "render cost"
+      ],
+      "japanese_aliases": [
+        "霞",
+        "光芒",
+        "室内の霧"
+      ],
+      "symptoms": [
+        "A room haze layer adds little visible effect"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "One static room at 640 × 480 and 16 samples.",
+      "mandatory_conditions": [
+        "Fix camera, lighting, exposure and samples for the clear versus haze comparison.",
+        "Check volume bounds, visible beam and shadow readability, then measure elapsed render time."
+      ],
+      "application_checks": [
+        "Fix camera, lighting, exposure and samples for the clear versus haze comparison.",
+        "Check volume bounds, visible beam and shadow readability, then measure elapsed render time."
+      ],
+      "source_sha256": {
+        "render/shader_nodes/shader/volume_scatter.html": "c8ae17d16f19e958310a148fb132da148042655c2ba838ce5dfecb60b3e64787",
+        "render/cycles/render_settings/volumes.html": "a821ae324ccf438daedf2ae55bc3c6d732d7476b565c68029b2c8f47cab84a3d"
+      },
+      "detail_notes": "FEEDBACK_04_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_04_READING.md",
+      "claims": [
+        {
+          "id": "haze_comparison",
+          "statement": "At density 0.035 haze changed the matched image subtly and the single CPU comparison took longer.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_04_renders_5_2_0.json#/haze_comparison"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "version": "5.2.0 LTS",
+  "resolution": [
+    640,
+    480
+  ],
+  "engine": "CYCLES",
+  "reopened": true,
+  "cases": {
+    "rest": {
+      "frame": 75,
+      "proxy_bottom_m": 0.3199999928474426,
+      "central_max_z_m": 0.18182437121868134,
+      "proxy_core_vertex_count": 8,
+      "sampled_proxy_intrusions": 0,
+      "frozen_error_m": 0.0,
+      "geometry": {
+        "signed_volume": 0.05388488237797578,
+        "bounds": [
+          [
+            -0.4088665544986725,
+            -0.31611233949661255,
+            0.052147239446640015
+          ],
+          [
+            0.4101267457008362,
+            0.31488609313964844,
+            0.19814997911453247
+          ]
+        ],
+        "dimensions": [
+          0.8189933001995087,
+          0.630998432636261,
+          0.14600273966789246
+        ],
+        "pin_max_error": 0.0,
+        "maximum_vertex_displacement": 0.027703359478306617,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+      }
+    },
+    "no_contact": {
+      "frame": 75,
+      "proxy_bottom_m": 0.13500000536441803,
+      "central_max_z_m": 0.18182437121868134,
+      "proxy_core_vertex_count": 8,
+      "sampled_proxy_intrusions": 4,
+      "frozen_error_m": 0.0,
+      "geometry": {
+        "signed_volume": 0.05388488237797578,
+        "bounds": [
+          [
+            -0.4088665544986725,
+            -0.31611233949661255,
+            0.052147239446640015
+          ],
+          [
+            0.4101267457008362,
+            0.31488609313964844,
+            0.19814997911453247
+          ]
+        ],
+        "dimensions": [
+          0.8189933001995087,
+          0.630998432636261,
+          0.14600273966789246
+        ],
+        "pin_max_error": 0.0,
+        "maximum_vertex_displacement": 0.027703359478306617,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+      }
+    },
+    "compressed": {
+      "frame": 75,
+      "proxy_bottom_m": 0.13500000536441803,
+      "central_max_z_m": 0.12448249757289886,
+      "proxy_core_vertex_count": 8,
+      "sampled_proxy_intrusions": 0,
+      "frozen_error_m": 0.0,
+      "geometry": {
+        "signed_volume": 0.0412175600035444,
+        "bounds": [
+          [
+            -0.4088546335697174,
+            -0.31767475605010986,
+            0.05131882429122925
+          ],
+          [
+            0.4097549319267273,
+            0.3169900178909302,
+            0.17488053441047668
+          ]
+        ],
+        "dimensions": [
+          0.8186095654964447,
+          0.63466477394104,
+          0.12356171011924744
+        ],
+        "pin_max_error": 0.0,
+        "maximum_vertex_displacement": 0.06365857097827878,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+      }
+    }
+  },
+  "records": [
+    {
+      "case": "rest",
+      "image": "runs/knowledge_pilot/feedback_40/rest.png",
+      "sha256": "6d403dc6fc3793512646c9d0666c0c0719186d7d670a03fd7de2d2b895f13db4",
+      "render_invocations": 1
+    },
+    {
+      "case": "no_contact",
+      "image": "runs/knowledge_pilot/feedback_40/no_contact.png",
+      "sha256": "f1a5d6f5b69d1dfe0c98883d1b7a2e8c009065a6453931bc9778813bc4c27581",
+      "render_invocations": 1
+    },
+    {
+      "case": "compressed",
+      "image": "runs/knowledge_pilot/feedback_40/compressed.png",
+      "sha256": "a88ceaee256fb684e4c9cd74273b9dcaf144da6a2580d57fddd400cd0faccf38",
+      "render_invocations": 1
+    }
+  ],
+  "blend_sha256": "0b556417f9613629bee5c0124fde77939d22340e62a4760af72575364bc269b5",
+  "script_sha256": "bceb81e8dd6c5fc78ddb51f30279696cc9facc1eff21c1e8d1f18945582565b9",
+  "comparison": {
+    "central_compression_m": 0.05734187364578247,
+    "residual_collider_clearance_m": 0.010517507791519165,
+    "disabled_proxy_intrusions": 4,
+    "enabled_proxy_intrusions": 0
+  },
+  "visual_reading": "The noncolliding load appears sunk through the top. With collision, the surface forms a depression around the load and the seams stay on the support.",
+  "manual_figure_sha256": {
+    "physics_soft-body_introduction_windcone.jpg": "9c639c2deddb98aa930e9412bd3351c4c353e4e367b52c92f8475ccfd7f248d0",
+    "physics_fluid_introduction_liquid-example.png": "a0f7a3632d98cce29ce8a1f8b6462d6ee7b4adf58f0638a4e1dcf32c606c407d",
+    "modeling_modifiers_physics_ocean_foam-layer-name.png": "9f68b1329f4f658c5ff12b33dc6aa373a42033d70bfbbc1122cbc8fb83a7293d",
+    "modeling_modifiers_physics_ocean_panel.png": "712a63f7f9a9ff36d68f703a3e71dd4dbb0ba71d154dcbffd8614fbc878172af",
+    "modeling_modifiers_physics_ocean_spectra-established-peaks.png": "ecc480b321696cf9d1681ab90a4d48b77e849438d5800a5f59e367458d6cff61",
+    "modeling_modifiers_physics_ocean_spectra-established.png": "bd5e76132174bdba0fdc019e36e41166cef317ea1cbea00fc85fe31f34b797d8",
+    "modeling_modifiers_physics_ocean_spectra-shallow-water.png": "7a25de0041fdb9693c11107fde2c9e103aef46023cb19271c2108cee07f7e17c",
+    "modeling_modifiers_physics_ocean_spectra-turbulent.png": "de661cc0110fba79f15d0d0e3fe66c7af9599652e04fa4cce3323df42fc46f69",
+    "modeling_modifiers_physics_explode_panel.png": "22fa5ef3c55bfb1ff8cc57c4423bce2e029d42d7df174dd5b825c5923f59ad4b",
+    "modeling_modifiers_physics_particle-instance_create-along-paths.jpg": "6f147d596d730b1a97968552e358832da56083637ea468aa6d32b83699ec2fab",
+    "modeling_modifiers_physics_particle-instance_panel.png": "29297008a9056d4fd54d4e3d8fd4065e848410ce594ed9e5ce018ee88216cba8",
+    "modeling_modifiers_physics_particle-instance_split-plane.jpg": "3b0891ca71b9461af1b40f610d34d9db3925943d0cb24df6eba851aeb64e55e8",
+    "physics_particles_introduction_fur-example.jpg": "2514790cb8a06d33db260d32b31bbe6b7ca9ed36b95508ecded150c0f48f3854",
+    "physics_rigid-body_properties_settings_panel.png": "3e2484421642a2419b73e34a1bad2e79d1d1da8f00006a75b4562dc04e567faf",
+    "physics_rigid-body_properties_collisions_panel.png": "c18a81775bd7efd43bef1f5ee0738f0c4cef1a3cf3d62893125714d704e2e3b7"
+  },
+  "manual_contact_sheets": {
+    "manual_0.png": "8662f66df2023a8690e83703865ba9f9e03ed3549d5e52be0dea35d78a7b0189",
+    "manual_10.png": "7a0c6456c77c2c682cdac63508216e1925f103481dcd30026a95c3ce1d5c4a93",
+    "manual_5.png": "bd54c004f7e6b649d6a992149ff221754bc877a41997c5a83a486861836d0dd7"
+  }
+}

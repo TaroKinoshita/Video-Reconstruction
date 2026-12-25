@@ -1,0 +1,70 @@
+[
+  {
+    "page": "advanced/app_templates.html",
+    "findings": "Application templates provide reusable startup scenes, limited preferences, splash art and Python setup. Supported template preferences include theme, add-ons, keymaps and viewport lighting. Install under the user or system template scripts directory and launch with --app-template. Saved template configurations use a template-specific config subdirectory. register and unregister run on switching templates; factory-load handlers are used to apply defaults when preferences or startup data are loaded. The bundled settings serve as the reset source."
+  },
+  {
+    "page": "advanced/appendices/index.html",
+    "findings": "The Appendices index routes detailed rotation mode behavior to the Rotation Modes article."
+  },
+  {
+    "page": "advanced/appendices/rotations.html",
+    "findings": "Euler modes use different axis orders and are convenient to edit as curves; gimbal lock occurs when the middle-axis angle aligns the other two axes. Inspect with the Gimbal gizmo. Axis Angle gives an explicit axis and angle for fixed-axis spins and direct numeric editing allows angles beyond the interactive range. Quaternion interpolation is suitable for short orientation changes and uses the shortest path, so add intermediate keys for a longer turn. Keep a consistent rotation mode for all keyed channels and use the normalized components for conversion."
+  },
+  {
+    "page": "advanced/blender_directory_layout.html",
+    "findings": "Separate version-specific user resources and bundled system resources. The portable folder sits beside the executable on Windows/Linux and under Blender.app/Contents/Resources on macOS. BLENDER_USER_RESOURCES relocates user configuration; specific user variables can override individual paths. config/startup.blend, config/userpref.blend and template subdirectories store different defaults. Asset indexing uses a persistent local cache, while runtime files use a separate temporary directory. Windows also has a documented autosave subdirectory."
+  },
+  {
+    "page": "advanced/command_line/arguments.html",
+    "findings": "Command-line arguments execute in order. Open the blend-file first, apply overrides next, then invoke render. Background, frame list/range, scene, engine, formatting and padded output paths are separate controls. Cycles consumes its device options after --; Python also receives trailing arguments after --. Set --python-exit-code before a command-line script to report exceptions. Display backend and Cycles device are separate. If automatic background dependency-graph creation is disabled, scripts need to obtain an evaluated graph explicitly before reading evaluated data."
+  },
+  {
+    "page": "advanced/command_line/extension_arguments.html",
+    "findings": "The Extensions command separates inspecting, syncing, updating, installing and enabling packages from repository configuration and extension creation. install-file requires a repository. The no-prefs option preserves the preference file but package operations can still modify repositories. Build packages with a manifest and optionally split by platform; Validate inspects a package directory or ZIP and server-generate creates a static repository index, with optional HTML and blocklist configuration."
+  },
+  {
+    "page": "advanced/command_line/index.html",
+    "findings": "The command-line overview distinguishes the operating system console from in-app editors and routes batch rendering, scripting, extension commands and platform launching. A foreground console can contain diagnostics when Blender exits; closing the hosting console can close Blender."
+  },
+  {
+    "page": "advanced/command_line/launch/index.html",
+    "findings": "The platform launch index routes executable discovery and terminal output for Linux, macOS and Windows."
+  },
+  {
+    "page": "advanced/command_line/launch/linux.html",
+    "findings": "From a Linux terminal run the executable in the installation directory or use the PATH command if it resolves to the intended build. The KDE figure illustrates running a desktop menu entry in a terminal, and the console figure shows resulting output."
+  },
+  {
+    "page": "advanced/command_line/launch/macos.html",
+    "findings": "Run the Blender executable inside the macOS app bundle to keep output in the launching terminal. The screenshot uses an older build and illustrates launch output rather than the installation location of every current version."
+  },
+  {
+    "page": "advanced/command_line/launch/windows.html",
+    "findings": "Launch the selected blender.exe from Command Prompt or use the intended installation directory on PATH. An interactive GUI launch can show or hide its System Console from the Window menu. The figure illustrates startup output and file-load messages."
+  },
+  {
+    "page": "advanced/command_line/render.html",
+    "findings": "Headless rendering applies options in order: load the blend-file, set engine/format/output, then use -f or -a to begin rendering. Case matters, with -F selecting format and -f selecting frame. Negative frame arguments can count from the end, and hashes define frame-number padding. Cycles pass-through options after -- are documented in the separate arguments page."
+  },
+  {
+    "page": "advanced/deploying_blender.html",
+    "findings": "The deployment guide distinguishes a version-pinned binary, portable resources, system scripts and a read-only System extension repository. BLENDER_SYSTEM_EXTENSIONS points to the parent of system/, and BLENDER_SYSTEM_SCRIPTS supports startup, presets, templates and legacy add-ons by subdirectory. The screenshot shows the System repository alongside user and remote entries. Offline mode governs cooperating add-ons. Bundled Python is used by default; enabling system Python environment paths requires compatibility."
+  },
+  {
+    "page": "advanced/index.html",
+    "findings": "The Advanced index maps CLI, scripting, extensions, templates, customization, limits, operators, directory layout, deployment and appendices to their subsections."
+  },
+  {
+    "page": "advanced/keymap_editing.html",
+    "findings": "Customize keymaps with separate event types such as click and drag on the same input. Menu and panel calls take identifiers available from Python Tooltips. Generic wm.context operators read a data_path relative to bpy.context and can toggle properties, cycle enums or adjust numeric values. Platform and existing key bindings affect availability."
+  },
+  {
+    "page": "advanced/limits.html",
+    "findings": "Working Limits documents loss of position precision at large coordinate magnitudes because of single-precision arithmetic, a per-scene frame limit, and fixed-size strings for identifiers and paths. Multi-byte strings can reach storage limits sooner than an equivalent ASCII character count."
+  },
+  {
+    "page": "advanced/operators.html",
+    "findings": "Developer Extras exposes the Operator Cheat Sheet into a Text Editor data-block, including signatures and defaults. The System submenu has Reload Scripts, Memory Statistics, Debug Menu, Redraw Timer and cleanup for invisible editor settings. Full memory statistics use --debug-memory. The manual warns that reloading scripts can discard Text Editor changes."
+  }
+]

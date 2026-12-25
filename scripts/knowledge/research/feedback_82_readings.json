@@ -1,0 +1,82 @@
+[
+  {
+    "page": "physics/fluid/index.html",
+    "findings": "Routes domain, flow and effector settings and the smoke material. Use the role-specific pages to identify where a setting belongs."
+  },
+  {
+    "page": "physics/fluid/introduction.html",
+    "findings": "Both liquid and gas need a Domain and at least one Flow. Effectors provide interaction and gas generates voxel fields such as density, heat and velocity. Save before baking. The two illustrations show a meshed liquid splash and volumetric fire and smoke."
+  },
+  {
+    "page": "physics/fluid/material.html",
+    "findings": "The smoke material page points to Principled Volume for rendering the simulation volume. Use the domain and shader references for grid names and material controls."
+  },
+  {
+    "page": "physics/fluid/type/domain/cache.html",
+    "findings": "Fluid uses its own cache directory. Offset shifts loaded frames only. Replay requires Play Every Frame, Modular bakes base and refinements in stages, and All runs the selected stages together. The button description also calls All Final. Resumable adds disk data. Mesh export can use render modifier settings, so a subdivided moving collider can cost more to bake. VDB compression and precision affect storage and detail."
+  },
+  {
+    "page": "physics/fluid/type/domain/collections.html",
+    "findings": "Flow and Effector collection filters independently admit only members of the selected collections. Check both when an object inside the domain is ignored."
+  },
+  {
+    "page": "physics/fluid/type/domain/field_weights.html",
+    "findings": "Gravity, All and individual force weights scale domain response. Effector Collection here filters force fields and is distinct from the Fluid Effector collection in the domain's Collections panel."
+  },
+  {
+    "page": "physics/fluid/type/domain/gas/adaptive_domain.html",
+    "findings": "Adaptive Domain crops empty gas voxels. Margin reserves cells around fast flow and a larger margin increases cost. Threshold controls when a voxel is empty. Add Resolution is the documented way for the adaptive domain to exceed the original bounds."
+  },
+  {
+    "page": "physics/fluid/type/domain/gas/index.html",
+    "findings": "Routes gas-domain cropping, wavelet noise and viewport inspection, including slices, grids and vectors."
+  },
+  {
+    "page": "physics/fluid/type/domain/gas/noise.html",
+    "findings": "Upres adds visible turbulence to the base flow. Strength changes turbulence, Scale changes vortex size and Time changes noise evaluation. The plume examples retain the broad motion with different details. Noise cache data must exist to display the refined result. Base Resolution Divisions and Upres Factor give different results even at comparable output resolution."
+  },
+  {
+    "page": "physics/fluid/type/domain/gas/viewport_display.html",
+    "findings": "Use a slice to inspect a selected field such as fire, density or heat, and use Closest interpolation for raw cells and gridline overlay. Color mapping reveals otherwise faint values. Streamlines, needles and MAC Grid inspect vector fields. These controls describe viewport diagnostics."
+  },
+  {
+    "page": "physics/fluid/type/domain/guides.html",
+    "findings": "Guides enable a costlier pressure solve. Weight sets lag, Size sets vortex scale and Velocity Factor scales the guide grid. Use moving effectors or an already baked guiding domain. Bake effector guides before base data in Modular mode, and free the guide bake before changing locked domain resolution."
+  },
+  {
+    "page": "physics/fluid/type/domain/index.html",
+    "findings": "Routes solver settings, gas and liquid refinements, guides, collections, cache and force-field influence."
+  },
+  {
+    "page": "physics/fluid/type/domain/liquid/diffusion.html",
+    "findings": "Blender takes kinematic viscosity in square meters per second, calculated as dynamic viscosity divided by density. The water example uses Base 1.002 and Exponent 6. Surface Tension uses grid units. High Viscosity Solver adds an independent step and must be unchecked to disable it completely. The two viscosity figures use different frames, so they are illustrative."
+  },
+  {
+    "page": "physics/fluid/type/domain/liquid/index.html",
+    "findings": "Routes diffusion, secondary spray, foam and bubbles, and meshing of base liquid particles."
+  },
+  {
+    "page": "physics/fluid/type/domain/liquid/mesh.html",
+    "findings": "Mesh is reconstructed from base liquid particles. Upres and mesh Particle Radius affect the surface independently of the base solve. Positive smoothing can erase small drops and negative smoothing can emphasize sharp or ragged details. Lower concavity above Upper can produce non-manifold results. Speed Vectors writes velocity, and Cycles needs deformation blur enabled. With Mesh on and its cache missing, the original domain is shown."
+  },
+  {
+    "page": "physics/fluid/type/domain/liquid/particles.html",
+    "findings": "Spray is above the surface, Foam on it and Bubbles below it. Secondary systems are independent from mesh generation and need render geometry. Combined Export only groups outputs. Thresholds, sampling radii and lifetimes tune emission, while bubble buoyancy and drag steer motion. Disabling a type removes its particle system and settings."
+  },
+  {
+    "page": "physics/fluid/type/domain/settings.html",
+    "findings": "The longest dimension of the bounding box sets base voxel pitch. Match spatial resolution when resizing a domain by scaling the division count. Lower CFL with enough allowed time steps improves fast collision accuracy at higher cost. Compare vorticity, heat and density buoyancy for gas, and FLIP versus APIC for liquid. Particle Radius and Narrow Band Width affect volume retention and cost. Fractional Obstacles can smooth inclined boundary flow. Bake Data creates the base on which noise, mesh and secondary particles depend."
+  },
+  {
+    "page": "physics/fluid/type/effector.html",
+    "findings": "Collision objects deflect fluid, while Guide objects supply movement velocities for the guide bake. Guide Mode resolves competing cell velocities by Maximize, Minimize, Override or Averaged. Sampling Substeps reduces collision gaps, Surface Thickness expands coverage and Is Planar changes treatment of open or thin meshes."
+  },
+  {
+    "page": "physics/fluid/type/flow.html",
+    "findings": "Use a flow type compatible with the domain. Inflow emits, Outflow removes and Geometry provides initial fluid based on the mesh inside the domain. Geometry relies on outward normals. Sampling Substeps apply per solver step, as illustrated by the gaps on a moving smoke emitter. Surface Emission is in voxels. Initial velocity can combine inherited motion, face normals and world XYZ. Texture masks constrain smoke and fire emission for applicable flow behaviors."
+  },
+  {
+    "page": "physics/fluid/type/index.html",
+    "findings": "Domain defines bounds and settings, Flow adds or removes fluid, and Effector collides or guides. Each role has separate controls and filters."
+  }
+]

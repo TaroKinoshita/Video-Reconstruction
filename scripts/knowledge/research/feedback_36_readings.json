@@ -1,0 +1,54 @@
+[
+  {
+    "page": "render/shader_nodes/groups.html",
+    "findings": "Group Input and Group Output expose selected sockets and can be repeated to shorten wire layout. Interface sockets can be edited in the Group sidebar. Linked dependencies and node groups in the current file, linked or appended, are listed separately."
+  },
+  {
+    "page": "render/shader_nodes/index.html",
+    "findings": "The index separates surface/volume closures, input attributes and coordinates, shader outputs including AOV, displacement, texture and color utilities, and group/closure features. Select a node category by what the signal represents before wiring it."
+  },
+  {
+    "page": "render/shader_nodes/input/index.html",
+    "findings": "Inputs are organized by constants, geometry, coordinates, object or primitive data, timing and ray context. Attribute, Color Attribute, Curves Info and Point Info are different data paths."
+  },
+  {
+    "page": "render/shader_nodes/input/hair_info.html",
+    "findings": "Curves Info has no inputs. Strand intercept is root zero to tip one. Length, thickness, tangent normal and random per-curve values address actual strands. The screenshot labels the node Hair Info and shows the six outputs. This data does not represent the sheen approximation on a mesh."
+  },
+  {
+    "page": "render/shader_nodes/output/aov.html",
+    "findings": "Register a pass in the Shader AOV panel and use the exact same name in AOV Output. Use Value for a scalar mask or Color for channels such as RGB or a normal. The node has no outputs and is supported for materials and World. The screenshot shows name and both input sockets."
+  },
+  {
+    "page": "render/shader_nodes/output/index.html",
+    "findings": "The output index distinguishes AOV, Material, Light and World. The active output is indicated visually when multiple output nodes exist. Material Displacement is a separate path from closures, so a change to the surface branch need not be a geometry change."
+  },
+  {
+    "page": "render/shader_nodes/utilities/math/index.html",
+    "findings": "The math index groups hard clamping, Float Curve, Map Range, scalar Math and Mix. A range check or clamped affine response can keep an authored mask in its intended parameter interval."
+  },
+  {
+    "page": "render/shader_nodes/displacement/index.html",
+    "findings": "The displacement index links Bump, scalar Displacement, Normal Map and Vector Displacement. Changing normals and moving actual surface points are separate operations from varying a reflectance layer."
+  },
+  {
+    "page": "render/shader_nodes/input/point_info.html",
+    "findings": "Point Info provides per-point position, radius and random values for Cycles point cloud materials. The screenshot calls the first output Position while the text calls it Location. A point-cloud primitive output is distinct from a point-domain mesh attribute."
+  },
+  {
+    "page": "render/shader_nodes/input/wireframe.html",
+    "findings": "Cycles Wireframe operates on render triangulation and returns a factor mask. Pixel Size makes line thickness screen-relative. The figure visibly shows triangle edges; a triangulation overlay therefore cannot stand in for upholstery seams."
+  },
+  {
+    "page": "render/shader_nodes/utilities/vector/curves.html",
+    "findings": "Vector Curves remaps X, Y and Z independently. The shader version also documents Factor for influence. The supplied node screenshot shows per-axis tabs and an identity-looking curve. It is a vector remap rather than a scalar wear lookup."
+  },
+  {
+    "page": "render/shader_nodes/utilities/vector/transform.html",
+    "findings": "Vector Transform converts Point, Vector or Normal between World, Object and Camera. The screenshot illustrates Vector with World-to-Object selected. Choose the correct kind, since positions and directions have different transformation semantics."
+  },
+  {
+    "page": "render/shader_nodes/utilities/vector/mix_vector.html",
+    "findings": "Mix handles float, vector, color and rotation. Vector can mix with one factor or independent per-axis factors. Factor clamping avoids extrapolation and Result clamping is a color-only option. The reused figure shows Float, Uniform Vector and Color sockets."
+  }
+]

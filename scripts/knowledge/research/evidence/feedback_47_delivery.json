@@ -1,0 +1,14 @@
+{
+  "transport": "local MCP stdio",
+  "queries": {
+    "spherical band climbs toward the pole": "spherical_elevation_band",
+    "latitude stripe is too high": "spherical_elevation_band"
+  },
+  "units": 626,
+  "corpus_revision": "0b42693c9c1d4457b8dc13f091d129f2dbc33df276fca5a29da817ce8b2d90a1",
+  "resolved": [
+    "evidence/feedback_47_renders_5_2_0.json#/probes",
+    "evidence/feedback_47_renders_5_2_0.json#/records",
+    "evidence/feedback_47_renders_5_2_0.json#/shader_target_deg"
+  ]
+}

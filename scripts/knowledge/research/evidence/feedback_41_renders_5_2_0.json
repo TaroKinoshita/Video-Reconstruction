@@ -1,0 +1,91 @@
+{
+  "version": "5.2.0 LTS",
+  "engine": "CYCLES",
+  "resolution": [
+    640,
+    480
+  ],
+  "reopened": true,
+  "repeat_pitch_m": 0.34,
+  "source_dimensions_m": [
+    2.12,
+    1.66
+  ],
+  "seed": 437,
+  "packed_atlas_max_sample_error": 0.0,
+  "cases": {
+    "aligned": {
+      "width_px": 1136,
+      "height_px": 896,
+      "ink_fraction": 0.11123086173289738,
+      "odd_column_vertical_shift_m": 0.0,
+      "angle_bound_deg": 0,
+      "scale_bound": [
+        1,
+        1
+      ],
+      "sampled_cell_edge_ink": 0
+    },
+    "half_drop": {
+      "width_px": 1136,
+      "height_px": 896,
+      "ink_fraction": 0.10929149113430583,
+      "odd_column_vertical_shift_m": 0.17,
+      "angle_bound_deg": 0,
+      "scale_bound": [
+        1,
+        1
+      ],
+      "sampled_cell_edge_ink": 0
+    },
+    "varied_half_drop": {
+      "width_px": 1136,
+      "height_px": 896,
+      "ink_fraction": 0.10694538323692153,
+      "odd_column_vertical_shift_m": 0.17,
+      "angle_bound_deg": 18,
+      "scale_bound": [
+        0.88,
+        1.1
+      ],
+      "sampled_cell_edge_ink": 0
+    }
+  },
+  "records": [
+    {
+      "case": "aligned",
+      "image": "runs/knowledge_pilot/feedback_41/aligned.png",
+      "sha256": "d8baa198bccd0885efd75054de73efbc4c799cab21a9ecb64832f120211d32db",
+      "render_invocations": 1
+    },
+    {
+      "case": "half_drop",
+      "image": "runs/knowledge_pilot/feedback_41/half_drop.png",
+      "sha256": "9d4554ff384840cb1ecc7cf95e8a41808bf66ff6423ed45439e1648c600aeac8",
+      "render_invocations": 1
+    },
+    {
+      "case": "varied_half_drop",
+      "image": "runs/knowledge_pilot/feedback_41/varied_half_drop.png",
+      "sha256": "4f0a8d3b8b877b3d23dce9bdebb743648385ce1b89bc474042b1fb60d40b75fc",
+      "render_invocations": 1
+    }
+  ],
+  "blend_sha256": "055d21995d2b24ca518100bdf6a9497ead2e05f9eb589362b509f9c2ead6d235",
+  "script_sha256": "6d45605d977f73526aac88f1f15013a61fbf6f8118556bf0032e59f098dc3d38",
+  "input_cloth_sha256": "38298c3f64c0d37ab533d6563246199db1745541006e7a71f2f954cf2f499296",
+  "visual_reading": "Half-drop breaks horizontal ranks. Vertical and diagonal repetition remain visible. Seeded variation changes the look of individual sprigs without shifting the staggered centers.",
+  "manual_figure_sha256": {
+    "node-types_GeometryNodeDistributePointsInGrid.webp": "9b38504a8edb3a1a1dd90c3d782c4e9703aa1a927c42bf42b7fb0e9e4dfd8df1",
+    "node-types_ShaderNodeClamp.webp": "2e9dd8eb9db9a004b1e12ad0183c4574cdc1e3c37592b5c598fa937e77e311a4",
+    "render_shader-nodes_converter_clamp_example.jpg": "a47169819204f172536f2f4d5edc590b531dc5fa45cc366160e4daa57204e06a",
+    "node-types_ShaderNodeFloatCurve.webp": "b7bc326cc493e4febb8a4a07d02e2884de4231235b8d0b720c9cd5aa63f364df",
+    "node-types_FunctionNodeFloatToInt.webp": "41a4d87ddab98f47d4bece95eaa32f002a1a900d6ba8a8d863482e5498bd386b",
+    "node-types_FunctionNodeHashValue.webp": "5c06f5e0ba268b7b167d2a340b4e0b144b7cac8ad7dcd2c15d831ed002e3ae77",
+    "node-types_FunctionNodeIntegerMath.webp": "dfe454193ccd4c230d95a5c7d74f50692807ecd85305e76721cfeb460f5414e8",
+    "node-types_ShaderNodeMapRange.webp": "81a445c96ee5e2f19150e42e6aacead050eabc2d60a8b1da4476d2ad8e3feafb",
+    "render_shader-nodes_converter_map-range_example.jpg": "a77f2c859e5983397881a69539c31af075b312a1fb4dcab35310ac576e462aa5",
+    "node-types_FunctionNodeBooleanMath.webp": "4c4a5ab75ec7d137dc73fc32edf9c22ec5cca7b61d52c1b5f1d3d010e3fbf32e"
+  },
+  "manual_contact_sheets": {}
+}

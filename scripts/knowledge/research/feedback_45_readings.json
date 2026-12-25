@@ -1,0 +1,94 @@
+[
+  {
+    "page": "modeling/geometry_nodes/utilities/text/slice_string.html",
+    "findings": "Extracts a substring from a zero-based Position for a specified Length. Use for explicit short display labels and preserve the original source title separately if needed."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/text/split_string.html",
+    "findings": "Splits at each occurrence of a separator string and returns a List. Useful for label lines or title parts before styling. It does not measure rendered width."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/text/string_length.html",
+    "findings": "Returns a character count, not the physical extent of a typeface or the visible pixel width of a label."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/text/string_to_value.html",
+    "findings": "Parses a leading numeric substring as Float or 32-bit Integer. Use Length to distinguish failure from a valid zero and to find where a prefix ends. Integer parsing supports an explicit base."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/text/tag_filter.html",
+    "findings": "A comma-separated any-match filter ignores whitespace surrounding filter names. The empty filter matches every list. The screenshot shows the separate tags list socket and Boolean Match output."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/text/value_to_string.html",
+    "findings": "Decimal precision applies in Float mode. Integer mode supports base and minimum padding with leading zeros. These controls can form catalog labels but do not constrain type layout."
+  },
+  {
+    "page": "scene_layout/object/properties/line_art.html",
+    "findings": "Per-object Line Art usage can override the collection and independently include/exclude shapes, intersections or occlusion. Override Crease and priority change outline behavior. These are Line Art settings, not typography geometry or material controls."
+  },
+  {
+    "page": "scene_layout/object/selecting.html",
+    "findings": "The active object is a single reference, distinct from the selection list. Grouped follows family or other shared relationships, while Linked follows shared datablocks. Name wildcards and case sensitivity can isolate labels. The image distinguishes active, selected and unselected outlines."
+  },
+  {
+    "page": "scene_layout/object/tools/index.html",
+    "findings": "The object Tools index directs to the toolbar, transform tool settings and Scale Cage. Tool behavior depends on mode and orientation."
+  },
+  {
+    "page": "scene_layout/object/tools/toolbar.html",
+    "findings": "The toolbar distinguishes selections, cursor positioning, explicit Move/Rotate/Scale and shared Transform, annotation and Measure, primitives and pose blending tools. A visual ruler is useful for spot checks alongside world-space calculations."
+  },
+  {
+    "page": "scene_layout/scene/index.html",
+    "findings": "The Scenes index separates scene management, scene strips and assets from Camera, Units, Gravity, Simulation, Audio and other scene properties. Define the intended scene and camera before evaluating text."
+  },
+  {
+    "page": "modeling/geometry_nodes/geometry/index.html",
+    "findings": "The geometry index organizes reading, sampling, writing, materials, transforms and selections across supported geometry types. Inspection fields and mutating operations have different domain requirements."
+  },
+  {
+    "page": "modeling/geometry_nodes/geometry/operations/bake.html",
+    "findings": "Bake caches intermediate geometry and extra socket items, with domains for fields. Still captures a frame; Animation spans a range. Packed and disk targets differ, and generic bake data is not an interchange format or guaranteed across Blender versions. The screenshot is in Still mode."
+  },
+  {
+    "page": "modeling/geometry_nodes/geometry/operations/merge_points.html",
+    "findings": "Merge Points uses a discrete Merge ID to group selected points independently; unselected points are not donors or targets. This differs from a distance-tolerance merge."
+  },
+  {
+    "page": "modeling/geometry_nodes/geometry/read/get_geometry_bundle.html",
+    "findings": "Reads a custom bundle from the geometry while also passing through geometry. Remove omits the extracted bundle from the output and can avoid extra copying when it is no longer needed."
+  },
+  {
+    "page": "modeling/geometry_nodes/geometry/read/index.html",
+    "findings": "The geometry-read index groups identity, attributes, normals, position and radius with selection and active-element tools, and geometry-level bundles."
+  },
+  {
+    "page": "modeling/geometry_nodes/geometry/read/radius.html",
+    "findings": "Radius is per evaluated point. It may affect a swept curve's mesh size or point cloud display. This is separate from measuring a title's evaluated bounds after scaling."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/write/index.html",
+    "findings": "Curve writes include normals, point radius and tilt, Bézier handles, NURBS order and weights, cyclic state, resolution and type. Editing behavior depends on spline type and domain."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/write/set_nurbs_order.html",
+    "findings": "Sets nurbs_order for NURBS-only inputs; valid orders depend on the control-point count. The screenshot shows selected-subset controls and order four. Control order is not the same as evaluated resolution."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/write/set_nurbs_weight.html",
+    "findings": "Updates selected NURBS control-point weights to change influence toward those points. Non-NURBS curves pass through unchanged. The screenshot shows separate Selection and Weight sockets."
+  },
+  {
+    "page": "modeling/geometry_nodes/texture/gradient.html",
+    "findings": "Explicit vector coordinates choose X-based, diagonal, distance-based or radial gradient behavior. The Geometry Nodes note identifies implicit Position despite inherited shader wording about Generated. The figure illustrates the linear shader equivalent."
+  },
+  {
+    "page": "modeling/geometry_nodes/texture/checker.html",
+    "findings": "Factor is the Checker 1 mask. Abrupt high-frequency transitions can alias and sampled vector inputs may show precision issues. The inherited shader documentation is illustrated, while the GN note uses implicit Position."
+  },
+  {
+    "page": "modeling/geometry_nodes/texture/index.html",
+    "findings": "The texture index lists field textures and explains the sampling limits of abrupt patterns, notably brick and checker. Judge fine graphics at the actual target resolution."
+  }
+]

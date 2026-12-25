@@ -1,0 +1,235 @@
+{
+  "version": "5.2.0 LTS",
+  "scope": "Same geometry/UV and image interpretation state; no full tangent reconstruction or numeric shader evaluation",
+  "normal_zero": {
+    "color_space": "Non-Color",
+    "convention": "OPENGL",
+    "image_uv": "SurfaceUV",
+    "tangent_uv": "SurfaceUV",
+    "strength": 0,
+    "normal_space": "TANGENT",
+    "base": "DISPLACED",
+    "interpolation": "Linear",
+    "image_size": [
+      256,
+      256
+    ],
+    "geometry": "unchanged open quad; no displacement or actual relief",
+    "evaluated_subject": {
+      "vertices": 4,
+      "faces": 1,
+      "boundary_edges": 4,
+      "nonmanifold_edges": 4,
+      "absolute_signed_volume": 0.12799999904632564,
+      "bounds": [
+        [
+          -1,
+          -0.8,
+          0.12
+        ],
+        [
+          1,
+          0.8,
+          0.12
+        ]
+      ],
+      "materials": [
+        "ManualResearch_NormalData"
+      ],
+      "material_face_counts": {
+        "0": 1
+      },
+      "instances": [],
+      "instance_count": 0
+    }
+  },
+  "normal_gl": {
+    "color_space": "Non-Color",
+    "convention": "OPENGL",
+    "image_uv": "SurfaceUV",
+    "tangent_uv": "SurfaceUV",
+    "strength": 1,
+    "normal_space": "TANGENT",
+    "base": "DISPLACED",
+    "interpolation": "Linear",
+    "image_size": [
+      256,
+      256
+    ],
+    "geometry": "unchanged open quad; no displacement or actual relief",
+    "evaluated_subject": {
+      "vertices": 4,
+      "faces": 1,
+      "boundary_edges": 4,
+      "nonmanifold_edges": 4,
+      "absolute_signed_volume": 0.12799999904632564,
+      "bounds": [
+        [
+          -1,
+          -0.8,
+          0.12
+        ],
+        [
+          1,
+          0.8,
+          0.12
+        ]
+      ],
+      "materials": [
+        "ManualResearch_NormalData.001"
+      ],
+      "material_face_counts": {
+        "0": 1
+      },
+      "instances": [],
+      "instance_count": 0
+    }
+  },
+  "normal_dx_wrong": {
+    "color_space": "Non-Color",
+    "convention": "DIRECTX",
+    "image_uv": "SurfaceUV",
+    "tangent_uv": "SurfaceUV",
+    "strength": 1,
+    "normal_space": "TANGENT",
+    "base": "DISPLACED",
+    "interpolation": "Linear",
+    "image_size": [
+      256,
+      256
+    ],
+    "geometry": "unchanged open quad; no displacement or actual relief",
+    "evaluated_subject": {
+      "vertices": 4,
+      "faces": 1,
+      "boundary_edges": 4,
+      "nonmanifold_edges": 4,
+      "absolute_signed_volume": 0.12799999904632564,
+      "bounds": [
+        [
+          -1,
+          -0.8,
+          0.12
+        ],
+        [
+          1,
+          0.8,
+          0.12
+        ]
+      ],
+      "materials": [
+        "ManualResearch_NormalData.002"
+      ],
+      "material_face_counts": {
+        "0": 1
+      },
+      "instances": [],
+      "instance_count": 0
+    }
+  },
+  "normal_srgb_wrong": {
+    "color_space": "sRGB",
+    "convention": "OPENGL",
+    "image_uv": "SurfaceUV",
+    "tangent_uv": "SurfaceUV",
+    "strength": 1,
+    "normal_space": "TANGENT",
+    "base": "DISPLACED",
+    "interpolation": "Linear",
+    "image_size": [
+      256,
+      256
+    ],
+    "geometry": "unchanged open quad; no displacement or actual relief",
+    "evaluated_subject": {
+      "vertices": 4,
+      "faces": 1,
+      "boundary_edges": 4,
+      "nonmanifold_edges": 4,
+      "absolute_signed_volume": 0.12799999904632564,
+      "bounds": [
+        [
+          -1,
+          -0.8,
+          0.12
+        ],
+        [
+          1,
+          0.8,
+          0.12
+        ]
+      ],
+      "materials": [
+        "ManualResearch_NormalData.003"
+      ],
+      "material_face_counts": {
+        "0": 1
+      },
+      "instances": [],
+      "instance_count": 0
+    }
+  },
+  "normal_uv_wrong": {
+    "color_space": "Non-Color",
+    "convention": "OPENGL",
+    "image_uv": "SurfaceUV",
+    "tangent_uv": "RotatedTangents",
+    "strength": 1,
+    "normal_space": "TANGENT",
+    "base": "DISPLACED",
+    "interpolation": "Linear",
+    "image_size": [
+      256,
+      256
+    ],
+    "geometry": "unchanged open quad; no displacement or actual relief",
+    "evaluated_subject": {
+      "vertices": 4,
+      "faces": 1,
+      "boundary_edges": 4,
+      "nonmanifold_edges": 4,
+      "absolute_signed_volume": 0.12799999904632564,
+      "bounds": [
+        [
+          -1,
+          -0.8,
+          0.12
+        ],
+        [
+          1,
+          0.8,
+          0.12
+        ]
+      ],
+      "materials": [
+        "ManualResearch_NormalData.004"
+      ],
+      "material_face_counts": {
+        "0": 1
+      },
+      "instances": [],
+      "instance_count": 0
+    }
+  },
+  "assertions_passed": true,
+  "observed_on": "2026-12-05",
+  "source_sha256": {
+    "src/vrecon/scene/manual_cloth.py": "1d4b8042fbb4511bf5c2f8898c1586ad93c0decaa90de7f4c1a9d7bb14114f31",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74",
+    "src/vrecon/scene/manual_materials.py": "89c8c9b87122e5d20639eb9ab62f5e32915e3f10bc3be657bb0783ad94c9bcb4",
+    "src/vrecon/scene/manual_glass.py": "daac1eb38cc713be52486100239c020f9638afb03fb46c8ff781a1dde8d5e430",
+    "scripts/knowledge/research/make_normal_fixture.py": "874f3108718e331420849235062ac29b92a67c236c950a473fa54bbb27f7d3b3"
+  },
+  "fixture": {
+    "file": "analytic_normal_opengl.png",
+    "size": [
+      256,
+      256
+    ],
+    "channels": "RGB, 8-bit PNG, opaque",
+    "meaning": "Normalized analytic direction field; no photograph, bake, imported material or calibrated physical relief.",
+    "formula": "normalize((-0.65*cos(8*pi*u), -0.35*cos(6*pi*v), 1)); RGB=(normal+1)/2",
+    "row_order": "Top row v=1; u increases left to right. OpenGL positive-Y encoding.",
+    "sha256": "b79cfa5e7501e18336c27b0b3e9efdf4aefd46bedd0bd02deccdca6770c26cc5"
+  }
+}

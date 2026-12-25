@@ -1,0 +1,36 @@
+{
+  "scope": "Blender 5.2 animation camera, output and retiming documentation",
+  "manual_figure_sha256": {
+    "copy_global_transform-fix_to_camera.webp": "cc73011854b6ef2d8f9a22f5c08be908ca95a232bd7ea091fc3e0ed65c8f1317",
+    "copy_global_transform-main.webp": "41029ce1feb6609706fbc58b84ef042aad6abfdbe93947e76d0c9b665913d15a",
+    "copy_global_transform-mirror_options.webp": "b8847fbcbe2eba23fe344c473616cbc5695459213d8eeb89d58f1c034513299d",
+    "copy_global_transform-relative.webp": "44e5875275a829970a884b7ec7644d722e6454bdf2297551c0b0cb69f7240c29",
+    "editors_3dview_navigate_camera-view_cameras.png": "c977e08cd8904b8bb4eeed8c1061bd4e2a15b6a83b21704022c18e5edde5aa0f",
+    "editors_3dview_navigate_camera-view_example.png": "dd5ab9ae0ed01f8780acf80eef70d49a02f7434d0a37926aafd2c01016102dd4",
+    "render_eevee_render-settings_motion-blur_1step-fx.png": "898efe4cb2393dfa7ae6056b3bd1e04a0edf058e4aad7618fd2052a4541d4a68",
+    "render_eevee_render-settings_motion-blur_1step-nofx.png": "c9722b2b13f30f18aec6747559f6b05ad1830d3fdd1daeac68062c9b30e8d35a",
+    "render_eevee_render-settings_motion-blur_32step-fx.png": "614a812315779ecc8fc33774c392412eaf044c2506f0e8e2d89b8f3edddf4706",
+    "render_eevee_render-settings_motion-blur_32step-nofx.png": "41a17d59adf1145b7199ff97bc8004640a46ee41f71a8bc37e7daf80bb2df0cb",
+    "render_eevee_render-settings_motion-blur_4step-fx.png": "bd6105514c8a0ef0dd995028e237bc4895d3c614c4514db63977fe07a872611a",
+    "render_eevee_render-settings_motion-blur_4step-nofx.png": "51a20be4a98fa530e996ae35976b8f0c50ff2fdc9994a848c503cebfae8940c7",
+    "render_output_properties_output_panel.png": "bb9026ef5ff63541575bcbab5c80cebda0926504b7571ef06d109f15ab60e93e",
+    "render_output_properties_output_video-encoding-panel.png": "2ba1d7fd7b0a94ee6afdc1c1d03272152ae5bb686d9e02daffda5ea11b9a99f2",
+    "render_output_properties_post-processing_panel.png": "bada001166bb41d6ac9c5acdff278f3c42a3a630027c247cd87f75177a225761",
+    "video-editing_sequencer_strips_effects_speed-control_keyframing.png": "071638f4fdb51ad7664c86fd1612929f3078e4b18f366c376833bd753bf1fcf5"
+  },
+  "manual_contact_sheets": {
+    "manual_animation_01.png": "70cf018d45e0193dd4709270f68d462902d135680e1d1d6b33fcf5ce86425c25",
+    "manual_animation_02.png": "ffda604db1fcad087ebc4e535b980a385c4bcf3309b80578e10f647061924df8",
+    "manual_animation_03.png": "e60a59385a125f492caad5926014756fd39fab9a3cd094c4b9e096d124ae1ad7",
+    "manual_animation_04.png": "86469951411d74dec3598dd8405a30f7e49bda77ac378526f95b8f32c0163350",
+    "manual_animation_05.png": "3ceb97d3e21b4282409944d4ac643f38b73c9b684276d8fea8f6ebcc8ff553a5",
+    "manual_animation_06.png": "b95f05e11e2407400739ae8e5351ab47fde0fc609716f48321604b72585f6c49",
+    "manual_animation_07.png": "5817fc97769b2ff0cbc4b5012eff94ea2d7e1a88b9c7f51aadf3f1806588f19e",
+    "manual_animation_08.png": "73fcca382cdae713c03cb561bbd5cd91788acf024e02137369919bc8133ed623",
+    "manual_animation_09.png": "428fadde3802be30ddfb8d5c40d78704ea09aaf70fc372d03f0d4ffcd7f5819f",
+    "manual_animation_actions_slots_diagram_many_objects.png": "90efd30a558883d4581a4e15de5bfbd84820cdf494087b990d27f5702f5c42c8",
+    "manual_animation_actions_slots_diagram_object_and_material.png": "b54948018416581216de099e350dbb785402ae5b6f26ad95f6ac777e8b015a13",
+    "manual_new_01.png": "a49be9f3642523eab5c5f0687ee49caabb891c1391613eb35e34f03c64d60f77",
+    "manual_new_02.png": "9c02638f391304f8fdf5c8d8ec27449400c3e615fd2545611503280fe274b59f"
+  }
+}

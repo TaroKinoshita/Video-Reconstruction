@@ -1,0 +1,30 @@
+[
+  {
+    "page": "render/shader_nodes/input/camera_data.html",
+    "findings": "View Vector is a normalized camera-space vector from camera to shading point. Inspect View Z Depth and View Distance separately when designing a depth cue. The page gives terse descriptions and no numerical off-axis example."
+  },
+  {
+    "page": "render/shader_nodes/input/fresnel.html",
+    "findings": "Computes an angle-dependent dielectric reflection weight from IOR and normal. At grazing angles more light reflects. The remaining weight describes refraction in the simple layer model. Use appropriate shader lobes and verify camera and shadow paths separately."
+  },
+  {
+    "page": "render/shader_nodes/input/layer_weight.html",
+    "findings": "Blend biases weights toward zero or one. Fresnel provides a layering weight using a normalized control and Facing tracks the viewing angle. The controls differ from the physical IOR input of the Fresnel node."
+  },
+  {
+    "page": "render/shader_nodes/shader/holdout.html",
+    "findings": "Creates a zero-alpha region intended for compositing. A matte hole does not create physical glazing or an exterior behind the window."
+  },
+  {
+    "page": "render/shader_nodes/shader/ray_portal.html",
+    "findings": "Cycles transports incoming rays, preserving passes similarly to Transparent and consuming transparent bounces. Transport is one-way per surface. Position defaults to the current position and Direction to the negated Incoming vector. Light sampling can be noisy or fail for small lights. The examples distinguish ray offsets, paired gateways and replacing origin and direction for a camera feed."
+  },
+  {
+    "page": "render/shader_nodes/input/raycast.html",
+    "findings": "Reports the first surface hit with distance, position and normal; misses return Length and zero position. Cycles shader rays treat geometry as opaque and support hit attributes. EEVEE uses screen-space limits, does not return hit attributes, and supports raycast visibility exclusion. This node differs from a Python geometry query or a direct-light transport test."
+  },
+  {
+    "page": "render/shader_nodes/shader/specular_bsdf.html",
+    "findings": "The manual limits this specular-workflow closure to EEVEE and warns that energy conservation is not guaranteed. Facing reflectance is specified independently. The dielectric normal-incidence formula is a reference for suitable materials. Transparency is inverted alpha and has a material mode prerequisite in the documented workflow. Verify the current shader and material controls before using the page's legacy blend wording."
+  }
+]

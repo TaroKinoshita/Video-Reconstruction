@@ -1,0 +1,22 @@
+# Preserve and validate a matched camera projection
+
+- Status: native projection checks plus perspective/lens/dolly/shift/tilt/orthographic renders checked in Blender 5.2.0.
+- Keep the reconstructed/matched camera fixed for the reference shot; create separate presentation cameras deliberately.
+- Record camera type, `lens`, `sensor_fit`, sensor dimensions, pose, shifts, output resolution and pixel aspect together.
+- Diagnostic baseline: PERSP, lens 35 mm, sensor width 36 mm, HORIZONTAL fit, 480 × 400 square pixels; not inferred film metadata.
+- At fixed pose, lens 70 doubles the tested central projected width. Doubling sensor width too restores the baseline projection.
+- Dolly to twice the distance with twice the lens matches one depth plane while changing near/far proportions.
+- Don't move every prop or change geometry merely to compensate for an incorrect camera contract.
+- `camera.angle_y` alone did not equal the output's vertical FOV in the tested HORIZONTAL/aspect setup; inspect actual view_frame/projection.
+- `shift_y=0.16` on a level test camera preserved vertical lines; tilting upward produced convergence.
+- Shift reframes an existing orientation; it does not undo arbitrary tilt or replace solving pose.
+- ORTHO uses `ortho_scale` and has depth-independent apparent widths; it is a distinct projection, not generic telephoto compression.
+- Clip Start/End affect direct visibility; off-frame/range geometry can still influence indirect light per source.
+- Detail policy (inference): preserve the same matched camera for all object LODs; inspect important silhouettes, ordinary proportions and background closure.
+- Failure: center looks right but near props too large → revisit pose/depth, not only focal length.
+- Failure: verticals converge unexpectedly → inspect camera orientation before using shift or reshaping the set.
+- Check: do multi-depth scale/overlap relationships match? If no, repair projection/pose/depth jointly.
+- Check: is intended framing unchanged at the actual output aspect? If no, include sensor fit and pixel aspect in the contract.
+- Sources: Cameras; Output Format; Cycles Cameras is documentation/API-only for panoramic/custom modes.
+- Evidence: `../evidence/camera_color_probe_5_2_0.json`, `../evidence/camera_color_renders_5_2_0.json`; perspective/orientation sheets.
+- Limits: actual camera fitting, lens distortion, panoramic/custom models, clipping-indirect tests and film tracking remain unimplemented/unvalidated.

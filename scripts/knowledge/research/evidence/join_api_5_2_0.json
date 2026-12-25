@@ -1,0 +1,310 @@
+{
+  "version": "5.2.0 LTS",
+  "nodes": {
+    "GeometryNodeCurveSetHandles": {
+      "properties": {
+        "handle_type": {
+          "items": [
+            "FREE",
+            "AUTO",
+            "VECTOR",
+            "ALIGN"
+          ],
+          "flags": false,
+          "value": "AUTO"
+        },
+        "mode": {
+          "items": [
+            "LEFT",
+            "RIGHT"
+          ],
+          "flags": true,
+          "value": [
+            "LEFT",
+            "RIGHT"
+          ]
+        }
+      },
+      "inputs": [
+        {
+          "name": "Curve",
+          "identifier": "Curve",
+          "type": "GEOMETRY",
+          "default": null,
+          "default_input": null
+        },
+        {
+          "name": "Selection",
+          "identifier": "Selection",
+          "type": "BOOLEAN",
+          "default": true,
+          "default_input": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Curve",
+          "type": "GEOMETRY"
+        }
+      ]
+    },
+    "GeometryNodeSetCurveHandlePositions": {
+      "properties": {
+        "mode": {
+          "items": [
+            "LEFT",
+            "RIGHT"
+          ],
+          "flags": false,
+          "value": "LEFT"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Curve",
+          "identifier": "Curve",
+          "type": "GEOMETRY",
+          "default": null,
+          "default_input": null
+        },
+        {
+          "name": "Selection",
+          "identifier": "Selection",
+          "type": "BOOLEAN",
+          "default": true,
+          "default_input": null
+        },
+        {
+          "name": "Position",
+          "identifier": "Position",
+          "type": "VECTOR",
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "default_input": null
+        },
+        {
+          "name": "Offset",
+          "identifier": "Offset",
+          "type": "VECTOR",
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "default_input": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Curve",
+          "type": "GEOMETRY"
+        }
+      ]
+    },
+    "GeometryNodeInputCurveHandlePositions": {
+      "properties": {},
+      "inputs": [
+        {
+          "name": "Relative",
+          "identifier": "Relative",
+          "type": "BOOLEAN",
+          "default": false,
+          "default_input": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Left",
+          "type": "VECTOR"
+        },
+        {
+          "name": "Right",
+          "type": "VECTOR"
+        }
+      ]
+    },
+    "GeometryNodeCurveHandleTypeSelection": {
+      "properties": {
+        "handle_type": {
+          "items": [
+            "FREE",
+            "AUTO",
+            "VECTOR",
+            "ALIGN"
+          ],
+          "flags": false,
+          "value": "AUTO"
+        },
+        "mode": {
+          "items": [
+            "LEFT",
+            "RIGHT"
+          ],
+          "flags": true,
+          "value": [
+            "LEFT",
+            "RIGHT"
+          ]
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Selection",
+          "type": "BOOLEAN"
+        }
+      ]
+    },
+    "GeometryNodeMergeByDistance": {
+      "properties": {},
+      "inputs": [
+        {
+          "name": "Geometry",
+          "identifier": "Geometry",
+          "type": "GEOMETRY",
+          "default": null,
+          "default_input": null
+        },
+        {
+          "name": "Selection",
+          "identifier": "Selection",
+          "type": "BOOLEAN",
+          "default": true,
+          "default_input": null
+        },
+        {
+          "name": "Mode",
+          "identifier": "Mode",
+          "type": "MENU",
+          "default": "All",
+          "default_input": null
+        },
+        {
+          "name": "Distance",
+          "identifier": "Distance",
+          "type": "VALUE",
+          "default": 0.0010000000474974513,
+          "default_input": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Geometry",
+          "type": "GEOMETRY"
+        }
+      ]
+    },
+    "GeometryNodeMeshToCurve": {
+      "properties": {
+        "mode": {
+          "items": [
+            "EDGES",
+            "FACES"
+          ],
+          "flags": false,
+          "value": "EDGES"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Mesh",
+          "identifier": "Mesh",
+          "type": "GEOMETRY",
+          "default": null,
+          "default_input": null
+        },
+        {
+          "name": "Selection",
+          "identifier": "Selection",
+          "type": "BOOLEAN",
+          "default": true,
+          "default_input": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Curve",
+          "type": "GEOMETRY"
+        }
+      ]
+    },
+    "GeometryNodeCurveSplineType": {
+      "properties": {
+        "spline_type": {
+          "items": [
+            "CATMULL_ROM",
+            "POLY",
+            "BEZIER",
+            "NURBS"
+          ],
+          "flags": false,
+          "value": "POLY"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Curve",
+          "identifier": "Curve",
+          "type": "GEOMETRY",
+          "default": null,
+          "default_input": null
+        },
+        {
+          "name": "Selection",
+          "identifier": "Selection",
+          "type": "BOOLEAN",
+          "default": true,
+          "default_input": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Curve",
+          "type": "GEOMETRY"
+        }
+      ]
+    },
+    "GeometryNodeJoinGeometry": {
+      "properties": {},
+      "inputs": [
+        {
+          "name": "Geometry",
+          "identifier": "Geometry",
+          "type": "GEOMETRY",
+          "default": null,
+          "default_input": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Geometry",
+          "type": "GEOMETRY"
+        }
+      ]
+    }
+  },
+  "position_default_probe": {
+    "position_socket": {
+      "assigned_default": [
+        0.20000000298023224,
+        0.8999999761581421,
+        0.10000000149011612
+      ],
+      "hide_value": true,
+      "is_linked": false,
+      "type": "VECTOR"
+    },
+    "combine_xyz_inputs": [
+      "X",
+      "Y",
+      "Z"
+    ]
+  },
+  "multi_input_order_api": {
+    "swap_method": true,
+    "doc": "NodeLink.swap_multi_input_sort_id(other)\nSwap the order of two links connected to the same multi-input socket"
+  }
+}

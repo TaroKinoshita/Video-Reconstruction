@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "08B",
+  "status": "local_metadata_only_no_server",
+  "coverage": "Two 08B cards plus nine prior metadata records; 31 of 42 cards remain unnormalized.",
+  "alias_status": "Project vocabulary, not model/retrieval-quality evaluated.",
+  "entries": [
+    {
+      "id": "cloth_self_contact",
+      "card": "cards/cloth_self_contact.md",
+      "card_sha256": "6c16d78344ddaf2519ed81077207385a0dffbb56e6e3b2122ff770344e6c5a82",
+      "tags": [
+        "cloth",
+        "self collision",
+        "fold",
+        "quality",
+        "distance",
+        "exclusion"
+      ],
+      "japanese_aliases": [
+        "自己衝突",
+        "布の重なり",
+        "折り目の貫通"
+      ],
+      "symptoms": [
+        "Upper layer ends below lower layer",
+        "Wide contact distance inflates fold",
+        "Plausible fold still has geometric crossings"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "One connected raw Cloth fold plus local group data API; selected static-pose Cycles CPU renders; no global/animated/physical calibration.",
+      "mandatory_conditions": [
+        "One pinned planar lower panel/connected return flap, fixed local static geometry; no external collider or general collision certification.",
+        "Keep both step/iteration budgets, exclusion membership, raw geometry and distance/mesh scale; conditional samples are not global clearances."
+      ],
+      "source_sha256": {
+        "physics/cloth/settings/collisions.html": "38a8dd6010f2cecd41605bee12f30fb83ef2372166859f087aa4b479f1a83b58"
+      },
+      "claims": [
+        {
+          "id": "self-region-order",
+          "statement": "Selected upper-footprint samples stayed above the pinned panel with regular self-contact, while Off ended below it.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/selfcontact_probe_5_2_0.json#/cases/self_on",
+          "supporting_evidence_refs": [
+            "evidence/selfcontact_probe_5_2_0.json#/cases/self_off",
+            "evidence/selfcontact_renders_5_2_0.json#/records/1",
+            "evidence/selfcontact_renders_5_2_0.json#/records/0"
+          ]
+        },
+        {
+          "id": "wide-fold-response",
+          "statement": "Wide self distance strongly lifted/crumpled this fold; changed footprint means are not matched-population clearance.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/selfcontact_probe_5_2_0.json#/cases/self_wide",
+          "supporting_evidence_refs": [
+            "evidence/selfcontact_renders_5_2_0.json#/records/7",
+            "evidence/selfcontact_renders_5_2_0.json#/records/6"
+          ]
+        },
+        {
+          "id": "joint-budget-crossings",
+          "statement": "Joint low budgets produced 13 upper-edge/lower-panel intersections; the isolated low-budget controls had none in the sampled frame.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/selfcontact_probe_5_2_0.json#/cases/self_low_quality",
+          "supporting_evidence_refs": [
+            "evidence/selfcontact_probe_5_2_0.json#/cases/self_low_steps",
+            "evidence/selfcontact_probe_5_2_0.json#/cases/self_low_iterations",
+            "evidence/selfcontact_renders_5_2_0.json#/records/5"
+          ]
+        },
+        {
+          "id": "full-exclusion-off-match",
+          "statement": "Full-weight whole-mesh exclusion matched the Off final vertex positions exactly.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/selfcontact_probe_5_2_0.json#/exclude_vs_off_max_vertex_error",
+          "supporting_evidence_refs": [
+            "evidence/selfcontact_renders_5_2_0.json#/records/3"
+          ]
+        }
+      ],
+      "detail_notes": "SELF_CONTACT_READING.md",
+      "pitfalls_and_checks": "SELF_CONTACT_PITFALLS.md"
+    },
+    {
+      "id": "physics_vertex_groups",
+      "card": "cards/physics_vertex_groups.md",
+      "card_sha256": "f293ac826b4c019137c72ab0ac08620d95e98c922428c51a2d0aa0dc27090d02",
+      "tags": [
+        "vertex group",
+        "membership",
+        "weight",
+        "lock",
+        "normalization",
+        "pin"
+      ],
+      "japanese_aliases": [
+        "頂点グループ",
+        "重み",
+        "物理マスク"
+      ],
+      "symptoms": [
+        "Unrelated physics masks change after normalization",
+        "Locked group changes through Python",
+        "Zero weight confused with missing membership"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "One connected raw Cloth fold plus local group data API; selected static-pose Cycles CPU renders; no global/animated/physical calibration.",
+      "mandatory_conditions": [
+        "Physics pin/exclusion roles are separate from bone-deform normalization; consumer semantics determine how weights matter.",
+        "Direct data-API tests do not certify every UI/operator/modifier; partial and zero-weight exclusion behavior is not tested."
+      ],
+      "source_sha256": {
+        "modeling/meshes/properties/vertex_groups/introduction.html": "5e487be4162e79a4b392013d457450b06f5a0adcde8d9e6ce1143db12775bad0",
+        "modeling/meshes/properties/vertex_groups/vertex_groups.html": "c311abe470e6d5522ad59e123e76bea4f623629750665976cd10e83c2fa1c809",
+        "modeling/meshes/properties/vertex_groups/assigning_vertex_group.html": "535ad32899e0b3f9ce0bbadc085d59e2d18d37813247bef08a80edf6171388b3",
+        "modeling/meshes/properties/vertex_groups/vertex_weights.html": "e12814b562a491415d43d4c22d9350b29270190a1d59f2b637fea330ee0ac22c"
+      },
+      "claims": [
+        {
+          "id": "independent-group-sum",
+          "statement": "One vertex accepted weights 1 in two independent groups, with total 2.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/selfcontact_probe_5_2_0.json#/vertex_groups"
+        },
+        {
+          "id": "zero-versus-removed",
+          "statement": "Stored zero weight read back as 0; removed membership raised a lookup error without deleting vertices.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/selfcontact_probe_5_2_0.json#/vertex_groups"
+        },
+        {
+          "id": "lock-api-scope",
+          "statement": "Direct Python add changed the stored weight to .25 while lock_weight remained true.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/selfcontact_probe_5_2_0.json#/vertex_groups"
+        },
+        {
+          "id": "cloth-reference-rename",
+          "statement": "This Cloth pin reference followed group rename; no universal modifier rename behavior is inferred.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/selfcontact_probe_5_2_0.json#/vertex_groups"
+        }
+      ],
+      "detail_notes": "SELF_CONTACT_READING.md",
+      "pitfalls_and_checks": "SELF_CONTACT_PITFALLS.md"
+    }
+  ]
+}

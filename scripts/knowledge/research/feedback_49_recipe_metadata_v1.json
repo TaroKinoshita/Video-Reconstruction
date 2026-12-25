@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F49",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Thirty-seven priority construction and selection pages, 49 source figures and a circular trim placement technique.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "circular_trim_end_clearance",
+      "card": "cards/circular_trim_end_clearance.md",
+      "card_sha256": "8c96514c27b443b1d41ec50315d2fca3c18ea5c473fb0d966d859e665fffbf6a",
+      "tags": [
+        "curved trim",
+        "brass nailhead spacing",
+        "open circular arc",
+        "end margin",
+        "chord distance"
+      ],
+      "search_phrases": [
+        "brass nailheads overlap on a curved rail",
+        "one end of the nailhead row has an odd gap",
+        "fit trim with matching margins on a circular arc"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Brass nailheads overlap on a curved rail",
+        "One end of the nailhead row has an odd gap"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Measured equal round heads on one open circular arc in Blender, with three Cycles CPU renders.",
+      "mandatory_conditions": [
+        "Use the circular centerline radius and the footprint diameter for equal round heads.",
+        "Reserve center margins at both cut ends and convert the required straight chord to an arc interval.",
+        "Measure the gap from placed head centers and verify both ends at the shot camera."
+      ],
+      "application_checks": [
+        "Use the circular centerline radius and the footprint diameter for equal round heads.",
+        "Reserve center margins at both cut ends and convert the required straight chord to an arc interval.",
+        "Measure the gap from placed head centers and verify both ends at the shot camera."
+      ],
+      "detail_notes": "FEEDBACK_49_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_49_READING.md",
+      "source_sha256": {
+        "modeling/geometry_nodes/mesh/primitives/mesh_line.html": "d347a1b12dca1a6d90c47c814cb1bb47a9919240a275003c3b5744d8eab291b4",
+        "modeling/geometry_nodes/curve/operations/resample_curve.html": "451bbaaf491b2427340c39461ae7631f9cdc6d7fe3a8aa0146f2570d00d60dcc"
+      },
+      "claims": [
+        {
+          "id": "chord-and-end-clearance",
+          "statement": "The fitted 15-head row exceeded the minimum neighbor clearance and retained equal 40 mm center margins at both ends.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_49_renders_5_2_0.json#/cases",
+          "supporting_evidence_refs": [
+            "evidence/feedback_49_renders_5_2_0.json#/records",
+            "evidence/feedback_49_renders_5_2_0.json#/minimum_arc_step_m"
+          ]
+        },
+        {
+          "id": "f63-checker-control",
+          "statement": "The linked checker passed its fixture and failed the deliberate broken control.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/feedback_63_checker_controls.json#/circular_trim_end_clearance"
+        }
+      ]
+    }
+  ]
+}

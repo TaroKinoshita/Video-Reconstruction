@@ -1,0 +1,23 @@
+# Geometry Nodes output — geometry versus individual props
+- Scope: local Object Info prototype and static 24-instance fixture, Blender 5.2.0.
+- Inspect both evaluated mesh and depsgraph `object_instances`/`is_instance`.
+- Instance output can show 0 owner mesh vertices while displaying many props.
+- GeometryNodeRealizeInstances creates geometry inside its owner, not one Object per prop.
+- Tested 24 boxes → one owner mesh with 192 vertices/144 faces, no generated instances.
+- For separate Objects, use scoped `bpy.ops.object.duplicates_make_real` on the instance owner.
+- Tested `use_base_parent=True`, `use_hierarchy=True`; audit actual matrices and hierarchy.
+- GN modifier remained enabled and generated 24 instances after 24 Objects were copied.
+- Explicitly disable retained generator modifier viewport/render output and hide emitter rendering.
+- Preserve the construction-root transform; copied props may still be its children.
+- Copy each required mesh (`obj.data.copy()`); extraction alone still shares source mesh.
+- Repair yielded 24 unique prop meshes, no generated instances, source mesh users=1.
+- Maximum world-matrix element difference <1.5e-7; fixture materials remain deliberately shared.
+- Counts/sizes/tolerances are diagnostic evidence, not a general extraction guarantee.
+- Important LOD (inference): independent geometry/materials wherever individual editing is promised.
+- Ordinary LOD (inference): reuse source construction, then verify required independent data.
+- Background LOD (inference): simplify source; final editability requirements still apply.
+- Failure: doubled props → inspect generator still active after Object extraction.
+- Failure: only one editable Object → distinguish Realize node from Object extraction.
+- Check: conversion keeps intended layout without duplication? If no, inspect owner/modifier/counts.
+- Sources: Instance on Points, Realize Instances, Object Info; prior Apply study; `../SCATTER_READING.md`.
+- Evidence: `../evidence/scatter_probe_5_2_0.json#/objects_from_instances`, `../evidence/scatter_renders_5_2_0.json`.

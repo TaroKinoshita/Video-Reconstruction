@@ -1,0 +1,702 @@
+{
+  "records": [
+    {
+      "case": "annulus_triangles",
+      "image": "runs/manual_5_2/experiments/closure_03/annulus_triangles.png",
+      "render_invocations": 1,
+      "parameters": {
+        "vertices": 8,
+        "edges": 16,
+        "faces": 8,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 8,
+        "nonmanifold_edges": 8,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 0,
+        "bounds": [
+          [
+            -1,
+            -1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "vertices_coordinates": [
+          [
+            -1,
+            -1,
+            0
+          ],
+          [
+            1,
+            -1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            -1,
+            1,
+            0
+          ],
+          [
+            -0.6000000238418579,
+            -0.6000000238418579,
+            0
+          ],
+          [
+            0.6000000238418579,
+            -0.6000000238418579,
+            0
+          ],
+          [
+            0.6000000238418579,
+            0.6000000238418579,
+            0
+          ],
+          [
+            -0.6000000238418579,
+            0.6000000238418579,
+            0
+          ]
+        ],
+        "face_centers_and_normals": [
+          {
+            "center": [
+              0.8666666746139526,
+              0.20000001788139343,
+              0
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "area": 0.3999999761581421
+          },
+          {
+            "center": [
+              0.20000001788139343,
+              0.8666666746139526,
+              0
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "area": 0.3999999761581421
+          },
+          {
+            "center": [
+              -0.3333333432674408,
+              0.7333333492279053,
+              0
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "area": 0.24000006914138794
+          },
+          {
+            "center": [
+              -0.8666666746139526,
+              0.20000001788139343,
+              0
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "area": 0.3999999761581421
+          },
+          {
+            "center": [
+              0.7333333492279053,
+              -0.3333333432674408,
+              0
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "area": 0.24000000953674316
+          },
+          {
+            "center": [
+              -0.7333333492279053,
+              -0.3333333432674408,
+              0
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "area": 0.24000000953674316
+          },
+          {
+            "center": [
+              0.3333333432674408,
+              -0.7333333492279053,
+              0
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "area": 0.24000012874603271
+          },
+          {
+            "center": [
+              -0.20000001788139343,
+              -0.8666666746139526,
+              0
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "area": 0.39999985694885254
+          }
+        ],
+        "surface_area": 2.560000002384186,
+        "face_sizes": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "vertical_ray_hits": {
+          "center": 0,
+          "frame": 1
+        }
+      },
+      "limits": "Annular diagnostics are intentionally single surfaces, not thick solids. Bridge has two explicitly filled ends; no wall thickness/interior.",
+      "sha256": "baad7274f53fffc92467bb67c9ec222e1af29ef4acb7ee9f16a8b5b31e09990b"
+    },
+    {
+      "case": "annulus_context",
+      "image": "runs/manual_5_2/experiments/closure_03/annulus_context.png",
+      "render_invocations": 1,
+      "parameters": {
+        "vertices": 8,
+        "edges": 8,
+        "faces": 2,
+        "component_vertex_counts": [
+          4,
+          4
+        ],
+        "boundary_edges": 8,
+        "nonmanifold_edges": 8,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 0,
+        "bounds": [
+          [
+            -1,
+            -1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "vertices_coordinates": [
+          [
+            -1,
+            -1,
+            0
+          ],
+          [
+            1,
+            -1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            -1,
+            1,
+            0
+          ],
+          [
+            -0.6000000238418579,
+            -0.6000000238418579,
+            0
+          ],
+          [
+            0.6000000238418579,
+            -0.6000000238418579,
+            0
+          ],
+          [
+            0.6000000238418579,
+            0.6000000238418579,
+            0
+          ],
+          [
+            -0.6000000238418579,
+            0.6000000238418579,
+            0
+          ]
+        ],
+        "face_centers_and_normals": [
+          {
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "area": 4
+          },
+          {
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "area": 1.440000057220459
+          }
+        ],
+        "surface_area": 5.440000057220459,
+        "face_sizes": [
+          4,
+          4
+        ],
+        "vertical_ray_hits": {
+          "center": 2,
+          "frame": 1
+        }
+      },
+      "limits": "Annular diagnostics are intentionally single surfaces, not thick solids. Bridge has two explicitly filled ends; no wall thickness/interior.",
+      "sha256": "50b3a42f3b636af9c73b4383cf822e3f25cea53ad447ddcacb41c0e89169ae64"
+    },
+    {
+      "case": "bridge_capped",
+      "image": "runs/manual_5_2/experiments/closure_03/bridge_capped.png",
+      "render_invocations": 1,
+      "parameters": {
+        "vertices": 16,
+        "edges": 24,
+        "faces": 10,
+        "component_vertex_counts": [
+          16
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 2.386485278606415,
+        "bounds": [
+          [
+            -0.75,
+            -0.75,
+            -0.75
+          ],
+          [
+            0.75,
+            0.75,
+            0.75
+          ]
+        ],
+        "vertices_coordinates": [
+          [
+            0.75,
+            0,
+            -0.75
+          ],
+          [
+            0.5303300619125366,
+            0.5303300619125366,
+            -0.75
+          ],
+          [
+            4.5924253663221344e-17,
+            0.75,
+            -0.75
+          ],
+          [
+            -0.5303300619125366,
+            0.5303300619125366,
+            -0.75
+          ],
+          [
+            -0.75,
+            9.184850732644269e-17,
+            -0.75
+          ],
+          [
+            -0.5303300619125366,
+            -0.5303300619125366,
+            -0.75
+          ],
+          [
+            -1.3777276760710893e-16,
+            -0.75,
+            -0.75
+          ],
+          [
+            0.5303300619125366,
+            -0.5303300619125366,
+            -0.75
+          ],
+          [
+            0.75,
+            0,
+            0.75
+          ],
+          [
+            0.5303300619125366,
+            0.5303300619125366,
+            0.75
+          ],
+          [
+            4.5924253663221344e-17,
+            0.75,
+            0.75
+          ],
+          [
+            -0.5303300619125366,
+            0.5303300619125366,
+            0.75
+          ],
+          [
+            -0.75,
+            9.184850732644269e-17,
+            0.75
+          ],
+          [
+            -0.5303300619125366,
+            -0.5303300619125366,
+            0.75
+          ],
+          [
+            -1.3777276760710893e-16,
+            -0.75,
+            0.75
+          ],
+          [
+            0.5303300619125366,
+            -0.5303300619125366,
+            0.75
+          ]
+        ],
+        "face_centers_and_normals": [
+          {
+            "center": [
+              0.6401650309562683,
+              -0.2651650309562683,
+              0
+            ],
+            "normal": [
+              0.9238794445991516,
+              -0.3826834559440613,
+              0
+            ],
+            "area": 0.8610377311706543
+          },
+          {
+            "center": [
+              0.2651650309562683,
+              -0.6401650905609131,
+              0
+            ],
+            "normal": [
+              0.3826834559440613,
+              -0.9238794445991516,
+              0
+            ],
+            "area": 0.8610377311706543
+          },
+          {
+            "center": [
+              -0.2651650309562683,
+              -0.6401650309562683,
+              0
+            ],
+            "normal": [
+              -0.3826834559440613,
+              -0.9238794445991516,
+              0
+            ],
+            "area": 0.8610377311706543
+          },
+          {
+            "center": [
+              -0.6401650905609131,
+              -0.2651650309562683,
+              0
+            ],
+            "normal": [
+              -0.9238794445991516,
+              -0.3826834559440613,
+              0
+            ],
+            "area": 0.8610377311706543
+          },
+          {
+            "center": [
+              -0.6401650309562683,
+              0.2651650309562683,
+              0
+            ],
+            "normal": [
+              -0.9238794445991516,
+              0.3826834559440613,
+              0
+            ],
+            "area": 0.8610377311706543
+          },
+          {
+            "center": [
+              -0.2651650309562683,
+              0.6401650905609131,
+              0
+            ],
+            "normal": [
+              -0.3826834559440613,
+              0.9238794445991516,
+              0
+            ],
+            "area": 0.8610377311706543
+          },
+          {
+            "center": [
+              0.2651650309562683,
+              0.6401650309562683,
+              0
+            ],
+            "normal": [
+              0.3826834559440613,
+              0.9238794445991516,
+              0
+            ],
+            "area": 0.8610377311706543
+          },
+          {
+            "center": [
+              0.6401650905609131,
+              0.2651650309562683,
+              0
+            ],
+            "normal": [
+              0.9238794445991516,
+              0.3826834559440613,
+              0
+            ],
+            "area": 0.8610377311706543
+          },
+          {
+            "center": [
+              0,
+              0,
+              -0.75
+            ],
+            "normal": [
+              3.746387022829367e-08,
+              0,
+              -1
+            ],
+            "area": 1.5909900665283203
+          },
+          {
+            "center": [
+              0,
+              0,
+              0.75
+            ],
+            "normal": [
+              3.746387022829367e-08,
+              0,
+              1
+            ],
+            "area": 1.5909900665283203
+          }
+        ],
+        "bridge_options": {
+          "use_pairs": false,
+          "use_cyclic": false,
+          "use_merge": false,
+          "merge_factor": 0,
+          "twist_offset": 0
+        },
+        "surface_area": 10.070281982421875,
+        "face_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          8,
+          8
+        ],
+        "vertical_ray_hits": {
+          "center": 2,
+          "frame": 0
+        }
+      },
+      "limits": "Annular diagnostics are intentionally single surfaces, not thick solids. Bridge has two explicitly filled ends; no wall thickness/interior.",
+      "sha256": "ed34ce8f6de69a241cb85287b77893582d9ca7a68548689cd671c3f7fdb21ab1"
+    }
+  ],
+  "observed_on": "2026-12-06",
+  "manual_source_sha256": {
+    "modeling/meshes/editing/face/fill.html": "d0c81fe73faf7b8baa28932a5408de280399d7d50e74427260bf20437d9ffa1a",
+    "modeling/meshes/editing/face/grid_fill.html": "c3ff6365d930e4c3fa21e751e6f4091aabdda30bee50194c779351b54fec7a33",
+    "modeling/meshes/editing/edge/bridge_edge_loops.html": "27f848fa57e83e2da73748d0afddb0f20c8458eb1280fe5828395f42e1e1e4d0",
+    "modeling/meshes/editing/mesh/merge.html": "2fe81315799429669b90104a678dfd14900e5341c9278779bbe9003cdbeb8c0d",
+    "modeling/meshes/editing/vertex/make_face_edge.html": "2edb1987ee8f0a06f6c927658fae8d34e1d25109106f91b20c8c4550d693bc53",
+    "modeling/modifiers/generate/weld.html": "46cf32e30063f8d01d7b68cdd31d681dd06497ab11b1e0db9bab451e717081eb"
+  },
+  "source_sha256": {
+    "src/vrecon/scene/manual_closure.py": "b05ee2a440715e41448858c657ee5d0218da6af9c5e6d464edbbc054abca17c5",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74",
+    "src/vrecon/scene/manual_editmesh.py": "9d6724bca1d1fca58c029542777b7fba0deb999d4f1b9cc5ba1d1bcab61648dc",
+    "scripts/knowledge/research/checkpoint_closure.py": "3e94413d48bfc70920a77e03a3d31726837df57385265d644dced643bd736f1c"
+  },
+  "source_figures_reviewed": {
+    "modeling/meshes/editing/face/fill.html": {
+      "modeling_meshes_editing_face_fill_holes.png": "d7747b58a43b2a8c81a8aec5cb3966bf66efb6eb3a5c90ba8d7a01cfd91fad15",
+      "modeling_meshes_editing_face_fill_holes-filled.png": "472538264e0e2a7959ace77b9986ca47fcd753d69eabe1a0d2ad7c6351b3dc41"
+    },
+    "modeling/meshes/editing/face/grid_fill.html": {
+      "modeling_meshes_editing_face_grid-fill_before.png": "4a92d7cc7e02c7482e29523339f0d5366aa00dc14ee1098e9a0dd9789f3d546b",
+      "modeling_meshes_editing_face_grid-fill_after.png": "237d8a175c128f645a82c7c033885b44db84afca0193805a7d1847861c6d8352"
+    },
+    "modeling/meshes/editing/edge/bridge_edge_loops.html": {
+      "modeling_meshes_editing_edge_bridge-edge-loops_interpolation-before.png": "6591cc57116c50c8f30c6bd92033467d6086dea5aa7af861fc145b8ad49dc7f1",
+      "modeling_meshes_editing_edge_bridge-edge-loops_interpolation-linear.png": "6e0acd9c5f802f60099609bc4c2d69ac428f33c4880ead2fee7fd472f9ccede0",
+      "modeling_meshes_editing_edge_bridge-edge-loops_interpolation-blend-path.png": "077a81c09e2f216674f85634a2405d3d31ab5bfb2f32b1147303ec5e128f4003",
+      "modeling_meshes_editing_edge_bridge-edge-loops_interpolation-blend-surface.png": "3c4c1ab4f0990e1a44bf0f8f7ac2e3c9ef812aa3a4a008dd5877ad03251d33d4",
+      "modeling_meshes_editing_edge_bridge-edge-loops_simple-before.png": "1f197542671f781043338687c8361e1b2c048798832217b31c03ec8cac7b82bc",
+      "modeling_meshes_editing_edge_bridge-edge-loops_simple-after.png": "46f4242ab80708e2ef6e5efd21b9ef63b5e5a38e254fd7eb343dcbea09edec24",
+      "modeling_meshes_editing_edge_bridge-edge-loops_uneven-before.png": "f9845e05165ee9b4a0769a2e6052887ff40bb610bbf66e751ccea409f1abaa4d",
+      "modeling_meshes_editing_edge_bridge-edge-loops_uneven-after.png": "c36051c52308fafea97954576e8a286b4214dd1441aafa386b914140cab67da6",
+      "modeling_meshes_editing_edge_bridge-edge-loops_faces-before.png": "ee31e7e2f006e510b568a75800f2d1b3e4b8d30c8086f33d0ddbe994583c6f63",
+      "modeling_meshes_editing_edge_bridge-edge-loops_faces-after.png": "7b462d9fdf80d0a76dd7d9b4864831892607f3a6a13da74b73a91604080627bd",
+      "modeling_meshes_editing_edge_bridge-edge-loops_multi-before.png": "f4a0a883a02ffc1237c25dec624825af4d559bc8a705effdb14d0d5549188995",
+      "modeling_meshes_editing_edge_bridge-edge-loops_multi-after.png": "c9b374c9f0276ed9300285aa6416198a82f0e9686fd3b63a706617682fd463a0",
+      "modeling_meshes_editing_edge_bridge-edge-loops_advanced-before.png": "4781672f6a8dd7904520c47aa024bb0b1cf9d13ed778f104090ab9a692db716b",
+      "modeling_meshes_editing_edge_bridge-edge-loops_advanced-after.png": "5fdc95d572d0f3f9c6e8889568fb20fe43c03c867d53d8960bbf3944fcbc1529"
+    },
+    "modeling/meshes/editing/mesh/merge.html": {},
+    "modeling/meshes/editing/vertex/make_face_edge.html": {
+      "modeling_meshes_editing_vertex_make-face-edge_vert-pair-before.png": "33711815e3b2764c697fd9dc458f0c13173a6810d981d02b7cbef52ed283ff90",
+      "modeling_meshes_editing_vertex_make-face-edge_vert-pair-after.png": "a797d9ae294cfaea8d505dcab42613a214d7c7861e0db83a1dd84ef9ae46d795",
+      "modeling_meshes_editing_vertex_make-face-edge_verts-simple-before.png": "3e9914c2a3decc635fd664ed7a824cf41520f0f7f7dcc0519bda5824686b2482",
+      "modeling_meshes_editing_vertex_make-face-edge_verts-simple-after.png": "ac260f7aa38620510805c2899cd7e537a9ac8faa75de18ef78570865e4e6e911",
+      "modeling_meshes_editing_vertex_make-face-edge_edge-simple-before.png": "0b6d5a94af7682a34b85263fb9f4f9485ebbdd3e8a8e945afa4a41f72d023b02",
+      "modeling_meshes_editing_vertex_make-face-edge_edge-simple-after.png": "74d38e6af316d0e930516e437cde8735be0164d5d5f151ba823781123bc9342d",
+      "modeling_meshes_editing_vertex_make-face-edge_mix-simple-before.png": "76022a115f973744756436775d0af5cb40048b4f5f1afc99e803d7b682b887c1",
+      "modeling_meshes_editing_vertex_make-face-edge_mix-simple-after.png": "c2b74591a715125b34be237ca9ae25ef895937d2b90fefb49bd33d90ef877b5b",
+      "modeling_meshes_editing_vertex_make-face-edge_cloud-before.png": "8dfd7d0aee93437ce0e965c2ca5a4a9249e1c83eae1d3ef65a251061405d1476",
+      "modeling_meshes_editing_vertex_make-face-edge_cloud-after.png": "aa9c1619e11b3036c3f239050a3002c05fb5f8b17e3e6082f953900478ad8a9f",
+      "modeling_meshes_editing_vertex_make-face-edge_ngon-before.png": "8331e0d252ec65564de65696bc864b0b74b334dc6c40d14156e45c4d1b908b30",
+      "modeling_meshes_editing_vertex_make-face-edge_ngon-after.png": "ca44ccfc23c3a39c5c907e9200b131d2c35888b8e567fc521aeb7f4e7fbe3166",
+      "modeling_meshes_editing_vertex_make-face-edge_net-before.png": "5d628bf92f852e0ccab5c9ed0b4722df7a386e82e9db8a9dcd22ce96e0ef86d5",
+      "modeling_meshes_editing_vertex_make-face-edge_net-after.png": "84b2e65702e0747bfc44c21affabc4a13794fb2ab99d372f1d7e61383cfb497e",
+      "modeling_meshes_editing_vertex_make-face-edge_create-boundary.png": "bd045ae95c9425dadb44741ecf34fc88ec80619857511cc53a320e4f83fa8e4b",
+      "modeling_meshes_editing_mesh_delete_dissolve-faces_before.png": "a78a76c1bfb62b3f0dd03acc1a171f59e5850ca5f5b3b18de9471afa88c42b3e",
+      "modeling_meshes_editing_mesh_delete_dissolve-faces_after.png": "2227c4f29dbe333cd576f0412b45a030a457df28d0cf5e04cb09946d3a3101fc"
+    },
+    "modeling/modifiers/generate/weld.html": {
+      "modeling_modifiers_generate_weld_panel_connected.png": "0eebeccb7cbcf45591f9f3cb0c43a69be7b2c102691335afe12d591d888b17c9"
+    }
+  },
+  "unique_source_figures_reviewed": 36,
+  "source_contact_sheets_reviewed": {
+    "bridge_0.png": "e143bbfebe9fce12e90878912ee1de7b446abe379f9adac6ae35c9f79377d6be",
+    "bridge_12.png": "916f7876761cf149008e7a7b670bc8f2de09b4ce6a53cccb2148ebe54a64a8b4",
+    "bridge_4.png": "5394a8622396e58c195fccc88842665c4083294f176bee6e730ab3e65338e561",
+    "bridge_8.png": "2e41de7778bd8438e79df731b6923275b4f72664d2c75310f6ac3cfe853ae710",
+    "fill_0.png": "9db262118ac445dd14f6f9afcfae2908d0da781c938e040456f1e7b4b07ffc86",
+    "grid_0.png": "6ffc1374c60853d983f8c81f8c43e43d8b61bf9a2f6c584fa1bc4e0c8cc3e92a",
+    "make_0.png": "2c592be72303bf21e5cfdf8f18b99d4a43f1ecacc6148d77de94b538d17bf7c2",
+    "make_12.png": "577c6655a05db94414aa5a8c1193f29678d38ab6fc696e4a2c4d2b3cead84ac0",
+    "make_16.png": "02ebca48706e891bc94141bc3bd203977e0dd693203ecc4250e4c46775f2a69b",
+    "make_4.png": "3403444646c2c549b178059290c607b59362fe6330efeb92aa87a0d58e0f0606",
+    "make_8.png": "643d371dd12e272625e17aefb815a1772325f8a8d713156fb170075bc930af57",
+    "weld_0.png": "f39143ccd35fe1c72b6e37eabd71541522a0dd410c5694c76ecc87088d8cbc42"
+  },
+  "comparisons_reviewed": {
+    "closure_comparison.png": "51e3f73d36bdcf99fbb59fae434b95737bf2aa935ce9be86484e37976652b45f"
+  },
+  "final_render_invocations": 3,
+  "physical_renderer_invocations_this_batch": 3,
+  "excluded_initial_render_trials": 0,
+  "pre_render_probe_error": "Cached BMVert references invalid after float layer allocation. Layer-first setup fixed three weld controls; isolated lifetime probe confirms reference invalidation.",
+  "numeric_execution": "Initial aggregate aborted; isolation scan identified weld setup. Two complete 18-case passes; last separates attribute-only averaging. One additional lifetime probe.",
+  "probe_sha256": "7d4cfd110144fb7d74d27edd102c76270a903cf0f228802ca7269998877763b7",
+  "summary_sha256": "90cb0526f47e80d9a21ce4c3eeac31c17dd6c01c2a3130480db804580f51bd4f",
+  "api_sha256": "8d9e5d49222515047d849f6747f0c9d8ff12480987e4f537d8e6a448a30d6edb",
+  "lifetime_sha256": "a54bda1ab86d44334dba08d58f836ca51767d51a13c826246804d86135b35420",
+  "final_state": {
+    "version": "5.2.0 LTS",
+    "scene": "Scene",
+    "filepath": "",
+    "object_count": 3,
+    "working_space": "Linear Rec.709",
+    "view_transform": "AgX",
+    "research_names": {
+      "scenes": [],
+      "objects": [],
+      "meshes": [],
+      "materials": [],
+      "lights": [],
+      "cameras": [],
+      "worlds": [],
+      "images": [],
+      "node_groups": []
+    }
+  },
+  "execution": "Unchanged ResearchScene/metrics extracted by AST; full original source submitted through Blender MCP. Explicit scene/view-layer override.",
+  "limits": [
+    "Annular presentations are flat surfaces with intended open boundaries. Wrong contextual fill is an overlapping-face negative control.",
+    "Bridge is one simple filled solid, not a hollow tube. Other cases numeric-only."
+  ]
+}

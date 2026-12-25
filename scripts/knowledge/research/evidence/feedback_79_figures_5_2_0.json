@@ -1,0 +1,24 @@
+{
+  "scope": "Blender 5.2 Modeling overview, new Curves, Point Cloud, Transform, Volumes and Empties",
+  "manual_figure_sha256": {
+    "modeling_curves_editing_curve_extrude-radius.png": "27e057a0bb6b72478b63215b8e926057b4e24d28633890bcdee0a6d775141599",
+    "modeling_curves_editing_curve_open-closed-cyclic.png": "62324c054cc50c9cb345de10b8e2322717b141219738252edc2fbd78470c9634",
+    "modeling_curves_properties_active-spline_nurbs-cyclic.png": "24c16e2c2047fd9240ed023b53ff94566be903f51fde503f2ea12cf51053a8cc",
+    "modeling_curves_properties_active-spline_nurbs-default.png": "18ec5bb797e0e0427f6a90fb9dc67a0362dbe0a2c859d9c0799dd8177b9008d7",
+    "modeling_curves_properties_active-spline_nurbs-order.png": "1a4d2cea2bf527403e3173194076659799dda61cf3e1b08fcff10766d12eb34d",
+    "sculpt-paint_sculpting_curves-surface.png": "031298eb8336d10e82ad62793c97d46a76aaf3c9b9bc7b716be06eff9e8af564",
+    "modeling_curves_structure_bezier-handle-types.png": "2f51e118843ca5d6266518cdf41c8337b940c58d4a04788f7c01e10cd9120a9a",
+    "modeling_curves_structure_control-points-handles.png": "713862ffc621a775cca04d6d60f9de62988dcbb1bd667eb779a87808b710f399",
+    "modeling_curves_tools_draw_curve-stroke-panel.png": "aed4414784d95859e352028bbed6716c2196006cea35855baddc71cef424f875",
+    "modeling_empties_draw-types.png": "d4ab51b52369caeab60567944975d212adcef5211b654bfb55cdc66fbc332593",
+    "modeling_empties_example-track-to-simple.png": "0e389de6f781c3e23056b6143dfdad3abd1f643098d698812d0819fa16dab21e",
+    "modeling_modifiers_generate_array_example-fractal-1.jpg": "4453efca2715bd918d21e21c69e4fc94744fd4d50f3bdb31cc1452ee8b7eed48",
+    "modeling_point-cloud_example.png": "73a8209a39838da39e5e66e7aa9a2295ae24e514a458432b4c195d385285790a",
+    "editors_3dview_controls_snapping_target-multiple.png": "593c7ab7585d73d7af414c6a6ca5305558a95ef2339c709335e7f35b3d014b39",
+    "modeling_volumes_introduction_example.png": "11441ab00882d76a71ef17cc92917953ad4e1339f1af68445f5a8039ff510763"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "13f65efda3321b51b6af5d7e38d1c5c19274c8bd2580466316d189df1da0c8a4",
+    "manual_02.png": "7da483ea89525469d04cc4c0a4b65c8482a259af2b3e3faa1216142eb6bb5549"
+  }
+}

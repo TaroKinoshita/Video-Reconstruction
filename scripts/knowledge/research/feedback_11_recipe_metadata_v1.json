@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F11",
+  "status": "served_by_pilot_0.3",
+  "coverage": "One room lighting study.",
+  "alias_status": "Project vocabulary.",
+  "entries": [
+    {
+      "id": "window_key_practical_balance",
+      "card": "cards/window_key_practical_balance.md",
+      "card_sha256": "6bdce089d21fa24ed3066dd67236fdff7c7cb54c03b1922d077b7e2ec28619ba",
+      "tags": [
+        "window shadow softness",
+        "soft window shadows",
+        "sun angular diameter",
+        "practical lamp pool",
+        "practical lighting"
+      ],
+      "japanese_aliases": [
+        "窓影の柔らかさ",
+        "窓の影を柔らかくする",
+        "ランプの光だまり"
+      ],
+      "symptoms": [
+        "Window shadows look too sharp",
+        "The lamp shade is bright but the nearby wall is dark"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Fixed room with open curtains, unglazed aperture and independent practical.",
+      "mandatory_conditions": [
+        "Confirm a clear window path and lock direction, energy, camera and view transform before comparing angle.",
+        "Check floor edge contrast and visible mullion shadows against the reference.",
+        "With the shade fixed, compare the nearby and distant wall with the practical enabled and disabled."
+      ],
+      "application_checks": [
+        "Confirm a clear window path and lock direction, energy, camera and view transform before comparing angle.",
+        "Check floor edge contrast and visible mullion shadows against the reference.",
+        "With the shade fixed, compare the nearby and distant wall with the practical enabled and disabled."
+      ],
+      "detail_notes": "FEEDBACK_11_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_11_READING.md",
+      "source_sha256": {
+        "render/lights/light_object.html": "4ad445f82eda28f55406b97c040c0225cce380ecafd4baba8c0d5829d0661ee9"
+      },
+      "claims": [
+        {
+          "id": "angle-and-local-pool",
+          "statement": "Increasing Sun Angle softened window shadows. Enabling the separate Point raised the local wall sample while the shade remained bright.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_11_renders_5_2_0.json#/display_rgb_samples",
+          "supporting_evidence_refs": [
+            "evidence/feedback_11_renders_5_2_0.json#/records/0",
+            "evidence/feedback_11_renders_5_2_0.json#/records/1",
+            "evidence/feedback_11_renders_5_2_0.json#/records/2",
+            "evidence/feedback_11_renders_5_2_0.json#/records/3",
+            "evidence/feedback_11_renders_5_2_0.json#/reopened"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "transport": "MCP stdio",
+  "query": "snap to symmetry versus symmetrize preserving UVs",
+  "card": "mesh_symmetry_repair",
+  "scope": "tested_runtime_only",
+  "evidence_reference": "evidence/feedback_18_geometry_5_2_0.json#/cases",
+  "model_calls": 0
+}

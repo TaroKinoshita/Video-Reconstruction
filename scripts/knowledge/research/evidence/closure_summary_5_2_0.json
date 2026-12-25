@@ -1,0 +1,745 @@
+{
+  "version": "5.2.0 LTS",
+  "cases": {
+    "annulus_triangles": {
+      "vertices": 8,
+      "edges": 16,
+      "faces": 8,
+      "component_vertex_counts": [
+        8
+      ],
+      "boundary_edges": 8,
+      "nonmanifold_edges": 8,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 0,
+      "bounds": [
+        [
+          -1,
+          -1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "surface_area": 2.560000002384186,
+      "face_sizes": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "vertical_ray_hits": {
+        "center": 0,
+        "frame": 1
+      }
+    },
+    "annulus_context": {
+      "vertices": 8,
+      "edges": 8,
+      "faces": 2,
+      "component_vertex_counts": [
+        4,
+        4
+      ],
+      "boundary_edges": 8,
+      "nonmanifold_edges": 8,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 0,
+      "bounds": [
+        [
+          -1,
+          -1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "surface_area": 5.440000057220459,
+      "face_sizes": [
+        4,
+        4
+      ],
+      "vertical_ray_hits": {
+        "center": 2,
+        "frame": 1
+      }
+    },
+    "grid_chains": {
+      "vertices": 8,
+      "edges": 6,
+      "faces": 0,
+      "component_vertex_counts": [
+        4,
+        4
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 6,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 0,
+      "bounds": [
+        [
+          -1,
+          -0.75,
+          0
+        ],
+        [
+          1,
+          0.75,
+          0
+        ]
+      ],
+      "surface_area": 0,
+      "face_sizes": [],
+      "vertical_ray_hits": {
+        "center": 0,
+        "frame": 0
+      }
+    },
+    "grid_connected_chains": {
+      "vertices": 8,
+      "edges": 10,
+      "faces": 3,
+      "component_vertex_counts": [
+        8
+      ],
+      "boundary_edges": 8,
+      "nonmanifold_edges": 8,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 0,
+      "bounds": [
+        [
+          -1,
+          -0.75,
+          0
+        ],
+        [
+          1,
+          0.75,
+          0
+        ]
+      ],
+      "surface_area": 3,
+      "face_sizes": [
+        4,
+        4,
+        4
+      ],
+      "vertical_ray_hits": {
+        "center": 1,
+        "frame": 1
+      }
+    },
+    "grid_closed_loop": {
+      "vertices": 8,
+      "edges": 8,
+      "faces": 0,
+      "component_vertex_counts": [
+        8
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 8,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 0,
+      "bounds": [
+        [
+          -1,
+          -0.75,
+          0
+        ],
+        [
+          1,
+          0.75,
+          0
+        ]
+      ],
+      "surface_area": 0,
+      "face_sizes": [],
+      "vertical_ray_hits": {
+        "center": 0,
+        "frame": 0
+      }
+    },
+    "bridge_open": {
+      "vertices": 16,
+      "edges": 24,
+      "faces": 8,
+      "component_vertex_counts": [
+        16
+      ],
+      "boundary_edges": 16,
+      "nonmanifold_edges": 16,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 1.5909901857376099,
+      "bounds": [
+        [
+          -0.75,
+          -0.75,
+          -0.75
+        ],
+        [
+          0.75,
+          0.75,
+          0.75
+        ]
+      ],
+      "bridge_options": {
+        "use_pairs": false,
+        "use_cyclic": false,
+        "use_merge": false,
+        "merge_factor": 0,
+        "twist_offset": 0
+      },
+      "surface_area": 6.888301849365234,
+      "face_sizes": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "vertical_ray_hits": {
+        "center": 0,
+        "frame": 0
+      }
+    },
+    "bridge_capped": {
+      "vertices": 16,
+      "edges": 24,
+      "faces": 10,
+      "component_vertex_counts": [
+        16
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 2.386485278606415,
+      "bounds": [
+        [
+          -0.75,
+          -0.75,
+          -0.75
+        ],
+        [
+          0.75,
+          0.75,
+          0.75
+        ]
+      ],
+      "bridge_options": {
+        "use_pairs": false,
+        "use_cyclic": false,
+        "use_merge": false,
+        "merge_factor": 0,
+        "twist_offset": 0
+      },
+      "surface_area": 10.070281982421875,
+      "face_sizes": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        8,
+        8
+      ],
+      "vertical_ray_hits": {
+        "center": 2,
+        "frame": 0
+      }
+    },
+    "bridge_twist": {
+      "vertices": 16,
+      "edges": 24,
+      "faces": 8,
+      "component_vertex_counts": [
+        16
+      ],
+      "boundary_edges": 16,
+      "nonmanifold_edges": 16,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 1.1249999491363099,
+      "bounds": [
+        [
+          -0.75,
+          -0.75,
+          -0.75
+        ],
+        [
+          0.75,
+          0.75,
+          0.75
+        ]
+      ],
+      "bridge_options": {
+        "use_pairs": false,
+        "use_cyclic": false,
+        "use_merge": false,
+        "merge_factor": 0,
+        "twist_offset": 1
+      },
+      "surface_area": 4.87076473236084,
+      "face_sizes": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "vertical_ray_hits": {
+        "center": 0,
+        "frame": 0
+      }
+    },
+    "bridge_uneven": {
+      "vertices": 14,
+      "edges": 28,
+      "faces": 14,
+      "component_vertex_counts": [
+        14
+      ],
+      "boundary_edges": 14,
+      "nonmanifold_edges": 14,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 1.587685237353945,
+      "bounds": [
+        [
+          -0.75,
+          -0.75,
+          -0.75
+        ],
+        [
+          0.75,
+          0.75,
+          0.75
+        ]
+      ],
+      "bridge_options": {
+        "use_pairs": false,
+        "use_cyclic": false,
+        "use_merge": false,
+        "merge_factor": 0,
+        "twist_offset": 0
+      },
+      "surface_area": 6.825459718704224,
+      "face_sizes": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "vertical_ray_hits": {
+        "center": 0,
+        "frame": 0
+      }
+    },
+    "bridge_merge_zero": {
+      "vertices": 8,
+      "edges": 8,
+      "faces": 0,
+      "component_vertex_counts": [
+        8
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 8,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 0,
+      "bounds": [
+        [
+          -0.75,
+          -0.75,
+          -0.75
+        ],
+        [
+          0.75,
+          0.75,
+          -0.75
+        ]
+      ],
+      "bridge_options": {
+        "use_pairs": false,
+        "use_cyclic": false,
+        "use_merge": true,
+        "merge_factor": 0,
+        "twist_offset": 0
+      },
+      "surface_area": 0,
+      "face_sizes": [],
+      "vertical_ray_hits": {
+        "center": 0,
+        "frame": 0
+      }
+    },
+    "bridge_merge_half": {
+      "vertices": 8,
+      "edges": 8,
+      "faces": 0,
+      "component_vertex_counts": [
+        8
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 8,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 0,
+      "bounds": [
+        [
+          -0.75,
+          -0.75,
+          0
+        ],
+        [
+          0.75,
+          0.75,
+          0
+        ]
+      ],
+      "bridge_options": {
+        "use_pairs": false,
+        "use_cyclic": false,
+        "use_merge": true,
+        "merge_factor": 0.5,
+        "twist_offset": 0
+      },
+      "surface_area": 0,
+      "face_sizes": [],
+      "vertical_ray_hits": {
+        "center": 0,
+        "frame": 0
+      }
+    },
+    "weld_keep": {
+      "vertices": 1,
+      "edges": 0,
+      "faces": 0,
+      "component_vertex_counts": [
+        1
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 0,
+      "bounds": [
+        [
+          0.07999999821186066,
+          0,
+          0
+        ],
+        [
+          0.07999999821186066,
+          0,
+          0
+        ]
+      ],
+      "probe_values": [
+        8
+      ],
+      "explicit_survivor_original_x": 0.08,
+      "surface_area": 0,
+      "face_sizes": [],
+      "vertical_ray_hits": {
+        "center": 0,
+        "frame": 0
+      }
+    },
+    "weld_centroid": {
+      "vertices": 1,
+      "edges": 0,
+      "faces": 0,
+      "component_vertex_counts": [
+        1
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 0,
+      "bounds": [
+        [
+          0.06000000238418579,
+          0,
+          0
+        ],
+        [
+          0.06000000238418579,
+          0,
+          0
+        ]
+      ],
+      "probe_values": [
+        13
+      ],
+      "explicit_survivor_original_x": 0.08,
+      "surface_area": 0,
+      "face_sizes": [],
+      "vertical_ray_hits": {
+        "center": 0,
+        "frame": 0
+      }
+    },
+    "weld_average": {
+      "vertices": 1,
+      "edges": 0,
+      "faces": 0,
+      "component_vertex_counts": [
+        1
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 0,
+      "bounds": [
+        [
+          0.07999999821186066,
+          0,
+          0
+        ],
+        [
+          0.07999999821186066,
+          0,
+          0
+        ]
+      ],
+      "probe_values": [
+        13
+      ],
+      "explicit_survivor_original_x": 0.08,
+      "surface_area": 0,
+      "face_sizes": [],
+      "vertical_ray_hits": {
+        "center": 0,
+        "frame": 0
+      }
+    },
+    "distance_small": {
+      "vertices": 8,
+      "edges": 8,
+      "faces": 2,
+      "component_vertex_counts": [
+        4,
+        4
+      ],
+      "boundary_edges": 8,
+      "nonmanifold_edges": 8,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 0,
+      "bounds": [
+        [
+          -1,
+          -0.5,
+          0
+        ],
+        [
+          1,
+          0.5,
+          0
+        ]
+      ],
+      "distance": 0.0001,
+      "surface_area": 1.9996000528335571,
+      "face_sizes": [
+        4,
+        4
+      ],
+      "vertical_ray_hits": {
+        "center": 1,
+        "frame": 1
+      }
+    },
+    "distance_seam": {
+      "vertices": 6,
+      "edges": 7,
+      "faces": 2,
+      "component_vertex_counts": [
+        6
+      ],
+      "boundary_edges": 6,
+      "nonmanifold_edges": 6,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 0,
+      "bounds": [
+        [
+          -1,
+          -0.5,
+          0
+        ],
+        [
+          1,
+          0.5,
+          0
+        ]
+      ],
+      "distance": 0.001,
+      "surface_area": 2.0000000596046448,
+      "face_sizes": [
+        4,
+        4
+      ],
+      "vertical_ray_hits": {
+        "center": 1,
+        "frame": 1
+      }
+    },
+    "modifier_all": {
+      "vertices": 6,
+      "edges": 7,
+      "faces": 2,
+      "component_vertex_counts": [
+        6
+      ],
+      "boundary_edges": 6,
+      "nonmanifold_edges": 6,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 0,
+      "bounds": [
+        [
+          -1,
+          -0.5,
+          0
+        ],
+        [
+          1,
+          0.5,
+          0
+        ]
+      ],
+      "mode": "ALL",
+      "distance": 0.001,
+      "source_vertices": 8,
+      "surface_area": 2,
+      "face_sizes": [
+        4,
+        4
+      ],
+      "vertical_ray_hits": {
+        "center": 1,
+        "frame": 1
+      }
+    },
+    "modifier_connected": {
+      "vertices": 8,
+      "edges": 8,
+      "faces": 2,
+      "component_vertex_counts": [
+        4,
+        4
+      ],
+      "boundary_edges": 8,
+      "nonmanifold_edges": 8,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 0,
+      "bounds": [
+        [
+          -1,
+          -0.5,
+          0
+        ],
+        [
+          1,
+          0.5,
+          0
+        ]
+      ],
+      "mode": "CONNECTED",
+      "distance": 0.001,
+      "source_vertices": 8,
+      "surface_area": 1.9996000528335571,
+      "face_sizes": [
+        4,
+        4
+      ],
+      "vertical_ray_hits": {
+        "center": 1,
+        "frame": 1
+      }
+    }
+  },
+  "lifetime": {
+    "before_layer_old_reference_valid": true,
+    "after_layer_old_reference_valid": false,
+    "fresh_reference_valid": true,
+    "vertex_count": 1
+  },
+  "scope": "18 finite local-coordinate mesh controls. UVs, custom normals, unequal arbitrary loops and global repair are not certified.",
+  "limits": "Only simple planar holes/rings/seams. Signed volume of open/wire cases is not physical volume. No generic repair or model-quality claim."
+}

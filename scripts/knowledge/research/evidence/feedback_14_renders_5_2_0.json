@@ -1,0 +1,199 @@
+{
+  "exports": [
+    {
+      "exposure": 0,
+      "image": "runs/knowledge_pilot/feedback_14/exposure_0.png",
+      "sha256": "8b435d4d1903362dee05ba53f6481c145afc8cea5583b715aeafd6ef3ff8ec1d"
+    },
+    {
+      "exposure": 0.75,
+      "image": "runs/knowledge_pilot/feedback_14/exposure_0.75.png",
+      "sha256": "aff3ad4af5b6a0e08848d31dbc6fdf675834beba546d50c1df5b2160354d5f1b"
+    },
+    {
+      "exposure": 1,
+      "image": "runs/knowledge_pilot/feedback_14/exposure_1.png",
+      "sha256": "b9687438d28782a38beb06a282349e0dfcdfb083be2aa9138ee9cf8d335074bc"
+    },
+    {
+      "exposure": 1.25,
+      "image": "runs/knowledge_pilot/feedback_14/exposure_1.25.png",
+      "sha256": "9c9534aa02dfe8fe426910238b67657b5268347837a1f2cb11e643693d84d7e3"
+    }
+  ],
+  "render_invocations": 1,
+  "engine": "CYCLES",
+  "device": "CPU",
+  "version": "5.2.0 LTS",
+  "samples": 32,
+  "view_transform": "AgX",
+  "look": "None",
+  "gamma": 1.0,
+  "display_rgb_samples": {
+    "regions_xyxy": {
+      "facade": [
+        262,
+        207,
+        280,
+        231
+      ],
+      "chair": [
+        395,
+        241,
+        430,
+        264
+      ],
+      "bookshelf": [
+        69,
+        200,
+        87,
+        245
+      ],
+      "lamp_wall": [
+        558,
+        253,
+        583,
+        285
+      ],
+      "far_wall": [
+        353,
+        144,
+        373,
+        164
+      ],
+      "floor_lit": [
+        258,
+        358,
+        274,
+        364
+      ],
+      "floor_dark": [
+        236,
+        358,
+        246,
+        364
+      ],
+      "shade": [
+        505,
+        232,
+        518,
+        246
+      ]
+    },
+    "cases": {
+      "exposure_0": {
+        "facade": 60.847993827160494,
+        "chair": 44.10973084886128,
+        "bookshelf": 40.16213991769548,
+        "lamp_wall": 146.65208333333334,
+        "far_wall": 66.28333333333333,
+        "floor_lit": 76.45138888888889,
+        "floor_dark": 40.35,
+        "shade": 176.6117216117216,
+        "lamp_wall_contrast": 80.36875
+      },
+      "exposure_0.75": {
+        "facade": 82.04166666666667,
+        "chair": 60.990062111801244,
+        "bookshelf": 55.81604938271605,
+        "lamp_wall": 171.49666666666667,
+        "far_wall": 89.05333333333333,
+        "floor_lit": 101.43055555555556,
+        "floor_dark": 56.111111111111114,
+        "shade": 196.45970695970695,
+        "lamp_wall_contrast": 82.44333333333334
+      },
+      "exposure_1": {
+        "facade": 90.06867283950618,
+        "chair": 67.6024844720497,
+        "bookshelf": 62.134979423868316,
+        "lamp_wall": 178.85375,
+        "far_wall": 97.865,
+        "floor_lit": 110.60763888888889,
+        "floor_dark": 62.37777777777778,
+        "shade": 202.22527472527472,
+        "lamp_wall_contrast": 80.98875
+      },
+      "exposure_1.25": {
+        "facade": 98.53317901234568,
+        "chair": 74.80662525879917,
+        "bookshelf": 68.70082304526748,
+        "lamp_wall": 185.74791666666667,
+        "far_wall": 106.9925,
+        "floor_lit": 119.94097222222223,
+        "floor_dark": 69.08888888888889,
+        "shade": 207.60256410256412,
+        "lamp_wall_contrast": 78.75541666666666
+      },
+      "stronger_room_fill": {
+        "facade": 71.0516975308642,
+        "chair": 70.10517598343685,
+        "bookshelf": 70.17736625514404,
+        "lamp_wall": 155.28916666666666,
+        "far_wall": 105.96916666666667,
+        "floor_lit": 90.8125,
+        "floor_dark": 61.61666666666667,
+        "shade": 184.82783882783883,
+        "lamp_wall_contrast": 49.31999999999999
+      }
+    },
+    "closest_export": "exposure_1"
+  },
+  "reused_control": {
+    "case": "stronger_room_fill",
+    "image": "runs/knowledge_pilot/feedback_13/stronger_room_fill.png",
+    "world_strength": 0.30000001192092896,
+    "area_energy": 105.0,
+    "render_invocations": 1,
+    "sha256": "2103eab054bf01e47c58078b2b4bc1d5e759d4befdc87ad3ee9c268b04ea9455"
+  },
+  "baseline_pixel_check": {
+    "max_channel_difference": 1,
+    "changed_channels": 2
+  },
+  "inputs_sha256": {
+    "src/vrecon/scene/manual_reading_room_exposure.py": "ba3dc49120bf0afa55ffc13a3a9f15996c11569e68fb963e377e12de67863034",
+    "runs/knowledge_pilot/feedback_11/reading_room_light_balance.blend": "aa12a55562106384c3635dd373e0a2e53c366ab478df02080c7cb7d1c9e99547"
+  },
+  "manual_figure_sha256": {
+    "node-types_ShaderNodeBsdfHair.webp": "f4e91570ac6e1d833e0e7fb08cf50db093f009766da99d4be9dea2e13f64595a",
+    "render_shader-nodes_shader_hair_mix-node.png": "b300f171e089d7b65dead9bec8d2b04a15279e4b996bfae3439be899d8879a4f",
+    "render_shader-nodes_shader_hair_reflect-offset.png": "6d64911dbab2d01bf8fa8b4e48d1719092ab642a1bbfa9c691c4c6348fb5d7bc",
+    "render_shader-nodes_shader_hair_reflect-roughness-uv.png": "214f493b8919473b454e11c258f86cc77627372150db88c0b5d88e4bde38c12e",
+    "render_shader-nodes_shader_hair_trans-offset.png": "2448f5680aedf8211ae855786738a5b4c8fa55f96e77691d1a2084fed0810a3d",
+    "render_shader-nodes_shader_hair_trans-roughness-uv.png": "3c00ecfa18186e0e1973b9e283209e12e18b6ac8b5c9233957b763b3197c07a1",
+    "node-types_ShaderNodeBsdfHairPrincipled.webp": "620cdebb6b6343b8359fe0cc8a124e245ba58207d27508c72b2f13bb5e731fb8",
+    "render_shader-nodes_shader_hair-principled_demo-coat.jpg": "750f0fcde69b1830ba6613509301338224f3844009f76e3b8deac67243874754",
+    "render_shader-nodes_shader_hair-principled_demo-color.jpg": "1e7c8a847c6232ebfd8c536766b7bba42d0327ece4340257d9ef94edee0f4fba",
+    "render_shader-nodes_shader_hair-principled_demo-melanin-redness.jpg": "42b506265439b09a90298b195e8b91635bbceedb3d199a1a50b5933cda2d1513",
+    "render_shader-nodes_shader_hair-principled_demo-melanin.jpg": "c7a3a9c8f0d1dc07cbe574670d05ef9db1282b906fc48470a53b916165d5a17d",
+    "render_shader-nodes_shader_hair-principled_demo-radial-roughness.jpg": "4a99a6b61f7e8656027c2d08684874e34351039e8b76932e73416e1a3ba19f7b",
+    "render_shader-nodes_shader_hair-principled_demo-random-color.jpg": "7486970f279960748ace6263a2f70ded0e440819b24e2770892ba9f40942c2ca",
+    "render_shader-nodes_shader_hair-principled_demo-random-roughness.jpg": "38af4b8699ebe48d1ee2d8f3147f2d0fc6709278779c96fb57597b884399a744",
+    "render_shader-nodes_shader_hair-principled_demo-roughness.jpg": "35d9fbb4ba488d98f337a45afc665643a57552ae798f21caea10c993668600d8",
+    "render_shader-nodes_shader_hair-principled_demo-tint.jpg": "c926e5f953471a4e620de6ec60b19211fa9cc6be905478bcf35659d8038a612c",
+    "node-types_ShaderNodeBsdfMetallic.webp": "d6865bb9145986a3a804761585573353b474c86010b2d036d3eda8c1c5bf6f61",
+    "render_shader-nodes_shader_metallic_f82-Al.webp": "436a75d9708f716107593d89000d8ee5cf74ffd76df1f9b918523985ffc7c7e5",
+    "render_shader-nodes_shader_metallic_f82-Au.webp": "ffcbd05f9c6dd9140cf3cfe91669b74e6ea848f1e07e2463040ecf3cb734b2ab",
+    "render_shader-nodes_shader_metallic_f82-Cu.webp": "e0f8d0f6209ce0d6e7085a8b44c0843af6e3656e5c73dd47fd1d7649d8d5acbe",
+    "render_shader-nodes_shader_metallic_f82-Ti.webp": "0b474c0c68f7bcd12297e8dbda4cbf2dba14c330b7ddc75013a7bd9b191c17ab",
+    "render_shader-nodes_shader_metallic_physical-Al.webp": "87d02731ec1f5ed7a0f36d147ba10321eb1f06d23597312c5f2951da79de0ac0",
+    "render_shader-nodes_shader_metallic_physical-Au.webp": "4efd73d70d924702c5b54402e490bfecb5927e34abd4f55a66f00f1c86960d87",
+    "render_shader-nodes_shader_metallic_physical-Cu.webp": "9c3603115772cbf48b693ea24967d369a65f4a3fa61eea3265b31df3bfc52754",
+    "render_shader-nodes_shader_metallic_physical-Ti.webp": "261d3d3763e1c3ed42dff90ff5d9f3c7ceb3d900a96b8009a7ebdb819606fb57",
+    "node-types_ShaderNodeSubsurfaceScattering.webp": "382d26db66336f193e9b7a6590c0fb03d2aa24f564ade240e3aeb35ff80906d6",
+    "render_shader-nodes_shader_sss_example.jpg": "b54e20a89620ada0f400605fb7e787813d53681aa1d4340424accae4160db891",
+    "node-types_ShaderNodeBsdfToon.webp": "213a2c21103b25cd8b49c2ccedc20acca29a19e4c3a962aa58273a4659c5e126",
+    "render_shader-nodes_shader_toon_example.jpg": "9dc07f50a0291227ace56a1065d01bf5b69195f9fcc9e00984ac3867cf5bad6b",
+    "node-types_ShaderNodeVolumePrincipled.webp": "63175b4921612f98954b52e337d9ddcf391cc64c7c9379a088530327c1045149",
+    "render_materials_components_volume_principled.jpg": "ab3875b3f834f5ea11fab2ddf3aec08eb6afe4866a2f53c344aa405b0fe6dc2f"
+  },
+  "manual_contact_sheets": {
+    "manual_0.png": "15c63754064f2e926eab06cc875e10dfa7621ed0cdb15dcb8c643595450a4a84",
+    "manual_1.png": "3fbb0ed8e2602fd0252b00c26c8ccd2e3600a573583f56b4daa369026da1fedd",
+    "manual_2.png": "f65e0f33a8684f1a0e45a72c74a4ab29d67dcd6956bffe25f40247d50160a316",
+    "manual_3.png": "e43201b2e32f3e9e5520956ec8fd8736597f8287ab949fa6322993fbaefd4d64",
+    "manual_4.png": "e6a1dfa03f635433856e29113645a043a90bb9dfda7ad3f49c2b36cb12201c07",
+    "manual_5.png": "613fc911112604addcd6e501e61a0cc262a1de6c89650d0aa17af4aae45f50ce"
+  }
+}

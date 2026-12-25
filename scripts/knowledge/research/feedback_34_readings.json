@@ -1,0 +1,42 @@
+[
+  {
+    "page": "modeling/geometry_nodes/mesh/operations/mesh_bevel.html",
+    "findings": "Edge mode requires manifold edges and supports four independently measured offsets and per-end miter selection. Vertex mode has a single offset. A custom profile is an XY curve between the two prescribed endpoints. Inspect Vertex Face and Edge Face selections after beveling. Outer Edge omits internal segment boundaries and Mid Edge rounds down for odd counts. The illustrated group converts a degree threshold to radians and selects by edge angle; it is a Geometry Nodes alternative to the modifier used in the fixture."
+  },
+  {
+    "page": "render/materials/components/index.html",
+    "findings": "The component index separates surface lobes, volumes and the three displacement options. Choose the surface response for painted versus exposed materials before deciding whether worn regions need actual displacement."
+  },
+  {
+    "page": "render/materials/index.html",
+    "findings": "The Materials index links material component choices, slot assignment, reuse, preview, renderer settings, pass indexes, viewport display, Line Art and legacy textures. Slot assignment controls which faces receive a material independently of the shader graph."
+  },
+  {
+    "page": "render/materials/preview.html",
+    "findings": "Preview supports simple calibrated comparison shapes such as cube, sphere, cloth and shader ball. The selected shape also applies to asset previews. The Cycles Preview World option uses the current scene World. The supplied montage illustrates shape-dependent response; the shot view remains a separate check."
+  },
+  {
+    "page": "render/shader_nodes/color/index.html",
+    "findings": "The color index separates luminance conversions, channel combine/separate, Mix and Color Ramp. Ramp or BW conversions can diagnose mask direction before making surface-color changes. Color transformations and output-space choices solve different problems."
+  },
+  {
+    "page": "render/shader_nodes/textures/index.html",
+    "findings": "The Texture Nodes index separates structured brick/checker/wave, environment/sky and procedural stochastic textures. Choose explicit coordinate input and a frequency that survives the target view."
+  },
+  {
+    "page": "render/shader_nodes/utilities/vector/normal.html",
+    "findings": "Normal exposes a manually oriented direction and its dot product with the input normal; aligned, perpendicular and antiparallel directions give 1, 0 and -1. The screenshot shows the direction widgets. This orientation test does not identify a bevel face by itself."
+  },
+  {
+    "page": "modeling/geometry_nodes/texture/noise.html",
+    "findings": "The page explicitly notes that unconnected Geometry Nodes input uses position, while its inherited shader description says Generated. Dimensions and type affect socket availability; lacunarity spaces octaves, detail controls octave count and normalization affects range. Its illustrations distinguish the fractal modes. The constant lattice samples and banded plane examples support changing coordinate scale, offset, dimension or rotation before treating noise as a failed mask."
+  },
+  {
+    "page": "modeling/geometry_nodes/color/color_ramp.html",
+    "findings": "Factor 0 addresses the left end and 1 the right. Color and alpha are separate outputs. The shared illustrations show a transparency ramp compositing a red swirl and a three-stop gradient colorizing gray levels. Check which socket and polarity a field uses."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/math/mix.html",
+    "findings": "Mix supports float, vector, color and rotation. Vector mode can use per-axis factors. Clamp Factor controls whether extrapolation can occur; Clamp Result is color-specific. The figure illustrates the socket layout for float/vector/color. This is separate from selecting between two shader closures with Mix Shader."
+  }
+]

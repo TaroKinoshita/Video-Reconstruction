@@ -1,0 +1,14 @@
+{
+  "scope": "Blender 5.2 Scripting and Extensions",
+  "manual_figure_sha256": {
+    "advanced_scripting_addon-tutorial_in-menu.png": "e39880b3be920e585f62f914b997f820c8e6b60d87e0245e637f4e0966956d9a",
+    "advanced_scripting_addon-tutorial_menu-id.png": "71aa8345ac65a8e69fbf0dcc225ab765a5da6975bee91386ee25f0a533268243",
+    "advanced_scripting_addon-tutorial_op-prop.png": "afb74508aba3ca8b4adf8be50f2ce41ac3d76bdb36f5c5d3d9cd56c7b738b037",
+    "advanced_scripting_addon-tutorial_operator-search-menu.png": "ac123722f19ffb51a97f0b3e6893ca142c402e9a9f773bba969734d6f60497aa",
+    "advanced_scripting_security_autorun-scripts-dialog.png": "737595b304dc5ceed7d590c62065aec1a401959ed865cbae88f2c2f5497ea0c8",
+    "animation_drivers_troubleshooting_autorun-user-preference.png": "9afc8ca429ffdefb13dd4ba067bf7461a71bcc0e6b5d18f0729219fe9d0b7806"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "b2dadd4c5632877a85a1a29c289aa9a2e7266b55d3a511aa191e10491db51333"
+  }
+}

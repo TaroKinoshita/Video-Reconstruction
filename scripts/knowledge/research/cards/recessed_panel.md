@@ -1,0 +1,26 @@
+# Closed recessed furniture or architectural panel
+
+- Status: one closed cube, BMesh inset/extrusion and two Cycles views checked in Blender 5.2.0 LTS.
+- Keep each prop and independently editable insert/door/glass as a separate Object.
+- Start from a closed coherently oriented solid, dimensions in mesh coordinates, Object scale one.
+- Diagnostic: 2 × 2 × 2 units; inset .2, recess .25. These are not furniture standards.
+- Identify the target face explicitly; do not rely on stale selection or an arbitrary face index.
+- `bmesh.ops.inset_region`: faces=[target], thickness=.2, depth=0, use_boundary=True, use_even_offset=True, use_interpolate=True.
+- BMesh defaults for Boundary/Even/Interpolate differ from UI Inset; always set needed flags.
+- Retain the tested target face reference, which becomes the inner face; verify validity/identity before reuse.
+- `bmesh.ops.extrude_face_region`: pass inner face plus its edges; filter returned geometry for `BMVert`.
+- Translate only returned vertices by explicit local vector (0,0,-.25) in this upward-top fixture.
+- General surfaces require their own local direction, dimensions and back-thickness check (inference).
+- Flat Inset alone makes border topology; extrusion adds recess side walls and depth.
+- Result: one component, 16 vertices/14 faces, bounds unchanged, volume 7.36; no boundary or degenerate elements.
+- Reject zero displacement when no extra topology is intended; extrusion can leave collapsed side faces.
+- Extruding every face of a closed shell can duplicate disconnected volumes rather than extend a solid.
+- Region and Individual do not have equivalent connectivity; individual faces are not separate closed Objects.
+- Border width: Even maintains edge offset; without it the tested corner displacement produced narrower borders.
+- Important LOD (inference): actual recess, back/side thickness, separate inserts, and checked edge geometry.
+- Ordinary LOD (inference): retain depth and closure, simplify small subdivisions and unneeded edge detail.
+- Background LOD (inference): simplify recess only if visible shape/contact requirements remain satisfied.
+- Check: is the inset visibly recessed with an intact back? If no, inspect cap selection/depth and closure.
+- Check: one intended solid with outward normals? If no, inspect components, winding, zero edges and faces.
+- Limits: through-holes, bevel stack, UV/data transfer, concave/nonplanar insets and arbitrary self-intersections unvalidated.
+- Details/checks: `../EDITMESH_READING.md`; evidence `../evidence/editmesh_summary_5_2_0.json`.

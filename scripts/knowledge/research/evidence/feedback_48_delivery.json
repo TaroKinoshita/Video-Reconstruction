@@ -1,0 +1,14 @@
+{
+  "transport": "local MCP stdio",
+  "queries": {
+    "cloth stitch line hugs the cut edge": "cloth_inset_stitch_path",
+    "napkin hem needs an inset stitch line": "cloth_inset_stitch_path"
+  },
+  "units": 656,
+  "corpus_revision": "30899de21337b1142ce9526e4aeddd23ad0ca0521aa01f5807f0d9548b663a48",
+  "resolved": [
+    "evidence/feedback_48_renders_5_2_0.json#/results",
+    "evidence/feedback_48_renders_5_2_0.json#/records",
+    "evidence/feedback_48_renders_5_2_0.json#/flat_inset"
+  ]
+}

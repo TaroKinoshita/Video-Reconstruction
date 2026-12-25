@@ -1,0 +1,30 @@
+[
+  {
+    "page": "render/shader_nodes/input/ao.html",
+    "findings": "AO estimates hemisphere occlusion using Distance and the supplied shading normal. The AO output is scalar and Color includes a tint. Only Local limits occluders to the object in Cycles. Inside targets convex features. Cycles cost and the documented shadow-caustics and OptiX OSL exclusions matter. For known wall wear locations, an explicit height mask gives direct placement control."
+  },
+  {
+    "page": "render/shader_nodes/input/attribute.html",
+    "findings": "Object reads a suitable scalar or 1–4 component property from Object then data, with custom properties taking precedence. A missing usable property gives zeros including Alpha in Object and View Layer modes. Instancer can fall back to Object and searches at most four GN layers. View Layer falls through Scene and World. Light and World shaders support only View Layer mode. Test actual scope and the Factor socket for a material wear control."
+  },
+  {
+    "page": "render/shader_nodes/input/bevel.html",
+    "findings": "Cycles shader bevel changes shading normals while mesh geometry is retained. Radius and Samples control the effect and cost. Normal can carry upstream bump. The manual's timing example is not a measured cost for this scene. The documented shadow-caustics and OptiX OSL cases invalidate the result. Physical switch plate edges use geometry in the fixture."
+  },
+  {
+    "page": "render/shader_nodes/input/vertex_color.html",
+    "findings": "Select an existing mesh color layer by name. Active-object UI warnings do not describe every object sharing the material. The Color and Alpha outputs expose the named layer. Check each intended mesh for the correct layer before using authored wear masks."
+  },
+  {
+    "page": "render/shader_nodes/color/bright_contrast.html",
+    "findings": "Brightness shifts values and contrast scales their separation. The shared documentation shows compositor examples and warns of negative and above-one outputs. Check the actual shader node sockets and clamp where required by downstream assumptions."
+  },
+  {
+    "page": "render/shader_nodes/color/gamma.html",
+    "findings": "Applies a power to color; a reciprocal exponent reverses the simple power model over its valid range. This does not establish a full display or texture color-space transform. Do not apply a second gamma operation to a mask merely to control color."
+  },
+  {
+    "page": "render/shader_nodes/color/hue_saturation.html",
+    "findings": "Hue wraps at the endpoints and its neutral setting corresponds to zero angular offset. Saturation zero removes color; Value zero produces black; Factor controls influence. Hue and saturation cannot colorize a neutral gray by themselves. The linked examples illustrate compositor usage; check shader socket binding separately."
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "transport": "MCP stdio",
+  "query": "camera screen depth round trip with orthographic projection",
+  "card": "camera_screen_depth_roundtrip",
+  "scope": "tested_runtime_only",
+  "evidence_reference": "evidence/feedback_29_geometry_5_2_0.json#/measurement_summary",
+  "model_calls": 0
+}

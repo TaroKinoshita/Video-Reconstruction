@@ -1,0 +1,46 @@
+[
+  {
+    "page": "modeling/modifiers/physics/soft_body.html",
+    "findings": "The modifier holds Soft Body physics, whose actual parameters are in Physics Properties. The windsock and suspension illustrate elastic secondary deformation and are the same supplied image previously reviewed in the Soft Body introduction."
+  },
+  {
+    "page": "modeling/modifiers/physics/dynamic_paint.html",
+    "findings": "This modifier is a container; simulation setup lives in Physics Properties. Canvas, brush and data channels must be understood from the linked Dynamic Paint pages before use."
+  },
+  {
+    "page": "modeling/modifiers/physics/fluid.html",
+    "findings": "Fluid physics is owned by the physics panel. The page suggests a simpler simulation mesh with display subdivision after the fluid modifier for smoother visuals. The supplied liquid-splash image illustrates the output, not a settings preset."
+  },
+  {
+    "page": "modeling/modifiers/physics/ocean.html",
+    "findings": "Generate replaces earlier mesh data with a tiled simulated grid and UVs, while Displace works on the existing mesh. Separate object Size from simulation Spatial Size and wave scale. Animate Time for motion. Alignment, damping, chop and spectra change wave shape; the figures distinguish turbulent, established, sharp and shallow examples. Foam and spray can publish named color attributes, and baked EXR maps bypass live simulation. The reported resolution wording is not independently checked."
+  },
+  {
+    "page": "modeling/modifiers/physics/explode.html",
+    "findings": "The modifier needs a particle system above it in the stack. It tracks particles over face pieces, optionally splitting by particle positions. Particle UV stores normalized age in U and constant V. Vertex group protection uses initial rather than dynamically varied weights. The panel image shows stack order; external examples were not opened."
+  },
+  {
+    "page": "modeling/modifiers/physics/particle_instance.html",
+    "findings": "The modifier copies its mesh on a separate target's particle system. Parent/child, age and size gates affect selection. Amount is statistical and Offset separates particle subsets. Create Along Paths deforms a subdivided object along a path unless Keep Shape is enabled; baked paths are needed except Hair and Keyed cases. The three illustrations show options, split instances and a deformed cylinder. Index and Value attributes use byte color on face corners."
+  },
+  {
+    "page": "modeling/modifiers/physics/particle_system.html",
+    "findings": "The modifier is a container for particle settings. Use Modifier Stack when upstream changes should influence particles. Make Instances Real outputs objects, while path conversion can produce mesh objects. The example shows strand-like fur."
+  },
+  {
+    "page": "physics/rigid_body/introduction.html",
+    "findings": "Rigid bodies simulate object transforms without deforming the mesh. Active objects are simulated and passive ones are static unless animation drives them. Only mesh objects participate. The evaluated pose can differ from raw location and rotation. The cushion proxy uses animation and Cloth Collision instead of Rigid Body dynamics."
+  },
+  {
+    "page": "physics/rigid_body/properties/settings.html",
+    "findings": "Mass, Dynamic and Animated are separate controls. Animated lets the animation system drive the rigid body. The panel shows active type, mass and dynamics. The mass setting does not prescribe the pressure-cushion fixture."
+  },
+  {
+    "page": "physics/rigid_body/properties/collisions.html",
+    "findings": "Primitives use bounds and a geometric center; mesh-derived shapes use the object origin. Convex Hull is convex, Mesh can be concave and Compound Parent combines children. Base, Deform and Final provide different collision-mesh evaluation stages. Friction, bounce, collision margin and collection groups are distinct controls. Rigid Body margins differ by shape and do not equal Cloth Collision distance."
+  },
+  {
+    "page": "sculpt_paint/sculpting/tools/cloth_filter.html",
+    "findings": "The Sculpt Mode filter affects all applicable vertices and uses masks or face sets for stationary/limited regions. Modes include gravity, inflate, expand, pinch and scale with local/world/view force axes. A separate collision option needs activated collider physics; none of these sculpt operations was executed here."
+  }
+]

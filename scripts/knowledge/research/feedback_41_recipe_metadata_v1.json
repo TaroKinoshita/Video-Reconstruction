@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F41",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Nine priority grid and math pages, ten figures and one procedural half-drop floral technique.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "half_drop_floral_repeat",
+      "card": "cards/half_drop_floral_repeat.md",
+      "card_sha256": "1ad920e88b49deb2b5b8c9a2abe35583b6eefb2639334ce0e66e72cf5eb1eaf5",
+      "tags": [
+        "floral chintz",
+        "half drop repeat",
+        "staggered fabric motif",
+        "rest cloth uv",
+        "packed print"
+      ],
+      "search_phrases": [
+        "floral curtain reads as a rigid grid",
+        "flower pattern looks like a grid",
+        "half drop floral repeat"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Floral curtain reads as a rigid grid",
+        "Repeated flower motifs all face the same way"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Fixed Cycles CPU comparison of three generated prints on one draped panel at 640 by 480.",
+      "mandatory_conditions": [
+        "Use rest-cloth UV with physical pitch and an asymmetric motif with margin inside the local tile.",
+        "Assign cells by floor and drop odd columns by half the pitch. Keep any rotation and scale within the tile margin.",
+        "Compare in the actual frame, inspect tile boundaries, and verify packed color data after reopening."
+      ],
+      "application_checks": [
+        "Use rest-cloth UV with physical pitch and an asymmetric motif with margin inside the local tile.",
+        "Assign cells by floor and drop odd columns by half the pitch. Keep any rotation and scale within the tile margin.",
+        "Compare in the actual frame, inspect tile boundaries, and verify packed color data after reopening."
+      ],
+      "detail_notes": "FEEDBACK_41_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_41_READING.md",
+      "source_sha256": {
+        "modeling/geometry_nodes/utilities/math/integer_math.html": "b69f949315cfb2495116b0e64364a70f77788c6a7b39beaf28a297890498f4a5",
+        "modeling/geometry_nodes/utilities/math/float_to_integer.html": "7ecb82bc448c4eab0b5e632cca04326b6730a314e63e5d556c5f1e82836a0367",
+        "render/shader_nodes/input/uv_map.html": "382e1a6f6df014104412f31aa05eb85ee34502f524f067592e94f111c31606c6",
+        "render/shader_nodes/textures/image.html": "9891879f6fe6ed6cbbd7f11709ab70111f21a16a4c430f672c216ffac4b5823b"
+      },
+      "claims": [
+        {
+          "id": "staggered-cell-layout",
+          "statement": "Half-drop broke the horizontal ranks at fixed pitch. The final variant changed angles and scale, retained cell-edge padding and reopened with matching sampled packed colors.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_41_renders_5_2_0.json#/cases",
+          "supporting_evidence_refs": [
+            "evidence/feedback_41_renders_5_2_0.json#/records",
+            "evidence/feedback_41_renders_5_2_0.json#/visual_reading"
+          ]
+        }
+      ]
+    }
+  ]
+}

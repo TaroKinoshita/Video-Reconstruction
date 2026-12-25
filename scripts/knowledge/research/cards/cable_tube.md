@@ -1,0 +1,24 @@
+# Cable or tube with an editable path
+
+- Status: classic curve bevel and official Curve to Tube asset checked in Blender 5.2.0; custom profiles/caps pending.
+- Start with a separate 3D curve object. Bezier automatic handles were used for the curved diagnostic path.
+- Classic route: `curve.dimensions='3D'`, `bevel_mode='ROUND'`, `fill_mode='FULL'`, `bevel_depth` and point `radius`.
+- Diagnostic depth/asset Scale 0.08 scene units, point radius 1; illustrative large section, not a cable standard.
+- Path settings `resolution_u`/`render_resolution_u` differ from section `bevel_resolution`; both need appropriate budgets.
+- Test path resolution was 12, section resolution 0 versus 3. Render resolution 0 instead follows viewport resolution.
+- Set `use_fill_caps=True` for visual native end faces when appropriate; FULL alone is not end closure.
+- Native capped evaluation had separate cap/side vertices in the straight probe; visually closed does not prove manifold connectivity.
+- Asset route: load installed official `Curve to Tube` node group and assign it to a NODES modifier.
+- This asset is not an available native `GeometryNodeCurveToTube` type in the tested runtime.
+- Resolve inputs by name and socket type, then set `getattr(mod.properties.inputs,socket.identifier).value`.
+- Tested inputs: Scale 0.08, Round profile, Profile Resolution 16, Resample Count 32, Caps True, Flat caps.
+- Native bevel depth was zero before the asset; combining both thickness methods remains unvalidated.
+- The asset's straight capped mesh was connected; Caps False left open boundary loops. Custom cap labels can repeat by type.
+- Important LOD (inference): smooth the required path/section silhouette and inspect endpoints from an end view.
+- Ordinary LOD (inference): reduce either resolution only where the corresponding projected curvature allows.
+- Background LOD (inference): simplify path controls/section samples while preserving recognizable route and thickness.
+- Failure: square-looking section → adjust section resolution; wavy angular path → adjust path sampling/controls.
+- Check: is the outline smooth in both directions? If no, fix the limiting resolution axis.
+- Check: are intended ends visibly closed? If no, fix cap settings/orientation; check mesh connectivity separately when required.
+- Sources: curve Geometry/Shape/Structure, Curve to Tube modifier/node pages; see `../SURFACE_READING.md`.
+- Evidence: `../evidence/surface_probe_5_2_0.json`, `../evidence/surface_renders_5_2_0.json`; `curve_comparison.png`.

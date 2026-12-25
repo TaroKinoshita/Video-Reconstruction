@@ -1,0 +1,1218 @@
+{
+  "status": "rendered_and_visually_reviewed",
+  "renders": [
+    {
+      "case": "subdiv_simple",
+      "image": "runs/manual_5_2/experiments/surfaces_03/subdiv_simple_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "evaluated_subject_before_placement": {
+          "vertices": 98,
+          "faces": 96,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 1.0080002172067892,
+          "bounds": [
+            [
+              -0.7,
+              -0.45,
+              0
+            ],
+            [
+              0.7,
+              0.45,
+              0.8
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 96
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "presentation_z_offset": 0,
+        "modifiers": [
+          {
+            "name": "DensityOrShape",
+            "type": "SUBSURF"
+          }
+        ],
+        "evaluated_subject": {
+          "vertices": 98,
+          "faces": 96,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 1.0080002172067892,
+          "bounds": [
+            [
+              -0.7,
+              -0.45,
+              0
+            ],
+            [
+              0.7,
+              0.45,
+              0.8
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 96
+          },
+          "instances": [],
+          "instance_count": 0
+        }
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "4b17b7395790043c6d426c46900d990e82b05f5de186478eda41f96bec846d79"
+    },
+    {
+      "case": "subdiv_rounded",
+      "image": "runs/manual_5_2/experiments/surfaces_03/subdiv_rounded_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "evaluated_subject_before_placement": {
+          "vertices": 98,
+          "faces": 96,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0.30884426177192165,
+          "bounds": [
+            [
+              -0.587654,
+              -0.377778,
+              0.064198
+            ],
+            [
+              0.587654,
+              0.377778,
+              0.735803
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 96
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "presentation_z_offset": -0.06419800221920013,
+        "modifiers": [
+          {
+            "name": "DensityOrShape",
+            "type": "SUBSURF"
+          }
+        ],
+        "evaluated_subject": {
+          "vertices": 98,
+          "faces": 96,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0.3088442520450935,
+          "bounds": [
+            [
+              -0.587654,
+              -0.377778,
+              0
+            ],
+            [
+              0.587654,
+              0.377778,
+              0.671605
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 96
+          },
+          "instances": [],
+          "instance_count": 0
+        }
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "1750bb6b9625b28aa97a14d234e390b945ce6bad4c4becebde06a3e535d802e0"
+    },
+    {
+      "case": "subdiv_supported",
+      "image": "runs/manual_5_2/experiments/surfaces_03/subdiv_supported_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "evaluated_subject_before_placement": {
+          "vertices": 866,
+          "faces": 864,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0.9984485576233867,
+          "bounds": [
+            [
+              -0.7,
+              -0.45,
+              0
+            ],
+            [
+              0.7,
+              0.45,
+              0.8
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 864
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "presentation_z_offset": 0,
+        "modifiers": [
+          {
+            "name": "DensityOrShape",
+            "type": "SUBSURF"
+          }
+        ],
+        "evaluated_subject": {
+          "vertices": 866,
+          "faces": 864,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0.9984485576233867,
+          "bounds": [
+            [
+              -0.7,
+              -0.45,
+              0
+            ],
+            [
+              0.7,
+              0.45,
+              0.8
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 864
+          },
+          "instances": [],
+          "instance_count": 0
+        }
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "4c5050d9bc05b4044f91af63697b9beeaae800e1c78ca832fff0cb7949df677a"
+    },
+    {
+      "case": "displace_coarse",
+      "image": "runs/manual_5_2/experiments/surfaces_03/displace_coarse_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "evaluated_subject_before_placement": {
+          "vertices": 8,
+          "faces": 6,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0.2210840711537408,
+          "bounds": [
+            [
+              -0.85,
+              -0.65,
+              -0.144239
+            ],
+            [
+              0.851125,
+              0.652518,
+              0.015059
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 6
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "presentation_z_offset": 0.14423899352550507,
+        "modifiers": [
+          {
+            "name": "SampleHeight",
+            "type": "DISPLACE"
+          },
+          {
+            "name": "SlabThickness",
+            "type": "SOLIDIFY"
+          }
+        ],
+        "evaluated_subject": {
+          "vertices": 8,
+          "faces": 6,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0.22108407493930157,
+          "bounds": [
+            [
+              -0.85,
+              -0.65,
+              0
+            ],
+            [
+              0.851125,
+              0.652518,
+              0.159298
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 6
+          },
+          "instances": [],
+          "instance_count": 0
+        }
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "23793470dd1dc6ad8dc99a1f0b2ecccbd17930c5542118d709ba262177315ba2"
+    },
+    {
+      "case": "displace_before",
+      "image": "runs/manual_5_2/experiments/surfaces_03/displace_before_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "evaluated_subject_before_placement": {
+          "vertices": 2178,
+          "faces": 2176,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0.236434606662074,
+          "bounds": [
+            [
+              -0.888524,
+              -0.708402,
+              -0.209381
+            ],
+            [
+              0.880924,
+              0.69037,
+              0.085694
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 2176
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "presentation_z_offset": 0.20938099920749664,
+        "modifiers": [
+          {
+            "name": "DensityOrShape",
+            "type": "SUBSURF"
+          },
+          {
+            "name": "SampleHeight",
+            "type": "DISPLACE"
+          },
+          {
+            "name": "SlabThickness",
+            "type": "SOLIDIFY"
+          }
+        ],
+        "evaluated_subject": {
+          "vertices": 2178,
+          "faces": 2176,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0.23643460658893592,
+          "bounds": [
+            [
+              -0.888524,
+              -0.708402,
+              0
+            ],
+            [
+              0.880924,
+              0.69037,
+              0.295075
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 2176
+          },
+          "instances": [],
+          "instance_count": 0
+        }
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "99c98eae09b0cc4d81fbfaf51210206d5c80f7794f52afb2628e64bf86877cd3"
+    },
+    {
+      "case": "displace_after",
+      "image": "runs/manual_5_2/experiments/surfaces_03/displace_after_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "evaluated_subject_before_placement": {
+          "vertices": 2178,
+          "faces": 2176,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0.2211096691250866,
+          "bounds": [
+            [
+              -0.85039,
+              -0.65,
+              -0.144142
+            ],
+            [
+              0.85264,
+              0.654496,
+              0.015059
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 2176
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "presentation_z_offset": 0.1441420018672943,
+        "modifiers": [
+          {
+            "name": "SampleHeight",
+            "type": "DISPLACE"
+          },
+          {
+            "name": "DensityOrShape",
+            "type": "SUBSURF"
+          },
+          {
+            "name": "SlabThickness",
+            "type": "SOLIDIFY"
+          }
+        ],
+        "evaluated_subject": {
+          "vertices": 2178,
+          "faces": 2176,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0.2211096687852115,
+          "bounds": [
+            [
+              -0.85039,
+              -0.65,
+              0
+            ],
+            [
+              0.85264,
+              0.654496,
+              0.159201
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 2176
+          },
+          "instances": [],
+          "instance_count": 0
+        }
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "0e141b3b9d0389dbee8fbe1261ed9d2414fdf9b950f986aa7efee690e37c0899"
+    },
+    {
+      "case": "screw_8",
+      "image": "runs/manual_5_2/experiments/surfaces_03/screw_8_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "evaluated_subject_before_placement": {
+          "vertices": 90,
+          "faces": 96,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0.11275711410214422,
+          "bounds": [
+            [
+              -0.42,
+              -0.42,
+              0
+            ],
+            [
+              0.42,
+              0.42,
+              1.1
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 96
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "presentation_z_offset": 0,
+        "modifiers": [
+          {
+            "name": "Revolve",
+            "type": "SCREW"
+          }
+        ],
+        "evaluated_subject": {
+          "vertices": 90,
+          "faces": 96,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0.11275711410214422,
+          "bounds": [
+            [
+              -0.42,
+              -0.42,
+              0
+            ],
+            [
+              0.42,
+              0.42,
+              1.1
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 96
+          },
+          "instances": [],
+          "instance_count": 0
+        }
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "d05c683f8bd7609a80c284e14b1fd73c218a5c6ef8ece4850a01ebf2753a99a5"
+    },
+    {
+      "case": "screw_48",
+      "image": "runs/manual_5_2/experiments/surfaces_03/screw_48_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "evaluated_subject_before_placement": {
+          "vertices": 530,
+          "faces": 576,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0.12488430778050402,
+          "bounds": [
+            [
+              -0.42,
+              -0.42,
+              0
+            ],
+            [
+              0.42,
+              0.42,
+              1.1
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 576
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "presentation_z_offset": 0,
+        "modifiers": [
+          {
+            "name": "Revolve",
+            "type": "SCREW"
+          }
+        ],
+        "evaluated_subject": {
+          "vertices": 530,
+          "faces": 576,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0.12488430778050402,
+          "bounds": [
+            [
+              -0.42,
+              -0.42,
+              0
+            ],
+            [
+              0.42,
+              0.42,
+              1.1
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 576
+          },
+          "instances": [],
+          "instance_count": 0
+        }
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "84461a95e81c97c607cb9d6c53c94b657fdb46ecb1ff1436a4c590400b219bec"
+    },
+    {
+      "case": "skin_raw",
+      "image": "runs/manual_5_2/experiments/surfaces_03/skin_raw_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "evaluated_subject_before_placement": {
+          "vertices": 88,
+          "faces": 90,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0.14183086660730493,
+          "bounds": [
+            [
+              -0.64835,
+              -0.18,
+              0.1
+            ],
+            [
+              0.70375,
+              0.18,
+              1.677662
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 90
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "presentation_z_offset": -0.10000000149011612,
+        "modifiers": [
+          {
+            "name": "Skin",
+            "type": "SKIN"
+          }
+        ],
+        "evaluated_subject": {
+          "vertices": 88,
+          "faces": 90,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0.14183086529613237,
+          "bounds": [
+            [
+              -0.64835,
+              -0.18,
+              0
+            ],
+            [
+              0.70375,
+              0.18,
+              1.577662
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 90
+          },
+          "instances": [],
+          "instance_count": 0
+        }
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "4a9d6f7ed12ac0b8b21372edab5ac71b5df6d7e4728521fc1f8e80cd007f064e"
+    },
+    {
+      "case": "skin_subdiv",
+      "image": "runs/manual_5_2/experiments/surfaces_03/skin_subdiv_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "evaluated_subject_before_placement": {
+          "vertices": 1410,
+          "faces": 1408,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0.09732134494206733,
+          "bounds": [
+            [
+              -0.625186,
+              -0.149425,
+              0.117334
+            ],
+            [
+              0.67865,
+              0.149425,
+              1.648223
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 1408
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "presentation_z_offset": -0.11733400076627731,
+        "modifiers": [
+          {
+            "name": "Skin",
+            "type": "SKIN"
+          },
+          {
+            "name": "DensityOrShape",
+            "type": "SUBSURF"
+          }
+        ],
+        "evaluated_subject": {
+          "vertices": 1410,
+          "faces": 1408,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0.09732134442543205,
+          "bounds": [
+            [
+              -0.625186,
+              -0.149425,
+              0
+            ],
+            [
+              0.67865,
+              0.149425,
+              1.530889
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 1408
+          },
+          "instances": [],
+          "instance_count": 0
+        }
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "94504e524ee9c9edc1428cf136171a8b272954869fa0f671f87f3aece866efdb"
+    },
+    {
+      "case": "curve_low",
+      "image": "runs/manual_5_2/experiments/surfaces_03/curve_low_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "evaluated_subject_before_placement": {
+          "vertices": 156,
+          "faces": 148,
+          "boundary_edges": 16,
+          "nonmanifold_edges": 16,
+          "absolute_signed_volume": 0.03594726958864849,
+          "bounds": [
+            [
+              -1.056643,
+              -0.172303,
+              0.096262
+            ],
+            [
+              1.057108,
+              0.284464,
+              1.034522
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 148
+          },
+          "instances": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "instance_count": 1
+        },
+        "presentation_z_offset": -0.09626200050115585,
+        "modifiers": [],
+        "evaluated_subject": {
+          "vertices": 156,
+          "faces": 148,
+          "boundary_edges": 16,
+          "nonmanifold_edges": 16,
+          "absolute_signed_volume": 0.035947270447383654,
+          "bounds": [
+            [
+              -1.056643,
+              -0.172303,
+              0
+            ],
+            [
+              1.057108,
+              0.284464,
+              0.93826
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 148
+          },
+          "instances": [
+            [
+              0,
+              0,
+              -0.096262
+            ]
+          ],
+          "instance_count": 1
+        }
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "de5d5f74822ff626739b0ea79f969804587308c4b74ad4bc7ec69786877f7f71"
+    },
+    {
+      "case": "curve_high",
+      "image": "runs/manual_5_2/experiments/surfaces_03/curve_high_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "evaluated_subject_before_placement": {
+          "vertices": 390,
+          "faces": 376,
+          "boundary_edges": 40,
+          "nonmanifold_edges": 40,
+          "absolute_signed_volume": 0.05282322614125334,
+          "bounds": [
+            [
+              -1.061141,
+              -0.183367,
+              0.095278
+            ],
+            [
+              1.05999,
+              0.284464,
+              1.038675
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 376
+          },
+          "instances": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "instance_count": 1
+        },
+        "presentation_z_offset": -0.09527800232172012,
+        "modifiers": [],
+        "evaluated_subject": {
+          "vertices": 390,
+          "faces": 376,
+          "boundary_edges": 40,
+          "nonmanifold_edges": 40,
+          "absolute_signed_volume": 0.05282322509977712,
+          "bounds": [
+            [
+              -1.061141,
+              -0.183367,
+              0
+            ],
+            [
+              1.05999,
+              0.284464,
+              0.943397
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 376
+          },
+          "instances": [
+            [
+              0,
+              0,
+              -0.095278
+            ]
+          ],
+          "instance_count": 1
+        }
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "ce94499685442ff51ff98fc8b44c6a994efd650022c38d4c21ca60aef3be7295"
+    },
+    {
+      "case": "tube_asset",
+      "image": "runs/manual_5_2/experiments/surfaces_03/tube_asset_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "evaluated_subject_before_placement": {
+          "vertices": 512,
+          "faces": 498,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0.05495618893491165,
+          "bounds": [
+            [
+              -1.063228,
+              -0.181593,
+              0.095456
+            ],
+            [
+              1.061551,
+              0.284202,
+              1.037636
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 498
+          },
+          "instances": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "instance_count": 1
+        },
+        "presentation_z_offset": -0.09545599669218063,
+        "modifiers": [
+          {
+            "name": "OfficialTubeAsset",
+            "type": "NODES"
+          }
+        ],
+        "evaluated_subject": {
+          "vertices": 512,
+          "faces": 498,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0.05495618850171905,
+          "bounds": [
+            [
+              -1.063228,
+              -0.181593,
+              0
+            ],
+            [
+              1.061551,
+              0.284202,
+              0.94218
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 498
+          },
+          "instances": [
+            [
+              0,
+              0,
+              -0.095456
+            ]
+          ],
+          "instance_count": 1
+        }
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "2201d75afe5cdee791de8ccb8e7d69b0dcd451fb5e72b6ecc87c6da26dd7d81c"
+    }
+  ],
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "runtime": "Blender 5.2.0 LTS",
+  "source_sha256": {
+    "src/vrecon/scene/manual_surfaces.py": "2694b8718a625ff1a9e979519ca3659fa6e8c7bc4907f17fdf27d683a2ab9835",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74"
+  },
+  "execution": "Concatenated unchanged ResearchScene AST source and surface module with its project import removed, directly submitted to Blender MCP; no sandbox exec/eval/import bypass.",
+  "official_asset_library": {
+    "path": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\datafiles\\assets\\nodes\\geometry_nodes_essentials.blend",
+    "sha256": "4592ec2a51b1adbd87467812979ddebb09f6606a49aa75549fdd2b40b7ffac86",
+    "groups_requested": [
+      "Curve to Tube"
+    ]
+  },
+  "comparisons_reviewed": {
+    "construction_comparison.png": "44a1c337408d239c52758ca88a82ea28cec9748dda86aac58bdda0d60028eaf6",
+    "curve_comparison.png": "1e5f7eef249015f578fa8e904f95e9be65689679652988d430136dcf99f9b94b",
+    "displace_comparison.png": "b31527eee7c37c600f63652cc651a736f746c04ff5e8242a4b1749dad04081c7",
+    "subdivision_comparison.png": "ed4454888c87886cfe366c865a1140eb8849bde53219bd85899741de1df10a39"
+  },
+  "source_noise_contact_sheet": {
+    "path": "runs/manual_5_2/experiments/surfaces_03/source_noise_bases.png",
+    "sha256": "cae452f0e05f7524fb4f66c6f5f72019f936c35eba1a59a4d6a1512e6b20c9d9",
+    "kind": "Third-party source-image inspection aid, not an original diagnostic render"
+  },
+  "source_figures_reviewed": {
+    "modeling/modifiers/deform/displace.html": {
+      "modeling_modifiers_deform_displace_panel.png": "a97f0bf99e1ed695a2c2da61eba15ff4c7f2056dc6e4ec614d595fa2025aaa64",
+      "modeling_modifiers_deform_displace_example-1.jpg": "f7b1a262020741f1193e71494469c1457e448ac364c539d1aca0e47d609b1f99",
+      "modeling_modifiers_deform_displace_example-2.jpg": "9578d2300f6e34e6c26c59392b4f8a805c8b23dd2ff764a4aa7a2dbc5cc8895b"
+    },
+    "modeling/modifiers/generate/screw.html": {
+      "modeling_modifiers_generate_screw_align.png": "29f70840068ca221c66b6e5d74c20ec0f1a5fa265386c5b3ed82d03e68916b47",
+      "modeling_modifiers_generate_screw_panel.png": "81ab67d41581d25f91cb7290e6bb32aa407d6782710a355930db731cf76f2b52"
+    },
+    "modeling/modifiers/generate/skin.html": {
+      "modeling_modifiers_generate_skin_panel.png": "a4b4537146f31ec8bc10d5966d161f9adc98233907efecd168e5adf8806c7dde",
+      "modeling_modifiers_generate_skin_example.png": "5302fc0d52d0516039ed6fc89ed108637e3ae3f8d640762bcbc73e1d44759d81"
+    },
+    "modeling/modifiers/generate/curve_to_tube.html": {},
+    "modeling/geometry_nodes/generate/curve_to_tube.html": {
+      "node-types_GeometryNodeCurveToTube.webp": "3d60f7b4dbf3ab4550814a761d844f238936cd9a037ec9066cb659bc1e9575a8"
+    },
+    "modeling/curves/properties/geometry.html": {
+      "modeling_curves_properties_geometry_panel.png": "afc5d5c557f3354dfc3e958fa35d7ea1e4a70d5e558d32519b9593864f8006e0",
+      "modeling_curves_properties_geometry_intro.png": "16ef3feb504cb6eb74ab57209585aff170fbd9d24eaf39f8893d95c50af04d22",
+      "modeling_curves_properties_geometry_taper-mode-override.png": "48c4f112dcb1edd8f06cedae391e02e873f5ac32800a00c182e4b17bfac23434",
+      "modeling_curves_properties_geometry_taper-mode-multiply.png": "67d79ba10a8be3544a38407d57e4f995ac997f66f5a710a72fbf11c8f219d5ba",
+      "modeling_curves_properties_geometry_taper-mode-add.png": "276503fab6565d5aa777d7045e5bedeb49fb379080fc9e2aead980aa0f549ccf",
+      "modeling_curves_properties_geometry_bevel-depth.png": "86a52cc67cc4cf4c2e4cb79977c24d9e2aacc9b4f8b43f40a729370b19e59449",
+      "modeling_curves_properties_geometry_bevel.png": "238b14c176ce88eba8d7680dc58a3d75df94e9cfdbe0a1f680f6783581cd6b70",
+      "modeling_curves_properties_geometry_bevel-resolution.png": "d36cdd45bfa5434e84d6dfc44021132be2fe85d2d119642f5fafcae06d9efdf7",
+      "modeling_curves_properties_geometry_bevel_object.png": "3696c735312fac829c77ce1d3e33c8bfd807534053ebba65ade5cda0e8486eef",
+      "modeling_curves_properties_geometry_bevel_profile.png": "09f14f616848e21b1e131ae9f80849c9b69e7a47176b5b05ef7f0d42e1c9ba82",
+      "modeling_curves_properties_geometry_bevel-start-end-factor.png": "d8446eb29f5121e2d8e44554f3b7d0cc36aab07072d44cf699ed8feeff50ce11",
+      "modeling_curves_properties_geometry_extrude-open-curve.png": "1a61f9f604d40e97c98e291ea84d066108d588d8653f60dfce9ecefb7fd979dc",
+      "modeling_curves_properties_geometry_extrude-closed-curve.png": "e6d5c8f0f1508e42ca2853a5fea8f185ed16b55581aa6b3b3ee2de904fe6a37f",
+      "modeling_curves_properties_geometry_extrude-taper-example.png": "57521bf68eec747292fef4e4b4f810690855b11f58ae3c9656ce902a1e699ce1",
+      "modeling_curves_properties_geometry_extrude-bevel-curve-tilt.png": "417605f769c1ee4b2ebe84f1651fbe094a3a7e3f39c0986b57f1b36bbe801dfc"
+    },
+    "modeling/curves/properties/shape.html": {
+      "modeling_curves_properties_shape_curves-shape-panel.png": "c0062e535e840900ca991633bd426ceb1a69f1771742a527aed766d4abab6543",
+      "modeling_curves_properties_shape_resolution-3.png": "e82f9fe45b2d7c26cf2144d4d4e3e200643196282d8414b31b0d52dbba61a10e",
+      "modeling_curves_properties_shape_resolution-12.png": "1204dfa417cc7f0bca8d2897d5342a5687d56ce33f68d8414fddd5891560f55a",
+      "modeling_curves_properties_shape_twisting.png": "da32917cf93531cf01ddd69969a36f40a5c4fe760780baaf6c0e3db498e8b470",
+      "modeling_curves_properties_shape_fill-half.png": "4b970bd2f1db36a2b2c6a867f467bfd3c9303c1888a604f509e827823dde1a1a",
+      "modeling_curves_properties_shape_fill-full.png": "97b40f16aa2c8d7923a528c6c2e9709c5d04f365b8b0a9c9fc32c7e9807f6abf"
+    },
+    "modeling/modifiers/common_options.html": {
+      "modeling_modifiers_common-options_vertex-group.png": "40a9a53765cf8449caeddedbb0eccbbeb7303249e168f6af5ebcb91504d0c4b4",
+      "modeling_modifiers_common-options_texture.png": "67ddfd4a7edfa4c74a30b7fd230afd51514448b73965975a0ba6d4835eb2b24f"
+    },
+    "render/materials/components/displacement.html": {
+      "render_materials_components_displacement_node-setup.png": "ea2414907cd89522bcfbd633ad0a0af477623d0d3f887558d8cda0e968590f5a",
+      "render_materials_components_displacement_example.jpg": "47c332846d1e2e4775d6bbc13a6f19104c6ad8c5964912f21ed80d00568d0270"
+    },
+    "render/shader_nodes/displacement/displacement.html": {
+      "node-types_ShaderNodeDisplacement.webp": "5cace1b78f0677ab6c990a6c10c2b6e13ad361b81370fa2400e29d35d246a849",
+      "render_materials_components_displacement_node-setup.png": "ea2414907cd89522bcfbd633ad0a0af477623d0d3f887558d8cda0e968590f5a",
+      "render_materials_components_displacement_example.jpg": "47c332846d1e2e4775d6bbc13a6f19104c6ad8c5964912f21ed80d00568d0270"
+    },
+    "render/materials/legacy_textures/introduction.html": {
+      "render_materials_legacy-textures_introduction_menu.png": "f7505ad4a4a489394d9320c1a5b20553a2f4b79192c5763b97b4b95ee51f45ba",
+      "render_materials_legacy-textures_introduction_noise-basis-blender-original.jpg": "cb023bddc37bd8f70344bdd25f831f79b26c027fa3c9d7fd63c08a5121831525",
+      "render_materials_legacy-textures_introduction_noise-basis-voronoi-f1.jpg": "e1a67cff60186c9d8145bad20ae6f52ef79fadb6f0960e39e30b947657c2b7aa",
+      "render_materials_legacy-textures_introduction_noise-basis-voronoi-f2-f1.jpg": "997d40a9cbbc666a4eff05c8274920cb1a312705d267606ee282e195166d3a1b",
+      "render_materials_legacy-textures_introduction_noise-basis-original-perlin.jpg": "3afd877d640871e009d37a9b050fcc165431d7ca32cb67888ca7a897c8682187",
+      "render_materials_legacy-textures_introduction_noise-basis-voronoi-f2.jpg": "4eb81e330e735cd13ec40a63a0ca8e7f8db956ac9b595f4c8fdf3b730a52522d",
+      "render_materials_legacy-textures_introduction_noise-basis-voronoi-crackle.jpg": "864bd7d9370db4922a838531daf9437ba2177ea5c32949ff051b7ef6db178f3c",
+      "render_materials_legacy-textures_introduction_noise-basis-improved-perlin.jpg": "a2490225c933d70d6deece47c7efe599f7071c7daa97fd670999f3ddf8cea4e4",
+      "render_materials_legacy-textures_introduction_noise-basis-voronoi-f3.jpg": "04fa968066a98abae7a046e3260c8a1e548c9386cb2887c52114a5117a9a891d",
+      "render_materials_legacy-textures_introduction_noise-basis-cell-noise.jpg": "adc3d7bb02edab622eccff7b4c0796d88f10763448be6b4a5ecd6fcf6d645c8f",
+      "render_materials_legacy-textures_introduction_noise-basis-voronoi-f4.jpg": "9985023034b323b07bf76bb24aa22bc88a385e65dd7d63fa2e5fc3415a6044a5"
+    },
+    "render/materials/legacy_textures/types/clouds.html": {
+      "render_materials_legacy-textures_types_clouds_panel.png": "58eedf364603c84ce6ad35fcb4e178cdbed7eb8fa10f29c1008171a9e3c964de"
+    },
+    "render/materials/legacy_textures/types/blend.html": {
+      "render_materials_legacy-textures_types_blend_panel.png": "dfc26c10b637a9e66129e706c57e454c9a4100217a2168bb2b4f5212898603b0"
+    },
+    "modeling/meshes/editing/mesh/transform/skin_resize.html": {
+      "modeling_modifiers_generate_skin_example.png": "5302fc0d52d0516039ed6fc89ed108637e3ae3f8d640762bcbc73e1d44759d81"
+    },
+    "modeling/curves/structure.html": {
+      "modeling_curves_structure_control-points-handles.png": "713862ffc621a775cca04d6d60f9de62988dcbb1bd667eb779a87808b710f399",
+      "modeling_curves_structure_bezier-handle-types.png": "2f51e118843ca5d6266518cdf41c8337b940c58d4a04788f7c01e10cd9120a9a"
+    }
+  },
+  "geometry_limits": [
+    "Viewport evaluated metrics; ordinary subdivision render levels match viewport.",
+    "Open/nonmanifold signed volumes are not physical volume.",
+    "Curve self instance records from inherited helper do not establish independent editable props.",
+    "Presentation aligns each specimen minimum to ground; this does not preserve absolute height comparisons."
+  ],
+  "final_live_state": {
+    "scene": "Scene",
+    "filepath": "",
+    "objects": 3,
+    "research_scenes": [],
+    "research_datablocks": [],
+    "observed_via": "Blender MCP after all probes/renders; objects/meshes/curves/textures/materials/node_groups/lights/cameras/worlds checked"
+  }
+}

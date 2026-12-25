@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F22",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Seven deform modifier pages, 33 figures and one Hook and attachment card with two evaluated poses.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "hook_and_vertex_parent_attachment",
+      "card": "cards/hook_and_vertex_parent_attachment.md",
+      "card_sha256": "b1132974736a2fd60d2fa428d5f452a16d3a163f8f60786dc491aa9174d2c8f1",
+      "tags": [
+        "hook versus vertex parenting",
+        "attachment follows mesh deformation",
+        "three vertex parent rotation"
+      ],
+      "search_phrases": [
+        "hook versus vertex parenting"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "An attached object does not follow a vertex deformation",
+        "A child moves but does not rotate with the deformed patch"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "NOT_APPLICABLE",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Evaluated Hook and vertex parenting transforms on one noncollinear planar triangle. No renderer involved.",
+      "mandatory_conditions": [
+        "Identify whether the controller should deform vertices or a child should follow evaluated vertices.",
+        "Verify original indices, rest transforms and a noncollinear triangle before attaching a rotating child.",
+        "Inspect evaluated vertex and child transforms in at least two poses before applying to the target shot."
+      ],
+      "application_checks": [
+        "Identify whether the controller should deform vertices or a child should follow evaluated vertices.",
+        "Verify original indices, rest transforms and a noncollinear triangle before attaching a rotating child.",
+        "Inspect evaluated vertex and child transforms in at least two poses before applying to the target shot."
+      ],
+      "detail_notes": "FEEDBACK_22_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_22_READING.md",
+      "source_sha256": {
+        "modeling/meshes/editing/vertex/make_vertex_parent.html": "2b7ac26d54dc004db26ce98181433b87e8626c48beea94a355c6606a9ce1b3db",
+        "modeling/modifiers/deform/hooks.html": "60e84aa2275117405a5282b6e361727504b712b8c0345171e6df1d1c8c8a557d"
+      },
+      "claims": [
+        {
+          "id": "attachment-transform-by-parent-mode",
+          "statement": "The Hook moved the three bound vertices. The one-vertex child followed position, while the three-vertex child followed centroid and 45 degrees of rotation.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/feedback_22_geometry_5_2_0.json#/measurement_summary",
+          "supporting_evidence_refs": [
+            "evidence/feedback_22_geometry_5_2_0.json#/rest",
+            "evidence/feedback_22_geometry_5_2_0.json#/moved"
+          ]
+        }
+      ]
+    }
+  ]
+}

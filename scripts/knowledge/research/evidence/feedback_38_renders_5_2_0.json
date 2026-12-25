@@ -1,0 +1,158 @@
+{
+  "version": "5.2.0 LTS",
+  "engine": "CYCLES",
+  "resolution": [
+    640,
+    480
+  ],
+  "reopened": true,
+  "offset_m": 0.0007,
+  "cases": {
+    "floating": [
+      {
+        "object": "ManualResearch_CarvedClaw1",
+        "max_contact_clearance_m": 0.04484428092837334,
+        "min_outer_relief_m": 0.06029850244522095,
+        "center_outer": [
+          -0.21960870921611786,
+          -0.12173108756542206,
+          0.1824462115764618
+        ]
+      },
+      {
+        "object": "ManualResearch_CarvedClaw2",
+        "max_contact_clearance_m": 0.04485846683382988,
+        "min_outer_relief_m": 0.060314204543828964,
+        "center_outer": [
+          -0.004382133483886719,
+          -0.25105226039886475,
+          0.1824462115764618
+        ]
+      },
+      {
+        "object": "ManualResearch_CarvedClaw3",
+        "max_contact_clearance_m": 0.044957686215639114,
+        "min_outer_relief_m": 0.06042401120066643,
+        "center_outer": [
+          0.21522657573223114,
+          -0.1293211728334427,
+          0.1824462115764618
+        ]
+      }
+    ],
+    "full_wrap": [
+      {
+        "object": "ManualResearch_CarvedClaw1",
+        "max_contact_clearance_m": 0.0007000074256211519,
+        "min_outer_relief_m": 0.0006999852485023439,
+        "center_outer": [
+          -0.15488573908805847,
+          -0.08293762803077698,
+          0.17896568775177002
+        ]
+      },
+      {
+        "object": "ManualResearch_CarvedClaw2",
+        "max_contact_clearance_m": 0.0007000155164860189,
+        "min_outer_relief_m": 0.0006999963661655784,
+        "center_outer": [
+          -0.0006786660524085164,
+          -0.1756666898727417,
+          0.17896568775177002
+        ]
+      },
+      {
+        "object": "ManualResearch_CarvedClaw3",
+        "max_contact_clearance_m": 0.00070000666892156,
+        "min_outer_relief_m": 0.0006999773322604597,
+        "center_outer": [
+          0.15038055181503296,
+          -0.09045402705669403,
+          0.1790343075990677
+        ]
+      }
+    ],
+    "weighted_contact": [
+      {
+        "object": "ManualResearch_CarvedClaw1",
+        "max_contact_clearance_m": 0.0007000074256211519,
+        "min_outer_relief_m": 0.06029850244522095,
+        "center_outer": [
+          -0.21960870921611786,
+          -0.12173108756542206,
+          0.1824462115764618
+        ]
+      },
+      {
+        "object": "ManualResearch_CarvedClaw2",
+        "max_contact_clearance_m": 0.0007000155164860189,
+        "min_outer_relief_m": 0.060314204543828964,
+        "center_outer": [
+          -0.004382133483886719,
+          -0.25105226039886475,
+          0.1824462115764618
+        ]
+      },
+      {
+        "object": "ManualResearch_CarvedClaw3",
+        "max_contact_clearance_m": 0.00070000666892156,
+        "min_outer_relief_m": 0.06042401120066643,
+        "center_outer": [
+          0.21522657573223114,
+          -0.1293211728334427,
+          0.1824462115764618
+        ]
+      }
+    ]
+  },
+  "records": [
+    {
+      "case": "floating",
+      "image": "runs/knowledge_pilot/feedback_38/floating.png",
+      "sha256": "c66cfb4297da415c773d8798fc4b7e6ceb5a29504ee8a026fac46bd7529254d9",
+      "render_invocations": 1
+    },
+    {
+      "case": "full_wrap",
+      "image": "runs/knowledge_pilot/feedback_38/full_wrap.png",
+      "sha256": "74e21693536f30378a51aaa41f349a0ba72beacd11d0362e7058c78552284ca6",
+      "render_invocations": 1
+    },
+    {
+      "case": "weighted_contact",
+      "image": "runs/knowledge_pilot/feedback_38/weighted_contact.png",
+      "sha256": "4ab8229b54a8fd125ee0c5b949379c7c6e14af3d04ad72078213d42e1ac341b2",
+      "render_invocations": 1
+    }
+  ],
+  "blend_sha256": "26a578380f9961d8575f3dbfb8a4fa66efc7b91a73832e66779feece6e5280d2",
+  "script_sha256": "a169ea48c8af4f839678cbe98725aeeb0c8a1ce165ef416af53e130f6ddc706c",
+  "comparison": {
+    "floating": {
+      "max_contact_clearance_m": 0.044957686215639114,
+      "min_outer_relief_m": 0.06029850244522095
+    },
+    "full_wrap": {
+      "max_contact_clearance_m": 0.0007000155164860189,
+      "min_outer_relief_m": 0.0006999773322604597
+    },
+    "weighted_contact": {
+      "max_contact_clearance_m": 0.0007000155164860189,
+      "min_outer_relief_m": 0.06029850244522095
+    }
+  },
+  "visual_reading": "Full wrap reduces the claws to surface strips and moves their roots. Weighted wrapping visually closes the contact gaps while keeping the main claw silhouette.",
+  "manual_figure_sha256": {
+    "animation_constraints_relationship_shrinkwrap_panel.png": "2ce8f188e243d57c8f29cf01a535dff4884a51fe094a9b6a647314556c14060f",
+    "node-types_GeometryNodeSampleNearestSurface.webp": "71ad32db44ea84441f4d0897b525434e29bfc217217582c474991237140a00b2",
+    "node-types_GeometryNodeSampleUVSurface.webp": "cd886f5decca5b947af618db4a2f9fe838b8d33771ba58324a11a895b77d103f",
+    "node-types_GeometryNodeDisplaceGeometry.webp": "1ee0f2e78606911aace579fdc7c65286ed74b34e7bcb99cda16219ee4b318586",
+    "modeling_curves_editing_control-points_extrude-mean-tilt.png": "53aec1e2bc8c8f66af26a9b00dce429d9b6e85c4f482e5a71c0780a4f8257b5b",
+    "modeling_curves_editing_control-points_smoothing-1.png": "6f38ec700380d07cab423da29905023363a73fc90db7bdadd6ad499fc773b106",
+    "modeling_curves_editing_control-points_smoothing-2.png": "435e9b44d5ae593cb6da4d872ea9791f2bc965a782727e021e72754d51cd36a9",
+    "modeling_curves_editing_control-points_smoothing-3.png": "3aa52482c87056d3d36c3a2c7707702bb60bcd9cfb8d0fe0f8dff4261d7c4b69",
+    "modeling_curves_editing_control-points_two-curves.png": "97ed92ef915b9825be5aabb8f1367c1ffde6280e69da54cd435b8a5c8f10538f",
+    "modeling_curves_editing_curve_make-segment.png": "e5795ef1903a9b83e8d03c4ab72502b773678c8f10c6569b2f0f81ac8ee1be1c"
+  },
+  "manual_contact_sheets": {}
+}

@@ -1,0 +1,148 @@
+{
+  "records": [
+    {
+      "case": "narrow_lamp",
+      "image": "runs/knowledge_pilot/feedback_11/narrow_lamp.png",
+      "render_invocations": 1,
+      "sun_angle_degrees": 0.7999999938029067,
+      "lamp_energy": 32.0,
+      "sha256": "69a8cf63be1904ac42938addbbe1f91e4c4e89fed8068e562e334723fe9a96f9"
+    },
+    {
+      "case": "wide_lamp",
+      "image": "runs/knowledge_pilot/feedback_11/wide_lamp.png",
+      "render_invocations": 1,
+      "sun_angle_degrees": 9.000000250447817,
+      "lamp_energy": 32.0,
+      "sha256": "1761f32f7562d3406de4909a34d211b9acc5d3e7d09dd1c82d7626b44facbde7"
+    },
+    {
+      "case": "narrow_no_lamp",
+      "image": "runs/knowledge_pilot/feedback_11/narrow_no_lamp.png",
+      "render_invocations": 1,
+      "sun_angle_degrees": 0.7999999938029067,
+      "lamp_energy": 0.0,
+      "sha256": "9a065590a5534f706ce49b7505f3433482241ca27d3e8b5e3bc237f6a228a8d1"
+    },
+    {
+      "case": "wide_no_lamp",
+      "image": "runs/knowledge_pilot/feedback_11/wide_no_lamp.png",
+      "render_invocations": 1,
+      "sun_angle_degrees": 9.000000250447817,
+      "lamp_energy": 0.0,
+      "sha256": "d0b558127cefd9f0a14dc6358db3268c13de2e9eaf155a945bac094363daf2ca"
+    }
+  ],
+  "settings": {
+    "version": "5.2.0 LTS",
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 32,
+    "camera": "Camera",
+    "sun_energy": 3.200000047683716,
+    "sun_direction": [
+      0.43912458419799805,
+      -0.7703940868377686,
+      -0.4622364640235901
+    ],
+    "view_transform": "AgX",
+    "exposure": 0.0
+  },
+  "reopened": {
+    "sun_angle_degrees": 9.000000250447817,
+    "lamp_energy": 32.0
+  },
+  "display_rgb_samples": {
+    "regions_xyxy": {
+      "edge_inside": [
+        258,
+        358,
+        274,
+        364
+      ],
+      "edge_outside": [
+        236,
+        358,
+        246,
+        364
+      ],
+      "lamp_wall": [
+        558,
+        253,
+        583,
+        285
+      ],
+      "shade": [
+        505,
+        232,
+        518,
+        246
+      ],
+      "far_wall": [
+        353,
+        144,
+        373,
+        164
+      ]
+    },
+    "cases": {
+      "narrow_lamp": {
+        "edge_inside": 91.74652777777777,
+        "edge_outside": 33.772222222222226,
+        "lamp_wall": 146.39125,
+        "shade": 176.66483516483515,
+        "far_wall": 66.22416666666666,
+        "floor_edge_contrast": 57.974305555555546
+      },
+      "wide_lamp": {
+        "edge_inside": 76.45138888888889,
+        "edge_outside": 40.35,
+        "lamp_wall": 146.65208333333334,
+        "shade": 176.6117216117216,
+        "far_wall": 66.28333333333333,
+        "floor_edge_contrast": 36.101388888888884
+      },
+      "narrow_no_lamp": {
+        "edge_inside": 91.51041666666667,
+        "edge_outside": 33.09444444444444,
+        "lamp_wall": 55.435833333333335,
+        "shade": 176.37362637362637,
+        "far_wall": 63.42,
+        "floor_edge_contrast": 58.41597222222223
+      },
+      "wide_no_lamp": {
+        "edge_inside": 75.98263888888889,
+        "edge_outside": 39.78333333333333,
+        "lamp_wall": 55.34458333333333,
+        "shade": 176.36263736263737,
+        "far_wall": 63.3875,
+        "floor_edge_contrast": 36.199305555555554
+      }
+    }
+  },
+  "blend_sha256": "aa12a55562106384c3635dd373e0a2e53c366ab478df02080c7cb7d1c9e99547",
+  "inputs_sha256": {
+    "src/vrecon/scene/manual_reading_room_light_balance.py": "2f1bd7094183a58ac4e07cd819038948a5a4b7338c73155fe02c703755c056ed",
+    "runs/knowledge_pilot/feedback_10/reading_room_curtains.blend": "1894c10bff905746fa50ce82c3e57d3c6fabd7c30ab2bc494ee94546e7e3c3cf"
+  },
+  "manual_figure_sha256": {
+    "node-types_ShaderNodeCombineColor.webp": "e129742a9182710d7fcda7097d777448b2428ba0ad6eb826aafd4b31826f3ed7",
+    "node-types_ShaderNodeSeparateColor.webp": "41499db9db662a7d52fcec21f09e6328ae24485434b5f4eb66a456b6f688b257",
+    "node-types_ShaderNodeInvert.webp": "f78c50de18d02a11c6e9090e6b44177c36c36cac3c09db3d09ab509616ae8c5e",
+    "compositing_types_color_rgb-curves_black-white-levels.png": "cde27aadd4e359d0977c1ea9565262134c1b3a514fee611b2f3394d1b70d4d34",
+    "compositing_types_color_rgb-curves_ex.png": "28dc9f6e8652a6e1c7cc3f3b0076c40f872937651828dcbb5799cfea4a5496bb",
+    "compositing_types_color_rgb-curves_example-common-use.png": "359f91b80901f2f2acfa1a1ad63e3a3bb642446c644a49534ca7ba982224f142",
+    "compositing_types_color_rgb-curves_example-rgb.png": "31d2459af77603a7988f9b1a87994d5c33ced3238b224624db322c40defe1292",
+    "node-types_CompositorNodeCurveRGB.webp": "4bce14dd5c6395e14887fccbf555405eec1e73b82d9f12ea30c1395f19162ce5",
+    "node-types_CompositorNodeRGBToBW.webp": "1624cc7444e242dc904525919bc5074dc7a8e3b959c3975180a21a80a5fed83b",
+    "node-types_ShaderNodeShaderToRGB.webp": "48cb5ebc7aaf315ddde5b626349a41a5545ed0be9afc0274d49e2f06671962ef",
+    "render_shader-nodes_converter_shader-to-rgb_example.jpg": "371c14a5b9cb4b0290ac4d1b2571b2c71694fd87d0fdfb72e4957c765faabbc5",
+    "node-types_ShaderNodeWavelength.webp": "7353fba6c43bd94dddaa1dbd1cd7ab16d2850dfc25333eede66801e8e9441ca4",
+    "render_shader-nodes_converter_wavelength_example.jpg": "e01d5785f261f47f2fc2892937b99d45870de8dbfc773422b643774a71668f67"
+  },
+  "manual_contact_sheets": {
+    "manual_0.png": "8502cb2649eb73f119344b9e6952f55b7344177b3455d85a3054afa7a9c3205f",
+    "manual_1.png": "7cec7f6f2e09787809212d196c3c81a6ee33b0032db45d1bb4793bed3653d00a",
+    "manual_2.png": "f508f819a3b31ebd279b121171b99cb739d1d5a3ab0f71e30fb4bdaf3f4fcb3e"
+  }
+}

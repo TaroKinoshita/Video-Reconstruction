@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F43",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Fourteen priority curve topics, eleven figures and one editable armrest seam technique.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "armrest_piping_surface_seam",
+      "card": "cards/armrest_piping_surface_seam.md",
+      "card_sha256": "6f7fb790ee6310b5dbd06ea4f1e884a923b224526c37ae8dd51db57a30b7c2e8",
+      "tags": [
+        "upholstery piping",
+        "armrest seam",
+        "rounded nose",
+        "embedded cord",
+        "editable curve"
+      ],
+      "search_phrases": [
+        "arm piping looks like a ring",
+        "piping floats off the upholstery",
+        "fit armrest piping"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Arm piping looks like a ring stuck on the end",
+        "Piping floats off the upholstery"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Fixed Cycles CPU comparison on one static upholstery arm at 640 by 480.",
+      "mandatory_conditions": [
+        "Use the actual upholstered surface and an intended seam route. Verify which side each sample hits.",
+        "Use bounded shallow embedding with a larger round cord radius and verify intermediate path samples.",
+        "Check the target frame and retain an editable curve. Refit after editing the upholstered surface."
+      ],
+      "application_checks": [
+        "Use the actual upholstered surface and an intended seam route. Verify which side each sample hits.",
+        "Use bounded shallow embedding with a larger round cord radius and verify intermediate path samples.",
+        "Check the target frame and retain an editable curve. Refit after editing the upholstered surface."
+      ],
+      "detail_notes": "FEEDBACK_43_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_43_READING.md",
+      "source_sha256": {
+        "modeling/curves/properties/geometry.html": "31da7769404cdc709a5311dc4dba618bb4fab0f256ec68bfd1e6d7ecacf9b8f2",
+        "modeling/geometry_nodes/curve/sample/sample_curve.html": "fd66444752fa27e2ed1d25a767d77cdd69ad7aa875efe44cbd6335f559048b5a",
+        "modeling/geometry_nodes/mesh/sample/sample_nearest_surface.html": "911a580d14949d27d54f594a46a89bbeb325b7473a6207007b3b26da4fa19cfc"
+      },
+      "claims": [
+        {
+          "id": "piping-route-and-contact",
+          "statement": "The inset sampled route keeps the visible cord fitted to the arm and preserves its full editable curve. The end-cap ring and floating route show distinct failures.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_43_renders_5_2_0.json#/cases",
+          "supporting_evidence_refs": [
+            "evidence/feedback_43_renders_5_2_0.json#/records",
+            "evidence/feedback_43_renders_5_2_0.json#/visual_reading"
+          ]
+        }
+      ]
+    }
+  ]
+}

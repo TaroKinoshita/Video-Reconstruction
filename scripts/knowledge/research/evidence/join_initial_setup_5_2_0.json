@@ -1,0 +1,13 @@
+{
+  "error": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Error executing tool execute_blender_code: Blender error: RuntimeError: AttributeError: 'Mesh' object has no attribute 'splines'\nOutput before error: "
+      }
+    ],
+    "isError": true
+  },
+  "reason": "Auxiliary-scope labeling accessed Curve-only splines on a Mesh control; final code guards Object.type. No renderer invoked.",
+  "renderer_invocations": 0
+}

@@ -1,0 +1,105 @@
+{
+  "records": [
+    {
+      "case": "narrow_clamped",
+      "image": "runs/knowledge_pilot/feedback_21/narrow_clamped.png",
+      "render_invocations": 1,
+      "sha256": "3f7831e3f80307d403f80209bc86d88cf5bd062df8ab7083086c3eceab92e849"
+    },
+    {
+      "case": "narrow_smaller",
+      "image": "runs/knowledge_pilot/feedback_21/narrow_smaller.png",
+      "render_invocations": 1,
+      "sha256": "bd02c7a54ba1ebd41afc99cfa59ebd4de2f2979af6768120aa6d140bdef9d388"
+    },
+    {
+      "case": "wider_strip",
+      "image": "runs/knowledge_pilot/feedback_21/wider_strip.png",
+      "render_invocations": 1,
+      "sha256": "4bce066767f1082c48674bd9a722e70e77fc6cd02d8da43b6ff9bbeda65a4980"
+    }
+  ],
+  "reopened": true,
+  "version": "5.2.0 LTS",
+  "engine": "CYCLES",
+  "device": "CPU",
+  "samples": 8,
+  "view": "AgX",
+  "ortho_scale": 0.2199999988079071,
+  "dark_inlay_band": {
+    "region_xyxy": [
+      160,
+      190,
+      480,
+      300
+    ],
+    "threshold_rgb": 40,
+    "cases": {
+      "narrow_clamped": {
+        "dark_rows": [],
+        "dark_row_count": 0,
+        "min_row_rgb": 53.93125,
+        "max_row_rgb": 128.925,
+        "strip_area_m2": 0.0
+      },
+      "narrow_smaller": {
+        "dark_rows": [
+          250,
+          251,
+          252
+        ],
+        "dark_row_count": 3,
+        "min_row_rgb": 22.85,
+        "max_row_rgb": 128.91875,
+        "strip_area_m2": 0.001999999862164259
+      },
+      "wider_strip": {
+        "dark_rows": [
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229
+        ],
+        "dark_row_count": 28,
+        "min_row_rgb": 23.067708333333332,
+        "max_row_rgb": 129.025,
+        "strip_area_m2": 0.019999999552965164
+      }
+    }
+  },
+  "blend_sha256": "78904d561635a57e54ccc30c55e94353f8abb107f6a74770f6405c3a0a26f17e",
+  "inputs_sha256": {
+    "runs/knowledge_pilot/feedback_20/panel_bevel_cases.blend": "8a7c754e7d4e6cfc4ff1e531f34a3268e9e8acb85965e891702a46cce08c24a8",
+    "src/vrecon/scene/manual_bevel_panel_lighting.py": "8e2a3d6e72d91e27e44f5a633321a0fe261e1b7952146518e5911b0a23b3b843"
+  },
+  "manual_figure_sha256": {
+    "modeling_modifiers_generate_build_panel.png": "0896c6526bdd36a0d7465ebdc0a5584d3f0612a28b5098e0010c2f5e7fbaac73"
+  },
+  "manual_contact_sheets": {
+    "manual_0.png": "726bc00dd378b52325f82194b9d1c45309fdcb36343f439c221daee846d59615"
+  }
+}

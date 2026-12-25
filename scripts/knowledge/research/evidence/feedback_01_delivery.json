@@ -1,0 +1,49 @@
+{
+  "version": "0.2-pilot",
+  "model_calls": 0,
+  "unit_tests_passed": 13,
+  "stdio_checks_passed": 5,
+  "units": 115,
+  "normalized_cards": 38,
+  "unique_refs": 290,
+  "before": [
+    {
+      "init_seconds": 0.41518470001756214,
+      "lookup_seconds": 0.00024770002346485853,
+      "get_bytes": 9236
+    },
+    {
+      "init_seconds": 0.3369583000021521,
+      "lookup_seconds": 0.00017380001372657716,
+      "get_bytes": 9236
+    },
+    {
+      "init_seconds": 0.3470464000129141,
+      "lookup_seconds": 0.00021639998885802925,
+      "get_bytes": 9236
+    }
+  ],
+  "after": [
+    {
+      "init_seconds": 0.06721780000953004,
+      "lookup_seconds": 0.00032500000088475645,
+      "get_bytes": 8831
+    },
+    {
+      "init_seconds": 0.06644830000004731,
+      "lookup_seconds": 0.0002443999983370304,
+      "get_bytes": 8831
+    },
+    {
+      "init_seconds": 0.0619074999995064,
+      "lookup_seconds": 0.00020280000171624124,
+      "get_bytes": 8831
+    }
+  ],
+  "median_startup_seconds_before": 0.3470464000129141,
+  "median_startup_seconds_after": 0.06644830000004731,
+  "get_bytes_before": 9236,
+  "get_bytes_after": 8831,
+  "scope": "Three warm local-process samples each; before107units, after115. Same UV card payload, current corpus/usage-gate fields differ. Bytes are not billed tokens. No builder latency/cost/quality claim.",
+  "semantic_checks": "All conditions, claims/flags/references and source hashes retained; audit returns original metadata. Guidance gates are not enforcement."
+}

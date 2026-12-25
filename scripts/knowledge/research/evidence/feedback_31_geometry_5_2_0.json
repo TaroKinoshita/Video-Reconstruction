@@ -1,0 +1,376 @@
+{
+  "version": "5.2.0 LTS",
+  "source": {
+    "points": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.30000001192092896,
+        0.0,
+        0.0
+      ],
+      [
+        0.6000000238418579,
+        0.0,
+        0.0
+      ]
+    ],
+    "fields": {
+      "stable_id": [
+        101,
+        102,
+        103
+      ],
+      "finish_mix": [
+        0.20000000298023224,
+        0.44999998807907104,
+        0.800000011920929
+      ],
+      "keep_tag": [
+        1000,
+        1001,
+        1002
+      ]
+    }
+  },
+  "cases": {
+    "StableExisting": {
+      "use_index": false,
+      "base": {
+        "points": [
+          [
+            0.0,
+            0.5,
+            0.0
+          ],
+          [
+            0.30000001192092896,
+            0.5,
+            0.0
+          ],
+          [
+            0.6000000238418579,
+            0.5,
+            0.0
+          ],
+          [
+            0.8999999761581421,
+            0.5,
+            0.0
+          ]
+        ],
+        "fields": {
+          "stable_id": [
+            103,
+            101,
+            999,
+            102
+          ],
+          "finish_mix": [
+            0.9100000262260437,
+            0.9200000166893005,
+            0.9900000095367432,
+            0.9300000071525574
+          ],
+          "keep_tag": [
+            1000,
+            1001,
+            1002,
+            1003
+          ]
+        }
+      },
+      "result": {
+        "points": [
+          [
+            0.0,
+            0.5,
+            0.0
+          ],
+          [
+            0.30000001192092896,
+            0.5,
+            0.0
+          ],
+          [
+            0.6000000238418579,
+            0.5,
+            0.0
+          ],
+          [
+            0.8999999761581421,
+            0.5,
+            0.0
+          ]
+        ],
+        "fields": {
+          "stable_id": [
+            103,
+            101,
+            999,
+            102
+          ],
+          "finish_mix": [
+            0.800000011920929,
+            0.20000000298023224,
+            0.9900000095367432,
+            0.44999998807907104
+          ],
+          "keep_tag": [
+            1000,
+            1001,
+            1002,
+            1003
+          ]
+        }
+      }
+    },
+    "IndexExisting": {
+      "use_index": true,
+      "base": {
+        "points": [
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.30000001192092896,
+            1.0,
+            0.0
+          ],
+          [
+            0.6000000238418579,
+            1.0,
+            0.0
+          ],
+          [
+            0.8999999761581421,
+            1.0,
+            0.0
+          ]
+        ],
+        "fields": {
+          "stable_id": [
+            103,
+            101,
+            999,
+            102
+          ],
+          "finish_mix": [
+            0.9100000262260437,
+            0.9200000166893005,
+            0.9900000095367432,
+            0.9300000071525574
+          ],
+          "keep_tag": [
+            1000,
+            1001,
+            1002,
+            1003
+          ]
+        }
+      },
+      "result": {
+        "points": [
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.30000001192092896,
+            1.0,
+            0.0
+          ],
+          [
+            0.6000000238418579,
+            1.0,
+            0.0
+          ],
+          [
+            0.8999999761581421,
+            1.0,
+            0.0
+          ]
+        ],
+        "fields": {
+          "stable_id": [
+            103,
+            101,
+            999,
+            102
+          ],
+          "finish_mix": [
+            0.20000000298023224,
+            0.44999998807907104,
+            0.800000011920929,
+            0.9300000071525574
+          ],
+          "keep_tag": [
+            1000,
+            1001,
+            1002,
+            1003
+          ]
+        }
+      }
+    },
+    "StableNew": {
+      "use_index": false,
+      "base": {
+        "points": [
+          [
+            0.0,
+            1.5,
+            0.0
+          ],
+          [
+            0.30000001192092896,
+            1.5,
+            0.0
+          ],
+          [
+            0.6000000238418579,
+            1.5,
+            0.0
+          ],
+          [
+            0.8999999761581421,
+            1.5,
+            0.0
+          ]
+        ],
+        "fields": {
+          "stable_id": [
+            103,
+            101,
+            999,
+            102
+          ],
+          "keep_tag": [
+            1000,
+            1001,
+            1002,
+            1003
+          ]
+        }
+      },
+      "result": {
+        "points": [
+          [
+            0.0,
+            1.5,
+            0.0
+          ],
+          [
+            0.30000001192092896,
+            1.5,
+            0.0
+          ],
+          [
+            0.6000000238418579,
+            1.5,
+            0.0
+          ],
+          [
+            0.8999999761581421,
+            1.5,
+            0.0
+          ]
+        ],
+        "fields": {
+          "stable_id": [
+            103,
+            101,
+            999,
+            102
+          ],
+          "finish_mix": [
+            0.800000011920929,
+            0.20000000298023224,
+            0.0,
+            0.44999998807907104
+          ],
+          "keep_tag": [
+            1000,
+            1001,
+            1002,
+            1003
+          ]
+        }
+      }
+    }
+  },
+  "reopened": true,
+  "measurement_summary": {
+    "StableExisting": {
+      "ids": [
+        103,
+        101,
+        999,
+        102
+      ],
+      "finish_mix": [
+        0.800000011920929,
+        0.20000000298023224,
+        0.9900000095367432,
+        0.44999998807907104
+      ],
+      "points_and_other_fields_preserved": true
+    },
+    "IndexExisting": {
+      "ids": [
+        103,
+        101,
+        999,
+        102
+      ],
+      "finish_mix": [
+        0.20000000298023224,
+        0.44999998807907104,
+        0.800000011920929,
+        0.9300000071525574
+      ],
+      "points_and_other_fields_preserved": true
+    },
+    "StableNew": {
+      "ids": [
+        103,
+        101,
+        999,
+        102
+      ],
+      "finish_mix": [
+        0.800000011920929,
+        0.20000000298023224,
+        0.0,
+        0.44999998807907104
+      ],
+      "points_and_other_fields_preserved": true
+    }
+  },
+  "blend_sha256": "e41caea8107992ae0568e051c477c3c8df940a950b45939c8b2b36f87d9a583e",
+  "script_sha256": "05040b4b5f603595990eda2f8e3c6efc9bc7c1a8dcefc2f66882386b5ea41dbe",
+  "manual_figure_sha256": {
+    "modeling_geometry-nodes_geometry_bounding-box_example.png": "6257089eea7f25cbe3cf0891f59415428da2db8dc702602a362d47945af9c5f0",
+    "node-types_GeometryNodeBoundBox.webp": "505a272af11f043f3538ccb362416addbd6104d70608e420ba7fcd04c57540a4",
+    "node-types_GeometryNodeConvexHull.webp": "dd064d7dfa5ac15a9fe3d1c29bd8c53c40a174f461d782411c2aa69ac59c68f9",
+    "modeling_geometry-nodes_geometry_duplicate-elements_instance.png": "13b562ab44a149ac781983c9dd3972522088e523c149e76a6da57c35a1e92e54",
+    "node-types_GeometryNodeDuplicateElements.webp": "50a048a2e8aabcf22a85101d8b5219c353f43ccbdb235693229747a2a16b9b64",
+    "node-types_GeometryNodeGetGeometryComponent.webp": "3012299fe84ea6afd0fc260c62cd69c728a8c1151e76e0bfe2782ac87d5fa2d6",
+    "node-types_GeometryNodeSeparateComponents.webp": "c8ab6227209743a341008649a95b0ecc99163fca62e424e368ce5158e47185d8",
+    "node-types_GeometryNodeSeparateGeometry.webp": "cc2952dd3330c27ec1b847d7bc206f90b6d8419efddceae98215041d0ef23691",
+    "node-types_GeometryNodeSmoothGeometry.webp": "30d583a8c7c6cb02b8cc2cb984226e5f44fe01774047b92869c96dac1d6d33cd",
+    "modeling_geometry-nodes_geometry_split-to-instances_example.png": "feb30612ccf8605bdb8aecf8f89d1109420576d91b8bbc6fbee8d08d74a013fd",
+    "node-types_GeometryNodeSplitToInstances.webp": "79647ec75923a42ff4c169eccc0d44f608146286d2214545844750ae86c4f410",
+    "node-types_GeometryNodeTransform.webp": "ba8150a2f96d76f62189bfacf37487da6625418c614a1e4b6a26c02068da0fa1"
+  },
+  "manual_contact_sheets": {
+    "manual_0.png": "24bf474eecb21459436b45f5e4e782f9ae5403f63602d415d4961da0acb7aa53",
+    "manual_1.png": "ba0dfcced4a3dd24f8c019093afce436b8b415f466aefe4d499af2c38355b770"
+  }
+}

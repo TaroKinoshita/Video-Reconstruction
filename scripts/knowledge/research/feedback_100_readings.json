@@ -1,0 +1,82 @@
+[
+  {
+    "page": "editors/image/editing.html",
+    "findings": "Open supports relative paths, Detect Sequences, and Detect UDIMs using a four-digit filename suffix before the extension. Reload reads from disk and Replace chooses a different image. Open Cached Render restores the previous render if Cache Result was enabled before rendering. Still renders need explicit saving. Save a Copy keeps the current image open; Save All Images saves modified images and repacks packed ones. Resize can apply to all UDIM tiles. The article also covers image transforms, channel inversion, clipboard support, palette extraction and packing."
+  },
+  {
+    "page": "editors/image/index.html",
+    "findings": "The Image Editor index routes source and image settings, save and edit commands, navigation, scopes and overlays to separate articles."
+  },
+  {
+    "page": "editors/image/introduction.html",
+    "findings": "View, Paint and Mask change available controls. Sample Size averages a pixel square and the footer reports source RGBA and color-managed RGB separately. Render Result selects a slot, view layer and pass; Viewer Node displays compositor output. J and Alt-J cycle occupied slots. Image Pin keeps a displayed texture from following object selection while in Texture Paint. The figures show a generated grid and the New Image dialog, including the Tiled setting for UDIMs. Color & Alpha displays a checkerboard, Alpha exposes opacity and single-channel display can isolate packed maps."
+  },
+  {
+    "page": "editors/image/navigating.html",
+    "findings": "Pan with MMB, use Numpad1 for 1:1, and Home to frame the image. Shift-Home maximizes the fit. Update Automatically keeps dependent editors refreshed. The View menu also provides metadata, render-only region controls and occupied render-slot navigation."
+  },
+  {
+    "page": "editors/image/overlays.html",
+    "findings": "Dynamic guides begin at 8 by 8 and subdivide as you zoom, Fixed uses chosen rows and columns, and Pixel matches image pixels. Master overlays also control UDIM tile information. Viewer Node overlays can distinguish render size from displayed buffer size and show render region and passepartout."
+  },
+  {
+    "page": "editors/image/sidebar.html",
+    "findings": "Display Aspect Ratio and Repeat Image change the view. Scopes are hidden while the active object is in Edit or Texture Paint. Histogram summarizes values, Waveform preserves horizontal position, and Vectorscope shows hue by angle and saturation by radius. Sample Line limits the sampled data; Full Sample uses all pixels instead of sampling a proportion."
+  },
+  {
+    "page": "editors/outliner/editing.html",
+    "findings": "Outliner Delete removes all usages; Unlink removes the current usage. Delete Hierarchy preserves child objects also belonging to another collection. Duplicate Collections copies object data, while Duplicate Linked shares it. View-layer operations include exclusion, holdout and Cycles Indirect Only. Remap Users substitutes all references to an ID, and Fake User retains otherwise unused data through save and reload. The figure locates view-layer commands in the context menu."
+  },
+  {
+    "page": "editors/outliner/index.html",
+    "findings": "The Outliner index routes display modes and restrictions, selection, context menus and drag-and-drop relationships to their references."
+  },
+  {
+    "page": "editors/outliner/interface.html",
+    "findings": "Distinguish Exclude from View Layer, the view-layer-only eye hide, the all-view-layers monitor disable, and the render-only camera toggle. Eye-hidden objects still evaluate, whereas monitor-disabled objects do not evaluate for the viewport and that setting carries when linked or appended. Holdout cuts transparency and Cycles Indirect Only retains indirect contributions. The Display Mode can inspect all scenes, the active view layer, raw file data, overrides and unused data. Search and filters can hide rows independently of scene visibility. The figures locate the restriction icons and interaction-mode dots."
+  },
+  {
+    "page": "editors/outliner/introduction.html",
+    "findings": "The Outliner tree exposes scene content and relationships. Click arrows to expand individual rows, drag to expand multiple rows, or Shift-click to expand recursively. The figures show object, collection and data-block rows in both a simple and a more complex hierarchy."
+  },
+  {
+    "page": "editors/outliner/selecting.html",
+    "findings": "The selected rows are blue and the active row is lighter, as shown in the figure. Ctrl-click adds individual entries and Shift-click selects a range. Box select and keyboard navigation follow tree context. Sync Selection shares applicable editor selections by default. Clicking an item icon can switch the Properties tab through a separate sync setting."
+  },
+  {
+    "page": "editors/outliner/usage.html",
+    "findings": "Drag to move to another collection and Ctrl-drag to add another collection membership. Drag onto an object to parent, with Shift for cross-collection parenting and Alt for the documented transform handling. Dragging a modifier group copies and replaces the target stack. Dropping an object row in the viewport creates a duplicate with separate data, while dropping its data row creates a linked duplicate. The figure illustrates the link-to-collection drop target."
+  },
+  {
+    "page": "editors/uv/controls/index.html",
+    "findings": "The UV Controls index leads to transform snapping, its targets, affected operations and rotation increments."
+  },
+  {
+    "page": "editors/uv/controls/snapping.html",
+    "findings": "Increment snapping uses the displayed spacing relative to the selection's initial position. Grid snaps to actual grid points and Vertex targets the closest vertex to the pointer. Affect can enable rotate and scale snapping beyond the move default. The fine rotation increment is usually accessed with Shift."
+  },
+  {
+    "page": "editors/uv/index.html",
+    "findings": "The UV Editor index leads to layout concepts, display and coordinates, UV selection and snapping. Editing and unwrapping operations are linked from the editor introduction."
+  },
+  {
+    "page": "editors/uv/introduction.html",
+    "findings": "UV coordinates describe where mesh faces sample a 2D image. Islands can intentionally share texture space. The dome figure shows that a uniform image checker can map to unequal surface sizes due to projection distortion. Check the header's Active UV Map Layer, selection sync, Image Pin and channel display when diagnosing a mismatched preview."
+  },
+  {
+    "page": "editors/uv/navigating.html",
+    "findings": "Frame Selected centers the selected UV vertices. The 2D cursor can be placed with Shift-RMB, or by numeric fields with relative or pixel units. Both use a lower-left origin. Shift-C centers the cursor, which can act as pivot or snapping target."
+  },
+  {
+    "page": "editors/uv/overlays.html",
+    "findings": "Stretch Angle compares face angles; Stretch Area compares UV and mesh face areas. Blue means low distortion and red high. The overlay popover also controls grid resolution, UDIM guides, geometry opacity, edges and edit-mode modifier edges; active UVs can be displayed as an overlay in Object Mode."
+  },
+  {
+    "page": "editors/uv/selecting.html",
+    "findings": "Sync Selection shares mesh selection while retaining some face-corner UV distinctions; some mesh selection operators reset this finer state. Without Sync, only UVs of mesh-selected faces are shown. Sticky Shared Location uses the same mesh vertex and UV coordinates, whereas Shared Vertex can cross a UV split. Select Split changes selection rather than mesh topology. Select Linked follows shared UV edges and can stop at seams, sharp edges or materials. Overlap finds shared UV area, Winding detects mirrored orientation, and Tile uses the tile under the 2D cursor. Shortest Path offers edge-count distance, face stepping and interval selection."
+  },
+  {
+    "page": "editors/uv/sidebar.html",
+    "findings": "The UV Vertex field shows the average position of selected UV vertices. Pixel Coordinates switches sidebar vertex and cursor numbers from relative to pixel units. Aspect Ratio and Repeat Image affect display, and image settings, UDIM tiles and scopes have their own sections."
+  }
+]

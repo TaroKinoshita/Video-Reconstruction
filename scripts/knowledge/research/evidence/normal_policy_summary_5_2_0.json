@@ -1,0 +1,2399 @@
+{
+  "version": "5.2.0 LTS",
+  "cases": {
+    "flat": {
+      "case": "flat",
+      "settings": {},
+      "source": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "FACE",
+        "has_custom_normals": false,
+        "smooth_faces": 0,
+        "sharp_edges": 0,
+        "seam_edges": 0,
+        "unique_corner_normals": 6,
+        "normal_face_dot_range": [
+          1,
+          1
+        ],
+        "attributes": [
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          }
+        ],
+        "nearest_corner_distance": 0
+      },
+      "evaluated": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "FACE",
+        "has_custom_normals": false,
+        "smooth_faces": 0,
+        "sharp_edges": 0,
+        "seam_edges": 0,
+        "unique_corner_normals": 6,
+        "normal_face_dot_range": [
+          1,
+          1
+        ],
+        "attributes": [
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          }
+        ],
+        "nearest_corner_distance": 0
+      }
+    },
+    "smooth": {
+      "case": "smooth",
+      "settings": {},
+      "source": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "POINT",
+        "has_custom_normals": false,
+        "smooth_faces": 6,
+        "sharp_edges": 0,
+        "seam_edges": 0,
+        "unique_corner_normals": 8,
+        "normal_face_dot_range": [
+          0.5773502588272095,
+          0.5773502588272095
+        ],
+        "attributes": [
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          }
+        ],
+        "nearest_corner_distance": 0
+      },
+      "evaluated": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "POINT",
+        "has_custom_normals": false,
+        "smooth_faces": 6,
+        "sharp_edges": 0,
+        "seam_edges": 0,
+        "unique_corner_normals": 8,
+        "normal_face_dot_range": [
+          0.5773502588272095,
+          0.5773502588272095
+        ],
+        "attributes": [
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          }
+        ],
+        "nearest_corner_distance": 0
+      }
+    },
+    "sharp": {
+      "case": "sharp",
+      "settings": {},
+      "source": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "FACE",
+        "has_custom_normals": false,
+        "smooth_faces": 6,
+        "sharp_edges": 12,
+        "seam_edges": 0,
+        "unique_corner_normals": 6,
+        "normal_face_dot_range": [
+          1,
+          1
+        ],
+        "attributes": [
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": "sharp_edge",
+            "domain": "EDGE",
+            "type": "BOOLEAN"
+          }
+        ],
+        "nearest_corner_distance": 0
+      },
+      "evaluated": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "FACE",
+        "has_custom_normals": false,
+        "smooth_faces": 6,
+        "sharp_edges": 12,
+        "seam_edges": 0,
+        "unique_corner_normals": 6,
+        "normal_face_dot_range": [
+          1,
+          1
+        ],
+        "attributes": [
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": "sharp_edge",
+            "domain": "EDGE",
+            "type": "BOOLEAN"
+          }
+        ],
+        "nearest_corner_distance": 0
+      }
+    },
+    "seam": {
+      "case": "seam",
+      "settings": {},
+      "source": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "POINT",
+        "has_custom_normals": false,
+        "smooth_faces": 6,
+        "sharp_edges": 0,
+        "seam_edges": 12,
+        "unique_corner_normals": 8,
+        "normal_face_dot_range": [
+          0.5773502588272095,
+          0.5773502588272095
+        ],
+        "attributes": [
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": "uv_seam",
+            "domain": "EDGE",
+            "type": "BOOLEAN"
+          }
+        ],
+        "nearest_corner_distance": 0
+      },
+      "evaluated": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "POINT",
+        "has_custom_normals": false,
+        "smooth_faces": 6,
+        "sharp_edges": 0,
+        "seam_edges": 12,
+        "unique_corner_normals": 8,
+        "normal_face_dot_range": [
+          0.5773502588272095,
+          0.5773502588272095
+        ],
+        "attributes": [
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": "uv_seam",
+            "domain": "EDGE",
+            "type": "BOOLEAN"
+          }
+        ],
+        "nearest_corner_distance": 0
+      }
+    },
+    "custom": {
+      "case": "custom",
+      "settings": {},
+      "source": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "CORNER",
+        "has_custom_normals": true,
+        "smooth_faces": 6,
+        "sharp_edges": 0,
+        "seam_edges": 0,
+        "unique_corner_normals": 8,
+        "normal_face_dot_range": [
+          -0.9999999403953552,
+          1
+        ],
+        "attributes": [
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": "custom_normal",
+            "domain": "CORNER",
+            "type": "INT16_2D"
+          },
+          {
+            "name": "sharp_edge",
+            "domain": "EDGE",
+            "type": "BOOLEAN"
+          }
+        ],
+        "nearest_corner_distance": 0
+      },
+      "evaluated": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "CORNER",
+        "has_custom_normals": true,
+        "smooth_faces": 6,
+        "sharp_edges": 0,
+        "seam_edges": 0,
+        "unique_corner_normals": 8,
+        "normal_face_dot_range": [
+          -0.9999999403953552,
+          1
+        ],
+        "attributes": [
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": "custom_normal",
+            "domain": "CORNER",
+            "type": "INT16_2D"
+          },
+          {
+            "name": "sharp_edge",
+            "domain": "EDGE",
+            "type": "BOOLEAN"
+          }
+        ],
+        "nearest_corner_distance": 0
+      }
+    },
+    "flipped": {
+      "case": "flipped",
+      "settings": {},
+      "source": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": -7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "POINT",
+        "has_custom_normals": false,
+        "smooth_faces": 6,
+        "sharp_edges": 0,
+        "seam_edges": 0,
+        "unique_corner_normals": 8,
+        "normal_face_dot_range": [
+          0.5773502588272095,
+          0.5773502588272095
+        ],
+        "attributes": [
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          }
+        ],
+        "nearest_corner_distance": 0
+      },
+      "evaluated": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": -7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "POINT",
+        "has_custom_normals": false,
+        "smooth_faces": 6,
+        "sharp_edges": 0,
+        "seam_edges": 0,
+        "unique_corner_normals": 8,
+        "normal_face_dot_range": [
+          0.5773502588272095,
+          0.5773502588272095
+        ],
+        "attributes": [
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          }
+        ],
+        "nearest_corner_distance": 0
+      }
+    },
+    "recalculated": {
+      "case": "recalculated",
+      "settings": {},
+      "source": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "POINT",
+        "has_custom_normals": false,
+        "smooth_faces": 6,
+        "sharp_edges": 0,
+        "seam_edges": 0,
+        "unique_corner_normals": 8,
+        "normal_face_dot_range": [
+          0.5773502588272095,
+          0.5773502588272095
+        ],
+        "attributes": [
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          }
+        ],
+        "nearest_corner_distance": 0
+      },
+      "evaluated": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "POINT",
+        "has_custom_normals": false,
+        "smooth_faces": 6,
+        "sharp_edges": 0,
+        "seam_edges": 0,
+        "unique_corner_normals": 8,
+        "normal_face_dot_range": [
+          0.5773502588272095,
+          0.5773502588272095
+        ],
+        "attributes": [
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          }
+        ],
+        "nearest_corner_distance": 0
+      }
+    },
+    "edge_split": {
+      "case": "edge_split",
+      "settings": {},
+      "source": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "FACE",
+        "has_custom_normals": false,
+        "smooth_faces": 6,
+        "sharp_edges": 12,
+        "seam_edges": 0,
+        "unique_corner_normals": 6,
+        "normal_face_dot_range": [
+          1,
+          1
+        ],
+        "attributes": [
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": "sharp_edge",
+            "domain": "EDGE",
+            "type": "BOOLEAN"
+          }
+        ],
+        "nearest_corner_distance": 0
+      },
+      "evaluated": {
+        "vertices": 24,
+        "edges": 24,
+        "faces": 6,
+        "component_vertex_counts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "boundary_edges": 24,
+        "nonmanifold_edges": 24,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 24,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "FACE",
+        "has_custom_normals": false,
+        "smooth_faces": 6,
+        "sharp_edges": 24,
+        "seam_edges": 0,
+        "unique_corner_normals": 6,
+        "normal_face_dot_range": [
+          1,
+          1
+        ],
+        "attributes": [
+          {
+            "name": "sharp_edge",
+            "domain": "EDGE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          }
+        ],
+        "nearest_corner_distance": 0
+      }
+    },
+    "angle_keep": {
+      "case": "angle_keep",
+      "settings": {
+        "angle_radians": 2.0943951023931953,
+        "ignore_sharpness": false,
+        "asset_interface": [
+          {
+            "name": "Mesh",
+            "identifier": "Output_2",
+            "socket_type": "NodeSocketGeometry",
+            "in_out": "OUTPUT"
+          },
+          {
+            "name": "Mesh",
+            "identifier": "Input_0",
+            "socket_type": "NodeSocketGeometry",
+            "in_out": "INPUT"
+          },
+          {
+            "name": "Angle",
+            "identifier": "Input_1",
+            "socket_type": "NodeSocketFloat",
+            "in_out": "INPUT"
+          },
+          {
+            "name": "Ignore Sharpness",
+            "identifier": "Socket_1",
+            "socket_type": "NodeSocketBool",
+            "in_out": "INPUT"
+          }
+        ]
+      },
+      "source": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "FACE",
+        "has_custom_normals": false,
+        "smooth_faces": 6,
+        "sharp_edges": 12,
+        "seam_edges": 0,
+        "unique_corner_normals": 6,
+        "normal_face_dot_range": [
+          1,
+          1
+        ],
+        "attributes": [
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": "sharp_edge",
+            "domain": "EDGE",
+            "type": "BOOLEAN"
+          }
+        ],
+        "nearest_corner_distance": 0
+      },
+      "evaluated": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "FACE",
+        "has_custom_normals": false,
+        "smooth_faces": 6,
+        "sharp_edges": 12,
+        "seam_edges": 0,
+        "unique_corner_normals": 6,
+        "normal_face_dot_range": [
+          1,
+          1
+        ],
+        "attributes": [
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": "sharp_edge",
+            "domain": "EDGE",
+            "type": "BOOLEAN"
+          }
+        ],
+        "nearest_corner_distance": 0
+      }
+    },
+    "angle_override": {
+      "case": "angle_override",
+      "settings": {
+        "angle_radians": 2.0943951023931953,
+        "ignore_sharpness": true,
+        "asset_interface": [
+          {
+            "name": "Mesh",
+            "identifier": "Output_2",
+            "socket_type": "NodeSocketGeometry",
+            "in_out": "OUTPUT"
+          },
+          {
+            "name": "Mesh",
+            "identifier": "Input_0",
+            "socket_type": "NodeSocketGeometry",
+            "in_out": "INPUT"
+          },
+          {
+            "name": "Angle",
+            "identifier": "Input_1",
+            "socket_type": "NodeSocketFloat",
+            "in_out": "INPUT"
+          },
+          {
+            "name": "Ignore Sharpness",
+            "identifier": "Socket_1",
+            "socket_type": "NodeSocketBool",
+            "in_out": "INPUT"
+          }
+        ]
+      },
+      "source": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "FACE",
+        "has_custom_normals": false,
+        "smooth_faces": 6,
+        "sharp_edges": 12,
+        "seam_edges": 0,
+        "unique_corner_normals": 6,
+        "normal_face_dot_range": [
+          1,
+          1
+        ],
+        "attributes": [
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": "sharp_edge",
+            "domain": "EDGE",
+            "type": "BOOLEAN"
+          }
+        ],
+        "nearest_corner_distance": 0
+      },
+      "evaluated": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "POINT",
+        "has_custom_normals": false,
+        "smooth_faces": 6,
+        "sharp_edges": 0,
+        "seam_edges": 0,
+        "unique_corner_normals": 8,
+        "normal_face_dot_range": [
+          0.5773502588272095,
+          0.5773502588272095
+        ],
+        "attributes": [
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": "sharp_edge",
+            "domain": "EDGE",
+            "type": "BOOLEAN"
+          }
+        ],
+        "nearest_corner_distance": 0
+      }
+    },
+    "angle_low": {
+      "case": "angle_low",
+      "settings": {
+        "angle_radians": 0.5235987755982988,
+        "ignore_sharpness": true,
+        "asset_interface": [
+          {
+            "name": "Mesh",
+            "identifier": "Output_2",
+            "socket_type": "NodeSocketGeometry",
+            "in_out": "OUTPUT"
+          },
+          {
+            "name": "Mesh",
+            "identifier": "Input_0",
+            "socket_type": "NodeSocketGeometry",
+            "in_out": "INPUT"
+          },
+          {
+            "name": "Angle",
+            "identifier": "Input_1",
+            "socket_type": "NodeSocketFloat",
+            "in_out": "INPUT"
+          },
+          {
+            "name": "Ignore Sharpness",
+            "identifier": "Socket_1",
+            "socket_type": "NodeSocketBool",
+            "in_out": "INPUT"
+          }
+        ]
+      },
+      "source": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "FACE",
+        "has_custom_normals": false,
+        "smooth_faces": 6,
+        "sharp_edges": 12,
+        "seam_edges": 0,
+        "unique_corner_normals": 6,
+        "normal_face_dot_range": [
+          1,
+          1
+        ],
+        "attributes": [
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": "sharp_edge",
+            "domain": "EDGE",
+            "type": "BOOLEAN"
+          }
+        ],
+        "nearest_corner_distance": 0
+      },
+      "evaluated": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "FACE",
+        "has_custom_normals": false,
+        "smooth_faces": 6,
+        "sharp_edges": 12,
+        "seam_edges": 0,
+        "unique_corner_normals": 6,
+        "normal_face_dot_range": [
+          1,
+          1
+        ],
+        "attributes": [
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": "sharp_edge",
+            "domain": "EDGE",
+            "type": "BOOLEAN"
+          }
+        ],
+        "nearest_corner_distance": 0
+      }
+    },
+    "crease_zero": {
+      "case": "crease_zero",
+      "settings": {
+        "attribute": "crease_edge",
+        "domain": "EDGE",
+        "value": 0,
+        "use_creases": true,
+        "levels": 2
+      },
+      "source": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "POINT",
+        "has_custom_normals": false,
+        "smooth_faces": 6,
+        "sharp_edges": 0,
+        "seam_edges": 0,
+        "unique_corner_normals": 8,
+        "normal_face_dot_range": [
+          0.5773502588272095,
+          0.5773502588272095
+        ],
+        "attributes": [
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": "crease_edge",
+            "domain": "EDGE",
+            "type": "FLOAT"
+          }
+        ],
+        "nearest_corner_distance": 0
+      },
+      "evaluated": {
+        "vertices": 98,
+        "edges": 192,
+        "faces": 96,
+        "component_vertex_counts": [
+          98
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 2.4511450965273225,
+        "bounds": [
+          [
+            -0.8395062685012817,
+            -0.8395062685012817,
+            -0.8395062685012817
+          ],
+          [
+            0.8395062685012817,
+            0.8395062685012817,
+            0.8395062685012817
+          ]
+        ],
+        "normals_domain": "POINT",
+        "has_custom_normals": false,
+        "smooth_faces": 96,
+        "sharp_edges": 0,
+        "seam_edges": 0,
+        "unique_corner_normals": 98,
+        "normal_face_dot_range": [
+          0.9602720992992446,
+          0.9744356870651245
+        ],
+        "attributes": [
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": "crease_edge",
+            "domain": "EDGE",
+            "type": "FLOAT"
+          },
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          }
+        ],
+        "nearest_corner_distance": 0.8660253693716803
+      }
+    },
+    "crease_one": {
+      "case": "crease_one",
+      "settings": {
+        "attribute": "crease_edge",
+        "domain": "EDGE",
+        "value": 1,
+        "use_creases": true,
+        "levels": 2
+      },
+      "source": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "POINT",
+        "has_custom_normals": false,
+        "smooth_faces": 6,
+        "sharp_edges": 0,
+        "seam_edges": 0,
+        "unique_corner_normals": 8,
+        "normal_face_dot_range": [
+          0.5773502588272095,
+          0.5773502588272095
+        ],
+        "attributes": [
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": "crease_edge",
+            "domain": "EDGE",
+            "type": "FLOAT"
+          }
+        ],
+        "nearest_corner_distance": 0
+      },
+      "evaluated": {
+        "vertices": 98,
+        "edges": 192,
+        "faces": 96,
+        "component_vertex_counts": [
+          98
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 8.000001788139466,
+        "bounds": [
+          [
+            -1.0000001192092896,
+            -1.0000001192092896,
+            -1.0000001192092896
+          ],
+          [
+            1.0000001192092896,
+            1.0000001192092896,
+            1.0000001192092896
+          ]
+        ],
+        "normals_domain": "POINT",
+        "has_custom_normals": false,
+        "smooth_faces": 96,
+        "sharp_edges": 0,
+        "seam_edges": 0,
+        "unique_corner_normals": 26,
+        "normal_face_dot_range": [
+          0.5773500615715434,
+          1.0000000000000355
+        ],
+        "attributes": [
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": "crease_edge",
+            "domain": "EDGE",
+            "type": "FLOAT"
+          },
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          }
+        ],
+        "nearest_corner_distance": 2.0647654623614278e-07
+      }
+    },
+    "crease_disabled": {
+      "case": "crease_disabled",
+      "settings": {
+        "attribute": "crease_edge",
+        "domain": "EDGE",
+        "value": 1,
+        "use_creases": false,
+        "levels": 2
+      },
+      "source": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "POINT",
+        "has_custom_normals": false,
+        "smooth_faces": 6,
+        "sharp_edges": 0,
+        "seam_edges": 0,
+        "unique_corner_normals": 8,
+        "normal_face_dot_range": [
+          0.5773502588272095,
+          0.5773502588272095
+        ],
+        "attributes": [
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": "crease_edge",
+            "domain": "EDGE",
+            "type": "FLOAT"
+          }
+        ],
+        "nearest_corner_distance": 0
+      },
+      "evaluated": {
+        "vertices": 98,
+        "edges": 192,
+        "faces": 96,
+        "component_vertex_counts": [
+          98
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 2.4511450965273225,
+        "bounds": [
+          [
+            -0.8395062685012817,
+            -0.8395062685012817,
+            -0.8395062685012817
+          ],
+          [
+            0.8395062685012817,
+            0.8395062685012817,
+            0.8395062685012817
+          ]
+        ],
+        "normals_domain": "POINT",
+        "has_custom_normals": false,
+        "smooth_faces": 96,
+        "sharp_edges": 0,
+        "seam_edges": 0,
+        "unique_corner_normals": 98,
+        "normal_face_dot_range": [
+          0.9602720992992446,
+          0.9744356870651245
+        ],
+        "attributes": [
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": "crease_edge",
+            "domain": "EDGE",
+            "type": "FLOAT"
+          },
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          }
+        ],
+        "nearest_corner_distance": 0.8660253693716803
+      }
+    },
+    "vertex_crease": {
+      "case": "vertex_crease",
+      "settings": {
+        "attribute": "crease_vert",
+        "domain": "POINT",
+        "value": 1,
+        "use_creases": true,
+        "levels": 2
+      },
+      "source": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "POINT",
+        "has_custom_normals": false,
+        "smooth_faces": 6,
+        "sharp_edges": 0,
+        "seam_edges": 0,
+        "unique_corner_normals": 8,
+        "normal_face_dot_range": [
+          0.5773502588272095,
+          0.5773502588272095
+        ],
+        "attributes": [
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": "crease_vert",
+            "domain": "POINT",
+            "type": "FLOAT"
+          }
+        ],
+        "nearest_corner_distance": 0
+      },
+      "evaluated": {
+        "vertices": 98,
+        "edges": 192,
+        "faces": 96,
+        "component_vertex_counts": [
+          98
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 4.301774375406036,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "POINT",
+        "has_custom_normals": false,
+        "smooth_faces": 96,
+        "sharp_edges": 0,
+        "seam_edges": 0,
+        "unique_corner_normals": 98,
+        "normal_face_dot_range": [
+          0.41627663373947144,
+          0.9994294987991452
+        ],
+        "attributes": [
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": "crease_vert",
+            "domain": "POINT",
+            "type": "FLOAT"
+          },
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          }
+        ],
+        "nearest_corner_distance": 0
+      }
+    },
+    "custom_faces": {
+      "case": "custom_faces",
+      "settings": {},
+      "source": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "CORNER",
+        "has_custom_normals": true,
+        "smooth_faces": 6,
+        "sharp_edges": 12,
+        "seam_edges": 0,
+        "unique_corner_normals": 6,
+        "normal_face_dot_range": [
+          1,
+          1
+        ],
+        "attributes": [
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": "custom_normal",
+            "domain": "CORNER",
+            "type": "INT16_2D"
+          },
+          {
+            "name": "sharp_edge",
+            "domain": "EDGE",
+            "type": "BOOLEAN"
+          }
+        ],
+        "nearest_corner_distance": 0
+      },
+      "evaluated": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "component_vertex_counts": [
+          8
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normals_domain": "CORNER",
+        "has_custom_normals": true,
+        "smooth_faces": 6,
+        "sharp_edges": 12,
+        "seam_edges": 0,
+        "unique_corner_normals": 6,
+        "normal_face_dot_range": [
+          1,
+          1
+        ],
+        "attributes": [
+          {
+            "name": "sharp_face",
+            "domain": "FACE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "position",
+            "domain": "POINT",
+            "type": "FLOAT_VECTOR"
+          },
+          {
+            "name": ".edge_verts",
+            "domain": "EDGE",
+            "type": "INT32_2D"
+          },
+          {
+            "name": ".corner_vert",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": ".corner_edge",
+            "domain": "CORNER",
+            "type": "INT"
+          },
+          {
+            "name": "custom_normal",
+            "domain": "CORNER",
+            "type": "INT16_2D"
+          },
+          {
+            "name": "sharp_edge",
+            "domain": "EDGE",
+            "type": "BOOLEAN"
+          }
+        ],
+        "nearest_corner_distance": 0
+      }
+    }
+  },
+  "image_comparisons": {
+    "smooth_vs_sharp": {
+      "max_rgb_difference": 0,
+      "mean_rgb_difference": 0.0,
+      "changed_pixels": 0,
+      "metric": "8-bit display PNG RGB comparison, not linear radiometry or quality score"
+    },
+    "sharp_vs_sharp_refresh_control": {
+      "max_rgb_difference": 0,
+      "mean_rgb_difference": 0.0,
+      "changed_pixels": 0,
+      "metric": "8-bit display PNG RGB comparison, not linear radiometry or quality score"
+    },
+    "flat_control_vs_custom_faces": {
+      "max_rgb_difference": 1,
+      "mean_rgb_difference": 0.0008315972222222222,
+      "changed_pixels": 464,
+      "metric": "8-bit display PNG RGB comparison, not linear radiometry or quality score"
+    }
+  },
+  "new_node_groups_after_cleanup": [],
+  "scope": "15 initial cube controls + explicit face-corner-normal follow-up; 7 retained diagnostic renders. Angle asset/Edge Split/vertex crease numeric-only.",
+  "unresolved": "Sharp-only queried normals changed but Cycles RGB equaled Smooth; explicit refresh did not fix it. Cause not diagnosed.",
+  "metric_limit": "Display PNG comparison is not radiometry/quality. Nearest evaluated vertex distance is not a radius or global surface-error metric."
+}

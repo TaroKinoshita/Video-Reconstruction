@@ -1,0 +1,22 @@
+# Colored glass with a bounded absorbing interior
+
+- Status: same closed clear-glass sphere with/without Volume Absorption rendered in Blender 5.2.0 Cycles.
+- Start with separate editable closed geometry, outward normals and a suitable complete glass surface model.
+- Preserve meaningful container walls, cavity and liquid surfaces as appropriate separate parts; nested-media construction is not validated here.
+- Tested surface: white Principled, Metallic 0, Transmission Weight 1, IOR 1.5, Roughness 0, Thin Wall False.
+- Add `ShaderNodeVolumeAbsorption`; connect output `Volume` to Material Output `Volume`, keeping Surface connected separately.
+- Diagnostic Absorption Color (0.15,0.55,0.8,1), Density 1.5, sphere radius 0.65 scene units.
+- The sphere becomes visibly blue while retaining refracted background geometry. These numbers are not measured optical coefficients.
+- Absorption accumulates through interior travel; surface tint alone is not an interchangeable thickness-dependent model.
+- Density, actual geometry size and ray path all matter. This batch does not fit physical transmittance versus slab thickness.
+- Open/nonmanifold or inward geometry can confuse entry/exit; more samples cannot repair those boundaries.
+- Do not put an intended finite glass interior in World Volume, which fills unbounded space.
+- Important LOD (inference): retain meaningful thickness/cavity interfaces and inspect path-dependent appearance from required views.
+- Ordinary LOD (inference): simplify geometry while preserving its volume boundaries and separate editing.
+- Background LOD (inference): approximate only when allowed by reference appearance; label the approximation explicitly.
+- Failure: unexpected tint/dark mass → inspect normals, interior, path limits, scale and density before exposure.
+- Failure: flat overlay appearance → distinguish surface attenuation from the volume connection and bounded travel.
+- Check: does the intended colored interior transmit/refract plausibly? If no, inspect bounds/material connection and compare to clear glass.
+- Sources: Volume Absorption, Volumes, Material Output, Principled BSDF.
+- Evidence: `../evidence/glass_probe_5_2_0.json`, `../evidence/glass_renders_5_2_0.json`; `glass_controls_comparison.png`.
+- Limits: Beer-Lambert calibration, density sweeps, liquid nesting, scattering, caustics and EEVEE rendering pending.

@@ -1,0 +1,20 @@
+{
+  "smooth_vs_sharp": {
+    "max_rgb_difference": 0,
+    "mean_rgb_difference": 0.0,
+    "changed_pixels": 0,
+    "metric": "8-bit display PNG RGB comparison, not linear radiometry or quality score"
+  },
+  "sharp_vs_sharp_refresh_control": {
+    "max_rgb_difference": 0,
+    "mean_rgb_difference": 0.0,
+    "changed_pixels": 0,
+    "metric": "8-bit display PNG RGB comparison, not linear radiometry or quality score"
+  },
+  "flat_control_vs_custom_faces": {
+    "max_rgb_difference": 1,
+    "mean_rgb_difference": 0.0008315972222222222,
+    "changed_pixels": 464,
+    "metric": "8-bit display PNG RGB comparison, not linear radiometry or quality score"
+  }
+}

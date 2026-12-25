@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F47",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Twenty-five priority mesh and curve articles, 39 figures and a runtime-verified spherical elevation technique.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "spherical_elevation_band",
+      "card": "cards/spherical_elevation_band.md",
+      "card_sha256": "3e0d5066a586cad7b9ae438eb809f2c66f1369e8aac311a56972a94c26ef6af7",
+      "tags": [
+        "spherical coordinates",
+        "latitude stripe",
+        "colatitude",
+        "theta",
+        "finial inlay"
+      ],
+      "search_phrases": [
+        "spherical band climbs toward the pole",
+        "latitude stripe is too high",
+        "spherical angle is off by 90 degrees"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Spherical band climbs toward the pole",
+        "Latitude stripe is too high"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Runtime geometry evaluation of bundled Essentials plus two Cycles CPU shader controls.",
+      "mandatory_conditions": [
+        "Use the bundled Essentials node groups in Blender 5.2 and a vector centered on the sphere with local +Z up.",
+        "Interpret Theta as signed elevation; convert any angle specified downward from +Z and use radians in Python.",
+        "Check the equator and pole directions and inspect the band at the shot camera."
+      ],
+      "application_checks": [
+        "Use the bundled Essentials node groups in Blender 5.2 and a vector centered on the sphere with local +Z up.",
+        "Interpret Theta as signed elevation; convert any angle specified downward from +Z and use radians in Python.",
+        "Check the equator and pole directions and inspect the band at the shot camera."
+      ],
+      "detail_notes": "FEEDBACK_47_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_47_READING.md",
+      "source_sha256": {
+        "render/shader_nodes/utilities/vector/combine_spherical.html": "7bb9eb6cd8dde9975b29dcafec4e2f1f5677841fbca9c8391f68681ff85fcec1",
+        "render/shader_nodes/utilities/vector/separate_spherical.html": "538544b1fad90eeadefec2ebd517c9b3ae25002a71df210a40163e3a58e3a8e8"
+      },
+      "claims": [
+        {
+          "id": "signed-elevation-from-local-xy",
+          "statement": "Bundled spherical assets use signed elevation from local XY. Converting 70 degrees from +Z to 20 degrees elevation put the stripe in the intended position.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_47_renders_5_2_0.json#/probes",
+          "supporting_evidence_refs": [
+            "evidence/feedback_47_renders_5_2_0.json#/records",
+            "evidence/feedback_47_renders_5_2_0.json#/shader_target_deg"
+          ]
+        }
+      ]
+    }
+  ]
+}

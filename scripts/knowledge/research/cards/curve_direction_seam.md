@@ -1,0 +1,24 @@
+# Preserve directed intervals, cyclic state and profile winding
+
+- Scope: Blender 5.2 manual; selected POLY/closed-square/profile tests in 5.2.0 LTS.
+- Decide start direction and seam before Trim, Reverse and Set Spline Cyclic operations.
+- Reverse Curve preserves locus but exchanges start/end; Trim/Reverse order changed retained section.
+- On a 1.2 m line, Reverse then Length trim 0..35 kept x=1.2..85 m.
+- Trim then Reverse kept x=.35..0 m; these are different sections.
+- Start > End produced one point at Start, not a reversed segment.
+- Direct Trim Factor .25..75 on cyclic 4 m square produced an open 2 m section here.
+- This contradicts the source's cyclic-unsupported warning; retain version/fixture scope.
+- Open first removes closure, giving 3 m source and a different 1.5 m trimmed section.
+- Endpoint Selection selected first/last controls even when cyclic=true; not physical ends.
+- Inspect Is Spline Cyclic separately for open-end placement; a production guard is not implemented.
+- Profile Reverse kept mesh positions but flipped signed volume in the simple capped sweep.
+- Geometry position equality does not prove normal/winding equality.
+- Hero LOD (inference): intentional seams, joints/open-end parts and oriented profiles.
+- Ordinary LOD (inference): simpler profile detail with the same directed/cyclic contract.
+- Background LOD (inference): coarse sections without changing intended path connectivity.
+- Failure: opening a loop changes factor meaning, or reversal moves the retained interval.
+- Visual question: is the correct path portion retained? If no, inspect order/start/seam/cyclic state.
+- Cyclic-order pair rendered; profile winding checked numerically, not by appearance.
+- Sources: Trim/Reverse Curve, Endpoint Selection, Is/Set Spline Cyclic.
+- Evidence: `../evidence/trim_summary_5_2_0.json`, `../CURVE_TRIM_READING.md`.
+- Pending: wrapped intervals, arbitrary closed paths, Bezier/NURBS, normals after trimming and animation.

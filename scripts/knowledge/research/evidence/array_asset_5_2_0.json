@@ -1,0 +1,774 @@
+{
+  "version": "5.2.0 LTS",
+  "name": "Array",
+  "description": "",
+  "inputs": [
+    {
+      "name": "Geometry",
+      "id": "Socket_0",
+      "in_out": "OUTPUT",
+      "socket_type": "NodeSocketGeometry",
+      "description": "Resulting Geometry"
+    },
+    {
+      "name": "Geometry",
+      "id": "Socket_7",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketGeometry",
+      "description": "Geometry that is duplicated"
+    },
+    {
+      "name": "Shape",
+      "id": "Socket_2",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketMenu",
+      "description": "Method used for arranging the duplicates",
+      "default": "Line"
+    },
+    {
+      "name": "Count Method",
+      "id": "Socket_33",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketMenu",
+      "description": "Method to choose the number of duplicates",
+      "default": "Count"
+    },
+    {
+      "name": "Count",
+      "id": "Socket_5",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketInt",
+      "description": "The number of copies to generate",
+      "default": 3
+    },
+    {
+      "name": "Distance",
+      "id": "Socket_34",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketFloat",
+      "description": "The distance along the curve between copies",
+      "default": 1
+    },
+    {
+      "name": "Angular Distance",
+      "id": "Socket_37",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketFloat",
+      "description": "The angle along the circle arc between copies",
+      "default": 0.7853981852531433
+    },
+    {
+      "name": "Per Curve",
+      "id": "Socket_35",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketBool",
+      "description": "Specify the number of copies for each curve separately",
+      "default": true
+    },
+    {
+      "name": "Offset Method",
+      "id": "Socket_14",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketMenu",
+      "description": "Method to interpret the offset parameters",
+      "default": "Relative"
+    },
+    {
+      "name": "Transform Reference",
+      "id": "Socket_25",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketMenu",
+      "description": "Define the transform locally or with an object's transform",
+      "default": "Inputs"
+    },
+    {
+      "name": "Translation",
+      "id": "Socket_8",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketVector",
+      "description": "Translation accumulated for each copy",
+      "default": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Offset",
+      "id": "Socket_21",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketVector",
+      "description": "Amount to move each copy relative to its bounding box size",
+      "default": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Rotation",
+      "id": "Socket_9",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketRotation",
+      "description": "Rotation accumulated for each copy",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Scale",
+      "id": "Socket_10",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketVector",
+      "description": "Scale accumulated for each copy",
+      "default": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Central Axis",
+      "id": "Socket_11",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketMenu",
+      "description": "The up direction for the circle shape",
+      "default": "Z"
+    },
+    {
+      "name": "Circle Segment",
+      "id": "Socket_29",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketMenu",
+      "description": "Whether the copies should fan out in a full circle or an arc",
+      "default": "Full"
+    },
+    {
+      "name": "Sweep Angle",
+      "id": "Socket_28",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketFloat",
+      "description": "Total angle used to fan out the copies in a circular arc",
+      "default": 3.1415927410125732
+    },
+    {
+      "name": "Radius",
+      "id": "Socket_6",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketFloat",
+      "description": "Distance of the instances from the origin",
+      "default": 0
+    },
+    {
+      "name": "Transform Object",
+      "id": "Socket_24",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketObject",
+      "description": "Reference object to define the accumulated transform",
+      "default": null
+    },
+    {
+      "name": "Curve Object",
+      "id": "Socket_27",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketObject",
+      "description": "Reference curve object for array",
+      "default": null
+    },
+    {
+      "name": "Relative Space",
+      "id": "Socket_26",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketBool",
+      "description": "Use relative space for the input geometry so the transforms of both inputs in relation are considered",
+      "default": true
+    },
+    {
+      "name": "Realize Instances",
+      "id": "Socket_38",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketBool",
+      "description": "Turn the output into a single geometry rather than instances (required by many other modifiers)",
+      "default": true
+    },
+    {
+      "name": "Align Rotation",
+      "id": "Socket_12",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketBool",
+      "description": "Rotate copies based on the array shape",
+      "default": true
+    },
+    {
+      "name": "Local Rotation",
+      "id": "Socket_50",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketRotation",
+      "description": "Local rotation of the instances to tune the rotation alignment",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Randomize",
+      "id": "Socket_17",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketBool",
+      "description": "Randomize transforms between all copies",
+      "default": false
+    },
+    {
+      "name": "Randomize Offset",
+      "id": "Socket_42",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketVector",
+      "description": "Offset the copies randomly",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Randomize Rotation",
+      "id": "Socket_15",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketVector",
+      "description": "Rotate the copies randomly",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Randomize Scale Axes",
+      "id": "Socket_43",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketMenu",
+      "description": "Whether to apply random scale uniformly or per axis",
+      "default": "Uniform"
+    },
+    {
+      "name": "Randomize Scale",
+      "id": "Socket_19",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketVector",
+      "description": "Scale the copies randomly per axis",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Randomize Scale",
+      "id": "Socket_44",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketFloat",
+      "description": "Scale the copies randomly",
+      "default": 0
+    },
+    {
+      "name": "Randomize Flipping",
+      "id": "Socket_45",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketVector",
+      "description": "Flip a fraction of copies along individual axes",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exclude First",
+      "id": "Socket_22",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketBool",
+      "description": "Exclude the first (original) copy from randomization",
+      "default": true
+    },
+    {
+      "name": "Exclude Last",
+      "id": "Socket_46",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketBool",
+      "description": "Exclude the last copy from randomization",
+      "default": false
+    },
+    {
+      "name": "Seed",
+      "id": "Socket_18",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketInt",
+      "description": "Base value to control random variation in a reproducible way",
+      "default": 0
+    },
+    {
+      "name": "Merge",
+      "id": "Socket_31",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketBool",
+      "description": "Merge overlapping points by their distance. (Realize Instances must be enabled).",
+      "default": false
+    },
+    {
+      "name": "Merge Distance",
+      "id": "Socket_32",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketFloat",
+      "description": "Distance below which points will be merged",
+      "default": 0.0010000000474974513
+    }
+  ],
+  "menus": [
+    {
+      "node": "Menu Switch",
+      "items": [
+        {
+          "name": "Line",
+          "index": 0
+        },
+        {
+          "name": "Circle",
+          "index": 1
+        },
+        {
+          "name": "Curve",
+          "index": 2
+        },
+        {
+          "name": "Transform",
+          "index": 3
+        }
+      ]
+    },
+    {
+      "node": "Menu Switch.001",
+      "items": [
+        {
+          "name": "X",
+          "index": 0
+        },
+        {
+          "name": "Y",
+          "index": 1
+        },
+        {
+          "name": "Z",
+          "index": 2
+        }
+      ]
+    },
+    {
+      "node": "Menu Switch.002",
+      "items": [
+        {
+          "name": "Relative",
+          "index": 0
+        },
+        {
+          "name": "Offset",
+          "index": 1
+        },
+        {
+          "name": "Endpoint",
+          "index": 2
+        }
+      ]
+    },
+    {
+      "node": "Menu Switch.003",
+      "items": [
+        {
+          "name": "Inputs",
+          "index": 0
+        },
+        {
+          "name": "Object",
+          "index": 1
+        }
+      ]
+    },
+    {
+      "node": "Menu Switch.006",
+      "items": [
+        {
+          "name": "Full",
+          "index": 0
+        },
+        {
+          "name": "Arc",
+          "index": 1
+        }
+      ]
+    },
+    {
+      "node": "Menu Switch.005",
+      "items": [
+        {
+          "name": "Count",
+          "index": 0
+        },
+        {
+          "name": "Distance",
+          "index": 1
+        }
+      ]
+    }
+  ],
+  "node_types": [
+    "FunctionNodeAxesToRotation",
+    "FunctionNodeBooleanMath",
+    "FunctionNodeCombineTransform",
+    "FunctionNodeCompare",
+    "FunctionNodeFloatToInt",
+    "FunctionNodeHashValue",
+    "FunctionNodeIntegerMath",
+    "FunctionNodeRandomValue",
+    "FunctionNodeRotateRotation",
+    "FunctionNodeRotateVector",
+    "FunctionNodeSeparateTransform",
+    "FunctionNodeTransformPoint",
+    "GeometryNodeAccumulateField",
+    "GeometryNodeAttributeDomainSize",
+    "GeometryNodeBoundBox",
+    "GeometryNodeCaptureAttribute",
+    "GeometryNodeCurveLength",
+    "GeometryNodeGizmoDial",
+    "GeometryNodeGizmoLinear",
+    "GeometryNodeGizmoTransform",
+    "GeometryNodeGroup",
+    "GeometryNodeIndexSwitch",
+    "GeometryNodeInputIndex",
+    "GeometryNodeInputSplineCyclic",
+    "GeometryNodeInstanceOnPoints",
+    "GeometryNodeInstanceTransform",
+    "GeometryNodeJoinGeometry",
+    "GeometryNodeMenuSwitch",
+    "GeometryNodeMergeByDistance",
+    "GeometryNodeObjectInfo",
+    "GeometryNodePoints",
+    "GeometryNodeRealizeInstances",
+    "GeometryNodeResampleCurve",
+    "GeometryNodeSampleCurve",
+    "GeometryNodeSampleIndex",
+    "GeometryNodeSetID",
+    "GeometryNodeSetInstanceTransform",
+    "GeometryNodeSetPosition",
+    "GeometryNodeSplineLength",
+    "GeometryNodeSplineParameter",
+    "GeometryNodeStoreNamedAttribute",
+    "GeometryNodeSwitch",
+    "GeometryNodeTransform",
+    "GeometryNodeWarning",
+    "NodeFrame",
+    "NodeGroupInput",
+    "NodeGroupOutput",
+    "NodeReroute",
+    "ShaderNodeCombineXYZ",
+    "ShaderNodeMath",
+    "ShaderNodeMix",
+    "ShaderNodeVectorMath"
+  ],
+  "loaded_groups": [
+    {
+      "name": "Array",
+      "users": 1,
+      "fake_user": true
+    },
+    {
+      "name": "Randomize Transforms",
+      "users": 2,
+      "fake_user": true
+    }
+  ],
+  "observed_on": "2026-12-05",
+  "input_api": {
+    "version": "5.2.0 LTS",
+    "api": "getattr(modifier.properties.inputs, socket.identifier).value",
+    "shape_assignment": "Circle",
+    "inputs": [
+      {
+        "name": "Shape",
+        "id": "Socket_2",
+        "socket_type": "NodeSocketMenu",
+        "value_type": "ENUM",
+        "enum": [
+          "Line",
+          "Circle",
+          "Curve",
+          "Transform"
+        ]
+      },
+      {
+        "name": "Count Method",
+        "id": "Socket_33",
+        "socket_type": "NodeSocketMenu",
+        "value_type": "ENUM",
+        "enum": [
+          "Count",
+          "Distance"
+        ]
+      },
+      {
+        "name": "Count",
+        "id": "Socket_5",
+        "socket_type": "NodeSocketInt",
+        "value_type": "INT"
+      },
+      {
+        "name": "Distance",
+        "id": "Socket_34",
+        "socket_type": "NodeSocketFloat",
+        "value_type": "FLOAT"
+      },
+      {
+        "name": "Angular Distance",
+        "id": "Socket_37",
+        "socket_type": "NodeSocketFloat",
+        "value_type": "FLOAT"
+      },
+      {
+        "name": "Per Curve",
+        "id": "Socket_35",
+        "socket_type": "NodeSocketBool",
+        "value_type": "BOOLEAN"
+      },
+      {
+        "name": "Offset Method",
+        "id": "Socket_14",
+        "socket_type": "NodeSocketMenu",
+        "value_type": "ENUM",
+        "enum": [
+          "Relative",
+          "Offset",
+          "Endpoint"
+        ]
+      },
+      {
+        "name": "Transform Reference",
+        "id": "Socket_25",
+        "socket_type": "NodeSocketMenu",
+        "value_type": "ENUM",
+        "enum": [
+          "Inputs",
+          "Object"
+        ]
+      },
+      {
+        "name": "Translation",
+        "id": "Socket_8",
+        "socket_type": "NodeSocketVector",
+        "value_type": "FLOAT"
+      },
+      {
+        "name": "Offset",
+        "id": "Socket_21",
+        "socket_type": "NodeSocketVector",
+        "value_type": "FLOAT"
+      },
+      {
+        "name": "Rotation",
+        "id": "Socket_9",
+        "socket_type": "NodeSocketRotation",
+        "value_type": "FLOAT"
+      },
+      {
+        "name": "Scale",
+        "id": "Socket_10",
+        "socket_type": "NodeSocketVector",
+        "value_type": "FLOAT"
+      },
+      {
+        "name": "Central Axis",
+        "id": "Socket_11",
+        "socket_type": "NodeSocketMenu",
+        "value_type": "ENUM",
+        "enum": [
+          "X",
+          "Y",
+          "Z"
+        ]
+      },
+      {
+        "name": "Circle Segment",
+        "id": "Socket_29",
+        "socket_type": "NodeSocketMenu",
+        "value_type": "ENUM",
+        "enum": [
+          "Full",
+          "Arc"
+        ]
+      },
+      {
+        "name": "Sweep Angle",
+        "id": "Socket_28",
+        "socket_type": "NodeSocketFloat",
+        "value_type": "FLOAT"
+      },
+      {
+        "name": "Radius",
+        "id": "Socket_6",
+        "socket_type": "NodeSocketFloat",
+        "value_type": "FLOAT"
+      },
+      {
+        "name": "Transform Object",
+        "id": "Socket_24",
+        "socket_type": "NodeSocketObject",
+        "value_type": "POINTER"
+      },
+      {
+        "name": "Curve Object",
+        "id": "Socket_27",
+        "socket_type": "NodeSocketObject",
+        "value_type": "POINTER"
+      },
+      {
+        "name": "Relative Space",
+        "id": "Socket_26",
+        "socket_type": "NodeSocketBool",
+        "value_type": "BOOLEAN"
+      },
+      {
+        "name": "Realize Instances",
+        "id": "Socket_38",
+        "socket_type": "NodeSocketBool",
+        "value_type": "BOOLEAN"
+      },
+      {
+        "name": "Align Rotation",
+        "id": "Socket_12",
+        "socket_type": "NodeSocketBool",
+        "value_type": "BOOLEAN"
+      },
+      {
+        "name": "Local Rotation",
+        "id": "Socket_50",
+        "socket_type": "NodeSocketRotation",
+        "value_type": "FLOAT"
+      },
+      {
+        "name": "Randomize",
+        "id": "Socket_17",
+        "socket_type": "NodeSocketBool",
+        "value_type": "BOOLEAN"
+      },
+      {
+        "name": "Randomize Offset",
+        "id": "Socket_42",
+        "socket_type": "NodeSocketVector",
+        "value_type": "FLOAT"
+      },
+      {
+        "name": "Randomize Rotation",
+        "id": "Socket_15",
+        "socket_type": "NodeSocketVector",
+        "value_type": "FLOAT"
+      },
+      {
+        "name": "Randomize Scale Axes",
+        "id": "Socket_43",
+        "socket_type": "NodeSocketMenu",
+        "value_type": "ENUM",
+        "enum": [
+          "Uniform",
+          "Axes"
+        ]
+      },
+      {
+        "name": "Randomize Scale",
+        "id": "Socket_19",
+        "socket_type": "NodeSocketVector",
+        "value_type": "FLOAT"
+      },
+      {
+        "name": "Randomize Scale",
+        "id": "Socket_44",
+        "socket_type": "NodeSocketFloat",
+        "value_type": "FLOAT"
+      },
+      {
+        "name": "Randomize Flipping",
+        "id": "Socket_45",
+        "socket_type": "NodeSocketVector",
+        "value_type": "FLOAT"
+      },
+      {
+        "name": "Exclude First",
+        "id": "Socket_22",
+        "socket_type": "NodeSocketBool",
+        "value_type": "BOOLEAN"
+      },
+      {
+        "name": "Exclude Last",
+        "id": "Socket_46",
+        "socket_type": "NodeSocketBool",
+        "value_type": "BOOLEAN"
+      },
+      {
+        "name": "Seed",
+        "id": "Socket_18",
+        "socket_type": "NodeSocketInt",
+        "value_type": "INT"
+      },
+      {
+        "name": "Merge",
+        "id": "Socket_31",
+        "socket_type": "NodeSocketBool",
+        "value_type": "BOOLEAN"
+      },
+      {
+        "name": "Merge Distance",
+        "id": "Socket_32",
+        "socket_type": "NodeSocketFloat",
+        "value_type": "FLOAT"
+      }
+    ]
+  },
+  "minimal_int_input_probe": {
+    "version": "5.2.0 LTS",
+    "pointer_type": "Socket_2",
+    "rna": [
+      {
+        "id": "rna_type",
+        "type": "POINTER",
+        "readonly": true
+      },
+      {
+        "id": "name",
+        "type": "STRING",
+        "readonly": false,
+        "value": ""
+      },
+      {
+        "id": "value",
+        "type": "INT",
+        "readonly": false,
+        "value": 3
+      },
+      {
+        "id": "type",
+        "type": "ENUM",
+        "readonly": false,
+        "value": "VALUE"
+      },
+      {
+        "id": "attribute_name",
+        "type": "STRING",
+        "readonly": false,
+        "value": ""
+      }
+    ],
+    "assigned_value": 7
+  },
+  "scope": "Bundled official Array asset inspected; identifiers and defaults are this asset snapshot, not a universal fixed socket contract",
+  "asset_path": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\datafiles\\assets\\nodes\\geometry_nodes_essentials.blend",
+  "asset_sha256": "4592ec2a51b1adbd87467812979ddebb09f6606a49aa75549fdd2b40b7ffac86"
+}

@@ -1,0 +1,10 @@
+{
+  "schemas_checked": 6,
+  "positive_examples_validated": 1,
+  "invalid_examples_rejected": 3,
+  "evidence_pointer_and_numeric_value_checked": true,
+  "card_revision_checked": true,
+  "retrieval_accuracy_evaluated": false,
+  "server_implemented": false,
+  "model_calls": 0
+}

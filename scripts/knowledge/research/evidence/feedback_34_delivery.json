@@ -1,0 +1,11 @@
+{
+  "transport": "local MCP stdio",
+  "query": "worn paint looks like bare metal",
+  "top_card": "painted_metal_edge_chips",
+  "corpus_revision": "fcdecf74ffccdb5f154ec53d32ad35b0421cc7a1d3a5350e12e54b513c3202ba",
+  "resolved": [
+    "evidence/feedback_34_renders_5_2_0.json#/cases",
+    "evidence/feedback_34_renders_5_2_0.json#/records",
+    "evidence/feedback_34_renders_5_2_0.json#/visual_reading"
+  ]
+}

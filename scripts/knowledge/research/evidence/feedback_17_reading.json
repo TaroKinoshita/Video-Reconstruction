@@ -1,0 +1,24 @@
+{
+  "pages": {
+    "modeling/meshes/editing/mesh/duplicate.html": "cd9cfc252b800a1f26ff87e27715e51a798098cc58f3904ce16728248cef45c1",
+    "modeling/meshes/editing/mesh/mirror.html": "5c664f0c74091f67253b5ec7c22641ead6cefd7abfba90cd2cc3c89093a00271",
+    "modeling/meshes/editing/mesh/snap_symmetry.html": "590f4d1c4b3ef99058fa20c94624168efda00d228a9145e023cf9c851d50e769",
+    "modeling/meshes/editing/mesh/symmetrize.html": "4b890bca39a8f5925aa3a9a492e635d5525bb4a38537bfe6ca344e347afd6a46",
+    "modeling/meshes/editing/mesh/sort_elements.html": "e73e9107ed54d5ba0e3da1703c9e90f97ddba0bc87b38140994ecb68ea8aac1b",
+    "modeling/meshes/editing/mesh/set_attribute.html": "6a5c29c835231c62d9ded34951d3b674b0d0cb65f6e080995e08bb58d3ad7bc7",
+    "modeling/meshes/editing/mesh/shading.html": "de5ce7461cfc2886b96d8ebe81f5bf3daf186c6f698978f25cb8201bc53b5aa1"
+  },
+  "unique_figures": {
+    "modeling_meshes_editing_mesh_mirror_cursor-after.png": "e5d83d48754e53849fce4a124ed6b5896d72f2710c0062789eb769ab47021ff6",
+    "modeling_meshes_editing_mesh_mirror_cursor-before.png": "e7eb6880dec902e6e7e21c747e91d9d0c5cc9bb9df57040c41152500911dc739",
+    "modeling_meshes_editing_mesh_mirror_individual-after.png": "20e25c082247115b0bc49c1c06ccae564f2a324223d6f92df12f083267b30f41",
+    "modeling_meshes_editing_mesh_snap-symmetry_after.png": "90d2369c2a0cba3c62fef10e6fc192cf376a64db1602f227cae3a97235592921",
+    "modeling_meshes_editing_mesh_snap-symmetry_before.png": "0abb4a246a4d39cee2b63b0c7509b86876efdd5ac274463540e016f59c8e6c15",
+    "modeling_meshes_editing_mesh_symmetrize_example-1.png": "b15184382d646831ed8d5c18a8896442879e007a9b6b95dbf1a18ff54c8c6520",
+    "modeling_meshes_editing_mesh_symmetrize_example-2.png": "aea552469a93d564abdc0cd163b3818f7a267669661bfd4b0521fee6d8afa03b"
+  },
+  "contact_sheets": {
+    "manual_0.png": "ce6976f48caa55aec4c43af03fcf7ae8f7312d847136a32346771c2f03e68a02",
+    "manual_1.png": "aba667c3a72d99306de0bf6c6125102464b55498a821c8773dd81e483b362aba"
+  }
+}

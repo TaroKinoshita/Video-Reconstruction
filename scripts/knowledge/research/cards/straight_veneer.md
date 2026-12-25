@@ -1,0 +1,23 @@
+# Straight furniture veneer with explicit grain direction
+
+- Use for a quiet straight-grain cabinet panel; figured wood/rings need a different cut reference.
+- Evidence: two original 0.6 × 0.9 × 0.035 m panels, Blender5.2.0/CyclesCPU; not a measured species/finish.
+- Keep Object scale1 and mesh coordinates in metres; choose the long grain axis PER PART.
+- Tested vertical panel: Texture Coordinate Object → Mapping POINT → 3D FBM Noise → Color Ramp → Base Color.
+- Diagnostic Mapping Scale `(65,20,0.8)` makes Noise elongated along localZ; Noise Scale1, Detail2, NormalizeTrue.
+- These values are project inferences for this panel/view; rotate coordinates and retune at the actual output size.
+- Tested ramp positions0.2/0.8, linear RGB dark `(0.12,0.055,0.018)`, light `(0.32,0.17,0.065)`.
+- Principled Metallic0, Roughness0.45; no bump in this comparison. Finish and roughness variation remain untested.
+- A high-distortion RINGS field produced large wavy bands; the elongated Noise control produced straighter streaks.
+- That observation supports a choice of pattern, not a universal realism win. Do not copy the ring diagnostic as a veneer default.
+- Before use: record panel mesh axes, object scale, coordinate binding, intended cut and visible grain spacing in pixels.
+- Check: is grain quiet and directional on front AND side? If no, fix orientation/spacing before adding distortion.
+- Check: does the face look painted in stripes? If yes, reduce contrast, revise spacing and compare the intended veneer reference.
+- Check: is the top/end grain plausible? If no, use a separate face/cut mapping; this single field does not solve all cut faces.
+- Important LOD (inference): separate cut surfaces, inspect close/rear views and restrained finish under a broad highlight.
+- Ordinary LOD (inference): low-contrast broad grain; omit relief that does not resolve in the output.
+- Background LOD (inference): retain tone and direction, remove subpixel grain.
+- API tested: ShaderNodeMapping.vector_type, inputs[Scale/Location], ShaderNodeTexNoise.noise_type/normalize.
+- Sources: Noise/Mapping/Texture Coordinate/Color Ramp/Principled in `../WOOD_LIGHT_READING.md`.
+- Details/checks/evidence: `../FEEDBACK_01_READING.md`; `../evidence/feedback_01_summary_5_2_0.json`.
+- Limits: no end-grain solution, real veneer calibration, other engine/device, animation or Claude A/B gain established.

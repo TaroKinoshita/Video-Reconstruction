@@ -1,0 +1,1121 @@
+{
+  "version": "5.2.0 LTS",
+  "connectivity": {
+    "join_curves": {
+      "vertices": 4,
+      "edges": 2,
+      "components": 2,
+      "spline_count": 2,
+      "positions": [
+        [
+          0,
+          0,
+          0.10000000149011612
+        ],
+        [
+          1,
+          0.5,
+          0.10000000149011612
+        ],
+        [
+          -1,
+          0,
+          0.10000000149011612
+        ],
+        [
+          0,
+          0,
+          0.10000000149011612
+        ]
+      ],
+      "weight_type": "FLOAT_VECTOR",
+      "weight_values": [
+        [
+          0.20000000298023224,
+          0.4000000059604645,
+          0.6000000238418579
+        ],
+        [
+          0.20000000298023224,
+          0.4000000059604645,
+          0.6000000238418579
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "intermediate_mesh": null
+    },
+    "join_curve_merge_direct": {
+      "vertices": 4,
+      "edges": 2,
+      "components": 2,
+      "spline_count": 2,
+      "positions": [
+        [
+          0,
+          0,
+          0.10000000149011612
+        ],
+        [
+          1,
+          0.5,
+          0.10000000149011612
+        ],
+        [
+          -1,
+          0,
+          0.10000000149011612
+        ],
+        [
+          0,
+          0,
+          0.10000000149011612
+        ]
+      ],
+      "weight_type": "FLOAT_VECTOR",
+      "weight_values": [
+        [
+          0.20000000298023224,
+          0.4000000059604645,
+          0.6000000238418579
+        ],
+        [
+          0.20000000298023224,
+          0.4000000059604645,
+          0.6000000238418579
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "intermediate_mesh": null
+    },
+    "join_mesh_no_merge": {
+      "vertices": 4,
+      "edges": 2,
+      "components": 2,
+      "spline_count": 2,
+      "positions": [
+        [
+          0,
+          0,
+          0.10000000149011612
+        ],
+        [
+          1,
+          0.5,
+          0.10000000149011612
+        ],
+        [
+          -1,
+          0,
+          0.10000000149011612
+        ],
+        [
+          0,
+          0,
+          0.10000000149011612
+        ]
+      ],
+      "weight_type": "FLOAT_VECTOR",
+      "weight_values": [
+        [
+          0.20000000298023224,
+          0.4000000059604645,
+          0.6000000238418579
+        ],
+        [
+          0.20000000298023224,
+          0.4000000059604645,
+          0.6000000238418579
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "intermediate_mesh": {
+        "vertex_count": 4,
+        "edge_count": 2,
+        "components": 2,
+        "degrees": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "join_mesh_all": {
+      "vertices": 3,
+      "edges": 2,
+      "components": 1,
+      "spline_count": 1,
+      "positions": [
+        [
+          1,
+          0.5,
+          0.10000000149011612
+        ],
+        [
+          0,
+          0,
+          0.10000000149011612
+        ],
+        [
+          -1,
+          0,
+          0.10000000149011612
+        ]
+      ],
+      "weight_type": "FLOAT_VECTOR",
+      "weight_values": [
+        [
+          0.20000000298023224,
+          0.4000000059604645,
+          0.6000000238418579
+        ],
+        [
+          0.6000000238418579,
+          0.699999988079071,
+          0.800000011920929
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "intermediate_mesh": {
+        "vertex_count": 3,
+        "edge_count": 2,
+        "components": 1,
+        "degrees": [
+          2,
+          1,
+          1
+        ]
+      }
+    },
+    "join_mesh_connected": {
+      "vertices": 4,
+      "edges": 2,
+      "components": 2,
+      "spline_count": 2,
+      "positions": [
+        [
+          0,
+          0,
+          0.10000000149011612
+        ],
+        [
+          1,
+          0.5,
+          0.10000000149011612
+        ],
+        [
+          -1,
+          0,
+          0.10000000149011612
+        ],
+        [
+          0,
+          0,
+          0.10000000149011612
+        ]
+      ],
+      "weight_type": "FLOAT_VECTOR",
+      "weight_values": [
+        [
+          0.20000000298023224,
+          0.4000000059604645,
+          0.6000000238418579
+        ],
+        [
+          0.20000000298023224,
+          0.4000000059604645,
+          0.6000000238418579
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "intermediate_mesh": {
+        "vertex_count": 4,
+        "edge_count": 2,
+        "components": 2,
+        "degrees": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "join_gap_small": {
+      "vertices": 3,
+      "edges": 2,
+      "components": 1,
+      "spline_count": 1,
+      "positions": [
+        [
+          1,
+          0.5,
+          0.10000000149011612
+        ],
+        [
+          0.0002500000118743628,
+          0,
+          0.10000000149011612
+        ],
+        [
+          -1,
+          0,
+          0.10000000149011612
+        ]
+      ],
+      "weight_type": "FLOAT_VECTOR",
+      "weight_values": [
+        [
+          0.20000000298023224,
+          0.4000000059604645,
+          0.6000000238418579
+        ],
+        [
+          0.6000000238418579,
+          0.699999988079071,
+          0.800000011920929
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "intermediate_mesh": {
+        "vertex_count": 3,
+        "edge_count": 2,
+        "components": 1,
+        "degrees": [
+          2,
+          1,
+          1
+        ]
+      }
+    },
+    "join_gap_large": {
+      "vertices": 4,
+      "edges": 2,
+      "components": 2,
+      "spline_count": 2,
+      "positions": [
+        [
+          0.009999999776482582,
+          0,
+          0.10000000149011612
+        ],
+        [
+          1,
+          0.5,
+          0.10000000149011612
+        ],
+        [
+          -1,
+          0,
+          0.10000000149011612
+        ],
+        [
+          0,
+          0,
+          0.10000000149011612
+        ]
+      ],
+      "weight_type": "FLOAT_VECTOR",
+      "weight_values": [
+        [
+          0.20000000298023224,
+          0.4000000059604645,
+          0.6000000238418579
+        ],
+        [
+          0.20000000298023224,
+          0.4000000059604645,
+          0.6000000238418579
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "intermediate_mesh": {
+        "vertex_count": 4,
+        "edge_count": 2,
+        "components": 2,
+        "degrees": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "join_one_side": {
+      "vertices": 4,
+      "edges": 2,
+      "components": 2,
+      "spline_count": 2,
+      "positions": [
+        [
+          0,
+          0,
+          0.10000000149011612
+        ],
+        [
+          1,
+          0.5,
+          0.10000000149011612
+        ],
+        [
+          -1,
+          0,
+          0.10000000149011612
+        ],
+        [
+          0,
+          0,
+          0.10000000149011612
+        ]
+      ],
+      "weight_type": "FLOAT_VECTOR",
+      "weight_values": [
+        [
+          0.20000000298023224,
+          0.4000000059604645,
+          0.6000000238418579
+        ],
+        [
+          0.20000000298023224,
+          0.4000000059604645,
+          0.6000000238418579
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "intermediate_mesh": {
+        "vertex_count": 4,
+        "edge_count": 2,
+        "components": 2,
+        "degrees": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "join_branch": {
+      "vertices": 6,
+      "edges": 3,
+      "components": 3,
+      "spline_count": 3,
+      "positions": [
+        [
+          0,
+          0,
+          0.10000000894069672
+        ],
+        [
+          0,
+          -1,
+          0.10000000149011612
+        ],
+        [
+          0,
+          0,
+          0.10000000894069672
+        ],
+        [
+          1,
+          0.5,
+          0.10000000149011612
+        ],
+        [
+          0,
+          0,
+          0.10000000894069672
+        ],
+        [
+          -1,
+          0,
+          0.10000000149011612
+        ]
+      ],
+      "weight_type": "FLOAT_VECTOR",
+      "weight_values": [
+        [
+          0.4000000059604645,
+          0.46666669845581055,
+          0.5333333611488342
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.4000000059604645,
+          0.46666669845581055,
+          0.5333333611488342
+        ],
+        [
+          0.20000000298023224,
+          0.4000000059604645,
+          0.6000000238418579
+        ],
+        [
+          0.4000000059604645,
+          0.46666669845581055,
+          0.5333333611488342
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "intermediate_mesh": {
+        "vertex_count": 4,
+        "edge_count": 3,
+        "components": 1,
+        "degrees": [
+          3,
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "materials_and_attributes": {
+    "mesh_join": {
+      "vertices": 8,
+      "materials": [
+        "ManualResearch_Blue",
+        "ManualResearch_Red"
+      ],
+      "face_material_indices": [
+        0,
+        1
+      ],
+      "weight": {
+        "type": "FLOAT_VECTOR",
+        "domain": "POINT",
+        "values": [
+          [
+            0.20000000298023224,
+            0.4000000059604645,
+            0.6000000238418579
+          ],
+          [
+            0.20000000298023224,
+            0.4000000059604645,
+            0.6000000238418579
+          ],
+          [
+            0.20000000298023224,
+            0.4000000059604645,
+            0.6000000238418579
+          ],
+          [
+            0.20000000298023224,
+            0.4000000059604645,
+            0.6000000238418579
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "links": [
+        {
+          "from_node": "Store Named Attribute",
+          "from_socket": "Geometry",
+          "to_node": "Join Geometry",
+          "sort_id": 0
+        },
+        {
+          "from_node": "Store Named Attribute.001",
+          "from_socket": "Geometry",
+          "to_node": "Join Geometry",
+          "sort_id": 1
+        }
+      ]
+    },
+    "mesh_join_muted": {
+      "vertices": 4,
+      "materials": [
+        "ManualResearch_Blue"
+      ],
+      "face_material_indices": [
+        0
+      ],
+      "weight": {
+        "type": "FLOAT_VECTOR",
+        "domain": "POINT",
+        "values": [
+          [
+            0.20000000298023224,
+            0.4000000059604645,
+            0.6000000238418579
+          ],
+          [
+            0.20000000298023224,
+            0.4000000059604645,
+            0.6000000238418579
+          ],
+          [
+            0.20000000298023224,
+            0.4000000059604645,
+            0.6000000238418579
+          ],
+          [
+            0.20000000298023224,
+            0.4000000059604645,
+            0.6000000238418579
+          ]
+        ]
+      },
+      "links": [
+        {
+          "from_node": "Store Named Attribute",
+          "from_socket": "Geometry",
+          "to_node": "Join Geometry",
+          "sort_id": 0
+        },
+        {
+          "from_node": "Store Named Attribute.001",
+          "from_socket": "Geometry",
+          "to_node": "Join Geometry",
+          "sort_id": 1
+        }
+      ]
+    },
+    "mesh_join_muted_swapped": {
+      "vertices": 4,
+      "materials": [
+        "ManualResearch_Red"
+      ],
+      "face_material_indices": [
+        0
+      ],
+      "weight": {
+        "type": "BOOLEAN",
+        "domain": "POINT",
+        "values": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "links": [
+        {
+          "from_node": "Store Named Attribute",
+          "from_socket": "Geometry",
+          "to_node": "Join Geometry",
+          "sort_id": 1
+        },
+        {
+          "from_node": "Store Named Attribute.001",
+          "from_socket": "Geometry",
+          "to_node": "Join Geometry",
+          "sort_id": 0
+        }
+      ]
+    }
+  },
+  "handles": {
+    "handles_auto": {
+      "evaluated_vertices": 25,
+      "control_vertices": 3,
+      "center": {
+        "position": [
+          0,
+          0.699999988079071,
+          0.10000000149011612
+        ],
+        "world_position": [
+          0,
+          0.699999988079071,
+          0.10000000149011612
+        ],
+        "abs_left": [
+          -0.47655797004699707,
+          0.699999988079071,
+          0.10000000149011612
+        ],
+        "abs_right": [
+          0.47655797004699707,
+          0.699999988079071,
+          0.10000000149011612
+        ],
+        "rel_left": [
+          -0.47655797004699707,
+          0,
+          0
+        ],
+        "rel_right": [
+          0.47655797004699707,
+          0,
+          0
+        ],
+        "left_types": [
+          "AUTO"
+        ],
+        "right_types": [
+          "AUTO"
+        ],
+        "either_types": [
+          "AUTO"
+        ]
+      }
+    },
+    "handles_vector": {
+      "evaluated_vertices": 3,
+      "control_vertices": 3,
+      "center": {
+        "position": [
+          0,
+          0.699999988079071,
+          0.10000000149011612
+        ],
+        "world_position": [
+          0,
+          0.699999988079071,
+          0.10000000149011612
+        ],
+        "abs_left": [
+          -0.3333333432674408,
+          0.46666663885116577,
+          0.09999999403953552
+        ],
+        "abs_right": [
+          0.3333333432674408,
+          0.46666663885116577,
+          0.09999999403953552
+        ],
+        "rel_left": [
+          -0.3333333432674408,
+          -0.23333334922790527,
+          -7.450580596923828e-09
+        ],
+        "rel_right": [
+          0.3333333432674408,
+          -0.23333334922790527,
+          -7.450580596923828e-09
+        ],
+        "left_types": [
+          "VECTOR"
+        ],
+        "right_types": [
+          "VECTOR"
+        ],
+        "either_types": [
+          "VECTOR"
+        ]
+      }
+    },
+    "handles_auto_offset": {
+      "evaluated_vertices": 25,
+      "control_vertices": 3,
+      "center": {
+        "position": [
+          0,
+          0.699999988079071,
+          0.10000000149011612
+        ],
+        "world_position": [
+          0,
+          0.699999988079071,
+          0.10000000149011612
+        ],
+        "abs_left": [
+          -0.47655797004699707,
+          1,
+          0.10000000149011612
+        ],
+        "abs_right": [
+          0.4032999873161316,
+          0.4461168944835663,
+          0.10000000149011612
+        ],
+        "rel_left": [
+          -0.47655797004699707,
+          0.30000001192092896,
+          0
+        ],
+        "rel_right": [
+          0.4032999873161316,
+          -0.25388309359550476,
+          0
+        ],
+        "left_types": [
+          "ALIGN"
+        ],
+        "right_types": [
+          "ALIGN"
+        ],
+        "either_types": [
+          "ALIGN"
+        ]
+      }
+    },
+    "handles_vector_offset": {
+      "evaluated_vertices": 14,
+      "control_vertices": 3,
+      "center": {
+        "position": [
+          0,
+          0.699999988079071,
+          0.10000000149011612
+        ],
+        "world_position": [
+          0,
+          0.699999988079071,
+          0.10000000149011612
+        ],
+        "abs_left": [
+          -0.3333333432674408,
+          0.7666666507720947,
+          0.09999999403953552
+        ],
+        "abs_right": [
+          0.3333333432674408,
+          0.46666663885116577,
+          0.09999999403953552
+        ],
+        "rel_left": [
+          -0.3333333432674408,
+          0.06666666269302368,
+          -7.450580596923828e-09
+        ],
+        "rel_right": [
+          0.3333333432674408,
+          -0.23333334922790527,
+          -7.450580596923828e-09
+        ],
+        "left_types": [
+          "FREE"
+        ],
+        "right_types": [
+          "VECTOR"
+        ],
+        "either_types": [
+          "FREE",
+          "VECTOR"
+        ]
+      }
+    },
+    "handles_free_offset": {
+      "evaluated_vertices": 25,
+      "control_vertices": 3,
+      "center": {
+        "position": [
+          0,
+          0.699999988079071,
+          0.10000000149011612
+        ],
+        "world_position": [
+          0,
+          0.699999988079071,
+          0.10000000149011612
+        ],
+        "abs_left": [
+          -0.47655797004699707,
+          1,
+          0.10000000149011612
+        ],
+        "abs_right": [
+          0.47655797004699707,
+          0.699999988079071,
+          0.10000000149011612
+        ],
+        "rel_left": [
+          -0.47655797004699707,
+          0.30000001192092896,
+          0
+        ],
+        "rel_right": [
+          0.47655797004699707,
+          0,
+          0
+        ],
+        "left_types": [
+          "FREE"
+        ],
+        "right_types": [
+          "FREE"
+        ],
+        "either_types": [
+          "FREE"
+        ]
+      }
+    },
+    "handles_flags": {
+      "evaluated_vertices": 25,
+      "control_vertices": 3,
+      "center": {
+        "position": [
+          0,
+          0.699999988079071,
+          0.10000000149011612
+        ],
+        "world_position": [
+          0,
+          0.699999988079071,
+          0.10000000149011612
+        ],
+        "abs_left": [
+          -0.47655797004699707,
+          0.699999988079071,
+          0.10000000149011612
+        ],
+        "abs_right": [
+          0.3333333432674408,
+          0.46666663885116577,
+          0.09999999403953552
+        ],
+        "rel_left": [
+          -0.47655797004699707,
+          0,
+          0
+        ],
+        "rel_right": [
+          0.3333333432674408,
+          -0.23333334922790527,
+          -7.450580596923828e-09
+        ],
+        "left_types": [
+          "FREE"
+        ],
+        "right_types": [
+          "VECTOR"
+        ],
+        "either_types": [
+          "FREE",
+          "VECTOR"
+        ]
+      }
+    },
+    "handles_simultaneous": {
+      "evaluated_vertices": 25,
+      "control_vertices": 3,
+      "center": {
+        "position": [
+          0,
+          0.699999988079071,
+          0.10000000149011612
+        ],
+        "world_position": [
+          0,
+          0.699999988079071,
+          0.10000000149011612
+        ],
+        "abs_left": [
+          -0.276557981967926,
+          0.8999999761581421,
+          0.10000000149011612
+        ],
+        "abs_right": [
+          0.38616082072257996,
+          0.4207378923892975,
+          0.10000000149011612
+        ],
+        "rel_left": [
+          -0.276557981967926,
+          0.19999998807907104,
+          0
+        ],
+        "rel_right": [
+          0.38616082072257996,
+          -0.27926209568977356,
+          0
+        ],
+        "left_types": [
+          "ALIGN"
+        ],
+        "right_types": [
+          "ALIGN"
+        ],
+        "either_types": [
+          "ALIGN"
+        ]
+      }
+    },
+    "handles_simultaneous_default": {
+      "evaluated_vertices": 25,
+      "control_vertices": 3,
+      "center": {
+        "position": [
+          0,
+          0.699999988079071,
+          0.10000000149011612
+        ],
+        "world_position": [
+          0,
+          0.699999988079071,
+          0.10000000149011612
+        ],
+        "abs_left": [
+          -0.9531159400939941,
+          0.699999988079071,
+          0.10000000149011612
+        ],
+        "abs_right": [
+          0.47655797004699707,
+          0.699999988079071,
+          0.10000000149011612
+        ],
+        "rel_left": [
+          -0.9531159400939941,
+          0,
+          0
+        ],
+        "rel_right": [
+          0.47655797004699707,
+          0,
+          0
+        ],
+        "left_types": [
+          "ALIGN"
+        ],
+        "right_types": [
+          "ALIGN"
+        ],
+        "either_types": [
+          "ALIGN"
+        ]
+      }
+    },
+    "handles_translated": {
+      "evaluated_vertices": 25,
+      "control_vertices": 3,
+      "center": {
+        "position": [
+          0,
+          0.699999988079071,
+          0.10000000149011612
+        ],
+        "world_position": [
+          3,
+          -1.2999999523162842,
+          0.6000000238418579
+        ],
+        "abs_left": [
+          -0.47655797004699707,
+          1,
+          0.10000000149011612
+        ],
+        "abs_right": [
+          0.4032999873161316,
+          0.4461168944835663,
+          0.10000000149011612
+        ],
+        "rel_left": [
+          -0.47655797004699707,
+          0.30000001192092896,
+          0
+        ],
+        "rel_right": [
+          0.4032999873161316,
+          -0.25388309359550476,
+          0
+        ],
+        "left_types": [
+          "ALIGN"
+        ],
+        "right_types": [
+          "ALIGN"
+        ],
+        "either_types": [
+          "ALIGN"
+        ]
+      }
+    }
+  },
+  "scope": "Selected coincident/gapped line segments, one degree-three branch, two mesh faces and one three-control Bezier; no general spline welding/attribute conflict policy, smooth junction, transform stack or animation certificate.",
+  "handle_checks": {
+    "explicit_position_expected": [
+      -0.27655797004699706,
+      0.9,
+      0.1
+    ],
+    "explicit_position_error": 2.6697625046365003e-08,
+    "translation_world_delta": [
+      3,
+      -1.9999999403953552,
+      0.5000000223517418
+    ],
+    "translation_local_left_equal": true,
+    "free_opposite_unchanged": true
+  }
+}

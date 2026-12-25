@@ -1,0 +1,723 @@
+{
+  "pages": {
+    "modeling/meshes/tools/extrude_manifold.html": {
+      "finding": "Frames 0–216 reviewed in order. The upper face rises, successive operations cross existing faces, and the final close angle shows the resulting side cut.",
+      "assets": {
+        "modeling_meshes_tools_extrude-manifold_example.gif": {
+          "sha256": "9e1526b12af3903742db672c7e8ad4d87bb93cc7998ccf3c7e4b88fcc51a7dd3",
+          "sequential_frames_reviewed": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            156,
+            157,
+            158,
+            159,
+            160,
+            161,
+            162,
+            163,
+            164,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175,
+            176,
+            177,
+            178,
+            179,
+            180,
+            181,
+            182,
+            183,
+            184,
+            185,
+            186,
+            187,
+            188,
+            189,
+            190,
+            191,
+            192,
+            193,
+            194,
+            195,
+            196,
+            197,
+            198,
+            199,
+            200,
+            201,
+            202,
+            203,
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            215,
+            216
+          ]
+        }
+      }
+    },
+    "modeling/modifiers/deform/laplacian_smooth.html": {
+      "finding": "Repeat count, axis restriction, interior and border factors, volume preservation, normalized mode and vertex masks have separate visual examples.",
+      "assets": {
+        "modeling_modifiers_deform_laplacian-smooth_panel.png": {
+          "sha256": "f8853e17c4141396db63b0e2362c394a192c44197530986da97fe59f0891ab82"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_repeat0.jpg": {
+          "sha256": "5588ec77d81e7fc63ef800880f8a4f187e9dbdfec80973d854c0fc41c61096f0"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_repeat1.jpg": {
+          "sha256": "0d85febc0328a9feec0fd252f287c1f013ffc44d23424efaa4f7d39f4df88f15"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_repeat5.jpg": {
+          "sha256": "3d2ba1180d8a3d9297e5ccb03f515e91b4783fe0edbff8230894a50d505c9abb"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_repeat10.jpg": {
+          "sha256": "af5432b2db8553e777eed7277305831a278341095bf69d1e63a0c6ee5137e49b"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_cube-axis.png": {
+          "sha256": "d39839fcfd2ae848719415649e3bc64eab76512e6c95046b94981dc70cff8ded"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_cube-repeat1.png": {
+          "sha256": "3cdbfce3f8089279812ce814d39a6e1af81c0d6dc6dc04d5ceffdfa539620eac"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_cube-repeat5.png": {
+          "sha256": "d78d7c56f7bd1955dbfb5775e081e16434f93fd83c2bad7d4814ea09c6ec4b61"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_cube-repeat10.png": {
+          "sha256": "2f947410b4b23ac45090580c4c99ef870f7190496a4dbcee8f63230e4b6b4e96"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_camel-repeat0.jpg": {
+          "sha256": "e78729637b21546f25a0c901c4882c2bec7bd339782b430987e5ec7b8c1d6ec0"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_camel-repeat1.jpg": {
+          "sha256": "eab073e5d8cd2373d72726e104f6ecbe50ee6f5b1e53f25d9368d429167a1e5f"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_camel-repeat5.jpg": {
+          "sha256": "e476ff685175e3d5c98b2200ecb593465b19d13e848d42de914719388b07104f"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_camel-repeat10.jpg": {
+          "sha256": "ef75f1acb47b3997177f91fcd98bf4411119a990d94c22f77936bb0b1626c12a"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_cube-axis-xyz.jpg": {
+          "sha256": "054c7310cea54b00f2380f42e43ea655a2d7ff4d0ecad9da3e47478b4bfb48a3"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_cube-axis-xy.jpg": {
+          "sha256": "af6f2a82c45271ac1b048f181db498162730357d13091ddd855fada026cc06ab"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_cube-axis-x.png": {
+          "sha256": "547424771fa2a02536572fcfdefd31b8e8d6a927130189d63431f5c26a32ee51"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_t-axis.png": {
+          "sha256": "400f1336577901630b1c8e99d5ca4ce511eae6e132551cc742d8791470ba6a19"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_t-axis-xyz.jpg": {
+          "sha256": "cf500a376330ea527a8755fc344a50985ffc9c2fc140bea500536ce40a6dcf20"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_t-axis-xy.jpg": {
+          "sha256": "2b12efa3843a85f24ab26cca16e433d8183189133436aa3252bdcc40f418f0ec"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_t-axis-x.png": {
+          "sha256": "d6523295cea4c06ec949a4782d996eabe797a54fb84637a9ae94829680458e1a"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_lambda0-5.jpg": {
+          "sha256": "a60b63e5326dc51a6d89015b368d0b0f9f049f878cb8d3812e3201617b9effc0"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_lambda.jpg": {
+          "sha256": "622611c104de29a6bfbf65dcd19ba39c1b3caea1cd19d3052232309e4666ec1d"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_lambda5-0.jpg": {
+          "sha256": "0312efa71547aca9ccfff362d2b93b57b2391c6b96efcc47813dcf98c6f978e2"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_cube-lambda0-0.png": {
+          "sha256": "eae02c15ee1ceca05c928ab2a794669893904cf92c4e0d32cc70a903ddecd287"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_cube-lambda1-0.jpg": {
+          "sha256": "d471be8d367fa3ce5ac6d16e9cac36d8c3db3e7a97a0f8e0c0900cd5704a874e"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_cube-lambda10-0.jpg": {
+          "sha256": "cf82c848286b7a41c37c07fc9ae91025580ced4626c453af3bc36d1419956afc"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_cube-lambda50-0.jpg": {
+          "sha256": "eefd3dae9176e8a23b789dec635cf13f15a6392f66ded9956841a033e68cf17f"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_camel-lambda20-0.jpg": {
+          "sha256": "aba1fcae512621317a293d22fb773225024479768ea60f6624ca79247f013601"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_camel-lambda50-0.jpg": {
+          "sha256": "bd31eb043126051b32e3fdad4407f75b45f725c07a70a799e6850e229fb4be5e"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_camel-lambda300-0.jpg": {
+          "sha256": "dea7dec613530a0c74f50956689b8f0b766f4ca7585bffc82b8fd90784b40cfa"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_border0-0.jpg": {
+          "sha256": "399d0df47443d51509f999e1573586ee919b229ecebe6f878f6d139127df3486"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_border1-0.jpg": {
+          "sha256": "75a80299bd86fc8563219e3d078e4370ef9dffbedecb20d9ab9af72ede9700ab"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_border.jpg": {
+          "sha256": "108472d3c44a6982ef57d3812dcff67a1b824ee9357b30507c09c4b45dda50ef"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_border10-0.jpg": {
+          "sha256": "b3229140fbef24cbd5be7356d3947e0c8dd5538786111fd464519097ed3cf676"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_cube-border0-0.jpg": {
+          "sha256": "bb28cc4a689671c7d386145b8755465a2965f0b5807fe12ea286cb08ea99e42c"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_cube-border1-0.jpg": {
+          "sha256": "6a0f29e2314d6a38478093afcd137339fa0a7bd89ce8cc8adf83732f09002fa0"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_cube-border5-0.jpg": {
+          "sha256": "9eddcf42ec79a2328d092070739dc2b0ade28e98d0f92b3387370ff29d8a76b1"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_cube-border20-0.jpg": {
+          "sha256": "ce2edf794056f788062814bba2c1deb05e340440586a341331a382911ade20af"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_cup-0-0.jpg": {
+          "sha256": "88845873739d3a39177bf7f28f5a03318336d979baf4c125076ad6f3c900f7c0"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_cup-20-0.jpg": {
+          "sha256": "07c027aa950d5cbec78804ccf0924426dd83845d32c1b17a080e7856081cbb9f"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_cup-50-0.jpg": {
+          "sha256": "18f71185d49c22bb5c894dd4eb195da5d559b65800ae9bc653f6f2e76bd622ad"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_cup-200-0.jpg": {
+          "sha256": "0ce0f9f5e89a82c55e34f51cc4ffc157bf2e41cc2ddadc6ce0167b9842d46918"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_cube-volume-false.png": {
+          "sha256": "90f2aea40f187e9fb3564992060d4c089a6ed299c7ec75e9e0e0534d7d2a96bb"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_cube-volume-true.jpg": {
+          "sha256": "a22f9556c65cf3ca13e746237c9b749194c00a261dc030226faa488c33a8bfb5"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_cube-volume2-false.jpg": {
+          "sha256": "14bd2439c59bdf1d2efe0aa9773038d40dd8ac598e337cc3350e0073896d048f"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_cube-volume2-true.jpg": {
+          "sha256": "fe8834d99b1f125aa74bcd6b132e6c46abd16f3d9367b68dc9e6620cb2428387"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_monkey-normalized0.jpg": {
+          "sha256": "e98ef92451fc7764791fa686af1a15730edf017bce15f3b5f55d6886ed6325c0"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_monkey-normalized1.jpg": {
+          "sha256": "067b0681f8e0bf4b5d09b98bdd527a6309f96c38546e42ea51fee2578e158c91"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_monkey-normalized2.jpg": {
+          "sha256": "e842a0e68ce863f6bc3351000666550eee250a38ef8263d119ba9c9962173b7d"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_monkey-normalized3.jpg": {
+          "sha256": "f251e54fb150eebb0c85f5b1cde68ab862149fd86bec741bf86b0752e12beccc"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_femme-paint.jpg": {
+          "sha256": "90f696338dd32290ec8e570149d4aac7d63f4c42312cf5e5fa2b21cc2a6465e8"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_femme-wgroup.jpg": {
+          "sha256": "0df342fd01c11c58efd75ee3f24a018cca82d0f238c63ae2119c153a6d2f67b0"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_t-paint.jpg": {
+          "sha256": "c7a122d15a89bc7eb839949882b3d0c4298e154de59d88934608f9af9072f544"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_t-wgroup.png": {
+          "sha256": "a127753781ee4e8713f172a481c33696056fd12d94e9c9040fe7298ae9d4cdff"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_camel-vertex1.jpg": {
+          "sha256": "bb7259607891144503cea5445d1568ae37ac2153699215de6facfa05161a6205"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_camel-vertex2.jpg": {
+          "sha256": "7083ac1034d5dc0f39f62559239883d905f69748f3febfd0b58372d4b4ce42f6"
+        },
+        "modeling_modifiers_deform_laplacian-smooth_camel-vertex3.jpg": {
+          "sha256": "43869ccd3dfb20826e839d99389bdd702d633f4846c57977feb26ce82694f853"
+        }
+      }
+    },
+    "modeling/modifiers/deform/simple_deform.html": {
+      "finding": "Mode comparisons show twist, bend, taper and stretch on text. The plane comparisons show how axis choice changes the bend.",
+      "assets": {
+        "modeling_modifiers_deform_simple-deform_intro.png": {
+          "sha256": "20f60b0d403b45681b9a353358841ebdc68bf98ff92009d52da85b6325600404"
+        },
+        "modeling_modifiers_deform_simple-deform_twist.png": {
+          "sha256": "1a927284e4cdc716fd6179edecb0d4e8db3f122292aa6d7ff18747189b8ea386"
+        },
+        "modeling_modifiers_deform_simple-deform_bend.png": {
+          "sha256": "03ec583e0c0ad2d658db8048980feb6db0075c1d823dcf0c3f73486a3909332f"
+        },
+        "modeling_modifiers_deform_simple-deform_taper.png": {
+          "sha256": "38a248c0cec70e2938dab639798201fe1d6998e738459f14da6f510b24fc90f6"
+        },
+        "modeling_modifiers_deform_simple-deform_stretch.png": {
+          "sha256": "44988e0b65d1478e545145bf9e5473a809dd2f2df113664cfa7be8b107d41902"
+        },
+        "modeling_modifiers_deform_simple-deform_bend-1.png": {
+          "sha256": "e7d151b057a5fdf2d0f982d3df022e9f92a55273330dce28396a60db12faba6a"
+        },
+        "modeling_modifiers_deform_simple-deform_bend-2.png": {
+          "sha256": "d83aa1688c8fcb79b37d119a66e910579c84de8659b0327ad5d4c1fb9471754e"
+        },
+        "modeling_modifiers_deform_simple-deform_bend-3.png": {
+          "sha256": "5d03664aae339f7546d13bfacb44f91fbf4d2dead1f039972eae63ef2230311c"
+        },
+        "modeling_modifiers_deform_simple-deform_bend-4.png": {
+          "sha256": "55b06af23aa3f6b838a93545ade0f00fb916a5afb063eacc01e17b92d6ab2414"
+        }
+      }
+    },
+    "modeling/modifiers/generate/remesh.html": {
+      "finding": "The cone controls distinguish blocks, smooth and sharp and multiple depths. The lettering shows topology before and after the remesh.",
+      "assets": {
+        "modeling_modifiers_generate_remesh_panel.png": {
+          "sha256": "3bb2755ab1971031c779af6ac4c04b3e67c676ba2031000db8b3a86c530545b5"
+        },
+        "modeling_modifiers_generate_remesh_example-none.png": {
+          "sha256": "62639e155a840417e4b280d5f17372fc4c1c55d5532c859e4cf733f306ca41ae"
+        },
+        "modeling_modifiers_generate_remesh_example-blocks-depth-3.png": {
+          "sha256": "9ee126a7e44a1a8e6720c734608e072a0bcfef1416229ba06c162d3b42f6e990"
+        },
+        "modeling_modifiers_generate_remesh_example-smooth-depth-3.png": {
+          "sha256": "302cfd7f56f79ac4898d6d2cd5703d8f442478714e5cbad44bb04daef9281439"
+        },
+        "modeling_modifiers_generate_remesh_example-sharp-depth-2.png": {
+          "sha256": "3056db873930941df45bd9a0d53e041e4e85e2214a876996df08d2c915bc73ab"
+        },
+        "modeling_modifiers_generate_remesh_example-sharp-depth-3.png": {
+          "sha256": "82a725249ba4a8d67cb9936309ed5eebbd31a357cc73b4f4632ea1035a906e59"
+        },
+        "modeling_modifiers_generate_remesh_example-sharp-depth-4.png": {
+          "sha256": "bd01b28fd9c9d8a83f617f66128e8a3ff5e71ea8f88132d33bb8af36d01e5935"
+        },
+        "modeling_modifiers_generate_remesh_example-text-topology.png": {
+          "sha256": "3b55f6c22ee093f22e8052f3c7a7ddccb6cb0429c68d42c11e0d148d30a48339"
+        }
+      }
+    },
+    "modeling/modifiers/modify/weight_edit.html": {
+      "finding": "The terrain controls compare concave and convex mappings and changes to the vertex group at extreme weights.",
+      "assets": {
+        "modeling_modifiers_modify_weight-edit_panel.png": {
+          "sha256": "f075481e0f96e17256830e6dbeeda4156ff79bc5e809c614d98c370bee2f3837"
+        },
+        "modeling_modifiers_modify_weight-edit_mapping-concave.jpg": {
+          "sha256": "096da5bdc266fcd5f9eede9f807456966c57eec9c4cd6fcabafc50da9b073df5"
+        },
+        "modeling_modifiers_modify_weight-edit_distance-edge.jpg": {
+          "sha256": "072b3457e0caf51072b9d18bf406cc80b2780fcbcc0af5f68ce329c077cc8651"
+        },
+        "modeling_modifiers_modify_weight-edit_mapping-convex.jpg": {
+          "sha256": "4bad20fcdf061f8957edc3c28c28db707c6e2dbb7fe7d15bcc1e990343be2fab"
+        },
+        "modeling_modifiers_modify_weight-edit_exrem-vertices.jpg": {
+          "sha256": "56cd101510c8d0f6e94420106899ccb539fb930b7990be6c3f9a68bc5a6d3227"
+        }
+      }
+    },
+    "modeling/modifiers/modify/weight_mix.html": {
+      "finding": "The terrain figures isolate red, intensity and saturation controls and the effect of applying a custom remapping curve.",
+      "assets": {
+        "modeling_modifiers_modify_weight-mix_panel.png": {
+          "sha256": "40c3c2df4eaa66242c5bd8696639a92c2d890f31c2214d4628f95ef0028012ec"
+        },
+        "modeling_modifiers_modify_weight-mix_intensity.jpg": {
+          "sha256": "9568de853a1a4a510d04cfdcfb66cd27b67d4f4f2c693a9d36fc19be53b75b17"
+        },
+        "modeling_modifiers_modify_weight-mix_red.jpg": {
+          "sha256": "247d84e5e53a440e697f8e5e1fa8d6d5b824cb4f2bd7f2eba958a4fc5eaf08d0"
+        },
+        "modeling_modifiers_modify_weight-mix_saturation.jpg": {
+          "sha256": "4b1be100ba6ea16ec9314c3f04e28cd4b903d2893c181473d9dbb06ce01217c0"
+        },
+        "modeling_modifiers_modify_weight-mix_map-curve.png": {
+          "sha256": "2648416b61258d91bac860d846f70c6fc4679b90f14006179e3adb9d85783edf"
+        },
+        "modeling_modifiers_modify_weight-mix_red-map.jpg": {
+          "sha256": "98d67e9c7f32680e61cd34a54d9fde0abff36e2cc594e19e4e28ac8899a38ec2"
+        }
+      }
+    },
+    "render/cycles/object_settings/object_data.html": {
+      "finding": "Examples distinguish shadow catcher behavior, shadow-terminator offset and the two caustic outcomes.",
+      "assets": {
+        "render_cycles_object-settings_object-data_shadow-catcher.jpg": {
+          "sha256": "36dfaf0e6cd7d111a95705bf53c9b9061b7981c8b8343cf1be719990207c65fb"
+        },
+        "render_cycles_object-settings_object-data_shading-terminator1.jpg": {
+          "sha256": "388e6e6017f211fa6f7778a793a2404f98e36ab30cdbe9304b4b9a28acae2d92"
+        },
+        "render_cycles_object-settings_object-data_shading-terminator2.jpg": {
+          "sha256": "8dfa093df78c709bac963b237c9883144ba955d5daa49e0eca5a3bb08970f44e"
+        },
+        "render_cycles_object-settings_caustics-example1.png": {
+          "sha256": "ea75ba2cc2a9e557b6bbbb2117ae43163ad7d6194a4cd198bcfb63b2209953e3"
+        },
+        "render_cycles_object-settings_caustics-example2.png": {
+          "sha256": "17fcf530d34e28ee9226abb5199a87c89f0605d9f0e9b566424c37b5a6cd75b3"
+        }
+      }
+    },
+    "render/shader_nodes/shader/glossy.html": {
+      "finding": "Sharp reflection has a single outgoing ray and the rough example spreads it into a fan. Separate images compare anisotropic rotation and highlight spread.",
+      "assets": {
+        "node-types_ShaderNodeBsdfAnisotropic.webp": {
+          "sha256": "c7e7387b19c12d8bd0500a664cb30f56c523c9cf5f45f2603fc24a1f4b9d9ff8"
+        },
+        "render_shader-nodes_shader_anisotropic_example.jpg": {
+          "sha256": "6367d3dfa2f9d85a0a45960fc97799ef9cad099dd0f5e4f5af21307842d574ca"
+        },
+        "render_shader-nodes_shader_anisotropic_rot0.jpg": {
+          "sha256": "c6ec1289ae11eedcd046fa944681c90c02f27db3da3a754e273693a4e389d8da"
+        },
+        "render_shader-nodes_shader_anisotropic_rot025.jpg": {
+          "sha256": "b9d186422003730257ece6be40e72ea334cd45cfcf6dc9e70ad5cb5f0319f0b7"
+        },
+        "render_shader-nodes_shader_glossy_behavior-sharp.svg": {
+          "sha256": "646005d32f04f965ef83c08ca4afabe9f3a81f0914bbcfffd691e5697a6813ce"
+        },
+        "render_shader-nodes_shader_glossy_behavior.svg": {
+          "sha256": "9d85e489d3ed18efd054e9947430d07d596288db74395b4fed5da670bcfb70e6"
+        },
+        "render_shader-nodes_shader_glossy_example.jpg": {
+          "sha256": "66f3fbf2da5bcdeddc610694ba31d5ead84ccf21d944fb8d7463e454c8de3872"
+        },
+        "render_shader-nodes_shader_glossy_rough.jpg": {
+          "sha256": "8a724b67aef66f10355f7d3848425e2754eb404b6eff2d16b6eadd261befb82d"
+        }
+      }
+    },
+    "render/shader_nodes/textures/gabor.html": {
+      "finding": "All 13 images match the F46 Geometry Nodes Gabor examples by SHA-256.",
+      "assets": {
+        "node-types_ShaderNodeTexGabor.webp": {
+          "sha256": "7aeb10dd07d4efe4bc8ecb8a4755df4269b24a3b94e5373e08a60f4caa0baa9e",
+          "reused_figure_evidence": "evidence/feedback_46_renders_5_2_0.json"
+        },
+        "render_shader-nodes_textures_gabor_example-value.jpg": {
+          "sha256": "4ec26353e57bb4d1322a203325ed38119ed6d10914dfb996f180842d864f7ebd",
+          "reused_figure_evidence": "evidence/feedback_46_renders_5_2_0.json"
+        },
+        "render_shader-nodes_textures_gabor_example-phase.jpg": {
+          "sha256": "01b9336d3c2e6696df6d75d1908529f8e7919d71c843168b2460a48bc2ecd30b",
+          "reused_figure_evidence": "evidence/feedback_46_renders_5_2_0.json"
+        },
+        "render_shader-nodes_textures_gabor_example-intensity.jpg": {
+          "sha256": "c881e9e309d5d6ff03a6a2cd8ba37cfe613083b07c561ae9badedf4a08094b51",
+          "reused_figure_evidence": "evidence/feedback_46_renders_5_2_0.json"
+        },
+        "render_shader-nodes_textures_gabor_example-value-high-frequency.jpg": {
+          "sha256": "d4746e9c67c66dd9eace126c24172504770e3d805e330e8cc6ae0beb8f02284f",
+          "reused_figure_evidence": "evidence/feedback_46_renders_5_2_0.json"
+        },
+        "render_shader-nodes_textures_gabor_example-phase-high-frequency.jpg": {
+          "sha256": "ed2a5a5a7f64c0ddab66d645dc2c002f6897341907a195e89ac1a3c32a97ba1e",
+          "reused_figure_evidence": "evidence/feedback_46_renders_5_2_0.json"
+        },
+        "render_shader-nodes_textures_gabor_example-intensity-high-frequency.jpg": {
+          "sha256": "75ffacc6ab177bc81b41546bc0d06bed1be20a813dec431d7f9f04e613afbd48",
+          "reused_figure_evidence": "evidence/feedback_46_renders_5_2_0.json"
+        },
+        "render_shader-nodes_textures_gabor_example-value-isotropic.jpg": {
+          "sha256": "a7469ee1e3986bbb779822f0de03104b8142edc6ba4947e919c6a927268dc022",
+          "reused_figure_evidence": "evidence/feedback_46_renders_5_2_0.json"
+        },
+        "render_shader-nodes_textures_gabor_example-phase-isotropic.jpg": {
+          "sha256": "992cf51acc1cc2880cfd493fd755c37268363cb6de2fccccabf4b148bf1ab913",
+          "reused_figure_evidence": "evidence/feedback_46_renders_5_2_0.json"
+        },
+        "render_shader-nodes_textures_gabor_example-intensity-isotropic.jpg": {
+          "sha256": "e1c89023809713e787af21f320ff3f8678316dfb183e782087ac52e02dc09093",
+          "reused_figure_evidence": "evidence/feedback_46_renders_5_2_0.json"
+        },
+        "render_shader-nodes_textures_gabor_example-value-from-phase-intensity.png": {
+          "sha256": "9411d7fd652042b8c10cdbead01a30261d357944b76fecd152a34f062eb2da17",
+          "reused_figure_evidence": "evidence/feedback_46_renders_5_2_0.json"
+        },
+        "render_shader-nodes_textures_gabor_example-sand.png": {
+          "sha256": "aab28e4ee6c0cea189cf6ae5a56affa77566febfa3e298cf6ca64fef3d4f6a48",
+          "reused_figure_evidence": "evidence/feedback_46_renders_5_2_0.json"
+        },
+        "render_shader-nodes_textures_gabor_example-singularities.png": {
+          "sha256": "c5c60ba94f5473dacf7548423a4d286738b7841ec619c650cd9693fda846d00d",
+          "reused_figure_evidence": "evidence/feedback_46_renders_5_2_0.json"
+        },
+        "render_shader-nodes_textures_gabor_example-variable-inputs.png": {
+          "sha256": "18e2364b5a72ddde472b31c4ce5243a778202b8303601b650ff90b8679076199",
+          "reused_figure_evidence": "evidence/feedback_46_renders_5_2_0.json"
+        }
+      }
+    },
+    "render/shader_nodes/utilities/vector/radial_tiling.html": {
+      "finding": "The pavement and channel maps isolate Normalize and Roundness. The heart examples demonstrate fractional counts and use Segment Width and Segment Rotation for adaptive fitting.",
+      "assets": {
+        "node-types_ShaderNodeRadialTiling.png": {
+          "sha256": "699663209d73d3996a1e405ab209c6b979b9d7e4e14b6bc118a676461a1fec3a"
+        },
+        "render_shader-nodes_radial_tiling_example_normalize-disabled-pavement.png": {
+          "sha256": "7cc1db660177c72f4d6a3e19dc56458c5baf7b07866a9dbb80b8eb2f49550904"
+        },
+        "render_shader-nodes_radial_tiling_example_normalize-enabled-pavement.png": {
+          "sha256": "2061dd787c65a766323f6f418551c25b8663de38a94b71f000791f84d9bf97f5"
+        },
+        "render_shader-nodes_radial_tiling_example_roundness-0_0-pavement.png": {
+          "sha256": "cd52ab78b9b35a17b74e684852d39fd64dc886ce22893c5b9db580df1eb9bec0"
+        },
+        "render_shader-nodes_radial_tiling_example_roundness-0_25-pavement.png": {
+          "sha256": "321b4c8b7cbdf3ad0445612adf05cda393199e8839a145e7be00656d45b72ee2"
+        },
+        "render_shader-nodes_radial_tiling_example_roundness-0_5-pavement.png": {
+          "sha256": "fcbfac28163fc2d3e137f00c984670071f8e180cd5528a1078e8c06661ef841e"
+        },
+        "render_shader-nodes_radial_tiling_example_roundness-1_0-pavement.png": {
+          "sha256": "5a595fef8c4a3e0220399f599e357aad06c2ac6a2fc5f491ca93cbdf261a8c2c"
+        },
+        "render_shader-nodes_radial_tiling_example_segments-5_0-heart-scaled-rotated.png": {
+          "sha256": "25124f77e99eedef7a420347bc0f6f7ba09ab87f34cb00131d6781ff9e9bc57b"
+        },
+        "render_shader-nodes_radial_tiling_example_segments-5_0-heart-scaled.png": {
+          "sha256": "e116b66e509bb002f69e6ab8d4740e1fc3838f6e406ed6fa6a07e44e7cff008b"
+        },
+        "render_shader-nodes_radial_tiling_example_segments-5_0-heart.png": {
+          "sha256": "6c3b8a5b973f04dd1c11f1a521dd2d61e0f952503f7f226e657453e8e0802c70"
+        },
+        "render_shader-nodes_radial_tiling_example_segments-6_5-heart-nodetree.png": {
+          "sha256": "d1a6794ff5d8f26eb87e96dc3352b6714fb07466bdadef5761d1783c557d2491"
+        },
+        "render_shader-nodes_radial_tiling_example_segments-6_5-heart-scaled-nodetree.png": {
+          "sha256": "f9eb43628cf29e1c88eb8f8fa53f184aed4cddfd93ec549dd365a3eeb9a36e82"
+        },
+        "render_shader-nodes_radial_tiling_example_segments-6_5-heart-scaled-rotated-nodetree.png": {
+          "sha256": "628d79f4007e9973010c9aef0893cd92cc135a934958b9bef12d8729628dd43f"
+        },
+        "render_shader-nodes_radial_tiling_example_segments-6_5-heart-scaled-rotated.png": {
+          "sha256": "9c9b3f233c1bb59974bf0e52db36dfcc4ff4a2320580ceb73af8e92cb84057a2"
+        },
+        "render_shader-nodes_radial_tiling_example_segments-6_5-heart-scaled.png": {
+          "sha256": "ff1bbd4fe5c1f0492847aa2035928847869d6c8ff52c0d85affa9aa43c696d69"
+        },
+        "render_shader-nodes_radial_tiling_example_segments-6_5-heart.png": {
+          "sha256": "2eb1510e0f593c9d864e396a6d68b48de20b6ad8c4e745fa84c64a302f17938f"
+        },
+        "render_shader-nodes_radial_tiling_normalize-disabled.png": {
+          "sha256": "c3203d497856e71c6aebde69ec05df0ea033c91a4f87f295ae289d4348788131"
+        },
+        "render_shader-nodes_radial_tiling_normalize-enabled.png": {
+          "sha256": "453bda22014515dbf7738a842ddc943f154120c7fa4008c1addf88783f01de62"
+        },
+        "render_shader-nodes_radial_tiling_roundness-0_0.png": {
+          "sha256": "7bea992ca25214e851afe85d7008fc14266e036f832904cd843fe25b17dc9bc5"
+        },
+        "render_shader-nodes_radial_tiling_roundness-0_25.png": {
+          "sha256": "19fb0317d6ac100a2628f082b6a6729ab71d89ccd9caa0ff3f7a9355be406983"
+        },
+        "render_shader-nodes_radial_tiling_roundness-0_5.png": {
+          "sha256": "e2f8034ddf79d1934d1c1fe02bdd34a54e662a1e3371464492f1e12892195719"
+        },
+        "render_shader-nodes_radial_tiling_roundness-1_0.png": {
+          "sha256": "2c24e1fd874519db1b63c3d42c83ca0044e16ac2391313625f3b69d6ceb73e0d"
+        },
+        "render_shader-nodes_radial_tiling_segments-5_0.png": {
+          "sha256": "316835742f9fa28b9d232d9050f2bcbe4d3a761aff435ca7b703fb4b077e09c9"
+        },
+        "render_shader-nodes_radial_tiling_segments-5_25.png": {
+          "sha256": "28f395b1f8e566130d956452516d53cb5a11fdff03cc80ab3195b3b99a69121e"
+        },
+        "render_shader-nodes_radial_tiling_segments-5_5.png": {
+          "sha256": "21e166178a21719b5c7875c1146cb7d7fc0cc110c3c94dc3daa8872c2952a6db"
+        },
+        "render_shader-nodes_radial_tiling_segments-6_0.png": {
+          "sha256": "07f9f46b4cb4d8eb8df58c0b53f4f09ee764470383bd8b4463073f57c9967974"
+        }
+      }
+    }
+  },
+  "contact_sheets": {
+    "manual_animation_01.png": "a84be73f689061c5b619575a1b91ddf24632db499e92d54d7a1d49a8392afa9a",
+    "manual_animation_02.png": "936f439f565f08d04bd1e29d9e483999f643fdb817e4f246606997d9c9023e87",
+    "manual_animation_03.png": "4d5a22712845cd6e79f5a8639616ff1f4328317ed14df634f0a874591714bb2d",
+    "manual_animation_04.png": "2ea04bf0df28475cfb7713911906644cc4f0f088a5ebcefa59af14c820e0918e",
+    "manual_animation_05.png": "0e3a25add44ea69bcb749bf0582a2b98f5227eea1306315b9e5b590cbe72c823",
+    "manual_animation_06.png": "8a9a47e58bafcd4bc93dd54a0b89792c95272e79b2a659441924c64474800532",
+    "manual_animation_07.png": "9ca39cca9aebf9ebfee16f9f6aa5772110b49a5b7da3f4ccbe7d9c032d57ba52",
+    "manual_render_shader-nodes_shader_glossy_behavior-sharp.png": "ea50b6adc39dddffc6b06e715a871d03d064dec0e314986d0838e7c0d874f76a",
+    "manual_render_shader-nodes_shader_glossy_behavior.png": "36ba6737729b37cb18f641d6fba3af6dc3b4a0c77dc4a07cd70024f22d80e2f4",
+    "manual_sheet_01.png": "2b031b979e5787b2ccd7d4aeb1b80b2fbf8d412219771532768f30ba17adba7b",
+    "manual_sheet_02.png": "b7d1da80e02063bd48386ea696825a53295b648d692369daefc2bf79ab611c5c",
+    "manual_sheet_03.png": "156dd8bf9f37018fc096900c2a341ed0024ba92601e4ca9bbd71cc613ef65e13",
+    "manual_sheet_04.png": "08548ffcfab77a7efca43a5461a073824ac71eb30947654661c72e56ad405fb3",
+    "manual_sheet_05.png": "128ff6141c75c2a93de69f20b3b2c0b852b8a9281a9a0c7a52a00f69f85155c6",
+    "manual_sheet_06.png": "dc7f0c06199fdc7e5529fa213ff8bb8e5d9417b43d501ba601f5220de466e4c3",
+    "manual_sheet_07.png": "447e97b855d2e43d337ea8a21b78463b970e52ec1ead4b386bad233f47e9b583",
+    "manual_sheet_08.png": "30b5efdbdacf6ce1a1d2344fd32fa539d67b76f144555b731216b2ed71bc4b81"
+  }
+}

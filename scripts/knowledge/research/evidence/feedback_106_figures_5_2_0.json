@@ -1,0 +1,19 @@
+{
+  "scope": "Blender 5.2 Getting Started, installation, configuration and help",
+  "manual_figure_sha256": {
+    "getting-started_about_introduction_postprocessing.jpg": "60dbd3d98b6688cb6c89ddaeaa49551b22eb9297183555f51c340c9598bac1e8",
+    "getting-started_about_introduction_screenshot.jpg": "0c6844085a7bab2d4fb150be569443797f9eee81e31922da36eac2476cd69919",
+    "getting-started_about_license_gnu-logo.png": "d588716731b5a37994d247470bf294ea762709255051de284cd8ce7526c452e4",
+    "getting-started_configuration_defaults_preferences.png": "5adc967ec929839d2d094bcaf3f51ea9f24ecac94c6ce76ec0c5e74d6b70b184",
+    "getting-started_configuration_hardware_multi-monitor.jpg": "8ed51f9b80cdafeaef61873e52614169db73b0b54f9f737835d91fb9fec747d4",
+    "getting-started_configuration_hardware_xr_runtime_oculus.jpg": "7b10712c276957c20f4f41aadec53a191d338380d296caf475acbd97b21dadf7",
+    "getting-started_configuration_hardware_xr_runtime_steamvr.jpg": "15d92ecc5a70e6e4cc789d612a9de62219e844a1287f60fc2db58c562f5d50c0",
+    "getting-started_configuration_hardware_xr_runtime_wmr.jpg": "b8b368c696bd9a1fa526a73827761962f7db0d4a0a0db4a02ef664034100c74a",
+    "getting-started_help_color.png": "8f9666acb11aa9598b829a7993461f5b240d65902150bc797820adf76252a95e",
+    "getting-started_help_tooltip.png": "85887cfc571c799b362a7c23d17f8d2ee468d20136fa1137c7011b5ad81a5acd"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "f1489afd5fd917e593b8c80908fbb191a2a73eb4b87c85939d5d7001956614d9",
+    "manual_02.png": "087d3a2576afa902c8fd04012db5ab87ec0b65f652a60a6523f702e1c5194ce7"
+  }
+}

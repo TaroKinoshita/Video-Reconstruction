@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F33",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Cloth and Soft Body reading with 17 supplied figures, Geometry Nodes Array, and one measured armrest throw technique.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "armrest_throw_collision",
+      "card": "cards/armrest_throw_collision.md",
+      "card_sha256": "e7a98515dfadca0d9681fbe6ad2a206611d978585bfe919b47d585fc93ff5f47",
+      "tags": [
+        "cloth simulation",
+        "chair arm",
+        "blanket drape",
+        "armchair throw",
+        "pin group",
+        "armrest"
+      ],
+      "search_phrases": [
+        "throw looks like a flat sheet",
+        "cloth clips through chair arm",
+        "drape over an armrest",
+        "cloth slides off and hangs on one side only"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Throw looks like a flat sheet above a chair arm",
+        "Cloth clips through chair arm"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Static held frame and rounded arm, Cycles CPU at 640 by 480.",
+      "mandatory_conditions": [
+        "Pin an inboard or crest support strip during simulation to prevent sliding. Hide the simulation source after freezing, so the final throw rests without an active pin.",
+        "Put Collision after rounding modifiers on nearby furniture. Reset the cache after changing any collider or pin, then evaluate sequentially.",
+        "Before freezing and after reopening, run the throw postcheck and inspect an alternate angle. Repair listed penetrations, verify unresolved colliders and inspect each side visually."
+      ],
+      "application_checks": [
+        "Pin an inboard or crest support strip during simulation to prevent sliding. Hide the simulation source after freezing, so the final throw rests without an active pin.",
+        "Put Collision after rounding modifiers on nearby furniture. Reset the cache after changing any collider or pin, then evaluate sequentially.",
+        "Before freezing and after reopening, run the throw postcheck and inspect an alternate angle. Repair listed penetrations, verify unresolved colliders and inspect each side visually."
+      ],
+      "detail_notes": "FEEDBACK_33_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_33_READING.md",
+      "source_sha256": {
+        "physics/cloth/examples.html": "56bdee118706705dd0451ce87ba3c6f91d891a9831cec2ca7850fbb4bf897635",
+        "physics/cloth/settings/shape.html": "c99345cc9af0e4ccecc6f3b0d7a8bc9e6028c417b9d13f439d30d132ded744e7",
+        "physics/cloth/settings/collisions.html": "38a8dd6010f2cecd41605bee12f30fb83ef2372166859f087aa4b479f1a83b58"
+      },
+      "claims": [
+        {
+          "id": "contact-and-freeze",
+          "statement": "The weighted edge stayed fixed and the resolved pose reopened as editable mesh. Arm collision removed sampled intrusions and restored the top-to-side wrap in the fixed view.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_33_renders_5_2_0.json#/cases",
+          "supporting_evidence_refs": [
+            "evidence/feedback_33_renders_5_2_0.json#/records",
+            "evidence/feedback_33_renders_5_2_0.json#/visual_reading",
+            "evidence/armrest_throw_postcheck.json#/archived"
+          ]
+        }
+      ],
+      "postcheck": {
+        "script": "src/vrecon/scene/check_armrest_throw.py",
+        "instructions": "docs/F50_THROW_APPLICATION_CHECK.md",
+        "arguments": "--throw NAME --arm NAME --cross-angle DEGREES [--collider NAME]",
+        "evidence_ref": "evidence/armrest_throw_postcheck.json#/archived"
+      }
+    }
+  ]
+}

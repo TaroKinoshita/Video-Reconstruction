@@ -1,0 +1,612 @@
+{
+  "version": "5.2.0 LTS",
+  "scope": "Small controlled cases; evaluated viewport geometry, not render-engine displacement",
+  "subdiv_simple": {
+    "vertices": 98,
+    "faces": 96,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 1.0080002172067892,
+    "bounds": [
+      [
+        -0.7,
+        -0.45,
+        0
+      ],
+      [
+        0.7,
+        0.45,
+        0.8
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 96
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "subdiv_rounded": {
+    "vertices": 98,
+    "faces": 96,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0.30884426177192165,
+    "bounds": [
+      [
+        -0.587654,
+        -0.377778,
+        0.064198
+      ],
+      [
+        0.587654,
+        0.377778,
+        0.735803
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 96
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "subdiv_supported": {
+    "vertices": 866,
+    "faces": 864,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0.9984485576233867,
+    "bounds": [
+      [
+        -0.7,
+        -0.45,
+        0
+      ],
+      [
+        0.7,
+        0.45,
+        0.8
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 864
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "displace_no_texture": {
+    "vertices": 4,
+    "faces": 1,
+    "boundary_edges": 4,
+    "nonmanifold_edges": 4,
+    "absolute_signed_volume": 0.06666666766007741,
+    "bounds": [
+      [
+        0,
+        0,
+        0.2
+      ],
+      [
+        1,
+        1,
+        0.2
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 1
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "displace_mid_one": {
+    "vertices": 4,
+    "faces": 1,
+    "boundary_edges": 4,
+    "nonmanifold_edges": 4,
+    "absolute_signed_volume": 0,
+    "bounds": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 1
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "displace_negative": {
+    "vertices": 4,
+    "faces": 1,
+    "boundary_edges": 4,
+    "nonmanifold_edges": 4,
+    "absolute_signed_volume": 0.06666666766007741,
+    "bounds": [
+      [
+        0,
+        0,
+        -0.2
+      ],
+      [
+        1,
+        1,
+        -0.2
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 1
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "displace_mask_before_rename": {
+    "vertices": 4,
+    "faces": 1,
+    "boundary_edges": 4,
+    "nonmanifold_edges": 4,
+    "absolute_signed_volume": 0.06666666766007741,
+    "bounds": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0.2
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 1
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "renamed_vertex_group": {
+    "group": "RenamedMask",
+    "modifier_reference": "Mask"
+  },
+  "displace_mask": {
+    "vertices": 4,
+    "faces": 1,
+    "boundary_edges": 4,
+    "nonmanifold_edges": 4,
+    "absolute_signed_volume": 0.06666666766007741,
+    "bounds": [
+      [
+        0,
+        0,
+        0.2
+      ],
+      [
+        1,
+        1,
+        0.2
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 1
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "displace_mask_repaired": {
+    "vertices": 4,
+    "faces": 1,
+    "boundary_edges": 4,
+    "nonmanifold_edges": 4,
+    "absolute_signed_volume": 0.06666666766007741,
+    "bounds": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0.2
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 1
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "displace_coarse": {
+    "vertices": 4,
+    "faces": 1,
+    "boundary_edges": 4,
+    "nonmanifold_edges": 4,
+    "absolute_signed_volume": 0.006079615081654605,
+    "bounds": [
+      [
+        -0.85,
+        -0.65,
+        -0.044278
+      ],
+      [
+        0.85,
+        0.65,
+        0.015059
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 1
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "displace_before": {
+    "vertices": 1089,
+    "faces": 1024,
+    "boundary_edges": 128,
+    "nonmanifold_edges": 128,
+    "absolute_signed_volume": 0.02921311750858493,
+    "bounds": [
+      [
+        -0.85,
+        -0.65,
+        -0.111752
+      ],
+      [
+        0.85,
+        0.65,
+        0.085694
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 1024
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "displace_after": {
+    "vertices": 1089,
+    "faces": 1024,
+    "boundary_edges": 128,
+    "nonmanifold_edges": 128,
+    "absolute_signed_volume": 0.003706189468739042,
+    "bounds": [
+      [
+        -0.85,
+        -0.65,
+        -0.044278
+      ],
+      [
+        0.85,
+        0.65,
+        0.015059
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 1024
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "screw_merged": {
+    "vertices": 530,
+    "faces": 576,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0.12488430778050402,
+    "bounds": [
+      [
+        -0.42,
+        -0.42,
+        0
+      ],
+      [
+        0.42,
+        0.42,
+        1.1
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 576
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "screw_unmerged": {
+    "vertices": 624,
+    "faces": 576,
+    "boundary_edges": 96,
+    "nonmanifold_edges": 96,
+    "absolute_signed_volume": 0.12488430778050401,
+    "bounds": [
+      [
+        -0.42,
+        -0.42,
+        0
+      ],
+      [
+        0.42,
+        0.42,
+        1.1
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 576
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "skin_raw": {
+    "vertices": 88,
+    "faces": 90,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0.14183086660730493,
+    "bounds": [
+      [
+        -0.64835,
+        -0.18,
+        0.1
+      ],
+      [
+        0.70375,
+        0.18,
+        1.677662
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 90
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "skin_after_remove": {
+    "layers": 0,
+    "radii_retained": false
+  },
+  "skin_readd_radii_retained": false,
+  "skin_subdiv": {
+    "vertices": 1410,
+    "faces": 1408,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0.09732134494206733,
+    "bounds": [
+      [
+        -0.625186,
+        -0.149425,
+        0.117334
+      ],
+      [
+        0.67865,
+        0.149425,
+        1.648223
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 1408
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "skin_symmetry_not_mirror": {
+    "vertices": 48,
+    "faces": 46,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0.010000002600930012,
+    "bounds": [
+      [
+        0.45,
+        -0.05,
+        0
+      ],
+      [
+        0.55,
+        0.05,
+        1
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 46
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "curve_open": {
+    "vertices": 20,
+    "faces": 10,
+    "boundary_edges": 20,
+    "nonmanifold_edges": 20,
+    "absolute_signed_volume": 0.015047301170376129,
+    "bounds": [
+      [
+        -0.08,
+        -0.076085,
+        0.2
+      ],
+      [
+        0.08,
+        0.076085,
+        1.4
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 10
+    },
+    "instances": [
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "instance_count": 1
+  },
+  "curve_capped": {
+    "vertices": 40,
+    "faces": 26,
+    "boundary_edges": 40,
+    "nonmanifold_edges": 40,
+    "absolute_signed_volume": 0.022570951755564197,
+    "bounds": [
+      [
+        -0.08,
+        -0.076085,
+        0.2
+      ],
+      [
+        0.08,
+        0.076085,
+        1.4
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 26
+    },
+    "instances": [
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "instance_count": 1
+  },
+  "curve_caps_after_diagnostic_weld": {
+    "vertices": 20,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+  },
+  "curve_radius_two": {
+    "vertices": 40,
+    "faces": 26,
+    "boundary_edges": 40,
+    "nonmanifold_edges": 40,
+    "absolute_signed_volume": 0.09028380702225679,
+    "bounds": [
+      [
+        -0.16,
+        -0.152169,
+        0.2
+      ],
+      [
+        0.16,
+        0.152169,
+        1.4
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 26
+    },
+    "instances": [
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "instance_count": 1
+  },
+  "tube_asset": {
+    "vertices": 512,
+    "faces": 498,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0.023512067875507386,
+    "bounds": [
+      [
+        -0.08,
+        -0.08,
+        0.2
+      ],
+      [
+        0.08,
+        0.08,
+        1.4
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 498
+    },
+    "instances": [
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "instance_count": 1
+  },
+  "tube_asset_uncapped": {
+    "vertices": 512,
+    "faces": 496,
+    "boundary_edges": 32,
+    "nonmanifold_edges": 32,
+    "absolute_signed_volume": 0.015674711917004928,
+    "bounds": [
+      [
+        -0.08,
+        -0.08,
+        0.2
+      ],
+      [
+        0.08,
+        0.08,
+        1.4
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 496
+    },
+    "instances": [
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "instance_count": 1
+  },
+  "assertions_passed": true,
+  "metric_limits": {
+    "absolute_signed_volume": "Not physical volume for open or nonmanifold surfaces; use only for closed validated specimens.",
+    "instances": "Inherited helper counts may include curve-generated self records; not an independent editable-object count."
+  },
+  "exploratory_corrections": [
+    "Initial assertion assumed native capped curves were welded; it failed. Temporary assertion-disabled exploration is not the final passing result.",
+    "A diagnostic run re-added Skin without restoring radii; the final source restores radii before the subdivision comparison."
+  ],
+  "source_sha256": {
+    "src/vrecon/scene/manual_surfaces.py": "2694b8718a625ff1a9e979519ca3659fa6e8c7bc4907f17fdf27d683a2ab9835",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74"
+  },
+  "observed_on": "2026-12-05"
+}

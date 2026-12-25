@@ -1,0 +1,26 @@
+{
+  "scope": "Blender 5.2 mesh Weight Paint and vertex group operations",
+  "manual_figure_sha256": {
+    "sculpt-paint_weight-paint_editing_clean-example.png": "e079ed27adda5536780a3307bbaaedd6360fe79be24f8cac9e240d1f197e7f74",
+    "sculpt-paint_weight-paint_editing_invert-example.png": "fb009eb8eac7f53c86205f51bd000a906cec06f14e8cab459eb42502bafd2aa0",
+    "sculpt-paint_weight-paint_editing_levels-example.png": "dd15bae63438f55dcad4f67d5902418cdbbf11963f75902ef6658bd02c6f0892",
+    "sculpt-paint_weight-paint_editing_mirror-example.png": "6a4c50aab29c440b84c3c4a93238177453e357a9d725da613a2b810cf6380020",
+    "sculpt-paint_weight-paint_editing_normalize-example.png": "a467e743118a219a8274487499fd56208a8c6b94e49b1b5134afb5e96557b15e",
+    "sculpt-paint_weight-paint_editing_panel.png": "b5041b0f9cbe3de6b75c106dbea7a0811140da3bdca8ed4888f9cdc60bb6b595",
+    "sculpt-paint_weight-paint_editing_quantize-example.png": "4f2e674366f6d5b3f0fd9421b0c3ac45e8a5ceb7e197ad58e100b17738f2f132",
+    "sculpt-paint_weight-paint_editing_smooth-example-1.webp": "762e7d5e1d10d34b9d75644a0d33d6eb911a36392c9e81e8c949c781977b0f8c",
+    "sculpt-paint_weight-paint_editing_smooth-example-2.webp": "41a954bad6bd203abee677c4f7bbf603cc26298107af2b300e623f734dfc2a9e",
+    "sculpt-paint_weight-paint_editing_smooth-example-3.webp": "9a98c7de0817ebc191fe08c246189cfeb62d9b00a3785e385d28136a5438538a",
+    "sculpt-paint_weight-paint_tools_gradient.png": "7c0351a843cf777ef95bb966e769af37500914e921d5416e374cd435597e32e2",
+    "sculpt-paint_weight-paint_introduction_color-code-black.png": "6d5a40915085b773dee559e37307890869ab89ac1baa7a42ddcd8f2c862f31c5",
+    "sculpt-paint_weight-paint_introduction_color-code.png": "668c25f5d758e7b479cfac2a24f12ac87c52fb8d146865a19b19795d06e85492",
+    "sculpt-paint_weight-paint_introduction_example.jpg": "6a1109cbd25929e5baa2cd3c8bca45b07ae0725202593862c3d626162602687b",
+    "sculpt-paint_weight-paint_tool-settings_brush-settings_brush-panel.png": "5dfbbc383f0be7dff2ab6caad9d18eef6417fb283365faf8d641da577dc380c0",
+    "sculpt-paint_weight-paint_tool-settings_options_panel.png": "329a011cb9e9509e1fe5587460250928cfe1e0264d48780749b54e1b6cceb70f",
+    "sculpt-paint_weight-paint_usage_particles.png": "6f6dd900d0886fb9da952616774f3a7b4d86017ec5fbd664ce85481431a1a4df"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "3fdc1ad46b207a157fcb260479f66f2bcc29e8e3b357be7ae08eeafd89f28823",
+    "manual_02.png": "90e0a2713b64a8100206167551cbe0c43d91c0a9b2173041ee78ec7233433299"
+  }
+}

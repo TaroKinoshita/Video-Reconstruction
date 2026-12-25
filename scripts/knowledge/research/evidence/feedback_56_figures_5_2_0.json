@@ -1,0 +1,33 @@
+{
+  "scope": "Blender 5.2 documentation review",
+  "manual_figure_sha256": {
+    "modeling_meshes_mesh-analysis_distortion.png": "ec09f913f00d6d54b6400d7996ed75b001debcbd9d73e64d26ad41f46728ddb8",
+    "modeling_meshes_mesh-analysis_intersections.png": "f7ea28f54b6b8f4e46a2c7f0f53694e728d542e478138f325292350c3c580f36",
+    "modeling_meshes_mesh-analysis_overhang.png": "662b88462b06672f407c8103c943e95e010daa19381000fb41cb1964a0318b68",
+    "modeling_meshes_mesh-analysis_sharp-edges.png": "7d0d7859f2fcbb67b646b39f24a0a5700fd68e232f38773fb9da985440aa0952",
+    "modeling_meshes_mesh-analysis_thickness.png": "f59d83a33224e4af5812541a1f36ceac68e250d92bc05aef783a47dd1ea6bcc5",
+    "modeling_meshes_primitives_all.png": "61c3d31f1d0011d6e595dde4a3b6088db06543472f7aefddd91d49e46edce168",
+    "modeling_meshes_retopology_example.png": "be066e0926580b8c620d9c7be80bf4391c147c7915aace0551e4e25cd747a579",
+    "modeling_meshes_tools_extrude-cursor_quad.png": "20d6a1e2ccde8a493be8e4feadd48c105c51b42765dd10e133855cbff8ee3767",
+    "modeling_meshes_tools_extrude-cursor_vertex.png": "e0dcf2f18f90d499aecffe5cf4f8f1e8b67712daff1246ff75a0eaecefd9f775",
+    "modeling_meshes_tools_spin_dubli.png": "bed94e6a1ea7383b69d8662562f256e01718727880fa033a90a0c40275430fc1",
+    "modeling_meshes_tools_spin_dublicate-vertices.png": "74ef9dcee419d1d3624ecdfe24b8ddc07926bb2dd283396b377d612894cd604b",
+    "modeling_meshes_tools_spin_glass-profile-before.png": "ee290aae3bf1399189bc26b78a245ffdd030333beed6321516d4ffd038496ef7",
+    "modeling_meshes_tools_spin_glass-profile.png": "82d3964807f85bc421264410d9fbb7b10d11697ab67a01cd43a104f2aa26f567",
+    "modeling_meshes_tools_spin_result.png": "ca09a56e28ab271333e39c10e0bf28c2b7f2c77f3df4715a02ab431d5f603588",
+    "modeling_meshes_tools_spin_spun-profile120.png": "0dff6331a13c8a54a8458b6e7cb09b8543a3bac9a9e4300c5a153973ab55ed84",
+    "modeling_meshes_tools_spin_spun-profile360.png": "6d745f2a8b0c350c1adcdbdc919fae25817ef6350a7111fdd03bbc55ceac9fba",
+    "sculpt-paint_brush_falloff_custom-constant.png": "d6c6e16c21f90cc1dfc98ac3954f212d265a559db1eb873e58da49772a8b34bc",
+    "sculpt-paint_brush_falloff_custom-linear.png": "b6f27dd64534b56914e1e7b49eaa78451ac831c219ef5e22cf73f5fd39571c93",
+    "sculpt-paint_brush_falloff_custom-root.png": "6fc5a904b0516dcb73c80a7daa3d91086c34a6af1ccfb91bcaad261b48d56ade",
+    "sculpt-paint_brush_falloff_custom-sharp.png": "3fd58c2cf4df931b455be480bca3b5411f4e7995229b3a3096d25f4a1683ed30",
+    "sculpt-paint_brush_falloff_custom-smooth.png": "765e938ef60425dcb7c060db1dd5d88a92307306ee5ba1398c06fae894a2999c",
+    "sculpt-paint_brush_falloff_custom-sphere.png": "d17a8a14e09957a45d9f81b223647ea771ecd96ae420e598908643b639d72ccf",
+    "modeling_meshes_uv_tools_rip_after.png": "18105467caf1f2d7cdc59d1ccb0ff5a1b51fddd4c99bc4b56b8075782cfd55f6",
+    "modeling_meshes_uv_tools_rip_before.png": "50140a064dd131dc58d17e9c1ef0c01f43efcfc7f9514a457345e116f8b03f77"
+  },
+  "manual_contact_sheets": {
+    "manual_sheet_01.png": "a6d568660b4f41890088a266593b79ef839fa8167b0374b4a3d24e6ee79a72f8",
+    "manual_sheet_02.png": "6a0d29ff67f6d9d65c7179b07d746694d11ce99a93fa41cf307c3e1015df8ddc"
+  }
+}

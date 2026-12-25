@@ -1,0 +1,23 @@
+# Editable slab with geometric relief
+
+- Status: modifier displacement and stack-order comparisons checked in Blender 5.2.0; true shader displacement pending.
+- Start with a correctly oriented editable surface; assign explicit size and enough density before height sampling.
+- Tested order: Simple Subsurf → Displace → Solidify. Keep the stack editable.
+- Diagnostic source: 1.7 × 1.3 scene units, Simple level 5, Solidify thickness 0.1. These illustrate sampling, not material standards.
+- Create `bpy.data.textures.new(name,'CLOUDS')`; shader Noise nodes are not modifier Texture datablocks.
+- Tested field settings: `noise_scale=0.4`, `noise_depth=2`; no universal correspondence to shader Noise Scale is claimed.
+- Set Displace `texture`, `texture_coords='LOCAL'`, `direction='Z'`, `strength=0.3`, `mid_level=0.5` for this diagnostic.
+- Scalar offset is `(value-mid_level)*strength`; magnitude and sign need to match intended relief.
+- A missing texture evaluates white, so it can translate the whole surface instead of doing nothing.
+- If masking, set `vertex_group` to a current group name; direct API rename left the tested reference stale.
+- More vertices after displacement do not recover unsampled height detail.
+- The experiment independently rests specimens on the floor; placement offsets are presentation only.
+- Important LOD (inference): actual geometry where silhouette/contact shadow requires relief; finer shading for smaller detail.
+- Ordinary LOD (inference): lower pre-displacement density only while preserving visible height variation.
+- Background LOD (inference): use simpler relief or Bump when no required silhouette/contact feature is lost.
+- Failure: dense but flat slab → inspect modifier order, texture assignment and sample spacing.
+- Failure: whole slab shifts → inspect missing texture and midlevel before increasing strength.
+- Check: is intended relief visible at outline/shadow? If no, distinguish Bump from geometry and increase sampling before displacement.
+- Check: do protected regions stay fixed? If no, repair group reference/weights and inspect coordinates.
+- Sources: Displace Modifier, Common Modifier Options, legacy Clouds pages; details in `../SURFACE_READING.md`.
+- Evidence: `../evidence/surface_probe_5_2_0.json`, `../evidence/surface_renders_5_2_0.json`; `displace_comparison.png`.

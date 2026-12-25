@@ -1,0 +1,470 @@
+{
+  "version": "5.2.0 LTS",
+  "types": {
+    "BevelModifier": [
+      {
+        "id": "width",
+        "type": "FLOAT",
+        "description": "Bevel amount",
+        "read_only": false,
+        "default": 0.10000000149011612
+      },
+      {
+        "id": "width_pct",
+        "type": "FLOAT",
+        "description": "Bevel amount for percentage method",
+        "read_only": false,
+        "default": 0.10000000149011612
+      },
+      {
+        "id": "segments",
+        "type": "INT",
+        "description": "Number of segments for round edges/verts",
+        "read_only": false,
+        "default": 1
+      },
+      {
+        "id": "affect",
+        "type": "ENUM",
+        "description": "Affect edges or vertices",
+        "read_only": false,
+        "enum": [
+          "VERTICES",
+          "EDGES"
+        ],
+        "default": "EDGES"
+      },
+      {
+        "id": "limit_method",
+        "type": "ENUM",
+        "description": "",
+        "read_only": false,
+        "enum": [
+          "NONE",
+          "ANGLE",
+          "WEIGHT",
+          "VGROUP"
+        ],
+        "default": "ANGLE"
+      },
+      {
+        "id": "edge_weight",
+        "type": "STRING",
+        "description": "Attribute name for edge weight",
+        "read_only": false,
+        "default": "bevel_weight_edge"
+      },
+      {
+        "id": "vertex_weight",
+        "type": "STRING",
+        "description": "Attribute name for vertex weight",
+        "read_only": false,
+        "default": "bevel_weight_vert"
+      },
+      {
+        "id": "angle_limit",
+        "type": "FLOAT",
+        "description": "Angle above which to bevel edges",
+        "read_only": false,
+        "default": 0.5235987901687622
+      },
+      {
+        "id": "vertex_group",
+        "type": "STRING",
+        "description": "Vertex group name",
+        "read_only": false,
+        "default": ""
+      },
+      {
+        "id": "invert_vertex_group",
+        "type": "BOOLEAN",
+        "description": "Invert vertex group influence",
+        "read_only": false,
+        "default": false
+      },
+      {
+        "id": "use_clamp_overlap",
+        "type": "BOOLEAN",
+        "description": "Clamp the width to avoid overlap",
+        "read_only": false,
+        "default": true
+      },
+      {
+        "id": "offset_type",
+        "type": "ENUM",
+        "description": "What distance Width measures",
+        "read_only": false,
+        "enum": [
+          "OFFSET",
+          "WIDTH",
+          "DEPTH",
+          "PERCENT",
+          "ABSOLUTE"
+        ],
+        "default": "OFFSET"
+      },
+      {
+        "id": "profile_type",
+        "type": "ENUM",
+        "description": "The type of shape used to rebuild a beveled section",
+        "read_only": false,
+        "enum": [
+          "SUPERELLIPSE",
+          "CUSTOM"
+        ],
+        "default": "SUPERELLIPSE"
+      },
+      {
+        "id": "profile",
+        "type": "FLOAT",
+        "description": "The profile shape (0.5 = round)",
+        "read_only": false,
+        "default": 0.5
+      },
+      {
+        "id": "material",
+        "type": "INT",
+        "description": "Material index of generated faces, -1 for automatic",
+        "read_only": false,
+        "default": -1
+      },
+      {
+        "id": "loop_slide",
+        "type": "BOOLEAN",
+        "description": "Prefer sliding along edges to having even widths",
+        "read_only": false,
+        "default": true
+      },
+      {
+        "id": "mark_seam",
+        "type": "BOOLEAN",
+        "description": "Mark Seams along beveled edges",
+        "read_only": false,
+        "default": false
+      },
+      {
+        "id": "mark_sharp",
+        "type": "BOOLEAN",
+        "description": "Mark beveled edges as sharp",
+        "read_only": false,
+        "default": false
+      },
+      {
+        "id": "harden_normals",
+        "type": "BOOLEAN",
+        "description": "Match normals of new faces to adjacent faces",
+        "read_only": false,
+        "default": false
+      },
+      {
+        "id": "face_strength_mode",
+        "type": "ENUM",
+        "description": "Whether to set face strength, and which faces to set it on",
+        "read_only": false,
+        "enum": [
+          "FSTR_NONE",
+          "FSTR_NEW",
+          "FSTR_AFFECTED",
+          "FSTR_ALL"
+        ],
+        "default": "FSTR_NONE"
+      },
+      {
+        "id": "miter_outer",
+        "type": "ENUM",
+        "description": "Pattern to use for outside of miters",
+        "read_only": false,
+        "enum": [
+          "MITER_SHARP",
+          "MITER_PATCH",
+          "MITER_ARC"
+        ],
+        "default": "MITER_SHARP"
+      },
+      {
+        "id": "miter_inner",
+        "type": "ENUM",
+        "description": "Pattern to use for inside of miters",
+        "read_only": false,
+        "enum": [
+          "MITER_SHARP",
+          "MITER_ARC"
+        ],
+        "default": "MITER_SHARP"
+      },
+      {
+        "id": "spread",
+        "type": "FLOAT",
+        "description": "Spread distance for inner miter arcs",
+        "read_only": false,
+        "default": 0.10000000149011612
+      },
+      {
+        "id": "custom_profile",
+        "type": "POINTER",
+        "description": "The path for the custom profile",
+        "read_only": true
+      },
+      {
+        "id": "vmesh_method",
+        "type": "ENUM",
+        "description": "The method to use to create the mesh at intersections",
+        "read_only": false,
+        "enum": [
+          "ADJ",
+          "CUTOFF"
+        ],
+        "default": "ADJ"
+      }
+    ],
+    "SolidifyModifier": [
+      {
+        "id": "solidify_mode",
+        "type": "ENUM",
+        "description": "Selects the used algorithm",
+        "read_only": false,
+        "enum": [
+          "EXTRUDE",
+          "NON_MANIFOLD"
+        ],
+        "default": "EXTRUDE"
+      },
+      {
+        "id": "thickness",
+        "type": "FLOAT",
+        "description": "Thickness of the shell",
+        "read_only": false,
+        "default": 0.009999999776482582
+      },
+      {
+        "id": "thickness_clamp",
+        "type": "FLOAT",
+        "description": "Offset clamp based on geometry scale",
+        "read_only": false,
+        "default": 0
+      },
+      {
+        "id": "use_thickness_angle_clamp",
+        "type": "BOOLEAN",
+        "description": "Clamp thickness based on angles",
+        "read_only": false,
+        "default": false
+      },
+      {
+        "id": "thickness_vertex_group",
+        "type": "FLOAT",
+        "description": "Thickness factor to use for zero vertex group influence",
+        "read_only": false,
+        "default": 0
+      },
+      {
+        "id": "offset",
+        "type": "FLOAT",
+        "description": "Offset the thickness from the center",
+        "read_only": false,
+        "default": -1
+      },
+      {
+        "id": "edge_crease_inner",
+        "type": "FLOAT",
+        "description": "Assign a crease to inner edges",
+        "read_only": false,
+        "default": 0
+      },
+      {
+        "id": "edge_crease_outer",
+        "type": "FLOAT",
+        "description": "Assign a crease to outer edges",
+        "read_only": false,
+        "default": 0
+      },
+      {
+        "id": "edge_crease_rim",
+        "type": "FLOAT",
+        "description": "Assign a crease to the edges making up the rim",
+        "read_only": false,
+        "default": 0
+      },
+      {
+        "id": "material_offset",
+        "type": "INT",
+        "description": "Offset material index of generated faces",
+        "read_only": false,
+        "default": 0
+      },
+      {
+        "id": "material_offset_rim",
+        "type": "INT",
+        "description": "Offset material index of generated rim faces",
+        "read_only": false,
+        "default": 0
+      },
+      {
+        "id": "vertex_group",
+        "type": "STRING",
+        "description": "Vertex group name",
+        "read_only": false,
+        "default": ""
+      },
+      {
+        "id": "shell_vertex_group",
+        "type": "STRING",
+        "description": "Vertex group that the generated shell geometry will be weighted to",
+        "read_only": false,
+        "default": ""
+      },
+      {
+        "id": "rim_vertex_group",
+        "type": "STRING",
+        "description": "Vertex group that the generated rim geometry will be weighted to",
+        "read_only": false,
+        "default": ""
+      },
+      {
+        "id": "use_rim",
+        "type": "BOOLEAN",
+        "description": "Create edge loops between the inner and outer surfaces on face edges (slow, disable when not needed)",
+        "read_only": false,
+        "default": true
+      },
+      {
+        "id": "use_even_offset",
+        "type": "BOOLEAN",
+        "description": "Maintain thickness by adjusting for sharp corners (slow, disable when not needed)",
+        "read_only": false,
+        "default": false
+      },
+      {
+        "id": "use_quality_normals",
+        "type": "BOOLEAN",
+        "description": "Calculate normals which result in more even thickness (slow, disable when not needed)",
+        "read_only": false,
+        "default": false
+      },
+      {
+        "id": "invert_vertex_group",
+        "type": "BOOLEAN",
+        "description": "Invert the vertex group influence",
+        "read_only": false,
+        "default": false
+      },
+      {
+        "id": "use_flat_faces",
+        "type": "BOOLEAN",
+        "description": "Make faces use the minimal vertex weight assigned to their vertices (ensures new faces remain parallel to their original ones, slow, disable when not needed)",
+        "read_only": false,
+        "default": false
+      },
+      {
+        "id": "use_flip_normals",
+        "type": "BOOLEAN",
+        "description": "Invert the face direction",
+        "read_only": false,
+        "default": false
+      },
+      {
+        "id": "use_rim_only",
+        "type": "BOOLEAN",
+        "description": "Only add the rim to the original data",
+        "read_only": false,
+        "default": false
+      },
+      {
+        "id": "nonmanifold_thickness_mode",
+        "type": "ENUM",
+        "description": "Selects the used thickness algorithm",
+        "read_only": false,
+        "enum": [
+          "FIXED",
+          "EVEN",
+          "CONSTRAINTS"
+        ],
+        "default": "CONSTRAINTS"
+      },
+      {
+        "id": "nonmanifold_boundary_mode",
+        "type": "ENUM",
+        "description": "Selects the boundary adjustment algorithm",
+        "read_only": false,
+        "enum": [
+          "NONE",
+          "ROUND",
+          "FLAT"
+        ],
+        "default": "NONE"
+      },
+      {
+        "id": "nonmanifold_merge_threshold",
+        "type": "FLOAT",
+        "description": "Distance within which degenerated geometry is merged",
+        "read_only": false,
+        "default": 0.00009999999747378752
+      },
+      {
+        "id": "bevel_convex",
+        "type": "FLOAT",
+        "description": "Edge bevel weight to be added to outside edges",
+        "read_only": false,
+        "default": 0
+      }
+    ],
+    "WeightedNormalModifier": [
+      {
+        "id": "weight",
+        "type": "INT",
+        "description": "Corrective factor applied to faces' weights, 50 is neutral, lower values increase weight of weak faces, higher values increase weight of strong faces",
+        "read_only": false,
+        "default": 50
+      },
+      {
+        "id": "mode",
+        "type": "ENUM",
+        "description": "Weighted vertex normal mode to use",
+        "read_only": false,
+        "enum": [
+          "FACE_AREA",
+          "CORNER_ANGLE",
+          "FACE_AREA_WITH_ANGLE"
+        ],
+        "default": "FACE_AREA"
+      },
+      {
+        "id": "thresh",
+        "type": "FLOAT",
+        "description": "Threshold value for different weights to be considered equal",
+        "read_only": false,
+        "default": 0.009999999776482582
+      },
+      {
+        "id": "keep_sharp",
+        "type": "BOOLEAN",
+        "description": "Keep sharp edges as computed for default custom normals, instead of setting a single weighted normal for each vertex",
+        "read_only": false,
+        "default": false
+      },
+      {
+        "id": "vertex_group",
+        "type": "STRING",
+        "description": "Vertex group name for modifying the selected areas",
+        "read_only": false,
+        "default": ""
+      },
+      {
+        "id": "invert_vertex_group",
+        "type": "BOOLEAN",
+        "description": "Invert vertex group influence",
+        "read_only": false,
+        "default": false
+      },
+      {
+        "id": "use_face_influence",
+        "type": "BOOLEAN",
+        "description": "Use influence of face for weighting",
+        "read_only": false,
+        "default": false
+      }
+    ]
+  },
+  "evidence_kind": "RNA schema inspection via MCP; not assignment or visual verification",
+  "observed_on": "2026-12-05"
+}

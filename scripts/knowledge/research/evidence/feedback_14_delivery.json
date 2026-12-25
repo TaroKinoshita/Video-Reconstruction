@@ -1,0 +1,8 @@
+{
+  "transport": "MCP stdio",
+  "query": "view exposure versus local fill match subject brightness",
+  "card": "room_exposure_vs_fill",
+  "application_conditions": 3,
+  "evidence_reference": "evidence/feedback_14_renders_5_2_0.json#/display_rgb_samples",
+  "model_calls": 0
+}

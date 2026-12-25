@@ -1,0 +1,97 @@
+{
+  "batch": "09B",
+  "observed_on": "2026-12-06",
+  "runtime": "5.2.0 LTS",
+  "source_sha256": {
+    "scripts/knowledge/research/library_persistence_worker.py": "3ab54252acec68746c24cab36cffe61c1f5546c743bfd1bcb2c573d745b36aa0",
+    "scripts/knowledge/research/run_library_persistence.py": "823e69cb619b97a863877b839775683ebd7d6c88130f5d9c18c24a89214a0790",
+    "scripts/knowledge/research/checkpoint_catalog.py": "8936ec7ac4101e5090c9323fbc213167cc30c87b081c539e5b76997476d844ab",
+    "scripts/knowledge/research/build_catalog_metadata.py": "53436fdd4c82cb7b02ac10905cda6f38d5eb728442b5113e4e9dcd13efbc9c8e"
+  },
+  "manual_source_sha256": {
+    "files/asset_libraries/catalogs.html": "3b8c425555d865dda3b7dce804335ec1c92067c06e7640bfebb7f4993970b4b8",
+    "editors/asset_browser.html": "1161906e67617ed480b5a1016d636e070f9a0a93b93599aea611a137d3ca38ca",
+    "editors/preferences/asset_libraries.html": "746e2ea15d66a9d45228e4e8665115bf2b90ee28497db70daf2eb5f627926146",
+    "files/blend/packed_data.html": "175fbcbb5321e39c7167f73b6bab23145caa596fb4dd0cc3ec61f103f2946530"
+  },
+  "source_figures_reviewed": {
+    "files/asset_libraries/catalogs.html": {
+      "asset-browser-catalogs.png": "e5115c43099137ee8b4083705f8aba99c84ae769ac5ada303c65e492a152bc3d",
+      "asset-browser-catalogs_dark.png": "a46666698cb9545dd2d248614f5fda6e8b9c7955b4de85a5033a56a55242e810",
+      "asset_browser-assign_catalog.png": "c80037ff53315189358e5f514a32380732088fefe915da26265805100db337f7",
+      "asset-catalog-tree.png": "bfd201b2b822473b2429ec667171ccc66cc86a5e8f89efb94fdce6edc30a1b61"
+    },
+    "editors/asset_browser.html": {
+      "asset_browser-gold-material.png": "4683e6ead1c42600d1a87bcd5b460f00c8739812a10eb5e82ce267f87c94c4e8",
+      "asset-browser-preview-panel.png": "f8f7f418b72196bc80db0b580379e15d8950221ff32a41b7cf9d9e0ff72229f2"
+    },
+    "editors/preferences/asset_libraries.html": {
+      "asset_browser-asset_library_preferences.png": "1150ff1f555c46ef2b6838e09394446f413d035a855d95bb479a1e8991a7fd07"
+    },
+    "files/blend/packed_data.html": {}
+  },
+  "source_figure_occurrences": 7,
+  "unique_source_figures_reviewed": 7,
+  "figure_white_composite": {
+    "path": "runs/manual_5_2/experiments/catalog_09/catalog_figure_white.png",
+    "sha256": "c80d27bfb5279bac123a5e7d63b2590467778f29453b9d827bf8c33b160d65a1"
+  },
+  "evidence_sha256": "f5d40d425a1801122e47c508381ad68874bd51967f1583bc22adbde621d63c4e",
+  "api_sha256": "2df34a5cfdd988db84242fbda71e1dc2c8d171bb97bf4ebb58a5420767ec9abe",
+  "fixture_sha256": {
+    "append_external.blend": "6ebe75fb2d4fafa548ee02c3b546370e572760e1e29074b56b9dbf25ec793ae8",
+    "append_packed_image.blend": "46105f6cb113c25ab2bff3cd0ac4ee92a841eae2efba2c73d21b066671bdef6e",
+    "blender_assets.cats.txt": "b867b7ec22d35497f9752bfbd6f1487aff7519bda77b6346f78feb29c67250c0",
+    "catalog_figure_white.png": "c80d27bfb5279bac123a5e7d63b2590467778f29453b9d827bf8c33b160d65a1",
+    "link.blend": "f70e350b2fabde41bee3c9dece5dc5662f79e8c25d222d5095475f9011f200a4",
+    "override.blend": "9e69e258c2684e30e5ebb9ba079d09087baae29a894f7f8d2ad83c4da71e99d8",
+    "packed_library.blend": "f4708e7731b20fbb1c7382a8c5bd79e4b437701d7f66767bfd36a103fd6a4b5c",
+    "source.blend": "b9e0e145f2eb645ad4c4251bc1f9d2fb6efb435dc1dd4dfc68dd27258bed7ca4",
+    "texture.png": "5959616b9f5aa6a362097ae6f02be196ddca5bfa6a7091e029995f638edc76bc"
+  },
+  "log_sha256": {
+    "baseline_append_external.log": "529553d53bec56677f2bae4889daf9ec557b14233f0c22b0fc0853dc57508d71",
+    "baseline_append_packed_image.log": "04729678b81267ba5584544f42e618aa07c7817a52600e6c09fbfe5421855b86",
+    "baseline_link.log": "015f78eee46d1405335bb5d474a3b97177ead2655e3c8ea709c0dcb318ecb5ac",
+    "baseline_override.log": "394f15db7250cd7a2fb5d93cde3ed557e7e9bd2ffaa4d91fedbb15dded9ee9b2",
+    "baseline_packed_library.log": "f5add30307db371caae1dbc6e1d42e59c10ebf5143cb981c554d4ce2cdb7e0bd",
+    "build.log": "9ae622647e424c2dd2c4f85ad9cf52211ae5696a059198d5ec99c1009e45f537",
+    "changed_append_external.log": "36c3b1f34a07cda50eaa92fbc904841648ba9af7a609a70fd37005b8b91f5da1",
+    "changed_append_packed_image.log": "336aff89e51421932c93e6313c46cf1e44b0c8c9a9e1e27e3d9758efd1f93fa7",
+    "changed_link.log": "97eacf68ead61aa35a370c47aa046817b3ea5df282b6bfab21b5cf8fdc548bfd",
+    "changed_override.log": "585f2922d29e99177f91bb5aabd6f50b6291343d3e06d236a23fd04edd021c72",
+    "changed_packed_library.log": "27def8458831170af2589493f0a834e7d789909c55b32763d7f4ec17d1670aff",
+    "missing_append_external.log": "d85aa3e2f1e4a5ae9bc56851f951f97975763aedc7eee3d5369efc12313c6e0c",
+    "missing_append_packed_image.log": "ee2ab320786bcc411dad80da82076ce25e7bfc1f535a5bb5b867f869db4ad59f",
+    "missing_link.log": "35042a623545c172ebaaa39598a932478c2c59eb800cd26a4cf3941974f6197b",
+    "missing_override.log": "70cab6c582685f72bfb8cacbd768016122c1f646ac8f5242185a1ca090f5d655",
+    "missing_packed_library.log": "ef50dbfa03d9eb77f4058dbbfcf164682e106de1dbe74a549fef3b9cd059fcb9",
+    "source_update.log": "aba25d3a5993b9584485a89f9d275efb523239e2ffd8bf5722af98595ece7032"
+  },
+  "child_processes": 17,
+  "render_invocations": 0,
+  "live_final_state": {
+    "version": "5.2.0 LTS",
+    "scene": "Scene",
+    "filepath": "",
+    "object_count": 3,
+    "working_space": "Linear Rec.709",
+    "research_names": {
+      "objects": [],
+      "collections": [],
+      "meshes": [],
+      "materials": [],
+      "images": [],
+      "scenes": [],
+      "libraries": []
+    }
+  },
+  "execution": "Installed Blender executable discovered read-only via MCP; isolated --background --factory-startup --disable-autoexec processes; live project never saved/opened.",
+  "limits": [
+    "One triangle Mesh, one material/image node, external 4x4 PNG and catalog UUID; five clients; baseline/source-change/source-absent opens.",
+    "No Browser/CDF-service resolution or publishing, nested libraries, cache/movie/animation/relocation/unpack/full packaging certificate.",
+    "Pack is low-level libraries.load(link=True, pack=True), not the separate File Pack Linked Libraries operator.",
+    "Override scene deliberately recorded both linked reference and override memberships; no production duplicate-removal implementation.",
+    "Denied extension-cache writes and Material.use_nodes future-deprecation warnings retained in logs; all processes exited zero."
+  ]
+}

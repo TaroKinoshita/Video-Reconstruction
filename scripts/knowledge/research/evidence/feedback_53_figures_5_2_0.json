@@ -1,0 +1,42 @@
+{
+  "scope": "Blender 5.2 documentation review",
+  "manual_figure_sha256": {
+    "node-types_NodeEnableOutput.webp": "17c3b20080f2bdafccfb5dd13c95d6099b188a0e94aa43f7b2f2bd8b8200edfe",
+    "modeling_geometry-nodes_viewer_example-1.jpg": "1d1fdf8f63538fda1d9e8efd791391ac1c9ce1f42254299375e2ec3543ebc32c",
+    "modeling_geometry-nodes_viewer_example-2.jpg": "5c200d6d42928cfdadefd23f2934e0eae05b2fe0b3eb607449053d24f10bc30b",
+    "node-types_GeometryNodeViewer.webp": "c071c0ecf28533138dc7d4f3f16e929a4f3a7ba16ffdc130d2f6c74c2d2ceaab",
+    "node-types_GeometryNodeWarning.webp": "a2b999a7ad242ccfbba9673732159a81dd32d9418a7e3cbe3259a2b89ba6e90c",
+    "node-types_NodeCombineBundle.webp": "521a145981a612d064cad07fcdd69c2c2dda4b921b5f0c890be15fafa23562be",
+    "node-types_NodeGetBundleItem.webp": "f30c2a13e3394c74c943ff73c44c27c369e202259e1026b44416e848c2681975",
+    "node-types_NodeGetNestedBundlePaths.webp": "adbde329a4792d050c5c1239c827f3e75f713cfaf984f2ef2a76da9cc2cdbf65",
+    "interface-nodes-bundle-example.png": "54048c7b961f5bf2571b5c9915aa58ca9b28e96cdacf82be29d646eef54c8cf9",
+    "node-types_NodeJoinBundle.webp": "ff131a6d126603e2c4daea82be6fec22bb6eaf8310caa0a06ab5098ebe8f2dba",
+    "node-types_NodeSeparateBundle.webp": "8523f3126b3ddad0c0daaec11aa73ad5052d9dc29aa36ecb897889e2d1040836",
+    "node-types_NodeStoreBundleItem.webp": "56b0895120e0042a36d126177cc4dae638a10a7c892b1d0d446e42d0e50512b7",
+    "nodes_closure_example_scatter_functions.png": "216c794c60ee015e29551d6a59717070e28aa53b720af224a9f888bdc90689f0",
+    "nodes_closure_external_input.png": "7180e130d6aa8b041c11736cc5644f31c6dc7418bbc55c439c321d050c0f62fd",
+    "nodes_closure_zone.png": "9ff8018cb253beb608959567dc4b22881798edf9f131e52875428a0623300ba6",
+    "node-types_NodeEvaluateClosure.webp": "946a13c28bb4adafd089a005ef49bbb892557d1eaf78e94929ca62c5b34a6809",
+    "nodes_closure_example.png": "06660bbb712fbfda4d3c8b3d668fc5aa9ecbda0a8373b2dd79d60577d4980d71",
+    "node-types_FunctionNodeAlignEulerToVector.webp": "96547100594b3d4f32fdf0ee8e507eafa49e7f0bde342d52d5ecfc6e21860431",
+    "node-types_FunctionNodeRotateEuler.webp": "5d3fe112a88b7cd4aba9b2aeb97f4baff9e1bc2af114b1345d0c8ebb4e59d75b",
+    "modeling_geometry-nodes_foreach_geometry_element_zone.png": "2467b1c0a53842cb7ba93f3b2df1779c775927cc3b53505ea31bc288c1100ad5",
+    "node-types_NodeImplicitConversion.webp": "09209c8ab9d9521110d3789239d7871242f349fecd95c4240131375bd70ebbc0",
+    "node-types_GeometryNodeIndexSwitch.webp": "c5c6548b93e3097f1029f745f27e3fda5d0bc09537eac9ea6482830556b943a7",
+    "node-types_FunctionNodeBitMath.webp": "22700f4bf5dfd89bb60cf6ade02a36564caf5921f93369067dbeda2085958cad",
+    "node-types_ShaderNodeMath.webp": "c9e58e494ef63de79f600425d3922ec42a6481981704fd917343c52218a64521",
+    "node-types_GeometryNodeMenuSwitch.webp": "393b175312d2d6e034900ce6a60662151e6b3661c0cc42503c9806dd06e28e80",
+    "node-types_GeometryNodeMenuSwitch_conflict.png": "f5f03f825e59ab0637b55f6cbbdab7446169622af8523f19a99780a559e0ebf2",
+    "node-types_GeometryNodeMenuSwitch_group_wrapper.png": "5153914f9e827f7066c654589c5eff21613e6edd75d41e206597aa1850c4c197",
+    "node-types_GeometryNodeRandomRotation.webp": "ef8a60bb54183e8e60935c950c1cd95c11f4d2e61c46c97bc1a72b6f724ef24d",
+    "modeling_geometry-nodes_repeat-zone.png": "9479bb82e95b8c4e0439ad45fd1f973a48684c5b95730c0fc86b759ec98a35e2",
+    "modeling_geometry-nodes_repeat-zone_example.png": "3956c0266787179d0ddb14cff63f155b96186eca08f74b70f104db1cc52e62e5",
+    "node-types_GeometryNodeSampleSoundFrequencies.webp": "25264faca2c00ac2fcda3215b0e2922beefda901e4ad71cc66aaa621eaa17ec3",
+    "node-types_GeometryNodeSwitch.webp": "78d8fb1934389cec426e5d509acdb6f52a5bd051fb35d54276b8153163b9ceb7"
+  },
+  "manual_contact_sheets": {
+    "manual_sheet_01.png": "aa13d7a436ab7dd4de6ea695dd18ecabb18c0d68bbfee1222b4e65363d289b8f",
+    "manual_sheet_02.png": "529b891caca886080e3303ca5136c736584b6cf590ec513468ce0349d171dd95",
+    "manual_sheet_03.png": "a83806b8ff0cb96ca88392a946077091f493e3a7139e513c83f0d70694dd259e"
+  }
+}

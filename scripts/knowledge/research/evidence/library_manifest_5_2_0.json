@@ -1,0 +1,55 @@
+{
+  "batch": "09A",
+  "observed_on": "2026-12-06",
+  "runtime": "5.2.0 LTS",
+  "source_sha256": {
+    "src/vrecon/scene/manual_library.py": "e7bc5a1354bdc0d4d0f16adb3d274ad72f1fd531d08f3f9a264a3645a6b939b1",
+    "scripts/knowledge/research/checkpoint_library.py": "bc90849c9a3566f9e126449110f57b909aeb29fc7b3bd6a857858a515642d080",
+    "scripts/knowledge/research/build_library_metadata.py": "c62575cf9602fdec6831911e1a3e602f2332e435e8252848c45ba5298ee13264"
+  },
+  "manual_source_sha256": {
+    "files/asset_libraries/introduction.html": "2c44763a79735578ff70dd3dddc63bdfebc12f43a55fa1ee8cfa347d3630a955",
+    "files/linked_libraries/link_append.html": "69dc769d44cbb6e47e46e9c81368dfd09e006144a2532af3e791ad39f20d3c09",
+    "files/linked_libraries/library_overrides.html": "a1f49b9cbe97ee83b65ae2556b29befd6cd3a3131c3e0cab4eeb395c3749ea6e"
+  },
+  "source_figures_reviewed": {
+    "files/asset_libraries/introduction.html": {
+      "asset_browser-asset_library_preferences.png": "1150ff1f555c46ef2b6838e09394446f413d035a855d95bb479a1e8991a7fd07",
+      "asset_browser-clear-asset.png": "f44f8add4ef8bdd28f966095aa5684491c2ddddcfa57b6a9a75697f79aa10aea"
+    },
+    "files/linked_libraries/link_append.html": {},
+    "files/linked_libraries/library_overrides.html": {}
+  },
+  "unique_source_figures_reviewed": 2,
+  "fixture": {
+    "path": "runs/manual_5_2/experiments/library_09/original_fixture.blend",
+    "sha256": "0ba6dbd7887913bce68068ad06b5c07e8bd8d54a4f736ae6164701e3d2d74a9d",
+    "original_content": true
+  },
+  "probe_sha256": "d070f10b7622731b0c55728c17f615d9a73c80e7d6bdcd98ee18dadab2dae3c9",
+  "api_sha256": "33c5d2e4398a3126874520f3145bc4a3cff894bfc0784a174bb39a5186438815",
+  "final_state": {
+    "scene": "Scene",
+    "filepath": "",
+    "object_count": 3,
+    "working_space": "Linear Rec.709",
+    "new_datablocks": {
+      "objects": 0,
+      "collections": 0,
+      "meshes": 0,
+      "materials": 0,
+      "scenes": 0,
+      "libraries": 0
+    },
+    "original_ids_retained": true
+  },
+  "render_invocations": 0,
+  "physical_probe_runs": 3,
+  "initial_trial": "evidence/library_initial_trial_5_2_0.json",
+  "execution": "Direct complete source submitted via Blender MCP; explicit new-ID set cleanup between phases; original file never saved/opened.",
+  "limits": [
+    "One original static two-object, one shared mesh/material collection. No images/nodes/rig/animation/scene systems.",
+    "No source reload, persistent save/reopen, resync, nested library, packaging/catalog/UI/remote-library validation.",
+    "Initial corrected trial excluded from final claims; expected linked-Mesh Edit Mode error is retained as final evidence."
+  ]
+}

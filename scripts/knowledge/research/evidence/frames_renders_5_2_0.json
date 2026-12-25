@@ -1,0 +1,331 @@
+{
+  "batch": "07B",
+  "records": [
+    {
+      "case": "frames_minimum",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/frames_07/frames_minimum.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "settings": {
+          "resolution": 32,
+          "sample_mode": "COUNT",
+          "sample_count_input": 13,
+          "sample_length_input": null,
+          "normal_mode": "Minimum Twist",
+          "rotation_connected": true,
+          "tilt": 0
+        },
+        "metrics": {
+          "sample_count": 13,
+          "instance_count": 13,
+          "chord_lengths": [
+            0.1859660779071141,
+            0.18542644510287523,
+            0.1850414419152071,
+            0.18591167577157372,
+            0.1859309124681237,
+            0.18593742607097324,
+            0.18590497921597343,
+            0.18591141339937972,
+            0.18532009822424117,
+            0.1857724437379031,
+            0.1862101445262198,
+            0.1860461945150074
+          ],
+          "minimum_chord": 0.1850414419152071,
+          "maximum_chord": 0.1862101445262198,
+          "max_tangent_norm_error": 6.891786807905476e-08,
+          "max_normal_norm_error": 8.195638323549304e-08,
+          "max_abs_tangent_normal_dot": 2.1606683731079102e-07,
+          "minimum_z_axis_tangent_dot": 0.999999925494194,
+          "minimum_x_axis_normal_dot": 0.999999962747097
+        }
+      },
+      "native_guide_separate": true,
+      "prototype_dimensions": [
+        0.22,
+        0.035,
+        0.075
+      ],
+      "production_preset": false,
+      "scope": "Live GN instances and one native guide; no botanical leaf or orientation/spacing performance certificate.",
+      "sha256": "09ba3bd9d497125754f6765dc16dac813624a2619e10038b021c4b53235aff91"
+    },
+    {
+      "case": "frames_zup",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/frames_07/frames_zup.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "settings": {
+          "resolution": 32,
+          "sample_mode": "COUNT",
+          "sample_count_input": 13,
+          "sample_length_input": null,
+          "normal_mode": "Z Up",
+          "rotation_connected": true,
+          "tilt": 0
+        },
+        "metrics": {
+          "sample_count": 13,
+          "instance_count": 13,
+          "chord_lengths": [
+            0.1859660779071141,
+            0.18542644510287523,
+            0.1850414419152071,
+            0.18591167577157372,
+            0.1859309124681237,
+            0.18593742607097324,
+            0.18590497921597343,
+            0.18591141339937972,
+            0.18532009822424117,
+            0.1857724437379031,
+            0.1862101445262198,
+            0.1860461945150074
+          ],
+          "minimum_chord": 0.1850414419152071,
+          "maximum_chord": 0.1862101445262198,
+          "max_tangent_norm_error": 6.891786807905476e-08,
+          "max_normal_norm_error": 8.195638323549304e-08,
+          "max_abs_tangent_normal_dot": 0.00011274218559265137,
+          "minimum_z_axis_tangent_dot": 0.9999999329447746,
+          "minimum_x_axis_normal_dot": 0.9999999403953552
+        }
+      },
+      "native_guide_separate": true,
+      "prototype_dimensions": [
+        0.22,
+        0.035,
+        0.075
+      ],
+      "production_preset": false,
+      "scope": "Live GN instances and one native guide; no botanical leaf or orientation/spacing performance certificate.",
+      "sha256": "b55f9e232343bb605c87bd13c0b944a91dbe2b8d65913b560332764255159f42"
+    },
+    {
+      "case": "frames_tilt",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/frames_07/frames_tilt.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "settings": {
+          "resolution": 32,
+          "sample_mode": "COUNT",
+          "sample_count_input": 13,
+          "sample_length_input": null,
+          "normal_mode": "Minimum Twist",
+          "rotation_connected": true,
+          "tilt": 1.5707963705062866
+        },
+        "metrics": {
+          "sample_count": 13,
+          "instance_count": 13,
+          "chord_lengths": [
+            0.1859660779071141,
+            0.18542644510287523,
+            0.1850414419152071,
+            0.18591167577157372,
+            0.1859309124681237,
+            0.18593742607097324,
+            0.18590497921597343,
+            0.18591141339937972,
+            0.18532009822424117,
+            0.1857724437379031,
+            0.1862101445262198,
+            0.1860461945150074
+          ],
+          "minimum_chord": 0.1850414419152071,
+          "maximum_chord": 0.1862101445262198,
+          "max_tangent_norm_error": 6.891786807905476e-08,
+          "max_normal_norm_error": 5.8673323977131986e-08,
+          "max_abs_tangent_normal_dot": 2.384185791015625e-07,
+          "minimum_z_axis_tangent_dot": 0.9999999105930328,
+          "minimum_x_axis_normal_dot": 0.9999999068677425
+        }
+      },
+      "native_guide_separate": true,
+      "prototype_dimensions": [
+        0.22,
+        0.035,
+        0.075
+      ],
+      "production_preset": false,
+      "scope": "Live GN instances and one native guide; no botanical leaf or orientation/spacing performance certificate.",
+      "sha256": "d539bce6b3743799ae91800ca2f58e82514c58eaf8fda41e29b24cc123119700"
+    },
+    {
+      "case": "frames_unaligned",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/frames_07/frames_unaligned.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "settings": {
+          "resolution": 32,
+          "sample_mode": "COUNT",
+          "sample_count_input": 13,
+          "sample_length_input": null,
+          "normal_mode": "Minimum Twist",
+          "rotation_connected": false,
+          "tilt": 0
+        },
+        "metrics": {
+          "sample_count": 13,
+          "instance_count": 13,
+          "chord_lengths": [
+            0.1859660779071141,
+            0.18542644510287523,
+            0.1850414419152071,
+            0.18591167577157372,
+            0.1859309124681237,
+            0.18593742607097324,
+            0.18590497921597343,
+            0.18591141339937972,
+            0.18532009822424117,
+            0.1857724437379031,
+            0.1862101445262198,
+            0.1860461945150074
+          ],
+          "minimum_chord": 0.1850414419152071,
+          "maximum_chord": 0.1862101445262198,
+          "max_tangent_norm_error": 6.891786807905476e-08,
+          "max_normal_norm_error": 8.195638323549304e-08,
+          "max_abs_tangent_normal_dot": 2.1606683731079102e-07,
+          "minimum_z_axis_tangent_dot": 0.33040544390678406,
+          "minimum_x_axis_normal_dot": 0.15760193765163422
+        }
+      },
+      "native_guide_separate": true,
+      "prototype_dimensions": [
+        0.22,
+        0.035,
+        0.075
+      ],
+      "production_preset": false,
+      "scope": "Live GN instances and one native guide; no botanical leaf or orientation/spacing performance certificate.",
+      "sha256": "6aee966c4a3071f217afcbce0ef8d60dc8e4f594eeec777503253d566a6085b2"
+    }
+  ],
+  "observed_on": "2026-12-06",
+  "source_sha256": {
+    "src/vrecon/scene/manual_curve_frames.py": "e8c8b057e8d66e718ec5f33dc6f1a73926f3975a1423b94f9c387645ebe57566",
+    "src/vrecon/scene/manual_curves.py": "93ecf2fa5415f15d1e4eda418a4683077e3d077aea5aa8bc282a6774b16fb332",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74",
+    "scripts/knowledge/research/checkpoint_frames.py": "d9c320695d9b3e557e6ead093648a2684fe6265c45ae111038408923beba6aed",
+    "scripts/knowledge/research/build_frames_metadata.py": "546bcc6c1ab2ae758d23ab2186f1f5e74a0b8df643d85c3e6b5dbdf06384d860"
+  },
+  "manual_source_sha256": {
+    "modeling/geometry_nodes/curve/operations/resample_curve.html": "451bbaaf491b2427340c39461ae7631f9cdc6d7fe3a8aa0146f2570d00d60dcc",
+    "modeling/geometry_nodes/curve/operations/curve_to_points.html": "725e7368b66206aef33dcdf56484005646c46f27925c770e0d6a36c820747b34",
+    "modeling/geometry_nodes/curve/read/curve_tangent.html": "df571a04dcb1ac6c86b1bcfe54fda8ae2c0552de69e93280064d266d88eb6f39",
+    "modeling/geometry_nodes/curve/write/set_curve_normal.html": "1d8b300d51182294608980d7e6ce73360b8743635ef9102eb592ec79290ef39a",
+    "modeling/geometry_nodes/curve/write/set_curve_tilt.html": "461257290dd241b0bea454e029ace307b9a024b9b8bdc2b45949d4042554fb88",
+    "modeling/geometry_nodes/curve/write/set_spline_resolution.html": "da2b1cb3f4f85765997c31a727ad157faab919cac9a516c631ac6f53bb60c14d",
+    "modeling/geometry_nodes/geometry/read/normal.html": "a03a3fbd854b8bc4524bb1b7abaa3543bd30878cec742a45b1eda42dd29dead9",
+    "modeling/geometry_nodes/curve/read/spline_parameter.html": "218e1c71d6aa9edf53e707c7aa16ca1dc1575a3c8c8eca731bf7ebe0cde87d86"
+  },
+  "source_figures_reviewed": {
+    "modeling/geometry_nodes/curve/operations/resample_curve.html": {
+      "node-types_GeometryNodeResampleCurve.webp": "ab32380bccd04d3a1fa24fc4c8b98d4928fc243c53d96ed1c68879ba890e6770"
+    },
+    "modeling/geometry_nodes/curve/operations/curve_to_points.html": {
+      "node-types_GeometryNodeCurveToPoints.webp": "b0da19ac26acc06e7febef07296e3c1959c6448748c0847312993f360fb7e7ee"
+    },
+    "modeling/geometry_nodes/curve/read/curve_tangent.html": {
+      "node-types_GeometryNodeInputTangent.webp": "a344c32cc09acbeb50ea1418eb34a032d2e730cc9237a412ea4a6db616ed3004"
+    },
+    "modeling/geometry_nodes/curve/write/set_curve_normal.html": {
+      "node-types_GeometryNodeSetCurveNormal.webp": "234846494ffd856740708bd4ac39563bfa5079275282a18939546f6abcef3a67"
+    },
+    "modeling/geometry_nodes/curve/write/set_curve_tilt.html": {
+      "node-types_GeometryNodeSetCurveTilt.webp": "5d828ba0cd11e34da4923c533021862295c75fac9b6676302576bbb73683adc3"
+    },
+    "modeling/geometry_nodes/curve/write/set_spline_resolution.html": {
+      "node-types_GeometryNodeSetSplineResolution.webp": "3773a6c56bc63280b5caef197a87e39602cbf73be9d4b8d765d682216c92845d"
+    },
+    "modeling/geometry_nodes/geometry/read/normal.html": {
+      "node-types_GeometryNodeInputNormal.webp": "fab0ba99cce7fe9aaca360910e32f2ee1038e542cdb35b30e44d1fd6dd0a0005"
+    },
+    "modeling/geometry_nodes/curve/read/spline_parameter.html": {
+      "node-types_GeometryNodeSplineParameter.webp": "32bcef25af05b9adfa8d742d3bb9d8b7df599f6d4b99dc9d582e752db92be35d",
+      "modeling_geometry-nodes_curve_curve-parameter_example.png": "4f10fecf98c8698da342245610fde5b1c272e54d6b76716a652fad6c8a438e31"
+    }
+  },
+  "source_figure_occurrences": 9,
+  "unique_source_figures_reviewed": 9,
+  "comparisons_reviewed": {
+    "alignment_comparison.png": "392ffbb4fd036f4add6afc7928a7aec4607198d6d4f86ac1f96634fe7f467ce5",
+    "normal_mode_comparison.png": "d3e767405af831081ccc156129ef0ce32fa3d53137f80cda316a564fd1167169",
+    "tilt_comparison.png": "0083221b5c21acfc21bc5b8a5c3f0dee42a7f8f369a586e10563e595473030d9"
+  },
+  "probe_sha256": "be3b6999cb607d90670123f18ecd3931bbac5e3491eb15122ab6344301c250ca",
+  "api_sha256": "a8fe89aba2d5be73372ac5578e30dbc1812226ab5d54535658b79dcd6f83a5cf",
+  "final_state": {
+    "version": "5.2.0 LTS",
+    "scene": "Scene",
+    "filepath": "",
+    "object_count": 3,
+    "working_space": "Linear Rec.709",
+    "research_names": {
+      "objects": [],
+      "meshes": [],
+      "curves": [],
+      "materials": [],
+      "lights": [],
+      "cameras": [],
+      "worlds": [],
+      "node_groups": [],
+      "scenes": []
+    }
+  },
+  "final_render_invocations": 4,
+  "physical_renderer_invocations_this_batch": 4,
+  "excluded_initial_render_trials": 0,
+  "execution": "Unchanged ResearchScene/CurveScene/curve/node_tree helpers extracted by AST; full new module submitted directly to Blender MCP; explicit test-scene dependency graph context.",
+  "limits": [
+    "One irregular straight POLY line and one open AUTO Bezier 3D path; Free uses a planar variant. No exact analytic arc-length certificate.",
+    "Four live GN-instance frame renders, with separate native path guide. No botanical leaf/branch, fitting collision or performance validation.",
+    "Dynamic Menu spelling exploration and one missing-Count-socket setup failure retained; no discarded initial render."
+  ],
+  "summary_sha256": "3194e3fc5e3f8cac5c191a869e50337ece476a93db548c799af6eb539bfe1d95"
+}

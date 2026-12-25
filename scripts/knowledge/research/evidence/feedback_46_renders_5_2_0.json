@@ -1,0 +1,228 @@
+{
+  "version": "5.2.0 LTS",
+  "engine": "CYCLES",
+  "device": "CPU",
+  "resolution": [
+    640,
+    480
+  ],
+  "samples": 48,
+  "reopened": true,
+  "paint_scene_linear_rgb": [
+    0.054,
+    0.219,
+    0.147
+  ],
+  "grime_scene_linear_rgb": [
+    0.042,
+    0.019,
+    0.008
+  ],
+  "distance_m": 0.10499999672174454,
+  "patch_uv": {
+    "open_panel": [
+      0.31444594264030457,
+      0.543211817741394
+    ],
+    "recess_corner": [
+      0.21323464810848236,
+      0.4109906256198883
+    ],
+    "under_pull": [
+      0.5590399503707886,
+      0.5142040848731995
+    ]
+  },
+  "patch_method": "7 by 7 RGB mean from PNG via Blender Image.pixels",
+  "cases": {
+    "clean": {
+      "only_local": true,
+      "amount": 0,
+      "rgb": {
+        "open_panel": [
+          0.44097642387662617,
+          0.6271308745656695,
+          0.5572629315512521
+        ],
+        "recess_corner": [
+          0.38615448985780987,
+          0.5956782954079765,
+          0.5168467674936567
+        ],
+        "under_pull": [
+          0.43449381419590544,
+          0.4937975491796221,
+          0.367186895438603
+        ]
+      }
+    },
+    "all_objects": {
+      "only_local": false,
+      "amount": 1,
+      "rgb": {
+        "open_panel": [
+          0.4378551755632673,
+          0.6226490821157183,
+          0.5530212351254055
+        ],
+        "recess_corner": [
+          0.31948780587741304,
+          0.4295318467276437,
+          0.35678272709554554
+        ],
+        "under_pull": [
+          0.4221688849585397,
+          0.46586637837546213,
+          0.34029614073889597
+        ]
+      }
+    },
+    "object_local": {
+      "only_local": true,
+      "amount": 1,
+      "rgb": {
+        "open_panel": [
+          0.4403361678123474,
+          0.6261704904692513,
+          0.556782739503043
+        ],
+        "recess_corner": [
+          0.31948780587741304,
+          0.42945181471960886,
+          0.35670269508751073
+        ],
+        "under_pull": [
+          0.43393359013966154,
+          0.491316556930542,
+          0.36574631929397583
+        ]
+      }
+    }
+  },
+  "records": [
+    {
+      "case": "clean",
+      "image": "runs/knowledge_pilot/feedback_46/clean.png",
+      "sha256": "0cf1a9f731b9831460da86e51adeff1d000264fd38fd08c52e82d13edbad9bd9",
+      "render_invocations": 1
+    },
+    {
+      "case": "all_objects",
+      "image": "runs/knowledge_pilot/feedback_46/all_objects.png",
+      "sha256": "ba0827ed699430555bc2cf8206f90b2d16da280b8b7661e587e8d31f7adfa3f7",
+      "render_invocations": 1
+    },
+    {
+      "case": "object_local",
+      "image": "runs/knowledge_pilot/feedback_46/object_local.png",
+      "sha256": "a57d63f1ccb4ca110a4f24f205f7c57608d1e2fda102ed9d1f943d1ce1defcd8",
+      "render_invocations": 1
+    }
+  ],
+  "green_channel_patches": {
+    "clean": {
+      "open_panel": 0.6271308745656695,
+      "recess_corner": 0.5956782954079765,
+      "under_pull": 0.4937975491796221
+    },
+    "all_objects": {
+      "open_panel": 0.6226490821157183,
+      "recess_corner": 0.4295318467276437,
+      "under_pull": 0.46586637837546213
+    },
+    "object_local": {
+      "open_panel": 0.6261704904692513,
+      "recess_corner": 0.42945181471960886,
+      "under_pull": 0.491316556930542
+    }
+  },
+  "blend_sha256": "160b2f660eef9148bc41c01773261e728f59033958957b4ae7392d6bb0c50a42",
+  "script_sha256": "19a0a9f6d6993c4044e4ab97bef699cd391853db2db1851e016009978bf82e65",
+  "visual_reading": "The localized mask preserves the dark recess and reduces the broad halo below the pull.",
+  "manual_figure_sha256": {
+    "node-types_GeometryNodeInputMaterial.webp": "7ee99bbbd84c4f96750d4102097a7862b9dd08c18b502fd232be500f0ae789a7",
+    "node-types_ShaderNodeTexBrick.webp": "af0c02987cb170bf40b7cb4db1c34f18fc3d382ff6191e27e78a9a9566e92fe5",
+    "render_shader-nodes_textures_brick_example.jpg": "116afc0954d385c2bb8a6839e03c60988d808e744914cad1b96b8b88c110dd8c",
+    "node-types_ShaderNodeTexGabor.webp": "7aeb10dd07d4efe4bc8ecb8a4755df4269b24a3b94e5373e08a60f4caa0baa9e",
+    "render_shader-nodes_textures_gabor_example-intensity-high-frequency.jpg": "75ffacc6ab177bc81b41546bc0d06bed1be20a813dec431d7f9f04e613afbd48",
+    "render_shader-nodes_textures_gabor_example-intensity-isotropic.jpg": "e1c89023809713e787af21f320ff3f8678316dfb183e782087ac52e02dc09093",
+    "render_shader-nodes_textures_gabor_example-intensity.jpg": "c881e9e309d5d6ff03a6a2cd8ba37cfe613083b07c561ae9badedf4a08094b51",
+    "render_shader-nodes_textures_gabor_example-phase-high-frequency.jpg": "ed2a5a5a7f64c0ddab66d645dc2c002f6897341907a195e89ac1a3c32a97ba1e",
+    "render_shader-nodes_textures_gabor_example-phase-isotropic.jpg": "992cf51acc1cc2880cfd493fd755c37268363cb6de2fccccabf4b148bf1ab913",
+    "render_shader-nodes_textures_gabor_example-phase.jpg": "01b9336d3c2e6696df6d75d1908529f8e7919d71c843168b2460a48bc2ecd30b",
+    "render_shader-nodes_textures_gabor_example-sand.png": "aab28e4ee6c0cea189cf6ae5a56affa77566febfa3e298cf6ca64fef3d4f6a48",
+    "render_shader-nodes_textures_gabor_example-singularities.png": "c5c60ba94f5473dacf7548423a4d286738b7841ec619c650cd9693fda846d00d",
+    "render_shader-nodes_textures_gabor_example-value-from-phase-intensity.png": "9411d7fd652042b8c10cdbead01a30261d357944b76fecd152a34f062eb2da17",
+    "render_shader-nodes_textures_gabor_example-value-high-frequency.jpg": "d4746e9c67c66dd9eace126c24172504770e3d805e330e8cc6ae0beb8f02284f",
+    "render_shader-nodes_textures_gabor_example-value-isotropic.jpg": "a7469ee1e3986bbb779822f0de03104b8142edc6ba4947e919c6a927268dc022",
+    "render_shader-nodes_textures_gabor_example-value.jpg": "4ec26353e57bb4d1322a203325ed38119ed6d10914dfb996f180842d864f7ebd",
+    "render_shader-nodes_textures_gabor_example-variable-inputs.png": "18e2364b5a72ddde472b31c4ce5243a778202b8303601b650ff90b8679076199",
+    "modeling_geometry-nodes_texture-nodes_image_texture_node_example.jpg": "9ea319e750f672f72027ad3b69b637ce44c913b6ac7daabec930f19fa841a38d",
+    "node-types_GeometryNodeImageTexture.webp": "a503d87942e2e715e639bb123657c4edc3ae97a5a49b0cce5a0453aa474365aa",
+    "node-types_ShaderNodeTexMagic.webp": "5393d05427d945b1152ff4191b6725f479222a62c5380643cd017e84f55bbed8",
+    "render_shader-nodes_textures_magic_example.jpg": "619f19fd8058346a4f4fe0ac2dfd1bdc72c17ab53e4245dc75e54464bdd65d35",
+    "node-types_ShaderNodeTexVoronoi.webp": "76d019c2cc382c8865ce5999ddb1c670b3de2151f0832ac6390367a7e7f9fb22",
+    "render_shader-nodes_textures_voronoi_distance-to-edge-less-than.png": "2074146e4b0420159b1dfe09a9b3b25a052459031e7d9470bbbb094bc8a4c83d",
+    "render_shader-nodes_textures_voronoi_distance-to-edge.png": "a5948d1a4835e28ce956c006e5977bad70c6d429ddbd4a88c58d9665bebb8b99",
+    "render_shader-nodes_textures_voronoi_example-beveled-cells.png": "8ca515ae486e9d6d6678dfedd38b61cc6ad194f1ebdf6618af3af5a01a76117f",
+    "render_shader-nodes_textures_voronoi_example-hammered-metal.jpg": "33812f5f1290d51ec59b2e34b14fb4dbbfb2d3fa24a3ad9a9ca555df6e05f39d",
+    "render_shader-nodes_textures_voronoi_f1-position.png": "5eaf3353ddf25b2c74497b854b923c24e28d73c739faf93820bd36568771c349",
+    "render_shader-nodes_textures_voronoi_f2-color.png": "2936ebca06a5aed459791b46f1599dce8d6a859fca22e74b0022662c854fec8a",
+    "render_shader-nodes_textures_voronoi_f2-distance.png": "13156aa5b1a4c26f785f334ea7eed1097cb9581d2ac49120d7fe3a4279f137c8",
+    "render_shader-nodes_textures_voronoi_f2-position.png": "16b144382b2abbc7b8e628a800694f605a14ecbefe6dce18b5cf2d4bd3a3b0e9",
+    "render_shader-nodes_textures_voronoi_minkowski-32.png": "d98757dd0458ab7fe30c27b3699993aba526e2adc7338a1075d56a281c7681cb",
+    "render_shader-nodes_textures_voronoi_minkowski-half.png": "2a5bca4ea3659f1b2726649ae39077b6ffd0acfcc8501c9fb4737d768431da8e",
+    "render_shader-nodes_textures_voronoi_minkowski-one.png": "f1ebd0a282ca8de307ea3edfd35e57abec866b1c43dc2f2042823705977ef260",
+    "render_shader-nodes_textures_voronoi_minkowski-two.png": "27c295b37dc7d3535184659235f467774bb997085fb25a090b11d3b98276743f",
+    "render_shader-nodes_textures_voronoi_n-sphere-radius-nodetree.png": "039537f747641adf8b793f30d72fc0b234a781a4b71a9f2f328aa1483878bf64",
+    "render_shader-nodes_textures_voronoi_n-sphere-radius.png": "823cd34a546f7145b048f1794cce2e91b85346eb9fb14f42cbbb0ed7decac8e1",
+    "render_shader-nodes_textures_voronoi_randomness-half.png": "dbc56dbb75aa6551436730cc7632a18356b806352594f7986426e3a9de8f5c33",
+    "render_shader-nodes_textures_voronoi_randomness-one.png": "3cf2aa85fb7d5d0f07c7944812c2786a5c6c662d912dbbe08446024a8b5b9088",
+    "render_shader-nodes_textures_voronoi_randomness-quarter.png": "5d8e554fd14b49aa1d1d9f4987a35d7314ad1a11168af4d3f1fae15284292b7c",
+    "render_shader-nodes_textures_voronoi_randomness-zero.png": "2b36bbcb07cf7e811a9711711c054db3fc475da507b07db4698786fe757a6c95",
+    "render_shader-nodes_textures_voronoi_smooth-f1-position.png": "e481e8d272ba86edabfe7ccefeb9ce19cd47b105f433b7e9b98f8695bc9e8136",
+    "render_shader-nodes_textures_voronoi_smoothness-color-half.png": "8069a7e3950b454cf842ee6d8e151347982686984f4c32579ef34b79662e9311",
+    "render_shader-nodes_textures_voronoi_smoothness-color-one.png": "f3a28206d7a31d2ed9a856f3aa0af0ffa1f64a1e5705f5a3c6310b202ba592f0",
+    "render_shader-nodes_textures_voronoi_smoothness-color-quarter.png": "c55d686252cfc93ac9a5aae7d078dce6b9b9a16253629e43d0f032f12872080a",
+    "render_shader-nodes_textures_voronoi_smoothness-color-zero.png": "ac6dd2af229fe70bfe6984f975568fd7183d34143676d741952d42554a327cef",
+    "render_shader-nodes_textures_voronoi_smoothness-distance-half.png": "6049e86b3a9982c0b3f8d0fd7ae6577307658df1ddfc0c284a8075a1c2a26acc",
+    "render_shader-nodes_textures_voronoi_smoothness-distance-one.png": "5ad27344627f8b2a750a22dc8eb281995e30aa783628dea76a59b96a1a4c30e4",
+    "render_shader-nodes_textures_voronoi_smoothness-distance-quarter.png": "c3b2892b866e6e0cce893ea04ee6653787b8c7cc9b09b8f02bc5dda11601d619",
+    "render_shader-nodes_textures_voronoi_smoothness-distance-zero.png": "0e6cf9841689b4bc4c03333a8d16326f7fcb8d651629acd1d8b5b755b40fb476",
+    "node-types_ShaderNodeTexWave.webp": "2cbbcc72ac99b709056db34c504426e2634cf96eec7c3ab1e0135dfc28088e1a",
+    "render_shader-nodes_textures_wave_example.png": "97b4aa0716a722060320f1b71ee7e5be50b36142e62cd47b9ff6b3af30d56dd6",
+    "node-types_ShaderNodeTexWhiteNoise.webp": "083d95420b8165f184d6bdbce56e1ed35eeaf102fb7928a686f60329bea6df35",
+    "render_shader-nodes_textures_white-noise_issue.png": "2c2c7892c68e83acf702b63389fa7decc01ad8e6a6a55e736fba30e85dbedb30",
+    "render_shader-nodes_textures_white-noise_solution1.png": "dfab21ec26e82dd3de84e1add667da76b904f77ed16db52f61e5cf6a957e9dad",
+    "render_shader-nodes_textures_white-noise_solution2.png": "9f6f9b46fccc726cda03b701f23956a5359c91d069776d8161aa24219aa949aa",
+    "render_shader-nodes_textures_white-noise_solution3.png": "4b7194baafd900e7151b00ac28b1f2dd54280c06b85484f298300dd2129c0249",
+    "node-types_GeometryNodeInputSceneTime.webp": "15d330e8063f0e7114a78f418e4bc1731fb07b7f4288b0af61834ebef80f4c02",
+    "node-types_NodeCombineBundle.webp": "521a145981a612d064cad07fcdd69c2c2dda4b921b5f0c890be15fafa23562be",
+    "node-types_NodeJoinBundle.webp": "ff131a6d126603e2c4daea82be6fec22bb6eaf8310caa0a06ab5098ebe8f2dba",
+    "node-types_NodeSeparateBundle.webp": "8523f3126b3ddad0c0daaec11aa73ad5052d9dc29aa36ecb897889e2d1040836",
+    "nodes_closure_example_scatter_functions.png": "216c794c60ee015e29551d6a59717070e28aa53b720af224a9f888bdc90689f0",
+    "nodes_closure_external_input.png": "7180e130d6aa8b041c11736cc5644f31c6dc7418bbc55c439c321d050c0f62fd",
+    "nodes_closure_zone.png": "9ff8018cb253beb608959567dc4b22881798edf9f131e52875428a0623300ba6",
+    "node-types_NodeEvaluateClosure.webp": "946a13c28bb4adafd089a005ef49bbb892557d1eaf78e94929ca62c5b34a6809",
+    "nodes_closure_example.png": "06660bbb712fbfda4d3c8b3d668fc5aa9ecbda0a8373b2dd79d60577d4980d71",
+    "node-types_GeometryNodeMenuSwitch.webp": "393b175312d2d6e034900ce6a60662151e6b3661c0cc42503c9806dd06e28e80",
+    "node-types_GeometryNodeMenuSwitch_conflict.png": "f5f03f825e59ab0637b55f6cbbdab7446169622af8523f19a99780a559e0ebf2",
+    "node-types_GeometryNodeMenuSwitch_group_wrapper.png": "5153914f9e827f7066c654589c5eff21613e6edd75d41e206597aa1850c4c197",
+    "modeling_geometry-nodes_repeat-zone.png": "9479bb82e95b8c4e0439ad45fd1f973a48684c5b95730c0fc86b759ec98a35e2",
+    "repeat-zone-dynamic-iterations-not-supported.png": "b263278ceea4f1fa3f6e7361aa77f0ed3fa5227395d9a4bce4c061df86777008",
+    "node-types_ShaderNodeScript.webp": "eb5e0b5eb3f8742ababbaa5a1fa281cdc39c91d509558cf97468b37afeec2ddf",
+    "node-types_GeometryNodeCombineCylindrical.webp": "7b1d0a71c184d58a4aecc764947f95b7a32a11db51f38601bddc4b036ea7a43e",
+    "node-types_GeometryNodeCombineSpherical.webp": "abe246fa9f22c1b7b68682d8e4b86e3957a8a4f3c3688ec82d331cd4947e5851",
+    "node-types_GeometryNodeSeparateCylindrical.webp": "e657ef9a053dfd440770e025dfb5f8dc71eee1a86ab1f6e36b9854ff553e24f6",
+    "node-types_GeometryNodeSeparateSpherical.webp": "677bc04cccdbae48582548123aed31d57099238b0e2e3ff97b2758fbc7c0516b"
+  },
+  "manual_contact_sheets": {
+    "manual_sheet_01.png": "15ea443f28ad4fb9e0c088953d4c96178ceaa8bc7ff1bf0cc90d66140b380e24",
+    "manual_sheet_02.png": "bdf941f968b35a6f8fe0bf19d32994a6d3556008c2f8c61dddd97ad314256cd4",
+    "manual_sheet_03.png": "8c6bfb6a819dc542e70efcfb648e9567b9825304299133bcc5a372da0f92ac67",
+    "manual_sheet_04.png": "4580ef1744aa5a9979c03f6b74dd8cde1ce60196b06294ee02610b38e4bb9483",
+    "manual_sheet_05.png": "9c976447260a441b60a1ce0960c68223f452a8526132508e3d4a6bdeaf1ddc73",
+    "manual_sheet_06.png": "b43b7ee7df3981c4b8ad70cdcb50c418eef8d09b9bb638b9495ac9e15c14b1f4",
+    "manual_sheet_07.png": "ad75e0bc3680257794b0cb4fdcb5493296cbeffe3272f6dda1c901d2db5b4f06"
+  }
+}

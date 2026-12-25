@@ -1,0 +1,24 @@
+# Sweep an editable trim section along a curve
+
+- Scope: legacy Curve custom bevel in Blender 5.2; numeric-only section tests.
+- Create the path and a separate closed profile Curve in its local XY plane.
+- Set path `bevel_mode='OBJECT'`, `bevel_object=profile`, explicit cap/fill settings.
+- Tested profile .16 by .08 m, straight path 1.2 m; these are diagnostic dimensions.
+- Use measured target trim dimensions; retain path/profile controls for later editing.
+- At zero tilt, section x/y widths matched .16/.08 m.
+- Setting every path point `tilt=pi/2` swapped widths to .08/.16 m.
+- 3D `twist_mode` determines the frame; arbitrary bend/twist cases remain untested.
+- Bevel uses original profile geometry: tested +.2 m GN modifier translation was ignored.
+- If evaluated modifiers matter, use an intentional GN evaluated-profile route (not implemented here).
+- Classic PROFILE mode instead repeats/mirrors a quarter profile; it is not the full Object profile.
+- Keep `resolution_u` (path) distinct from `bevel_resolution` (section) where applicable.
+- Hero LOD (inference): accurate section steps, corners, joints and separate editable trim pieces.
+- Ordinary LOD (inference): simplify small section steps; preserve visible silhouette.
+- Background LOD (inference): simple section/path; avoid invisible moulding detail.
+- Failure: rotated/collapsed section from wrong profile plane or unintended tilt/frame.
+- Visual question: is the section oriented correctly around the path? If no, inspect XY/tilt/frame.
+- No custom-trim render; exact profile/tilt bounds and modifier-ignore coordinates were checked.
+- Fill Caps is visual closure; the legacy evaluated copy retained coincident unwelded rims.
+- Sources: Curve Geometry, Shape; `../CURVE_SWEEP_READING.md`.
+- Evidence: `../evidence/curves_probe_5_2_0.json`.
+- Pending: corner joins, arbitrary frame flips, evaluated GN profile workaround and production topology.

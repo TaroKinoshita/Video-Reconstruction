@@ -1,0 +1,28 @@
+# Choose shading normals, geometric creases or topology changes deliberately
+
+- Scope: Blender 5.2.0 LTS/Cycles CPU, finite whole-cube controls; selective curved boundaries unvalidated.
+- First identify desired effect: surface shading, subdivision silhouette, or actual disconnection.
+- Diagnostic size: closed size-2 cube, unit Object scale; values below are fixtures, not production presets.
+- polygon.use_smooth changes interpolation; Flat and Smooth kept the same eight source vertices.
+- Sharp state: edge.use_edge_sharp / sharp_edge attribute. Seam marks alone did not split queried normals.
+- Warning: all-sharp returned face-aligned normals but its Cycles PNG equaled Smooth exactly in this fixture.
+- mesh.update and Object DATA refresh did not resolve that discrepancy; cause remains unknown.
+- For whole flat faces, polygon.use_smooth=False rendered flat; do not apply globally to intended curved areas.
+- Explicit normals_split_custom_set(per-face corner vectors) also rendered flat in the control; preserve intended custom data.
+- Recalculate face winding is distinct from editing custom normals; simple-shell orientation repair only was tested.
+- Avoid Edge Split solely as a shading fix: selected modifier made 24 vertices/six open components from the closed cube.
+- Smooth By Angle: local Essentials 'Smooth by Angle' group in a NODES modifier; inspect interface identifiers.
+- Set Angle in radians and Ignore Sharpness explicitly. Existing marks survived 120°/False, cleared 120°/True.
+- Angle-asset results are numeric-only; no Cycles appearance claim for those cases.
+- Geometric edge crease: mesh.edge_creases_ensure(), FLOAT crease_edge on EDGE.
+- Vertex crease: mesh.vertex_creases_ensure(), FLOAT crease_vert on POINT; not interchangeable with edge crease.
+- SUBSURF CATMULL_CLARK levels=render_levels=2, use_creases=True consumed the tested crease values.
+- Edge crease1 retained cube geometry; disabling use_creases restored rounding despite stored value1.
+- Vertex crease1 retained corner samples but produced a different surface from edge crease1.
+- Creases do not guarantee face shading or physical corner radii; check normals and silhouette separately.
+- Important LOD (inference): inspect feature normals, silhouette, retained custom data, closure and clearances.
+- Ordinary LOD (inference): simplify features while preserving required shading boundaries and geometric shape.
+- Background LOD (inference): reduce costly detail, retaining independent editable props and closed surroundings.
+- Check: intended image change visible? If no, retain measured/render discrepancy and choose a scoped repair.
+- Check: still one intended closed solid? If no, audit disconnection and attribute consumers.
+- Details/checks: ../NORMAL_POLICY_READING.md; evidence ../evidence/normal_policy_summary_5_2_0.json.

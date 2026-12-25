@@ -1,0 +1,57 @@
+{
+  "version": "5.2.0 LTS",
+  "resolution": [
+    640,
+    480
+  ],
+  "engine": "CYCLES",
+  "reopened": true,
+  "cases": {
+    "flat_header": {
+      "frame": 90,
+      "pin_count": 9,
+      "pin_target_error_m": 0.0,
+      "pin_span_m": 2.119999885559082,
+      "mid_row_depth_range_m": 0.0711560770869255,
+      "minimum_floor_clearance_m": 0.24588243663311005,
+      "sampled_vertices_beyond_wall_front": 0,
+      "minimum_wall_clearance_m": 0.18781595304608345,
+      "frozen_error_m": 0.0
+    },
+    "gathered_header": {
+      "frame": 90,
+      "pin_count": 9,
+      "pin_target_error_m": 0.0,
+      "pin_span_m": 1.3779999017715454,
+      "mid_row_depth_range_m": 0.19073927402496338,
+      "minimum_floor_clearance_m": 0.27601829171180725,
+      "sampled_vertices_beyond_wall_front": 0,
+      "minimum_wall_clearance_m": 0.12383446842432022,
+      "frozen_error_m": 0.0
+    }
+  },
+  "records": [
+    {
+      "case": "flat_header",
+      "image": "runs/knowledge_pilot/feedback_35/flat_header.png",
+      "sha256": "e56d5c40bf805e36423ce5d0583fd2d6a7d1275a3d398074ddfad7257c0d8e36",
+      "render_invocations": 1
+    },
+    {
+      "case": "gathered_header",
+      "image": "runs/knowledge_pilot/feedback_35/gathered_header.png",
+      "sha256": "79afb2c430bc1bc84638a2c3df81fc5856144d7eb2713d64b7e2db32e3ecb93c",
+      "render_invocations": 1
+    }
+  ],
+  "blend_sha256": "38298c3f64c0d37ab533d6563246199db1745541006e7a71f2f954cf2f499296",
+  "script_sha256": "8e62aa824d4867b32624353b2ce4919f3afc474fd8419cdff319921f33d21447",
+  "visual_reading": "The reduced header span creates a visibly narrowed top, irregular folds below the clips, and stronger fold shadows in the same camera.",
+  "manual_figure_sha256": {
+    "physics_collision_defected-particles.png": "3fccd8a942fcabea34caac429be5dcbe565780e5bac067353ea907861263e994",
+    "modeling_curves_properties_path-animation_example-1.png": "2e624d4a307fe32435f4153c4ef5db1fc2657e3dacdaa139cc3b24e4021f044b",
+    "modeling_curves_properties_path-animation_example-2.png": "8b15cb86930077eff5c779b1926ce898aa47815731fefa78f49850778c5ed796",
+    "modeling_curves_properties_path-animation_panel.png": "0a527c2d9b4631599077756108922f4e91e47bdfaa52c10c32ef145965abb1df"
+  },
+  "manual_contact_sheets": {}
+}

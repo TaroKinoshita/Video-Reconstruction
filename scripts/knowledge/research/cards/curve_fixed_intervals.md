@@ -1,0 +1,23 @@
+# Place parts at checked straight-line intervals
+
+- Scope: Blender 5.2.0 LTS, straight open POLY splines, unit Object scale/local metres.
+- Choose desired step d>0 and an explicit remainder policy; tested policy omits the tail.
+- Use Spline Length per spline, not global Curve Length, for independent rows.
+- Compute N=floor(L/d) before trimming; store N as INT on CURVE domain.
+- Trim Curve LENGTH, Start=0, End=N*d; then Curve to Points COUNT=N+1 from stored N.
+- Tested L=1.2 m, d=.35 m -> four points at 0,.35,.70,1.05 m (tolerance 2e-6 m).
+- Ordinary Length=.35 gave .4 m intervals instead; explicit Count avoids a second count inference.
+- Lengths 1.19/1.21 kept the selected positions; crossing 1.4 added a new endpoint sample.
+- Short .2 m source produced one start sample; zero/negative step and zero-length policy untested.
+- Two lines 1.2/.8 m produced four/three points with .35 m spacing.
+- Global 2 m length instead produced .24/.16 m spacing after trim clamping: wrong scope.
+- Trim has duplicate Start/End socket labels; resolve mode/availability when iterating/linking.
+- Hero LOD (inference): preserve real spacing, part dimensions, origins and source evaluation quality.
+- Ordinary LOD (inference): simplify prototype detail while keeping required spacing contract.
+- Background LOD (inference): deliberately reduce density; do not silently change a physical spacing requirement.
+- Failure: count correct but spacing/retained tail wrong, especially across multiple splines.
+- Visual question: is the intended remainder gap present? If no, inspect trim end/count/source length.
+- Straight spacing pair rendered; curved exact arc/chord behavior is not certified.
+- Sources: Trim Curve, Curve Length, Spline Length; earlier Curve to Points.
+- Evidence: `../evidence/trim_summary_5_2_0.json`, `../CURVE_TRIM_READING.md`.
+- Pending: exact-threshold float behavior, arbitrary curves/world scales, animation/identity stability.

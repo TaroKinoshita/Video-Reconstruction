@@ -1,0 +1,58 @@
+{
+  "version": "5.2.0 LTS",
+  "old_id_property_write_supported": false,
+  "merge_threshold_cases": [
+    {
+      "distance_to_plane": 0.0004,
+      "pair_distance": 0.0008,
+      "merge_threshold": 0.0010000000474974513,
+      "vertices": 12,
+      "boundary_edges": 0
+    },
+    {
+      "distance_to_plane": 0.00075,
+      "pair_distance": 0.0015,
+      "merge_threshold": 0.0010000000474974513,
+      "vertices": 16,
+      "boundary_edges": 8
+    },
+    {
+      "distance_to_plane": 0.00125,
+      "pair_distance": 0.0025,
+      "merge_threshold": 0.0010000000474974513,
+      "vertices": 16,
+      "boundary_edges": 8
+    }
+  ],
+  "old_write_error": "bpy_struct[key] = val: id properties not supported for this type",
+  "typed_count_9": {
+    "vertices": 72,
+    "faces": 54,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0.4320000926256219,
+    "bounds": [
+      [
+        -0.2,
+        -0.1,
+        0
+      ],
+      [
+        3.4,
+        0.1,
+        0.6
+      ]
+    ],
+    "materials": [
+      null
+    ],
+    "material_face_counts": {
+      "0": 54
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "probe_fragment": "with ResearchScene() as r:\n    obj=r.box('InputWriteProbe')\n    modifier=r.asset_array(obj,{'Shape':'Line','Count':4,'Realize Instances':True})\n    data={'version':bpy.app.version_string,'old_id_property_write_supported':True,'merge_threshold_cases':[]}\n    try:\n        modifier['Socket_5']=9\n    except TypeError as error:\n        data['old_id_property_write_supported']=False\n        data['old_write_error']=str(error)\n    r.set_input(modifier,'Count',9)\n    data['typed_count_9'],_=r.snapshot(obj)\n    for gap in [.0004,.00075,.00125]:\n        half=r.box('ToleranceProbe',(.8,.5,.9),half=True,gap=gap)\n        mirror=add_mirror(half)\n        mirror.use_clip=False\n        info,_=r.snapshot(half)\n        data['merge_threshold_cases'].append({'distance_to_plane':gap,'pair_distance':2*gap,'merge_threshold':mirror.merge_threshold,'vertices':info['vertices'],'boundary_edges':info['boundary_edges']})\n    assert data['old_id_property_write_supported'] is False\n    assert data['typed_count_9']['vertices']==72\n    print(json.dumps(data))",
+  "helper_source": "src/vrecon/scene/manual_construction.py",
+  "helper_sha256": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74"
+}

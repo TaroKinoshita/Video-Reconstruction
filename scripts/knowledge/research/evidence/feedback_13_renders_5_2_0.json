@@ -1,0 +1,137 @@
+{
+  "records": [
+    {
+      "case": "baseline",
+      "image": "runs/knowledge_pilot/feedback_13/baseline.png",
+      "world_strength": 0.30000001192092896,
+      "area_energy": 42.0,
+      "render_invocations": 1,
+      "sha256": "9192f4b920ab15c03b9b628fddb8b5d19d418753fc838bfc2aca186c3b187a0e"
+    },
+    {
+      "case": "brighter_world",
+      "image": "runs/knowledge_pilot/feedback_13/brighter_world.png",
+      "world_strength": 1.5,
+      "area_energy": 42.0,
+      "render_invocations": 1,
+      "sha256": "f7e14bde92a2c8889d194a1d1ca43a9426322f6d90892c794484f1545d633ad5"
+    },
+    {
+      "case": "stronger_room_fill",
+      "image": "runs/knowledge_pilot/feedback_13/stronger_room_fill.png",
+      "world_strength": 0.30000001192092896,
+      "area_energy": 105.0,
+      "render_invocations": 1,
+      "sha256": "2103eab054bf01e47c58078b2b4bc1d5e759d4befdc87ad3ee9c268b04ea9455"
+    }
+  ],
+  "settings": {
+    "version": "5.2.0 LTS",
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 32,
+    "camera": "Camera",
+    "exposure": 0.0,
+    "view_transform": "AgX",
+    "sun_angle_degrees": 9.000000250447817,
+    "lamp_energy": 32.0
+  },
+  "reopened": {
+    "world_strength": 0.30000001192092896,
+    "area_energy": 105.0
+  },
+  "display_rgb_samples": {
+    "regions_xyxy": {
+      "facade": [
+        262,
+        207,
+        280,
+        231
+      ],
+      "chair": [
+        395,
+        241,
+        430,
+        264
+      ],
+      "bookshelf": [
+        69,
+        200,
+        87,
+        245
+      ],
+      "lamp_wall": [
+        558,
+        253,
+        583,
+        285
+      ],
+      "far_wall": [
+        353,
+        144,
+        373,
+        164
+      ],
+      "floor_lit": [
+        258,
+        358,
+        274,
+        364
+      ],
+      "floor_dark": [
+        236,
+        358,
+        246,
+        364
+      ]
+    },
+    "cases": {
+      "baseline": {
+        "facade": 60.847993827160494,
+        "chair": 44.10973084886128,
+        "bookshelf": 40.16213991769548,
+        "lamp_wall": 146.65208333333334,
+        "far_wall": 66.28333333333333,
+        "floor_lit": 76.45138888888889,
+        "floor_dark": 40.35,
+        "lamp_wall_contrast": 80.36875,
+        "floor_edge_contrast": 36.101388888888884
+      },
+      "brighter_world": {
+        "facade": 118.68055555555556,
+        "chair": 44.23685300207039,
+        "bookshelf": 40.24650205761317,
+        "lamp_wall": 146.72875,
+        "far_wall": 66.73583333333333,
+        "floor_lit": 81.25347222222223,
+        "floor_dark": 49.26111111111111,
+        "lamp_wall_contrast": 79.99291666666666,
+        "floor_edge_contrast": 31.992361111111116
+      },
+      "stronger_room_fill": {
+        "facade": 71.0516975308642,
+        "chair": 70.10517598343685,
+        "bookshelf": 70.17736625514404,
+        "lamp_wall": 155.28916666666666,
+        "far_wall": 105.96916666666667,
+        "floor_lit": 90.8125,
+        "floor_dark": 61.61666666666667,
+        "lamp_wall_contrast": 49.31999999999999,
+        "floor_edge_contrast": 29.195833333333333
+      }
+    }
+  },
+  "blend_sha256": "f514007acdd43b302a61ea34cafdaa3c0d6fbb663f61ee0bdc9de57c436380e7",
+  "inputs_sha256": {
+    "src/vrecon/scene/manual_reading_room_fill_sources.py": "cc97a2e477abbf5340c6a4a407381298ded8be9689fd814ceef9aadfd5396ff3",
+    "runs/knowledge_pilot/feedback_11/reading_room_light_balance.blend": "aa12a55562106384c3635dd373e0a2e53c366ab478df02080c7cb7d1c9e99547"
+  },
+  "manual_figure_sha256": {
+    "node-types_ShaderNodeTexIES.webp": "a39a25424bb2a1f89904799571adf8f7c6c727b498e47d043c2148934ec252c8",
+    "render_shader-nodes_textures_ies_example.jpg": "673f1e340043ee440c3f82ec8024a0d8e6b3d7d01ddb4e1818241acec3917a55",
+    "render_cycles_introduction_overview.jpg": "aef4780ba2e0cf721d86e7b145865723f50df5aedc083ad4d8543e3e3a528dfd"
+  },
+  "manual_contact_sheets": {
+    "manual_0.png": "5b49ecd22b4fdae7b62fc5c8f81357211198d9200145176ceaffdab403964744"
+  }
+}

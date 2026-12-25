@@ -1,0 +1,14 @@
+{
+  "transport": "MCP stdio",
+  "query": "camera raycast visibility for occluded screen points",
+  "workflow": "camera_projection_visibility",
+  "ordered_cards": [
+    "camera_screen_depth_roundtrip",
+    "camera_raycast_visibility"
+  ],
+  "evidence_references": [
+    "evidence/feedback_29_geometry_5_2_0.json#/measurement_summary",
+    "evidence/feedback_30_geometry_5_2_0.json#/cases"
+  ],
+  "model_calls": 0
+}

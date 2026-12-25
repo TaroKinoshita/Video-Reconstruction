@@ -1,0 +1,103 @@
+{
+  "library_properties": [
+    "rna_type",
+    "name",
+    "name_full",
+    "id_type",
+    "session_uid",
+    "is_evaluated",
+    "original",
+    "users",
+    "use_fake_user",
+    "use_extra_user",
+    "is_embedded_data",
+    "is_linked_packed",
+    "is_missing",
+    "is_runtime_data",
+    "is_editable",
+    "tag",
+    "is_library_indirect",
+    "library",
+    "library_weak_reference",
+    "asset_data",
+    "override_library",
+    "preview",
+    "filepath",
+    "parent",
+    "packed_file",
+    "version",
+    "needs_liboverride_resync",
+    "is_editable",
+    "is_archive",
+    "archive_parent_library",
+    "archive_libraries"
+  ],
+  "image_properties": [
+    "is_linked_packed",
+    "is_missing",
+    "packed_file",
+    "packed_files"
+  ],
+  "asset_metadata": {
+    "rna_type": {
+      "type": "POINTER",
+      "readonly": true,
+      "enum": null
+    },
+    "author": {
+      "type": "STRING",
+      "readonly": false,
+      "enum": null
+    },
+    "description": {
+      "type": "STRING",
+      "readonly": false,
+      "enum": null
+    },
+    "copyright": {
+      "type": "STRING",
+      "readonly": false,
+      "enum": null
+    },
+    "license": {
+      "type": "STRING",
+      "readonly": false,
+      "enum": null
+    },
+    "tags": {
+      "type": "COLLECTION",
+      "readonly": true,
+      "enum": null
+    },
+    "active_tag": {
+      "type": "INT",
+      "readonly": false,
+      "enum": null
+    },
+    "catalog_id": {
+      "type": "STRING",
+      "readonly": false,
+      "enum": null
+    },
+    "catalog_simple_name": {
+      "type": "STRING",
+      "readonly": true,
+      "enum": null
+    },
+    "use_preferred_import_method": {
+      "type": "BOOLEAN",
+      "readonly": false,
+      "enum": null
+    },
+    "preferred_import_method": {
+      "type": "ENUM",
+      "readonly": false,
+      "enum": [
+        "LINK",
+        "APPEND",
+        "APPEND_REUSE",
+        "PACK"
+      ]
+    }
+  }
+}

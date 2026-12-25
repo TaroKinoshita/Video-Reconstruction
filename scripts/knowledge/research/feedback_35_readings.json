@@ -1,0 +1,38 @@
+[
+  {
+    "page": "modeling/modifiers/physics/collision.html",
+    "findings": "The Collision modifier is the container for collision physics. Configure its actual settings in Physics Properties. The illustration shows emission deflected by a cube; it illustrates collision participation and is not cloth-specific evidence."
+  },
+  {
+    "page": "modeling/meshes/properties/vertex_groups/index.html",
+    "findings": "The index separates group assignment and locking from per-vertex weights, weight categories, table and operators. For cloth, confirm membership and the weights on the intended header vertices before interpreting simulator behavior."
+  },
+  {
+    "page": "modeling/curves/properties/index.html",
+    "findings": "Curve property categories include shape, bevel and start/end mapping, path animation, and active spline settings differing between Poly, Bézier and NURBS."
+  },
+  {
+    "page": "modeling/curves/properties/path_animation.html",
+    "findings": "Legacy Path Animation uses Evaluation Time divided by Frames, with optional clamping and rotation along the path. The current text prefers Follow Path Constraint for new work. The figures show the panel, parenting state and successive orientations around a Bézier circle. Check origin and tracking axis before adapting a rail path."
+  },
+  {
+    "page": "modeling/curves/curve_display.html",
+    "findings": "Curve Edit Mode Overlays can display all, selected or no Bézier handles. Curve normals have a visibility toggle and adjustable size. Inspect directional markers before placing profile or trim components."
+  },
+  {
+    "page": "modeling/curves/editing/index.html",
+    "findings": "The edit index groups general spline transformations and cleanup separately from point tools (tilt, radii, weights and hooks), segment subdivision/direction and auxiliary goal-weight or point insertion controls."
+  },
+  {
+    "page": "modeling/curves/editing/segments.html",
+    "findings": "Subdivide inserts the selected number of points into each chosen segment. Switch Direction reverses start/end and can affect downstream path, bevel and taper even when the visible curve is unchanged."
+  },
+  {
+    "page": "modeling/curves/editing/transform_panel.html",
+    "findings": "Multiple-point edits act on the displayed median. Choose local or global coordinate space explicitly and account for NURBS W. Goal weight is a Soft Body control distinct from interpolated profile radius and 3D tilt."
+  },
+  {
+    "page": "modeling/curves/selecting.html",
+    "findings": "Choose control points to target segments; Bézier center selection includes handles, while handle-only selection changes its direction. More/Less stops at spline boundaries and Checker Deselect needs an existing selection. First/Last and Next/Previous use spline order, while shortest path chooses the shorter route on a closed curve."
+  }
+]

@@ -1,0 +1,159 @@
+{
+  "version": "5.2.0 LTS",
+  "nodes": {
+    "GeometryNodeCurveToMesh": {
+      "inputs": [
+        {
+          "name": "Curve",
+          "identifier": "Curve",
+          "type": "GEOMETRY",
+          "default": null
+        },
+        {
+          "name": "Profile Curve",
+          "identifier": "Profile Curve",
+          "type": "GEOMETRY",
+          "default": null
+        },
+        {
+          "name": "Scale",
+          "identifier": "Scale",
+          "type": "VALUE",
+          "default": 1
+        },
+        {
+          "name": "Fill Caps",
+          "identifier": "Fill Caps",
+          "type": "BOOLEAN",
+          "default": false
+        }
+      ],
+      "outputs": [
+        "Mesh"
+      ]
+    },
+    "GeometryNodeSetCurveRadius": {
+      "inputs": [
+        {
+          "name": "Curve",
+          "identifier": "Curve",
+          "type": "GEOMETRY",
+          "default": null
+        },
+        {
+          "name": "Selection",
+          "identifier": "Selection",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "Radius",
+          "identifier": "Radius",
+          "type": "VALUE",
+          "default": 0.004999999888241291
+        }
+      ],
+      "outputs": [
+        "Curve"
+      ]
+    },
+    "GeometryNodeCurvePrimitiveCircle": {
+      "inputs": [
+        {
+          "name": "Resolution",
+          "identifier": "Resolution",
+          "type": "INT",
+          "default": 32
+        },
+        {
+          "name": "Point 1",
+          "identifier": "Point 1",
+          "type": "VECTOR",
+          "default": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Point 2",
+          "identifier": "Point 2",
+          "type": "VECTOR",
+          "default": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "Point 3",
+          "identifier": "Point 3",
+          "type": "VECTOR",
+          "default": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Radius",
+          "identifier": "Radius",
+          "type": "VALUE",
+          "default": 1
+        }
+      ],
+      "outputs": [
+        "Curve",
+        "Center"
+      ]
+    },
+    "GeometryNodeInputRadius": {
+      "inputs": [],
+      "outputs": [
+        "Radius"
+      ]
+    }
+  },
+  "properties": {
+    "bevel_resolution": {
+      "type": "INT",
+      "unit": "NONE",
+      "description": "The number of segments in each quarter-circle of the bevel"
+    },
+    "bevel_depth": {
+      "type": "FLOAT",
+      "unit": "LENGTH",
+      "description": "Radius of the bevel geometry, not including extrusion"
+    },
+    "resolution_u": {
+      "type": "INT",
+      "unit": "NONE",
+      "description": "Number of computed points in the U direction between every pair of control points"
+    },
+    "render_resolution_u": {
+      "type": "INT",
+      "unit": "NONE",
+      "description": "Surface resolution in U direction used while rendering (zero uses preview resolution)"
+    },
+    "taper_radius_mode": {
+      "type": "ENUM",
+      "unit": "NONE",
+      "description": "Determine how the effective radius of the spline point is computed when a taper object is specified"
+    },
+    "use_map_taper": {
+      "type": "BOOLEAN",
+      "unit": "NONE",
+      "description": "Map effect of the taper object to the beveled part of the curve"
+    },
+    "bevel_factor_start": {
+      "type": "FLOAT",
+      "unit": "NONE",
+      "description": "Define where along the spline the curve geometry starts (0 for the beginning, 1 for the end)"
+    },
+    "bevel_factor_end": {
+      "type": "FLOAT",
+      "unit": "NONE",
+      "description": "Define where along the spline the curve geometry ends (0 for the beginning, 1 for the end)"
+    }
+  }
+}

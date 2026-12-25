@@ -1,0 +1,20 @@
+{
+  "version": "5.2.0 LTS",
+  "scene": "Scene",
+  "filepath": "",
+  "object_count": 3,
+  "working_space": "Linear Rec.709",
+  "view_transform": "AgX",
+  "context_mode": "OBJECT",
+  "research_names": {
+    "scenes": [],
+    "objects": [],
+    "meshes": [],
+    "materials": [],
+    "lights": [],
+    "cameras": [],
+    "worlds": [],
+    "images": [],
+    "node_groups": []
+  }
+}

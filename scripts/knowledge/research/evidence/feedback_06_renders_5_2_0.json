@@ -1,0 +1,173 @@
+{
+  "records": [
+    {
+      "case": "open",
+      "image": "runs/knowledge_pilot/feedback_06/open.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 16,
+      "hide_render": true,
+      "roughness": 0.0,
+      "visible_shadow": true,
+      "sha256": "ddc758de667f625f16e86e9474e12d189434eac93cdfd47c689f0da564cee93b"
+    },
+    {
+      "case": "clear",
+      "image": "runs/knowledge_pilot/feedback_06/clear.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 16,
+      "hide_render": false,
+      "roughness": 0.0,
+      "visible_shadow": true,
+      "sha256": "1acc9e9a66660e753d3bd659f044cca419a7f88e4188c747ea06385724a9ca4f"
+    },
+    {
+      "case": "rough",
+      "image": "runs/knowledge_pilot/feedback_06/rough.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 16,
+      "hide_render": false,
+      "roughness": 0.22,
+      "visible_shadow": true,
+      "sha256": "ab2ebed13ec84d4f552580610d16500f2ed0c2263fabcbc8f92ae00bb05ca3c2"
+    },
+    {
+      "case": "clear_shadow_override",
+      "image": "runs/knowledge_pilot/feedback_06/clear_shadow_override.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 16,
+      "hide_render": false,
+      "roughness": 0.0,
+      "visible_shadow": false,
+      "sha256": "023fad4bddddf1917e031a12e865db65869262fa8e992c1d6930a4d0a9974071"
+    },
+    {
+      "case": "flat_slab_roles_off",
+      "image": "runs/knowledge_pilot/feedback_06/flat_slab_roles_off.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 16,
+      "shadow_caustic_roles": false,
+      "planar_custom_corner_normals": true,
+      "pane_bevel": false,
+      "sha256": "a9a8e27bcf827dcb51cd3163bc71695d88dd77aabf59e9f5beb54833e3d223a7"
+    },
+    {
+      "case": "flat_slab_roles_on",
+      "image": "runs/knowledge_pilot/feedback_06/flat_slab_roles_on.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 16,
+      "shadow_caustic_roles": true,
+      "planar_custom_corner_normals": true,
+      "pane_bevel": false,
+      "sha256": "fb17cf2be7f34ad10a354e52e42cdfbfc85ea793061f3d7712cd1c178e82ec2a"
+    }
+  ],
+  "reopened": true,
+  "pane_thickness_m": 0.006,
+  "ior": 1.4500000476837158,
+  "pane_meshes": [
+    "Cube.113",
+    "Cube.114",
+    "Cube.115",
+    "Cube.116"
+  ],
+  "transmission_bounces": 12,
+  "reflective_caustics": true,
+  "refractive_caustics": true,
+  "saved_visible_shadow": true,
+  "reopened_shadow_caustic_roles": {
+    "sun": false,
+    "floor": false,
+    "panes": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "display_rgb_samples": {
+    "regions_xyxy": {
+      "lit_floor": [
+        300,
+        423,
+        325,
+        439
+      ],
+      "dark_floor": [
+        110,
+        408,
+        145,
+        425
+      ]
+    },
+    "cases": {
+      "open": {
+        "lit_floor": 86.08333333333333,
+        "dark_floor": 35.80336134453781
+      },
+      "clear": {
+        "lit_floor": 55.36333333333334,
+        "dark_floor": 38.30756302521009
+      },
+      "rough": {
+        "lit_floor": 55.45666666666666,
+        "dark_floor": 38.31036414565826
+      },
+      "clear_shadow_override": {
+        "lit_floor": 105.67833333333333,
+        "dark_floor": 41.168627450980395
+      },
+      "flat_slab_roles_off": {
+        "lit_floor": 55.36416666666667,
+        "dark_floor": 38.30812324929972
+      },
+      "flat_slab_roles_on": {
+        "lit_floor": 40.7075,
+        "dark_floor": 35.02633053221289
+      }
+    }
+  },
+  "blend_sha256": "927c603bd0f5976e6b94cca8a115c49b6a50159abc773186cfa95b24dd1bcdf0",
+  "source_sha256": {
+    "src/vrecon/scene/manual_window_glazing.py": "1b98eabf8bec55fe5d3c2d05a719c6eebcc692f30cb9fce1a353c56b60043ec5",
+    "src/vrecon/scene/manual_glazing_caustic.py": "9e7cd39483487bdca6ae651ea326aab7fc9dd610114f65fca93d298b269ab63a",
+    "src/vrecon/scene/manual_window_exterior.py": "9e5b2bc1d010aead73bd3a896c4387433ea9eea7da422c56ea89f89f2ed021bf",
+    "src/vrecon/scene/manual_room_light.py": "1ea248df83bb02a7b80f92756b0cde2de3f088aa92d908ed40fc5fafcaf636c8",
+    "src/vrecon/scene/manual_feedback_01.py": "91ff5843b0683bf0600992365a0103c98242224ebf22ab697eaebeef871230c4"
+  },
+  "manual_figure_sha256": {
+    "node-types_ShaderNodeCameraData.webp": "bedff2ed6e69b9a87db39f4a28cf06f195523e21f09db9ca5641110e667de460",
+    "node-types_ShaderNodeFresnel.webp": "da59d0559923b5e498d923ee56ee3943c5a196252fbed2a8cb9c00cb4d168c33",
+    "node-types_ShaderNodeLayerWeight.webp": "bfac90cefb674a22c209fcec98fec3004cff954b70276b5d1b37a35974b997d9",
+    "node-types_ShaderNodeHoldout.webp": "21fab06cd15266a5b45bda6ca87a029886da30be768d942236560c933e541ad0",
+    "render_shader-nodes_shader_holdout_example.jpg": "e058f88ae3eceba0c33165bc53a4f483094e9cba45d0a36ffa2acd507b497b09",
+    "render_shader-nodes_ray-portal-bsdf_gateway-example.jpg": "67524d9c69328441d4f8df9994c758e4b518abcf142c3158ac4d488066601cbb",
+    "render_shader-nodes_ray-portal-bsdf_portal-to-screen-example.jpg": "62c6fb818a12320ce36574ab96e055f3c79962d2f91c4bd7bfba5509ed12fb3b",
+    "render_shader-nodes_ray-portal-bsdf_portal-to-screen-nodes.jpg": "e2ce2bea8464ccb65bdc06a68f8d443e8793d958b53e1bc553cee565e744bd04",
+    "render_shader-nodes_ray-portal-bsdf_ray-augmentation-nodes.jpg": "81782312cfa7eb1821b1aa3e4f3060d95333ef07b138141c562ae066aba31ffb",
+    "render_shader-nodes_ray-portal-bsdf_simple-ray-offset-nodes.jpg": "571bb66a8461ab3d25d028146c60afa20bf56a242b2b0121846b6130413648fb",
+    "node-types_ShaderNodeRaycast.webp": "f651d0b48672bbf2fd67a7e9974c8c9cc4378dddcb6cc4f6a7b690e59dab5da4",
+    "node-types_ShaderNodeEeveeSpecular.webp": "b249802de70b640ad526c107e6ea0ef2a18caafef0d87ba66adfe1df78bbbc57"
+  },
+  "contact_sheet_sha256": {
+    "manual_0.png": "c51e72423c96ff9dbbf1aca6bae3702893c97b94f447d2af871509a63b91dd58",
+    "manual_1.png": "cfd75fb9f26dcfa098cad69648a860a25882d1087f1fe322abf80ab200420576"
+  }
+}

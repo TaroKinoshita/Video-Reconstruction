@@ -1,0 +1,30 @@
+# UV-mapped surface with explicit map identity and scale
+
+- Scope: Blender 5.2.0 LTS/Cycles CPU; planar/cube diagnostics, not a general unwrap or closed-prop builder.
+- Keep each prop's geometry editable and closed where required; this checker panel is only an open test surface.
+- Define surface axes, reference scale, texture image aspect and repeat versus unique-atlas policy first.
+- UV data is CORNER/FLOAT2: one coordinate per face corner, not universally four per face or one per vertex.
+- Current access: mesh.uv_layers[name].uv[i].vector. Shared vertices can have multiple UV coordinates.
+- Inspect actual layers/initial values: from_pydata had none; uv_layers.new initialized triangle coordinates in the control.
+- Seams guide Unwrap; marking seams alone did not alter existing UVs or disconnect geometry.
+- Actual Conformal cube unwrap changed editor-active TargetUV and preserved another render-active UV map.
+- Use explicit ShaderNodeUVMap.uv_map -> Image Texture Vector -> material shader/output.
+- Editor-active, render-active and explicitly named shader/modifier maps are distinct choices.
+- Diagnostic panel: 2 × 1 units, SquareUV0..1 gave 2:1 checker cells; MetricUV U0..2/V0..1 gave square cells.
+- This used an original 128² checker, REPEAT and Closest sampling; U>1 intentionally repeats, not a unique bake atlas.
+- Non-Color was a diagnostic image choice; do not copy it as an ordinary base-color texture preset.
+- A zeroed named map rendered uniform color despite a second valid map. Map existence is not mapping correctness.
+- Subdivide/Inset preserved tested affine UV and POINT float fields; Inset True/False did not differ in this control.
+- Do not infer preservation of nonlinear fields, categorical IDs, pins or arbitrary UV transfer from that result.
+- UV_WARP: set uv_layer, axes, center and transforms explicitly; source and evaluated UVs differ.
+- Tested direct offset U+.25; identity controllers no change; To X+1 relative to From produced UV U-1.
+- UV units are not physical lengths; controller movement and direct coordinate offset use different conventions.
+- Important LOD (inference): inspect checker stretch/density, hidden seams, map identity and edited field continuity.
+- Ordinary LOD (inference): simplify charts while retaining visible orientation and texture scale.
+- Background LOD (inference): reduce texture detail where image scale permits, preserving geometry and bindings.
+- Check: correct named map actually sampled? If no, inspect material links and active/map-target choices.
+- Check: cells/attributes correct after edits? If no, inspect actual corner values, units and operation settings.
+- For square texels, run the [UV stretch check](../../../../docs/CHECK_UV_STRETCH.md) on the evaluated mesh. A 2:1 panel measured 2.0 with a square image and 1.0 at matching aspect. Confirm the shader samples the checked map.
+- A low median can hide localized distortion. On a disposable copy, inspect the base surface, then thickness and subdivision. Check whether failed faces are visible before changing the layout.
+- Limits: complex islands, automatic packing/non-overlap, aspect correction, UV Project and general transfer unvalidated.
+- Details/checks: ../UV_POLICY_READING.md; evidence ../evidence/uv_policy_summary_5_2_0.json.

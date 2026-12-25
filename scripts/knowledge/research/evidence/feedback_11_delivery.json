@@ -1,0 +1,22 @@
+{
+  "transport": "MCP stdio",
+  "queries": [
+    {
+      "query": "window shadow softness and practical lamp pool",
+      "card": "window_key_practical_balance",
+      "application_conditions": 3
+    },
+    {
+      "query": "窓影の柔らかさ",
+      "card": "window_key_practical_balance",
+      "application_conditions": 3
+    },
+    {
+      "query": "ランプの光だまり",
+      "card": "window_key_practical_balance",
+      "application_conditions": 3
+    }
+  ],
+  "evidence_reference": "evidence/feedback_11_renders_5_2_0.json#/display_rgb_samples",
+  "model_calls": 0
+}

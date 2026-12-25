@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "04E",
+  "status": "local_metadata_only_no_server",
+  "coverage": "One new card; 36 of 67 cards normalized across twenty registries.",
+  "alias_status": "Project vocabulary, not model/retrieval-quality evaluated.",
+  "entries": [
+    {
+      "id": "uv_mapped_surface",
+      "search_phrases": [
+        "texture pattern stretches",
+        "pattern stretches on mesh",
+        "texture stretches",
+        "stretched texture",
+        "texture looks stretched",
+        "checker squares",
+        "squares turn into rectangles"
+      ],
+      "card": "cards/uv_mapped_surface.md",
+      "card_sha256": "778be3db7bdc13b8a2a109947ae2e88f4088c93d6b3aca2ef0c47d95ceaf34f7",
+      "tags": [
+        "UV",
+        "seam",
+        "corner domain",
+        "named map",
+        "texture stretch",
+        "UV warp",
+        "interpolation"
+      ],
+      "japanese_aliases": [
+        "模様が伸びる",
+        "UVマップ",
+        "シーム",
+        "別マップを使う",
+        "UVが変わる",
+        "属性補間"
+      ],
+      "symptoms": [
+        "UV map exists but texture is uniform",
+        "Checker is stretched",
+        "Wrong UV map sampled",
+        "Controller UV movement has opposite sign",
+        "Editing may alter UV data"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "12 local data/edit/modifier controls + actual Conformal Unwrap; three named-map Image Texture checker renders only.",
+      "mandatory_conditions": [
+        "Explicit CORNER UV map identity and shader/modifier target; editor-active, render-active and named bindings are distinct.",
+        "Define reference scale/image aspect/repeat versus atlas and image-role policy; diagnostic Non-Color is not a base-color preset. A layer or seam flag alone does not establish a correct layout.",
+        "Recheck necessary fields/maps after edits. Affine-field preservation and simple controller signs do not certify arbitrary transfer, IDs, topology or transforms."
+      ],
+      "source_sha256": {
+        "modeling/meshes/uv/unwrapping/seams.html": "bfdcaf32719b57d98b0c5078400875a794e68993673f873324021cba3a8cdcd7",
+        "modeling/meshes/uv/unwrapping/introduction.html": "0d6e40fd2823a9783b2ee5f99f18160cfd5f14f3109aafa62f05c5305bd55aec",
+        "modeling/meshes/uv/workflows/layout.html": "7506d9a9655a4714eeb9a61309be1e944d4d73ec56bf1c2f12b2ec6c27ffac58",
+        "modeling/meshes/uv/applying_image.html": "771f17709fb0cd93f2d7748a00093af8f3eab3e094f029e00ea3542d548a8b21",
+        "modeling/meshes/editing/uv.html": "f8d42b6c48a25ea40618f0487b7cadfd197fba92760e180df8af4ede17621c4c",
+        "modeling/modifiers/modify/uv_project.html": "b9bc2b2c4acdee7f351e253f5adcf333a20ad62c37a32eced807dbe2497b5f5f",
+        "modeling/modifiers/modify/uv_warp.html": "a8d3285bd6fae2d4127223dfe8828beb745dc1e3d93d58cdfe5d95da690e7e5c"
+      },
+      "detail_notes": "UV_POLICY_READING.md",
+      "pitfalls_and_checks": "UV_POLICY_READING.md",
+      "claims": [
+        {
+          "id": "corner-storage",
+          "statement": "Triangle/pentagon UV counts were 3/5; shared vertices carried multiple UV coordinates in CORNER storage.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/uv_policy_summary_5_2_0.json#/cases/triangle_ngon",
+          "supporting_evidence_refs": [
+            "evidence/uv_policy_summary_5_2_0.json#/cases/split_uv",
+            "evidence/uv_policy_api_5_2_0.json#/uv_layer_instance/layer_domain"
+          ]
+        },
+        {
+          "id": "seams-and-map-target",
+          "statement": "Seam marking retained UV values; actual Conformal Unwrap changed editor-active TargetUV and preserved render-active PreserveUV.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/uv_policy_summary_5_2_0.json#/cases/marked_seam",
+          "supporting_evidence_refs": [
+            "evidence/uv_policy_summary_5_2_0.json#/unwrap"
+          ]
+        },
+        {
+          "id": "binding-scale",
+          "statement": "Named-map binding produced collapsed, stretched or square checker cells on the same panel despite identical active-render map choice.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/uv_policy_summary_5_2_0.json#/cases/zero_uv",
+          "supporting_evidence_refs": [
+            "evidence/uv_policy_summary_5_2_0.json#/cases/map_square",
+            "evidence/uv_policy_summary_5_2_0.json#/cases/map_metric",
+            "evidence/uv_policy_renders_5_2_0.json#/records/0",
+            "evidence/uv_policy_renders_5_2_0.json#/records/1",
+            "evidence/uv_policy_renders_5_2_0.json#/records/2",
+            "evidence/uv_policy_checker_pixels_5_2_0.json#/map_square",
+            "evidence/uv_policy_checker_pixels_5_2_0.json#/map_metric"
+          ]
+        },
+        {
+          "id": "affine-propagation",
+          "statement": "Selected Subdivide/Inset controls retained affine UV and POINT float fields; Inset True/False did not differ in this test.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/uv_policy_summary_5_2_0.json#/cases/subdivide",
+          "supporting_evidence_refs": [
+            "evidence/uv_policy_summary_5_2_0.json#/cases/inset_interpolate",
+            "evidence/uv_policy_summary_5_2_0.json#/cases/inset_no_interpolate"
+          ]
+        },
+        {
+          "id": "warp-conventions",
+          "statement": "Direct offset U+.25, identity controllers and To X+1 yielding UV U-1 had distinct evaluated/source behavior.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/uv_policy_summary_5_2_0.json#/cases/warp_offset",
+          "supporting_evidence_refs": [
+            "evidence/uv_policy_summary_5_2_0.json#/cases/warp_identity",
+            "evidence/uv_policy_summary_5_2_0.json#/cases/warp_controller"
+          ]
+        },
+        {
+          "id": "uv-transfer-check",
+          "statement": "A scaled plane with square UV bounds had peak stretch 2.0 at square image aspect and 1.0 at aspect 2. Missing and collapsed maps failed.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/transfer_checks_2026_12_14.json#/uv"
+        },
+        {
+          "id": "throw-uv-stages",
+          "statement": "At the diagnostic limit of 1.2, 8781 of 44880 evaluated chair throw triangles exceeded the ratio and 313 of 5400 still exceeded it with Subsurf and Solidify disabled. Visibility is unmeasured.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/transfer_checks_2026_12_14.json#/throw_stages"
+        }
+      ]
+    }
+  ]
+}

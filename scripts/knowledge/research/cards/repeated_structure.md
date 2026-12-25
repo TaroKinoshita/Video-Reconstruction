@@ -1,0 +1,30 @@
+# Repeated structural features: distinguish the two Array systems
+
+- Status: new Line/Circle/randomized instances rendered; new/legacy spacing and selected counts checked in Blender 5.2.0.
+- Before building, decide whether copies are one procedural assembly or independently editable scene objects.
+- For independent books/chairs/props, prefer separate linked-mesh objects or a deliberately validated conversion workflow.
+- New Array is the installed official `Array` Geometry Nodes asset on a `NODES` modifier; it is not native `ARRAY`.
+- Load the local matching-version node group, assign `modifier.node_group`, and inspect its interface. No universal file path is assumed.
+- Resolve an INPUT socket by name and socket type, then set `getattr(modifier.properties.inputs, socket.identifier).value`.
+- In this 5.2.0 runtime, `modifier['Socket_5']=...` failed; do not copy old ID-property input code.
+- Identifiers belong to the asset snapshot. Two Randomize Scale inputs require distinguishing Float from Vector sockets.
+- Tested Line: Shape `Line`, Offset Method `Offset`, Count `5`, Translation `(0.55,0,0)`; illustrative spacing/count only.
+- Tested Circle: Shape `Circle`, Count `8`, Radius `1.2`, Central Axis `Z`, Align Rotation true; not a standard furniture layout.
+- Choose intended source dimensions at unit scale: owner scale X=2 doubled world spacing in the tested Line setup.
+- Explicitly choose Realize Instances. Its default was true in this asset; false retained visible instance output.
+- With realization false, owner mesh vertices can be zero while copies render correctly; inspect dependency-graph instances too.
+- Realization makes geometry, not separate scene objects. Merge additionally needs realization; neither proves per-prop editability.
+- For a repeated rounded feature, source Bevel → Array instances can reuse the rounded geometry; this stack was rendered.
+- Randomization is optional: bounded XY offset/Z rotation/scale and Seed `7` were tested; keep source contact/clearance appropriate.
+- Same source/count/settings/seed repeated identically in the probe; seed changes altered geometry. No arbitrary topology/animation guarantee.
+- Legacy native `ARRAY` uses `fit_type`, `count`, `relative_offset_displace`, `constant_offset_displace`, and other direct properties.
+- Legacy Relative and Constant offsets add; explicitly disable the component not intended. Fit Curve controls count, not automatic bending.
+- Important LOD (inference): retain required count/spacing, silhouette and clearance; choose per-copy editability before optimizing representation.
+- Ordinary/background LOD (inference): simplify source geometry, not evidence-based count or scene closure; inspect distant aliasing.
+- Failure: wrong spacing → inspect bounds, active offset methods, owner scale, and asset/native implementation.
+- Failure: copies absent from a mesh-only check → inspect instance output before rebuilding geometry.
+- Check: are count/spacing/orientation right in the render? If no, fix the appropriate arrangement controls.
+- Check: can each semantic prop be edited as required? If no, change representation; Realize alone is insufficient.
+- Sources: new/legacy Array, Geometry Nodes Modifier, Instances, and Duplicate Linked pages in `../CONSTRUCTION_READING.md`.
+- Evidence: `../evidence/array_asset_5_2_0.json`, `../evidence/construction_probe_5_2_0.json`, rendered `array_comparison.png`.
+- Limits: Curve/Transform arrangements, all random modes, merge/UV/cap corner cases, performance and stable animation identities remain open.

@@ -77,3 +77,23 @@ def test_mark_refuses_na_on_required(tmp_path):
     with pytest.raises(SystemExit) as e:
         k.cmd_mark(str(tmp_path), "c", "S1", "na", "brief says rests freely", None)
     assert "required" in str(e.value.code)
+
+
+def test_review_and_changed_render_are_not_passes(tmp_path, capsys):
+    k = kuse()
+    checker = {"check_x.py": "src/x.py"}
+    plan(tmp_path, [], checker)
+    record = dict(checker="check_x.py", status="review", scene=k.scene_hash(str(tmp_path)))
+    plan(tmp_path, [], checker, [record])
+    with pytest.raises(SystemExit) as result:
+        k.cmd_gate(str(tmp_path))
+    assert result.value.code == 2
+    assert json.loads(capsys.readouterr().out)["gate"] == "review"
+    image = tmp_path / "final.png"
+    image.write_bytes(b"new")
+    record.update(status="pass", image=str(image), image_sha256="old")
+    plan(tmp_path, [], checker, [record])
+    with pytest.raises(SystemExit) as result:
+        k.cmd_gate(str(tmp_path))
+    assert result.value.code == 1
+    assert "image changed" in capsys.readouterr().out

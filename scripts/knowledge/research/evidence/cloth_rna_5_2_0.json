@@ -1,0 +1,218 @@
+{
+  "version": "5.2.0 LTS",
+  "nodes": {
+    "ShaderNodeBsdfSheen": {
+      "inputs": [
+        {
+          "name": "Color",
+          "id": "Color",
+          "type": "RGBA",
+          "enabled": true,
+          "value": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1
+          ]
+        },
+        {
+          "name": "Roughness",
+          "id": "Roughness",
+          "type": "VALUE",
+          "enabled": true,
+          "value": 0.5
+        },
+        {
+          "name": "Normal",
+          "id": "Normal",
+          "type": "VECTOR",
+          "enabled": true,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Weight",
+          "id": "Weight",
+          "type": "VALUE",
+          "enabled": false,
+          "value": 0
+        }
+      ],
+      "enums": {
+        "distribution": [
+          "ASHIKHMIN",
+          "MICROFIBER"
+        ]
+      },
+      "scalar_properties": {}
+    },
+    "ShaderNodeBsdfTranslucent": {
+      "inputs": [
+        {
+          "name": "Color",
+          "id": "Color",
+          "type": "RGBA",
+          "enabled": true,
+          "value": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1
+          ]
+        },
+        {
+          "name": "Normal",
+          "id": "Normal",
+          "type": "VECTOR",
+          "enabled": true,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Weight",
+          "id": "Weight",
+          "type": "VALUE",
+          "enabled": false,
+          "value": 0
+        }
+      ],
+      "enums": {},
+      "scalar_properties": {}
+    },
+    "ShaderNodeNormalMap": {
+      "inputs": [
+        {
+          "name": "Strength",
+          "id": "Strength",
+          "type": "VALUE",
+          "enabled": true,
+          "value": 1
+        },
+        {
+          "name": "Color",
+          "id": "Color",
+          "type": "RGBA",
+          "enabled": true,
+          "value": [
+            0.5,
+            0.5,
+            1,
+            1
+          ]
+        }
+      ],
+      "enums": {
+        "space": [
+          "TANGENT",
+          "OBJECT",
+          "WORLD",
+          "BLENDER_OBJECT",
+          "BLENDER_WORLD"
+        ],
+        "convention": [
+          "OPENGL",
+          "DIRECTX"
+        ],
+        "base": [
+          "ORIGINAL",
+          "DISPLACED"
+        ]
+      },
+      "scalar_properties": {
+        "space": "TANGENT",
+        "uv_map": "",
+        "convention": "OPENGL",
+        "base": "DISPLACED"
+      }
+    },
+    "ShaderNodeTangent": {
+      "inputs": [],
+      "enums": {
+        "direction_type": [
+          "RADIAL",
+          "UV_MAP"
+        ],
+        "axis": [
+          "X",
+          "Y",
+          "Z"
+        ]
+      },
+      "scalar_properties": {
+        "direction_type": "RADIAL",
+        "axis": "Z",
+        "uv_map": ""
+      }
+    },
+    "ShaderNodeTexImage": {
+      "inputs": [
+        {
+          "name": "Vector",
+          "id": "Vector",
+          "type": "VECTOR",
+          "enabled": true,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "enums": {
+        "projection": [
+          "FLAT",
+          "BOX",
+          "SPHERE",
+          "TUBE"
+        ],
+        "interpolation": [
+          "Linear",
+          "Closest",
+          "Cubic",
+          "Smart"
+        ],
+        "extension": [
+          "REPEAT",
+          "EXTEND",
+          "CLIP",
+          "MIRROR"
+        ]
+      },
+      "scalar_properties": {}
+    },
+    "ShaderNodeMixShader": {
+      "inputs": [
+        {
+          "name": "Factor",
+          "id": "Fac",
+          "type": "VALUE",
+          "enabled": true,
+          "value": 0.5
+        },
+        {
+          "name": "Shader",
+          "id": "Shader",
+          "type": "SHADER",
+          "enabled": true,
+          "value": null
+        },
+        {
+          "name": "Shader",
+          "id": "Shader_001",
+          "type": "SHADER",
+          "enabled": true,
+          "value": null
+        }
+      ],
+      "enums": {},
+      "scalar_properties": {}
+    }
+  },
+  "observed_on": "2026-12-05"
+}

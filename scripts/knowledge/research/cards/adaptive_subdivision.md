@@ -1,0 +1,22 @@
+# Adaptive geometry — Cycles 5.2
+- Scope: actual PIXEL/OBJECT renders on 5.2.0 CPU; no performance certification.
+- Add Subsurf to an editable mesh; set `use_adaptive_subdivision=True`.
+- Set `adaptive_space='PIXEL'` and `adaptive_pixel_size` for screen-space targets.
+- Or OBJECT plus `adaptive_object_edge_length` for object-space edge targets.
+- Manual requires/recommends OBJECT for instances; instances not tested here.
+- Set `scene.cycles.dicing_rate`; `preview_dicing_rate` is a separate preview control.
+- Bound `max_subdivisions`; it can stop refinement before reaching the desired target.
+- `offscreen_dicing_scale` affects off-camera shadow/reflection quality as well as memory.
+- `dicing_camera` exists; its animation stability was not tested.
+- Test fixture: PIXEL=2 or OBJECT edge=.03, multiplier=1, max=6; not production defaults.
+- Edge length is object-space; convert scene units/owner transforms before physical estimates.
+- Important LOD (inference): refine required outline/shadow detail and alternate views first.
+- Ordinary LOD (inference): relax targets only after matched-view comparisons.
+- Background LOD (inference): use simpler geometry when required visible features survive.
+- Adaptive subdivision controls geometry; `use_adaptive_sampling` controls rays.
+- `scene.cycles.feature_set` is absent in tested 5.2.0; avoid obsolete setup assumptions.
+- Failure: instance detail varies → inspect PIXEL reference and consider OBJECT.
+- Failure: finer target changes nothing → inspect cap and texture frequency.
+- Check: do alternate views/reflections retain relief? If no, inspect targets/offscreen rate.
+- Sources: Subdivision Surface, Cycles Render Subdivision; `../DISPLACEMENT_READING.md`.
+- Evidence: `../evidence/displacement_rna_5_2_0.json`, `../evidence/displacement_renders_5_2_0.json`.

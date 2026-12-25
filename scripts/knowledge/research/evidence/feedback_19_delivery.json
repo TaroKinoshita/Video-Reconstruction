@@ -1,0 +1,8 @@
+{
+  "transport": "MCP stdio",
+  "query": "merge by distance preserve panel gaps and UVs",
+  "card": "mesh_weld_preserve_panel_gaps",
+  "scope": "tested_runtime_only",
+  "evidence_reference": "evidence/feedback_19_geometry_5_2_0.json#/measurement_summary",
+  "model_calls": 0
+}

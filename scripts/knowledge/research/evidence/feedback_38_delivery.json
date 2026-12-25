@@ -1,0 +1,12 @@
+{
+  "transport": "local MCP stdio",
+  "query": "claws float off the ball",
+  "top_card": "weighted_claw_surface_contact",
+  "units": 468,
+  "corpus_revision": "7975eb43c0d100f053942562e2b7608de17f220cd9945272ddcea614fbe982aa",
+  "resolved": [
+    "evidence/feedback_38_renders_5_2_0.json#/comparison",
+    "evidence/feedback_38_renders_5_2_0.json#/records",
+    "evidence/feedback_38_renders_5_2_0.json#/cases"
+  ]
+}

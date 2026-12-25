@@ -1,0 +1,29 @@
+{
+  "mcpServers": {
+    "blender-knowledge-pilot": {
+      "type": "stdio",
+      "command": "C:/Users/kinos/OneDrive/デスクトップ/MyProject/Video-Reconstruction/.venv/Scripts/python.exe",
+      "args": [
+        "-X",
+        "utf8",
+        "-m",
+        "vrecon.knowledge_mcp"
+      ],
+      "env": {
+        "PYTHONUTF8": "1"
+      }
+    },
+    "blender-pilot": {
+      "type": "stdio",
+      "command": "C:/Users/kinos/OneDrive/デスクトップ/MyProject/Video-Reconstruction/.venv/Scripts/python.exe",
+      "args": [
+        "-X",
+        "utf8",
+        "C:/Users/kinos/OneDrive/デスクトップ/MyProject/Video-Reconstruction/scripts/knowledge/pilot/execution_server.py"
+      ],
+      "env": {
+        "PYTHONUTF8": "1"
+      }
+    }
+  }
+}

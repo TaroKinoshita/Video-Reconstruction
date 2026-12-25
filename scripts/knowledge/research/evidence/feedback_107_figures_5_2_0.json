@@ -1,0 +1,13 @@
+{
+  "scope": "Blender 5.2 command line, deployment, rotation modes and Advanced references",
+  "manual_figure_sha256": {
+    "advanced_command-line_launch_linux_console.png": "f5690028e04f4c1e708f67852b39753d84ab777f5a9765b314e238c71f5a118e",
+    "advanced_command-line_launch_linux_kde.png": "18bd51b080626c792fcb7b940d4c95d931db2cdf3ab6c508a763ce9aeb83ff7b",
+    "advanced_command-line_launch_macos_mac.png": "488bde98772b8baba4d70199253f904c0bd6ca662ab5ec66a670ac97b97f7fa7",
+    "advanced_command-line_launch_windows_console.png": "787420d012aa4462e512854e5b12175e6a89a6473b21694b76018887d0433d20",
+    "advanced_deploying-blender_system-extensions.png": "2ea0c63918108ca967a2eecdc0c2774908c874ff7d3bc6f3ba4e0b745ccb527b"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "9d3654946d45e257c359dd9c5edc70f84a871ad7bd06e6a3c86cc5d6d108ac28"
+  }
+}

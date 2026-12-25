@@ -1,0 +1,12 @@
+{
+  "transport": "local MCP stdio",
+  "query": "book spine lettering is unreadable",
+  "top_card": "book_spine_lettering_fit",
+  "units": 574,
+  "corpus_revision": "58513845d6db2677f98a05934ef4fc44cab940d80f5818260f73bd22e6cb10ce",
+  "resolved": [
+    "evidence/feedback_45_renders_5_2_0.json#/comparison",
+    "evidence/feedback_45_renders_5_2_0.json#/records",
+    "evidence/feedback_45_renders_5_2_0.json#/cases"
+  ]
+}

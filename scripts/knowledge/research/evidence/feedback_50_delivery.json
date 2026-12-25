@@ -1,0 +1,13 @@
+{
+  "transport": "local MCP stdio",
+  "queries": [
+    "Attach Hair Curves to Surface",
+    "brass nailheads overlap on a curved rail"
+  ],
+  "source": "source:modeling/geometry_nodes/hair/utility/attach_hair_curves_to_surface.html",
+  "source_rank": 1,
+  "unit_status": "source_only",
+  "top_card": "circular_trim_end_clearance",
+  "units": 726,
+  "corpus_revision": "fcd83d73b731be7fa3038e502d296b14b81a8a54da74e04a5da991cfd4960de7"
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F20",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Seven mesh transform pages, twelve figures and five evaluated panel bevel cases in one recipe.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "bevel_preserve_narrow_panel_strip",
+      "card": "cards/bevel_preserve_narrow_panel_strip.md",
+      "card_sha256": "639b08194e3f95299deb3cafff5089f4a360830d8d8b2f6ca5aa28bb097c9148",
+      "tags": [
+        "bevel preserve narrow strip",
+        "weighted bevel near support edge",
+        "clamp overlap zero area face"
+      ],
+      "search_phrases": [
+        "bevel preserve narrow strip"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "A bevel collapses the adjacent narrow face",
+        "Bevel is smaller than the requested width"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "NOT_APPLICABLE",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Evaluated mesh evidence for one weighted edge, Offset width and three segments.",
+      "mandatory_conditions": [
+        "Confirm effective width mode, edge weights and the shortest adjacent face span.",
+        "Measure the evaluated setback and adjacent face area before applying the modifier.",
+        "If the narrow strip collapses, reduce the width or move the support edge and check the evaluated result again."
+      ],
+      "application_checks": [
+        "Confirm effective width mode, edge weights and the shortest adjacent face span.",
+        "Measure the evaluated setback and adjacent face area before applying the modifier.",
+        "If the narrow strip collapses, reduce the width or move the support edge and check the evaluated result again."
+      ],
+      "detail_notes": "FEEDBACK_20_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_20_READING.md",
+      "source_sha256": {
+        "modeling/meshes/editing/vertex/bevel_vertices.html": "5a6284daee1c2e5c30f027ae3eba582f2f10bc8d59badc89f72ea41e68c3dcfa",
+        "modeling/modifiers/generate/bevel.html": "9c7af968933392f81c7e002fe588bd3b4989cac53703fc5e127f4f5ef1ee9439"
+      },
+      "claims": [
+        {
+          "id": "bevel-reaches-adjacent-strip",
+          "statement": "The narrow strip collapsed in both Clamp Overlap states at the same requested offset. Reducing the request or widening the strip preserved its area.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/feedback_20_geometry_5_2_0.json#/measurement_summary",
+          "supporting_evidence_refs": [
+            "evidence/feedback_20_geometry_5_2_0.json#/cases"
+          ]
+        },
+        {
+          "id": "inlay-visibility-close-up",
+          "statement": "In the fixed Cycles close-up the zero-area strip left no dark inlay band, while the cases with surviving strip area showed one.",
+          "scope": "Blender 5.2.0 LTS, Cycles CPU, 8 samples, one ortho close-up and contrasting inlay material.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_21_renders_5_2_0.json#/dark_inlay_band",
+          "supporting_evidence_refs": [
+            "evidence/feedback_21_renders_5_2_0.json#/records/0",
+            "evidence/feedback_21_renders_5_2_0.json#/records/1",
+            "evidence/feedback_21_renders_5_2_0.json#/records/2"
+          ]
+        }
+      ]
+    }
+  ]
+}

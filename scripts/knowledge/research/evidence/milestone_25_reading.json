@@ -1,0 +1,480 @@
+{
+  "date": "2026-12-06",
+  "pages": [
+    {
+      "page": "modeling/meshes/uv/editing.html",
+      "source_sha256": "6945a4f941a7471145f0c0f6e7d2ea2f8b3f27048e9f4f02b219ad880b86c6e8",
+      "text_sha256": "6646033d0b2a059a524c76530f0f08ca310391a182c0c062e35d399a28b8c5b7",
+      "figures_pending": [
+        "modeling_meshes_uv_tools_rip_before.png",
+        "modeling_meshes_uv_tools_rip_after.png",
+        "addons_import-export_mesh-uv-layout_uv-editor.png",
+        "addons_import-export_mesh-uv-layout_export.png",
+        "addons_import-export_mesh-uv-layout_export-panel.png"
+      ],
+      "group": 1
+    },
+    {
+      "page": "modeling/meshes/uv/workflows/udims.html",
+      "source_sha256": "77641a43b93999a89baafa77068ad980535ae114c1d56ea3c4d43400e013e3b2",
+      "text_sha256": "67957d5624dca1e169ed84aae05efe44ec631a79386682b5998814208fea97d7",
+      "figures_pending": [],
+      "group": 1
+    },
+    {
+      "page": "modeling/modifiers/modify/data_transfer.html",
+      "source_sha256": "3e9734282c066d92057ae32b471972db7a8d4bbde4e4b3b1faad0bbb680a486c",
+      "text_sha256": "843140431e7079e27d8eea8bf9320cae63db283f44573a1e853cd833bdae7b43",
+      "figures_pending": [
+        "modeling_modifiers_modify_data-transfer_example.png"
+      ],
+      "group": 1
+    },
+    {
+      "page": "scene_layout/object/editing/link_transfer/transfer_mesh_data.html",
+      "source_sha256": "13b774a2273ca5b7f812b662974126ecff2cafe505abedd1e5fc5ad10899f6cc",
+      "text_sha256": "b2c881c1d3060802aca8b595bef777cb682fc4daf44413f462584c678651cd6a",
+      "figures_pending": [
+        "scene-layout_object_editing_link-transfer_transfer-mesh-data_menu.png"
+      ],
+      "group": 1
+    },
+    {
+      "page": "scene_layout/object/editing/link_transfer/transfer_mesh_data_layout.html",
+      "source_sha256": "cc576a4c6cb8aa7227d1c87a20ee8f0f4c91da38d04b27f823e7bc214b8c5e59",
+      "text_sha256": "891812bb5e30724d6cd8d33abf3fa16a50d1ce8983561082d797cc91730d1b0c",
+      "figures_pending": [
+        "scene-layout_object_editing_link-transfer_transfer-mesh-data_menu.png"
+      ],
+      "group": 1
+    },
+    {
+      "page": "scene_layout/object/editing/link_transfer/link_data.html",
+      "source_sha256": "06960a730d63193f4a827d3c4fe12f99bbc9d27e7ed1d542f1b2ef659f88408b",
+      "text_sha256": "f57eb36d9137bc9585cdc9b441853d783f6296056ef564c3faf84a5be9ee86f5",
+      "figures_pending": [],
+      "group": 1
+    },
+    {
+      "page": "modeling/meshes/properties/custom_data.html",
+      "source_sha256": "c7daa4cc2d235c75272f07a0b9c5e3d858a008452589566d50caecea8da49021",
+      "text_sha256": "8568d2d6c6af023fd8a3475f371c575975150374ad492c2f4830a819951f74d2",
+      "figures_pending": [],
+      "group": 1
+    },
+    {
+      "page": "modeling/meshes/properties/object_data.html",
+      "source_sha256": "49e04b785100361b6dbeccaf907b63b0d1c5663d21a8100cc9f1c1016a16318b",
+      "text_sha256": "bfe7e23b8d5cc13ddc2582266b0780e6bbbfa956f08b521b9ab67f8e6d7f53f6",
+      "figures_pending": [],
+      "group": 1
+    },
+    {
+      "page": "modeling/modifiers/normals/normal_edit.html",
+      "source_sha256": "bc811d5e25c47b3107ca7d0c7e12012956c16df8cb3b64ad1f44a0df86918b26",
+      "text_sha256": "16850b313f2be5737047717d35dcb0ab9ebc0ed9e0c2979403a37818ce39ea60",
+      "figures_pending": [
+        "modeling_modifiers_modify_normal-edit_panel.png",
+        "modeling_modifiers_modify_normal-edit_example.jpg"
+      ],
+      "group": 1
+    },
+    {
+      "page": "modeling/modifiers/deform/shrinkwrap.html",
+      "source_sha256": "f29f9b612d6534fd4ed0c198259be4cb231fdf8df833bbb0f7fc0ac99b5b17ff",
+      "text_sha256": "438311ac67b4f3ff58fad20ba9cc27805ed1e3207f94165b942397e91d100dfc",
+      "figures_pending": [
+        "modeling_modifiers_deform_shrinkwrap_nearest-surface-point.png",
+        "modeling_modifiers_deform_shrinkwrap_project.png",
+        "modeling_modifiers_deform_shrinkwrap_nearest-vertex.png",
+        "modeling_modifiers_deform_shrinkwrap_normal-project.png"
+      ],
+      "group": 1
+    },
+    {
+      "page": "modeling/modifiers/deform/simple_deform.html",
+      "source_sha256": "2c3dbe20f40ef8ed61d119f40d9b46d596b3bfe6462e65f21888039fec99ea03",
+      "text_sha256": "42d8ce9527cf4b062d742cfb5a5bb31c3122f9c8f9b758fa766e706b14b798e2",
+      "figures_pending": [
+        "modeling_modifiers_deform_simple-deform_intro.png",
+        "modeling_modifiers_deform_simple-deform_twist.png",
+        "modeling_modifiers_deform_simple-deform_bend.png",
+        "modeling_modifiers_deform_simple-deform_taper.png",
+        "modeling_modifiers_deform_simple-deform_stretch.png",
+        "modeling_modifiers_deform_simple-deform_bend-1.png",
+        "modeling_modifiers_deform_simple-deform_bend-2.png",
+        "modeling_modifiers_deform_simple-deform_bend-3.png",
+        "modeling_modifiers_deform_simple-deform_bend-4.png"
+      ],
+      "group": 2
+    },
+    {
+      "page": "modeling/modifiers/deform/curve.html",
+      "source_sha256": "7bae6651e8507910fb2a893cd225897e071f0beb83aff5862506fc52c7ab88d6",
+      "text_sha256": "2db931cff8a4ab2d9e4767777129c2d8ea0ad5c3160b78b78fb600f3a7554539",
+      "figures_pending": [
+        "modeling_modifiers_deform_curve_panel.png",
+        "modeling_modifiers_deform_curve_example-edit-curve.png",
+        "modeling_modifiers_deform_curve_example-monkeyoncurve1.png",
+        "modeling_modifiers_deform_curve_example-monkeyoncurve2.png"
+      ],
+      "group": 2
+    },
+    {
+      "page": "modeling/modifiers/deform/lattice.html",
+      "source_sha256": "f8c7e3743f8b6a358651d99e23f3e8c4c0d445054ac5e279d1bc0e82ad7a1ea1",
+      "text_sha256": "71159408fa6ea84cfa7799f3b6aceefee9201b58599963fd6f4533930e9fcbaf",
+      "figures_pending": [
+        "modeling_modifiers_deform_lattice_panel.png"
+      ],
+      "group": 2
+    },
+    {
+      "page": "modeling/modifiers/deform/mesh_deform.html",
+      "source_sha256": "1937bd9758dbb6f73a834a499a55bf4a04f20839d9813ea966c140910f00114c",
+      "text_sha256": "9c6268bae5318cacc40010b41a0b8366fc2961357d996dbda0150104d4e41683",
+      "figures_pending": [
+        "modeling_modifiers_deform_mesh-deform_panel.png"
+      ],
+      "group": 2
+    },
+    {
+      "page": "modeling/modifiers/deform/surface_deform.html",
+      "source_sha256": "8eac933a4f86b7371c4f16efa4f3f59637ebe0b39c32fc4986715a8980aa6b95",
+      "text_sha256": "c2f36629d33bca753bf52f8d40d99f54605c3f65a5dc68f1ec77eaa28cf15b04",
+      "figures_pending": [
+        "modeling_modifiers_deform_surface-deform_panel.png",
+        "modeling_modifiers_deform_surface-deform_example.png"
+      ],
+      "group": 2
+    },
+    {
+      "page": "modeling/modifiers/deform/cast.html",
+      "source_sha256": "9fa390a2ec0ec9e901729ae30a58c33cc34292767172f202db0c8ba219cd172a",
+      "text_sha256": "0497854a845084c39ec57873700b0ee4602e5884f25c057ea377bcb2553278a1",
+      "figures_pending": [
+        "modeling_modifiers_deform_cast_panel.png",
+        "modeling_modifiers_deform_cast_example.jpg"
+      ],
+      "group": 2
+    },
+    {
+      "page": "modeling/modifiers/deform/smooth.html",
+      "source_sha256": "ff85fb9a7137c0a9d06305428541d74175127343efadd46f2bc609a6493e7108",
+      "text_sha256": "bbba1d5b836487a12bd3eae6c3addaab9836cfbd74d0f59c01e86fe8285747e4",
+      "figures_pending": [
+        "modeling_modifiers_deform_smooth_panel.png",
+        "modeling_modifiers_deform_smooth_mesh-before.png",
+        "modeling_modifiers_deform_smooth_mesh-one-iteration.png",
+        "modeling_modifiers_deform_smooth_mesh-ten-iterations.png"
+      ],
+      "group": 2
+    },
+    {
+      "page": "modeling/modifiers/deform/corrective_smooth.html",
+      "source_sha256": "7454397994ad797e97b8e2c40bb29c23449132f3a02070f9701d183d28b3d3b6",
+      "text_sha256": "5a43ce29b38bdae43de288536fd69266e0f9cf22d64271884fc086d4f09999c7",
+      "figures_pending": [
+        "modeling_modifiers_deform_corrective-smooth_panel.png",
+        "modeling_modifiers_deform_corrective-smooth_example-pose-before.png",
+        "modeling_modifiers_deform_corrective-smooth_example-pose-after.png"
+      ],
+      "group": 2
+    },
+    {
+      "page": "modeling/modifiers/deform/laplacian_smooth.html",
+      "source_sha256": "e1f4da7cb0786441f488339bd6e6293d78ebb4be678117d3b41d42a8615dbe9a",
+      "text_sha256": "1951f8b8d4b814ecba6b3d9b4bace36b7f9e986e582e28ae11195e4d4b468d47",
+      "figures_pending": [
+        "modeling_modifiers_deform_laplacian-smooth_panel.png",
+        "modeling_modifiers_deform_laplacian-smooth_repeat0.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_repeat1.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_repeat5.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_repeat10.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_cube-axis.png",
+        "modeling_modifiers_deform_laplacian-smooth_cube-repeat1.png",
+        "modeling_modifiers_deform_laplacian-smooth_cube-repeat5.png",
+        "modeling_modifiers_deform_laplacian-smooth_cube-repeat10.png",
+        "modeling_modifiers_deform_laplacian-smooth_camel-repeat0.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_camel-repeat1.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_camel-repeat5.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_camel-repeat10.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_cube-axis-xyz.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_cube-axis-xy.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_cube-axis-x.png",
+        "modeling_modifiers_deform_laplacian-smooth_t-axis.png",
+        "modeling_modifiers_deform_laplacian-smooth_t-axis-xyz.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_t-axis-xy.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_t-axis-x.png",
+        "modeling_modifiers_deform_laplacian-smooth_lambda0-5.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_lambda.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_lambda5-0.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_cube-lambda0-0.png",
+        "modeling_modifiers_deform_laplacian-smooth_cube-lambda1-0.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_cube-lambda10-0.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_cube-lambda50-0.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_camel-lambda20-0.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_camel-lambda50-0.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_camel-lambda300-0.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_border0-0.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_border1-0.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_border.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_border10-0.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_cube-border0-0.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_cube-border1-0.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_cube-border5-0.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_cube-border20-0.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_cup-0-0.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_cup-20-0.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_cup-50-0.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_cup-200-0.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_cube-volume-false.png",
+        "modeling_modifiers_deform_laplacian-smooth_cube-volume-true.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_cube-volume2-false.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_cube-volume2-true.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_monkey-normalized0.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_monkey-normalized1.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_monkey-normalized2.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_monkey-normalized3.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_femme-paint.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_femme-wgroup.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_t-paint.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_t-wgroup.png",
+        "modeling_modifiers_deform_laplacian-smooth_camel-vertex1.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_camel-vertex2.jpg",
+        "modeling_modifiers_deform_laplacian-smooth_camel-vertex3.jpg"
+      ],
+      "group": 2
+    },
+    {
+      "page": "modeling/modifiers/generate/multiresolution.html",
+      "source_sha256": "afc23bc4609d1954c947843aaea82c26fad4bebcae1098c751ea10a62de6a72b",
+      "text_sha256": "646c2ad96044268e5a4db41479774a74b5a27991a174eac1dce8f9b1d51f310e",
+      "figures_pending": [
+        "modeling_modifiers_generate_multiresolution_panel.png"
+      ],
+      "group": 2
+    },
+    {
+      "page": "modeling/modifiers/generate/decimate.html",
+      "source_sha256": "086c13ba8bb8aa439e51dccec70150646bd5c1151384ae67ad7ecb8662d5f614",
+      "text_sha256": "b26d92af0d44c324b5c1c68be05512a47f0807948bd7d572f512d05713d5d4fd",
+      "figures_pending": [
+        "modeling_modifiers_generate_decimate_panel-collapse.png",
+        "modeling_modifiers_generate_decimate_panel-un-subdivide.png",
+        "modeling_modifiers_generate_decimate_panel-planar.png"
+      ],
+      "group": 3
+    },
+    {
+      "page": "modeling/modifiers/generate/remesh.html",
+      "source_sha256": "58cef97a836e1874fbae0d86c19d097333fc3b7e9cf22f6ead353d78cc691a2c",
+      "text_sha256": "84781fe34666da961f9fc17fac4b3e2b5f5453b26807b16a36caeb69173c285f",
+      "figures_pending": [
+        "modeling_modifiers_generate_remesh_panel.png",
+        "modeling_modifiers_generate_remesh_example-none.png",
+        "modeling_modifiers_generate_remesh_example-blocks-depth-3.png",
+        "modeling_modifiers_generate_remesh_example-smooth-depth-3.png",
+        "modeling_modifiers_generate_remesh_example-sharp-depth-2.png",
+        "modeling_modifiers_generate_remesh_example-sharp-depth-3.png",
+        "modeling_modifiers_generate_remesh_example-sharp-depth-4.png",
+        "modeling_modifiers_generate_remesh_example-text-topology.png"
+      ],
+      "group": 3
+    },
+    {
+      "page": "modeling/modifiers/generate/mask.html",
+      "source_sha256": "9bf132b0b305e60d86d1c5a4caa4321403eec5a52dd531cb09e58d57d415c954",
+      "text_sha256": "ac4d9a5fa0855c504f0c96f9105166c26b13dbe543fbbd727a4521851624a85d",
+      "figures_pending": [
+        "modeling_modifiers_generate_mask_vertex-group.png",
+        "modeling_modifiers_generate_mask_panel-vertex-group.png",
+        "modeling_modifiers_generate_mask_armature.png",
+        "modeling_modifiers_generate_mask_panel-armature.png",
+        "modeling_modifiers_generate_mask_vertex-group_smooth.png"
+      ],
+      "group": 3
+    },
+    {
+      "page": "modeling/modifiers/generate/wireframe.html",
+      "source_sha256": "d7a6b6001d72d139d5362e00406060ae375d3884259a9ad5fa99acefc0c8ce32",
+      "text_sha256": "a6bf0a89b7a1b1da9a16a9f3d0cec9bcd729aafa056387d79761203a08e6dc3c",
+      "figures_pending": [
+        "modeling_modifiers_generate_wireframe_panel.png",
+        "modeling_modifiers_generate_wireframe_result.jpg",
+        "modeling_modifiers_generate_wireframe_example-weights.png",
+        "modeling_modifiers_generate_wireframe_example-crease.png"
+      ],
+      "group": 3
+    },
+    {
+      "page": "modeling/modifiers/generate/mesh_to_volume.html",
+      "source_sha256": "52c2148d5a6f638f411245f66ead0e7e35c2b044ea2ed1699af68add995a4cbd",
+      "text_sha256": "9c77bdb3b62fe80e96efd6ba476a82b0482c7a5181da67b59608cba8991eef52",
+      "figures_pending": [
+        "modeling_modifiers_generate_mesh-to-volume_panel.png",
+        "modeling_modifiers_generate_mesh-to-volume_example.png"
+      ],
+      "group": 3
+    },
+    {
+      "page": "modeling/modifiers/generate/volume_to_mesh.html",
+      "source_sha256": "39a3e2aac4b81ac122f756769aabfb47fba1041c104eeeae8f2b51a35788e517",
+      "text_sha256": "1a799f646100097edf94aafde5a6e7491f9d93d8e610af8bc6f766811b4f0d3e",
+      "figures_pending": [
+        "modeling_modifiers_generate_volume-to-mesh_panel.png",
+        "modeling_modifiers_generate_volume-to-mesh_example.png"
+      ],
+      "group": 3
+    },
+    {
+      "page": "modeling/modifiers/generate/scatter_on_surface.html",
+      "source_sha256": "113c3b07db613325210af49c00ddc3397cd5e14c013c13489d75f69fb26b8a90",
+      "text_sha256": "a0e9a6a1548f2dbd0f0ddbcf4383f626fedd3a1f697767cfed1088086fac756a",
+      "figures_pending": [],
+      "group": 3
+    },
+    {
+      "page": "modeling/modifiers/modify/weight_edit.html",
+      "source_sha256": "ec94e35287376df5120773cdabf8d3747a163e092c45fd405a0e7bbad0ef02e0",
+      "text_sha256": "ccc0e6cfd3f211f53e3b912c0c965d86ceec0a2d930e6cb80d76746b2e2a9fd9",
+      "figures_pending": [
+        "modeling_modifiers_modify_weight-edit_panel.png",
+        "modeling_modifiers_modify_weight-edit_mapping-concave.jpg",
+        "modeling_modifiers_modify_weight-edit_distance-edge.jpg",
+        "modeling_modifiers_modify_weight-edit_mapping-convex.jpg",
+        "modeling_modifiers_modify_weight-edit_exrem-vertices.jpg"
+      ],
+      "group": 3
+    },
+    {
+      "page": "modeling/modifiers/modify/weight_mix.html",
+      "source_sha256": "5a6a7dde4059f6129fcb8c0ca2891df4bdc22bca094a5db3624853302a4c663e",
+      "text_sha256": "b7946500f5136ed934efd97586b982159a1880c60748c9705d915ad10c8a3cab",
+      "figures_pending": [
+        "modeling_modifiers_modify_weight-mix_panel.png",
+        "modeling_modifiers_modify_weight-mix_intensity.jpg",
+        "modeling_modifiers_modify_weight-mix_red.jpg",
+        "modeling_modifiers_modify_weight-mix_saturation.jpg",
+        "modeling_modifiers_modify_weight-mix_map-curve.png",
+        "modeling_modifiers_modify_weight-mix_red-map.jpg"
+      ],
+      "group": 3
+    },
+    {
+      "page": "modeling/modifiers/modify/weight_proximity.html",
+      "source_sha256": "eb425b6f8f94cc2d5cc755b0839713f694890b624cc7e6877fcc33eb9eb53f95",
+      "text_sha256": "aa7afaa46bfa1403f234d935f192cda1dfc887ac3df165aa5a32b585c7ef2e74",
+      "figures_pending": [
+        "modeling_modifiers_modify_weight-proximity_panel.png"
+      ],
+      "group": 3
+    },
+    {
+      "page": "render/materials/introduction.html",
+      "source_sha256": "abf04f559615b663b9305b8507259f6d4a5dba9ea223c2919b105b43c883aba7",
+      "text_sha256": "4e635bf126de09c34875dc6b00f1f5b136ad36d93458b5e493957bd36ee15d1c",
+      "figures_pending": [
+        "render_materials_introduction_shaders.svg"
+      ],
+      "group": 4
+    },
+    {
+      "page": "render/materials/settings.html",
+      "source_sha256": "66e0a35d3c5e8253b05fdc6a9446b90b551e35257d9881037c158e96025206ed",
+      "text_sha256": "89724aac117107ae85886e642b4ec15e11e84cf713a885a0a36c4c07695104f6",
+      "figures_pending": [],
+      "group": 4
+    },
+    {
+      "page": "render/lights/light_linking.html",
+      "source_sha256": "0dcdc9a9885187fc8932c126939b148876eea6adb604fc2a723b90ad89d25602",
+      "text_sha256": "c10b22e5896ab3c70f94a68597af111dde7e6a9e6421852dfb19f4e347199472",
+      "figures_pending": [],
+      "group": 4
+    },
+    {
+      "page": "render/cycles/render_settings/performance.html",
+      "source_sha256": "93b156d7576912b1fefd0ca0b2cf9b156faae0c7bf8d325c233b2f76160db296",
+      "text_sha256": "fb4346cc494b7ebdf590c9450a18ec2b188f4c768656b10eb7cfffd1aff989d4",
+      "figures_pending": [],
+      "group": 4
+    },
+    {
+      "page": "render/cycles/render_settings/simplify.html",
+      "source_sha256": "fd2151970e26212ea11dbef0fc3f8a088dd7e7c3f4400b1203de2e35f2ca28d9",
+      "text_sha256": "33312e9545687d5a1c7d12e4221a03b4c6dacf2c50fb7404edd84be0c64c02dd",
+      "figures_pending": [],
+      "group": 4
+    },
+    {
+      "page": "render/cycles/render_settings/volumes.html",
+      "source_sha256": "a821ae324ccf438daedf2ae55bc3c6d732d7476b565c68029b2c8f47cab84a3d",
+      "text_sha256": "8a096688dbd947967dbc5bfa9e87497e72ff4f432a8d70e240ac36b95c526cb6",
+      "figures_pending": [],
+      "group": 4
+    },
+    {
+      "page": "render/cycles/render_settings/film.html",
+      "source_sha256": "06a4ce81265ae38af02da158a031c245523b726a0e8577d2f83d949f00dce9eb",
+      "text_sha256": "eedde25fe56efe1c054ff0b7d916d90010f29e58be234108b8bcd341d6749307",
+      "figures_pending": [],
+      "group": 4
+    },
+    {
+      "page": "render/cycles/object_settings/object_data.html",
+      "source_sha256": "a57b241db85a44d2bdb911372690bde189558f8b2949520879b667c0f385b361",
+      "text_sha256": "ccac85b03602622341c2712a5792efe45c6a96f5523799120f7e26aebc989fc5",
+      "figures_pending": [
+        "render_cycles_object-settings_object-data_shadow-catcher.jpg",
+        "render_cycles_object-settings_object-data_shading-terminator1.jpg",
+        "render_cycles_object-settings_object-data_shading-terminator2.jpg",
+        "render_cycles_object-settings_caustics-example1.png",
+        "render_cycles_object-settings_caustics-example2.png"
+      ],
+      "group": 4
+    },
+    {
+      "page": "render/shader_nodes/textures/checker.html",
+      "source_sha256": "ba4e7628a1ab8513793dc8e74d055c12f4c99fd01b14360f769fe9231760ab65",
+      "text_sha256": "e4394da12b691e0e46114871fdec5e7df92a5b5cf751bc087067f944115abb70",
+      "figures_pending": [
+        "node-types_ShaderNodeTexChecker.webp",
+        "render_shader-nodes_textures_checker_example.jpg"
+      ],
+      "group": 4
+    },
+    {
+      "page": "render/shader_nodes/textures/gabor.html",
+      "source_sha256": "4f4a1e547964f41bff44312e2311db768a47d3bba3a6c73d93e43606af8f2fef",
+      "text_sha256": "f0803401538e0db989a64ccded5addb28b09ef771680a6a5d64e40c42f33c7f3",
+      "figures_pending": [
+        "node-types_ShaderNodeTexGabor.webp",
+        "render_shader-nodes_textures_gabor_example-value.jpg",
+        "render_shader-nodes_textures_gabor_example-phase.jpg",
+        "render_shader-nodes_textures_gabor_example-intensity.jpg",
+        "render_shader-nodes_textures_gabor_example-value-high-frequency.jpg",
+        "render_shader-nodes_textures_gabor_example-phase-high-frequency.jpg",
+        "render_shader-nodes_textures_gabor_example-intensity-high-frequency.jpg",
+        "render_shader-nodes_textures_gabor_example-value-isotropic.jpg",
+        "render_shader-nodes_textures_gabor_example-phase-isotropic.jpg",
+        "render_shader-nodes_textures_gabor_example-intensity-isotropic.jpg",
+        "render_shader-nodes_textures_gabor_example-value-from-phase-intensity.png",
+        "render_shader-nodes_textures_gabor_example-sand.png",
+        "render_shader-nodes_textures_gabor_example-singularities.png",
+        "render_shader-nodes_textures_gabor_example-variable-inputs.png"
+      ],
+      "group": 4
+    }
+  ],
+  "priority_full_text": 247,
+  "priority_total": 987,
+  "threshold": 247,
+  "full_text_total": 260,
+  "text_and_figures": 217,
+  "priority_text_and_figures": 205,
+  "new_api_checks": 0,
+  "new_renders": 0,
+  "model_calls": 0,
+  "note_sha256": "df5de3785ae50b92765555f94a7a23373818e332ccd71c3a8f1cda44de0f560d"
+}

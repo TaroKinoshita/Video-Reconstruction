@@ -1,0 +1,24 @@
+# Fine shading from a correctly interpreted RGB normal map
+
+- Status: original analytic PNG, convention/color-space/UV mismatch comparisons rendered in Blender 5.2.0 Cycles.
+- Keep the required editable geometry; normal maps do not restore omitted outline, cavity or contact details.
+- Load the image intentionally; use `image.colorspace_settings.name='Non-Color'` for encoded direction data.
+- Connect UV Map → Image Texture Vector; Image Color → Normal Map Color; Normal Map Normal → Principled Normal.
+- Set `normal.space='TANGENT'`; use the intended identical `.uv_map` on UV Map and Normal Map.
+- Set `normal.convention='OPENGL'` or `'DIRECTX'` to match the actual map; do not flip green twice.
+- The generated fixture uses OpenGL positive Y. OpenGL is not inherently correct for every external asset.
+- Tested Strength 0/1, correct Non-Color versus wrong sRGB, matching UV versus a deliberately rotated tangent UV.
+- Diagnostic source: 256 × 256 opaque RGB 8-bit analytic PNG; 2 × 1.6 scene-unit quad. Not a physical material or bake-resolution preset.
+- All normal variants remain four vertices/one face; highlight detail is shading, not new geometric relief.
+- Default inspected `base='DISPLACED'`; Original/Displaced interaction with true displacement was read but not rendered.
+- Image datablock color-space is shared by its users; isolate interpretations deliberately rather than mutate unrelated existing assets.
+- The symmetric fixture concealed some convention differences; a second Y-biased fixture made the response easier to distinguish.
+- Important LOD (inference): preserve real silhouette/grooves, then use validated normal data for finer shading.
+- Ordinary LOD (inference): simplify geometry only while required shape remains, keeping tangent/UV semantics stable.
+- Background LOD (inference): omit insignificant normal detail when its shader/texture cost has no useful visible effect.
+- Failure: odd tilted highlights → inspect Non-Color, convention and tangent UV before increasing strength.
+- Failure: flat outline despite detailed highlights → add actual geometry where the reference requires it.
+- Check: is the intended direction/relief lit consistently? If no, validate map semantics with an asymmetric fixture.
+- Sources: Normal Map, Image Texture, Image Settings, UV Map; Tangent node describes a separate anisotropy direction role.
+- Evidence: `../evidence/cloth_probe_5_2_0.json`, `../evidence/cloth_renders_5_2_0.json`; both normal comparison sheets.
+- Limits: mirrored/seamed/deformed UVs, object/world map transforms, true displacement bases and cross-OCIO/platform behavior pending.

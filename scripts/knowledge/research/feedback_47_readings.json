@@ -1,0 +1,102 @@
+[
+  {
+    "page": "modeling/geometry_nodes/curve/operations/curves_to_grease_pencil.html",
+    "findings": "Instances as Layers makes one layer per top-level curve instance and ignores realized curves in that mode. Direct curves produce a single layer. The example sets curve radius before conversion to control the stroke."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/operations/fill_curve.html",
+    "findings": "Uses constrained Delaunay triangulation in local XY at Z=0, with N-gon mode available. Single-point splines add triangulation constraints. Assign Group IDs to control whether overlapping contours contribute to one region or are filled independently."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/operations/interpolate_curves.html",
+    "findings": "Creates rooted curves by blending nearby guides. Separate Guide Group ID and Point Group ID preserve intentional partings. Matching surface normals give up directions. Closest Index identifies the highest-weight guide while other guides can still contribute."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/read/cluster_by_connected.html",
+    "findings": "Requires an edge connection and a length within Distance. Outside Selection, vertices are omitted and cannot serve as bridges. Position determines how candidate lengths are measured."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/read/edge_angle.html",
+    "findings": "Unsigned angle is the shortest fold between incident faces. Signed angle is positive for concave and negative for convex edges. Flat and non-manifold edges return zero, mesh density affects the result, and other domains interpolate edge values."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/read/edge_length.html",
+    "findings": "Returns endpoint distance per edge. Use it as geometric path cost when small subdivisions should not incur the same cost as long edges."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/read/edge_neighbors.html",
+    "findings": "Counts faces incident on each edge. A value of one identifies an open boundary, zero identifies a loose wire, and more than two indicates branching. The example converts a one-face rim into a curve."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/read/edge_vertices.html",
+    "findings": "Exposes position and index for both ends of each edge. The order is arbitrary. Derive a direction with an explicit ordering rule if its sign is important."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/read/edges_to_face_groups.html",
+    "findings": "Uses selected boundary edges as barriers and assigns group IDs to connected face regions. It supplies grouping for later per-region materials or operations."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/read/face_area.html",
+    "findings": "Outputs area in squared Blender units. For nonplanar quads and N-gons, triangulate when the intended measure is the sum of rendered triangle areas. The example sums per-face values with Attribute Statistic."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/read/face_corner_angle.html",
+    "findings": "Returns a corner's internal angle in radians and the normalized angle bisector, which can drive a directed inset or corner feature."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/read/face_group_boundaries.html",
+    "findings": "Marks edges where at least two incident faces have different group IDs. The UV example uses group borders as seams. A regular one-face open rim needs a separate boundary test."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/read/face_is_planar.html",
+    "findings": "Checks each face against a geometric tolerance. Triangles are always planar. The example inverts the output to color warped faces with Set Material."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/read/face_neighbors.html",
+    "findings": "Separates a face's corner count from the number of neighboring faces that share at least one edge. Open borders and irregular topology can make these counts differ."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/read/face_set.html",
+    "findings": "The Tool-context reader supplies a Face Set ID and a separate Exists flag. Face-domain IDs are direct; point and edge evaluations interpolate adjacent face values."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/read/index.html",
+    "findings": "Routes mesh analysis to curvature, boundaries, UV splits, planar faces, connected regions and paths. Choose the node by whether the question is topological, geometric, shading-related or UV-specific."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/read/is_edge_boundary.html",
+    "findings": "True only when exactly one face uses the edge. Selects openings without selecting the zero-face edges of a wire."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/read/is_edge_loose.html",
+    "findings": "True for edges with zero incident faces. Use it to distinguish stray wires or intentional guides from the border of an open surface."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/read/is_edge_manifold.html",
+    "findings": "The socket description classifies edges shared by exactly two faces. This is a local edge check. The prose also mentions consistent normals, so winding behavior requires a separate runtime check before using it as a winding diagnostic."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/read/is_edge_smooth.html",
+    "findings": "Reads whether an edge lacks the sharp mark. It reads authored shading data, which can differ from curvature or edge angle."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/read/is_face_smooth.html",
+    "findings": "Reads the face's smooth shading flag. An edge's sharp state is separately available from Is Edge Smooth."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/read/is_uv_split.html",
+    "findings": "Tests actual UV discontinuity between adjacent faces using the supplied UV map field. Useful when checking existing UV islands or a UV split that differs from authored seam flags."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/read/mesh_island.html",
+    "findings": "Returns vertex-connected component IDs and a whole-mesh island count. IDs depend on the lowest vertex indices in the components and can change after topology reordering."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/read/shortest_edge_paths.html",
+    "findings": "Dijkstra follows mesh edges to any selected endpoint and returns a next-vertex index plus total remaining cost. Use distance or an authored edge weight; reconstruct actual geometry with Edge Paths to Curves or Edge Paths to Selection. The examples distinguish routes on an uneven surface, cost visualization and branching curves."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/read/vertex_neighbors.html",
+    "findings": "Separates the count of vertices connected by an edge from the count of faces containing the point. Useful for comparing valence with surface participation."
+  }
+]

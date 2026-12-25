@@ -1,0 +1,24 @@
+# Sample editable curves with an explicit spacing contract
+
+- Scope: Blender 5.2, actual 5.2.0 LTS; open POLY/AUTO Bezier diagnostics, no spacing render.
+- Start from a separate editable Curve with measured metres; set source evaluation resolution.
+- `GeometryNodeSetSplineResolution` affects Bezier/NURBS/Catmull Rom, not ordinary POLY.
+- Resample Curve returns POLY; Curve to Points returns a point cloud.
+- Count redistributes a fixed number along each evaluated spline; Evaluated keeps its evaluation samples.
+- Length is approximate spacing, not an exact interval/max-spacing promise.
+- Tested 1.2 m line: Count=7 gave .2 m intervals; Length=.35 m gave four points at .4 m.
+- Bezier Count=13 at source resolution 2 vs 32 moved corresponding points by up to .03147 m.
+- Fix upstream curve approximation before merely adding output samples.
+- Uniform arc intervals do not imply equal straight chords around a bend.
+- Spline Parameter Factor is cumulative length fraction, not index/(count-1).
+- Stored/interpolated control tangents differed from direct sampled tangents; capture in intended context.
+- API: Resample `inputs['Mode'].default_value='Count'`; Curve to Points `mode='COUNT'`.
+- Inspect available Count/Length sockets after selecting the mode; spellings are not interchangeable.
+- Hero LOD (inference): accurate source evaluation plus enough samples for silhouette/placement.
+- Ordinary LOD (inference): reduce count while preserving spacing intent and endpoints.
+- Background LOD (inference): coarse samples only where curvature/instance density tolerates it.
+- Failure: many samples on the wrong coarse curve, or exact spacing inferred from Length.
+- Visual question: is clustering intentional for the prototype size? If no, measure actual intervals.
+- Sources: Resample Curve, Curve to Points, Set Spline Resolution, Spline Parameter, Curve Tangent/Normal.
+- Evidence: `../evidence/frames_summary_5_2_0.json`; `../CURVE_FRAMES_READING.md`.
+- Pending: exact Trim-based interval policy, cyclic/multi-spline/zero-length/animation and performance.

@@ -1,0 +1,8 @@
+{
+  "transport": "MCP stdio",
+  "query": "lower preview samples keep diffuse bounces",
+  "card": "room_preview_bounce_budget",
+  "application_conditions": 3,
+  "evidence_reference": "evidence/feedback_15_renders_5_2_0.json#/display_rgb_samples",
+  "model_calls": 0
+}

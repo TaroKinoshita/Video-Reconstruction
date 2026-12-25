@@ -1,0 +1,32 @@
+{
+  "scope": "All Blender 5.2 Video Sequencer editor references",
+  "figure_review_method": {
+    "raster": "13 distinct standalone raster figures reviewed visually",
+    "svg": "Five annotated diagrams inspected through SVG labels and layout plus seven distinct embedded screenshots"
+  },
+  "manual_figure_sha256": {
+    "editors_vse_overview.svg": "68af35afd84c9cdf7eae2ca60e8b76fd75878b68fafda4ba2eb43c3fcf4b487e",
+    "editors_vse_view_types.svg": "c38c904f438afc0f42d96304bf63515486cf8e6c0ee4456e34789263329dbbd3",
+    "video-editing_preview_display-mode_example.jpg": "07dc806a4d0cba962a0d96905d2ff5d7d0645ffe167ac162f83e8710281b23f1",
+    "video-editing_preview_display-mode_histogram.png": "b9c99f5848e5ccca7546233528e07c851035e3c6f97b18fceb16296c1cf75e51",
+    "video-editing_preview_display-mode_luma-waveform-example-1.png": "a404ae9ca6bcf0969aeb4953c49f0c7c87fee1d30fb8f77dbfe662cb399b133d",
+    "video-editing_preview_display-mode_luma-waveform-example-2.png": "b30e81531d652b8aaf94132b9e433f93e44a46d1a9b9e70d9a854645aab99089",
+    "video-editing_preview_display-mode_vectorscope.png": "6e4ebc6919987fa43ec26c728d3b3473f4edc08089bfff4266ac319492a4b50a",
+    "video-editing_preview_introduction_header.png": "3fbe8d50de712ff03e14d16e2ab5c503b33076e6496b9e48af56cb8debba15c3",
+    "editors_vse_type.svg": "da5424de2e07e1a20c32ffaf6a53628d74805363bf8731fcd87cc678f05687cf",
+    "editors_vse_preview_sidebar-overview.svg": "f543c730d6037ae8462758aba63d67bc2e82c217bc66ba9cd3f47361cf831135",
+    "editors_vse_preview_sample-tool.png": "3ba3e0d44cc557804baafa75d1015615ef46d95576145b040c1cc4bc3f7e89ee",
+    "editors_vse_preview_toolbar_transform.png": "10f1b5fe3d178a58cbc37cfb8e4af97bcd29803e4af0ea78e5f2a0822a1c2427",
+    "editors-video_sequencer-sequencer-overlays.png": "bda8279d97462e21ad809ae4fd611ba49e355b74fc63b3b7beedf8afb928b12c",
+    "editors_vse_sequencer.svg": "f4eb936616e46e0f04b2d05bed95f5ae57742a8e5dd8df594f2263278d87363b",
+    "editors_graph-editor_introduction_markers.png": "2c02619567bca6c4c05289cf16e18d5f6da40ef54cbd4b5c47625f439d652a98",
+    "video-editing_sequencer_navigating_header.png": "015430c26dacd90641cb15dd1120a27f8a2d50983ebd6d5339f8280c04bc3269",
+    "editors_video-sequencer_sequencer_sidebar_proxy-panel.png": "f512657b78e993efb9f146a425cb0c8db7fa3394e58e76793fe1deb9e11a30c6",
+    "editors_vse_combi-sequencer-preview.png": "dad8860fbb2fce6a206e2cc52919fdaec108b3657ecc366a0b335e3acf4f1a46"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "dc43070fcfa5865c25ed8938b7f931bb6767a45c3484cf592bfe2ead9899b180",
+    "manual_02.png": "b52651cef5a60482daf07c8ea9699c7faf8178ce20e5e28786b62f956a1ca411",
+    "manual_03.png": "4b8059cb57f678a6df39044c57bc1c6c03024aceaabfbb2ee239c9b61125f073"
+  }
+}

@@ -1,0 +1,604 @@
+{
+  "version": "5.2.0 LTS",
+  "scope": "Small original evaluated-geometry probes; not arbitrary-topology or performance guarantees",
+  "mirror_welded": {
+    "vertices": 12,
+    "faces": 10,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0.7199999916553494,
+    "bounds": [
+      [
+        -0.8,
+        -0.25,
+        0
+      ],
+      [
+        0.8,
+        0.25,
+        0.9
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 10
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "mirror_clip_without_merge": {
+    "vertices": 16,
+    "faces": 10,
+    "boundary_edges": 8,
+    "nonmanifold_edges": 8,
+    "absolute_signed_volume": 0.7199999916553494,
+    "bounds": [
+      [
+        -0.8,
+        -0.25,
+        0
+      ],
+      [
+        0.8,
+        0.25,
+        0.9
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 10
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "mirror_clip_with_remote_gap": {
+    "vertices": 16,
+    "faces": 10,
+    "boundary_edges": 8,
+    "nonmanifold_edges": 8,
+    "absolute_signed_volume": 0.7379999941289421,
+    "bounds": [
+      [
+        -0.86,
+        -0.25,
+        0
+      ],
+      [
+        0.86,
+        0.25,
+        0.9
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 10
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "mirror_external_plane": {
+    "vertices": 16,
+    "faces": 12,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0.7199999675154689,
+    "bounds": [
+      [
+        0,
+        -0.25,
+        0
+      ],
+      [
+        3,
+        0.25,
+        0.9
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 12
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "mirror_two_axes": {
+    "vertices": 32,
+    "faces": 24,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0.03200001335144135,
+    "bounds": [
+      [
+        -0.7,
+        -0.7,
+        0.6
+      ],
+      [
+        0.7,
+        0.7,
+        0.8
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 24
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "mirror_three_axes": {
+    "vertices": 64,
+    "faces": 48,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0.06400002670288268,
+    "bounds": [
+      [
+        -0.7,
+        -0.7,
+        -0.8
+      ],
+      [
+        0.7,
+        0.7,
+        0.8
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 48
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "legacy_relative_plus_constant": {
+    "vertices": 32,
+    "faces": 24,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0.19200002408027733,
+    "bounds": [
+      [
+        -0.2,
+        -0.1,
+        0
+      ],
+      [
+        1.7,
+        0.1,
+        0.6
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 24
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "legacy_scaled": {
+    "vertices": 32,
+    "faces": 24,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0.38400004816055466,
+    "bounds": [
+      [
+        -0.4,
+        -0.1,
+        0
+      ],
+      [
+        3.4,
+        0.1,
+        0.6
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 24
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "legacy_fit_length": {
+    "vertices": 40,
+    "faces": 30,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0.24000003814697418,
+    "bounds": [
+      [
+        -0.2,
+        -0.1,
+        0
+      ],
+      [
+        2.2,
+        0.1,
+        0.6
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 30
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "legacy_fit_length_scaled": {
+    "vertices": 40,
+    "faces": 30,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0.48000007629394836,
+    "bounds": [
+      [
+        -0.4,
+        -0.1,
+        0
+      ],
+      [
+        4.4,
+        0.1,
+        0.6
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 30
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "legacy_caps": {
+    "vertices": 40,
+    "faces": 30,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0.16800001704692896,
+    "bounds": [
+      [
+        -1.1,
+        -0.1,
+        0
+      ],
+      [
+        3.1,
+        0.1,
+        0.6
+      ]
+    ],
+    "materials": [],
+    "material_face_counts": {
+      "0": 30
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "asset_line_realized": {
+    "vertices": 32,
+    "faces": 24,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0.19200002408027733,
+    "bounds": [
+      [
+        -0.2,
+        -0.1,
+        0
+      ],
+      [
+        1.7,
+        0.1,
+        0.6
+      ]
+    ],
+    "materials": [
+      null
+    ],
+    "material_face_counts": {
+      "0": 24
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "asset_line_scaled": {
+    "vertices": 32,
+    "faces": 24,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0.38400004816055466,
+    "bounds": [
+      [
+        -0.4,
+        -0.1,
+        0
+      ],
+      [
+        3.4,
+        0.1,
+        0.6
+      ]
+    ],
+    "materials": [
+      null
+    ],
+    "material_face_counts": {
+      "0": 24
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "asset_line_instances": {
+    "vertices": 0,
+    "faces": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0,
+    "bounds": null,
+    "materials": [],
+    "material_face_counts": {},
+    "instances": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0.5,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1.5,
+        0,
+        0
+      ]
+    ],
+    "instance_count": 4
+  },
+  "asset_seed7": {
+    "vertices": 32,
+    "faces": 24,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0.16981647881173204,
+    "bounds": [
+      [
+        -0.164392,
+        -0.15822,
+        0
+      ],
+      [
+        1.664522,
+        0.099984,
+        0.580022
+      ]
+    ],
+    "materials": [
+      null
+    ],
+    "material_face_counts": {
+      "0": 24
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "asset_seed8": {
+    "vertices": 32,
+    "faces": 24,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0.17697893015097282,
+    "bounds": [
+      [
+        -0.262937,
+        -0.11004,
+        0
+      ],
+      [
+        1.674071,
+        0.147895,
+        0.59299
+      ]
+    ],
+    "materials": [
+      null
+    ],
+    "material_face_counts": {
+      "0": 24
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "seed_checks": {
+    "repeat_same_seed": true,
+    "changed_seed_changes_geometry": true
+  },
+  "boolean_closed_solvers": {
+    "FLOAT": {
+      "vertices": 72,
+      "faces": 40,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "absolute_signed_volume": 1.0945164439498922,
+      "bounds": [
+        [
+          -1.1,
+          -0.16,
+          0
+        ],
+        [
+          1.1,
+          0.16,
+          1.7
+        ]
+      ],
+      "materials": [
+        "ManualResearch_ProbeBlue"
+      ],
+      "material_face_counts": {
+        "0": 40
+      },
+      "instances": [],
+      "instance_count": 0
+    },
+    "EXACT": {
+      "vertices": 72,
+      "faces": 40,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "absolute_signed_volume": 1.09451651953197,
+      "bounds": [
+        [
+          -1.1,
+          -0.16,
+          0
+        ],
+        [
+          1.1,
+          0.16,
+          1.7
+        ]
+      ],
+      "materials": [
+        "ManualResearch_ProbeBlue",
+        "ManualResearch_ProbeCut"
+      ],
+      "material_face_counts": {
+        "0": 40
+      },
+      "instances": [],
+      "instance_count": 0
+    },
+    "MANIFOLD": {
+      "vertices": 72,
+      "faces": 40,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "absolute_signed_volume": 1.09451651953197,
+      "bounds": [
+        [
+          -1.1,
+          -0.16,
+          0
+        ],
+        [
+          1.1,
+          0.16,
+          1.7
+        ]
+      ],
+      "materials": [
+        "ManualResearch_ProbeBlue",
+        "ManualResearch_ProbeCut"
+      ],
+      "material_face_counts": {
+        "0": 40
+      },
+      "instances": [],
+      "instance_count": 0
+    }
+  },
+  "boolean_index_material": {
+    "vertices": 72,
+    "faces": 40,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 1.09451651953197,
+    "bounds": [
+      [
+        -1.1,
+        -0.16,
+        0
+      ],
+      [
+        1.1,
+        0.16,
+        1.7
+      ]
+    ],
+    "materials": [
+      "ManualResearch_ProbeBlue",
+      "ManualResearch_ProbeCut"
+    ],
+    "material_face_counts": {
+      "0": 40
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "boolean_transfer_material": {
+    "vertices": 72,
+    "faces": 40,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 1.09451651953197,
+    "bounds": [
+      [
+        -1.1,
+        -0.16,
+        0
+      ],
+      [
+        1.1,
+        0.16,
+        1.7
+      ]
+    ],
+    "materials": [
+      "ManualResearch_ProbeBlue",
+      "ManualResearch_ProbeCut"
+    ],
+    "material_face_counts": {
+      "0": 8,
+      "1": 32
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "boolean_base_material_slots_after_transfer": 1,
+  "manifold_plane_difference": {
+    "vertices": 8,
+    "faces": 6,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0.5984000163793561,
+    "bounds": [
+      [
+        0,
+        -0.16,
+        0
+      ],
+      [
+        1.1,
+        0.16,
+        1.7
+      ]
+    ],
+    "materials": [
+      "ManualResearch_ProbeBlue",
+      null
+    ],
+    "material_face_counts": {
+      "0": 6
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "linked_mesh_objects": {
+    "separate_objects": true,
+    "shared_mesh": true,
+    "independent_locations": true
+  },
+  "assertions_passed": true,
+  "observed_on": "2026-12-05",
+  "helper_source": "src/vrecon/scene/manual_construction.py",
+  "helper_sha256": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74"
+}

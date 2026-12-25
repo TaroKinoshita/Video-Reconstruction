@@ -1,0 +1,14 @@
+{
+  "transport": "local MCP stdio",
+  "queries": {
+    "brass nailheads overlap on a curved rail": "circular_trim_end_clearance",
+    "one end of the nailhead row has an odd gap": "circular_trim_end_clearance"
+  },
+  "units": 694,
+  "corpus_revision": "3b03b9228454cdda2719231d7b03f7db33124a4d1b2f4bf788fe777b596f0997",
+  "resolved": [
+    "evidence/feedback_49_renders_5_2_0.json#/cases",
+    "evidence/feedback_49_renders_5_2_0.json#/records",
+    "evidence/feedback_49_renders_5_2_0.json#/minimum_arc_step_m"
+  ]
+}

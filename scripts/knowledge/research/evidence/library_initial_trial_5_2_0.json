@@ -1,0 +1,435 @@
+{
+  "status": "diagnostic_trial_excluded_from_final_claims",
+  "reason": "Indirect make_local left the Object linked; initial test then changed this research-only linked object's mesh pointer in memory. Final code uses an explicit local Object copy and separately retains the no-op finding.",
+  "probe": {
+    "version": "5.2.0 LTS",
+    "fixture_path": "C:/Users/kinos/OneDrive/デスクトップ/MyProject/Video-Reconstruction/runs/manual_5_2/experiments/library_09/original_fixture.blend",
+    "cases": {
+      "append": {
+        "tree": {
+          "collection": {
+            "name": "ResearchLibraryRoot",
+            "library": null,
+            "is_editable": true,
+            "users": 1,
+            "override_reference": null,
+            "override_system": null,
+            "asset": true
+          },
+          "objects": [
+            {
+              "object": {
+                "name": "ResearchLibraryA",
+                "library": null,
+                "is_editable": true,
+                "users": 1,
+                "override_reference": null,
+                "override_system": null,
+                "asset": false
+              },
+              "mesh": {
+                "name": "ResearchLibraryMesh",
+                "library": null,
+                "is_editable": true,
+                "users": 2,
+                "override_reference": null,
+                "override_system": null,
+                "asset": false
+              },
+              "materials": [
+                {
+                  "name": "ResearchLibraryMaterial",
+                  "library": null,
+                  "is_editable": true,
+                  "users": 1,
+                  "override_reference": null,
+                  "override_system": null,
+                  "asset": false
+                }
+              ],
+              "location": [
+                0,
+                0,
+                0
+              ],
+              "parent": null
+            },
+            {
+              "object": {
+                "name": "ResearchLibraryB",
+                "library": null,
+                "is_editable": true,
+                "users": 1,
+                "override_reference": null,
+                "override_system": null,
+                "asset": false
+              },
+              "mesh": {
+                "name": "ResearchLibraryMesh",
+                "library": null,
+                "is_editable": true,
+                "users": 2,
+                "override_reference": null,
+                "override_system": null,
+                "asset": false
+              },
+              "materials": [
+                {
+                  "name": "ResearchLibraryMaterial",
+                  "library": null,
+                  "is_editable": true,
+                  "users": 1,
+                  "override_reference": null,
+                  "override_system": null,
+                  "asset": false
+                }
+              ],
+              "location": [
+                2,
+                0,
+                0
+              ],
+              "parent": "ResearchLibraryA"
+            }
+          ]
+        },
+        "shared_mesh": true,
+        "shared_material": true,
+        "edit_seen_by_other_object": 0.25
+      },
+      "append_again": {
+        "same_collection": false,
+        "same_mesh": false,
+        "new_mesh_z": 0
+      },
+      "append_reuse": {
+        "same_as_first": false,
+        "same_as_second": false
+      },
+      "unique_mesh": {
+        "shared_mesh": false,
+        "shared_material": true
+      },
+      "unique_material": {
+        "shared_material": false
+      },
+      "link": {
+        "collection": {
+          "name": "ResearchLibraryRoot",
+          "library": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\library_09\\original_fixture.blend",
+          "is_editable": false,
+          "users": 0,
+          "override_reference": null,
+          "override_system": null,
+          "asset": true
+        },
+        "objects": [
+          {
+            "object": {
+              "name": "ResearchLibraryA",
+              "library": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\library_09\\original_fixture.blend",
+              "is_editable": false,
+              "users": 1,
+              "override_reference": null,
+              "override_system": null,
+              "asset": false
+            },
+            "mesh": {
+              "name": "ResearchLibraryMesh",
+              "library": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\library_09\\original_fixture.blend",
+              "is_editable": false,
+              "users": 2,
+              "override_reference": null,
+              "override_system": null,
+              "asset": false
+            },
+            "materials": [
+              {
+                "name": "ResearchLibraryMaterial",
+                "library": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\library_09\\original_fixture.blend",
+                "is_editable": false,
+                "users": 1,
+                "override_reference": null,
+                "override_system": null,
+                "asset": false
+              }
+            ],
+            "location": [
+              0,
+              0,
+              0
+            ],
+            "parent": null
+          },
+          {
+            "object": {
+              "name": "ResearchLibraryB",
+              "library": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\library_09\\original_fixture.blend",
+              "is_editable": false,
+              "users": 1,
+              "override_reference": null,
+              "override_system": null,
+              "asset": false
+            },
+            "mesh": {
+              "name": "ResearchLibraryMesh",
+              "library": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\library_09\\original_fixture.blend",
+              "is_editable": false,
+              "users": 2,
+              "override_reference": null,
+              "override_system": null,
+              "asset": false
+            },
+            "materials": [
+              {
+                "name": "ResearchLibraryMaterial",
+                "library": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\library_09\\original_fixture.blend",
+                "is_editable": false,
+                "users": 1,
+                "override_reference": null,
+                "override_system": null,
+                "asset": false
+              }
+            ],
+            "location": [
+              2,
+              0,
+              0
+            ],
+            "parent": "ResearchLibraryA"
+          }
+        ]
+      },
+      "linked_collection_instance": {
+        "owner": {
+          "name": "ResearchLibraryInstance",
+          "library": null,
+          "is_editable": true,
+          "users": 1,
+          "override_reference": null,
+          "override_system": null,
+          "asset": false
+        },
+        "location": [
+          3,
+          4,
+          5
+        ],
+        "source_collection": {
+          "name": "ResearchLibraryRoot",
+          "library": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\library_09\\original_fixture.blend",
+          "is_editable": false,
+          "users": 1,
+          "override_reference": null,
+          "override_system": null,
+          "asset": true
+        }
+      },
+      "object_only_local": {
+        "object": {
+          "name": "ResearchLibraryA",
+          "library": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\library_09\\original_fixture.blend",
+          "is_editable": false,
+          "users": 1,
+          "override_reference": null,
+          "override_system": null,
+          "asset": false
+        },
+        "mesh": {
+          "name": "ResearchLibraryMesh",
+          "library": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\library_09\\original_fixture.blend",
+          "is_editable": false,
+          "users": 2,
+          "override_reference": null,
+          "override_system": null,
+          "asset": false
+        },
+        "material": {
+          "name": "ResearchLibraryMaterial",
+          "library": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\library_09\\original_fixture.blend",
+          "is_editable": false,
+          "users": 1,
+          "override_reference": null,
+          "override_system": null,
+          "asset": false
+        }
+      },
+      "local_dependencies": {
+        "object": {
+          "name": "ResearchLibraryA",
+          "library": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\library_09\\original_fixture.blend",
+          "is_editable": false,
+          "users": 1,
+          "override_reference": null,
+          "override_system": null,
+          "asset": false
+        },
+        "mesh": {
+          "name": "ResearchLibraryMesh",
+          "library": null,
+          "is_editable": true,
+          "users": 1,
+          "override_reference": null,
+          "override_system": null,
+          "asset": false
+        },
+        "material": {
+          "name": "ResearchLibraryMaterial",
+          "library": null,
+          "is_editable": true,
+          "users": 1,
+          "override_reference": null,
+          "override_system": null,
+          "asset": false
+        },
+        "local_vertex_z": 0.5,
+        "linked_original_z": 0.5
+      },
+      "override": {
+        "collection": {
+          "name": "ResearchLibraryRoot",
+          "library": null,
+          "is_editable": true,
+          "users": 1,
+          "override_reference": "ResearchLibraryRoot",
+          "override_system": false,
+          "asset": false
+        },
+        "objects": [
+          {
+            "object": {
+              "name": "ResearchLibraryA",
+              "library": null,
+              "is_editable": true,
+              "users": 1,
+              "override_reference": "ResearchLibraryA",
+              "override_system": false,
+              "asset": false
+            },
+            "mesh": {
+              "name": "ResearchLibraryMesh",
+              "library": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\library_09\\original_fixture.blend",
+              "is_editable": false,
+              "users": 4,
+              "override_reference": null,
+              "override_system": null,
+              "asset": false
+            },
+            "materials": [
+              {
+                "name": "ResearchLibraryMaterial",
+                "library": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\library_09\\original_fixture.blend",
+                "is_editable": false,
+                "users": 1,
+                "override_reference": null,
+                "override_system": null,
+                "asset": false
+              }
+            ],
+            "location": [
+              0,
+              0,
+              0
+            ],
+            "parent": null
+          },
+          {
+            "object": {
+              "name": "ResearchLibraryB",
+              "library": null,
+              "is_editable": true,
+              "users": 1,
+              "override_reference": "ResearchLibraryB",
+              "override_system": false,
+              "asset": false
+            },
+            "mesh": {
+              "name": "ResearchLibraryMesh",
+              "library": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\library_09\\original_fixture.blend",
+              "is_editable": false,
+              "users": 4,
+              "override_reference": null,
+              "override_system": null,
+              "asset": false
+            },
+            "materials": [
+              {
+                "name": "ResearchLibraryMaterial",
+                "library": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\manual_5_2\\experiments\\library_09\\original_fixture.blend",
+                "is_editable": false,
+                "users": 1,
+                "override_reference": null,
+                "override_system": null,
+                "asset": false
+              }
+            ],
+            "location": [
+              2,
+              0,
+              0
+            ],
+            "parent": "ResearchLibraryA"
+          }
+        ]
+      },
+      "override_edit": {
+        "location": [
+          0,
+          0,
+          0.75
+        ],
+        "edit_mode_operator_poll": true,
+        "location_overridable": true,
+        "source_location": [
+          0,
+          0,
+          0
+        ],
+        "edit_mode_error": "Error: The 'ResearchLibraryMesh' mesh data-block is linked and not editable. Use \"Make Local\" to make it editable.\n"
+      }
+    },
+    "asset_mark": {
+      "record": {
+        "name": "ResearchLibraryRoot",
+        "library": null,
+        "is_editable": true,
+        "users": 1,
+        "override_reference": null,
+        "override_system": null,
+        "asset": true
+      },
+      "description": "Original two-object ownership fixture; one-metre triangle.",
+      "tags": [
+        "editable-prop"
+      ],
+      "object_count": 2
+    },
+    "asset_clear": {
+      "asset_removed": true,
+      "objects_retained": 2,
+      "mesh_vertices": 3
+    },
+    "asset_listing": {
+      "collections": [
+        "ResearchLibraryRoot"
+      ],
+      "objects": [],
+      "meshes": []
+    },
+    "final_state": {
+      "scene": "Scene",
+      "filepath": "",
+      "object_count": 3,
+      "working_space": "Linear Rec.709",
+      "new_datablocks": {
+        "objects": 0,
+        "collections": 0,
+        "meshes": 0,
+        "materials": 0,
+        "scenes": 0,
+        "libraries": 0
+      },
+      "original_ids_retained": true
+    }
+  }
+}

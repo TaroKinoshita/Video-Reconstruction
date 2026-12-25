@@ -1,0 +1,23 @@
+# Straight-through transparency
+
+- Status: white/gray Transparent BSDF on the same closed sphere rendered in Blender 5.2.0 Cycles.
+- Use `ShaderNodeBsdfTransparent` for nonrefracting transparency; it does not model glass reflection or bend the background.
+- Connect its BSDF to Material Output Surface; input `Color` controls wavelength-dependent straight-through attenuation.
+- Tested Color (1,1,1,1) leaves the checker undistorted and the sphere effectively invisible.
+- Tested Color (0.65,0.65,0.65,1) makes a dark straight-through silhouette; this is not bounded volume absorption.
+- Pure white is intentionally needed for full transparency. Do not apply a blanket 0.8 cap from diffuse-material noise advice.
+- Diagnostic geometry radius 0.65 scene units; no product dimensions or physical absorption coefficients are inferred.
+- Transparent steps have their own Cycles `transparent_max_bounces`; they are distinct from `transmission_bounces`.
+- The tests used transparency limit 8. Many stacked surfaces need their own validation, not a universal setting copied from this card.
+- Alpha cutout maps/compositing are a separate application; no texture alpha or alpha-pass test was performed here.
+- Current shared `material.use_transparent_shadow` controls Transparent shadow behavior; EEVEE blend/sorting choices need engine-specific checks.
+- Important LOD (inference): preserve actual visible/cutout geometry and verify edges from relevant views.
+- Ordinary LOD (inference): simplify only where straight-through behavior is the intended model.
+- Background LOD (inference): don't substitute this material for recognizable refracting glass without appearance evidence.
+- Failure: supposed glass disappears or lacks reflections → choose a complete transmission/reflection model instead.
+- Failure: gray tint looks like an overlay → distinguish interface attenuation from a bounded absorbing interior.
+- Check: should the background remain straight through this surface? If no, choose the intended refractive/thin-sheet model.
+- Check: are stacked transparent areas incorrectly dark/opaque? If yes, inspect surface color, layer count and transparency budget.
+- Sources: Transparent BSDF, Cycles Light Paths and Material Settings.
+- Evidence: `../evidence/glass_renders_5_2_0.json`; `transmission_comparison.png`.
+- Limits: alpha maps/passes, stacking limits, EEVEE sorting and temporal/compositing behavior remain unvalidated.

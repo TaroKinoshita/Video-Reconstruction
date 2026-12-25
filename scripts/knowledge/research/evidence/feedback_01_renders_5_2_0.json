@@ -1,0 +1,55 @@
+{
+  "records": [
+    {
+      "case": "wood_pair",
+      "image": "runs/knowledge_pilot/feedback_01/wood_pair.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "resolution": [
+        800,
+        600
+      ],
+      "samples": 32,
+      "seed": 7,
+      "sha256": "2503f32ebe7ca7ff018d6b4cf81287ed9d7be5c06ed4a6fc21cc7b4d4ce1a738"
+    },
+    {
+      "case": "leaf_plant_front",
+      "image": "runs/knowledge_pilot/feedback_01/leaf_plant_front.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "resolution": [
+        800,
+        600
+      ],
+      "samples": 32,
+      "seed": 7,
+      "sha256": "76af5c1cba9aa873fb2bc32bd47ee947178e325ac7110da2d0dd9eb193305b80"
+    },
+    {
+      "case": "leaf_plant_rear",
+      "image": "runs/knowledge_pilot/feedback_01/leaf_plant_rear.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "resolution": [
+        800,
+        600
+      ],
+      "samples": 32,
+      "seed": 7,
+      "sha256": "8e09ea4ec8949b16706cb6314738847fe0f5d232e839bc2d8cf6a0b9dc138018"
+    }
+  ],
+  "physical_renderer_invocations_this_batch": 6,
+  "final_render_invocations": 3,
+  "preliminary_render_invocations": 3,
+  "initial_outputs": "runs/knowledge_pilot/feedback_01/initial",
+  "source_sha256": "91ff5843b0683bf0600992365a0103c98242224ebf22ab697eaebeef871230c4",
+  "limits": "All three final PNGs inspected: wavy versus straight wood, and folded/drooping generic leaves front/rear. No species/material realism or model A/B gain certified."
+}

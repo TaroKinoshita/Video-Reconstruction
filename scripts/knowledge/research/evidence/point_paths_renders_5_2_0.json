@@ -1,0 +1,823 @@
+{
+  "batch": "07F",
+  "records": [
+    {
+      "case": "ungrouped",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/point_paths_07/ungrouped.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "vertex_count": 6,
+        "edge_count": 5,
+        "samples": [
+          {
+            "position": [
+              0.800000011920929,
+              0,
+              0.10000000149011612
+            ],
+            "path_id": 17,
+            "path_order": 2,
+            "sample_id": 102,
+            "input_radius": 0.03999999910593033,
+            "probe_cyclic": false,
+            "probe_radius": 0.03999999910593033,
+            "probe_spline": 0
+          },
+          {
+            "position": [
+              0,
+              0.800000011920929,
+              0.10000000149011612
+            ],
+            "path_id": -3,
+            "path_order": 0,
+            "sample_id": 200,
+            "input_radius": 0.019999999552965164,
+            "probe_cyclic": false,
+            "probe_radius": 0.019999999552965164,
+            "probe_spline": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0.10000000149011612
+            ],
+            "path_id": 17,
+            "path_order": 0,
+            "sample_id": 100,
+            "input_radius": 0.019999999552965164,
+            "probe_cyclic": false,
+            "probe_radius": 0.019999999552965164,
+            "probe_spline": 0
+          },
+          {
+            "position": [
+              0.800000011920929,
+              0.800000011920929,
+              0.10000000149011612
+            ],
+            "path_id": -3,
+            "path_order": 2,
+            "sample_id": 202,
+            "input_radius": 0.03999999910593033,
+            "probe_cyclic": false,
+            "probe_radius": 0.03999999910593033,
+            "probe_spline": 0
+          },
+          {
+            "position": [
+              0.4000000059604645,
+              0.25,
+              0.10000000149011612
+            ],
+            "path_id": 17,
+            "path_order": 1,
+            "sample_id": 101,
+            "input_radius": 0.029999999329447746,
+            "probe_cyclic": false,
+            "probe_radius": 0.029999999329447746,
+            "probe_spline": 0
+          },
+          {
+            "position": [
+              0.4000000059604645,
+              1.0499999523162842,
+              0.10000000149011612
+            ],
+            "path_id": -3,
+            "path_order": 1,
+            "sample_id": 201,
+            "input_radius": 0.029999999329447746,
+            "probe_cyclic": false,
+            "probe_radius": 0.029999999329447746,
+            "probe_spline": 0
+          }
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "splines": {
+          "0": {
+            "path_ids": [
+              -3,
+              17
+            ],
+            "sample_ids": [
+              102,
+              200,
+              100,
+              202,
+              101,
+              201
+            ],
+            "orders": [
+              2,
+              0,
+              0,
+              2,
+              1,
+              1
+            ],
+            "cyclic": false
+          }
+        },
+        "source_sample_ids": [
+          102,
+          200,
+          100,
+          202,
+          101,
+          201
+        ],
+        "index_mismatch_count": 0,
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeMeshToPoints",
+            "to_socket": "Mesh"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "GeometryNodeMeshToPoints",
+            "to_socket": "Radius"
+          },
+          {
+            "from_node": "GeometryNodeMeshToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToCurves",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodePointsToCurves",
+            "from_socket": "Curves",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputRadius",
+            "from_socket": "Radius",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputIndex",
+            "from_socket": "Index",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToMesh",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToMesh",
+            "from_socket": "Mesh",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "profile_radius": 0.025,
+      "rendered_evaluated_static_snapshot": true,
+      "production_preset": false,
+      "scope": "Grouping/point-order display only; no plant, branch union or separate editable Objects claim.",
+      "sha256": "c624ad86157caaee096938cba749fbf42ea7cc300a8f69f08cd1094182fbb6a2"
+    },
+    {
+      "case": "grouped_unsorted",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/point_paths_07/grouped_unsorted.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "vertex_count": 6,
+        "edge_count": 4,
+        "samples": [
+          {
+            "position": [
+              0.800000011920929,
+              0,
+              0.10000000149011612
+            ],
+            "path_id": 17,
+            "path_order": 2,
+            "sample_id": 102,
+            "input_radius": 0.03999999910593033,
+            "probe_cyclic": false,
+            "probe_radius": 0.03999999910593033,
+            "probe_spline": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0.10000000149011612
+            ],
+            "path_id": 17,
+            "path_order": 0,
+            "sample_id": 100,
+            "input_radius": 0.019999999552965164,
+            "probe_cyclic": false,
+            "probe_radius": 0.019999999552965164,
+            "probe_spline": 0
+          },
+          {
+            "position": [
+              0.4000000059604645,
+              0.25,
+              0.10000000149011612
+            ],
+            "path_id": 17,
+            "path_order": 1,
+            "sample_id": 101,
+            "input_radius": 0.029999999329447746,
+            "probe_cyclic": false,
+            "probe_radius": 0.029999999329447746,
+            "probe_spline": 0
+          },
+          {
+            "position": [
+              0,
+              0.800000011920929,
+              0.10000000149011612
+            ],
+            "path_id": -3,
+            "path_order": 0,
+            "sample_id": 200,
+            "input_radius": 0.019999999552965164,
+            "probe_cyclic": false,
+            "probe_radius": 0.019999999552965164,
+            "probe_spline": 1
+          },
+          {
+            "position": [
+              0.800000011920929,
+              0.800000011920929,
+              0.10000000149011612
+            ],
+            "path_id": -3,
+            "path_order": 2,
+            "sample_id": 202,
+            "input_radius": 0.03999999910593033,
+            "probe_cyclic": false,
+            "probe_radius": 0.03999999910593033,
+            "probe_spline": 1
+          },
+          {
+            "position": [
+              0.4000000059604645,
+              1.0499999523162842,
+              0.10000000149011612
+            ],
+            "path_id": -3,
+            "path_order": 1,
+            "sample_id": 201,
+            "input_radius": 0.029999999329447746,
+            "probe_cyclic": false,
+            "probe_radius": 0.029999999329447746,
+            "probe_spline": 1
+          }
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "splines": {
+          "0": {
+            "path_ids": [
+              17
+            ],
+            "sample_ids": [
+              102,
+              100,
+              101
+            ],
+            "orders": [
+              2,
+              0,
+              1
+            ],
+            "cyclic": false
+          },
+          "1": {
+            "path_ids": [
+              -3
+            ],
+            "sample_ids": [
+              200,
+              202,
+              201
+            ],
+            "orders": [
+              0,
+              2,
+              1
+            ],
+            "cyclic": false
+          }
+        },
+        "source_sample_ids": [
+          102,
+          200,
+          100,
+          202,
+          101,
+          201
+        ],
+        "index_mismatch_count": 0,
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeMeshToPoints",
+            "to_socket": "Mesh"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "GeometryNodeMeshToPoints",
+            "to_socket": "Radius"
+          },
+          {
+            "from_node": "GeometryNodeMeshToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToCurves",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "GeometryNodePointsToCurves",
+            "to_socket": "Curve Group ID"
+          },
+          {
+            "from_node": "GeometryNodePointsToCurves",
+            "from_socket": "Curves",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputRadius",
+            "from_socket": "Radius",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputIndex",
+            "from_socket": "Index",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToMesh",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToMesh",
+            "from_socket": "Mesh",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "profile_radius": 0.025,
+      "rendered_evaluated_static_snapshot": true,
+      "production_preset": false,
+      "scope": "Grouping/point-order display only; no plant, branch union or separate editable Objects claim.",
+      "sha256": "824c0a0b06156b6548f265d3c6a0c9019114558964ef21c85770ea61eaf65448"
+    },
+    {
+      "case": "grouped_weighted",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/point_paths_07/grouped_weighted.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "vertex_count": 6,
+        "edge_count": 4,
+        "samples": [
+          {
+            "position": [
+              0,
+              0,
+              0.10000000149011612
+            ],
+            "path_id": 17,
+            "path_order": 0,
+            "sample_id": 100,
+            "input_radius": 0.019999999552965164,
+            "probe_cyclic": false,
+            "probe_radius": 0.019999999552965164,
+            "probe_spline": 0
+          },
+          {
+            "position": [
+              0.4000000059604645,
+              0.25,
+              0.10000000149011612
+            ],
+            "path_id": 17,
+            "path_order": 1,
+            "sample_id": 101,
+            "input_radius": 0.029999999329447746,
+            "probe_cyclic": false,
+            "probe_radius": 0.029999999329447746,
+            "probe_spline": 0
+          },
+          {
+            "position": [
+              0.800000011920929,
+              0,
+              0.10000000149011612
+            ],
+            "path_id": 17,
+            "path_order": 2,
+            "sample_id": 102,
+            "input_radius": 0.03999999910593033,
+            "probe_cyclic": false,
+            "probe_radius": 0.03999999910593033,
+            "probe_spline": 0
+          },
+          {
+            "position": [
+              0,
+              0.800000011920929,
+              0.10000000149011612
+            ],
+            "path_id": -3,
+            "path_order": 0,
+            "sample_id": 200,
+            "input_radius": 0.019999999552965164,
+            "probe_cyclic": false,
+            "probe_radius": 0.019999999552965164,
+            "probe_spline": 1
+          },
+          {
+            "position": [
+              0.4000000059604645,
+              1.0499999523162842,
+              0.10000000149011612
+            ],
+            "path_id": -3,
+            "path_order": 1,
+            "sample_id": 201,
+            "input_radius": 0.029999999329447746,
+            "probe_cyclic": false,
+            "probe_radius": 0.029999999329447746,
+            "probe_spline": 1
+          },
+          {
+            "position": [
+              0.800000011920929,
+              0.800000011920929,
+              0.10000000149011612
+            ],
+            "path_id": -3,
+            "path_order": 2,
+            "sample_id": 202,
+            "input_radius": 0.03999999910593033,
+            "probe_cyclic": false,
+            "probe_radius": 0.03999999910593033,
+            "probe_spline": 1
+          }
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "splines": {
+          "0": {
+            "path_ids": [
+              17
+            ],
+            "sample_ids": [
+              100,
+              101,
+              102
+            ],
+            "orders": [
+              0,
+              1,
+              2
+            ],
+            "cyclic": false
+          },
+          "1": {
+            "path_ids": [
+              -3
+            ],
+            "sample_ids": [
+              200,
+              201,
+              202
+            ],
+            "orders": [
+              0,
+              1,
+              2
+            ],
+            "cyclic": false
+          }
+        },
+        "source_sample_ids": [
+          102,
+          200,
+          100,
+          202,
+          101,
+          201
+        ],
+        "index_mismatch_count": 0,
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeMeshToPoints",
+            "to_socket": "Mesh"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "GeometryNodeMeshToPoints",
+            "to_socket": "Radius"
+          },
+          {
+            "from_node": "GeometryNodeMeshToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToCurves",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "GeometryNodePointsToCurves",
+            "to_socket": "Curve Group ID"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "GeometryNodePointsToCurves",
+            "to_socket": "Weight"
+          },
+          {
+            "from_node": "GeometryNodePointsToCurves",
+            "from_socket": "Curves",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputRadius",
+            "from_socket": "Radius",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputIndex",
+            "from_socket": "Index",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToMesh",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToMesh",
+            "from_socket": "Mesh",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "profile_radius": 0.025,
+      "rendered_evaluated_static_snapshot": true,
+      "production_preset": false,
+      "scope": "Grouping/point-order display only; no plant, branch union or separate editable Objects claim.",
+      "sha256": "faa2fa277cf2cbf0713f218f1fda7e469939f4bf69a9b136668416b75595a570"
+    }
+  ],
+  "observed_on": "2026-12-06",
+  "source_sha256": {
+    "src/vrecon/scene/manual_point_paths.py": "f294f0af5323ecda8e3c73a5bd5cfbfa144fbdae12496d2d3ded43e6a002ec3b",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74",
+    "src/vrecon/scene/manual_curves.py": "93ecf2fa5415f15d1e4eda418a4683077e3d077aea5aa8bc282a6774b16fb332",
+    "scripts/knowledge/research/checkpoint_point_paths.py": "6e32d33f80b19969c895731fec5d79a9f35c95c0a5585bf7c8a1ea18ef66d91b"
+  },
+  "manual_source_sha256": {
+    "modeling/geometry_nodes/point/points_to_curves.html": "e7995a466af901becf7ba0d107755e6095b2cac22c8207ebdf5006a311ac6aac",
+    "modeling/geometry_nodes/geometry/operations/sort_elements.html": "8a145a6559243c7b60222b9253e68fadf2c7e6dd3374a6c213f640b251446009",
+    "modeling/geometry_nodes/geometry/sample/sample_index.html": "552e45fd8d508778cff85107a8abe7f2e6f5dff522b8cb08855543fed663f79a",
+    "modeling/geometry_nodes/geometry/write/set_position.html": "52a11da14a9367ab9ae4c48774dc4bfe36e0b69c749e38248d5d30810043b625",
+    "modeling/geometry_nodes/mesh/operations/mesh_to_points.html": "00547c7d2397119713c6dd2bb037871a83fe67f63f5f78e9b1af3705315197b8"
+  },
+  "source_figures_reviewed": {
+    "modeling/geometry_nodes/point/points_to_curves.html": {
+      "node-types_GeometryNodePointsToCurves.webp": "1f3fbc397802c742e70f82807ff86ec44a593fff9bc0c039af48793d95cf510d",
+      "modeling_geometry-nodes_points-to-curves.png": "d1205a716c8b9e1ab69378f278ee9f815356f0ebf582d1472e0b05346a6b5b5d"
+    },
+    "modeling/geometry_nodes/geometry/operations/sort_elements.html": {
+      "node-types_GeometryNodeSortElements.webp": "ecf9f78a59ec2ce6fcae638d90ae78254ae785da49881b49cca9c91b16fc7614"
+    },
+    "modeling/geometry_nodes/geometry/sample/sample_index.html": {
+      "node-types_GeometryNodeSampleIndex.webp": "90de232f31439a5ea1a5aaa7cd867007d337cca3ba99c88ba6f9e35ff47744f3",
+      "modeling_geometry-nodes_sample_index-example.png": "dfff27ee6a33c3626515f3d1acade44ecbf77f0ee473ddb65984d11f753f177a"
+    },
+    "modeling/geometry_nodes/geometry/write/set_position.html": {
+      "node-types_GeometryNodeSetPosition.webp": "28873ab1bf18104cb5641724da01a394cb1f481e22b15dbe6a0a4bff96979417"
+    },
+    "modeling/geometry_nodes/mesh/operations/mesh_to_points.html": {
+      "node-types_GeometryNodeMeshToPoints.webp": "766c92d14947d366fa3af5b0f59c908d705e4f4a22e718600734a48f09c757cb"
+    }
+  },
+  "source_figure_occurrences": 7,
+  "unique_source_figures_reviewed": 7,
+  "comparisons_reviewed": {
+    "group_order_comparison.png": "24dcd735ade4c5a83d8c6a24c8f52157d05d5a43bf378241609dfc4d3774eb9e"
+  },
+  "probe_sha256": "82ae27337fff7d93c7a8f7c09aa89569fe438d95a354cd964bb8094204bc3ecc",
+  "api_sha256": "9476bb06b64df12cfb267b313ee42cc1d51a8d2e178c87ad5bf307a61326e4ca",
+  "final_state": {
+    "version": "5.2.0 LTS",
+    "scene": "Scene",
+    "filepath": "",
+    "object_count": 3,
+    "working_space": "Linear Rec.709",
+    "research_names": {
+      "objects": [],
+      "meshes": [],
+      "curves": [],
+      "materials": [],
+      "lights": [],
+      "cameras": [],
+      "worlds": [],
+      "node_groups": [],
+      "scenes": []
+    }
+  },
+  "final_render_invocations": 3,
+  "physical_renderer_invocations_this_batch": 3,
+  "excluded_initial_render_trials": 0,
+  "execution": "Unchanged ResearchScene/node_tree helpers extracted by AST; full source submitted through Blender MCP. Point source remains procedural; renders use evaluated Mesh copies.",
+  "limits": [
+    "Six source points/two paths and selected variants; no botanical leaf/junction, general stable-ID lookup or independent Object extraction.",
+    "Three group/order renders only. Sort/domain/index-clamp/position/closure/radius controls numeric-only. No failures or excluded renders."
+  ],
+  "summary_sha256": "752ee1a1e8590d75c4d8fcaff8ea89f0f09195d02e31bd768fed2129c765d900"
+}

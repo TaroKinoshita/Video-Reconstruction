@@ -1,0 +1,134 @@
+[
+  {
+    "page": "404.html",
+    "findings": "The saved 404 response identifies a moved or deleted page. Use the manual home, generated index, or the appropriate version to recover the intended page and anchor."
+  },
+  {
+    "page": "contribute/index.html",
+    "findings": "The contribution landing page links three paths: English documentation, user manual translation, and Blender interface translation. Documentation tasks and contacts are under Contribute Documentation."
+  },
+  {
+    "page": "contribute/manual/getting_started/index.html",
+    "findings": "The manual is authored in reStructuredText and reviewed in the Blender development platform. Use online editing for focused changes and local editing for changes that need a rendered preview."
+  },
+  {
+    "page": "contribute/manual/getting_started/local_editing/build.html",
+    "findings": "Build from the blender-manual root with make or the Windows batch entry point. The default workflow described watches RST changes and opens a browser. Inspect build/html/index.html manually when needed. The first build can take longer than subsequent builds."
+  },
+  {
+    "page": "contribute/manual/getting_started/local_editing/editing.html",
+    "findings": "Update the local manual source before editing RST under manual/. Search for existing coverage before reorganizing a section, coordinate larger changes with the documentation team, and preview generated HTML before proposing an edit."
+  },
+  {
+    "page": "contribute/manual/getting_started/local_editing/index.html",
+    "findings": "The local editing path proceeds from platform dependencies and checkout to HTML build, RST edits, and pull request. The preview step exposes rendering and reference problems before review."
+  },
+  {
+    "page": "contribute/manual/getting_started/local_editing/install/index.html",
+    "findings": "The dependency overview routes to Linux, macOS, and Windows setup. Each prepares a local Sphinx build with platform-appropriate Python, Git and Git LFS tooling."
+  },
+  {
+    "page": "contribute/manual/getting_started/local_editing/install/linux.html",
+    "findings": "The Linux setup gives distro-specific package examples for Debian or Ubuntu, Fedora and Arch. The project make setup command installs requirements in .venv and keeps Sphinx separate from system Python."
+  },
+  {
+    "page": "contribute/manual/getting_started/local_editing/install/macos.html",
+    "findings": "The macOS setup uses Python pip, Git, and Git LFS, with Homebrew examples. It clones the manual source and creates a project-local .venv with make setup."
+  },
+  {
+    "page": "contribute/manual/getting_started/local_editing/install/windows.html",
+    "findings": "The Windows setup checks that Python is on PATH, installs Git and initializes Git LFS, and uses make setup with .venv/Scripts tools. The installer figure illustrates the PATH checkbox and shows an older Python version than the prose."
+  },
+  {
+    "page": "contribute/manual/getting_started/local_editing/pull_requests.html",
+    "findings": "The pull request guide describes a personal fork, SSH setup using the public key for the account, and focused reviews. The pull request description can serve as the commit message. Mark work awaiting a design decision as WIP."
+  },
+  {
+    "page": "contribute/manual/getting_started/online_editing.html",
+    "findings": "The browser editing workflow starts from Edit Page in the development manual, edits RST, and opens a pull request. Preview support is limited, so check existing formatting patterns and keep a change focused."
+  },
+  {
+    "page": "contribute/manual/guides/commit_guide.html",
+    "findings": "Direct submission requires existing commit access. Update the checkout before committing. For prose tied to a specific Blender code change, include its hash and use a descriptive title that helps track documentation coverage."
+  },
+  {
+    "page": "contribute/manual/guides/icons.html",
+    "findings": "The icon registry gives 768 distinct spellings for the bl-icon role. Resolve an icon by the exact catalog key, such as action_slot, workspace, or zoom_selected, rather than inferring it from a button label."
+  },
+  {
+    "page": "contribute/manual/guides/index.html",
+    "findings": "The guidelines index separates editorial style, markup syntax, commit conventions, documentation templates, inline icon identifiers, and release or file maintenance."
+  },
+  {
+    "page": "contribute/manual/guides/maintenance_guide.html",
+    "findings": "When moving RST sources, the maintenance guide brackets the move with rst_remap start and finish to preserve locale files. Renames can also break URLs. The release checklist tracks a release branch, splash image, and development version setting."
+  },
+  {
+    "page": "contribute/manual/guides/markup_guide.html",
+    "findings": "Use semantic RST roles for menu paths, keys, glossary terms, and cross-references. Explicit labels can target internal sections and bpy.types or bpy.ops tags connect Blender's Online Manual entry to the relevant property or operator. Admonitions, figures, and code blocks have separate directives."
+  },
+  {
+    "page": "contribute/manual/guides/templates.html",
+    "findings": "Operator documentation begins with its mode, menu and shortcut. Use nested panel headings and property definitions for conditional UI. Node pages specify inputs, properties, and outputs even when one category is empty. A normal section uses an index and an introduction."
+  },
+  {
+    "page": "contribute/manual/guides/writing_guide.html",
+    "findings": "The writing guide emphasizes user intent, purpose and practical behavior, with clear American English and concise stable claims. Document known limitations where appropriate, use a single canonical explanation, and define glossary terms before adding context."
+  },
+  {
+    "page": "contribute/manual/index.html",
+    "findings": "The documentation hub links onboarding, guidelines, new-feature tasks, todo items, and contacts. Route a proposed manual change to the project and use the workboard or discussion channels for coordination."
+  },
+  {
+    "page": "contribute/manual/new_features.html",
+    "findings": "Start with a change tracked by the release documentation issue, inspect its commit and pull request, and test the behavior in the matching Blender version. Describe purpose, audience, steps and dependencies, then reference the issue and code commit in the documentation review."
+  },
+  {
+    "page": "contribute/manual/todo_list.html",
+    "findings": "The todo page is generated from RST todo directives. The workboard captures broader tasks and priorities that may not be represented by an inline todo."
+  },
+  {
+    "page": "contribute/translate_blender.html",
+    "findings": "The Translate Blender page refers to the dedicated UI translator guide. The user manual uses its own translation workflow."
+  },
+  {
+    "page": "contribute/translate_manual/add_language.html",
+    "findings": "The adding-a-language page describes first validating the English build, creating the menu language entry, and generating gettext catalogs in the separate locale repository. Its direct submission instructions coexist with newer Weblate guidance elsewhere in the snapshot, so verify the active maintainer workflow before applying them."
+  },
+  {
+    "page": "contribute/translate_manual/contribute.html",
+    "findings": "Weblate is the preferred manual translation interface. Advanced contributors can export and upload PO files, build with BF_LANG, and inspect warnings and fuzzy strings. blender_manual.po contains manual text and sphinx.po contains theme strings. Local updates to source PO catalogs have a separate maintainer workflow."
+  },
+  {
+    "page": "contribute/translate_manual/index.html",
+    "findings": "The manual translation index distinguishes contributing to an existing language, editorial consistency, tracking obsolete translations, and creating a new language."
+  },
+  {
+    "page": "contribute/translate_manual/style_guide.html",
+    "findings": "Translate technical terms when a recognized local equivalent exists and retain English when it helps match the interface or glossary. Use fuzzy flags or comments for unclear source text or outdated translations. The guide generally keeps existing screenshots and source meaning."
+  },
+  {
+    "page": "copyright.html",
+    "findings": "The saved license page identifies the Blender Documentation Team for attribution and describes the manual's CC BY-SA 4.0 or later terms, with listed exceptions for logos, trademarks, icons, source code and Python scripts. The Blender application has its own GPL notice."
+  },
+  {
+    "page": "genindex.html",
+    "findings": "The generated alphabetical index links glossary terms and explicit feature entries to in-page anchors. Common labels can point to several operations or nodes, so use the destination chapter and fragment to resolve the intended entry."
+  },
+  {
+    "page": "glossary/index.html",
+    "findings": "The glossary connects reconstruction vocabulary to feature chapters. Distinguish straight, premultiplied and channel-packed alpha, scene and display references, bump and normal shading effects from geometric displacement, and object origin from the transform pivot. For motion, use Action and F-Curve for animation data, rest pose and pose bone for rig state, FK and IK for chain control, and local or world space for transform interpretation. Projection, proxies, rolling shutter, topology and manifold terminology are also covered."
+  },
+  {
+    "page": "index.html",
+    "findings": "The snapshot home identifies itself as the Blender 5.2 LTS Reference Manual and offers offline HTML and EPUB editions. The illustrated chapter navigation routes from UI and scene setup to animation, physics, rendering, compositing, tracking, editing, data management and support."
+  },
+  {
+    "page": "search.html",
+    "findings": "The saved search page declares a JavaScript requirement for site search. The local knowledge MCP supplies a separate search entry point over the extracted snapshot and its study records."
+  },
+  {
+    "page": "versions.html",
+    "findings": "The versions page groups older manual editions by major series, marks LTS entries, and routes pre-2.7 material to the archive. Match source edition to the installed Blender build before applying version-sensitive behavior."
+  }
+]

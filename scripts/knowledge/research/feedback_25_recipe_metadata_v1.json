@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F25",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Seven Cycles pages, one figure and one motion blur recipe with four matched frames.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "motion_blur_transform_and_deformation",
+      "card": "cards/motion_blur_transform_and_deformation.md",
+      "card_sha256": "9f56db6dc6342991e2dba6b6fc5535ae029351fe63aa7cd4ae253b0a2e730ec3",
+      "tags": [
+        "motion blur transform versus deformation",
+        "shape key motion blur",
+        "shutter length frames"
+      ],
+      "search_phrases": [
+        "motion blur transform versus deformation",
+        "motion blur shutter position"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "A shape-key edge has no motion blur while a moving object does",
+        "How to match shutter length in frame reconstruction"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Fixed orthographic view, one rendered frame, linear transforms and one shape key without topology change.",
+      "mandatory_conditions": [
+        "Confirm a sharp reference pose, then hold frame, camera and shutter position constant.",
+        "Check object motion and Deformation Motion flags separately for a moving silhouette.",
+        "Compare the same edge with two shutter lengths and inspect a representative playback segment before delivery."
+      ],
+      "application_checks": [
+        "Confirm a sharp reference pose, then hold frame, camera and shutter position constant.",
+        "Check object motion and Deformation Motion flags separately for a moving silhouette.",
+        "Compare the same edge with two shutter lengths and inspect a representative playback segment before delivery."
+      ],
+      "detail_notes": "FEEDBACK_25_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_25_READING.md",
+      "source_sha256": {
+        "render/cycles/render_settings/motion_blur.html": "3f60017caea97c2e057c019ffed42e94ec0b84a5708e88c5e6efe1b21df848dd",
+        "render/cycles/object_settings/object_data.html": "a57b241db85a44d2bdb911372690bde189558f8b2949520879b667c0f385b361"
+      },
+      "claims": [
+        {
+          "id": "per-object-deformation-motion",
+          "statement": "Increasing centered shutter length extended both moving edges, while disabling deformation motion restored the shape-key edge alone.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_25_renders_5_2_0.json#/width_measurement",
+          "supporting_evidence_refs": [
+            "evidence/feedback_25_renders_5_2_0.json#/records/0",
+            "evidence/feedback_25_renders_5_2_0.json#/records/1",
+            "evidence/feedback_25_renders_5_2_0.json#/records/2",
+            "evidence/feedback_25_renders_5_2_0.json#/records/3"
+          ]
+        },
+        {
+          "id": "centered-versus-offset-shutter",
+          "statement": "At the same shutter length, shifting the exposure interval moved the constant-speed trail with little span change. A growing shape changed both position and span at its moving edge.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_26_renders_5_2_0.json#/span_measurement",
+          "supporting_evidence_refs": [
+            "evidence/feedback_26_renders_5_2_0.json#/records/0",
+            "evidence/feedback_26_renders_5_2_0.json#/records/1",
+            "evidence/feedback_26_renders_5_2_0.json#/reused_center"
+          ]
+        }
+      ]
+    }
+  ]
+}

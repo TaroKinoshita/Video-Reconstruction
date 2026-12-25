@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "07E",
+  "status": "local_metadata_only_no_server",
+  "coverage": "Two new records; total 28 of 59 cards normalized across twelve registries.",
+  "alias_status": "Project vocabulary, not model/retrieval-quality evaluated.",
+  "entries": [
+    {
+      "id": "connected_curve_path",
+      "card": "cards/connected_curve_path.md",
+      "card_sha256": "cdc637e5b50f221943d2c8db4d83654205b2cc0fe336e777337fa851f638d928",
+      "tags": [
+        "join",
+        "weld",
+        "merge by distance",
+        "mesh to curve",
+        "branch topology"
+      ],
+      "japanese_aliases": [
+        "曲線の接続",
+        "端点の溶接",
+        "同じ場所でもつながらない",
+        "分岐"
+      ],
+      "symptoms": [
+        "Joined curves still have internal seam",
+        "Welded branch splits into separate splines"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "21 numeric joining/mesh/handle cases; four Cycles CPU renders. Branch/gaps/attributes/order/default/offset/translation controls numeric-only.",
+      "mandatory_conditions": [
+        "Only intended same-prop endpoints should be welded; source Bezier control retention and attribute policy remain explicit responsibilities.",
+        "Selected POLY mesh-bridge test only; no smooth branch, hollow-wall, arbitrary curved/closed or surface-union certificate."
+      ],
+      "source_sha256": {
+        "modeling/geometry_nodes/geometry/join_geometry.html": "91f408ca9d659769dcc6009523e67b3e50b89facac3b41277266df108fd69ef1",
+        "modeling/geometry_nodes/geometry/operations/merge_by_distance.html": "21d19e01c0bddb7e7a10a5dfa2c272b71a399f5c8b784254b0848218ad093875",
+        "modeling/geometry_nodes/curve/write/set_handle_type.html": "b3b90c92ce4b686e4fb644d616ad7b2456caab17fb624e572a881ce1771951d1",
+        "modeling/geometry_nodes/curve/write/set_handle_positions.html": "c9369644f75ac2bfcad3683f2ea3a63adb42762c2a098660d60dc016b337bd8a",
+        "modeling/geometry_nodes/curve/read/curve_handle_positions.html": "cafdf8f64e5ad01110bcb68030c17dd65fa6d8d4ff000365cce31bb3a1af43e1",
+        "modeling/geometry_nodes/curve/read/handle_type_selection.html": "5c5ad8acdab24b2fd2cbf2035ff3746061de7d7f06d7c5a65833ad96305ec4d2",
+        "modeling/geometry_nodes/mesh/operations/mesh_to_curve.html": "437a4aa7c9832adaed1d6f798b903651dee5cc0029872c0681f81972d3ae546d",
+        "modeling/geometry_nodes/curve/write/set_spline_type.html": "29397179b11aa0233f8fea3d12ceafe6887dbed2326ad6e6d18c27d740294f1a",
+        "modeling/curves/structure.html": "c8b9553c630b74a9657df9ae942924a5d62ebcecc44b310a517c39bcd6177d3f"
+      },
+      "claims": [
+        {
+          "id": "group-vs-connect",
+          "statement": "Join retained two coincident splines; selected mesh All-merge bridge gave one connected spline and removed the selected rendered seam.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/join_summary_5_2_0.json#/connectivity/join_mesh_all",
+          "supporting_evidence_refs": [
+            "evidence/join_summary_5_2_0.json#/connectivity/join_curves",
+            "evidence/join_renders_5_2_0.json#/records/0",
+            "evidence/join_renders_5_2_0.json#/records/1"
+          ]
+        },
+        {
+          "id": "branch-split",
+          "statement": "Degree-three welded mesh became three separate splines on Mesh to Curve.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/join_summary_5_2_0.json#/connectivity/join_branch"
+        },
+        {
+          "id": "eligibility-and-distance",
+          "statement": "Connected mode and one-side selection did not join loose parts; small gap merged while larger gap remained.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/join_summary_5_2_0.json#/connectivity/join_one_side",
+          "supporting_evidence_refs": [
+            "evidence/join_summary_5_2_0.json#/connectivity/join_mesh_connected",
+            "evidence/join_summary_5_2_0.json#/connectivity/join_gap_small",
+            "evidence/join_summary_5_2_0.json#/connectivity/join_gap_large"
+          ]
+        }
+      ],
+      "detail_notes": "CURVE_JOIN_READING.md",
+      "pitfalls_and_checks": "CURVE_JOIN_PITFALLS.md"
+    },
+    {
+      "id": "bezier_handle_controls",
+      "card": "cards/bezier_handle_controls.md",
+      "card_sha256": "3a6fc4a113183b482df6bbb1a6b2180f99626900a150d4466eeefd5128a5b0f9",
+      "tags": [
+        "bezier handles",
+        "auto aligned",
+        "free vector",
+        "position field",
+        "handle selection"
+      ],
+      "japanese_aliases": [
+        "ハンドル制御",
+        "片側を動かすと反対側も動く",
+        "位置入力が効かない",
+        "自動とフリー"
+      ],
+      "symptoms": [
+        "One-side handle edit changes opposite side",
+        "Assigned Position default does not give intended constant"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "21 numeric joining/mesh/handle cases; four Cycles CPU renders. Branch/gaps/attributes/order/default/offset/translation controls numeric-only.",
+      "mandatory_conditions": [
+        "Read back both handle positions/types after edits; Auto/Aligned coupling differs from Free/Vector behavior.",
+        "Explicit Position field link tested; local translation only, no general rotation/scale/stack or continuity guarantee."
+      ],
+      "source_sha256": {
+        "modeling/geometry_nodes/geometry/join_geometry.html": "91f408ca9d659769dcc6009523e67b3e50b89facac3b41277266df108fd69ef1",
+        "modeling/geometry_nodes/geometry/operations/merge_by_distance.html": "21d19e01c0bddb7e7a10a5dfa2c272b71a399f5c8b784254b0848218ad093875",
+        "modeling/geometry_nodes/curve/write/set_handle_type.html": "b3b90c92ce4b686e4fb644d616ad7b2456caab17fb624e572a881ce1771951d1",
+        "modeling/geometry_nodes/curve/write/set_handle_positions.html": "c9369644f75ac2bfcad3683f2ea3a63adb42762c2a098660d60dc016b337bd8a",
+        "modeling/geometry_nodes/curve/read/curve_handle_positions.html": "cafdf8f64e5ad01110bcb68030c17dd65fa6d8d4ff000365cce31bb3a1af43e1",
+        "modeling/geometry_nodes/curve/read/handle_type_selection.html": "5c5ad8acdab24b2fd2cbf2035ff3746061de7d7f06d7c5a65833ad96305ec4d2",
+        "modeling/geometry_nodes/mesh/operations/mesh_to_curve.html": "437a4aa7c9832adaed1d6f798b903651dee5cc0029872c0681f81972d3ae546d",
+        "modeling/geometry_nodes/curve/write/set_spline_type.html": "29397179b11aa0233f8fea3d12ceafe6887dbed2326ad6e6d18c27d740294f1a",
+        "modeling/curves/structure.html": "c8b9553c630b74a9657df9ae942924a5d62ebcecc44b310a517c39bcd6177d3f"
+      },
+      "claims": [
+        {
+          "id": "visible-type",
+          "statement": "Auto and Vector controls produced different evaluated and rendered curve shapes.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/join_summary_5_2_0.json#/handles/handles_auto",
+          "supporting_evidence_refs": [
+            "evidence/join_summary_5_2_0.json#/handles/handles_vector",
+            "evidence/join_renders_5_2_0.json#/records/2",
+            "evidence/join_renders_5_2_0.json#/records/3"
+          ]
+        },
+        {
+          "id": "post-edit-types",
+          "statement": "Auto left edit changed both sides to ALIGN and moved right; Vector left edit became FREE, right stayed VECTOR; Free kept the opposite position.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/join_summary_5_2_0.json#/handles/handles_auto_offset",
+          "supporting_evidence_refs": [
+            "evidence/join_summary_5_2_0.json#/handles/handles_vector_offset",
+            "evidence/join_summary_5_2_0.json#/handles/handles_free_offset"
+          ]
+        },
+        {
+          "id": "implicit-position",
+          "statement": "Explicit constant Position plus original relative Offset matched the intended old-context sum; unlinked default assignment did not.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/join_summary_5_2_0.json#/handle_checks",
+          "supporting_evidence_refs": [
+            "evidence/join_summary_5_2_0.json#/handles/handles_simultaneous",
+            "evidence/join_summary_5_2_0.json#/handles/handles_simultaneous_default"
+          ]
+        }
+      ],
+      "detail_notes": "CURVE_JOIN_READING.md",
+      "pitfalls_and_checks": "CURVE_JOIN_PITFALLS.md"
+    }
+  ]
+}

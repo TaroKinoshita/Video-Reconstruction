@@ -1,0 +1,280 @@
+{
+  "records": [
+    {
+      "case": "open_opaque",
+      "image": "runs/knowledge_pilot/feedback_10/open_opaque.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 16,
+      "resolution": [
+        640,
+        480
+      ],
+      "fold_count": 7,
+      "panel_x_m": [
+        [
+          -2.16,
+          -1.64
+        ],
+        [
+          -0.58,
+          -0.06
+        ]
+      ],
+      "translucent_mix": 0,
+      "sha256": "0109afb2dd660e13c0b18ef84cc56360f491d95889aa1e7875c556d4608e634b"
+    },
+    {
+      "case": "drawn_opaque",
+      "image": "runs/knowledge_pilot/feedback_10/drawn_opaque.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 16,
+      "resolution": [
+        640,
+        480
+      ],
+      "fold_count": 7,
+      "panel_x_m": [
+        [
+          -2.16,
+          -1.13
+        ],
+        [
+          -1.1,
+          -0.06
+        ]
+      ],
+      "translucent_mix": 0,
+      "sha256": "e6140c2eaadc178f543b37f491eb7f88525484c377f6bee5710266ab4a0f8360"
+    },
+    {
+      "case": "drawn_diffuse",
+      "image": "runs/knowledge_pilot/feedback_10/drawn_diffuse.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 16,
+      "resolution": [
+        640,
+        480
+      ],
+      "fold_count": 7,
+      "panel_x_m": [
+        [
+          -2.16,
+          -1.13
+        ],
+        [
+          -1.1,
+          -0.06
+        ]
+      ],
+      "translucent_mix": 0.65,
+      "sha256": "aa0a2345ec45160e4389cf72223e3f4faf1d2fa81f1067f25059fd788a7d7583"
+    },
+    {
+      "case": "open_diffuse",
+      "image": "runs/knowledge_pilot/feedback_10/open_diffuse.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 16,
+      "resolution": [
+        640,
+        480
+      ],
+      "fold_count": 7,
+      "panel_x_m": [
+        [
+          -2.16,
+          -1.64
+        ],
+        [
+          -0.58,
+          -0.06
+        ]
+      ],
+      "translucent_mix": 0.65,
+      "sha256": "fa13a9c71e4d84bc49f0c122a6c83515b82b37e595200312dc637c83f1669ad2"
+    }
+  ],
+  "reopened": true,
+  "panels": [
+    {
+      "name": "CurtainPanel_0",
+      "mesh": "CurtainPanel_0Mesh",
+      "vertices": 1533,
+      "faces": 1440,
+      "bounds": [
+        [
+          -2.1600000858306885,
+          1.437000036239624,
+          0.06410659104585648
+        ],
+        [
+          -2.1600000858306885,
+          1.437000036239624,
+          2.319999933242798
+        ],
+        [
+          -2.1600000858306885,
+          1.5429999828338623,
+          2.319999933242798
+        ],
+        [
+          -2.1600000858306885,
+          1.5429999828338623,
+          0.06410659104585648
+        ],
+        [
+          -1.6399999856948853,
+          1.437000036239624,
+          0.06410659104585648
+        ],
+        [
+          -1.6399999856948853,
+          1.437000036239624,
+          2.319999933242798
+        ],
+        [
+          -1.6399999856948853,
+          1.5429999828338623,
+          2.319999933242798
+        ],
+        [
+          -1.6399999856948853,
+          1.5429999828338623,
+          0.06410659104585648
+        ]
+      ]
+    },
+    {
+      "name": "CurtainPanel_1",
+      "mesh": "CurtainPanel_1Mesh",
+      "vertices": 1533,
+      "faces": 1440,
+      "bounds": [
+        [
+          -0.5799999833106995,
+          1.437000036239624,
+          0.06410659104585648
+        ],
+        [
+          -0.5799999833106995,
+          1.437000036239624,
+          2.319999933242798
+        ],
+        [
+          -0.5799999833106995,
+          1.5429999828338623,
+          2.319999933242798
+        ],
+        [
+          -0.5799999833106995,
+          1.5429999828338623,
+          0.06410659104585648
+        ],
+        [
+          -0.05999999865889549,
+          1.437000036239624,
+          0.06410659104585648
+        ],
+        [
+          -0.05999999865889549,
+          1.437000036239624,
+          2.319999933242798
+        ],
+        [
+          -0.05999999865889549,
+          1.5429999828338623,
+          2.319999933242798
+        ],
+        [
+          -0.05999999865889549,
+          1.5429999828338623,
+          0.06410659104585648
+        ]
+      ]
+    }
+  ],
+  "saved_translucent_mix": 0.6499999761581421,
+  "surface": "Analytic single-layer fabric",
+  "display_rgb_samples": {
+    "regions_xyxy": {
+      "aperture": [
+        212,
+        166,
+        273,
+        194
+      ],
+      "floor_patch": [
+        275,
+        358,
+        302,
+        369
+      ],
+      "lamp_wall": [
+        490,
+        220,
+        506,
+        235
+      ]
+    },
+    "cases": {
+      "open_opaque": {
+        "aperture": 59.78142076502732,
+        "floor_patch": 85.14927048260381,
+        "lamp_wall": 111.28888888888889
+      },
+      "drawn_opaque": {
+        "aperture": 51.390124902419984,
+        "floor_patch": 32.96408529741863,
+        "lamp_wall": 111.25416666666666
+      },
+      "drawn_diffuse": {
+        "aperture": 93.50702576112413,
+        "floor_patch": 34.76094276094276,
+        "lamp_wall": 111.28055555555555
+      },
+      "open_diffuse": {
+        "aperture": 59.68266978922717,
+        "floor_patch": 85.09203142536475,
+        "lamp_wall": 111.29861111111111
+      }
+    }
+  },
+  "blend_sha256": "1894c10bff905746fa50ce82c3e57d3c6fabd7c30ab2bc494ee94546e7e3c3cf",
+  "inputs_sha256": {
+    "src/vrecon/scene/manual_reading_room_curtains.py": "4ab8901ce88b2e412739de71fbf5705b4fb4726dabd46991cf5a8495381b5fd5",
+    "src/vrecon/scene/manual_feedback_01.py": "91ff5843b0683bf0600992365a0103c98242224ebf22ab697eaebeef871230c4",
+    "runs/knowledge_pilot/feedback_09/final/reading_room.blend": "59645639b3eae86a6108da1593f6926e19b3075bea8356e8333f8bbc418973b1"
+  },
+  "manual_figure_sha256": {
+    "modeling_meshes_editing_mesh_transform_flatten_example-1.png": "dd0691f1899a5c8aad1afcbc9b5e41edfd9abf2799b7025460df3d750800a66f",
+    "modeling_meshes_editing_mesh_transform_flatten_example-2.png": "1b497147776aa57e3f262f7decccef94fe6c5f8ecc4b49a71e2e5a4266644874",
+    "modeling_meshes_editing_mesh_transform_flatten_example-3.png": "21573567dc17f4efb36aa1bfd15da273f2f9bb05706f94707caa99193a2d4158",
+    "modeling_meshes_editing_face_extrude-faces-normal_offset-even-off.png": "166c1b34abc068b71ffacc1a6068bf2dcbf79261a9ec5328d57e67a6d6ba2671",
+    "modeling_meshes_editing_face_extrude-faces-normal_offset-even-on.png": "aabb2daa48ab05f522cf1ca6a577584bf61775384f4d35f7d7256ed9f1e15212",
+    "modeling_meshes_editing_mesh_transform_shrink-fatten_before.png": "1dbcd23b5395e8bec90e32121dd1b9ce365453b8b1077e7995904efc9fa5dc77",
+    "modeling_meshes_editing_mesh_transform_shrink-fatten_inflate-negative.png": "d54559070da033ff3f15ae7e9f944491e16a16498de0ddbfc886bc9dcc2a3cac",
+    "modeling_meshes_editing_mesh_transform_shrink-fatten_inflate-positive.png": "1c1065f87b356a18146f76819b952389da1f2ec80967f9690302830ce85f0dca",
+    "modeling_modifiers_deform_smooth_mesh-before.png": "c1b19adbf3c1ce314c93ddffc9bc1717f20179aae558a9d4b9342e3d06e8662b",
+    "modeling_modifiers_deform_smooth_mesh-one-iteration.png": "f7c2c43c9d3ab1d7a6a085f874d5b8484fa843c8b3d92fda7ab5acaead1ecba2",
+    "modeling_modifiers_deform_smooth_mesh-ten-iterations.png": "f7a5f2bd1b812001d96756beba7fcd4b694f5e3d7f3ebeb67f501a768d14a137",
+    "modeling_meshes_editing_vertex_slide-vertices_example-1.png": "e04022eb3dd3eaca5491794bd674167cc1a55af4b8632ee7c7bacdbdacda7fae",
+    "modeling_meshes_editing_vertex_slide-vertices_example-2.png": "7f31975f85c132087b213793a962705a5367ee5d4436ffe6be32690e0521f02d",
+    "modeling_meshes_editing_vertex_slide-vertices_example-3.png": "f69ccadc15fdb1a3fd1c921f1984ec6b0eb16dd860367f4e9af428429f12aec7"
+  },
+  "manual_contact_sheets": {
+    "manual_0.png": "5c86b096fc00e07bd2658fa0488a72a9d5bfcd8b5603b1879508661e0b3a7133",
+    "manual_1.png": "4388f8600ebd1b41aa6ac053e206b999cb32c4eb9998d4efaa39b41d8e62d8f5",
+    "manual_2.png": "a024e05b0bcf37d9008db5b3ae13150a7684c6ef9cd69b0852bc614b32dbdca8"
+  }
+}

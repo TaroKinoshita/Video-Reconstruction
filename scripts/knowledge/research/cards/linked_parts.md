@@ -1,0 +1,22 @@
+# Repeated editable parts — choose sharing explicitly
+- Scope: local static data, Blender 5.2.0; external libraries/Actions are not tested.
+- Give each prop/part a separate Object identity and explicit collection membership.
+- `copy = obj.copy()` shares mesh while providing separate transforms.
+- Link explicitly: `collection.objects.link(copy)`; existence in `bpy.data` is insufficient.
+- For independent mesh edits: `copy.data = obj.data.copy()` before changing vertices.
+- A copied mesh can still share materials; copy the Material if independent material edits are required.
+- Numeric probe: one top vertex 1 → 1.3 Blender units affected both shared users, not copied mesh.
+- Those are illustrative Blender-unit fixture coordinates, not production part dimensions.
+- Object names, similar appearance and separate transforms do not prove unique meshes/materials.
+- Check `obj.data` identity/users and intended material identities; `users_collection` is a Python property.
+- Parent reusable assembly parts without joining when needed; preserve intended world placement.
+- Tested keep-parent helper saves world matrix, assigns parent/inverse, restores world, updates View Layer.
+- Limit that helper to invertible ordinary Object parenting without unsupported shear/constraints.
+- Important LOD (inference): independent geometry for individually shaped/damaged parts.
+- Ordinary LOD (inference): deliberate shared templates until a unique edit is required.
+- Background LOD (inference): shared templates may reduce duplication; final editability still needs checks.
+- Failure: all legs change → inspect shared mesh; single-user the exceptional leg.
+- Failure: child jumps → inspect Parent Inverse; do not blindly clear it.
+- Check: do intended shape edits stay isolated? If no, fix mesh identity before rendering again.
+- Sources: Duplicate, Duplicate Linked, Make Single User, Parenting; `../LAYOUT_READING.md`.
+- Evidence: `../evidence/layout_probe_5_2_0.json#/sharing`, `../evidence/layout_renders_5_2_0.json`.

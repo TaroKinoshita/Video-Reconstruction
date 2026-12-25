@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "07C",
+  "status": "local_metadata_only_no_server",
+  "coverage": "Two new records; total 24 of 55 cards normalized across ten registries.",
+  "alias_status": "Project vocabulary, not model/retrieval-quality evaluated.",
+  "entries": [
+    {
+      "id": "curve_fixed_intervals",
+      "card": "cards/curve_fixed_intervals.md",
+      "card_sha256": "a4b73e45e383850f2b72ff0cf3a4c0b34d4c90ed4670d56f40a8f01b18201232",
+      "tags": [
+        "trim",
+        "spacing",
+        "count",
+        "per-spline length",
+        "remainder"
+      ],
+      "japanese_aliases": [
+        "等間隔",
+        "指定間隔",
+        "端の余り",
+        "スプライン長"
+      ],
+      "symptoms": [
+        "Length target does not give desired spacing",
+        "Different splines get inconsistent intervals"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "21 numeric POLY cases and two profile orientation controls; four Cycles CPU renders. Boundary/reverse/multi-spline/profile checks numeric-only.",
+      "mandatory_conditions": [
+        "Positive step, straight open POLY splines, unit scale/local metres; 2e-6 m tolerance, not arbitrary analytic arc distances.",
+        "Capture per-spline interval count before trim, use explicit Count and omit tail; threshold/animation/general input policy pending."
+      ],
+      "source_sha256": {
+        "modeling/geometry_nodes/curve/operations/trim_curve.html": "25aec79f1a639fd9b23173379a17eb4a20d17c30f8015c9802dbea7c7eb06c10",
+        "modeling/geometry_nodes/curve/operations/reverse_curve.html": "0de228a7ebf34a800020f3048241700c2fefc28ba00db06b645cceb2b39b84c5",
+        "modeling/geometry_nodes/curve/read/curve_length.html": "002b3a32d64d07a60585351d1b77ef0776a99207cf695b2d99066b90ad211020",
+        "modeling/geometry_nodes/curve/read/spline_length.html": "8ea6f37756337e11712cadb4a88930b58e71010cd89d6774e4854066cb4b135f",
+        "modeling/geometry_nodes/curve/read/endpoint_selection.html": "31b91424a9ec42177cd135d4d66ca4062ffb679b805f2cc21328013326d43077",
+        "modeling/geometry_nodes/curve/read/is_spline_cyclic.html": "f89ecdc7426d9c162ddb702247994276830acb883a15a926732958c5b2b02f2a",
+        "modeling/geometry_nodes/curve/write/set_spline_cyclic.html": "50898627eaa965e2c565613504e8f38599787eb5a4889b1c1e4d556c16c35c2b"
+      },
+      "claims": [
+        {
+          "id": "trim-explicit-count",
+          "statement": "Trimming to 1.05 m then Count=4 gave .35 m steps; raw Length=.35 gave .4 m on same 1.2 m line.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/trim_summary_5_2_0.json#/cases/exact_120",
+          "supporting_evidence_refs": [
+            "evidence/trim_summary_5_2_0.json#/cases/line_length_raw",
+            "evidence/trim_renders_5_2_0.json#/records/0",
+            "evidence/trim_renders_5_2_0.json#/records/1"
+          ]
+        },
+        {
+          "id": "per-spline-domain",
+          "statement": "Per-spline lengths gave .35 m steps on 1.2/.8 m lines; global 2 m length gave .24/.16 m steps.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/trim_summary_5_2_0.json#/cases/multi_exact",
+          "supporting_evidence_refs": [
+            "evidence/trim_summary_5_2_0.json#/cases/multi_global_wrong"
+          ]
+        },
+        {
+          "id": "count-boundary",
+          "statement": "Length crossing 1.4 m added one sample; short .2 m source yielded one start point in the tested policy.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/trim_summary_5_2_0.json#/cases/exact_boundary_above",
+          "supporting_evidence_refs": [
+            "evidence/trim_summary_5_2_0.json#/cases/exact_boundary_below",
+            "evidence/trim_summary_5_2_0.json#/cases/exact_short"
+          ]
+        }
+      ],
+      "detail_notes": "CURVE_TRIM_READING.md",
+      "pitfalls_and_checks": "CURVE_TRIM_PITFALLS.md"
+    },
+    {
+      "id": "curve_direction_seam",
+      "card": "cards/curve_direction_seam.md",
+      "card_sha256": "b2a9e364c647616d9f1f1d1af8914d97ffb90b4beef4087e4b760ebaa4a94b98",
+      "tags": [
+        "reverse",
+        "trim",
+        "cyclic",
+        "seam",
+        "endpoint",
+        "profile winding"
+      ],
+      "japanese_aliases": [
+        "反転",
+        "閉じた曲線",
+        "継ぎ目",
+        "端点",
+        "法線反転"
+      ],
+      "symptoms": [
+        "Opening curve changes trimmed portion",
+        "Endpoint Selection selects controls on a closed loop"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "21 numeric POLY cases and two profile orientation controls; four Cycles CPU renders. Boundary/reverse/multi-spline/profile checks numeric-only.",
+      "mandatory_conditions": [
+        "Selected cyclic square trimmed to open section despite source unsupported warning; preserve tested version/fixture scope.",
+        "Direction/order, cyclic topology and control endpoint selection are separate; general wrapped/seam/Bezier/NURBS cases pending."
+      ],
+      "source_sha256": {
+        "modeling/geometry_nodes/curve/operations/trim_curve.html": "25aec79f1a639fd9b23173379a17eb4a20d17c30f8015c9802dbea7c7eb06c10",
+        "modeling/geometry_nodes/curve/operations/reverse_curve.html": "0de228a7ebf34a800020f3048241700c2fefc28ba00db06b645cceb2b39b84c5",
+        "modeling/geometry_nodes/curve/read/curve_length.html": "002b3a32d64d07a60585351d1b77ef0776a99207cf695b2d99066b90ad211020",
+        "modeling/geometry_nodes/curve/read/spline_length.html": "8ea6f37756337e11712cadb4a88930b58e71010cd89d6774e4854066cb4b135f",
+        "modeling/geometry_nodes/curve/read/endpoint_selection.html": "31b91424a9ec42177cd135d4d66ca4062ffb679b805f2cc21328013326d43077",
+        "modeling/geometry_nodes/curve/read/is_spline_cyclic.html": "f89ecdc7426d9c162ddb702247994276830acb883a15a926732958c5b2b02f2a",
+        "modeling/geometry_nodes/curve/write/set_spline_cyclic.html": "50898627eaa965e2c565613504e8f38599787eb5a4889b1c1e4d556c16c35c2b"
+      },
+      "claims": [
+        {
+          "id": "cyclic-operation-order",
+          "statement": "Direct cyclic trim and Open-then-Trim produced different open sections and lengths in the square fixture.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/trim_summary_5_2_0.json#/cases/cyclic_trim",
+          "supporting_evidence_refs": [
+            "evidence/trim_summary_5_2_0.json#/cases/open_then_trim",
+            "evidence/trim_renders_5_2_0.json#/records/2",
+            "evidence/trim_renders_5_2_0.json#/records/3"
+          ]
+        },
+        {
+          "id": "cyclic-endpoints",
+          "statement": "Default Endpoint Selection selected first/last control points even on cyclic=true square.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/trim_summary_5_2_0.json#/cases/cyclic_raw"
+        },
+        {
+          "id": "profile-winding",
+          "statement": "Profile reversal preserved sorted positions and boundary counts but flipped signed volume for the simple capped sweep.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/trim_summary_5_2_0.json#/profile_reversal"
+        }
+      ],
+      "detail_notes": "CURVE_TRIM_READING.md",
+      "pitfalls_and_checks": "CURVE_TRIM_PITFALLS.md"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "pages": {
+    "scene_layout/object/editing/transform/introduction.html": "b35f61b2587f5b17a44b916e8d80453fb4f1a729427de4e50da477d608d5b4b5",
+    "scene_layout/object/editing/transform/move.html": "b84b826f4bc845a846cd4be17dc5085aa0f27cbb15b79815ef447f54905bc711",
+    "scene_layout/object/editing/transform/rotate.html": "8f1f6d67e51ee4d151f90cf01e185effa8e0cf374965ae29ad4d206cf3cdb37d",
+    "scene_layout/object/editing/transform/scale.html": "908fbc29ce41127bbd9ba9a883930f37e5193a889a69302456443537028d8a0c",
+    "scene_layout/object/editing/transform/control/axis_locking.html": "2caa6e92e09c51f9ef00b93b0384607c545cef44c58ae423d074089e8b518d6c",
+    "scene_layout/object/editing/transform/control/numeric_input.html": "6fb9fc19da3dd451c1190d947df32a47859e24f4fcfbfff7401b9575222522c1",
+    "scene_layout/object/editing/transform/control/precision.html": "7c721005deb21334cd576e9845128a67f3872b02d612e2914b44c26a206a4696",
+    "scene_layout/object/editing/transform/align_objects.html": "c9d2769956aba2d5ab709d6ffa18fefa505d645c11fbb46d9165f1582b3bc9c0",
+    "scene_layout/object/editing/transform/align_transform_orientation.html": "36a8405ff3201b4ea77edccdd3cd0ae078d9333956dfe38ddbf03220128006c0"
+  },
+  "figures": {
+    "scene-layout_object_editing_transform_move_display-values.png": "fd048e7b809c7e8fa4b2a8bc51be9f95ae1f0352190aea710e52a70de5e19305",
+    "scene-layout_object_editing_transform_rotate_display-values.png": "74076ee12b62cd0903158ca98a48b9d39b0160a39aa2dbc6686d412ae356b331",
+    "scene-layout_object_editing_transform_scale_basic-usage.png": "0bc86fef46cbd0d27d9fc03e174e10dc5c102c68e1f7843ab4e70a8715bcb1cf",
+    "scene-layout_object_editing_transform_scale_display-values.png": "cd67f6ea2018d825e59bc221a00665727adbbab884e0fe5aa8dded22a97efd05",
+    "scene-layout_object_editing_transform_control_axis-locking_modes-1.png": "516877859c20fb58d38ddc116b712a8f32113ebe868425d7466d5fcf52d966a7",
+    "scene-layout_object_editing_transform_control_axis-locking_modes-2.png": "2759196189f771155056a9d35b8fc4cfd5209258bc439696d71cc8e434f4f779",
+    "scene-layout_object_editing_transform_control_axis-locking_modes-3.png": "e63187813befc488cd9b3bbd50f1126ced66d0d6b8b201acd6991163dfd0b170",
+    "scene-layout_object_editing_transform_control_axis-locking_modes-4.png": "19edbc55ac3c41428f354a72cfb3dc8182daf115cce62139c7ea0f6e5328adae",
+    "scene-layout_object_editing_transform_control_axis-locking_plane-locking.png": "823b87ba67dcd8a5e6663ee30f0b5a11d2686d244a372ca7ebf5cec673280f20",
+    "scene-layout_object_editing_transform_control_axis-locking_scale-mmb.png": "e311e7a2b5e8298b5c0337f7a6452d86622ca38e6ecfa9f17df405b4c7c6737d",
+    "scene-layout_object_editing_transform_control_axis-locking_z-axis.png": "9c9ac93f04ed55195de28cfb0f39b2c9d4713fecc882996278d0626ad1fc5f0b",
+    "scene-layout_object_editing_transform_control_numeric-input_footer.png": "36b875cbc180cb50b786a1e8209a3a7e3e1407aa98893fae4749baef1581a441",
+    "scene-layout_object_editing_transform_control_precision_units.png": "1911775c1517efbeb3289d62abf4d8513cb476b9d956b911b44b54d615fc0079"
+  },
+  "contact_sheets": {
+    "manual_0.png": "87c022f7c080de670b655cee13945aeea2be8779afe0a1c5880b5a1b308ddaa7",
+    "manual_1.png": "2401a5685a5256d7896caa5298bf73b4e326c8dc8ab87f4eeb3a98ff4504c957",
+    "manual_2.png": "76f7c957af00d752c9a817fc820130f9272d0058b50b926141904e4a4e9bc296"
+  }
+}

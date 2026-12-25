@@ -1,0 +1,13 @@
+{
+  "scope": "Blender 5.2 Video Sequencer montage editing, selecting, Meta strips and all strip modifiers",
+  "manual_figure_sha256": {
+    "video-editing-retiming.png": "36a034af05c39cad96ca46a349984b11e170d34039945912731ce6cdd81d8625",
+    "video-editing_sequencer_meta_example.png": "32a1c405cd45dc577d3cf9700f9ca6a6ab92377a3dbecd4fe3ad4132187b1f79",
+    "video-editing_sequencer_sidebar_color-balance-modifier.webp": "d6e5d9b6dbada77d6b3cc63443a8ccf339ebd54a0e1eaec5abc3ce355e3b909e",
+    "vse_compositor_modifier_example.png": "b12745802dea914977b2b7f3bbb7a69c18c94014757bcc346ab2d72c014157b9",
+    "video-editing_sequencer_strip_modifiers_panel.webp": "92e6d19fbf89b1967951506546cf8aa41b0e117ba546503c2609c15d0fe56989"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "a2a0e45490c8f78129b6c4185ba74ca66fa2d14e0baf8f706b7b877dea36f4c5"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "bounded_window_haze": ["window_daylight"],
+  "curtains_and_glazing_daylight": ["window_daylight"],
+  "layered_window_exterior": ["window_daylight"],
+  "pleated_window_curtains": ["window_daylight"],
+  "procedural_sky": ["outdoor_daylight"],
+  "room_exposure_vs_fill": ["window_daylight"],
+  "room_preview_bounce_budget": ["window_daylight"],
+  "room_world_vs_local_fill": ["window_daylight"],
+  "window_glazing_daylight": ["window_daylight"],
+  "window_key_practical_balance": ["window_daylight"],
+  "window_sun_patch": ["window_daylight"]
+}

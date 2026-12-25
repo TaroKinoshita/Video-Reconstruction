@@ -1,0 +1,718 @@
+{
+  "version": "5.2.0 LTS",
+  "cases": {
+    "arc_quarter_low": {
+      "vertex_count": 4,
+      "edge_count": 3,
+      "source_input_spline_type": "POLY",
+      "control_point_count": 4,
+      "evaluated_path_length": 1.5529142618179321,
+      "cyclic": false,
+      "bounds": [
+        [
+          -4.371138828673793e-08,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "first_position": [
+        1,
+        0,
+        0
+      ],
+      "last_position": [
+        -4.371138828673793e-08,
+        1,
+        0
+      ],
+      "minimum_edge_length": 0.5176380922363383,
+      "zero_length_edges": 0,
+      "backward_vertical_segments": 0
+    },
+    "arc_quarter_high": {
+      "vertex_count": 16,
+      "edge_count": 15,
+      "source_input_spline_type": "POLY",
+      "control_point_count": 16,
+      "evaluated_path_length": 1.57007896900177,
+      "cyclic": false,
+      "bounds": [
+        [
+          -4.371138828673793e-08,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "first_position": [
+        1,
+        0,
+        0
+      ],
+      "last_position": [
+        -4.371138828673793e-08,
+        1,
+        0
+      ],
+      "minimum_edge_length": 0.10467186308476926,
+      "zero_length_edges": 0,
+      "backward_vertical_segments": 0
+    },
+    "arc_radius_two": {
+      "vertex_count": 16,
+      "edge_count": 15,
+      "source_input_spline_type": "POLY",
+      "control_point_count": 16,
+      "evaluated_path_length": 3.14015793800354,
+      "cyclic": false,
+      "bounds": [
+        [
+          -8.742277657347586e-08,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          0
+        ]
+      ],
+      "first_position": [
+        2,
+        0,
+        0
+      ],
+      "last_position": [
+        -8.742277657347586e-08,
+        2,
+        0
+      ],
+      "minimum_edge_length": 0.20934372616953853,
+      "zero_length_edges": 0,
+      "backward_vertical_segments": 0
+    },
+    "arc_center": {
+      "vertex_count": 17,
+      "edge_count": 17,
+      "source_input_spline_type": "POLY",
+      "control_point_count": 17,
+      "evaluated_path_length": 3.5700788497924805,
+      "cyclic": true,
+      "bounds": [
+        [
+          -4.371138828673793e-08,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "first_position": [
+        1,
+        0,
+        0
+      ],
+      "last_position": [
+        0,
+        0,
+        0
+      ],
+      "minimum_edge_length": 0.10467186308476926,
+      "zero_length_edges": 0,
+      "backward_vertical_segments": 1
+    },
+    "arc_inverted": {
+      "vertex_count": 16,
+      "edge_count": 15,
+      "source_input_spline_type": "POLY",
+      "control_point_count": 16,
+      "evaluated_path_length": 4.6930341720581055,
+      "cyclic": false,
+      "bounds": [
+        [
+          -1,
+          -1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "first_position": [
+        1,
+        0,
+        0
+      ],
+      "last_position": [
+        1.1924880638503055e-08,
+        1,
+        0
+      ],
+      "minimum_edge_length": 0.31286860224294005,
+      "zero_length_edges": 0,
+      "backward_vertical_segments": 0
+    },
+    "arc_points_low": {
+      "vertex_count": 4,
+      "edge_count": 3,
+      "source_input_spline_type": "POLY",
+      "control_point_count": 4,
+      "evaluated_path_length": 1.5529142618179321,
+      "cyclic": false,
+      "bounds": [
+        [
+          -4.133513442639014e-08,
+          0,
+          0
+        ],
+        [
+          0.9999999403953552,
+          0.9999999403953552,
+          0
+        ]
+      ],
+      "first_position": [
+        0.9999999403953552,
+        0,
+        0
+      ],
+      "last_position": [
+        -4.133513442639014e-08,
+        0.9999999403953552,
+        0
+      ],
+      "minimum_edge_length": 0.5176380611542198,
+      "zero_length_edges": 0,
+      "backward_vertical_segments": 0
+    },
+    "arc_points_reversed": {
+      "vertex_count": 16,
+      "edge_count": 15,
+      "source_input_spline_type": "POLY",
+      "control_point_count": 16,
+      "evaluated_path_length": 1.5700786113739014,
+      "cyclic": false,
+      "bounds": [
+        [
+          -7.105427357601002e-15,
+          7.787415512439111e-08,
+          0
+        ],
+        [
+          0.9999999403953552,
+          0.9999999403953552,
+          0
+        ]
+      ],
+      "first_position": [
+        -7.105427357601002e-15,
+        0.9999999403953552,
+        0
+      ],
+      "last_position": [
+        0.9999999403953552,
+        7.787415512439111e-08,
+        0
+      ],
+      "minimum_edge_length": 0.10467181761511035,
+      "zero_length_edges": 0,
+      "backward_vertical_segments": 0
+    },
+    "arc_points_inverted": {
+      "vertex_count": 16,
+      "edge_count": 15,
+      "source_input_spline_type": "POLY",
+      "control_point_count": 16,
+      "evaluated_path_length": 4.693033695220947,
+      "cyclic": false,
+      "bounds": [
+        [
+          -1,
+          -1.0000001192092896,
+          0
+        ],
+        [
+          0.9999999403953552,
+          0.9999999403953552,
+          0
+        ]
+      ],
+      "first_position": [
+        0.9999999403953552,
+        0,
+        0
+      ],
+      "last_position": [
+        -1.0490815327557357e-07,
+        0.9999999403953552,
+        0
+      ],
+      "minimum_edge_length": 0.3128686293028843,
+      "zero_length_edges": 0,
+      "backward_vertical_segments": 0
+    },
+    "bezier_position": {
+      "vertex_count": 17,
+      "edge_count": 16,
+      "source_input_spline_type": "POLY",
+      "control_point_count": 2,
+      "evaluated_path_length": 2.3479251861572266,
+      "cyclic": false,
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0.75,
+          1
+        ]
+      ],
+      "first_position": [
+        0,
+        0,
+        0
+      ],
+      "last_position": [
+        1,
+        0,
+        1
+      ],
+      "minimum_edge_length": 0.10177033506575357,
+      "zero_length_edges": 0,
+      "backward_vertical_segments": 0
+    },
+    "bezier_offset": {
+      "vertex_count": 17,
+      "edge_count": 16,
+      "source_input_spline_type": "POLY",
+      "control_point_count": 2,
+      "evaluated_path_length": 2.3479251861572266,
+      "cyclic": false,
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0.75,
+          1
+        ]
+      ],
+      "first_position": [
+        0,
+        0,
+        0
+      ],
+      "last_position": [
+        1,
+        0,
+        1
+      ],
+      "minimum_edge_length": 0.10177033506575357,
+      "zero_length_edges": 0,
+      "backward_vertical_segments": 0
+    },
+    "bezier_offset_wrong": {
+      "vertex_count": 17,
+      "edge_count": 16,
+      "source_input_spline_type": "POLY",
+      "control_point_count": 2,
+      "evaluated_path_length": 2.6431634426116943,
+      "cyclic": false,
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1.279052734375,
+          0.75,
+          1
+        ]
+      ],
+      "first_position": [
+        0,
+        0,
+        0
+      ],
+      "last_position": [
+        1,
+        0,
+        1
+      ],
+      "minimum_edge_length": 0.12407845305680584,
+      "zero_length_edges": 0,
+      "backward_vertical_segments": 0
+    },
+    "quadratic_low": {
+      "vertex_count": 6,
+      "edge_count": 5,
+      "source_input_spline_type": "POLY",
+      "control_point_count": 6,
+      "evaluated_path_length": 1.4669684171676636,
+      "cyclic": false,
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0.48000001907348633,
+          0
+        ]
+      ],
+      "first_position": [
+        0,
+        0,
+        0
+      ],
+      "last_position": [
+        1,
+        0,
+        0
+      ],
+      "minimum_edge_length": 0.19999998807907327,
+      "zero_length_edges": 0,
+      "backward_vertical_segments": 0
+    },
+    "quadratic_high": {
+      "vertex_count": 18,
+      "edge_count": 17,
+      "source_input_spline_type": "POLY",
+      "control_point_count": 18,
+      "evaluated_path_length": 1.4779112339019775,
+      "cyclic": false,
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0.4982699155807495,
+          0
+        ]
+      ],
+      "first_position": [
+        0,
+        0,
+        0
+      ],
+      "last_position": [
+        1,
+        0,
+        0
+      ],
+      "minimum_edge_length": 0.05882355570793907,
+      "zero_length_edges": 0,
+      "backward_vertical_segments": 0
+    },
+    "fillet_poly_low": {
+      "vertex_count": 4,
+      "edge_count": 3,
+      "source_input_spline_type": "POLY",
+      "control_point_count": 4,
+      "evaluated_path_length": 1.8535534143447876,
+      "cyclic": false,
+      "bounds": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "first_position": [
+        -1,
+        0,
+        0
+      ],
+      "last_position": [
+        0,
+        1,
+        0
+      ],
+      "minimum_edge_length": 0.3535533905932738,
+      "zero_length_edges": 0,
+      "backward_vertical_segments": 0
+    },
+    "fillet_poly_high": {
+      "vertex_count": 11,
+      "edge_count": 10,
+      "source_input_spline_type": "POLY",
+      "control_point_count": 11,
+      "evaluated_path_length": 1.89206862449646,
+      "cyclic": false,
+      "bounds": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "first_position": [
+        -1,
+        0,
+        0
+      ],
+      "last_position": [
+        0,
+        1,
+        0
+      ],
+      "minimum_edge_length": 0.04900855307151059,
+      "zero_length_edges": 0,
+      "backward_vertical_segments": 0
+    },
+    "fillet_bezier_low": {
+      "vertex_count": 5,
+      "edge_count": 4,
+      "source_input_spline_type": "BEZIER",
+      "control_point_count": 4,
+      "evaluated_path_length": 1.8826833963394165,
+      "cyclic": false,
+      "bounds": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "first_position": [
+        -1,
+        0,
+        0
+      ],
+      "last_position": [
+        0,
+        1,
+        0
+      ],
+      "minimum_edge_length": 0.19134171572621972,
+      "zero_length_edges": 0,
+      "backward_vertical_segments": 0
+    },
+    "fillet_bezier_high": {
+      "vertex_count": 19,
+      "edge_count": 18,
+      "source_input_spline_type": "BEZIER",
+      "control_point_count": 4,
+      "evaluated_path_length": 1.8925962448120117,
+      "cyclic": false,
+      "bounds": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "first_position": [
+        -1,
+        0,
+        0
+      ],
+      "last_position": [
+        0,
+        1,
+        0
+      ],
+      "minimum_edge_length": 0.0239903939078556,
+      "zero_length_edges": 0,
+      "backward_vertical_segments": 0
+    },
+    "fillet_poly_source_bezier_mode": {
+      "vertex_count": 4,
+      "edge_count": 3,
+      "source_input_spline_type": "POLY",
+      "control_point_count": 4,
+      "evaluated_path_length": 1.8535534143447876,
+      "cyclic": false,
+      "bounds": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "first_position": [
+        -1,
+        0,
+        0
+      ],
+      "last_position": [
+        0,
+        1,
+        0
+      ],
+      "minimum_edge_length": 0.3535533905932738,
+      "zero_length_edges": 0,
+      "backward_vertical_segments": 0
+    },
+    "fillet_limit_off": {
+      "vertex_count": 20,
+      "edge_count": 19,
+      "source_input_spline_type": "POLY",
+      "control_point_count": 20,
+      "evaluated_path_length": 1.340964674949646,
+      "cyclic": false,
+      "bounds": [
+        [
+          -0.4000000059604645,
+          0,
+          0
+        ],
+        [
+          0.4000000059604645,
+          0.4000000059604645,
+          0
+        ]
+      ],
+      "first_position": [
+        -0.4000000059604645,
+        0,
+        0
+      ],
+      "last_position": [
+        0.4000000059604645,
+        0.4000000059604645,
+        0
+      ],
+      "minimum_edge_length": 0.058810252991006354,
+      "zero_length_edges": 0,
+      "backward_vertical_segments": 1
+    },
+    "fillet_limit_on": {
+      "vertex_count": 20,
+      "edge_count": 19,
+      "source_input_spline_type": "POLY",
+      "control_point_count": 20,
+      "evaluated_path_length": 1.027309775352478,
+      "cyclic": false,
+      "bounds": [
+        [
+          -0.4000000059604645,
+          0,
+          0
+        ],
+        [
+          0.4000000059604645,
+          0.4000000059604645,
+          0
+        ]
+      ],
+      "first_position": [
+        -0.4000000059604645,
+        0,
+        0
+      ],
+      "last_position": [
+        0.4000000059604645,
+        0.4000000059604645,
+        0
+      ],
+      "minimum_edge_length": 0.0,
+      "zero_length_edges": 1,
+      "backward_vertical_segments": 0
+    },
+    "fillet_radius_fit": {
+      "vertex_count": 20,
+      "edge_count": 19,
+      "source_input_spline_type": "POLY",
+      "control_point_count": 20,
+      "evaluated_path_length": 1.0445786714553833,
+      "cyclic": false,
+      "bounds": [
+        [
+          -0.4000000059604645,
+          0,
+          0
+        ],
+        [
+          0.4000000059604645,
+          0.4000000059604645,
+          0
+        ]
+      ],
+      "first_position": [
+        -0.4000000059604645,
+        0,
+        0
+      ],
+      "last_position": [
+        0.4000000059604645,
+        0.4000000059604645,
+        0
+      ],
+      "minimum_edge_length": 0.035286145068982325,
+      "zero_length_edges": 0,
+      "backward_vertical_segments": 0
+    }
+  },
+  "analytic_checks": {
+    "position_offset_max_difference": 0,
+    "cubic_midpoint": [
+      0.5,
+      0.75,
+      0.125
+    ],
+    "cubic_max_formula_error": 0.0,
+    "cubic_max_distance_from_start_mid_end_plane": 0.09521484375,
+    "quadratic_max_formula_error": {
+      "quadratic_low": 4.821717365154671e-08,
+      "quadratic_high": 7.06435398857986e-08
+    },
+    "arc_middle_nearest_low_resolution_vertex_distance": 0.1235201500975606,
+    "fillet_corner_max_radius_error": {
+      "fillet_poly_high": 9.984784749006437e-09,
+      "fillet_bezier_high": 6.67111109982077e-05
+    }
+  },
+  "scope": "Selected nondegenerate local-space primitives, one right angle and two close corners; no arbitrary join, smoothness, self-intersection, hollow pipe or production manufacturing certificate."
+}

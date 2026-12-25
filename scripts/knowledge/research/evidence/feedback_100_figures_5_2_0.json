@@ -1,0 +1,24 @@
+{
+  "scope": "Blender 5.2 UV Editor, Image Editor and Outliner",
+  "manual_figure_sha256": {
+    "editors_image_image-settings_generated-new-image.png": "e80e1552c08025458b478e1eadbc55f24d764557bc127effd8771b8b59dcf181",
+    "editors_image_introduction_main.png": "45cb317a5008a41bce31877f80a01ddf1ff43397703bfcb0948fb309fdfec2de",
+    "editors_image_sidebar_panel.png": "77ab1a934f7e398003ba8b67d8e3393e0ff721908b4eb4d34f4df4516d1b8652",
+    "editors_image_sidebar_scopes.png": "168e2cd05b8a3bb529a277d5bd47c7a594589435c1dc37a1d124d488dc9f7519",
+    "render_layers_introduction_viewlayer-collection.png": "2bdc92b8321a7b5995e11bbe5ebda7caa890a604afcf661549f330c26ab8aff1",
+    "editors_outliner_interface_mode-icons.png": "e9154f631c70a9d39474cdceb4425c32aca351892576b0d95a9f55d063f65e5f",
+    "editors_outliner_interface_restriction-toggles.png": "1be40ae9ea662cb40b7595e1ea4c7798c5e149cfd86b5a4326658f92a2ff42ec",
+    "editors_outliner_introduction_example.png": "72af8cb0be80656d707a5a142373c1453e129b16b216f37e4448677b31e7c7cb",
+    "editors_outliner_introduction_interface.png": "9a4695d94c49d74889c92cb3ec132958a09e68d96e527711e95b90d28ce93134",
+    "editors_outliner_selecting_example.png": "576ebd30ec0ac4d422e79ec514e07bc45cef986e6f5fa2125ec36497e8826b01",
+    "editors_outliner_usage_relations.png": "7a52591abfb5c1bf8c3bbaa7147d7971c65966f353e429dbb05bd94d7120352a",
+    "editors_uv_introduction_3d-uv-space.png": "235575ac8b4de7ad6b87a4029b3b6eae28c3144c13724e1b924ec4e58a8ae2cd",
+    "editors_uv_introduction_main.png": "62edbeecc42a2d9b7c656f8f388ef1eefb1d86badf899c9f625d2168d928658c",
+    "editors_uv_introduction_texturing-header.png": "78728db48681082e6f45c73ff7a0e6e8a3185106c5ee4be0d0ee28da7b1c028a",
+    "editors_uv_overlays.png": "bb90d659614f8606c36e10bd7ff9bc479b1404901c4d9b57b9e8f0cc7803d6b1"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "50eac042b1e8731b11df9cb81d725b01bdd5538111290bfbf633967a145b3788",
+    "manual_02.png": "f83deddaa1599a9ec58abd256469b031ec13fbc29f7717ce4284f36d0d237fbc"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F48",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Twenty-nine priority topology, mesh writing and field articles, 30 figures and an inset cloth stitch path technique.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "cloth_inset_stitch_path",
+      "card": "cards/cloth_inset_stitch_path.md",
+      "card_sha256": "93f06a97b87c5d773449052234deb76cccdc6b2b315e22982b27933576da86bb",
+      "tags": [
+        "cloth stitch line",
+        "napkin hem",
+        "edge attribute",
+        "mesh to curve",
+        "inset seam"
+      ],
+      "search_phrases": [
+        "cloth stitch line hugs the cut edge",
+        "napkin hem needs an inset stitch line",
+        "stitch line slides off cloth folds"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Cloth stitch line hugs the cut edge",
+        "Stitch line slides off cloth folds"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Evaluated Geometry Nodes paths and three Cycles CPU renders on a shape-key-draped cloth.",
+      "mandatory_conditions": [
+        "Author the inset loop as a Boolean Edge attribute before deformation and keep the edge topology through deformation.",
+        "Evaluate Mesh to Curve after deformation, using the attribute for the interior path or one-face edges for a perimeter.",
+        "Check the cut edge, the exposed seam and a strong fold at the shot camera. This fixture uses continuous thread."
+      ],
+      "application_checks": [
+        "Author the inset loop as a Boolean Edge attribute before deformation and keep the edge topology through deformation.",
+        "Evaluate Mesh to Curve after deformation, using the attribute for the interior path or one-face edges for a perimeter.",
+        "Check the cut edge, the exposed seam and a strong fold at the shot camera. This fixture uses continuous thread."
+      ],
+      "detail_notes": "FEEDBACK_48_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_48_READING.md",
+      "source_sha256": {
+        "modeling/geometry_nodes/mesh/read/edge_neighbors.html": "9ca23880606e62120ce2b923674f7ee92d8260dc9de232cd80f2d37da5af071c",
+        "modeling/geometry_nodes/mesh/operations/mesh_to_curve.html": "437a4aa7c9832adaed1d6f798b903651dee5cc0029872c0681f81972d3ae546d",
+        "modeling/geometry_nodes/curve/operations/curve_to_mesh.html": "57d01504ecdb110b3c0ac7dfbc7a85014ed9be44f48377974b612a731ff14d2c"
+      },
+      "claims": [
+        {
+          "id": "marked-inset-edges-follow-deformation",
+          "statement": "Selecting marked inset edges produced the interior thread path and preserved its topology across the drape change.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_48_renders_5_2_0.json#/results",
+          "supporting_evidence_refs": [
+            "evidence/feedback_48_renders_5_2_0.json#/records",
+            "evidence/feedback_48_renders_5_2_0.json#/flat_inset"
+          ]
+        }
+      ]
+    }
+  ]
+}

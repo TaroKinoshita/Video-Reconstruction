@@ -1,0 +1,102 @@
+[
+  {
+    "page": "modeling/geometry_nodes/input/constant/material.html",
+    "findings": "A datablock picker provides one reusable Material reference with no inputs. Dragging the datablock into the editor creates the same selector."
+  },
+  {
+    "page": "modeling/geometry_nodes/texture/brick.html",
+    "findings": "The Factor output marks mortar at 1 independently of the color choices. Offset and squash each have their own row frequency. The ported node defaults to Position and can undersample small grout widths when evaluated on coarse geometry."
+  },
+  {
+    "page": "modeling/geometry_nodes/texture/gabor.html",
+    "findings": "Scale changes the field generally while Frequency changes band spacing across the direction. Lower anisotropy loosens alignment. The example figures distinguish normalized Phase for continuous stripes, Intensity for singularity locations, and Value as their combination. Connect coordinates explicitly when moving a material graph into a geometry field."
+  },
+  {
+    "page": "modeling/geometry_nodes/texture/image.html",
+    "findings": "The image itself is a socket and the default lookup coordinate is Position. Frame can animate multiframe images. Closest preserves discrete pixels, Cubic smooths, and Clip returns transparent black outside the image. The displaced plane example needs sufficient geometry to represent the image."
+  },
+  {
+    "page": "modeling/geometry_nodes/texture/magic.html",
+    "findings": "Depth sets iteration count, Distortion changes the pattern, and Color and Factor provide separate outputs. The sample shows strong color bands. The Geometry Nodes overview overrides the copied shader wording on unconnected coordinates."
+  },
+  {
+    "page": "modeling/geometry_nodes/texture/musgrave.html",
+    "findings": "Migrate to Noise with Roughness equal to Lacunarity raised to negative Dimension and reduce the old Detail by one."
+  },
+  {
+    "page": "modeling/geometry_nodes/texture/voronoi.html",
+    "findings": "F1 and F2 identify nearest and second nearest sites. Smooth F1 blends across borders, Distance to Edge supports a seam mask, and N-Sphere Radius can be compared with the nearest-site distance to build packed spots. Metric alters cell shape and reduced Randomness reveals the lattice. F2 can exceptionally exceed the normalized range. The figures separate distance, color and position, and illustrate beveled cells and hammered metal as different graphs."
+  },
+  {
+    "page": "modeling/geometry_nodes/texture/wave.html",
+    "findings": "Bands and rings share scale and noise distortion with different propagation directions. Phase Offset shifts the pattern. To reconstruct the distortion, recenter Noise Color, scale it relative to Distortion and Scale, and add to the lookup coordinates. The figure separates undistorted bands from warped bands and rings."
+  },
+  {
+    "page": "modeling/geometry_nodes/texture/white_noise.html",
+    "findings": "The selected seed lanes determine a discontinuous hash. Tiny numeric differences and signed zero can produce unrelated values. The figures compare dropping a constant lane, offsetting the seed, and applying Absolute. Snap before hashing for shared values within cells."
+  },
+  {
+    "page": "render/shader_nodes/input/scene_time.html",
+    "findings": "Outputs animation time in seconds and frames. The specific warning about fractional frames refers to Geometry Nodes evaluation for motion blur."
+  },
+  {
+    "page": "render/shader_nodes/introduction.html",
+    "findings": "Shader sockets describe light interaction and connect through shader mixing or addition. Texture outputs describe colors or values. The overview identifies Generated coordinates for built-in shader textures and UV for image textures, and an active image node for the viewport texture-paint preview."
+  },
+  {
+    "page": "render/shader_nodes/utilities/bundle/combine_bundle.html",
+    "findings": "Packages typed values under socket names. Sync tracks interface changes; Define Signature locks names and types for a published interface. Unlinked value sockets have defaults."
+  },
+  {
+    "page": "render/shader_nodes/utilities/bundle/join_bundle.html",
+    "findings": "Merges inputs by socket name. The first occurrence wins a duplicate, and an info icon reports the collision."
+  },
+  {
+    "page": "render/shader_nodes/utilities/bundle/separate_bundle.html",
+    "findings": "Unpacks typed items into dynamic named outputs. Synchronize after changes, and use a defined signature to stabilize a group that expects specific outputs."
+  },
+  {
+    "page": "render/shader_nodes/utilities/closure.html",
+    "findings": "A Closure zone defines reusable logic with input and output types and socket shapes. It can capture external values. The scattering figures show use of a captured density and interchangeable random or ordered placement behaviors."
+  },
+  {
+    "page": "render/shader_nodes/utilities/evaluate_closure.html",
+    "findings": "Executes a closure in the caller's context. Match sockets by name, or pass through matching inputs when the closure is absent or muted. The initial link syncs automatically and later changes require explicit sync. Inspection may be misleading across contexts and captured values are read-only."
+  },
+  {
+    "page": "render/shader_nodes/utilities/index.html",
+    "findings": "Routes shader lookups to math, vectors, zones, closures, bundles, menu selection, OSL and implicit conversion."
+  },
+  {
+    "page": "render/shader_nodes/utilities/menu_switch.html",
+    "findings": "Evaluates the active branch and hides settings associated with inactive branches. Independent Menu Switch nodes conflict when tied to one menu, even with matching labels. The figures show the shared-group solution. Each item also exposes a Boolean state."
+  },
+  {
+    "page": "render/shader_nodes/utilities/repeat.html",
+    "findings": "Writes per-iteration state through the output boundary and exposes a zero-based iteration index. External inputs are invariant per iteration. Cycles shader iterations must resolve to a constant; the error figure illustrates a dynamic iteration input that EEVEE permits."
+  },
+  {
+    "page": "render/shader_nodes/utilities/script.html",
+    "findings": "Requires enabled OSL in Cycles. Internal mode embeds text and bytecode. External mode accepts .osl source, compiled .oso or a search-path module. Wrapping scripts in linked groups centralizes updates when script sockets change."
+  },
+  {
+    "page": "render/shader_nodes/utilities/vector/combine_cylindrical.html",
+    "findings": "Converts XY radius, azimuth around Z and height to Cartesian coordinates. Can drive a spiral or radial effect from angle and height."
+  },
+  {
+    "page": "render/shader_nodes/utilities/vector/combine_spherical.html",
+    "findings": "Converts radius and two angles to Cartesian coordinates. Its Theta description uses the ground plane, while Separate Spherical refers to the Z axis. Treat that wording as unresolved until checking known axis inputs in the target runtime."
+  },
+  {
+    "page": "render/shader_nodes/utilities/vector/index.html",
+    "findings": "Routes shader coordinate work to mapping, transforms, radial tiling, Cartesian component nodes and the cylindrical and spherical conversions."
+  },
+  {
+    "page": "render/shader_nodes/utilities/vector/separate_cylindrical.html",
+    "findings": "Outputs XY radius, rotation around Z and the original Z component. This makes periodic angle masks and height masks independently available."
+  },
+  {
+    "page": "render/shader_nodes/utilities/vector/separate_spherical.html",
+    "findings": "Outputs radius and azimuth and describes Theta as inclination from +Z. This differs from the Combine page's ground-plane wording. Verify both together before driving latitude bands or pole masks."
+  }
+]

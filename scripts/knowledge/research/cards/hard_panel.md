@@ -1,0 +1,26 @@
+# Hard furniture panel: controlled edges and flat-looking faces
+
+- Status: modifier mechanism and diagnostic renders checked in Blender 5.2.0; production dimensions below are proposals.
+- Use for: prominent rigid furniture panels, shelves, door surrounds; build each editable part separately.
+- Start: a closed box mesh with dimensions in mesh coordinates; object scale `(1, 1, 1)`.
+- Example size (inference): shelf `1.2 × 0.3 × 0.025 m`; choose actual dimensions from scene evidence.
+- Stack: Bevel; inspect shading; add Weighted Normal only when it solves a visible normal problem.
+- Bevel: `offset_type='OFFSET'`, `limit_method='ANGLE'`, `affect='EDGES'`; specify `angle_limit` in radians.
+- Trial width (inference): `0.001–0.003 m` for this example; inspect corners and the narrowest adjacent face.
+- `use_clamp_overlap=True` can reduce the requested width locally; it does not certify uniform radii.
+- Important LOD (inference): trial `segments=3`; inspect the silhouette/highlight close-up and at delivery size.
+- Ordinary LOD (inference): trial `segments=2`; keep the same physical edge size unless evidence says otherwise.
+- Background LOD (inference): trial `segments=1`, or omit only subpixel detail that does not change required silhouettes.
+- Smooth face shading is a separate choice: `polygon.use_smooth`; it does not add geometry.
+- For smooth panels, try `harden_normals=True`; render before deciding that another normals modifier is needed.
+- If using Bevel `face_strength_mode='FSTR_AFFECTED'`, subsequent Weighted Normal needs `use_face_influence=True`.
+- `keep_sharp=True` preserves sharp-separated normal groups; it is not the Face Influence switch.
+- Failure: swollen-looking planar faces → check smooth/custom normals before increasing mesh density.
+- Failure: missing bevels → check edge selection, modifier render visibility, widths/clamping, and camera resolution.
+- Failure: pinched corners → inspect miter/intersection geometry; do not fix solely by adding segments.
+- Check: edge highlights visible where expected? If no, inspect width, light/reflections, material roughness, and image scale.
+- Check: broad faces appear planar from front and rear? If no, inspect normals and the selected shading strategy.
+- Sources: `modeling/modifiers/generate/bevel.html` (Options, Geometry, Shading); `modeling/modifiers/normals/weighted_normal.html` (Options).
+- Related: `scene_layout/object/editing/shading.html`; `PREREQUISITES_READING.md`.
+- Evidence: `../evidence/modifier_probe_5_2_0.json`, `../evidence/modifier_renders_5_2_0.json`; `bevel_comparison.png` and `rear_comparison.png` under generated experiments.
+- Limits: the render used a deliberately large `0.06 m` bevel on a `1.6 × 1.2 × 1 m` box; the proposed shelf dimensions/radii were not visually validated.

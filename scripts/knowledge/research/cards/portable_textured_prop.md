@@ -1,0 +1,23 @@
+# Save a local textured prop with its image bytes
+
+- Scope: Blender 5.2 manual; original static triangle/4x4 PNG, fresh 5.2.0 LTS processes.
+- Append the needed collection/dependencies; place it in the target Scene deliberately.
+- Inspect Object/Mesh/Material ownership separately; within-prop sharing may be intentional.
+- Audit images referenced by the material's image nodes; do not rely on Object locality.
+- Tested image API: `image.pack()` before saving the client blend-file.
+- Save the client, then inspect it in a fresh isolated process with originals unavailable.
+- Check Mesh vertices, `image.packed_file`, size, actual loaded pixels and ownership.
+- Tested packed image retained 4x4 pixels, first RGBA=(1,0,0,1); unpacked control lost pixels.
+- `bpy.data.libraries.load(..., link=True, pack=True)` retained geometry but not external PNG bytes here.
+- Packed linked data remained noneditable; portability and independent editing are separate.
+- `bpy.utils.blend_paths(absolute=True, packed=False)` is an audit input, not a proof.
+- Source dimensions: one-metre diagnostic triangle; no production size/origin preset inferred.
+- Hero LOD (inference): preserve needed separate parts and high-value textures; verify copies.
+- Ordinary LOD (inference): reuse appropriate textures/materials with explicit packaging.
+- Background LOD (inference): omit unnecessary image resources intentionally; retain valid shape.
+- Failure: local Mesh survives but external texture disappears after reopening elsewhere.
+- Visual question: are all intended textures present after reopening? If no, inspect images/packing.
+- No renders here: file persistence and numeric image access only, not appearance quality.
+- Sources: Packed Data; Asset Browser; Asset Libraries preferences.
+- Evidence: `../evidence/catalog_persistence_5_2_0.json`, `../CATALOG_PACKING_READING.md`.
+- Pending: nested libraries, caches/movies, all image types, unpack/relocation, production packaging.

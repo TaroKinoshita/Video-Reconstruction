@@ -1,0 +1,78 @@
+[
+  {
+    "page": "sculpt_paint/texture_paint/brushes.html",
+    "findings": "Draw paints color; Soften can blur or sharpen using Gaussian center-weighted or box uniform sampling, with 2D pixel kernel radius and sharpening threshold. Smear drags source color along the stroke. For Clone set the source with Ctrl-LMB in projective 3D or drag its overlay with RMB in 2D; 3D can clone from another slot and 2D can set an image and preview opacity. Fill has a similar-color threshold in 2D and can apply a linear or radial gradient by dragging. Projective Fill can bypass occlusion, backface and normal culling. Mask writes grayscale to the selected mask texture, with 0 unmasked and 1 protected; Ctrl inverts the value. The Pixel Art paint and alpha eraser assets are Image Editor only."
+  },
+  {
+    "page": "sculpt_paint/texture_paint/editing.html",
+    "findings": "Shift-X samples at the cursor. Shift-Ctrl-X samples the merged viewport including lighting, shading and visible layers. Both assign the result to the active brush's primary color."
+  },
+  {
+    "page": "sculpt_paint/texture_paint/index.html",
+    "findings": "The section index routes image/UV setup, preview and saving to Introduction, paint behavior to Brushes, and canvas, projection masks, symmetry and tile wrapping to Tool Settings."
+  },
+  {
+    "page": "sculpt_paint/texture_paint/introduction.html",
+    "findings": "Paint in the Image Editor on the flat image or project from the 3D Viewport through the selected UV map. Both update the same image and the UV Editor edits UV coordinates. Unwrap first or use Simple UVs when no UV layer exists. An Image menu asterisk indicates unsaved pixels; use Save Image, Save As, or pack the image. Image output format is independent of render settings. For external editing, save there and reload in Blender. Overlapping UVs can conflict when one stroke affects several faces sharing texels. Zoom out or use orthographic if a face is partly behind the perspective view, and test Normal Falloff on low-poly sides that fail to accept paint. The figures show the paint canvas and the Image Editor's Paint mode selector."
+  },
+  {
+    "page": "sculpt_paint/texture_paint/tool_settings/brush_settings.html",
+    "findings": "The illustrated Texture Paint brush panel locates radius, strength, blend and the color picker. Detailed brush behavior, color and mask textures, strokes, falloff and cursor controls live in shared brush references."
+  },
+  {
+    "page": "sculpt_paint/texture_paint/tool_settings/index.html",
+    "findings": "The settings index connects canvas selection, shared brushes, stencil and cavity masks, local symmetry, projective paint and external image settings, and Image Editor tiling."
+  },
+  {
+    "page": "sculpt_paint/texture_paint/tool_settings/mask.html",
+    "findings": "Stencil Mask uses its own image and selectable UV layer, with an enable checkbox, display color and inversion. The figure locates those controls in the texture paint header. Cavity Mask derives its restriction from the mesh's vertex-based cavity or hill calculation. The Mask brush writes to the stencil image, while face selection masking is an alternative for selecting where paint applies."
+  },
+  {
+    "page": "sculpt_paint/texture_paint/tool_settings/options.html",
+    "findings": "Seam Bleed extends paint a small distance outside UV island borders to reduce seam artifacts. Dither applies to 8-bit painting. Occlude restricts projected paint to exposed geometry and can let geometry act as a stencil; Backface Culling limits strokes to front faces. External Quick Edit opens a viewport snapshot, Apply reprojects the edited image, and Apply Camera Image projects an edited active-camera render. The brush page documents a culling exception for projective Fill."
+  },
+  {
+    "page": "sculpt_paint/texture_paint/tool_settings/symmetry.html",
+    "findings": "Mirror repeats strokes across local mesh axes. To change the modeled orientation relative to those axes, rotate the geometry in Edit Mode; rotating the object in Object Mode carries its local axes along with it."
+  },
+  {
+    "page": "sculpt_paint/texture_paint/tool_settings/texture_slots.html",
+    "findings": "Material mode exposes detected image texture slots and paints into the active list item. Single Image uses the selected canvas image and active UV layer. The corresponding image also appears in the Image Editor. The figure shows the Single Image controls, Linear/Closest texture filtering and Save All Images. Save All Images repacks packed images or saves external files. Add Simple UVs is a cube unwrap plus pack available when the mesh lacks UVs."
+  },
+  {
+    "page": "sculpt_paint/texture_paint/tool_settings/tiling.html",
+    "findings": "In Image Editor Paint mode, Tiling wraps the brush stroke across image boundaries. X wraps left and right, and Y wraps top and bottom, useful for seamless repeating images."
+  },
+  {
+    "page": "sculpt_paint/vertex_paint/brushes.html",
+    "findings": "Paint Vertex applies a brush color. Blur smooths adjacent vertex colors independently of the chosen paint color, Average deposits the average sampled under the brush, and Smear drags colors across the mesh. The Essentials paint assets include hard, soft, pressure variants and Airbrush."
+  },
+  {
+    "page": "sculpt_paint/vertex_paint/editing.html",
+    "findings": "Smooth Vertex Colors blends vertex colors, and Dirty Vertex Colors builds a cavity-based gradient with blur, convex highlight and concave dirt clamps, Dirt Only and Normalize. Disable Normalize to maintain consistent settings across objects. Vertex Color from Weight writes the active weight as grayscale. Invert, Levels, HSV and Brightness/Contrast act on colors. Ctrl-X fills the active Color Attribute and Affect Alpha makes it opaque rather than retaining existing alpha. Shift-X samples color, Shift-Ctrl-X samples merged viewport shading, and the menu invocation allows dragging to average samples."
+  },
+  {
+    "page": "sculpt_paint/vertex_paint/index.html",
+    "findings": "The Vertex Paint index links Color Attribute display, brush and annotation tools, symmetry, and the color-editing operators including weight conversion and sampling."
+  },
+  {
+    "page": "sculpt_paint/vertex_paint/introduction.html",
+    "findings": "Vertex Paint writes a mesh Color Attribute, accessible from the header palette. Colors interpolate toward connected vertices and the manual describes writing on visible surfaces. The mode figure locates Vertex Paint in the viewport selector. For shader use, read the attribute using a Color Attribute node. For direct viewport display, use Solid Shading with Attribute color. Dynamic Paint can also produce color attributes."
+  },
+  {
+    "page": "sculpt_paint/vertex_paint/tool_settings/brush_settings.html",
+    "findings": "The Vertex Paint brush settings figure locates radius, strength, blend and color. The article points to shared references for brush, texture, stroke, falloff and cursor settings."
+  },
+  {
+    "page": "sculpt_paint/vertex_paint/tool_settings/index.html",
+    "findings": "The settings index distinguishes the shared brush asset and settings references from Vertex Paint's axis mirroring controls."
+  },
+  {
+    "page": "sculpt_paint/vertex_paint/tool_settings/symmetry.html",
+    "findings": "Vertex Paint mirroring operates across the selected local mesh axes. Apply the intended relationship between geometry and axes by rotating the mesh in Edit Mode when necessary."
+  },
+  {
+    "page": "sculpt_paint/vertex_paint/tools.html",
+    "findings": "The toolbar offers Brush for vertex paint assets and separate freehand, line, polygon and eraser annotation tools."
+  }
+]

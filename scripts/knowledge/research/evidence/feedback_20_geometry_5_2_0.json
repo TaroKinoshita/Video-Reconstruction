@@ -1,0 +1,143 @@
+{
+  "version": "5.2.0 LTS",
+  "cases": {
+    "plain_clamped": {
+      "strip_width": null,
+      "clamp": true,
+      "requested_width": 0.019999999552965164,
+      "base_faces": 6,
+      "evaluated": {
+        "vertices": 14,
+        "faces": 9,
+        "bevel_faces": 3,
+        "top_setback": 0.019999999552965164,
+        "strip_normal_z": 1.0,
+        "strip_area": 0.2800000011920929,
+        "zero_area_faces": 0
+      }
+    },
+    "narrow_clamped": {
+      "strip_width": 0.006,
+      "clamp": true,
+      "requested_width": 0.019999999552965164,
+      "base_faces": 7,
+      "evaluated": {
+        "vertices": 16,
+        "faces": 10,
+        "bevel_faces": 3,
+        "top_setback": 0.006000000052154064,
+        "strip_normal_z": 1.0,
+        "strip_area": 0.0,
+        "zero_area_faces": 1
+      }
+    },
+    "narrow_unclamped": {
+      "strip_width": 0.006,
+      "clamp": false,
+      "requested_width": 0.019999999552965164,
+      "base_faces": 7,
+      "evaluated": {
+        "vertices": 16,
+        "faces": 10,
+        "bevel_faces": 3,
+        "top_setback": 0.006000000052154064,
+        "strip_normal_z": 1.0,
+        "strip_area": 0.0,
+        "zero_area_faces": 1
+      }
+    },
+    "narrow_smaller": {
+      "strip_width": 0.006,
+      "clamp": true,
+      "requested_width": 0.004000000189989805,
+      "base_faces": 7,
+      "evaluated": {
+        "vertices": 16,
+        "faces": 10,
+        "bevel_faces": 3,
+        "top_setback": 0.004000000189989805,
+        "strip_normal_z": 1.0,
+        "strip_area": 0.001999999862164259,
+        "zero_area_faces": 0
+      }
+    },
+    "wider_strip": {
+      "strip_width": 0.04,
+      "clamp": true,
+      "requested_width": 0.019999999552965164,
+      "base_faces": 7,
+      "evaluated": {
+        "vertices": 16,
+        "faces": 10,
+        "bevel_faces": 3,
+        "top_setback": 0.019999999552965164,
+        "strip_normal_z": 1.0,
+        "strip_area": 0.019999999552965164,
+        "zero_area_faces": 0
+      }
+    }
+  },
+  "reopened": true,
+  "measurement_summary": {
+    "plain_clamped": {
+      "requested_width_m": 0.019999999552965164,
+      "strip_width_m": null,
+      "clamp": true,
+      "measured_setback_m": 0.019999999552965164,
+      "strip_area_m2": 0.2800000011920929,
+      "zero_area_faces": 0
+    },
+    "narrow_clamped": {
+      "requested_width_m": 0.019999999552965164,
+      "strip_width_m": 0.006,
+      "clamp": true,
+      "measured_setback_m": 0.006000000052154064,
+      "strip_area_m2": 0.0,
+      "zero_area_faces": 1
+    },
+    "narrow_unclamped": {
+      "requested_width_m": 0.019999999552965164,
+      "strip_width_m": 0.006,
+      "clamp": false,
+      "measured_setback_m": 0.006000000052154064,
+      "strip_area_m2": 0.0,
+      "zero_area_faces": 1
+    },
+    "narrow_smaller": {
+      "requested_width_m": 0.004000000189989805,
+      "strip_width_m": 0.006,
+      "clamp": true,
+      "measured_setback_m": 0.004000000189989805,
+      "strip_area_m2": 0.001999999862164259,
+      "zero_area_faces": 0
+    },
+    "wider_strip": {
+      "requested_width_m": 0.019999999552965164,
+      "strip_width_m": 0.04,
+      "clamp": true,
+      "measured_setback_m": 0.019999999552965164,
+      "strip_area_m2": 0.019999999552965164,
+      "zero_area_faces": 0
+    }
+  },
+  "blend_sha256": "8a7c754e7d4e6cfc4ff1e531f34a3268e9e8acb85965e891702a46cce08c24a8",
+  "script_sha256": "e2bb9e137ea58e368a2e416a7190468ab8093093310adb012a5f3968e73d55c9",
+  "manual_figure_sha256": {
+    "modeling_meshes_editing_mesh_transform_push-pull_vertices.png": "db636f21c5175f378e53cf4be1ec242782d43132c49664accde792dd271d3e24",
+    "modeling_meshes_editing_mesh_to_circle_example1a.png": "2ffdb3eab31f2eeaf131d89bfe28f8108d5c2820ce515f7a91902f8d6a85576f",
+    "modeling_meshes_editing_mesh_to_circle_example1b.png": "232584bc7025d1d95ee8d5a57f249a8b88c3d29fcc0269972233fda64ca48ad0",
+    "modeling_meshes_editing_mesh_transform_to-sphere_cubes-spherical.png": "ef3dbcc17f8d9f2ad3f85ebb18a82b6fa074414748b75cdd5fa5604c5c3b92ee",
+    "modeling_meshes_editing_mesh_transform_to-sphere_other-spherical.png": "536bd0184290ef2ec61f0733b776ccdf5a8c1f73cb2de940d837b286423c9b3e",
+    "modeling_meshes_editing_mesh_transform_to-sphere_suzanne-spherical.png": "d600b3d4e0edc29eff38a7a1e94c06272dfc4f1f8cca348623211f86dd6782f8",
+    "modeling_meshes_editing_mesh_transform_warp_mesh-180.png": "46b7cc9370217ec45bb2b3e51dde97b84cfa43cc63a6dcee7ed2d8407524b6b6",
+    "modeling_meshes_editing_mesh_transform_warp_mesh-360.png": "3bd69cfb45f74f236f269b18ce9daff65b8e5690adb360127595376a74a2af50",
+    "modeling_meshes_editing_mesh_transform_warp_mesh-90.png": "73fc6cac981fa53e9987c8289eb7dcf3b88f6a0152b757f3c98a15c5c0eadede",
+    "modeling_meshes_editing_mesh_transform_warp_mesh.png": "8cde54d3930bb0de0c02f6878d5b673bc1c84a9c0eed3ea01e46414b7f7fe277",
+    "modeling_meshes_editing_mesh_transform_warp_properties.png": "6118550f32364538b048442f8e08593b7a2e160cdfd6fe290c428b9d0bc61e12",
+    "modeling_meshes_editing_mesh_transform_warp_text.jpg": "d2b339c5f1815857fa0002c07e6668d5b24219ad19393d50fed2b4a1c3ee0791"
+  },
+  "manual_contact_sheets": {
+    "manual_0.png": "6ba17c3553cdeaca982c81d7708b41ba96e6e2a3df035909da864ede4b450ef7",
+    "manual_1.png": "87d10ae31f700d1a7be869c1707ea9e04432d0f09dc3a68987ff7819f2f7c2d2"
+  }
+}

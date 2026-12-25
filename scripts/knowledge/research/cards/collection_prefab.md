@@ -1,0 +1,23 @@
+# Collection assembly — instantiate, then verify editability
+- Scope: one local collection, two static meshes, Blender 5.2.0; nested/library cases pending.
+- Organize separate source parts in a Collection; membership alone creates no transform hierarchy.
+- Use explicit Object parents for assembly relationships; preserve intended world placement.
+- Source collection can remain outside scene root; instantiate with an Empty.
+- Set `instance_type='COLLECTION'` and `instance_collection=source`.
+- Record `source.instance_offset` and Empty transform; fixture offset/translation (1,0,0) cancel.
+- Coordinates are diagnostic Blender units; set physical units and measured placement explicitly.
+- Inspect depsgraph `object_instances` and `is_instance`; owner/self entries are not extra props.
+- To create actual part Objects, use `bpy.ops.object.duplicates_make_real` in isolated context.
+- Tested flags: `use_base_parent=True`, `use_hierarchy=True`; defaults are false.
+- Verify new Object count, world matrices, intended parenting and removal of direct instancing.
+- Realization still shares source meshes; make per-prop data unique for independent edits.
+- External linked data may need additional localization; not tested here.
+- Important LOD (inference): actual independently editable parts and unique geometry where needed.
+- Ordinary LOD (inference): reusable source assembly, realize required independent props.
+- Background LOD (inference): keep source simple; instances are intermediate unless final requirements permit them.
+- Failure: assembly offset → inspect source offset and owner transform before moving every child.
+- Failure: edits still propagate after realization → copy required mesh/material dependencies.
+- Check: does conversion preserve appearance? If no, compare world matrices and hierarchy options.
+- Image equality cannot prove Object/data independence; inspect identities separately.
+- Sources: Collections, Collection Instancing, Apply; `../LAYOUT_READING.md`.
+- Evidence: `../evidence/layout_probe_5_2_0.json#/realization`, `../evidence/layout_renders_5_2_0.json`.

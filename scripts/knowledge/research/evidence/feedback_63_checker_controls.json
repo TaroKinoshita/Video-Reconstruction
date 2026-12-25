@@ -1,0 +1,326 @@
+{
+  "through_cut_motor_vents": {
+    "fixture": {
+      "status": "pass",
+      "reasons": [],
+      "plate_closed": true,
+      "slots": [
+        {
+          "centre": [
+            0,
+            -0.2,
+            0.165
+          ],
+          "outcome": "open to backing"
+        },
+        {
+          "centre": [
+            0,
+            -0.2,
+            0.199
+          ],
+          "outcome": "open to backing"
+        },
+        {
+          "centre": [
+            0,
+            -0.2,
+            0.233
+          ],
+          "outcome": "open to backing"
+        },
+        {
+          "centre": [
+            0,
+            -0.2,
+            0.267
+          ],
+          "outcome": "open to backing"
+        },
+        {
+          "centre": [
+            0,
+            -0.2,
+            0.30100000000000005
+          ],
+          "outcome": "open to backing"
+        },
+        {
+          "centre": [
+            0,
+            -0.2,
+            0.335
+          ],
+          "outcome": "open to backing"
+        },
+        {
+          "centre": [
+            0,
+            -0.2,
+            0.369
+          ],
+          "outcome": "open to backing"
+        }
+      ]
+    },
+    "broken": {
+      "status": "fail",
+      "reasons": [
+        "Check listed slot centres, cutter depth, backing placement and camera visibility."
+      ],
+      "plate_closed": true,
+      "slots": [
+        {
+          "centre": [
+            0,
+            -0.2,
+            0.165
+          ],
+          "outcome": "plate blocks the ray"
+        },
+        {
+          "centre": [
+            0,
+            -0.2,
+            0.199
+          ],
+          "outcome": "plate blocks the ray"
+        },
+        {
+          "centre": [
+            0,
+            -0.2,
+            0.233
+          ],
+          "outcome": "plate blocks the ray"
+        },
+        {
+          "centre": [
+            0,
+            -0.2,
+            0.267
+          ],
+          "outcome": "plate blocks the ray"
+        },
+        {
+          "centre": [
+            0,
+            -0.2,
+            0.30100000000000005
+          ],
+          "outcome": "plate blocks the ray"
+        },
+        {
+          "centre": [
+            0,
+            -0.2,
+            0.335
+          ],
+          "outcome": "plate blocks the ray"
+        },
+        {
+          "centre": [
+            0,
+            -0.2,
+            0.369
+          ],
+          "outcome": "plate blocks the ray"
+        }
+      ]
+    }
+  },
+  "circular_trim_end_clearance": {
+    "fixture": {
+      "status": "pass",
+      "closest": {
+        "heads": [
+          "Brass head 01",
+          "Brass head 02"
+        ],
+        "gap_world": 0.010487991936895397
+      },
+      "required_gap_world": 0,
+      "failures": [],
+      "reasons": []
+    },
+    "broken": {
+      "status": "fail",
+      "closest": {
+        "heads": [
+          "Brass head 01",
+          "Brass head 02"
+        ],
+        "gap_world": -0.034
+      },
+      "required_gap_world": 0,
+      "failures": [
+        {
+          "heads": [
+            "Brass head 01",
+            "Brass head 02"
+          ],
+          "gap_world": -0.034
+        }
+      ],
+      "reasons": [
+        "Increase spacing or reduce the head diameter."
+      ]
+    }
+  },
+  "tablecloth_drape": {
+    "fixture": {
+      "status": "pass",
+      "reasons": [],
+      "centre_gap_world": 0.030000030994415283,
+      "drops_world": {
+        "x-": [
+          0.39883920550346375,
+          0.3841593265533447,
+          0.37924376130104065
+        ],
+        "y-": [
+          0.38171225786209106,
+          0.37404701113700867,
+          0.3268786072731018
+        ]
+      },
+      "min_drop_world": 0.10799999713897705,
+      "vertices_inside": {
+        "ManualResearch_Table": 0
+      }
+    },
+    "broken": {
+      "status": "fail",
+      "reasons": [
+        "Insufficient drop across the x- edge. Check stiffness and overhang.",
+        "Insufficient drop across the y- edge. Check stiffness and overhang."
+      ],
+      "centre_gap_world": 0.030000030994415283,
+      "drops_world": {
+        "x-": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "y-": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "min_drop_world": 0.10799999713897705,
+      "vertices_inside": {
+        "ManualResearch_Table": 0
+      }
+    },
+    "density_sweep": [
+      {
+        "quads_per_axis": 16,
+        "edge_m": 0.1125,
+        "mass_per_vertex": 0.029999999329447746,
+        "tension": 15.0,
+        "bending": 0.07999999821186066,
+        "result": {
+          "status": "pass",
+          "reasons": [],
+          "centre_gap_world": 0.030000030994415283,
+          "drops_world": {
+            "x-": [
+              0.39883920550346375,
+              0.3841593265533447,
+              0.37924376130104065
+            ],
+            "y-": [
+              0.38171225786209106,
+              0.37404701113700867,
+              0.3268786072731018
+            ]
+          },
+          "min_drop_world": 0.10799999713897705,
+          "vertices_inside": {
+            "ManualResearch_Table": 0
+          }
+        }
+      },
+      {
+        "quads_per_axis": 24,
+        "edge_m": 0.075,
+        "mass_per_vertex": 0.013872000388801098,
+        "tension": 10.0,
+        "bending": 0.035555556416511536,
+        "result": {
+          "status": "pass",
+          "reasons": [],
+          "centre_gap_world": 0.030000030994415283,
+          "drops_world": {
+            "x-": [
+              0.29770734906196594,
+              0.3170814514160156,
+              0.32477396726608276
+            ],
+            "y-": [
+              0.2681390047073364,
+              0.25853607058525085,
+              0.24840399622917175
+            ]
+          },
+          "min_drop_world": 0.10799999713897705,
+          "vertices_inside": {
+            "ManualResearch_Table": 0
+          }
+        }
+      },
+      {
+        "quads_per_axis": 32,
+        "edge_m": 0.05625,
+        "mass_per_vertex": 0.007961432449519634,
+        "tension": 7.5,
+        "bending": 0.019999999552965164,
+        "result": {
+          "status": "pass",
+          "reasons": [],
+          "centre_gap_world": 0.030000030994415283,
+          "drops_world": {
+            "x-": [
+              0.21995994448661804,
+              0.13571083545684814,
+              0.15197789669036865
+            ],
+            "y-": [
+              0.20433834195137024,
+              0.1524662971496582,
+              0.21428918838500977
+            ]
+          },
+          "min_drop_world": 0.10799999713897705,
+          "vertices_inside": {
+            "ManualResearch_Table": 0
+          }
+        }
+      }
+    ]
+  },
+  "painted_metal_edge_chips": {
+    "fixture": {
+      "status": "pass",
+      "reasons": [],
+      "face_pixels": 49008,
+      "edge_pixels": 5228,
+      "broad_face_paint_share": 1.0,
+      "edge_chip_share": 0.3525248661055853,
+      "outside_band_chip_share": 0.0
+    },
+    "broken": {
+      "status": "fail",
+      "reasons": [
+        "Exposed metal reaches broad faces. Check mask polarity, edge-band gating and face assignments.",
+        "Edge coverage is outside the chosen interval. Retune chip threshold and inspect continuity."
+      ],
+      "face_pixels": 49008,
+      "edge_pixels": 5228,
+      "broad_face_paint_share": 0.0,
+      "edge_chip_share": 1.0,
+      "outside_band_chip_share": 1.0
+    }
+  }
+}

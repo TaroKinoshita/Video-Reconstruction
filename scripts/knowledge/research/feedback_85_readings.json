@@ -1,0 +1,130 @@
+[
+  {
+    "page": "grease_pencil/modifiers/color/hue_saturation.html",
+    "findings": "Targets stroke, fill or both. Hue wraps once over 0–1 with 0.5 neutral in the illustrated panel. Saturation zero removes color and Value changes brightness."
+  },
+  {
+    "page": "grease_pencil/modifiers/color/index.html",
+    "findings": "Routes Hue/Saturation, Opacity and Tint for adjustments to existing strokes and fills."
+  },
+  {
+    "page": "grease_pencil/modifiers/color/opacity.html",
+    "findings": "Operates on stored point alpha or on hardness from center to edge. Uniform Opacity supplies an absolute value. The comparison shows how the factor reduces alpha below one, preserves it at one and makes points opaque at two."
+  },
+  {
+    "page": "grease_pencil/modifiers/color/tint.html",
+    "findings": "Uniform mode mixes a selected color and Gradient mode uses a ramp, a target transform and a radius. The series shows the difference between partial tint, complete color replacement and increasing spatial reach. Strength above one also changes alpha."
+  },
+  {
+    "page": "grease_pencil/modifiers/deform/armature.html",
+    "findings": "Targets an Armature. Binding by vertex group uses bone-name matches and weights. Envelopes use proximity to bones. The modifier result-mix vertex group is described for multiple Armature modifiers with Multi Modifier enabled."
+  },
+  {
+    "page": "grease_pencil/modifiers/deform/hook.html",
+    "findings": "Pulls points using a target with strength and falloff. Uniform Falloff compensates for nonuniform scaling. Hook stores original point indices, so put it before geometry-generating modifiers when generated points should inherit the deformation."
+  },
+  {
+    "page": "grease_pencil/modifiers/deform/index.html",
+    "findings": "Routes rig-driven deformations, spatial projection and procedural stroke smoothing, variation and thickness changes."
+  },
+  {
+    "page": "grease_pencil/modifiers/deform/lattice.html",
+    "findings": "Deforms strokes through a shared lattice. Strength blends original and deformed coordinates. The two cage images show the effect of moving lattice control points."
+  },
+  {
+    "page": "grease_pencil/modifiers/deform/noise.html",
+    "findings": "Independently varies position, opacity, thickness and UV rotation. Scale, Offset and Seed shape the variation. Randomize can choose new values every specified step or only on keyframes."
+  },
+  {
+    "page": "grease_pencil/modifiers/deform/offset.html",
+    "findings": "Transforms strokes about the object origin, with optional per-layer, per-stroke or per-material grouping and offsets. Random mode can use correlated scale axes for uniform scaling."
+  },
+  {
+    "page": "grease_pencil/modifiers/deform/shrinkwrap.html",
+    "findings": "Nearest Surface Point, Project, Nearest Vertex and Target Normal Project select target points differently. Project leaves misses unchanged and exposes axis, direction, culling and limits. Above Surface offsets along the smooth target normal. Inside and Outside rely on normals and can be unstable near sharp corners. Nearest Vertex omits Snap Mode."
+  },
+  {
+    "page": "grease_pencil/modifiers/deform/smooth.html",
+    "findings": "Can smooth position, point opacity, thickness and UV rotation independently. Keep Shape and Smooth Ends change how geometry is preserved. More repetitions cost playback time."
+  },
+  {
+    "page": "grease_pencil/modifiers/deform/thickness.html",
+    "findings": "Uniform Thickness sets an absolute width. The alternate Thickness Factor adjusts existing point thickness and retains existing variation. Verify exact scaling behavior before translating a requested numeric delta."
+  },
+  {
+    "page": "grease_pencil/modifiers/edit/index.html",
+    "findings": "Routes modifications to UV coordinates, frame selection and vertex-group weights."
+  },
+  {
+    "page": "grease_pencil/modifiers/edit/texture_mapping.html",
+    "findings": "Constant Length preserves texture length along strokes, while Stroke Length normalizes it to each stroke. Stroke rotation has a ±90-degree range. Fill texture has separate origin, rotation and scale controls. The figures demonstrate 0, 45 and 90 degrees."
+  },
+  {
+    "page": "grease_pencil/modifiers/edit/time_offset.html",
+    "findings": "Changes which drawings are displayed using regular, reverse, fixed, ping-pong or chained modes. Fixed Frame follows an explicit drawing frame, and Custom Range limits the span. Check modifier scale semantics when applying retiming precisely."
+  },
+  {
+    "page": "grease_pencil/modifiers/edit/weight_angle.html",
+    "findings": "Writes or multiplies a group weight based on angle, axis and coordinate space. Minimum and inversion provide shaping. The result is clamped to 0–1."
+  },
+  {
+    "page": "grease_pencil/modifiers/edit/weight_proximity.html",
+    "findings": "Maps distance to a target between Lowest at weight zero and Highest at one. Can multiply the existing weights, invert and specify a minimum. Output clamps to 0–1."
+  },
+  {
+    "page": "grease_pencil/modifiers/generate/array.html",
+    "findings": "Offsets repeated strokes by bounding-box-scaled, constant or relative object transforms, with optional seeded variation. Material Override zero keeps original materials. Stroke Depth Order affects the appearance of the duplicates."
+  },
+  {
+    "page": "grease_pencil/modifiers/generate/build.html",
+    "findings": "Uses Sequential, Concurrent or Additive reveal, with Additive relying on matching earlier strokes. Grow, Shrink and Vanish change traversal direction. Timing can use recorded drawing speed, a fixed frame count or an exposed fraction. Concurrent can align starts or ends. Fade can affect thickness and opacity and output weights."
+  },
+  {
+    "page": "grease_pencil/modifiers/generate/dash.html",
+    "findings": "Dash and Gap are counts of source points. Segments can have separate radius, alpha, material and cyclic settings. Resampling upstream can make physical dash spacing more predictable when original point density varies."
+  },
+  {
+    "page": "grease_pencil/modifiers/generate/envelope.html",
+    "findings": "Connects points separated by Spread Length. Deform replaces the stroke, Segments preserves it and Fill omits the original. Skip Segments reduces geometry, while width, opacity and material style the result."
+  },
+  {
+    "page": "grease_pencil/modifiers/generate/index.html",
+    "findings": "Routes logical stroke copies, timing, pattern and perimeter generation, Line Art, and point-count changes."
+  },
+  {
+    "page": "grease_pencil/modifiers/generate/length.html",
+    "findings": "Start and End extend with positive values and trim with negative values, in absolute units or a relative fraction. Used Length estimates the direction and optional curvature extrapolation uses point density, segment influence and angle filtering. Random offsets can vary by frame step."
+  },
+  {
+    "page": "grease_pencil/modifiers/generate/line_art.html",
+    "findings": "Requires a camera and emits strokes to a Grease Pencil layer and material. Scene, Collection or Object sets the source but other visible objects may still occlude. Occlusion zero selects visible lines and Range can select hidden edges. Material-mask bits, collection-intersection bits and face marks offer distinct filtering. Later stack entries may reuse first-modifier scene data. Use overscan for border continuity, with optional trim. Depth Offset requires In Front disabled. Clearing baked Line Art can also clear manual strokes within the frame range."
+  },
+  {
+    "page": "grease_pencil/modifiers/generate/mirror.html",
+    "findings": "Reflects stroke coordinates across planes normal to the chosen local axes. An optional target object defines the center and axes. Enabling several axes produces combinations of reflections."
+  },
+  {
+    "page": "grease_pencil/modifiers/generate/multiple_strokes.html",
+    "findings": "Adds parallel duplicates with controls for distance and the inner or outer bias. Fade separately changes width and opacity relative to the selected center."
+  },
+  {
+    "page": "grease_pencil/modifiers/generate/outline.html",
+    "findings": "Traces an existing stroke perimeter as new geometry. Keep Shape fits inside the original boundary. Subdivisions and Sample Length set precision and a separate material can be assigned."
+  },
+  {
+    "page": "grease_pencil/modifiers/generate/simplify.html",
+    "findings": "Fixed repeatedly removes alternate points while preserving ends. Adaptive uses Ramer–Douglas–Peucker. Sample reconstructs evenly spaced points with a corner threshold and Merge combines nearby points. The examples show small features disappearing as simplification increases. Some Adaptive figure labels and filenames disagree on factor."
+  },
+  {
+    "page": "grease_pencil/modifiers/generate/subdivide.html",
+    "findings": "Recursively inserts stroke points. Simple inserts without smoothing and Catmull-Clark adds smoothing. Apply Hook before inserting points when original index-based influence must carry through."
+  },
+  {
+    "page": "grease_pencil/modifiers/index.html",
+    "findings": "Routes Grease Pencil-specific Generate, Deform, Color and Edit modifier families."
+  },
+  {
+    "page": "grease_pencil/modifiers/introduction.html",
+    "findings": "Modifiers preserve editable base data until applied. Shared object data needs to be made single-user to apply. Applying a lower stack item can treat it as first and change the evaluated outcome. Apply can target the current or all drawing keys. Many filters accept layer or group, pass indices, material, vertex group and a curve along the stroke, depending on the modifier."
+  }
+]

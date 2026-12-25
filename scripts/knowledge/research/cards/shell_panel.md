@@ -1,0 +1,27 @@
+# Thin rigid panel: thickness from an editable surface
+
+- Status: Solidify mechanism, selected settings, and diagnostic views checked in Blender 5.2.0.
+- Use for: individual planar or folded panels; this is not a cloth-simulation recipe.
+- Start: a face mesh with coherent orientation; encode intended dimensions in mesh coordinates and keep scale one.
+- Example dimensions (inference): `0.6 × 0.4 m`, thickness `0.006 m`; choose scene-specific physical dimensions.
+- Stack: source surface → Solidify; leave the modifier editable. Downstream bevel/subdivision requires separate checks.
+- Set `solidify_mode='EXTRUDE'` for a simple compatible mesh, `thickness` explicitly, and `use_rim=True` for a closed shell.
+- Set `offset=0` to center thickness; `-1`/`1` move it relative to the oriented source surface.
+- `use_even_offset` and `use_quality_normals` are Simple-mode corner approximations, not exact-thickness guarantees.
+- Use `solidify_mode='NON_MANIFOLD'` when Simple's topology/orientation prerequisites cannot be satisfied.
+- In Complex, `nonmanifold_thickness_mode='CONSTRAINTS'` is the documented best thickness option, not universally exact.
+- Important LOD (inference): inspect folds, corners, rim, and clearance from both sides; keep thickness visible in silhouette.
+- Ordinary LOD (inference): simplify unnecessary divisions while retaining folds and boundary faces.
+- Background LOD (inference): use fewer source faces; preserve closure and any visible thickness.
+- Do not set thickness to zero to disable the modifier: coincident geometry is still generated.
+- Do not enable `use_rim_only` for a closed sheet: Simple leaves one surface plus rim; Complex leaves just the rim.
+- For three slots and source index 1, `material_offset=1` selects shell slot 2; `material_offset_rim=-1` selects rim slot 0.
+- Offsets are relative to each source material index and clamp to available slots; they are not absolute slot selectors.
+- Failure: different thickness by direction → inspect effective scale; rebuild/bake static source dimensions deliberately.
+- Clearing scale can resize the panel; applying scale can affect modifiers, shared meshes, children, and rigs.
+- Failure: a hole or doubled surface → inspect normals, rim mode, zero weights/thickness, and self-intersection.
+- Check: same intended thickness at horizontal and vertical rims? If no, inspect scale and corner approximation.
+- Check: front, rear, and boundary form the intended shell? If no, fix orientation, rim settings, or topology.
+- Sources: `modeling/modifiers/generate/solidify.html` (Options, Known Limitations); `scene_layout/object/editing/apply.html`; `scene_layout/object/editing/clear.html`.
+- Evidence: `../evidence/modifier_probe_5_2_0.json`, `../evidence/modifier_renders_5_2_0.json`; generated `solidify_comparison.png` and `rear_comparison.png`.
+- Limits: renders used exaggerated `0.06 m` thickness for legibility; probes also used `0.02 m`. The proposed 6 mm panel is not separately rendered.

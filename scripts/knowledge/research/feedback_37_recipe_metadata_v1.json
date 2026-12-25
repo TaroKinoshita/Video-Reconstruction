@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F37",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Ten instancing and text entries and eight figures, plus one per-object bookbinding technique.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "bookbinding_dye_corner_scuff",
+      "card": "cards/bookbinding_dye_corner_scuff.md",
+      "card_sha256": "f7a46d6e755f94154143e1800bc78d4f9dc62dfc39f78b0b3aa88710a2d50f5a",
+      "tags": [
+        "book spine dye",
+        "shared cover material",
+        "per-object color",
+        "worn corners",
+        "bookbinding scuff"
+      ],
+      "search_phrases": [
+        "book covers came out white",
+        "book covers look off white",
+        "book spine corner wear"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Book covers came out white despite the intended palette",
+        "Book spine corners have no wear"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Fixed Cycles CPU render of six rectangular shelf bindings at 640 by 480.",
+      "mandatory_conditions": [
+        "Use separate Objects with deliberately assigned Object Colors and distinct cover and paper slots.",
+        "Verify the actual Object Info Color link through the mix to Principled Base Color on a no-wear control.",
+        "Use rectangular local axes to bound edge wear. Check a corner and an intact center under the same shot lighting."
+      ],
+      "application_checks": [
+        "Use separate Objects with deliberately assigned Object Colors and distinct cover and paper slots.",
+        "Verify the actual Object Info Color link through the mix to Principled Base Color on a no-wear control.",
+        "Use rectangular local axes to bound edge wear. Check a corner and an intact center under the same shot lighting."
+      ],
+      "detail_notes": "FEEDBACK_37_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_37_READING.md",
+      "source_sha256": {
+        "render/shader_nodes/input/object_info.html": "b4fd69bc84ce778c28398ef53edcde71f5986250af942eff093b5b8b3c58e1c5",
+        "render/materials/assignment.html": "afc7cf88a7c5863dba2cc37b02b2be401593321214f3d264e0221b8cb00426d6",
+        "render/shader_nodes/utilities/math/map_range.html": "222dd8594878af162684ac925267b369aec76bdf45d511f3d3fe11d48e34b32b",
+        "scene_layout/object/properties/display.html": "f69106e3e3a8a1657d238da177179cda82c1e60c8d499e44b3dd7e37f19916ac"
+      },
+      "claims": [
+        {
+          "id": "linked-dye-and-bounded-wear",
+          "statement": "Explicit dye wiring restores distinct Object Colors and a corner mask limits measurable scuffs while preserving sampled spine centers.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_37_renders_5_2_0.json#/comparison",
+          "supporting_evidence_refs": [
+            "evidence/feedback_37_renders_5_2_0.json#/records",
+            "evidence/feedback_37_renders_5_2_0.json#/palette_rgb"
+          ]
+        }
+      ]
+    }
+  ]
+}

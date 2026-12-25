@@ -1,0 +1,36 @@
+{
+  "scope": "Blender 5.2 documentation review",
+  "manual_figure_sha256": {
+    "modeling_geometry-nodes_attribute-reference_attribute-field.png": "f7b34050fb610e463cebc5e1f139b9f1b2a14ba3cdbefc63c368235e3c7e4ff1",
+    "modeling_geometry-nodes_attribute-reference_convert.png": "3fb0802ecda788733eb43f4b1587aa1cb76b28b77851f82ceb13c585f9dec149",
+    "modeling_geometry-nodes_attribute-reference_search.png": "58a5e74c2e9a30a5fafa1f96fa65ceaf451f5d4024ded6852e037c2f890c934a",
+    "modeling_geometry-nodes_gizmos_grid-with-gizmo-node.png": "3640820430762b875be631882dbd371788f8100dac62165f752be240dfc8b223",
+    "modeling_geometry-nodes_gizmos_grid-with-gizmo-nodes.png": "1e945a3ad13e1d138be15e22beb6478d1fdac39ca7346f11ec31ee45fe985fa4",
+    "modeling_geometry-nodes_gizmos_grid-with-gizmo.png": "ff29f5cec40945c0a37ed57bdf045b858453dd0510c7144af469e3d71f83e872",
+    "modeling_geometry-nodes_gizmos_propagation.png": "cae4076fbaec1b17da49c2093899a67c721b10618442f0b1f096dafc6d9f9437",
+    "modeling_geometry-nodes_gizmos_simple-gizmo-with-position.png": "11a25606d428f13bd1311bb2e5931e336d43bbb73935dfd92a3cfd59ed01116f",
+    "modeling_geometry-nodes_gizmos_simplest-gizmo.png": "9f1c72b87e026accf406467d6c8a06fadbf6809d7346313f14c9f0ded954cedf",
+    "modeling_geometry-nodes_inspection_node-timings.png": "8f65d110d366030a82e1e7e622d7ea42c1497d7aeda2e55f0f911ba216236611",
+    "modeling_geometry-nodes_inspection_node-warning.png": "1d78a4af0bdc776b883e6ffbeaf077bfa8e0f4adcc702ba49dce6fefcfe22b9b",
+    "modeling_geometry-nodes_inspection_socket-inspection.png": "778ca3c126b896ffd4c5fdb0d62010884e34ea94c68ae2fbcdee432e38c3e555",
+    "modeling_geometry-nodes_introduction_properties.png": "27c347d071ebc41150f7bd2b0480ea9ae9eb6f003b9cb3daddcd591a4bf9a550",
+    "node-types_GeometryNodeClothDynamics.webp": "ce75c8b56b614fcc05c4403633c5ad71365c7a184175497e036330e3a16117a3",
+    "node-types_GeometryNodeCollider.webp": "a7d615a2cbd185aa2915f51d68755844b796627bf0ab33d8b79bd51b77ab588d",
+    "node-types_GeometryNodeCustomEffector.webp": "2e6bc678f764430093d8480349c6819d291dc9c906e4409ee600ed72513ea3c0",
+    "node-types_GeometryNodeCustomForce.webp": "e87b197662d2c5302ad7f1b60939199ceb0a66b289a955819f27d3328228121b",
+    "modeling_geometry-nodes_simulation_hair-dynamics_shear-example1.png": "224e8fab6968d6cb5bfc40074b8912398f39516c3c256f30eb12de648ce7f05f",
+    "modeling_geometry-nodes_simulation_hair-dynamics_shear-example2.png": "7916b1aed7ec21769ebe731bf2e61283cc615cd125d5a54afb6d5ffcc48dc3ad",
+    "node-types_GeometryNodeHairDynamics.webp": "7434e3d181ed0a29faa7cf287c0d57b11ed66749929ddfc6c079b34f49f9e616",
+    "node-types_GeometryNodeSetEffector.webp": "cede2676ec112d5d9d3ba7c7fe2550da89b9ba3522a9515090fa2cb2f79e538e",
+    "modeling_geometry-nodes_simulation_baking.png": "23898fe9fcccd1008c28d47b6c756b65258bd5d34021f6db9719b7426dbf420e",
+    "modeling_geometry-nodes_simulation_baking_timeline.png": "7fb24df64f6e3176d0aeaad25c90287b57a015cf0457664d36274264b5c852f2",
+    "modeling_geometry-nodes_simulation_example.png": "7eb25e9d4439a6373dd3347d92967bfdf053d078032f3ae20233909ac9f9275c",
+    "modeling_geometry-nodes_simulation_zone.png": "3a10b4b420422ffdadc987bed6bd04fda4caaf581d146c3f57f67b6a402838d3",
+    "node-types_GeometryNodeXPBDSolver.webp": "deee1b39280af4210bc6f2373f5d72e64a9c37ed71a0d55a7134081e311d5209",
+    "modeling_geometry-nodes_tools.png": "acd259c57c64244f96257dcbc29435d13664713a5ddeb681d9c9ddfb339108d9"
+  },
+  "manual_contact_sheets": {
+    "manual_sheet_01.png": "892ce5fe9235dcd3080d9f1bd2dea63928e0940e904c391b7eabea5ceba9e580",
+    "manual_sheet_02.png": "7e4e513f7c5bad9a1d021dc564d202ec7e31097d9e61d98523ab85b6d9a92806"
+  }
+}

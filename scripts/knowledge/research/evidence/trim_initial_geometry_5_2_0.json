@@ -1,0 +1,5650 @@
+{
+  "status": "diagnostic_instrumentation_corrected",
+  "reason": "Attempted to capture built-in cyclic under its own name on the point domain; that attribute did not transfer to the inspected Mesh. Final code uses probe_cyclic. Name-based Trim socket lookup selected active Length sockets; the intentional inactive-socket control was changed to explicitly select unavailable sockets.",
+  "probe": {
+    "version": "5.2.0 LTS",
+    "cases": {
+      "line_length_raw": {
+        "samples": [
+          {
+            "position": [
+              0,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "endpoint": true,
+            "result_length": 1.2000000476837158,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.40000003576278687,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "endpoint": false,
+            "result_length": 1.2000000476837158,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.800000011920929,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "endpoint": false,
+            "result_length": 1.2000000476837158,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              1.2000000476837158,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "endpoint": true,
+            "result_length": 1.2000000476837158,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "sample_count": 4,
+        "instance_count": 4,
+        "steps_by_y": {
+          "0.0": [
+            0.4000000327825533,
+            0.3999999769031995,
+            0.4000000327825533
+          ]
+        },
+        "trim_inputs": [],
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeCurveLength",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveEndpointSelection",
+            "from_socket": "Selection",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Tangent",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToVertices",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeObjectInfo",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Instance"
+          },
+          {
+            "from_node": "GeometryNodePointsToVertices",
+            "from_socket": "Mesh",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInstanceOnPoints",
+            "from_socket": "Instances",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeJoinGeometry",
+            "from_socket": "Geometry",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "exact_119": {
+        "samples": [
+          {
+            "position": [
+              0,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.190000057220459,
+            "source_total": 1.190000057220459,
+            "intervals": 3,
+            "endpoint": true,
+            "result_length": 1.0499999523162842,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.3500000238418579,
+              0,
+              0.09999999403953552
+            ],
+            "source_length": 1.190000057220459,
+            "source_total": 1.190000057220459,
+            "intervals": 3,
+            "endpoint": false,
+            "result_length": 1.0499999523162842,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.7000000476837158,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.190000057220459,
+            "source_total": 1.190000057220459,
+            "intervals": 3,
+            "endpoint": false,
+            "result_length": 1.0499999523162842,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              1.0499999523162842,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.190000057220459,
+            "source_total": 1.190000057220459,
+            "intervals": 3,
+            "endpoint": true,
+            "result_length": 1.0499999523162842,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "sample_count": 4,
+        "instance_count": 4,
+        "steps_by_y": {
+          "0.0": [
+            0.35000002469335206,
+            0.35000002469335206,
+            0.34999990761278843
+          ]
+        },
+        "trim_inputs": [
+          {
+            "mode": "LENGTH",
+            "values": [
+              {
+                "name": "Start",
+                "identifier": "Start",
+                "available": false,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End",
+                "available": false,
+                "value": 1,
+                "linked": false
+              },
+              {
+                "name": "Start",
+                "identifier": "Start_001",
+                "available": true,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End_001",
+                "available": true,
+                "value": 1,
+                "linked": true
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeCurveLength",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "End_001"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeTrimCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveEndpointSelection",
+            "from_socket": "Selection",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Count"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Tangent",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToVertices",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeObjectInfo",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Instance"
+          },
+          {
+            "from_node": "GeometryNodePointsToVertices",
+            "from_socket": "Mesh",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInstanceOnPoints",
+            "from_socket": "Instances",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeJoinGeometry",
+            "from_socket": "Geometry",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "exact_120": {
+        "samples": [
+          {
+            "position": [
+              0,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "intervals": 3,
+            "endpoint": true,
+            "result_length": 1.0499999523162842,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.3500000238418579,
+              0,
+              0.10000000894069672
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "intervals": 3,
+            "endpoint": false,
+            "result_length": 1.0499999523162842,
+            "tangent": [
+              1,
+              0,
+              2.0696077740467445e-8
+            ]
+          },
+          {
+            "position": [
+              0.7000000476837158,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "intervals": 3,
+            "endpoint": false,
+            "result_length": 1.0499999523162842,
+            "tangent": [
+              1,
+              0,
+              4.967058586657913e-8
+            ]
+          },
+          {
+            "position": [
+              1.0499999523162842,
+              0,
+              0.10000000894069672
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "intervals": 3,
+            "endpoint": true,
+            "result_length": 1.0499999523162842,
+            "tangent": [
+              1,
+              0,
+              1.4901175404702371e-7
+            ]
+          }
+        ],
+        "sample_count": 4,
+        "instance_count": 4,
+        "steps_by_y": {
+          "0.0": [
+            0.35000002469335206,
+            0.35000002469335206,
+            0.3499999076127885
+          ]
+        },
+        "trim_inputs": [
+          {
+            "mode": "LENGTH",
+            "values": [
+              {
+                "name": "Start",
+                "identifier": "Start",
+                "available": false,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End",
+                "available": false,
+                "value": 1,
+                "linked": false
+              },
+              {
+                "name": "Start",
+                "identifier": "Start_001",
+                "available": true,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End_001",
+                "available": true,
+                "value": 1,
+                "linked": true
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeCurveLength",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "End_001"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeTrimCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveEndpointSelection",
+            "from_socket": "Selection",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Count"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Tangent",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToVertices",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeObjectInfo",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Instance"
+          },
+          {
+            "from_node": "GeometryNodePointsToVertices",
+            "from_socket": "Mesh",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInstanceOnPoints",
+            "from_socket": "Instances",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeJoinGeometry",
+            "from_socket": "Geometry",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "exact_121": {
+        "samples": [
+          {
+            "position": [
+              0,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2100000381469727,
+            "source_total": 1.2100000381469727,
+            "intervals": 3,
+            "endpoint": true,
+            "result_length": 1.0499999523162842,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.3500000238418579,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2100000381469727,
+            "source_total": 1.2100000381469727,
+            "intervals": 3,
+            "endpoint": false,
+            "result_length": 1.0499999523162842,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.6999999284744263,
+              0,
+              0.10000000894069672
+            ],
+            "source_length": 1.2100000381469727,
+            "source_total": 1.2100000381469727,
+            "intervals": 3,
+            "endpoint": false,
+            "result_length": 1.0499999523162842,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              1.0499999523162842,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2100000381469727,
+            "source_total": 1.2100000381469727,
+            "intervals": 3,
+            "endpoint": true,
+            "result_length": 1.0499999523162842,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "sample_count": 4,
+        "instance_count": 4,
+        "steps_by_y": {
+          "0.0": [
+            0.35000002469335195,
+            0.3499999076127885,
+            0.35000002469335206
+          ]
+        },
+        "trim_inputs": [
+          {
+            "mode": "LENGTH",
+            "values": [
+              {
+                "name": "Start",
+                "identifier": "Start",
+                "available": false,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End",
+                "available": false,
+                "value": 1,
+                "linked": false
+              },
+              {
+                "name": "Start",
+                "identifier": "Start_001",
+                "available": true,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End_001",
+                "available": true,
+                "value": 1,
+                "linked": true
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeCurveLength",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "End_001"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeTrimCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveEndpointSelection",
+            "from_socket": "Selection",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Count"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Tangent",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToVertices",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeObjectInfo",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Instance"
+          },
+          {
+            "from_node": "GeometryNodePointsToVertices",
+            "from_socket": "Mesh",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInstanceOnPoints",
+            "from_socket": "Instances",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeJoinGeometry",
+            "from_socket": "Geometry",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "exact_boundary_below": {
+        "samples": [
+          {
+            "position": [
+              0,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.3990000486373901,
+            "source_total": 1.3990000486373901,
+            "intervals": 3,
+            "endpoint": true,
+            "result_length": 1.0499999523162842,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.34999996423721313,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.3990000486373901,
+            "source_total": 1.3990000486373901,
+            "intervals": 3,
+            "endpoint": false,
+            "result_length": 1.0499999523162842,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.6999999284744263,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.3990000486373901,
+            "source_total": 1.3990000486373901,
+            "intervals": 3,
+            "endpoint": true,
+            "result_length": 1.0499999523162842,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              1.0499998331069946,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.3990000486373901,
+            "source_total": 1.3990000486373901,
+            "intervals": 3,
+            "endpoint": true,
+            "result_length": 1.0499999523162842,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "sample_count": 4,
+        "instance_count": 4,
+        "steps_by_y": {
+          "0.0": [
+            0.34999996083123125,
+            0.34999996083123125,
+            0.34999990761278843
+          ]
+        },
+        "trim_inputs": [
+          {
+            "mode": "LENGTH",
+            "values": [
+              {
+                "name": "Start",
+                "identifier": "Start",
+                "available": false,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End",
+                "available": false,
+                "value": 1,
+                "linked": false
+              },
+              {
+                "name": "Start",
+                "identifier": "Start_001",
+                "available": true,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End_001",
+                "available": true,
+                "value": 1,
+                "linked": true
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeCurveLength",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "End_001"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeTrimCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveEndpointSelection",
+            "from_socket": "Selection",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Count"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Tangent",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToVertices",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeObjectInfo",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Instance"
+          },
+          {
+            "from_node": "GeometryNodePointsToVertices",
+            "from_socket": "Mesh",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInstanceOnPoints",
+            "from_socket": "Instances",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeJoinGeometry",
+            "from_socket": "Geometry",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "exact_boundary_above": {
+        "samples": [
+          {
+            "position": [
+              0,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.4010000228881836,
+            "source_total": 1.4010000228881836,
+            "intervals": 4,
+            "endpoint": true,
+            "result_length": 1.399999976158142,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.3499999940395355,
+              0,
+              0.10000000894069672
+            ],
+            "source_length": 1.4010000228881836,
+            "source_total": 1.4010000228881836,
+            "intervals": 4,
+            "endpoint": false,
+            "result_length": 1.399999976158142,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.699999988079071,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.4010000228881836,
+            "source_total": 1.4010000228881836,
+            "intervals": 4,
+            "endpoint": false,
+            "result_length": 1.399999976158142,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              1.0499999523162842,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.4010000228881836,
+            "source_total": 1.4010000228881836,
+            "intervals": 4,
+            "endpoint": false,
+            "result_length": 1.399999976158142,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              1.399999976158142,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.4010000228881836,
+            "source_total": 1.4010000228881836,
+            "intervals": 4,
+            "endpoint": true,
+            "result_length": 1.399999976158142,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "sample_count": 5,
+        "instance_count": 5,
+        "steps_by_y": {
+          "0.0": [
+            0.34999999276229316,
+            0.34999999276229316,
+            0.34999996083123125,
+            0.35000002469335195
+          ]
+        },
+        "trim_inputs": [
+          {
+            "mode": "LENGTH",
+            "values": [
+              {
+                "name": "Start",
+                "identifier": "Start",
+                "available": false,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End",
+                "available": false,
+                "value": 1,
+                "linked": false
+              },
+              {
+                "name": "Start",
+                "identifier": "Start_001",
+                "available": true,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End_001",
+                "available": true,
+                "value": 1,
+                "linked": true
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeCurveLength",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "End_001"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeTrimCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveEndpointSelection",
+            "from_socket": "Selection",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Count"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Tangent",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToVertices",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeObjectInfo",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Instance"
+          },
+          {
+            "from_node": "GeometryNodePointsToVertices",
+            "from_socket": "Mesh",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInstanceOnPoints",
+            "from_socket": "Instances",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeJoinGeometry",
+            "from_socket": "Geometry",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "exact_short": {
+        "samples": [
+          {
+            "position": [
+              0,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 0.20000000298023224,
+            "source_total": 0.20000000298023224,
+            "intervals": 0,
+            "endpoint": true,
+            "result_length": 0,
+            "tangent": [
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "sample_count": 1,
+        "instance_count": 1,
+        "steps_by_y": {
+          "0.0": []
+        },
+        "trim_inputs": [
+          {
+            "mode": "LENGTH",
+            "values": [
+              {
+                "name": "Start",
+                "identifier": "Start",
+                "available": false,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End",
+                "available": false,
+                "value": 1,
+                "linked": false
+              },
+              {
+                "name": "Start",
+                "identifier": "Start_001",
+                "available": true,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End_001",
+                "available": true,
+                "value": 1,
+                "linked": true
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeCurveLength",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "End_001"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeTrimCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveEndpointSelection",
+            "from_socket": "Selection",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Count"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Tangent",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToVertices",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeObjectInfo",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Instance"
+          },
+          {
+            "from_node": "GeometryNodePointsToVertices",
+            "from_socket": "Mesh",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInstanceOnPoints",
+            "from_socket": "Instances",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeJoinGeometry",
+            "from_socket": "Geometry",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "trim_factor": {
+        "samples": [
+          {
+            "position": [
+              0.30000001192092896,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "endpoint": true,
+            "result_length": 0.6000000238418579,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.9000000357627869,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "endpoint": true,
+            "result_length": 0.6000000238418579,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "sample_count": 2,
+        "instance_count": 2,
+        "steps_by_y": {
+          "0.0": [
+            0.6000000119209289
+          ]
+        },
+        "trim_inputs": [
+          {
+            "mode": "FACTOR",
+            "values": [
+              {
+                "name": "Start",
+                "identifier": "Start",
+                "available": true,
+                "value": 0.25,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End",
+                "available": true,
+                "value": 0.75,
+                "linked": false
+              },
+              {
+                "name": "Start",
+                "identifier": "Start_001",
+                "available": false,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End_001",
+                "available": false,
+                "value": 1,
+                "linked": false
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeCurveLength",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeTrimCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveEndpointSelection",
+            "from_socket": "Selection",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Tangent",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToVertices",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeObjectInfo",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Instance"
+          },
+          {
+            "from_node": "GeometryNodePointsToVertices",
+            "from_socket": "Mesh",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInstanceOnPoints",
+            "from_socket": "Instances",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeJoinGeometry",
+            "from_socket": "Geometry",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "trim_length": {
+        "samples": [
+          {
+            "position": [
+              0.2500000298023224,
+              0,
+              0.10000000894069672
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "endpoint": true,
+            "result_length": 0.4999999701976776,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.75,
+              0,
+              0.10000000894069672
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "endpoint": true,
+            "result_length": 0.4999999701976776,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "sample_count": 2,
+        "instance_count": 2,
+        "steps_by_y": {
+          "0.0": [
+            0.4999999701976767
+          ]
+        },
+        "trim_inputs": [
+          {
+            "mode": "LENGTH",
+            "values": [
+              {
+                "name": "Start",
+                "identifier": "Start",
+                "available": false,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End",
+                "available": false,
+                "value": 1,
+                "linked": false
+              },
+              {
+                "name": "Start",
+                "identifier": "Start_001",
+                "available": true,
+                "value": 0.25,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End_001",
+                "available": true,
+                "value": 0.75,
+                "linked": false
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeCurveLength",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeTrimCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveEndpointSelection",
+            "from_socket": "Selection",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Tangent",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToVertices",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeObjectInfo",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Instance"
+          },
+          {
+            "from_node": "GeometryNodePointsToVertices",
+            "from_socket": "Mesh",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInstanceOnPoints",
+            "from_socket": "Instances",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeJoinGeometry",
+            "from_socket": "Geometry",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "trim_start_after_end": {
+        "samples": [
+          {
+            "position": [
+              0.9600000381469727,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "endpoint": true,
+            "result_length": 0,
+            "tangent": [
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "sample_count": 1,
+        "instance_count": 1,
+        "steps_by_y": {
+          "0.0": []
+        },
+        "trim_inputs": [
+          {
+            "mode": "FACTOR",
+            "values": [
+              {
+                "name": "Start",
+                "identifier": "Start",
+                "available": true,
+                "value": 0.800000011920929,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End",
+                "available": true,
+                "value": 0.20000000298023224,
+                "linked": false
+              },
+              {
+                "name": "Start",
+                "identifier": "Start_001",
+                "available": false,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End_001",
+                "available": false,
+                "value": 1,
+                "linked": false
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeCurveLength",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeTrimCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveEndpointSelection",
+            "from_socket": "Selection",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Tangent",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToVertices",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeObjectInfo",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Instance"
+          },
+          {
+            "from_node": "GeometryNodePointsToVertices",
+            "from_socket": "Mesh",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInstanceOnPoints",
+            "from_socket": "Instances",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeJoinGeometry",
+            "from_socket": "Geometry",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "trim_length_inactive_socket": {
+        "samples": [
+          {
+            "position": [
+              0.2500000298023224,
+              0,
+              0.10000000894069672
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "endpoint": true,
+            "result_length": 0.4999999701976776,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.75,
+              0,
+              0.10000000894069672
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "endpoint": true,
+            "result_length": 0.4999999701976776,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "sample_count": 2,
+        "instance_count": 2,
+        "steps_by_y": {
+          "0.0": [
+            0.4999999701976767
+          ]
+        },
+        "trim_inputs": [
+          {
+            "mode": "LENGTH",
+            "values": [
+              {
+                "name": "Start",
+                "identifier": "Start",
+                "available": false,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End",
+                "available": false,
+                "value": 1,
+                "linked": false
+              },
+              {
+                "name": "Start",
+                "identifier": "Start_001",
+                "available": true,
+                "value": 0.25,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End_001",
+                "available": true,
+                "value": 0.75,
+                "linked": false
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeCurveLength",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeTrimCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveEndpointSelection",
+            "from_socket": "Selection",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Tangent",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToVertices",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeObjectInfo",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Instance"
+          },
+          {
+            "from_node": "GeometryNodePointsToVertices",
+            "from_socket": "Mesh",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInstanceOnPoints",
+            "from_socket": "Instances",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeJoinGeometry",
+            "from_socket": "Geometry",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "reverse_line": {
+        "samples": [
+          {
+            "position": [
+              1.2000000476837158,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "endpoint": true,
+            "result_length": 1.2000000476837158,
+            "tangent": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              1,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "endpoint": false,
+            "result_length": 1.2000000476837158,
+            "tangent": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.10000000149011612,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "endpoint": false,
+            "result_length": 1.2000000476837158,
+            "tangent": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "endpoint": true,
+            "result_length": 1.2000000476837158,
+            "tangent": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "sample_count": 4,
+        "instance_count": 4,
+        "steps_by_y": {
+          "0.0": [
+            0.20000004433094964,
+            0.8999999682108556,
+            0.10000000353902572
+          ]
+        },
+        "trim_inputs": [],
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeCurveLength",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeReverseCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeReverseCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveEndpointSelection",
+            "from_socket": "Selection",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Tangent",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToVertices",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeObjectInfo",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Instance"
+          },
+          {
+            "from_node": "GeometryNodePointsToVertices",
+            "from_socket": "Mesh",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInstanceOnPoints",
+            "from_socket": "Instances",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeJoinGeometry",
+            "from_socket": "Geometry",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "reverse_then_trim": {
+        "samples": [
+          {
+            "position": [
+              1.2000000476837158,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "endpoint": true,
+            "result_length": 0.3500000238418579,
+            "tangent": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              1,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "endpoint": false,
+            "result_length": 0.3500000238418579,
+            "tangent": [
+              -1,
+              0,
+              -2.4835273393364332e-8
+            ]
+          },
+          {
+            "position": [
+              0.8500000238418579,
+              0,
+              0.09999999403953552
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "endpoint": true,
+            "result_length": 0.3500000238418579,
+            "tangent": [
+              -1,
+              0,
+              -4.9670546786728664e-8
+            ]
+          }
+        ],
+        "sample_count": 3,
+        "instance_count": 3,
+        "steps_by_y": {
+          "0.0": [
+            0.20000004433094964,
+            0.1499999781449622
+          ]
+        },
+        "trim_inputs": [
+          {
+            "mode": "LENGTH",
+            "values": [
+              {
+                "name": "Start",
+                "identifier": "Start",
+                "available": false,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End",
+                "available": false,
+                "value": 1,
+                "linked": false
+              },
+              {
+                "name": "Start",
+                "identifier": "Start_001",
+                "available": true,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End_001",
+                "available": true,
+                "value": 0.3499999940395355,
+                "linked": false
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeCurveLength",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeReverseCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeReverseCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeTrimCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveEndpointSelection",
+            "from_socket": "Selection",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Tangent",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToVertices",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeObjectInfo",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Instance"
+          },
+          {
+            "from_node": "GeometryNodePointsToVertices",
+            "from_socket": "Mesh",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInstanceOnPoints",
+            "from_socket": "Instances",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeJoinGeometry",
+            "from_socket": "Geometry",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "trim_then_reverse": {
+        "samples": [
+          {
+            "position": [
+              0.3500000238418579,
+              0,
+              0.10000000894069672
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "endpoint": true,
+            "result_length": 0.3500000238418579,
+            "tangent": [
+              -1,
+              0,
+              -2.9802318834981634e-8
+            ]
+          },
+          {
+            "position": [
+              0.10000000149011612,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "endpoint": false,
+            "result_length": 0.3500000238418579,
+            "tangent": [
+              -1,
+              0,
+              -1.4901159417490817e-8
+            ]
+          },
+          {
+            "position": [
+              0,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 1.2000000476837158,
+            "endpoint": true,
+            "result_length": 0.3500000238418579,
+            "tangent": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "sample_count": 3,
+        "instance_count": 3,
+        "steps_by_y": {
+          "0.0": [
+            0.2500000298023207,
+            0.10000000353902572
+          ]
+        },
+        "trim_inputs": [
+          {
+            "mode": "LENGTH",
+            "values": [
+              {
+                "name": "Start",
+                "identifier": "Start",
+                "available": false,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End",
+                "available": false,
+                "value": 1,
+                "linked": false
+              },
+              {
+                "name": "Start",
+                "identifier": "Start_001",
+                "available": true,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End_001",
+                "available": true,
+                "value": 0.3499999940395355,
+                "linked": false
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeCurveLength",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeTrimCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeReverseCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeReverseCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveEndpointSelection",
+            "from_socket": "Selection",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Tangent",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToVertices",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeObjectInfo",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Instance"
+          },
+          {
+            "from_node": "GeometryNodePointsToVertices",
+            "from_socket": "Mesh",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInstanceOnPoints",
+            "from_socket": "Instances",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeJoinGeometry",
+            "from_socket": "Geometry",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "cyclic_raw": {
+        "samples": [
+          {
+            "position": [
+              0,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 4,
+            "source_total": 4,
+            "endpoint": true,
+            "result_length": 4,
+            "tangent": [
+              0.7071068286895752,
+              -0.7071068286895752,
+              0
+            ]
+          },
+          {
+            "position": [
+              1,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 4,
+            "source_total": 4,
+            "endpoint": false,
+            "result_length": 4,
+            "tangent": [
+              0.7071068286895752,
+              0.7071068286895752,
+              0
+            ]
+          },
+          {
+            "position": [
+              1,
+              1,
+              0.10000000149011612
+            ],
+            "source_length": 4,
+            "source_total": 4,
+            "endpoint": false,
+            "result_length": 4,
+            "tangent": [
+              -0.7071068286895752,
+              0.7071068286895752,
+              0
+            ]
+          },
+          {
+            "position": [
+              0,
+              1,
+              0.10000000149011612
+            ],
+            "source_length": 4,
+            "source_total": 4,
+            "endpoint": true,
+            "result_length": 4,
+            "tangent": [
+              -0.7071068286895752,
+              -0.7071068286895752,
+              0
+            ]
+          }
+        ],
+        "sample_count": 4,
+        "instance_count": 4,
+        "steps_by_y": {
+          "0.0": [
+            1
+          ],
+          "1.0": [
+            1
+          ]
+        },
+        "trim_inputs": [],
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeCurveLength",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveEndpointSelection",
+            "from_socket": "Selection",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Tangent",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToVertices",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeObjectInfo",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Instance"
+          },
+          {
+            "from_node": "GeometryNodePointsToVertices",
+            "from_socket": "Mesh",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInstanceOnPoints",
+            "from_socket": "Instances",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeJoinGeometry",
+            "from_socket": "Geometry",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "cyclic_trim": {
+        "samples": [
+          {
+            "position": [
+              1,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 4,
+            "source_total": 4,
+            "endpoint": true,
+            "result_length": 2,
+            "tangent": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "position": [
+              1,
+              1,
+              0.10000000149011612
+            ],
+            "source_length": 4,
+            "source_total": 4,
+            "endpoint": false,
+            "result_length": 2,
+            "tangent": [
+              -0.7071068286895752,
+              0.7071068286895752,
+              0
+            ]
+          },
+          {
+            "position": [
+              0,
+              1,
+              0.10000000149011612
+            ],
+            "source_length": 4,
+            "source_total": 4,
+            "endpoint": true,
+            "result_length": 2,
+            "tangent": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "sample_count": 3,
+        "instance_count": 3,
+        "steps_by_y": {
+          "0.0": [],
+          "1.0": [
+            1
+          ]
+        },
+        "trim_inputs": [
+          {
+            "mode": "FACTOR",
+            "values": [
+              {
+                "name": "Start",
+                "identifier": "Start",
+                "available": true,
+                "value": 0.25,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End",
+                "available": true,
+                "value": 0.75,
+                "linked": false
+              },
+              {
+                "name": "Start",
+                "identifier": "Start_001",
+                "available": false,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End_001",
+                "available": false,
+                "value": 1,
+                "linked": false
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeCurveLength",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeTrimCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveEndpointSelection",
+            "from_socket": "Selection",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Tangent",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToVertices",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeObjectInfo",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Instance"
+          },
+          {
+            "from_node": "GeometryNodePointsToVertices",
+            "from_socket": "Mesh",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInstanceOnPoints",
+            "from_socket": "Instances",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeJoinGeometry",
+            "from_socket": "Geometry",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "open_then_trim": {
+        "samples": [
+          {
+            "position": [
+              0.75,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 4,
+            "source_total": 4,
+            "endpoint": true,
+            "result_length": 1.5,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              1,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 4,
+            "source_total": 4,
+            "endpoint": false,
+            "result_length": 1.5,
+            "tangent": [
+              0.7071068286895752,
+              0.7071068286895752,
+              0
+            ]
+          },
+          {
+            "position": [
+              1,
+              1,
+              0.10000000149011612
+            ],
+            "source_length": 4,
+            "source_total": 4,
+            "endpoint": false,
+            "result_length": 1.5,
+            "tangent": [
+              -0.7071068286895752,
+              0.7071068286895752,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.75,
+              1,
+              0.10000000149011612
+            ],
+            "source_length": 4,
+            "source_total": 4,
+            "endpoint": true,
+            "result_length": 1.5,
+            "tangent": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "sample_count": 4,
+        "instance_count": 4,
+        "steps_by_y": {
+          "0.0": [
+            0.25
+          ],
+          "1.0": [
+            0.25
+          ]
+        },
+        "trim_inputs": [
+          {
+            "mode": "FACTOR",
+            "values": [
+              {
+                "name": "Start",
+                "identifier": "Start",
+                "available": true,
+                "value": 0.25,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End",
+                "available": true,
+                "value": 0.75,
+                "linked": false
+              },
+              {
+                "name": "Start",
+                "identifier": "Start_001",
+                "available": false,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End_001",
+                "available": false,
+                "value": 1,
+                "linked": false
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeCurveLength",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeSetSplineCyclic",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSetSplineCyclic",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeTrimCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveEndpointSelection",
+            "from_socket": "Selection",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Tangent",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToVertices",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeObjectInfo",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Instance"
+          },
+          {
+            "from_node": "GeometryNodePointsToVertices",
+            "from_socket": "Mesh",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInstanceOnPoints",
+            "from_socket": "Instances",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeJoinGeometry",
+            "from_socket": "Geometry",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "trim_then_open": {
+        "samples": [
+          {
+            "position": [
+              1,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 4,
+            "source_total": 4,
+            "endpoint": true,
+            "result_length": 2,
+            "tangent": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "position": [
+              1,
+              1,
+              0.10000000149011612
+            ],
+            "source_length": 4,
+            "source_total": 4,
+            "endpoint": false,
+            "result_length": 2,
+            "tangent": [
+              -0.7071068286895752,
+              0.7071068286895752,
+              0
+            ]
+          },
+          {
+            "position": [
+              0,
+              1,
+              0.10000000149011612
+            ],
+            "source_length": 4,
+            "source_total": 4,
+            "endpoint": true,
+            "result_length": 2,
+            "tangent": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "sample_count": 3,
+        "instance_count": 3,
+        "steps_by_y": {
+          "0.0": [],
+          "1.0": [
+            1
+          ]
+        },
+        "trim_inputs": [
+          {
+            "mode": "FACTOR",
+            "values": [
+              {
+                "name": "Start",
+                "identifier": "Start",
+                "available": true,
+                "value": 0.25,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End",
+                "available": true,
+                "value": 0.75,
+                "linked": false
+              },
+              {
+                "name": "Start",
+                "identifier": "Start_001",
+                "available": false,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End_001",
+                "available": false,
+                "value": 1,
+                "linked": false
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeCurveLength",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeTrimCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeSetSplineCyclic",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSetSplineCyclic",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveEndpointSelection",
+            "from_socket": "Selection",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Tangent",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToVertices",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeObjectInfo",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Instance"
+          },
+          {
+            "from_node": "GeometryNodePointsToVertices",
+            "from_socket": "Mesh",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInstanceOnPoints",
+            "from_socket": "Instances",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeJoinGeometry",
+            "from_socket": "Geometry",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "multi_lengths": {
+        "samples": [
+          {
+            "position": [
+              0,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 2,
+            "endpoint": true,
+            "result_length": 1.2000000476837158,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.10000000149011612,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 2,
+            "endpoint": false,
+            "result_length": 1.2000000476837158,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              1,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 2,
+            "endpoint": false,
+            "result_length": 1.2000000476837158,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              1.2000000476837158,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 2,
+            "endpoint": true,
+            "result_length": 1.2000000476837158,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0,
+              0.5,
+              0.10000000149011612
+            ],
+            "source_length": 0.800000011920929,
+            "source_total": 2,
+            "endpoint": true,
+            "result_length": 0.800000011920929,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.800000011920929,
+              0.5,
+              0.10000000149011612
+            ],
+            "source_length": 0.800000011920929,
+            "source_total": 2,
+            "endpoint": true,
+            "result_length": 0.800000011920929,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "sample_count": 6,
+        "instance_count": 6,
+        "steps_by_y": {
+          "0.0": [
+            0.10000000353902572,
+            0.8999999682108556,
+            0.20000004433094964
+          ],
+          "0.5": [
+            0.8000000283122057
+          ]
+        },
+        "trim_inputs": [],
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeCurveLength",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveEndpointSelection",
+            "from_socket": "Selection",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Tangent",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToVertices",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeObjectInfo",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Instance"
+          },
+          {
+            "from_node": "GeometryNodePointsToVertices",
+            "from_socket": "Mesh",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInstanceOnPoints",
+            "from_socket": "Instances",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeJoinGeometry",
+            "from_socket": "Geometry",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "multi_exact": {
+        "samples": [
+          {
+            "position": [
+              0,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 2,
+            "intervals": 3,
+            "endpoint": true,
+            "result_length": 1.0499999523162842,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.3500000238418579,
+              0,
+              0.10000000894069672
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 2,
+            "intervals": 3,
+            "endpoint": false,
+            "result_length": 1.0499999523162842,
+            "tangent": [
+              1,
+              0,
+              2.0696077740467445e-8
+            ]
+          },
+          {
+            "position": [
+              0.7000000476837158,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 2,
+            "intervals": 3,
+            "endpoint": false,
+            "result_length": 1.0499999523162842,
+            "tangent": [
+              1,
+              0,
+              4.967058586657913e-8
+            ]
+          },
+          {
+            "position": [
+              1.0499999523162842,
+              0,
+              0.10000000894069672
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 2,
+            "intervals": 3,
+            "endpoint": true,
+            "result_length": 1.0499999523162842,
+            "tangent": [
+              1,
+              0,
+              1.4901175404702371e-7
+            ]
+          },
+          {
+            "position": [
+              0,
+              0.5,
+              0.10000000149011612
+            ],
+            "source_length": 0.800000011920929,
+            "source_total": 2,
+            "intervals": 2,
+            "endpoint": true,
+            "result_length": 0.699999988079071,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.3499999940395355,
+              0.5,
+              0.10000000149011612
+            ],
+            "source_length": 0.800000011920929,
+            "source_total": 2,
+            "intervals": 2,
+            "endpoint": true,
+            "result_length": 0.699999988079071,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.699999988079071,
+              0.5,
+              0.10000000149011612
+            ],
+            "source_length": 0.800000011920929,
+            "source_total": 2,
+            "intervals": 2,
+            "endpoint": true,
+            "result_length": 0.699999988079071,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "sample_count": 7,
+        "instance_count": 7,
+        "steps_by_y": {
+          "0.0": [
+            0.35000002469335206,
+            0.35000002469335206,
+            0.3499999076127885
+          ],
+          "0.5": [
+            0.34999999276229304,
+            0.34999999276229304
+          ]
+        },
+        "trim_inputs": [
+          {
+            "mode": "LENGTH",
+            "values": [
+              {
+                "name": "Start",
+                "identifier": "Start",
+                "available": false,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End",
+                "available": false,
+                "value": 1,
+                "linked": false
+              },
+              {
+                "name": "Start",
+                "identifier": "Start_001",
+                "available": true,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End_001",
+                "available": true,
+                "value": 1,
+                "linked": true
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeCurveLength",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "End_001"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeTrimCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveEndpointSelection",
+            "from_socket": "Selection",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Count"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Tangent",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToVertices",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeObjectInfo",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Instance"
+          },
+          {
+            "from_node": "GeometryNodePointsToVertices",
+            "from_socket": "Mesh",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInstanceOnPoints",
+            "from_socket": "Instances",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeJoinGeometry",
+            "from_socket": "Geometry",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "multi_global_wrong": {
+        "samples": [
+          {
+            "position": [
+              0,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 2,
+            "intervals": 5,
+            "endpoint": true,
+            "result_length": 1.2000000476837158,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.24000000953674316,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 2,
+            "intervals": 5,
+            "endpoint": false,
+            "result_length": 1.2000000476837158,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.48000001907348633,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 2,
+            "intervals": 5,
+            "endpoint": false,
+            "result_length": 1.2000000476837158,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.7200000286102295,
+              0,
+              0.10000000894069672
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 2,
+            "intervals": 5,
+            "endpoint": false,
+            "result_length": 1.2000000476837158,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.9600000381469727,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 2,
+            "intervals": 5,
+            "endpoint": false,
+            "result_length": 1.2000000476837158,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              1.2000000476837158,
+              0,
+              0.10000000149011612
+            ],
+            "source_length": 1.2000000476837158,
+            "source_total": 2,
+            "intervals": 5,
+            "endpoint": true,
+            "result_length": 1.2000000476837158,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0,
+              0.5,
+              0.10000000149011612
+            ],
+            "source_length": 0.800000011920929,
+            "source_total": 2,
+            "intervals": 5,
+            "endpoint": true,
+            "result_length": 0.800000011920929,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.1599999964237213,
+              0.5,
+              0.10000000894069672
+            ],
+            "source_length": 0.800000011920929,
+            "source_total": 2,
+            "intervals": 5,
+            "endpoint": true,
+            "result_length": 0.800000011920929,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.3199999928474426,
+              0.5,
+              0.10000000149011612
+            ],
+            "source_length": 0.800000011920929,
+            "source_total": 2,
+            "intervals": 5,
+            "endpoint": true,
+            "result_length": 0.800000011920929,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.47999998927116394,
+              0.5,
+              0.10000000149011612
+            ],
+            "source_length": 0.800000011920929,
+            "source_total": 2,
+            "intervals": 5,
+            "endpoint": true,
+            "result_length": 0.800000011920929,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.6399999856948853,
+              0.5,
+              0.10000000149011612
+            ],
+            "source_length": 0.800000011920929,
+            "source_total": 2,
+            "intervals": 5,
+            "endpoint": true,
+            "result_length": 0.800000011920929,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "position": [
+              0.7999999523162842,
+              0.5,
+              0.10000000149011612
+            ],
+            "source_length": 0.800000011920929,
+            "source_total": 2,
+            "intervals": 5,
+            "endpoint": true,
+            "result_length": 0.800000011920929,
+            "tangent": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "sample_count": 12,
+        "instance_count": 12,
+        "steps_by_y": {
+          "0.0": [
+            0.2400000056996941,
+            0.2400000056996941,
+            0.2400000056996942,
+            0.2400000056996942,
+            0.2400000056996941
+          ],
+          "0.5": [
+            0.15999999797903017,
+            0.15999999797903017,
+            0.15999999797903,
+            0.15999999797903,
+            0.15999996887519652
+          ]
+        },
+        "trim_inputs": [
+          {
+            "mode": "LENGTH",
+            "values": [
+              {
+                "name": "Start",
+                "identifier": "Start",
+                "available": false,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End",
+                "available": false,
+                "value": 1,
+                "linked": false
+              },
+              {
+                "name": "Start",
+                "identifier": "Start_001",
+                "available": true,
+                "value": 0,
+                "linked": false
+              },
+              {
+                "name": "End",
+                "identifier": "End_001",
+                "available": true,
+                "value": 1,
+                "linked": true
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeCurveLength",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeCurveLength",
+            "from_socket": "Length",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeTrimCurve",
+            "to_socket": "End_001"
+          },
+          {
+            "from_node": "GeometryNodeInputNamedAttribute",
+            "from_socket": "Attribute",
+            "to_node": "ShaderNodeMath",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeTrimCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveEndpointSelection",
+            "from_socket": "Selection",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "ShaderNodeMath",
+            "from_socket": "Value",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Count"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToPoints",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Points",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeCurveToPoints",
+            "from_socket": "Tangent",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodePointsToVertices",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Points"
+          },
+          {
+            "from_node": "GeometryNodeObjectInfo",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeInstanceOnPoints",
+            "to_socket": "Instance"
+          },
+          {
+            "from_node": "GeometryNodePointsToVertices",
+            "from_socket": "Mesh",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInstanceOnPoints",
+            "from_socket": "Instances",
+            "to_node": "GeometryNodeJoinGeometry",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeJoinGeometry",
+            "from_socket": "Geometry",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      }
+    },
+    "profile_controls": {
+      "False": {
+        "signed_volume": 0.02351206933532871,
+        "positions": [
+          [
+            -0.07999999821186066,
+            -6.993821966005953e-9,
+            0
+          ],
+          [
+            -0.07999999821186066,
+            -6.993821966005953e-9,
+            1.2000000476837158
+          ],
+          [
+            -0.07391037046909332,
+            0.030614661052823067,
+            0
+          ],
+          [
+            -0.07391037046909332,
+            0.030614661052823067,
+            1.2000000476837158
+          ],
+          [
+            -0.07391035556793213,
+            -0.03061467409133911,
+            0
+          ],
+          [
+            -0.07391035556793213,
+            -0.03061467409133911,
+            1.2000000476837158
+          ],
+          [
+            -0.05656854063272476,
+            0.05656854063272476,
+            0
+          ],
+          [
+            -0.05656854063272476,
+            0.05656854063272476,
+            1.2000000476837158
+          ],
+          [
+            -0.05656852945685387,
+            -0.05656854808330536,
+            0
+          ],
+          [
+            -0.05656852945685387,
+            -0.05656854808330536,
+            1.2000000476837158
+          ],
+          [
+            -0.03061467967927456,
+            0.07391035556793213,
+            0
+          ],
+          [
+            -0.03061467967927456,
+            0.07391035556793213,
+            1.2000000476837158
+          ],
+          [
+            -0.03061464987695217,
+            -0.07391037046909332,
+            0
+          ],
+          [
+            -0.03061464987695217,
+            -0.07391037046909332,
+            1.2000000476837158
+          ],
+          [
+            -3.4969109830029765e-9,
+            0.07999999821186066,
+            0
+          ],
+          [
+            -3.4969109830029765e-9,
+            0.07999999821186066,
+            1.2000000476837158
+          ],
+          [
+            9.539904421984602e-10,
+            -0.07999999821186066,
+            0
+          ],
+          [
+            9.539904421984602e-10,
+            -0.07999999821186066,
+            1.2000000476837158
+          ],
+          [
+            0.03061467409133911,
+            0.07391035556793213,
+            0
+          ],
+          [
+            0.03061467409133911,
+            0.07391035556793213,
+            1.2000000476837158
+          ],
+          [
+            0.030614687129855156,
+            -0.07391035556793213,
+            0
+          ],
+          [
+            0.030614687129855156,
+            -0.07391035556793213,
+            1.2000000476837158
+          ],
+          [
+            0.05656854063272476,
+            0.05656854063272476,
+            0
+          ],
+          [
+            0.05656854063272476,
+            0.05656854063272476,
+            1.2000000476837158
+          ],
+          [
+            0.056568559259176254,
+            -0.05656852200627327,
+            0
+          ],
+          [
+            0.056568559259176254,
+            -0.05656852200627327,
+            1.2000000476837158
+          ],
+          [
+            0.07391035556793213,
+            0.03061467595398426,
+            0
+          ],
+          [
+            0.07391035556793213,
+            0.03061467595398426,
+            1.2000000476837158
+          ],
+          [
+            0.07391036301851273,
+            -0.03061467409133911,
+            0
+          ],
+          [
+            0.07391036301851273,
+            -0.03061467409133911,
+            1.2000000476837158
+          ],
+          [
+            0.07999999821186066,
+            0,
+            0
+          ],
+          [
+            0.07999999821186066,
+            0,
+            1.2000000476837158
+          ]
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0
+      },
+      "True": {
+        "signed_volume": -0.023512069335328706,
+        "positions": [
+          [
+            -0.07999999821186066,
+            -6.993821966005953e-9,
+            0
+          ],
+          [
+            -0.07999999821186066,
+            -6.993821966005953e-9,
+            1.2000000476837158
+          ],
+          [
+            -0.07391037046909332,
+            0.030614661052823067,
+            0
+          ],
+          [
+            -0.07391037046909332,
+            0.030614661052823067,
+            1.2000000476837158
+          ],
+          [
+            -0.07391035556793213,
+            -0.03061467409133911,
+            0
+          ],
+          [
+            -0.07391035556793213,
+            -0.03061467409133911,
+            1.2000000476837158
+          ],
+          [
+            -0.05656854063272476,
+            0.05656854063272476,
+            0
+          ],
+          [
+            -0.05656854063272476,
+            0.05656854063272476,
+            1.2000000476837158
+          ],
+          [
+            -0.05656852945685387,
+            -0.05656854808330536,
+            0
+          ],
+          [
+            -0.05656852945685387,
+            -0.05656854808330536,
+            1.2000000476837158
+          ],
+          [
+            -0.03061467967927456,
+            0.07391035556793213,
+            0
+          ],
+          [
+            -0.03061467967927456,
+            0.07391035556793213,
+            1.2000000476837158
+          ],
+          [
+            -0.03061464987695217,
+            -0.07391037046909332,
+            0
+          ],
+          [
+            -0.03061464987695217,
+            -0.07391037046909332,
+            1.2000000476837158
+          ],
+          [
+            -3.4969109830029765e-9,
+            0.07999999821186066,
+            0
+          ],
+          [
+            -3.4969109830029765e-9,
+            0.07999999821186066,
+            1.2000000476837158
+          ],
+          [
+            9.539904421984602e-10,
+            -0.07999999821186066,
+            0
+          ],
+          [
+            9.539904421984602e-10,
+            -0.07999999821186066,
+            1.2000000476837158
+          ],
+          [
+            0.03061467409133911,
+            0.07391035556793213,
+            0
+          ],
+          [
+            0.03061467409133911,
+            0.07391035556793213,
+            1.2000000476837158
+          ],
+          [
+            0.030614687129855156,
+            -0.07391035556793213,
+            0
+          ],
+          [
+            0.030614687129855156,
+            -0.07391035556793213,
+            1.2000000476837158
+          ],
+          [
+            0.05656854063272476,
+            0.05656854063272476,
+            0
+          ],
+          [
+            0.05656854063272476,
+            0.05656854063272476,
+            1.2000000476837158
+          ],
+          [
+            0.056568559259176254,
+            -0.05656852200627327,
+            0
+          ],
+          [
+            0.056568559259176254,
+            -0.05656852200627327,
+            1.2000000476837158
+          ],
+          [
+            0.07391035556793213,
+            0.03061467595398426,
+            0
+          ],
+          [
+            0.07391035556793213,
+            0.03061467595398426,
+            1.2000000476837158
+          ],
+          [
+            0.07391036301851273,
+            -0.03061467409133911,
+            0
+          ],
+          [
+            0.07391036301851273,
+            -0.03061467409133911,
+            1.2000000476837158
+          ],
+          [
+            0.07999999821186066,
+            0,
+            0
+          ],
+          [
+            0.07999999821186066,
+            0,
+            1.2000000476837158
+          ]
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0
+      }
+    },
+    "scope": "Selected positive-length open POLY splines and cyclic square; exact spacing means tested straight local-coordinate distances within float tolerance, not arbitrary analytic arc length or stable animation."
+  }
+}

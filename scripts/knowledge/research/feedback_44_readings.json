@@ -1,0 +1,50 @@
+[
+  {
+    "page": "scene_layout/collections/index.html",
+    "findings": "The collections index separates nesting and naming, color tagging and the Outliner/properties entry points. Collections group editable scene contents without changing their transform relationships."
+  },
+  {
+    "page": "scene_layout/index.html",
+    "findings": "Scene Layout distinguishes global scene settings from object creation, editing and collections. This helps keep shot controls separate from changes to prop poses."
+  },
+  {
+    "page": "scene_layout/object/index.html",
+    "findings": "The object index groups transform, snapping and duplication with parent, modifier, constraint and data-transfer tools. Preserve the relevant object-data links when correcting an object's position."
+  },
+  {
+    "page": "scene_layout/object/introduction.html",
+    "findings": "Object holds transforms while Object Data holds geometry/material assignments or other type-specific information. Several books can share mesh data and still have independent transforms."
+  },
+  {
+    "page": "scene_layout/object/types.html",
+    "findings": "Meshes, curves, surfaces, text and Grease Pencil have distinct data. Empties are nonrendering transform controllers and Collection Instance creates an instancer on an Empty. Add options distinguish world, view and cursor alignment plus separate location and rotation."
+  },
+  {
+    "page": "scene_layout/object/tools/scale_cage.html",
+    "findings": "The scale cage transforms about the opposite side of the selected handle; face, edge and corner handles affect one, two or three axes. The supplied illustration shows these handles. Resizing via the cage changes a different property from repositioning an intact stack."
+  },
+  {
+    "page": "scene_layout/object/tools/tool_settings.html",
+    "findings": "Affect Only Origins can change object data and affect linked duplicates; a temporary cursor pivot can avoid a persistent origin edit. Locations transforms relative positions while preserving object orientation or size, illustrated by the rotate and scale comparisons. Parents can be transformed without their children."
+  },
+  {
+    "page": "scene_layout/scene/introduction.html",
+    "findings": "Scenes can share data and define camera, World, lighting and render. Copy Settings starts empty, Linked Copy shares objects, Full Copy makes independent copies. A camera is needed for an automatic scene-asset preview. Scene Strips can render live from shared scenes."
+  },
+  {
+    "page": "scene_layout/scene/properties.html",
+    "findings": "Active Camera, background scenes, motion clip, UI unit display, gravity, simulation range, audio, Rigid Body World, actions and custom properties belong to scene context. Unit Scale changes displayed values without changing internal physics. This diagnostic uses fixed unit-length geometry directly."
+  },
+  {
+    "page": "modeling/geometry_nodes/geometry/read/position.html",
+    "findings": "Position is evaluated in the receiving domain, which can interpolate points to edges or faces. On instance domains it reads instance origins; edits inside instances use their local coordinates. Transform bounds and support points to one frame before numerical comparisons."
+  },
+  {
+    "page": "modeling/geometry_nodes/geometry/read/selection.html",
+    "findings": "Selection is a Tool-context Boolean field exposing editor selection; it is not a general modifier-time collision or support result. The supplied node displays one field output."
+  },
+  {
+    "page": "modeling/geometry_nodes/geometry/read/active_element.html",
+    "findings": "Active Element is Tool-only, with domain-specific Index and Exists outputs. Check Exists before using an active element index. The screenshot shows point domain."
+  }
+]

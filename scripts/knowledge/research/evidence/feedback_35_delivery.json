@@ -1,0 +1,12 @@
+{
+  "transport": "local MCP stdio",
+  "query": "curtain looks like a flat sheet",
+  "top_card": "gathered_curtain_header",
+  "units": 433,
+  "corpus_revision": "5047b0f31117611e8fccfff49fa0507712f27124b4eb52b214ef942b4bec5ffb",
+  "resolved": [
+    "evidence/feedback_35_renders_5_2_0.json#/cases",
+    "evidence/feedback_35_renders_5_2_0.json#/records",
+    "evidence/feedback_35_renders_5_2_0.json#/visual_reading"
+  ]
+}

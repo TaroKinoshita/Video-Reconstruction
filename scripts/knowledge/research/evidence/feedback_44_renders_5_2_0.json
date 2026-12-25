@@ -1,0 +1,150 @@
+{
+  "version": "5.2.0 LTS",
+  "engine": "CYCLES",
+  "resolution": [
+    640,
+    480
+  ],
+  "reopened": true,
+  "target_axis_margin_m": 0.012,
+  "cases": {
+    "overlap": {
+      "upright_stack_overlap_pairs": 4,
+      "min_upright_stack_axis_margin_m": -0.0740000307559967,
+      "vertical_support_gaps_m": [
+        2.980232241545089e-09,
+        -2.9802322387695312e-08,
+        -2.9802322387695312e-08
+      ],
+      "upper_center_support_margins_m": [
+        0.09922631736844778,
+        0.10090844333171844
+      ],
+      "stack_locations": [
+        [
+          0.05027560889720917,
+          -0.034475844353437424,
+          0.1120000034570694
+        ],
+        [
+          0.043214283883571625,
+          -0.0007288213819265366,
+          0.17949999868869781
+        ],
+        [
+          0.036676712334156036,
+          -0.018616916611790657,
+          0.23600000143051147
+        ]
+      ],
+      "stack_translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "lifted": {
+      "upright_stack_overlap_pairs": 0,
+      "min_upright_stack_axis_margin_m": 0.009999990463256836,
+      "vertical_support_gaps_m": [
+        0.3,
+        -2.9802322387695312e-08,
+        0.0
+      ],
+      "upper_center_support_margins_m": [
+        0.09922631736844778,
+        0.10090844333171844
+      ],
+      "stack_locations": [
+        [
+          0.05027560889720917,
+          -0.034475844353437424,
+          0.41200000047683716
+        ],
+        [
+          0.043214283883571625,
+          -0.0007288213819265366,
+          0.4794999957084656
+        ],
+        [
+          0.036676712334156036,
+          -0.018616916611790657,
+          0.5360000133514404
+        ]
+      ],
+      "stack_translation_m": [
+        0.0,
+        0.0,
+        0.30000001192092896
+      ]
+    },
+    "supported": {
+      "upright_stack_overlap_pairs": 0,
+      "min_upright_stack_axis_margin_m": 0.01524190604686737,
+      "vertical_support_gaps_m": [
+        2.980232241545089e-09,
+        -2.9802322387695312e-08,
+        -2.9802322387695312e-08
+      ],
+      "upper_center_support_margins_m": [
+        0.09922631637891755,
+        0.1009084414690733
+      ],
+      "stack_locations": [
+        [
+          0.14027561247348785,
+          -0.034475844353437424,
+          0.1120000034570694
+        ],
+        [
+          0.1332142949104309,
+          -0.0007288213819265366,
+          0.17949999868869781
+        ],
+        [
+          0.12667670845985413,
+          -0.018616916611790657,
+          0.23600000143051147
+        ]
+      ],
+      "stack_translation_m": [
+        0.09000000357627869,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "records": [
+    {
+      "case": "overlap",
+      "image": "runs/knowledge_pilot/feedback_44/overlap.png",
+      "sha256": "3d2575d98492fee463108116a3b6a5360eebcf5368ec28bd9fd43e9ba6625bae",
+      "render_invocations": 1
+    },
+    {
+      "case": "lifted",
+      "image": "runs/knowledge_pilot/feedback_44/lifted.png",
+      "sha256": "37d1531029999e998845a234d030dd93bece5f5617adb267ecfbf9797fe0dd74",
+      "render_invocations": 1
+    },
+    {
+      "case": "supported",
+      "image": "runs/knowledge_pilot/feedback_44/supported.png",
+      "sha256": "5c72dfb5d4ccb25803682dfb63f9759d0e5cf36ab7ae62c30d0e7ee3e443d8d6",
+      "render_invocations": 1
+    }
+  ],
+  "blend_sha256": "58be91a6d14a105e15c5d081e453b2d07d6959267b87c1ea7786b8f2ee924215",
+  "script_sha256": "d8e439b9dd53333611f3002cc3863143ca9df5c3a7f2f878dbf333250c199258",
+  "visual_reading": "The left side of the bad stack intersects the upright row. Lifting leaves a clear air gap. Lateral translation preserves the stack and gives a visible narrow gap beside the upright book.",
+  "manual_figure_sha256": {
+    "scene-layout_object_tools_scale-cage_example.png": "db05a96c231f11de84728af1f452b1a5d07cc5c4b0be4161f1a6afc0b3ff3ddd",
+    "scene-layout_object_tools_tool-settings_rotate.png": "bcb7de23dcef0b5ccdaf118c815fdc95e7e8dd3bd60467d1611c5f68c185bd6b",
+    "scene-layout_object_tools_tool-settings_scale.png": "014de2d9820c3fc6ff04ec4c3d62c3f79053cdf14fd4b5baa0577ce4513a543a",
+    "scene-layout_scene_introduction_menu.png": "68f48b70c3c9a5ac4f3d868d8afe2f116d45ae06961d6090c064b1a3df38eb53",
+    "node-types_GeometryNodeInputPosition.webp": "55e7dc803ffe8d61faf28e7317a3a7f0992f18da7fb6518b69b4abf8f039e1a3",
+    "node-types_GeometryNodeToolSelection.webp": "3d269d0855bd873cd891aee7aa29527d1cb86063aa6fc5bec570e0f0ea1fb74e",
+    "node-types_GeometryNodeToolActiveElement.webp": "44b9b83724eeae4110cf1c95c44dad0d83d62bbd3f17ae64455efb5e216a6dd7"
+  },
+  "manual_contact_sheets": {}
+}

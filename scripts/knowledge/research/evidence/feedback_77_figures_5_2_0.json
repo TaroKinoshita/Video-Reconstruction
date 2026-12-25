@@ -1,0 +1,30 @@
+{
+  "scope": "Remaining Blender 5.2 View Layers & Passes and Render Output documentation",
+  "manual_figure_sha256": {
+    "render_layers_introduction_list.png": "404d0f130c167117e7d9f9173e91d53de7332a99a955bdc038ef0fcfdda05844",
+    "scene-layout_view-layers_introduction_collections.png": "f13237e6882ffb73fcf85c01d5651cbf57860b373d60216b9b7cdb687100ba73",
+    "scene-layout_view-layers_introduction_outliner.png": "0ab30e0f71c2e09b2026eb889ad9d88f5cbc6e9403968c4eabbbf29e51d1d2f7",
+    "render_layers_view-layer_panel.png": "05ef1c3295ab19e0a070c67d8862c8a458db54ab8bb941b509c2dfaac6bf449e",
+    "render_output_audio_speaker_objects.png": "30dc397651eb07ff8132b7ecc316e4da62fb2339e44fda054dcd7e8d38aa819a",
+    "render_output_audio_speaker_properties.png": "e49958358d83602a19553c6e8315f00e1f033f288e16321d8bb2a4dc4e6d3a69",
+    "render_output_properties_metadata_panel.png": "49e17b089c68d072f803705a786f5530afb71188dba86ca29c0810fb9b5453c6",
+    "render_output_properties_stereoscopy_usage_viewport.png": "6350d0cb411a48dd948434c27f67c33d72724ee5687c84616a25bc56e1e433c5",
+    "render_output_properties_stereoscopy_usage_3d-view-stereoscopy-panel.png": "3c0a1157f3ca3a4a37fcda02ef42eaa4fd08f94856792fc7d72e71fa90894a2b",
+    "render_output_properties_stereoscopy_usage_anaglyph.png": "a6f2ffbe769a601555b04556ff111dd30669a4fad8688348f67ee815274677c9",
+    "render_output_properties_stereoscopy_usage_camera-stereoscopy-panel.png": "28e37411ad59cbecfc1ac4f8e46e7f61797044a86d90c20c77921789dad00c90",
+    "render_output_properties_stereoscopy_usage_compositor.png": "3fc83d3674293a1bb23f7ae46ace1946805fff3503aa4c3e39463013d9af23f1",
+    "render_output_properties_stereoscopy_usage_image-editor-header.png": "9fc417468f178198319eeb9b1f1da91f4250a3fd272516b723efa7d4841a3936",
+    "render_output_properties_stereoscopy_usage_image-editor-multi-view.png": "da23f557fe3e63404d82cb61595b592068b7651c7f32d28c2f5d07e2ef3f990b",
+    "render_output_properties_stereoscopy_usage_render-sidebyside.png": "bfe0e962f2de8aeb91d62e3161fbea7335019eaaec7e49c863d6cf9c5eeee684",
+    "render_output_properties_stereoscopy_usage_stereo-preview.png": "253378240a242ddd3e558428a15706d97e0a9087e3a7b040c7ba8612175e8957",
+    "render_output_properties_stereoscopy_usage_turntable-creature.png": "c7942314475ee584d2c2cf12bfc0630c9f1465b20a7bba4345260ada68465d57",
+    "render_output_properties_stereoscopy_usage_views-panel.png": "bdbd7b54ff5af556699ba64c9b6b4996c2844441addcab15daddecf53bebca2a",
+    "render_output_properties_stereoscopy_usage_volume.png": "9757f8a6f57aa72b1d73ea27f6f4098e5ed134e4d187a4f5a6592ee481d6668a",
+    "render_output_properties_stereoscopy_usage_window-stereo-3d.png": "59785286d4678766041db15514f35316022b5ee333da3b20c0ff051da3b8b2c5"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "90b461e9ce5b8a9af75446e2079f1a532c12d9be4593835945a0b3494badba3c",
+    "manual_02.png": "1a5422dfd11780dd3d6c5e387cfa38dfc095ca277a17b5083f479b773e96fc07",
+    "manual_03.png": "20c69aa7e00391163f60c3015f95ce8066a357555aef0581aa407e269c3a6bbc"
+  }
+}

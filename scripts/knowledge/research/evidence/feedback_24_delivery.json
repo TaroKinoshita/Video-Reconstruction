@@ -1,0 +1,8 @@
+{
+  "transport": "MCP stdio",
+  "query": "shape key transfer preserve variation with relative delta",
+  "card": "shape_key_transfer_preserve_variation",
+  "scope": "tested_runtime_only",
+  "evidence_reference": "evidence/feedback_24_geometry_5_2_0.json#/measurement_summary",
+  "model_calls": 0
+}

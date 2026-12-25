@@ -1,0 +1,74 @@
+[
+  {
+    "page": "sculpt_paint/sculpting/controls.html",
+    "findings": "Auto-Masking is evaluated at the beginning of every stroke or tool use without its own overlay, and modes can be combined or configured per brush. Topology selects the connected island touched; Grab and Thumb additionally require connectivity within the brush radius. Face Sets selects the starting set, and either mode can reuse its last target when the stroke starts in empty space. Mesh Boundary and Face Sets Boundary protect edges, including edges next to hidden faces. Propagation Steps expands the gradient by edges; Create Mask stores a visible, editable mask. Cavity protects peaks and Cavity Inverted protects valleys, with shared factor, blur and curve. View Normal uses the viewer and Area Normal uses the stroke's starting normal. The occlusion option for View Normal excludes hidden-behind vertices, costs performance, and is incompatible with its angular Limit and Falloff."
+  },
+  {
+    "page": "sculpt_paint/sculpting/index.html",
+    "findings": "Sculpt Mode changes areas using brushes, and the viewport header or Ctrl-Tab enters it. Apply mesh scale for predictable brush behavior. The overview figure shows the viewport, tool shelf and circular cursor, and the index routes to brush types, gesture and filter tools, motion, topology settings, masking and editing operators."
+  },
+  {
+    "page": "sculpt_paint/sculpting/introduction/adaptive.html",
+    "findings": "Voxel Remesh rebuilds enclosed volumes into a uniform manifold mesh and can merge overlaps. Holes larger than the voxel size are a concern; the illustrated R grid previews resolution and Ctrl-R remeshes. Mask, Face Set and color attributes have reprojection options. Dyntopo locally adds or removes topology under the brush, can cost performance, and may damage UVs, Color Attributes and Face Sets; it cannot run simultaneously with voxel remeshing. In Dyntopo Ctrl-R means Detail Flood Fill when a compatible detail mode is active. Multiresolution supports coarse edits and finer sculpt details on a stable clean quad base. Changing the base topology after subdivision can corrupt detail. Alt-1/Alt-2 step through levels, and Slide Relax or the Multires Eraser and Smear address specific issues without further subdivision."
+  },
+  {
+    "page": "sculpt_paint/sculpting/introduction/brush.html",
+    "findings": "The three-dimensional brush cursor follows surface normals; the inner ring visualizes strength and Normal Radius governs how closely orientation follows the surface. The illustrated tool strip covers common starting brushes: Clay Strips builds volumes, Grab shapes broadly, Smooth reduces noise, Plane fills or scrapes planar surfaces, Inflate changes thickness, Draw Sharp and Crease define details, and Snake Hook pulls geometry while continuing to pick up and release it during the stroke. Trim tools can also use brush radius as depth."
+  },
+  {
+    "page": "sculpt_paint/sculpting/introduction/cloth_sculpting.html",
+    "findings": "Sculpt cloth tools run a simplified cloth simulation suited to base forms and broad drapes. Evenly spaced topology helps control fold scale, and very dense meshes can slow the process. Masked vertices become pins, auto-masked Face Set boundaries can restrict the result and Sculpt gravity participates. Use Cloth Brush or Cloth Filter, or compatible cloth deformation settings in Pose and Boundary. The illustration shows a draped surface and brush influence."
+  },
+  {
+    "page": "sculpt_paint/sculpting/introduction/filters.html",
+    "findings": "Filters act across visible, unmasked vertices without a brush radius. A horizontal drag sets strength and the starting cursor can restrict scope via auto-masking. The figure illustrates a smoothing pass on part of a remeshed surface. Mesh, Cloth, Color and Mask operations have separate filter implementations."
+  },
+  {
+    "page": "sculpt_paint/sculpting/introduction/gesture_tools.html",
+    "findings": "Gesture tools act immediately on a drawn region. Box uses corners, Lasso follows the stroke with optional stabilization, and Polyline closes at the initial point, on a double click, or with Return. Space repositions the gesture. Line acts on the highlighted side and extends beyond its endpoints unless Limit to Segment is enabled; F flips the side and Ctrl snaps the angle."
+  },
+  {
+    "page": "sculpt_paint/sculpting/introduction/index.html",
+    "findings": "The introductory map links brush and gesture behavior, visibility and masks, filters and transforms, Color Attribute painting, object switching, the three resolution strategies and cloth sculpting."
+  },
+  {
+    "page": "sculpt_paint/sculpting/introduction/multiple_objects.html",
+    "findings": "Use Alt-Q over another object to switch Sculpt Mode targets. Separate objects retain their own origins and modifiers and can improve responsiveness. The figures compare a multipart character and joined hair with colored Face Sets. Joined/new Edit Mode geometry gets new Face Sets when the mesh already uses them; otherwise initialize sets. Mask Extract or Mask Slice can create separate geometry from existing grouped or masked regions."
+  },
+  {
+    "page": "sculpt_paint/sculpting/introduction/painting.html",
+    "findings": "Sculpt Paint and Smear write Color Attributes with support for sculpt masks, Face Sets and filters. Shift blurs colors within the brush radius. Color Filter and Mask by Color offer additional tools. The manual says starting a paint operation switches the viewport's solid color mode to Attribute, and the portrait figure shows a colored sculpt."
+  },
+  {
+    "page": "sculpt_paint/sculpting/introduction/transforming.html",
+    "findings": "Sculpt move, rotate and scale use a mode-specific pivot that moves with transformed geometry. Place it with Shift-RMB or use Mask Expand. Move the pivot if the transform gizmo occludes the sculpt target. Pose, Boundary and Elastic Deform offer additional brush-based transforms."
+  },
+  {
+    "page": "sculpt_paint/sculpting/introduction/visibility_masking_face_sets.html",
+    "findings": "Hidden faces cannot be sculpted and are shared across modes except Object Mode. H hides the Face Set beneath the cursor and Shift-H isolates it or shows all. The A pie edits masks and Alt-W provides Face Set and visibility operations. Masks protect vertices and are stored as sculpt_mask; regular strokes add mask, Ctrl subtracts and Shift smooths. Face Sets group faces in sculpt_face_set, support isolation and can seed masks through Expand. The examples distinguish dark vertex masks, colored face groups, transient auto-masking and the viewport overlays that display stored data."
+  },
+  {
+    "page": "sculpt_paint/sculpting/tool_settings/brush_settings.html",
+    "findings": "The sculpt brush panel figure shows radius and units, strength, direction, normal radius, hardness and auto-smoothing. Additional behavior is described in the shared Brush, Texture, Stroke, Falloff and Cursor references."
+  },
+  {
+    "page": "sculpt_paint/sculpting/tool_settings/dyntopo.html",
+    "findings": "Dyntopo Refine Method chooses subdivision, collapse or both. Relative Detail is pixel-based and depends on zoom, Constant Detail uses object-unit density and supports sampling, Brush Detail scales with the radius, and Manual changes topology only through Flood Fill. R previews detail and Ctrl-R floods the entire mesh in Constant or Manual mode. The combined refine-method sentence is ambiguous about the edge-size threshold, so use the named modes and density preview as the documented controls."
+  },
+  {
+    "page": "sculpt_paint/sculpting/tool_settings/index.html",
+    "findings": "The Tool Settings index separates shared and Sculpt-specific brush options from Dyntopo, voxel Remesh, Symmetry and display/gravity Options."
+  },
+  {
+    "page": "sculpt_paint/sculpting/tool_settings/options.html",
+    "findings": "Fast Navigate displays a lower Multires level while moving the view and Delay Viewport Updated updates geometry as it enters view. Use Deform Only keeps deform modifiers and Multires active and suspends constructive modifiers such as Mirror and Subdivision Surface. Sculpt Gravity Factor adds drape and another object's local Z can orient it."
+  },
+  {
+    "page": "sculpt_paint/sculpting/tool_settings/remesh.html",
+    "findings": "Voxel Size is in object space and lower values produce denser geometry; R previews the grid and Sample Voxel Size can match existing density. Adaptivity simplifies and can triangulate and disables Fix Poles above zero. The Preserve controls cover volume and reprojection of Paint Mask, Face Sets and Color Attributes. Remesh replaces the base mesh and works from original data rather than modifier output, shape keys or rigging. It is unavailable with Multiresolution; check layers other than the explicitly reprojected attributes before remeshing an asset."
+  },
+  {
+    "page": "sculpt_paint/sculpting/tool_settings/symmetry.html",
+    "findings": "Mirror repeats strokes across local axes, Lock restricts deformation directions and Feather reduces buildup where strokes overlap symmetry planes. Radial repeats around axes and Tiling repeats strokes across offsets. Symmetrize is a separate geometry operation with direction and merge distance, useful when adaptive sculpting has produced asymmetric geometry."
+  }
+]

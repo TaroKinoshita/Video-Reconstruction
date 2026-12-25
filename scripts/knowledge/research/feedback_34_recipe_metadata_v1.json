@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F34",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Ten material and node pages and 22 figures, plus one measured edge-chip masking technique.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "painted_metal_edge_chips",
+      "card": "cards/painted_metal_edge_chips.md",
+      "card_sha256": "c0722eefe8a405aea7f56df9d0eee1e90bad0b938f8406527b14feefcd7fa5d4",
+      "tags": [
+        "painted metal",
+        "wear mask",
+        "green paint",
+        "chipped enamel",
+        "bevel material"
+      ],
+      "search_phrases": [
+        "paint looks like bare metal",
+        "worn green paint looks grey",
+        "keep the base color"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Worn paint looks like bare metal",
+        "Painted fan body turns grey"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Fixed Cycles CPU comparison of three masks on one bevelled green motor housing.",
+      "mandatory_conditions": [
+        "Use dielectric paint at factor zero and exposed metal at factor one. Verify the intended base color with the wear disabled.",
+        "Assign the second slot only to bevel faces. Multiply thresholded noise with the eligibility gate before mixing closures.",
+        "Judge the same face and edited edges at the target camera. Adapt bevel width and coordinate scale to asset size."
+      ],
+      "application_checks": [
+        "Use dielectric paint at factor zero and exposed metal at factor one. Verify the intended base color with the wear disabled.",
+        "Assign the second slot only to bevel faces. Multiply thresholded noise with the eligibility gate before mixing closures.",
+        "Judge the same face and edited edges at the target camera. Adapt bevel width and coordinate scale to asset size."
+      ],
+      "detail_notes": "FEEDBACK_34_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_34_READING.md",
+      "source_sha256": {
+        "modeling/modifiers/generate/bevel.html": "9c7af968933392f81c7e002fe588bd3b4989cac53703fc5e127f4f5ef1ee9439",
+        "render/materials/assignment.html": "afc7cf88a7c5863dba2cc37b02b2be401593321214f3d264e0221b8cb00426d6",
+        "render/shader_nodes/shader/principled.html": "6817840f5f56fa56dc6fbf75b6cb7d4eeb1eab57069bcb33fb14a4ba01cd3f04",
+        "render/shader_nodes/textures/noise.html": "d2315f3c800722795dad622ef4b385c50d721235c66509160cb5cf0811fc4648"
+      },
+      "claims": [
+        {
+          "id": "bounded-wear",
+          "statement": "Restricting chip eligibility to the bevel and fixing the threshold preserved the front-face green patch while revealing intermittent metal at the edge.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_34_renders_5_2_0.json#/cases",
+          "supporting_evidence_refs": [
+            "evidence/feedback_34_renders_5_2_0.json#/records",
+            "evidence/feedback_34_renders_5_2_0.json#/visual_reading"
+          ]
+        },
+        {
+          "id": "f63-checker-control",
+          "statement": "The linked checker passed its fixture and failed the deliberate broken control.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/feedback_63_checker_controls.json#/painted_metal_edge_chips"
+        }
+      ]
+    }
+  ]
+}

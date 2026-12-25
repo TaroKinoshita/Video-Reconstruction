@@ -1,0 +1,130 @@
+[
+  {
+    "page": "video_editing/edit/montage/strips/adjustment.html",
+    "findings": "Uses the composite of strips below as input and carries a grade or other shared modifiers over its duration. Stack a primary correction with masked secondary corrections without grouping the inputs."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/clip.html",
+    "findings": "References a Movie Clip data-block rather than opening a movie file directly in the strip. Its controls can show the tracked clip with 2D stabilization or solved lens undistortion. Frame Range reports the original clip bounds."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/color.html",
+    "findings": "Generates a solid frame for the strip's duration. Explicit Width and Height can extend beyond scene resolution, or leave transparent borders that can be positioned with the strip transform."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/compositor.html",
+    "findings": "Add it with zero, one or two selected strips to create a generator, single-input effect or two-input effect. The first group output must be Color, and the Effect Fader needs a Float group input. Default Fade drives it from 0 to 1 over the strip duration. This strip processes in screen space after input transforms. A Compositor Modifier processes in local image space before the strip transform."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/effects/add.html",
+    "findings": "Adds corresponding color channels of two strips. A grayscale input can brighten only selected areas. The supplied example shows the overall brightening from adding uniform gray."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/effects/alpha_over_under.html",
+    "findings": "Alpha Over uses the first selected strip as background and adjusts foreground opacity. Alpha Under uses the first selected strip as foreground and adjusts background opacity. The title-overlay figure shows how transparent regions reveal the plate. Inspect the foreground alpha representation for halos or unexpected transparency."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/effects/blur.html",
+    "findings": "Applies Gaussian blur to one strip with independent Size X and Size Y. Set each axis to control how broadly the preview softens in that direction."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/effects/color_mix.html",
+    "findings": "Blends corresponding pixels of two strips with a selected operation such as Add, Difference, Multiply, Screen or Soft Light. Opacity is the second image's contribution."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/effects/glow.html",
+    "findings": "Uses luminance Threshold to select bright regions and Blur Distance to spread them. Clamp caps the added light, Boost Factor scales it, and Only Boost isolates the contribution. Higher Quality trades processing time for smoother output. Compare the glow with the original using a separate transition if the strength needs to vary over time."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/effects/index.html",
+    "findings": "Routes single-input effects, dual-input combinations and generators according to how many strips are selected when adding. Evaluate source overlap, channel stacking and the effect's position when diagnosing output."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/effects/multicam.html",
+    "findings": "Align source tracks by waveform or visible motion, assign each preview its display channel and place the selector above the inputs. The figure shows four source previews and a separate selected output. Keys 1–9 cut and pick a Source Channel. Neighboring handles refine cut timing and proxies can improve playback."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/effects/multiply.html",
+    "findings": "Multiplies corresponding RGB channels. In the illustrated 0–1 domain white preserves the plate, black zeros it and gray attenuates it. A colored multiplier selectively attenuates channels."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/effects/subtract.html",
+    "findings": "Subtracts one strip's color from another. Input order matters. Subtracting blue from white leaves the red and green components, yielding yellow."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/image.html",
+    "findings": "A single still defaults to 25 frames. Auto Detect groups consecutive numbered files and otherwise makes individual strips. Forced Image Sequence allows arbitrary names and mixed formats, with no placeholders. Use Placeholders retains gaps in numbered sequences, shows missing frames in pink and fills them after refresh. Check Fit Method and whether import will set the project's View Transform."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/index.html",
+    "findings": "Routes strip structure, shared properties, media and generator strips, effects and transitions. Use the specific strip article for its input and timing constraints."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/introduction.html",
+    "findings": "A strip carries source frames and has a timeline start and length. The SVG schematic distinguishes hold bounds, soft bounds, source offset and left and right handles. New strips generally start at the playhead. Effect strip position and duration may follow their inputs, and selection order can determine input roles. Default strip colors depend on the theme."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/mask.html",
+    "findings": "Produces an image from a Mask data-block. It is generated at the render resolution and scales with proxy levels. This article distinguishes the strip's fixed behavior from the compositor Mask node controls."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/movie.html",
+    "findings": "References external footage and can create separate strips for individual video and audio streams, synchronized with stored timing. Adjust Playback Rate preserves original playback speed relative to scene FPS, while Set Scene Frame Rate changes the project FPS. Verify fit, view transform and relative paths when adding a plate."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/sound.html",
+    "findings": "Imports external audio or movie streams as synchronized strips. Overlapping audio mixes across channels. Waveform settings can be global or per strip, and red indicates clipping above 100% in the displayed waveform. Each strip can have independent volume and keyframes. Import can enable caching or mix down to mono."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/strip_properties.html",
+    "findings": "Auto filtering uses Nearest for untransformed integer placement, Cubic Mitchell above 2× upscale, Box above 2× downscale and otherwise Bilinear. Crop is in source pixels. Positive Strip Offset trims and negative extends a freeze. Hold Offset can select a different frozen source frame. Verify source color space and straight or premultiplied alpha. Audio offset is in seconds, only mono sources can pan, and Preserve Pitch keeps pitch while changing speed. The pan illustration maps 5.1 speaker angles to values at 90 degrees per unit."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/text.html",
+    "findings": "Supports UTF-8 multiline text, font, outline, shadow, box, anchors and alignment. Wrap Width is relative to frame width and zero disables wrapping. Tab enters direct preview editing. Text strips can be exported as SubRip subtitles."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/transitions/cross.html",
+    "findings": "With Default Fade, the blend advances linearly over the strip. Disable it for a keyed Effect Fader. Cross can span a gap by extending the tail of the outgoing strip and the head of the incoming strip, which can create a pause in moving footage."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/transitions/gamma_cross.html",
+    "findings": "Applies color correction during the crossfade. Default Fade supplies linear progression of the factor, and Effect Fader supports manual easing. Compare the midpoint appearance when matching reference footage."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/transitions/index.html",
+    "findings": "A typical transition uses two selected inputs and the overlap determines duration. This overview describes endpoint behavior generically; consult the Cross and Wipe pages for their distinct gap and overlap rules. Audio crossfades animate volume."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/transitions/sound_crossfade.html",
+    "findings": "Crossfades two overlapping Sound strips by animating their Volume values. Look for volume animation on the source strips because the operation creates no separate effect strip."
+  },
+  {
+    "page": "video_editing/edit/montage/strips/transitions/wipe.html",
+    "findings": "Uses the intersection of two source strips as its duration. Shift the source bounds to change the intersection. Single and Double control a moving line, Iris a circle and Clock a sweep. Direction and Blur Width control the reveal, with Angle for the line modes. The supplied example shows the reveal within one frame."
+  },
+  {
+    "page": "video_editing/index.html",
+    "findings": "Introduces the Video Sequencer's multi-channel arrangement of media, effects, transitions and synced audio. The workspace figure shows media browsing, preview, timeline and properties together."
+  },
+  {
+    "page": "video_editing/setup/app_template.html",
+    "findings": "The Video Editing template starts with a 10-second Edit scene at 1920×1080 and 24 FPS and an output preset for video. The layout exposes a filtered file browser, interactive preview, timeline and focused Properties tabs. Check the template settings against the plate when starting a project."
+  },
+  {
+    "page": "video_editing/setup/directory_structure.html",
+    "findings": "Organizes video, audio and project files under one project directory, with naming and metadata. The numbered example separates source types, blend files, renders and documentation. Movie media remains external and needs to travel with the project."
+  },
+  {
+    "page": "video_editing/setup/index.html",
+    "findings": "Distinguishes persistent workspace preferences from settings chosen per delivery, such as output format. Proxy settings and workspace layout can have general defaults together with project or strip overrides."
+  },
+  {
+    "page": "video_editing/storyboarding/app_template.html",
+    "findings": "The template adds a configured Sequencer with Sync Scene to a 2D Animation workspace. Edit is the master scene, Shot.000 is a reusable Scene Asset, and Shot.001 and Shot.002 are samples. The default master and shot durations are ten and two seconds. The figure shows browsing scene assets and organizing the timeline."
+  },
+  {
+    "page": "video_editing/storyboarding/index.html",
+    "findings": "Uses separate shot scenes, Grease Pencil drawings and a master sequence with audio and timing. Linked assets and overrides support shared props and sets. Changes to a shot's camera, pose or drawings remain connected to the scene used in the edit."
+  }
+]

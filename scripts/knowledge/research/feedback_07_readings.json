@@ -1,0 +1,38 @@
+[
+  {
+    "page": "scene_layout/object/editing/transform/introduction.html",
+    "findings": "Object Mode changes placement and scale; Edit Mode changes editable geometry. Camera object scale does not resize render dimensions. Keep camera transform and lens/framing controls distinct."
+  },
+  {
+    "page": "scene_layout/object/editing/transform/move.html",
+    "findings": "Object Mode translation moves the object origin, while moving mesh elements retains the origin. Orientation controls the transform axes. The proportional editing line refers to an extruded face, so it is inconclusive about specific Move behavior."
+  },
+  {
+    "page": "scene_layout/object/editing/transform/rotate.html",
+    "findings": "Rotation depends on axis, orientation and pivot. The separate Trackball mode provides free rotation. To isolate camera translation in a repeatable comparison, preserve its rotation explicitly."
+  },
+  {
+    "page": "scene_layout/object/editing/transform/scale.html",
+    "findings": "Scale is relative to the pivot and can become negative when crossing it, flipping the selection. Use explicit part axes and distinguish Object scale from changes made to mesh coordinates."
+  },
+  {
+    "page": "scene_layout/object/editing/transform/control/axis_locking.html",
+    "findings": "Axis constraints respect transform orientation; repeated keys switch orientation and then remove the constraint. Plane locking affects move and scale, and Trackball cannot be locked. In Normal orientation the selection matters. Numeric input remains available under constraints."
+  },
+  {
+    "page": "scene_layout/object/editing/transform/control/numeric_input.html",
+    "findings": "Simple input supports decimal, negate, reciprocal and per-axis components. Advanced input adds expressions and units. Default modal movement axis and positive rotation wording should not be transferred to APIs without a controlled transform test."
+  },
+  {
+    "page": "scene_layout/object/editing/transform/control/precision.html",
+    "findings": "Shift gives fine motion, Ctrl toggles snapping, and the combination can use smaller increments. Increment snapping depends on zoom for aligned movement and differs from snaps to geometry. Scripted placement should use explicit units and values."
+  },
+  {
+    "page": "scene_layout/object/editing/transform/align_objects.html",
+    "findings": "Choose whether to align centers or positive/negative world bounding sides. The reference can be active object, selection median, cursor or scene origin. The manual recommends High Quality bounds for rotated objects when aligning edges. Check evaluated world extrema before positioning facade edges."
+  },
+  {
+    "page": "scene_layout/object/editing/transform/align_transform_orientation.html",
+    "findings": "This operation rotates the selection to match the chosen transform orientation. Positional alignment and orientation alignment are distinct. A facade or a camera comparison may require both an explicit location and a separately held rotation."
+  }
+]

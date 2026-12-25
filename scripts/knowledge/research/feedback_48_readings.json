@@ -1,0 +1,118 @@
+[
+  {
+    "page": "modeling/geometry_nodes/mesh/topology/corners_of_edge.html",
+    "findings": "Sorts one corner from each incident face by corner-domain weight. The diagram shows that the opposite endpoint corner in the same face is recoverable by offsetting the returned corner. Total counts faces; without adjacent faces the index returns zero."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/topology/corners_of_face.html",
+    "findings": "Selects a face's corner by ascending weight and then index for ties. Ranks wrap around. Default Face Index assumes face context, and Total gives the face's number of corners."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/topology/corners_of_vertex.html",
+    "findings": "Selects a vertex's adjacent face corner by ascending corner weight. Tied weights rank by index and ranks wrap. Total counts faces at the point, while Vertex Index defaults to the current item in point context."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/topology/edges_of_corner.html",
+    "findings": "Outputs the two incident face edges in increasing and decreasing corner order. Use it to distinguish incoming and outgoing edges when walking a known face winding."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/topology/edges_of_vertex.html",
+    "findings": "Ranks a vertex's connected edges by ascending edge-domain weight and returns one edge index and the connected count. The figures rank by one minus the absolute vertical alignment, then sample the winning edge center to orient cones outward from each vertex."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/topology/face_of_corner.html",
+    "findings": "Provides the global face index and the corner's zero-based position within that face. These values support per-face lookup and local winding logic separately."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/topology/index.html",
+    "findings": "Indexes connectivity queries between vertices, edges, faces and corners. Identify the source domain and destination index before building the lookup."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/topology/offset_corner_in_face.html",
+    "findings": "Walks around one face with a signed offset and wraps to the first corner. Pass an explicit corner index when evaluating outside the corner domain."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/topology/vertex_of_corner.html",
+    "findings": "Maps a face corner to its attached vertex. Multiple corners can map to one vertex while retaining distinct corner-domain UV or normal values."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/write/index.html",
+    "findings": "Routes mesh writes to face sets, mesh normals and shading flags, which modify different attributes."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/write/set_face_set.html",
+    "findings": "Uses a Boolean selection to assign integer Face Set values to selected faces. It is available in the Tool context, and the matching reader is Face Set."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/write/set_mesh_normal.html",
+    "findings": "Sharpness mode writes edge and face flags and can remove custom data. Free stores local vectors on the selected domain without deformation tracking. Tangent Space is deformation-aware. Use face-corner storage when preserving mixed smooth and sharp boundaries."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/write/set_shade_smooth.html",
+    "findings": "Writes smoothness on the chosen face or edge domain, corresponding to sharp_face or sharp_edge. Selection controls which elements receive the value."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/field/accumulate_field.html",
+    "findings": "Accumulates in index order independently per Group ID. Leading includes the current value, Trailing starts at zero and Total repeats the group's sum. The stack figures show one stack and several grouped stacks. Integer overflow can wrap."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/field/cluster_by_distance.html",
+    "findings": "Clusters by positional proximity without an edge requirement. Selection excludes elements, and independent Group IDs keep touching or nearby sets in separate clustering passes."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/field/evaluate_at_index.html",
+    "findings": "Looks up a field at an explicit index on the chosen domain of the context geometry. The caller must supply the intended geometry context, unlike Sample Index which has an explicit geometry input."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/field/evaluate_on_domain.html",
+    "findings": "Forces an intermediate domain before automatic interpolation into the consumer's domain. A face index thus can drive every corner of the original face. Useful in reusable groups with no geometry input."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/field/field_average.html",
+    "findings": "Computes mean and median on the selected domain per Group ID for scalar or vector data. Use the grouping key to keep separate panels or islands from influencing one another."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/field/field_min_max.html",
+    "findings": "Provides the lower and upper values of a field in each group. Its property prose uses wording from average or accumulation, while the actual outputs are Min and Max."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/field/field_variance.html",
+    "findings": "Returns variance and standard deviation by selected domain and group. Vector spread is component-wise; this is different from extracting principal axes of a position cloud."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/field/index.html",
+    "findings": "Indexes field accumulation, clustering, domain control, indexed lookup and the available statistics. Each relies on an evaluation domain."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/field/principal_components.html",
+    "findings": "Returns the group center, rotation, variances and three orthogonal axes ordered by spread. A near-symmetric shape may need an authored reference direction for a repeatable frame."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/list/closure_to_list.html",
+    "findings": "Evaluates the closure once per element declared by Count. Each configured typed item creates its own output list, and its socket shape determines the kind of stored value."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/list/field_to_list.html",
+    "findings": "Evaluates fields for successive elements and emits typed lists. The supplied node image shows a Count socket even though the text's input list describes only Field Inputs."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/list/filter_list.html",
+    "findings": "Uses an index-aligned Boolean list to separate kept and inverted entries. Maintain matching item order when the mask is built from another parallel list."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/list/get_list_item.html",
+    "findings": "Uses a zero-based list index and returns the selected type's default for an out-of-range lookup. Use List Length to distinguish a valid default-valued entry from a failed lookup."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/list/index.html",
+    "findings": "Indexes the field and closure conversions together with list filtering, indexing, length and sorting."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/list/list_length.html",
+    "findings": "Outputs the number of items on the selected list type. Use it for loop sizes or to validate indices after filtering."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/list/sort_list.html",
+    "findings": "Sorts selected entries by ascending weight within their Group IDs and leaves unselected positions in place. Apply compatible ordering to any parallel values that must retain correspondence."
+  }
+]

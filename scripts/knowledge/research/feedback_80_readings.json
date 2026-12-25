@@ -1,0 +1,106 @@
+[
+  {
+    "page": "modeling/metas/editing.html",
+    "findings": "Elements within one object and separate objects in the same family contribute to one surface. The object-name prefix before the first period determines the family, and the unsuffixed base owns resolution, threshold, materials and polygonization basis. Keep the base with the family in the scene. The scale figure shows changed tessellation on siblings without changing their size. Convert to Mesh in Object Mode when explicit topology is needed."
+  },
+  {
+    "page": "modeling/metas/index.html",
+    "findings": "Routes implicit surface structure, primitives, name-based families, per-family controls and per-element editing."
+  },
+  {
+    "page": "modeling/metas/introduction.html",
+    "findings": "Metaballs are evaluated implicit surfaces. Nearby same-family elements blend, and separating them restores individual shapes. The Edit Mode image distinguishes selection and influence rings. Object Mode transforms alter the family geometry."
+  },
+  {
+    "page": "modeling/metas/primitives.html",
+    "findings": "The Add menu provides Ball, Capsule, Plane, Ellipsoid and Cube. The shapes arise from point, line segment, rectangular plane and volumetric directing structures. The comparison shows how rounded surfaces depend on the primitive."
+  },
+  {
+    "page": "modeling/metas/properties.html",
+    "findings": "Viewport and Render resolution control tessellation separately. Influence Threshold sets the family field isovalue while Stiffness and Radius belong to an element. Negative subtracts influence, and Hide removes the element from field computation. Update on Edit can reduce feedback cost. The figures contrast the base field structure, stiffness rings and subtraction."
+  },
+  {
+    "page": "modeling/metas/structure.html",
+    "findings": "The combined field defines the surface at a chosen level. Ball generates an isotropic field, Capsule uses a line length, Plane uses X and Y, and Ellipsoid or Cube uses three dimensions. Positive and negative sources alter the same family field."
+  },
+  {
+    "page": "modeling/metas/toolbar/index.html",
+    "findings": "Routes Edit Mode selection, translation, rotation, scaling, Scale Cage, shear, cursor, annotation and measurement tools for metaball elements."
+  },
+  {
+    "page": "modeling/surfaces/editing/control_points.html",
+    "findings": "Extrude requires a complete boundary row or column, and cancelling the move keeps the extrusion in place. Make Segment bridges two equal-count boundaries in the same Surface object. The before/after figures show two curves bridged into a sheet. Hooks bind control points to another object or bone, and vertex parenting can use one or three points."
+  },
+  {
+    "page": "modeling/surfaces/editing/index.html",
+    "findings": "Routes surface-wide operations, control-point operations and segment changes. Check each article for valid sub-grids before editing."
+  },
+  {
+    "page": "modeling/surfaces/editing/segments.html",
+    "findings": "Subdivide requires complete rows or columns and works along both directions when the entire surface is selected. Each cut adds a control point to each applicable segment. Switch Direction reverses point order and flips face normals."
+  },
+  {
+    "page": "modeling/surfaces/editing/surface.html",
+    "findings": "Spin revolves selected points around the 3D Cursor in the view plane and sets circular weights and knot options. Duplicate needs a valid sub-grid. Split stays in the same object and Separate creates another, with both duplicating border points. Cyclic U and V close independent axes. Delete Vertices bridges the gap, while deleting Segments leaves it open."
+  },
+  {
+    "page": "modeling/surfaces/index.html",
+    "findings": "Routes surface control-grid structure, primitives, selection, editing and per-object or per-spline properties."
+  },
+  {
+    "page": "modeling/surfaces/introduction.html",
+    "findings": "A surface is a smooth sheet evaluated from a U/V control grid. The figure distinguishes row and column colors. Either axis can be cyclic independently. Convert to Mesh when polygonal geometry is required."
+  },
+  {
+    "page": "modeling/surfaces/primitives.html",
+    "findings": "Surface primitives include a four-point curve, a circle, raised 4 by 4 patch, open cylinder, sphere and torus. The figures distinguish profile primitives from complete sheets and solids."
+  },
+  {
+    "page": "modeling/surfaces/properties/active_spline.html",
+    "findings": "Cyclic closes an axis, Endpoint makes the evaluated surface meet its border, and Bézier changes spline evaluation. Order is limited by the number of points on that axis, and higher order spreads each point's influence farther. Nonzero object Render U/V supersedes active-spline preview resolution. Smooth changes shading."
+  },
+  {
+    "page": "modeling/surfaces/properties/index.html",
+    "findings": "Routes object-wide Shape resolution, control-point Transform coordinates and weights, and Active Spline evaluation."
+  },
+  {
+    "page": "modeling/surfaces/properties/shape.html",
+    "findings": "Viewport and render tessellation use independent U and V values. A zero Render axis uses the preview value. The illustrated 1 by 1 and 3 by 3 examples show a denser evaluated grid without changing the editable points."
+  },
+  {
+    "page": "modeling/surfaces/properties/transform_panel.html",
+    "findings": "XYZ can be displayed in local or global space. Multiple selections show averages that can be adjusted together. W pulls the surface toward a control point, while Weight controls soft-body goal behavior. This article marks Radius and Tilt inapplicable to Surfaces."
+  },
+  {
+    "page": "modeling/surfaces/selecting.html",
+    "findings": "Selection works on control points. Select Control Point Row alternates axes when invoked again. Random uses a seeded ratio over all visible points and Checker Deselect follows both grid directions. The Radius entry in Select Similar conflicts with its status in Transform Panel. Verify it in the runtime before relying on it."
+  },
+  {
+    "page": "modeling/surfaces/structure.html",
+    "findings": "The rectangular grid must keep equal point counts in successive rows and columns. Extend it by complete boundary rows or columns. Relative W values can pull the sheet toward a point or yield exact primitive shapes. Giving every point the same weight preserves shape. The sphere figure shows nonuniform weights."
+  },
+  {
+    "page": "modeling/surfaces/toolbar/index.html",
+    "findings": "Lists selection, cursor, move, rotate, scale, Scale Cage, transform, annotation, measure and shear tools for Surface Edit Mode."
+  },
+  {
+    "page": "modeling/texts/editing.html",
+    "findings": "Edit text directly in the viewport or paste a UTF-8 file. Unicode insertion takes a hexadecimal code point. Tab changes mode. Text data-blocks can become one 3D object or one object per line. Style slots and kerning are editable per selection or cursor, and material indices are per character. Converted mesh topology may need cleanup."
+  },
+  {
+    "page": "modeling/texts/index.html",
+    "findings": "Routes text input and selection, character styling and material assignment, text conversion, shape and font configuration, layout and box flow."
+  },
+  {
+    "page": "modeling/texts/introduction.html",
+    "findings": "Text objects generate vector glyph geometry from the built-in font, external fonts or Blender object glyphs. Letters can be filled, extruded, deformed or converted to curves or mesh. The extruded type illustration shows raised lettering. The documented maximum is 50,000 characters, with heavier interactive editing for long text."
+  },
+  {
+    "page": "modeling/texts/properties.html",
+    "findings": "Use Delaunay for self-intersecting glyph outlines. Even-Odd alternates by crossings and Non-Zero follows winding. Font slots supply the regular, bold, italic and bold-italic faces. Offset can introduce artifacts and Bevel follows glyph outlines. Justify and Flush need text boxes, which flow by box order. Truncate applies in Object Mode, while Edit Mode exposes overflow."
+  },
+  {
+    "page": "modeling/texts/selecting.html",
+    "findings": "The white insertion cursor is visible in Edit Mode. Navigate by character, word, line or ten-line block, and extend selections with Shift for material or style changes."
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "version": "5.2.0 LTS",
+  "scope": "Ordered source mesh coordinates compared before simulation across all eight freshly built controls; not a semantic topology identity guarantee across versions.",
+  "maximum_initial_coordinate_difference_by_case": {
+    "pressure_off": 0,
+    "pressure_on": 0,
+    "pressure_internal": 0,
+    "pressure_short_springs": 0,
+    "pressure_custom": 0,
+    "pressure_no_restore": 0,
+    "pressure_strong": 0,
+    "pressure_auto_target_changed": 0
+  },
+  "vertex_counts": {
+    "pressure_off": 386,
+    "pressure_on": 386,
+    "pressure_internal": 386,
+    "pressure_short_springs": 386,
+    "pressure_custom": 386,
+    "pressure_no_restore": 386,
+    "pressure_strong": 386,
+    "pressure_auto_target_changed": 386
+  },
+  "reference_case": "pressure_off",
+  "exact_input_order_match": true,
+  "observed_on": "2026-12-06",
+  "source_sha256": {
+    "src/vrecon/scene/manual_cushion.py": "44236846830ec06bd6b85809a6c915f76dcdaa4e45bbba1eab64e3e237f16b68",
+    "src/vrecon/scene/manual_drape.py": "dffc889723c1f214db91034b179804c557998a2f110050ae9ab9b322cf6d6859",
+    "src/vrecon/scene/manual_layout.py": "ab9c43b062be1f9d97ffbb9262253ba539592a76ca31f13820be0bea83ef5d0f",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74"
+  }
+}

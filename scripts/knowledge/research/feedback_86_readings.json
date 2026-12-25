@@ -1,0 +1,98 @@
+[
+  {
+    "page": "grease_pencil/modes/draw/brushes/draw.html",
+    "findings": "Controls freehand stroke radius or diameter presentation, alpha, pressure curves, caps and stroke or fill creation. Lower spacing adds samples on fast motion. Active Smooth and Stabilize affect input while post-processing can smooth, subdivide, simplify or outline a completed stroke. Curve Type sets evaluation and Threshold merges or skips nearby points on conversion. The text describes a pixel diameter and the figure shows a radius in meters, so check the active brush size unit."
+  },
+  {
+    "page": "grease_pencil/modes/draw/brushes/index.html",
+    "findings": "Draw, Fill and Erase are brush families with preset variations in the Essentials library. Soft and hard erasers change appearance, while point and stroke variants change removal behavior."
+  },
+  {
+    "page": "grease_pencil/modes/draw/brushes/tint.html",
+    "findings": "Paints a color attribute onto existing stroke points and mixes it with the material color. Scope can be outline, fill or both. Ctrl while painting erases the attribute. Sequential figures show localized colors along one drawing."
+  },
+  {
+    "page": "grease_pencil/modes/draw/drawing_planes.html",
+    "findings": "Sets orientation for new strokes. Front is XZ, Side is YZ, Top is XY, View follows the viewport and Cursor follows the 3D Cursor orientation. Use the Canvas overlay to see the chosen plane. Existing strokes keep their positions."
+  },
+  {
+    "page": "grease_pencil/modes/draw/editing.html",
+    "findings": "Draw Mode exposes active-layer selection, drawing key operations and Interpolate Sequence. The lasso and box erasers remove points inside their region."
+  },
+  {
+    "page": "grease_pencil/modes/draw/index.html",
+    "findings": "Routes drawing tools, brush assets and settings, spatial placement and orientation, and drawing operations."
+  },
+  {
+    "page": "grease_pencil/modes/draw/introduction.html",
+    "findings": "Draw Mode adds strokes while Edit and Sculpt handle existing geometry. Stroke Placement sets location and Drawing Plane sets orientation. Additive Drawing carries the existing drawing to a new frame and may create a key when erasing. AutoMerge joins endpoints on the active layer and Draw on Back inserts marks below its existing strokes."
+  },
+  {
+    "page": "grease_pencil/modes/draw/stroke_placement.html",
+    "findings": "Origin and 3D Cursor set anchor position. Surface projects onto a mesh with Offset and optional selected-only filtering. Stroke projects to other strokes using every point, endpoints, or the first point. It changes newly drawn strokes only."
+  },
+  {
+    "page": "grease_pencil/modes/draw/tool_settings/brush_settings.html",
+    "findings": "Pin Material binds a brush to a material for repeatable appearance. The rendered look comes from both the brush and the assigned material."
+  },
+  {
+    "page": "grease_pencil/modes/draw/tool_settings/brushes.html",
+    "findings": "The brush data-block panel selects presets or custom brushes. Adding a brush clones the current settings. The article documents brush resets, custom icons and Fake User for saving a custom brush in a blend file. The figure illustrates the newer asset panel style."
+  },
+  {
+    "page": "grease_pencil/modes/draw/tool_settings/color.html",
+    "findings": "Paint Mode selects material base color or a color attribute. Pin stores the mode on the brush. Brush colors can be mixed with the material for outline, fill or both, and palettes keep reusable selections."
+  },
+  {
+    "page": "grease_pencil/modes/draw/tool_settings/index.html",
+    "findings": "Routes brush assets, material assignment and brush color source and palettes."
+  },
+  {
+    "page": "grease_pencil/modes/draw/tools.html",
+    "findings": "Identifies the freehand, erase, fill, trim, sampled color, primitive and interpolation tools in the Draw Mode toolbar. The screenshot shows a grouped shape tool and separate trimming and interpolation controls."
+  },
+  {
+    "page": "grease_pencil/visual_effects/blur.html",
+    "findings": "Uses Gaussian blur with independent pixel sizes, rotation and a sample count. Zero samples disables the blur, and the camera's focal plane can drive depth-of-field blur in camera view. The figure sequence shows increasingly soft contours."
+  },
+  {
+    "page": "grease_pencil/visual_effects/colorize.html",
+    "findings": "Offers grayscale, sepia, duotone, transparency or custom tint with a mix factor. Duotone uses Low and High colors. The supplied figures distinguish hue conversion, poster-like contrast and transparency."
+  },
+  {
+    "page": "grease_pencil/visual_effects/flip.html",
+    "findings": "Flips the object's displayed image horizontally, vertically or on both axes. It operates at the visual effect stage."
+  },
+  {
+    "page": "grease_pencil/visual_effects/glow.html",
+    "findings": "Luminance or chosen color selects the glow source. Threshold controls inclusion, with one excluding all according to the article. Set glow color, opacity, blend mode and pixel blur separately. The alpha-only Glow Under comparison preserves the original surface color while leaving a halo."
+  },
+  {
+    "page": "grease_pencil/visual_effects/index.html",
+    "findings": "Routes whole-object blur, color, flip, glow, pixelation, rim, shadow, swirl and wave effects."
+  },
+  {
+    "page": "grease_pencil/visual_effects/introduction.html",
+    "findings": "Visual Effects treat the evaluated object as an image and affect the whole object. They do not expose layer, material or vertex-group restrictions and cannot be applied into editable strokes. The Compositor offers finer control for final output."
+  },
+  {
+    "page": "grease_pencil/visual_effects/pixelate.html",
+    "findings": "Sets X and Y size of output blocks in pixels and optionally anti-aliases the result. The examples show detail loss at increasing block sizes. Evaluate the intended output resolution."
+  },
+  {
+    "page": "grease_pencil/visual_effects/rim.html",
+    "findings": "Offsets a masked silhouette to produce a rim on the contour. Rim Color, Mask Color, blend, offsets and blur shape the result. The images distinguish sharp offset, softened result and protected black outlines. The panel and text disagree on the secondary offset and blur axis label."
+  },
+  {
+    "page": "grease_pencil/visual_effects/shadow.html",
+    "findings": "Offsets a tinted silhouette behind the object. Scale, optional pivot and rotation shape the shadow, and blur and a wave can soften or distort it. The panel and prose differ on the secondary blur axis label. The examples show a simple offset, soft shadow and a stretched one using an Empty."
+  },
+  {
+    "page": "grease_pencil/visual_effects/swirl.html",
+    "findings": "Uses another object as the projected swirl center, with a radius and angle. The equal-radius examples show localized distortion increasing from zero to ninety degrees."
+  },
+  {
+    "page": "grease_pencil/visual_effects/wave_distortion.html",
+    "findings": "Distorts the displayed image horizontally or vertically. Amplitude changes displacement, Period changes the cycle and Phase shifts it. The figure grid shows the distinction between axis and displacement strength."
+  }
+]

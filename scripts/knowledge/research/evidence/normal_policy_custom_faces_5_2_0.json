@@ -1,0 +1,365 @@
+{
+  "version": "5.2.0 LTS",
+  "case": {
+    "case": "custom_faces",
+    "settings": {},
+    "source": {
+      "vertices": 8,
+      "edges": 12,
+      "faces": 6,
+      "component_vertex_counts": [
+        8
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 7.999999999999999,
+      "bounds": [
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "normals_domain": "CORNER",
+      "has_custom_normals": true,
+      "smooth_faces": 6,
+      "sharp_edges": 12,
+      "seam_edges": 0,
+      "unique_corner_normals": 6,
+      "normal_face_dot_range": [
+        1,
+        1
+      ],
+      "normal_samples": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "attributes": [
+        {
+          "name": "sharp_face",
+          "domain": "FACE",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "position",
+          "domain": "POINT",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "name": ".edge_verts",
+          "domain": "EDGE",
+          "type": "INT32_2D"
+        },
+        {
+          "name": ".corner_vert",
+          "domain": "CORNER",
+          "type": "INT"
+        },
+        {
+          "name": ".corner_edge",
+          "domain": "CORNER",
+          "type": "INT"
+        },
+        {
+          "name": "custom_normal",
+          "domain": "CORNER",
+          "type": "INT16_2D"
+        },
+        {
+          "name": "sharp_edge",
+          "domain": "EDGE",
+          "type": "BOOLEAN"
+        }
+      ],
+      "positions": [
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "nearest_corner_distance": 0
+    },
+    "evaluated": {
+      "vertices": 8,
+      "edges": 12,
+      "faces": 6,
+      "component_vertex_counts": [
+        8
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_discontinuities": 0,
+      "zero_length_edges": 0,
+      "zero_area_faces": 0,
+      "coincident_vertex_pairs": 0,
+      "signed_volume": 7.999999999999999,
+      "bounds": [
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "normals_domain": "CORNER",
+      "has_custom_normals": true,
+      "smooth_faces": 6,
+      "sharp_edges": 12,
+      "seam_edges": 0,
+      "unique_corner_normals": 6,
+      "normal_face_dot_range": [
+        1,
+        1
+      ],
+      "normal_samples": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "attributes": [
+        {
+          "name": "sharp_face",
+          "domain": "FACE",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "position",
+          "domain": "POINT",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "name": ".edge_verts",
+          "domain": "EDGE",
+          "type": "INT32_2D"
+        },
+        {
+          "name": ".corner_vert",
+          "domain": "CORNER",
+          "type": "INT"
+        },
+        {
+          "name": ".corner_edge",
+          "domain": "CORNER",
+          "type": "INT"
+        },
+        {
+          "name": "custom_normal",
+          "domain": "CORNER",
+          "type": "INT16_2D"
+        },
+        {
+          "name": "sharp_edge",
+          "domain": "EDGE",
+          "type": "BOOLEAN"
+        }
+      ],
+      "positions": [
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "nearest_corner_distance": 0
+    }
+  }
+}

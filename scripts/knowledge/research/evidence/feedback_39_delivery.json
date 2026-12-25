@@ -1,0 +1,12 @@
+{
+  "transport": "local MCP stdio",
+  "query": "shell carving is almost invisible",
+  "top_card": "scallop_knee_relief_depth",
+  "units": 479,
+  "corpus_revision": "635368457d516097807d13a2ba55e715dee0c159cdbea669b89b201c08e3b4da",
+  "resolved": [
+    "evidence/feedback_39_renders_5_2_0.json#/cases",
+    "evidence/feedback_39_renders_5_2_0.json#/records",
+    "evidence/feedback_39_renders_5_2_0.json#/visual_reading"
+  ]
+}

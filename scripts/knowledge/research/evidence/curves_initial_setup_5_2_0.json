@@ -1,0 +1,14 @@
+{
+  "status": "setup_failure_excluded_from_final_claims",
+  "error": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Error executing tool execute_blender_code: Blender error: RuntimeError: AttributeError: 'NoneType' object has no attribute 'direction' and no __dict__ for setting new attributes\nOutput before error: "
+      }
+    ],
+    "isError": true
+  },
+  "reason": "DISPLACE is unsupported on this Curve Object; modifiers.new returned None. Final profile modifier probe uses a Geometry Nodes mesh-output translation instead.",
+  "renderer_invocations": 0
+}

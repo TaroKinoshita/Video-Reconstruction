@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F06",
+  "status": "served_by_pilot_0.2",
+  "coverage": "One glazing and daylight card.",
+  "alias_status": "Project vocabulary.",
+  "entries": [
+    {
+      "id": "window_glazing_daylight",
+      "card": "cards/window_glazing_daylight.md",
+      "card_sha256": "6c7fca12d3b1e0e6d3781d713617084e7b0da22b529dc3040ab992748d8e2d9e",
+      "tags": [
+        "window glass",
+        "glazing",
+        "daylight disappears",
+        "sun patch",
+        "shadow caustics",
+        "window reflection"
+      ],
+      "japanese_aliases": [
+        "窓ガラス",
+        "ガラスを入れると日差しが消える",
+        "床の日差し"
+      ],
+      "symptoms": [
+        "Window glass removes the floor sun patch",
+        "Glazing reflection obscures facade detail"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "One static four-pane window at 16 samples with a Sun and fixed interior fill.",
+      "mandatory_conditions": [
+        "Confirm a floor sun patch before adding measured pane thickness, normal orientation and glass IOR.",
+        "Inspect facade detail, reflections and the two floor regions in a fixed-camera render comparison.",
+        "Check the Cycles light/caster/receiver roles for physical goals. Evaluate any shadow override as an artistic choice."
+      ],
+      "application_checks": [
+        "Confirm a floor sun patch before adding measured pane thickness, normal orientation and glass IOR.",
+        "Inspect facade detail, reflections and the two floor regions in a fixed-camera render comparison.",
+        "Check the Cycles light/caster/receiver roles for physical goals. Evaluate any shadow override as an artistic choice."
+      ],
+      "source_sha256": {
+        "render/shader_nodes/shader/glass.html": "748991863c9f81074df74595577e85ab45ac4fa6fec0f172a5e271bdfea55343",
+        "render/shader_nodes/input/fresnel.html": "03a0e34c44f69b0f0d541e24152a07ee62c36f662a80a694963e19df245b1043",
+        "render/cycles/light_settings.html": "3c19aff40d2a984368e8542166b1325c6441841a54251d15fe8094e853de0fb9",
+        "render/cycles/object_settings/object_data.html": "a57b241db85a44d2bdb911372690bde189558f8b2949520879b667c0f385b361"
+      },
+      "detail_notes": "FEEDBACK_06_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_06_READING.md",
+      "claims": [
+        {
+          "id": "clear-rough-shadow",
+          "statement": "Clear and rough slabs suppressed the test floor patch. Pane shadow-ray override restored a brighter patch.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_06_renders_5_2_0.json#/display_rgb_samples",
+          "supporting_evidence_refs": [
+            "evidence/feedback_06_renders_5_2_0.json#/records/1",
+            "evidence/feedback_06_renders_5_2_0.json#/records/2",
+            "evidence/feedback_06_renders_5_2_0.json#/records/3"
+          ]
+        },
+        {
+          "id": "shadow-caustic-roles",
+          "statement": "The matched flat-slab caustic-role pair did not recover the sharp Sun patch and the floor sample darkened.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_06_renders_5_2_0.json#/records/5",
+          "supporting_evidence_refs": [
+            "evidence/feedback_06_renders_5_2_0.json#/records/4",
+            "evidence/feedback_06_renders_5_2_0.json#/reopened_shadow_caustic_roles"
+          ]
+        }
+      ]
+    }
+  ]
+}

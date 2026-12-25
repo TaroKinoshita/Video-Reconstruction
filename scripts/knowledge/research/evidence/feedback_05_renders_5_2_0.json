@@ -1,0 +1,242 @@
+{
+  "records": [
+    {
+      "case": "empty_exterior",
+      "image": "runs/knowledge_pilot/feedback_05/final/empty_exterior.png",
+      "resolution": [
+        640,
+        480
+      ],
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "samples": 16,
+      "sha256": "135292adf06d2bf2fe68e8fd352111fac6ba4e736c62cd953dc821facd765c7e"
+    },
+    {
+      "case": "layered_exterior",
+      "image": "runs/knowledge_pilot/feedback_05/final/layered_exterior.png",
+      "resolution": [
+        640,
+        480
+      ],
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "samples": 16,
+      "sha256": "6749830991c79475de7ac6535e509e8e0e8d9d7c9c5785feb92a7873f2c5b508"
+    },
+    {
+      "case": "shifted_camera",
+      "image": "runs/knowledge_pilot/feedback_05/final/shifted_camera.png",
+      "resolution": [
+        640,
+        480
+      ],
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "samples": 16,
+      "sha256": "bab9360c71c2b503b431d70bd3e4e1299b9a81598894dd137e1c097e0e68ae9c"
+    }
+  ],
+  "reopened": true,
+  "facade_front_y_m": [
+    4.8,
+    8.8
+  ],
+  "opening_front_y_m": 1.64,
+  "lateral_camera_shift_m": 0.38,
+  "projection_labels": [
+    "room_mullion",
+    "near_pane",
+    "far_pane"
+  ],
+  "projected_points_before": [
+    [
+      0.3506120443344116,
+      0.5605419874191284,
+      5.374351501464844
+    ],
+    [
+      0.35709115862846375,
+      0.6731776595115662,
+      8.404532432556152
+    ],
+    [
+      0.20363929867744446,
+      0.6950792074203491,
+      12.224185943603516
+    ]
+  ],
+  "projected_points_after": [
+    [
+      0.2910751402378082,
+      0.5604745745658875,
+      5.356926918029785
+    ],
+    [
+      0.31907781958580017,
+      0.6733685731887817,
+      8.387107849121094
+    ],
+    [
+      0.17730173468589783,
+      0.6952416300773621,
+      12.206761360168457
+    ]
+  ],
+  "sample_points_world": [
+    [
+      -1.1150000095367432,
+      1.6399999856948853,
+      1.4800000190734863
+    ],
+    [
+      -1.4500000476837158,
+      4.755000114440918,
+      2.2733333110809326
+    ],
+    [
+      -4.175000190734863,
+      8.755000114440918,
+      2.828749895095825
+    ]
+  ],
+  "horizontal_pixel_shifts": [
+    -38.10361862182617,
+    -24.328536987304688,
+    -16.856040954589844
+  ],
+  "aperture_ray_samples": [
+    {
+      "x": -1.68,
+      "z": 0.94,
+      "blocker": null
+    },
+    {
+      "x": -1.68,
+      "z": 1.29,
+      "blocker": null
+    },
+    {
+      "x": -1.68,
+      "z": 1.68,
+      "blocker": null
+    },
+    {
+      "x": -1.68,
+      "z": 2.02,
+      "blocker": null
+    },
+    {
+      "x": -1.27,
+      "z": 0.94,
+      "blocker": null
+    },
+    {
+      "x": -1.27,
+      "z": 1.29,
+      "blocker": null
+    },
+    {
+      "x": -1.27,
+      "z": 1.68,
+      "blocker": null
+    },
+    {
+      "x": -1.27,
+      "z": 2.02,
+      "blocker": null
+    },
+    {
+      "x": -0.94,
+      "z": 0.94,
+      "blocker": null
+    },
+    {
+      "x": -0.94,
+      "z": 1.29,
+      "blocker": null
+    },
+    {
+      "x": -0.94,
+      "z": 1.68,
+      "blocker": null
+    },
+    {
+      "x": -0.94,
+      "z": 2.02,
+      "blocker": null
+    },
+    {
+      "x": -0.55,
+      "z": 0.94,
+      "blocker": null
+    },
+    {
+      "x": -0.55,
+      "z": 1.29,
+      "blocker": null
+    },
+    {
+      "x": -0.55,
+      "z": 1.68,
+      "blocker": null
+    },
+    {
+      "x": -0.55,
+      "z": 2.02,
+      "blocker": null
+    }
+  ],
+  "facade_children": {
+    "NearFacade": 58,
+    "FarFacade": 27
+  },
+  "fixed_camera_comparison": {
+    "regions_xyxy": {
+      "lit_floor": [
+        300,
+        423,
+        325,
+        439
+      ],
+      "dark_floor": [
+        110,
+        408,
+        145,
+        425
+      ]
+    },
+    "display_rgb_means": {
+      "empty_exterior": {
+        "lit_floor": 86.705,
+        "dark_floor": 36.68459383753501
+      },
+      "layered_exterior": {
+        "lit_floor": 86.08333333333333,
+        "dark_floor": 35.80336134453781
+      }
+    }
+  },
+  "preliminary_images": {
+    "empty_exterior.png": "47f724b4ea06e2e54192f759a1da8eb07d0cdf98afca2d0ef0e02f35a9df7682",
+    "layered_exterior.png": "132a20495e6f503610062dd011696c7920ba4e046ab417d09229917859da59ba",
+    "shifted_camera.png": "bab7d6c28b8ca4b22ce8653a7130edafca3ef27867a6da2e67ab4fe010c1eea2"
+  },
+  "source_sha256": {
+    "src/vrecon/scene/manual_window_exterior.py": "9e5b2bc1d010aead73bd3a896c4387433ea9eea7da422c56ea89f89f2ed021bf",
+    "src/vrecon/scene/manual_room_light.py": "1ea248df83bb02a7b80f92756b0cde2de3f088aa92d908ed40fc5fafcaf636c8",
+    "src/vrecon/scene/manual_feedback_01.py": "91ff5843b0683bf0600992365a0103c98242224ebf22ab697eaebeef871230c4"
+  },
+  "blend_sha256": "387f44b7cce46c1056ac3f61d90648bb41c8dc653b29466266bdbcc33299e301",
+  "manual_figure_sha256": {
+    "node-types_GeometryNodeInputInstanceBounds.webp": "b0a43db6cf768ef4245e8ec32dab7789b6e81ee50b67b161e0a680f0b773a582",
+    "node-types_GeometryNodeInputInstanceReference.webp": "5db7a5441ccd59e11d94dd1b8248b41c7276eb9bdd4690e93e9716a184326b8d",
+    "node-types_GeometryNodeInstanceTransform.webp": "173147944e2de2eebb1a1d0b856263cfb02e6115feef84ef08d9e6a79bf09716",
+    "node-types_GeometryNodeSetInstanceTransform.webp": "982f705f4ea0fe49cb9618f1a3b24aebe3e1ebf203369b28b183aa463c60dd6f",
+    "node-types_GeometryNodeTranslateInstances.webp": "34bf12b73f5f7d08166abec685e4da0c61eaef25df81955518e305fe43efa5fd"
+  },
+  "manual_contact_sheet_sha256": "6835d0c155ee434e31e8ffe7a9cc1d82a449a511ff4dd0cb6c60515929e2499e"
+}

@@ -1,0 +1,12 @@
+{
+  "transport": "local MCP stdio",
+  "query": "vent slots stick out",
+  "top_card": "through_cut_motor_vents",
+  "units": 522,
+  "corpus_revision": "fafcc7b5f05f99d84b0d47f3edf02c2f4191b7c12d1161ceed7a3fbfc6b7a5f9",
+  "resolved": [
+    "evidence/feedback_42_renders_5_2_0.json#/cases",
+    "evidence/feedback_42_renders_5_2_0.json#/records",
+    "evidence/feedback_42_renders_5_2_0.json#/visual_reading"
+  ]
+}

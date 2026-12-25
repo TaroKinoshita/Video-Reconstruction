@@ -1,0 +1,104 @@
+{
+  "version": "5.2.0 LTS",
+  "scope": "Geometry/interface and datablock checks; EEVEE appearance is not rendered",
+  "open": {
+    "vertices": 4,
+    "faces": 1,
+    "boundary_edges": 4,
+    "nonmanifold_edges": 4,
+    "absolute_signed_volume": 0,
+    "bounds": [
+      [
+        -0.8,
+        0,
+        0
+      ],
+      [
+        0.8,
+        0,
+        1.6
+      ]
+    ],
+    "materials": [
+      "ManualResearch_Transmission"
+    ],
+    "material_face_counts": {
+      "0": 1
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "solid": {
+    "vertices": 8,
+    "faces": 6,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 0.3072000022888182,
+    "bounds": [
+      [
+        -0.8,
+        -0.06,
+        0
+      ],
+      [
+        0.8,
+        0.06,
+        1.6
+      ]
+    ],
+    "materials": [
+      "ManualResearch_Transmission"
+    ],
+    "material_face_counts": {
+      "0": 6
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "sphere": {
+    "vertices": 1986,
+    "faces": 2048,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "absolute_signed_volume": 1.1457334788013953,
+    "bounds": [
+      [
+        -0.649999,
+        -0.65,
+        0
+      ],
+      [
+        0.65,
+        0.65,
+        1.3
+      ]
+    ],
+    "materials": [
+      "ManualResearch_Transmission"
+    ],
+    "material_face_counts": {
+      "0": 2048
+    },
+    "instances": [],
+    "instance_count": 0
+  },
+  "eevee_unlinked_thickness": {
+    "is_linked": false,
+    "socket_default": 0
+  },
+  "eevee_explicit_zero_thickness": {
+    "is_linked": true,
+    "linked_value": 0,
+    "thickness_mode": "SLAB",
+    "surface_render_method": "DITHERED",
+    "use_raytrace_refraction": true,
+    "render_validation": false
+  },
+  "assertions_passed": true,
+  "observed_on": "2026-12-05",
+  "source_sha256": {
+    "src/vrecon/scene/manual_glass.py": "daac1eb38cc713be52486100239c020f9638afb03fb46c8ff781a1dde8d5e430",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74",
+    "src/vrecon/scene/manual_materials.py": "89c8c9b87122e5d20639eb9ab62f5e32915e3f10bc3be657bb0783ad94c9bcb4"
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "version": "5.2.0 LTS",
+  "evidence": "RNA assignment and evaluated geometry; not visual validation",
+  "solidify_unit_scale": {
+    "vertices": 8,
+    "faces": 6,
+    "attributes": [
+      "position",
+      ".edge_verts",
+      ".corner_vert",
+      ".corner_edge",
+      ".select_vert",
+      ".select_poly",
+      "sharp_face",
+      ".select_edge",
+      "material_index"
+    ],
+    "unique_positions": 8,
+    "z_extent": [
+      -0.009999999776482582,
+      0.009999999776482582
+    ],
+    "material_face_counts": {
+      "0": 6
+    }
+  },
+  "solidify_nonuniform_scale": {
+    "vertices": 8,
+    "faces": 6,
+    "attributes": [
+      "position",
+      ".edge_verts",
+      ".corner_vert",
+      ".corner_edge",
+      ".select_vert",
+      ".select_poly",
+      "sharp_face",
+      ".select_edge",
+      "material_index"
+    ],
+    "unique_positions": 8,
+    "z_extent": [
+      -0.029999999329447746,
+      0.029999999329447746
+    ],
+    "material_face_counts": {
+      "0": 6
+    }
+  },
+  "solidify_zero_thickness": {
+    "vertices": 8,
+    "faces": 6,
+    "attributes": [
+      "position",
+      ".edge_verts",
+      ".corner_vert",
+      ".corner_edge",
+      ".select_vert",
+      ".select_poly",
+      "sharp_face",
+      ".select_edge",
+      "material_index"
+    ],
+    "unique_positions": 4,
+    "z_extent": [
+      0,
+      0
+    ],
+    "material_face_counts": {
+      "0": 6
+    }
+  },
+  "solidify_simple_rim_only": {
+    "vertices": 8,
+    "faces": 5,
+    "attributes": [
+      "position",
+      ".edge_verts",
+      ".corner_vert",
+      ".corner_edge",
+      ".select_vert",
+      ".select_poly",
+      "sharp_face",
+      ".select_edge",
+      "material_index"
+    ],
+    "unique_positions": 8,
+    "z_extent": [
+      -0.009999999776482582,
+      0.009999999776482582
+    ],
+    "material_face_counts": {
+      "0": 5
+    }
+  },
+  "solidify_complex_rim_only": {
+    "vertices": 8,
+    "faces": 4,
+    "attributes": [
+      "position",
+      ".edge_verts",
+      ".corner_vert",
+      ".corner_edge",
+      ".select_vert",
+      ".select_poly",
+      "sharp_face",
+      ".select_edge",
+      "material_index"
+    ],
+    "unique_positions": 8,
+    "z_extent": [
+      -0.009999999776482582,
+      0.009999999776482582
+    ],
+    "material_face_counts": {
+      "0": 4
+    }
+  },
+  "solidify_relative_materials": {
+    "vertices": 8,
+    "faces": 6,
+    "attributes": [
+      "position",
+      ".edge_verts",
+      ".corner_vert",
+      ".corner_edge",
+      ".select_vert",
+      ".select_poly",
+      "sharp_face",
+      ".select_edge",
+      "material_index"
+    ],
+    "unique_positions": 8,
+    "z_extent": [
+      -0.009999999776482582,
+      0.009999999776482582
+    ],
+    "material_face_counts": {
+      "0": 4,
+      "1": 1,
+      "2": 1
+    }
+  },
+  "bevel_cube": {
+    "vertices": 96,
+    "faces": 98,
+    "attributes": [
+      "custom_normal",
+      "sharp_face",
+      "position",
+      ".edge_verts",
+      ".corner_vert",
+      ".corner_edge"
+    ],
+    "unique_positions": 96,
+    "z_extent": [
+      -1,
+      1
+    ],
+    "material_face_counts": {
+      "0": 98
+    }
+  },
+  "bevel_weighted_normal": {
+    "vertices": 96,
+    "faces": 98,
+    "attributes": [
+      "__mod_weightednormals_faceweight",
+      "custom_normal",
+      "sharp_face",
+      "position",
+      ".edge_verts",
+      ".corner_vert",
+      ".corner_edge",
+      "sharp_edge"
+    ],
+    "unique_positions": 96,
+    "z_extent": [
+      -1,
+      1
+    ],
+    "material_face_counts": {
+      "0": 98
+    }
+  },
+  "enum_assignments": {
+    "BEVEL.offset_type": [
+      "OFFSET",
+      "WIDTH",
+      "DEPTH",
+      "PERCENT",
+      "ABSOLUTE"
+    ],
+    "BEVEL.limit_method": [
+      "NONE",
+      "ANGLE",
+      "WEIGHT",
+      "VGROUP"
+    ],
+    "BEVEL.miter_inner": [
+      "MITER_SHARP",
+      "MITER_ARC"
+    ],
+    "BEVEL.miter_outer": [
+      "MITER_SHARP",
+      "MITER_PATCH",
+      "MITER_ARC"
+    ],
+    "BEVEL.vmesh_method": [
+      "ADJ",
+      "CUTOFF"
+    ],
+    "BEVEL.face_strength_mode": [
+      "FSTR_NONE",
+      "FSTR_NEW",
+      "FSTR_AFFECTED",
+      "FSTR_ALL"
+    ],
+    "SOLIDIFY.solidify_mode": [
+      "EXTRUDE",
+      "NON_MANIFOLD"
+    ],
+    "SOLIDIFY.nonmanifold_thickness_mode": [
+      "FIXED",
+      "EVEN",
+      "CONSTRAINTS"
+    ],
+    "SOLIDIFY.nonmanifold_boundary_mode": [
+      "NONE",
+      "ROUND",
+      "FLAT"
+    ]
+  },
+  "assertions_passed": true,
+  "observed_on": "2026-12-05"
+}

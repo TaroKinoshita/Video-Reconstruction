@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F24",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Seven modifier and cache pages, two figures and one shape-key recipe with three native Blender cases.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "shape_key_transfer_preserve_variation",
+      "card": "cards/shape_key_transfer_preserve_variation.md",
+      "card_sha256": "93c7aeeb300a5f38f7828c700b1ec8c353afa19ce86a7d7544a89e4bc3e4e4cd",
+      "tags": [
+        "shape key transfer preserve variation",
+        "blend from shape relative delta",
+        "propagate to shapes overwrite"
+      ],
+      "search_phrases": [
+        "shape key transfer preserve variation"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "A shape correction replaces the existing expression",
+        "Propagating a vertex edit erases shape differences"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "NOT_APPLICABLE",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Native Edit Mode on one selected quad vertex and four relative shape keys.",
+      "mandatory_conditions": [
+        "Confirm the destination key, selected vertices, source shape and source Relative To key.",
+        "Choose absolute interpolation, relative offset or shared coordinates based on intended variation.",
+        "Verify the edited selected coordinates, unchanged control points and key links before checking playback."
+      ],
+      "application_checks": [
+        "Confirm the destination key, selected vertices, source shape and source Relative To key.",
+        "Choose absolute interpolation, relative offset or shared coordinates based on intended variation.",
+        "Verify the edited selected coordinates, unchanged control points and key links before checking playback."
+      ],
+      "detail_notes": "FEEDBACK_24_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_24_READING.md",
+      "source_sha256": {
+        "modeling/meshes/editing/vertex/blend_shape.html": "77564fb41382351e45a9844b89add4c8e72d0c23edd5418d5c67a987cf5336cb",
+        "modeling/meshes/editing/vertex/propagate_shapes.html": "2225517967e5772fab47ecf1e8565d3c790c482449146dffecb00f9d0e69d175",
+        "animation/shape_keys/shape_keys_panel.html": "6a3c237a5817eb2b5fe4f30b1fb9c41b2028dc1fb632b3b1edb3333740847b66"
+      },
+      "claims": [
+        {
+          "id": "three-shape-edit-outcomes",
+          "statement": "Absolute interpolation, additive reference delta and propagation produced different selected positions while preserving unselected coordinates.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/feedback_24_geometry_5_2_0.json#/measurement_summary",
+          "supporting_evidence_refs": [
+            "evidence/feedback_24_geometry_5_2_0.json#/cases"
+          ]
+        }
+      ]
+    }
+  ]
+}

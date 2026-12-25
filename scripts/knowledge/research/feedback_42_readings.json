@@ -1,0 +1,82 @@
+[
+  {
+    "page": "modeling/geometry_nodes/mesh/operations/dual_mesh.html",
+    "findings": "Dual exchanges faces and vertices, converting face attributes to point-domain values. Keep Boundaries rebuilds around open boundaries. The illustrated icosphere uses a dual plus normal offset for mostly hexagonal facets. General non-manifold input needs remeshing instead of relying on the boundary option."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/operations/edge_paths_to_curves.html",
+    "findings": "Traverse mesh paths from selected start vertices along a Next Vertex Index field, normally from Shortest Edge Paths. Outputs editable curve paths, as the socket figure confirms."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/operations/edge_paths_to_selection.html",
+    "findings": "Traverse a Next Vertex Index field from selected starts and return an edge-domain Boolean. Use Separate Geometry to keep the visited edges if curves are not needed."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/operations/extrude_mesh.html",
+    "findings": "Vertex extrusion adds edges; Edge adds quads, with winding dependent on source connectivity; Face creates boundary sides and removes back faces. Individual controls component grouping. Top and Side select different output elements. The supplied material example keys the new faces from those selections. Propagation illustrations identify neighbors used in edge averaging for vertex, edge, region and individual modes. IDs have no special treatment."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/operations/mesh_boolean.html",
+    "findings": "Difference subtracts operand two. Float lacks overlap support; Exact handles overlap with higher cost and can expose intersecting edges; Manifold needs manifold inputs except for the documented plane case. Enable Exact self-intersection or hole tolerance only for the corresponding geometry condition. The node figure selects Float."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/operations/mesh_to_density_grid.html",
+    "findings": "The result is a density field, with value inside, smaller voxel size for detail and Gradient Width for the interior-to-exterior ramp. It is not a signed-distance value. The screenshot names Density Grid output and the relevant controls."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/operations/mesh_to_sdf_grid.html",
+    "findings": "Negative values are inside and positive outside; near zero marks the boundary. Voxel Size controls resolution and Band Width sets active voxels near the surface. The narrow-band field differs from a dense arbitrary-distance query."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/operations/mesh_to_volume.html",
+    "findings": "Creates a fog volume with a grid named density. Amount samples approximately along the diagonal; Size uses explicit voxel dimensions. Interior Band Width bounds the interior contribution. The screenshot is in Amount mode."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/operations/split_edges.html",
+    "findings": "Splits selected edges and disconnects adjacent faces by duplicating edges. Topology can constrain the exact number split. A split is not a thick gap or material removal."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/primitives/curve_line.html",
+    "findings": "A two-point poly spline uses Start and End in Points mode, or Start, normalized direction and explicit length in Direction mode. The supplied figure shows Points mode."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/primitives/curve_spiral.html",
+    "findings": "Polyline spiral Resolution is points per turn. Start/end radii interpolate linearly over all rotations, Height is axial extent, and Reverse changes winding. The settings describe a guide curve, without any swept cross section."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/primitives/quadrilateral.html",
+    "findings": "Rectangle, parallelogram, trapezoid, kite and manual four-point modes give different width and offset controls. The screenshot shows Rectangle. Manual points form a cyclic poly spline."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/primitives/star.html",
+    "findings": "Interleaves two groups of points on inner and outer radii. Twist rotates the inner group; Outer Points selects the outer group's alternating indices. The inner radius can exceed the nominal outer radius."
+  },
+  {
+    "page": "modeling/geometry_nodes/geometry/write/index.html",
+    "findings": "The index separates geometry-level metadata (name and bundle), per-element identity and position, and selection. Check the context of each write operation."
+  },
+  {
+    "page": "modeling/geometry_nodes/geometry/write/set_geometry_bundle.html",
+    "findings": "Stores a typed bundle beside geometry without changing its shape, for retrieval from Get Geometry Bundle. The figure illustrates the separate Bundle and Geometry sockets."
+  },
+  {
+    "page": "modeling/geometry_nodes/geometry/write/set_selection.html",
+    "findings": "A Tool-context node sets the indicated geometry domain to true/false selection from a Boolean field; false explicitly deselects. It is not a modifier-time mesh topology operation."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/text/find_in_string.html",
+    "findings": "Find in String returns the occurrence count and starting index of the first match in the selected search direction. From End returns the start of the last match. Check Count on misses before using the index."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/text/match_string.html",
+    "findings": "Starts With, Ends With and Contains return a Boolean against a key. The screenshot shows Starts With. Name matching can select conventional labels but does not demonstrate a part's geometric identity."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/text/replace_string.html",
+    "findings": "Find and Replace swaps occurrences of a substring. The illustrated graph replaces typed backslash-n text with a real line break before String to Curves and Fill Curve."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/text/reverse_string.html",
+    "findings": "Reverse String outputs characters in reverse order. The screenshot shows an input and output string socket. This is separate from changing curve direction or typographic layout."
+  }
+]

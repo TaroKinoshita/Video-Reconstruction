@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "06B",
+  "status": "local_metadata_only_no_server",
+  "coverage": "Only three new 06B cards; separate 06A registry has three more. Remaining cards not normalized.",
+  "alias_status": "Project vocabulary, not model/retrieval-quality evaluated.",
+  "entries": [
+    {
+      "id": "surface_scatter",
+      "card": "cards/surface_scatter.md",
+      "card_sha256": "79758eb8669a5b1d1626d5b8ed26c65d5f1d28f0021d20b210f0728732c5cd37",
+      "tags": [
+        "scatter",
+        "density",
+        "poisson",
+        "surface",
+        "spacing"
+      ],
+      "japanese_aliases": [
+        "配置",
+        "散布",
+        "点間距離"
+      ],
+      "symptoms": [
+        "Random objects overlap",
+        "Poisson density assignment has no effect"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "Static local GN/data-API fixtures; only selected Cycles CPU renders checked. No cross-version/semantic identity certification.",
+      "mandatory_conditions": [
+        "Needs mesh faces; set method before choosing active density sockets.",
+        "Poisson center spacing is not a shape collision guarantee; physical units/owner transforms must be established."
+      ],
+      "source_sha256": {
+        "modeling/geometry_nodes/point/distribute_points_on_faces.html": "102d25a8e525e1e152f77eb3f9376dec4f64d8ea5eb3609398242133ecfa8146",
+        "modeling/geometry_nodes/instances/instance_on_points.html": "f2e1f921e6c8af641eb7265c4a67d057c53577df1be506096bb37e437a667ca1",
+        "modeling/geometry_nodes/instances/rotate_instances.html": "1c1775ba35b124f9884c691d3f0049d859c90700c6b92a6c76c138de7dccefde",
+        "modeling/geometry_nodes/instances/scale_instances.html": "81b67755fff8b4376897850b783ee130d8a9679ca4d92a54b88d52dc85107acd"
+      },
+      "claims": [
+        {
+          "id": "poisson-distance",
+          "statement": "The local Poisson fixture met its .34-unit center spacing target.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/scatter_probe_5_2_0.json#/distribution/poisson"
+        },
+        {
+          "id": "same-seed-points",
+          "statement": "Unchanged Random graph/seed generated identical positions in repeated evaluations.",
+          "documented": true,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/scatter_probe_5_2_0.json#/distribution"
+        }
+      ],
+      "detail_notes": "SCATTER_READING.md",
+      "pitfalls_and_checks": "SCATTER_PITFALLS.md"
+    },
+    {
+      "id": "stable_random_variation",
+      "card": "cards/stable_random_variation.md",
+      "card_sha256": "877ab7d8373bad69d1742f7bf830da584506686f8424802eb0371f14a6b282ae",
+      "tags": [
+        "random",
+        "id",
+        "index",
+        "field context",
+        "delete"
+      ],
+      "japanese_aliases": [
+        "乱数",
+        "要素ID",
+        "削除後の変化"
+      ],
+      "symptoms": [
+        "Remaining objects change size after deleting one",
+        "All random values match"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "Static local GN/data-API fixtures; only selected Cycles CPU renders checked. No cross-version/semantic identity certification.",
+      "mandatory_conditions": [
+        "ID falls back to Index when absent; field evaluation stage/domain matters.",
+        "Set ID from Index before deletion preserves that established order, not semantic identity across arbitrary regeneration."
+      ],
+      "source_sha256": {
+        "modeling/geometry_nodes/fields.html": "db26509d45d7b28e610e339fa4faf58e7f2c3c81fc166652dc873c89eadb5edd",
+        "modeling/geometry_nodes/utilities/random_value.html": "9f437024782dd05518415e1e9fa6ba041715fcc0efd93461271d03785dac31a1",
+        "modeling/geometry_nodes/geometry/write/set_id.html": "c42e514c36d86d494452e0d94867b2db3c8be5567118668a43d9730442a5c134",
+        "modeling/geometry_nodes/geometry/read/id.html": "4d579a2c0419d335bb0451056b5a945f7c2c18b76c977ab2047cffc26a5e018a",
+        "modeling/geometry_nodes/geometry/read/input_index.html": "a8d833c4c61ae17161c0830e144c101524b8f078477d808b2993ae74b7cd0440",
+        "modeling/geometry_nodes/attribute/store_named_attribute.html": "f89c511a3d4737acdb972fc9a821fe1a196bd3cca29287154df55660327b8590"
+      },
+      "claims": [
+        {
+          "id": "survivor-variation",
+          "statement": "Five survivors retained exact values with pre-deletion IDs, but all five changed without IDs.",
+          "documented": true,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/scatter_probe_5_2_0.json#/identity_fields"
+        },
+        {
+          "id": "saved-before-delete",
+          "statement": "Storing the random value before deletion preserved the survivor values without IDs.",
+          "documented": true,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/scatter_probe_5_2_0.json#/identity_fields/samples/captured_before_delete"
+        }
+      ],
+      "detail_notes": "SCATTER_READING.md",
+      "pitfalls_and_checks": "SCATTER_PITFALLS.md"
+    },
+    {
+      "id": "gn_editable_output",
+      "card": "cards/gn_editable_output.md",
+      "card_sha256": "0963ae89886d9dd4ef610698f00a64f0c54c47ceb8ae72ebacb0037bbe594ef7",
+      "tags": [
+        "realize",
+        "separate objects",
+        "geometry nodes",
+        "editable",
+        "generator"
+      ],
+      "japanese_aliases": [
+        "実体化",
+        "個別編集",
+        "二重生成"
+      ],
+      "symptoms": [
+        "Make Instances Real leaves duplicate generated geometry",
+        "Realize node leaves only one Object"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "Static local GN/data-API fixtures; only selected Cycles CPU renders checked. No cross-version/semantic identity certification.",
+      "mandatory_conditions": [
+        "Realize Instances node produces geometry in the owner; separate Objects require a different operation.",
+        "GN remained active after Object extraction in this local fixture; disable generator output and copy required meshes."
+      ],
+      "source_sha256": {
+        "modeling/geometry_nodes/instances/instance_on_points.html": "f2e1f921e6c8af641eb7265c4a67d057c53577df1be506096bb37e437a667ca1",
+        "modeling/geometry_nodes/instances/realize_instances.html": "a6f70eeb128551d6b13614c8929b05112ba61683cc26fe35f0af5c185b4c63a9",
+        "modeling/geometry_nodes/input/scene/object_info.html": "46c3a1db36da2b19b727a6f16849656db94b18e8b07c45b458f28644bf7de998"
+      },
+      "claims": [
+        {
+          "id": "one-realized-owner",
+          "statement": "GN realization produced one 192-vertex owner mesh, not separate prop Objects.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/scatter_probe_5_2_0.json#/node_realization"
+        },
+        {
+          "id": "gn-generator-retained",
+          "statement": "Object extraction left 24 generated instances until the retained modifier was disabled.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/scatter_probe_5_2_0.json#/objects_from_instances"
+        },
+        {
+          "id": "editable-output-preserved",
+          "statement": "Repaired output used 24 unique prop meshes with preserved matrices and visually matching arrangement.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/scatter_renders_5_2_0.json#/appearance_comparisons/scatter_objects",
+          "supporting_evidence_refs": [
+            "evidence/scatter_probe_5_2_0.json#/objects_from_instances/explicit_repair"
+          ]
+        }
+      ],
+      "detail_notes": "SCATTER_READING.md",
+      "pitfalls_and_checks": "SCATTER_PITFALLS.md"
+    }
+  ]
+}

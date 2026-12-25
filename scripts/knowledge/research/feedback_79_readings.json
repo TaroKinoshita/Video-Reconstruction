@@ -1,0 +1,114 @@
+[
+  {
+    "page": "modeling/curves_new/curve_display.html",
+    "findings": "Curve Edit Mode Overlays controls Bézier handle visibility. None hides handles, Selected reveals handles of the active selection and All shows every handle. This changes presentation."
+  },
+  {
+    "page": "modeling/curves_new/editing/control_points.html",
+    "findings": "Extrude duplicates a point and connects it to the original. Auto handles become Aligned when moved and Vector becomes Free. Aligned keeps a common line, and Free edits each side independently. Tilt twists normals and interpolates along the curve. Clear Tilt restores its default."
+  },
+  {
+    "page": "modeling/curves_new/editing/curves.html",
+    "findings": "Radius interpolates width along the curve and the figure shows a pinch at zero. Set Attribute writes one value to selected elements. Set Curve Type may change shape and point count. NURBS-to-Bézier requires at least six points and can truncate groups incomplete by threes. Toggle Cyclic connects the endpoints and uses their handles. Split can duplicate an isolated point while Separate creates a new object."
+  },
+  {
+    "page": "modeling/curves_new/editing/index.html",
+    "findings": "Routes Edit Mode operations for curves, points and segments, and points to Curves Sculpting as another editing context."
+  },
+  {
+    "page": "modeling/curves_new/editing/segments.html",
+    "findings": "Each Subdivide cut inserts one control point per selected segment. Switch Direction reverses evaluation order and endpoint roles, which can affect path, taper and bevel behavior."
+  },
+  {
+    "page": "modeling/curves_new/index.html",
+    "findings": "Routes the newer Curves object type, its hair primitives, spline editing, tools, selection, attributes and display. Use the separate legacy Curves pages when the object type differs."
+  },
+  {
+    "page": "modeling/curves_new/primitives.html",
+    "findings": "Empty Hair assigns the active mesh as Surface, parents the new Curves object to it and adds a Geometry Nodes deformation modifier. Fur uses the bundled Hair node groups to set up selected objects."
+  },
+  {
+    "page": "modeling/curves_new/properties.html",
+    "findings": "Surface and Surface UV Map define curve anchoring. After surface UV changes, Snap to Nearest Surfaces reattaches curves. The active spline exposes Cyclic, NURBS knot mode and order, and evaluation Resolution for supported smooth spline types. The figures show closed evaluation and the change in shape from reducing NURBS order."
+  },
+  {
+    "page": "modeling/curves_new/selecting.html",
+    "findings": "Hair Curves selection operates on control points or whole curves. More and Less follow connected neighbors within a curve. Linked Pick works from the point under the cursor. Endpoints requires Control Point mode. Random selection has a seed and probability."
+  },
+  {
+    "page": "modeling/curves_new/structure.html",
+    "findings": "A Curves object can contain multiple splines. Poly connects points directly, Bézier uses handles, NURBS uses weights and knots, and Catmull Rom passes through each point using neighboring positions to derive the tangent. The handle examples show why selected colors alone do not identify handle type."
+  },
+  {
+    "page": "modeling/curves_new/tools/draw.html",
+    "findings": "Freehand fitting offers Refit for closer results and Split for speed. Tolerance and corner detection control smoothness and corners. Radius can follow pressure and taper. Surface depth can project onto selected geometry with fixed or radius-scaled offset. Only First locks the depth from the start and exposes drawing-plane options."
+  },
+  {
+    "page": "modeling/curves_new/tools/index.html",
+    "findings": "Routes the Draw and Curve Pen tools and the Edit Mode toolbar."
+  },
+  {
+    "page": "modeling/curves_new/tools/pen.html",
+    "findings": "Click extrudes a Vector point and Shift-click creates Auto. Ctrl-click inserts on a segment or deletes an existing point. Dragging a segment adjusts handles with endpoints fixed. Click endpoints to close. Handle dragging supports Free or Align, whole-point move and 45-degree angle increments."
+  },
+  {
+    "page": "modeling/curves_new/tools/toolbar.html",
+    "findings": "Alongside selection and transforms, the toolbar includes Draw, Radius and Tilt. Radius sets point thickness and Tilt twists the evaluated frame around the curve axis."
+  },
+  {
+    "page": "modeling/empties.html",
+    "findings": "Empties have transforms without renderable geometry. Image display supports origin offset, depth ordering, one or both sides, projection type and opacity. The figures show empty-driven array offset and a Track To camera target. Apply Scale folds the most-scaled axis into Display Size rather than baking nonuniform geometry."
+  },
+  {
+    "page": "modeling/index.html",
+    "findings": "Routes object types, geometry editing, UVs, modifiers, Geometry Nodes and transformation. Both Curves and Curves (New) have distinct sections."
+  },
+  {
+    "page": "modeling/introduction.html",
+    "findings": "Modeling tools depend on object type and mode. Edit Mode directly changes selected object data, and multi-object editing handles more than one object in a supported mode."
+  },
+  {
+    "page": "modeling/point_cloud/editing.html",
+    "findings": "Transform selected points in Edit Mode. Duplicate copies all attributes, Set Attribute writes a uniform active attribute, Delete removes selected points and Separate creates another point-cloud object from the selection. Mesh conversion is available for other editing workflows."
+  },
+  {
+    "page": "modeling/point_cloud/index.html",
+    "findings": "Point-cloud objects represent independent 3D samples from scans or other sparse datasets. The Suzanne figure shows points without a connecting surface. Each point can store its own attributes."
+  },
+  {
+    "page": "modeling/point_cloud/properties.html",
+    "findings": "Point-domain attributes include local position, radius, color, id and velocity. Examples of custom types include byte color, strings and vectors. Object-level custom properties are distinct from point attributes. Duplicating points copies attributes, so check id uniqueness if downstream processing requires it."
+  },
+  {
+    "page": "modeling/point_cloud/selecting.html",
+    "findings": "Use all, none, invert or a seeded probabilistic selection in Edit Mode. A probability of 0.25 selects roughly one quarter of the available points."
+  },
+  {
+    "page": "modeling/point_cloud/tools.html",
+    "findings": "The Edit Mode toolbar offers box, circle and lasso selection plus translation, rotation, scaling, Scale Cage, annotation and measurement."
+  },
+  {
+    "page": "modeling/transform/index.html",
+    "findings": "Routes the basic transform operators and the modal controls for constraints, snapping and viewport navigation."
+  },
+  {
+    "page": "modeling/transform/introduction.html",
+    "findings": "Introduces Move, Rotate, Scale, Align to View and Mirror. The affected elements and available axes depend on the editing context."
+  },
+  {
+    "page": "modeling/transform/modal_map.html",
+    "findings": "Repeat an axis key to switch between the current transform frame and its alternate as documented, and a third press clears the constraint. Shift excludes the named axis to constrain to a plane. Ctrl toggles snapping temporarily, B sets a new Snap Base and A adds a target to the average. Repeated targets get more weight. Alt enables navigation during a transform under the relevant keymap option."
+  },
+  {
+    "page": "modeling/volumes/index.html",
+    "findings": "Routes OpenVDB data, viewport display and rendering options for volume objects."
+  },
+  {
+    "page": "modeling/volumes/introduction.html",
+    "findings": "Volume objects can reference OpenVDB files or a numbered sequence. Principled Volume defaults to density, color and temperature grids, so match grid names explicitly for other sources. The supplied cloud comparison contrasts wireframe boxes, Workbench and the Cycles look. The article notes dense rendering implications and no import of VDB points."
+  },
+  {
+    "page": "modeling/volumes/properties.html",
+    "findings": "Browse named VDB grids and set sequence Start, Frames, Offset and Clip, Extend, Repeat or Ping-Pong. Viewport Density and slice controls affect inspection, while the shader determines rendered density. Object versus World Space changes scaling behavior. Cycles exposes clipping, precision and velocity grids, using one vector grid or matching scalar X/Y/Z suffixes, with per-frame or per-second units."
+  }
+]

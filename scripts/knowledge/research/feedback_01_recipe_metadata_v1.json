@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F01",
+  "status": "local_metadata_served_by_pilot_0.2",
+  "coverage": "Two inferred recipe cards with bounded controls.",
+  "alias_status": "Human vocabulary; not externally evaluated.",
+  "entries": [
+    {
+      "id": "straight_veneer",
+      "card": "cards/straight_veneer.md",
+      "card_sha256": "47e8489759b38407ba851b7baffed7ef07eaffcf0ffc41f9462ccaab669ed4db",
+      "tags": [
+        "wood",
+        "veneer",
+        "cabinet",
+        "furniture",
+        "straight grain",
+        "material"
+      ],
+      "japanese_aliases": [
+        "直線的な木目",
+        "突板",
+        "家具の木目"
+      ],
+      "symptoms": [
+        "Wood grain looks wavy or painted",
+        "Furniture veneer looks like distorted rings"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Original narrow controls; broad real-scene/material/botanical applicability unvalidated.",
+      "mandatory_conditions": [
+        "Choose intended wood cut and per-part grain axes; check unit object scale and actual coordinate binding.",
+        "Numbers are specimen-specific project choices, not species/finish defaults; inspect final output size and end/side faces."
+      ],
+      "application_checks": [
+        "Record actual panel dimensions, mesh local grain axis, Object scale and Mapping vector binding before choosing frequencies.",
+        "Measure visible stripe spacing at final resolution; compare quiet straight-grain goal with result, including side/top. Do not repair by blindly adding distortion.",
+        "Inspect Base Color/Metallic/Roughness and bump separately; fixture has no bump or end-grain solution."
+      ],
+      "source_sha256": {
+        "render/shader_nodes/textures/noise.html": "d2315f3c800722795dad622ef4b385c50d721235c66509160cb5cf0811fc4648",
+        "render/shader_nodes/textures/wave.html": "4a04af5ec9b96da82ba73fd21b457339f37cc7b4d95756ef99e0cfc2a54f8c2b",
+        "render/shader_nodes/utilities/vector/mapping.html": "f383666441aa61cfd9c0aaa9886a7c8ed9837783e30d74391eaab27d2846f3c5"
+      },
+      "detail_notes": "FEEDBACK_01_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_01_READING.md",
+      "claims": [
+        {
+          "id": "pattern-control",
+          "statement": "Matched-panel comparison showed wavy bands in adapted legacy rings and straighter streaks in elongated Noise; no calibrated realism claim.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_01_summary_5_2_0.json#/cases/straight_veneer",
+          "supporting_evidence_refs": [
+            "evidence/feedback_01_summary_5_2_0.json#/readback"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "broadleaf_houseplant",
+      "card": "cards/broadleaf_houseplant.md",
+      "card_sha256": "1aeccdb6ae4d282ef4f63d3fd9a040c8708e6409a4b40f56ea81e9b0525d1ee0",
+      "tags": [
+        "plant",
+        "houseplant",
+        "leaf",
+        "foliage",
+        "fold",
+        "droop",
+        "editable"
+      ],
+      "japanese_aliases": [
+        "観葉植物",
+        "葉が平たい",
+        "葉の垂れ"
+      ],
+      "symptoms": [
+        "Leaves look like flat ovals",
+        "Plant canopy is sparse and generic"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Original narrow controls; broad real-scene/material/botanical applicability unvalidated.",
+      "mandatory_conditions": [
+        "Use an intended leaf outline/growth reference and real plant/output scale; generic equations do not define a botanical species.",
+        "Preserve required Object/mesh editability; test thickness, silhouette, petiole attachment and self-intersection separately. A closed mesh is insufficient."
+      ],
+      "application_checks": [
+        "Record leaf length/width, midrib-to-edge height and tip droop in mesh coordinates; inspect side/rear silhouette before material polish.",
+        "Query evaluated boundary/nonmanifold and zero-area counts after Solidify; check self-intersections and petiole/stem attachment separately.",
+        "Count Object identities and unique mesh datablocks when independent edits are required; inspect canopy gaps, species habit and output-size leaf coverage."
+      ],
+      "source_sha256": {
+        "modeling/meshes/editing/mesh/transform/bend.html": "82bac5c9005345d5bccc1f0dc2ad543f77dda1d8cb1b3e33c7efe7d24141b256",
+        "modeling/meshes/editing/mesh/transform/shear.html": "8ef3fadc0cd2e5ca42f6a4a7e87db05b9d2f666295ed71cf9e838a57bf829536",
+        "modeling/geometry_nodes/mesh/primitives/grid.html": "9e5809f4b1169e421033ec3e744fe9ef96869c74a3e4ca89422537d9adcef478",
+        "modeling/geometry_nodes/instances/randomize_transforms.html": "8013396b9ff6d6f49e33f73b02392a5c48c5289f4c94fcefba308e5dde991152",
+        "modeling/geometry_nodes/instances/instance_on_elements.html": "866383d52306e762520a811408fd27c446e9c72844e107354e15ca66ed6fee7e",
+        "modeling/curves/properties/active_spline.html": "4779e9ede533a0fad86d39a66b0da98daf1f63d6f3dd0170a328131f11240b9b",
+        "modeling/modifiers/generate/solidify.html": "8f3a2a8d1662c3ef29a81d48e322e57fe25c162e78206141673f6f14a43877dc"
+      },
+      "detail_notes": "FEEDBACK_01_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_01_READING.md",
+      "claims": [
+        {
+          "id": "fold-versus-flat",
+          "statement": "Flat/folded controls had localZ ranges0/about0.216m with57vertices/48faces and zero degenerate source faces.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_01_summary_5_2_0.json#/cases/folded_leaf",
+          "supporting_evidence_refs": [
+            "evidence/feedback_01_summary_5_2_0.json#/readback"
+          ]
+        },
+        {
+          "id": "closed-independent-leaves",
+          "statement": "24separate leaves/24unique meshes reopened; each evaluated leaf had zero boundary/nonmanifold edges in this fixture.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_01_summary_5_2_0.json#/plant",
+          "supporting_evidence_refs": [
+            "evidence/feedback_01_summary_5_2_0.json#/readback"
+          ]
+        }
+      ]
+    }
+  ]
+}

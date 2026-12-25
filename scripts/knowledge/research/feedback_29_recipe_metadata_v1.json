@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F29",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Ten sampling and selection pages, eleven figures and one camera-screen depth recipe with five runtime probes.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "camera_screen_depth_roundtrip",
+      "card": "cards/camera_screen_depth_roundtrip.md",
+      "card_sha256": "acae87efaef7eff85e93c2c1001f75ae6a1c72cf60a41477c9a1098bffbff72f",
+      "tags": [
+        "camera screen depth round trip",
+        "3d to screen space coordinate conversion",
+        "orthographic screen to 3d wrong depth"
+      ],
+      "search_phrases": [
+        "camera screen depth round trip"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "A translated mesh projects to the wrong image position",
+        "Orthographic reconstructed points are at the wrong depth"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "NOT_APPLICABLE",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Installed Geometry Nodes Essentials camera groups with one fixed camera per projection type and five probes.",
+      "mandatory_conditions": [
+        "Use explicit world positions for projection and verify the reconstruction output space against the owner transform.",
+        "Check signed axial depth, screen bounds and clipping independently before trusting a reconstructed point.",
+        "Round-trip known points for each camera type and use a verified orthographic reconstruction when the bundled group does not match."
+      ],
+      "application_checks": [
+        "Use explicit world positions for projection and verify the reconstruction output space against the owner transform.",
+        "Check signed axial depth, screen bounds and clipping independently before trusting a reconstructed point.",
+        "Round-trip known points for each camera type and use a verified orthographic reconstruction when the bundled group does not match."
+      ],
+      "detail_notes": "FEEDBACK_29_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_29_READING.md",
+      "source_sha256": {
+        "modeling/geometry_nodes/utilities/vector/3d_to_screen_space.html": "0bf97804c95d15dac644fe60bf38f70fd13b4d89d3fb3a6164506c363451f2ea",
+        "modeling/geometry_nodes/utilities/vector/screen_space_to_3d.html": "2802f4237bcce05eac6ac21b61e592269bbcf7797ed9b1f49352ea27c520a672",
+        "modeling/geometry_nodes/utilities/vector/project_with_depth.html": "3ca80ac5c256b8f4e2448f5861c47874dc9a660d568f492ae0bda5e2e36a79ed"
+      },
+      "claims": [
+        {
+          "id": "camera-type-and-coordinate-roundtrip",
+          "statement": "Unclamped forward perspective points round-tripped with world input. Behind-camera depth lost its sign and the tested orthographic inverse did not reproduce Z.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/feedback_29_geometry_5_2_0.json#/measurement_summary",
+          "supporting_evidence_refs": [
+            "evidence/feedback_29_geometry_5_2_0.json#/cases",
+            "evidence/feedback_29_geometry_5_2_0.json#/orthographic_python_control"
+          ]
+        }
+      ]
+    }
+  ]
+}

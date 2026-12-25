@@ -1,0 +1,629 @@
+{
+  "version": "5.2.0 LTS",
+  "schemas": {
+    "SubsurfModifier": [
+      {
+        "id": "uv_smooth",
+        "type": "ENUM",
+        "description": "Controls how smoothing is applied to UVs",
+        "enum": [
+          "NONE",
+          "PRESERVE_CORNERS",
+          "PRESERVE_CORNERS_AND_JUNCTIONS",
+          "PRESERVE_CORNERS_JUNCTIONS_AND_CONCAVE",
+          "PRESERVE_BOUNDARIES",
+          "SMOOTH_ALL"
+        ]
+      },
+      {
+        "id": "quality",
+        "type": "INT",
+        "description": "Accuracy of vertex positions, lower value is faster but less precise"
+      },
+      {
+        "id": "boundary_smooth",
+        "type": "ENUM",
+        "description": "Controls how open boundaries are smoothed",
+        "enum": [
+          "PRESERVE_CORNERS",
+          "ALL"
+        ]
+      },
+      {
+        "id": "subdivision_type",
+        "type": "ENUM",
+        "description": "Select type of subdivision algorithm",
+        "enum": [
+          "CATMULL_CLARK",
+          "SIMPLE"
+        ]
+      },
+      {
+        "id": "levels",
+        "type": "INT",
+        "description": "Number of subdivisions to perform in the 3D viewport"
+      },
+      {
+        "id": "render_levels",
+        "type": "INT",
+        "description": "Number of subdivisions to perform when rendering"
+      },
+      {
+        "id": "show_only_control_edges",
+        "type": "BOOLEAN",
+        "description": "Skip displaying interior subdivided edges"
+      },
+      {
+        "id": "use_creases",
+        "type": "BOOLEAN",
+        "description": "Use mesh crease information to sharpen edges or corners"
+      },
+      {
+        "id": "use_custom_normals",
+        "type": "BOOLEAN",
+        "description": "Interpolates existing custom normals to resulting mesh"
+      },
+      {
+        "id": "use_limit_surface",
+        "type": "BOOLEAN",
+        "description": "Place vertices at the surface that would be produced with infinite levels of subdivision (smoothest possible shape)"
+      },
+      {
+        "id": "use_adaptive_subdivision",
+        "type": "BOOLEAN",
+        "description": "Adaptively subdivide mesh based on camera distance"
+      },
+      {
+        "id": "adaptive_space",
+        "type": "ENUM",
+        "description": "How to adaptively subdivide the mesh",
+        "enum": [
+          "PIXEL",
+          "OBJECT"
+        ]
+      },
+      {
+        "id": "adaptive_pixel_size",
+        "type": "FLOAT",
+        "description": "Target polygon pixel size for adaptive subdivision"
+      },
+      {
+        "id": "adaptive_object_edge_length",
+        "type": "FLOAT",
+        "description": "Target object space edge length for adaptive subdivision"
+      },
+      {
+        "id": "open_adaptive_subdivision_panel",
+        "type": "BOOLEAN",
+        "description": ""
+      },
+      {
+        "id": "open_advanced_panel",
+        "type": "BOOLEAN",
+        "description": ""
+      }
+    ],
+    "DisplaceModifier": [
+      {
+        "id": "vertex_group",
+        "type": "STRING",
+        "description": "Name of Vertex Group which determines influence of modifier per point"
+      },
+      {
+        "id": "mid_level",
+        "type": "FLOAT",
+        "description": "Material value that gives no displacement"
+      },
+      {
+        "id": "strength",
+        "type": "FLOAT",
+        "description": "Amount to displace geometry"
+      },
+      {
+        "id": "direction",
+        "type": "ENUM",
+        "description": "",
+        "enum": [
+          "X",
+          "Y",
+          "Z",
+          "NORMAL",
+          "CUSTOM_NORMAL",
+          "RGB_TO_XYZ"
+        ]
+      },
+      {
+        "id": "space",
+        "type": "ENUM",
+        "description": "",
+        "enum": [
+          "LOCAL",
+          "GLOBAL"
+        ]
+      },
+      {
+        "id": "invert_vertex_group",
+        "type": "BOOLEAN",
+        "description": "Invert vertex group influence"
+      },
+      {
+        "id": "texture",
+        "type": "POINTER",
+        "description": ""
+      },
+      {
+        "id": "texture_coords",
+        "type": "ENUM",
+        "description": "",
+        "enum": [
+          "LOCAL",
+          "GLOBAL",
+          "OBJECT",
+          "UV"
+        ]
+      },
+      {
+        "id": "uv_layer",
+        "type": "STRING",
+        "description": "UV map name"
+      },
+      {
+        "id": "texture_coords_object",
+        "type": "POINTER",
+        "description": "Object to set the texture coordinates"
+      },
+      {
+        "id": "texture_coords_bone",
+        "type": "STRING",
+        "description": "Bone to set the texture coordinates"
+      }
+    ],
+    "ScrewModifier": [
+      {
+        "id": "object",
+        "type": "POINTER",
+        "description": "Object to define the screw axis"
+      },
+      {
+        "id": "steps",
+        "type": "INT",
+        "description": "Number of steps in the revolution"
+      },
+      {
+        "id": "render_steps",
+        "type": "INT",
+        "description": "Number of steps in the revolution"
+      },
+      {
+        "id": "iterations",
+        "type": "INT",
+        "description": "Number of times to apply the screw operation"
+      },
+      {
+        "id": "axis",
+        "type": "ENUM",
+        "description": "Screw axis",
+        "enum": [
+          "X",
+          "Y",
+          "Z"
+        ]
+      },
+      {
+        "id": "angle",
+        "type": "FLOAT",
+        "description": "Angle of revolution"
+      },
+      {
+        "id": "screw_offset",
+        "type": "FLOAT",
+        "description": "Offset the revolution along its axis"
+      },
+      {
+        "id": "merge_threshold",
+        "type": "FLOAT",
+        "description": "Limit below which to merge vertices"
+      },
+      {
+        "id": "use_normal_flip",
+        "type": "BOOLEAN",
+        "description": "Flip normals of lathed faces"
+      },
+      {
+        "id": "use_normal_calculate",
+        "type": "BOOLEAN",
+        "description": "Calculate the order of edges (needed for meshes, but not curves)"
+      },
+      {
+        "id": "use_object_screw_offset",
+        "type": "BOOLEAN",
+        "description": "Use the distance between the objects to make a screw"
+      },
+      {
+        "id": "use_merge_vertices",
+        "type": "BOOLEAN",
+        "description": "Merge adjacent vertices (screw offset must be zero)"
+      },
+      {
+        "id": "use_smooth_shade",
+        "type": "BOOLEAN",
+        "description": "Output faces with smooth shading rather than flat shaded"
+      },
+      {
+        "id": "use_stretch_u",
+        "type": "BOOLEAN",
+        "description": "Stretch the U coordinates between 0 and 1 when UVs are present"
+      },
+      {
+        "id": "use_stretch_v",
+        "type": "BOOLEAN",
+        "description": "Stretch the V coordinates between 0 and 1 when UVs are present"
+      }
+    ],
+    "SkinModifier": [
+      {
+        "id": "branch_smoothing",
+        "type": "FLOAT",
+        "description": "Smooth complex geometry around branches"
+      },
+      {
+        "id": "use_smooth_shade",
+        "type": "BOOLEAN",
+        "description": "Output faces with smooth shading rather than flat shaded"
+      },
+      {
+        "id": "use_x_symmetry",
+        "type": "BOOLEAN",
+        "description": "Avoid making unsymmetrical quads across the X axis"
+      },
+      {
+        "id": "use_y_symmetry",
+        "type": "BOOLEAN",
+        "description": "Avoid making unsymmetrical quads across the Y axis"
+      },
+      {
+        "id": "use_z_symmetry",
+        "type": "BOOLEAN",
+        "description": "Avoid making unsymmetrical quads across the Z axis"
+      }
+    ]
+  },
+  "native_curve_to_tube_node": false,
+  "tube_assets": [
+    "Curve to Tube"
+  ],
+  "preliminary_class_attribute_lookup": {
+    "mesh_skin_vertices": false
+  },
+  "confirmed_instance_observations": {
+    "version": "5.2.0 LTS",
+    "mesh_skin_vertices_instance_exists": true,
+    "mesh_properties": [
+      "skin_vertices",
+      "attributes",
+      "color_attributes",
+      "use_remesh_preserve_attributes"
+    ],
+    "attributes": [
+      {
+        "name": ".select_vert",
+        "type": "BOOLEAN",
+        "domain": "POINT"
+      },
+      {
+        "name": "position",
+        "type": "FLOAT_VECTOR",
+        "domain": "POINT"
+      },
+      {
+        "name": ".select_edge",
+        "type": "BOOLEAN",
+        "domain": "EDGE"
+      },
+      {
+        "name": ".edge_verts",
+        "type": "INT32_2D",
+        "domain": "EDGE"
+      },
+      {
+        "name": "sharp_face",
+        "type": "BOOLEAN",
+        "domain": "FACE"
+      }
+    ],
+    "skin_layers": 1,
+    "skin_vertex_properties": [
+      {
+        "id": "rna_type",
+        "type": "POINTER"
+      },
+      {
+        "id": "radius",
+        "type": "FLOAT"
+      },
+      {
+        "id": "use_root",
+        "type": "BOOLEAN"
+      },
+      {
+        "id": "use_loose",
+        "type": "BOOLEAN"
+      }
+    ],
+    "radius": [
+      0.25,
+      0.25
+    ],
+    "material_displacement_properties": [
+      {
+        "id": "displacement_method",
+        "type": "ENUM",
+        "enum": [
+          "BUMP",
+          "DISPLACEMENT",
+          "BOTH"
+        ]
+      },
+      {
+        "id": "max_vertex_displacement",
+        "type": "FLOAT",
+        "enum": null
+      }
+    ]
+  },
+  "curve_to_tube_asset": {
+    "version": "5.2.0 LTS",
+    "native_node_creation": false,
+    "asset": "Curve to Tube",
+    "inputs": [
+      {
+        "name": "Mesh",
+        "id": "Socket_1",
+        "in_out": "OUTPUT",
+        "socket_type": "NodeSocketGeometry"
+      },
+      {
+        "name": "Curve",
+        "id": "Socket_0",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketGeometry"
+      },
+      {
+        "name": "Scale",
+        "id": "Socket_5",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketFloat",
+        "value": 0.10000000149011612
+      },
+      {
+        "name": "Profile Mode",
+        "id": "Socket_4",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketMenu",
+        "value": "Round",
+        "enum": [
+          "Round",
+          "Custom"
+        ]
+      },
+      {
+        "name": "Profile Input",
+        "id": "Socket_26",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketMenu",
+        "value": "Object",
+        "enum": [
+          "Object",
+          "Geometry"
+        ]
+      },
+      {
+        "name": "Profile Object",
+        "id": "Socket_3",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketObject",
+        "value": null
+      },
+      {
+        "name": "Profile Geometry",
+        "id": "Socket_27",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketGeometry"
+      },
+      {
+        "name": "Profile Resolution",
+        "id": "Socket_2",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketInt",
+        "value": 8
+      },
+      {
+        "name": "Shade Smooth",
+        "id": "Socket_11",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketBool",
+        "value": true
+      },
+      {
+        "name": "Resample",
+        "id": "Socket_36",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketBool",
+        "value": true
+      },
+      {
+        "name": "Resample Mode",
+        "id": "Socket_32",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketMenu",
+        "value": "Evaluated",
+        "enum": [
+          "Evaluated",
+          "Auto",
+          "Count",
+          "Length"
+        ]
+      },
+      {
+        "name": "Resample Count",
+        "id": "Socket_33",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketInt",
+        "value": 10
+      },
+      {
+        "name": "Resample Length",
+        "id": "Socket_37",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketFloat",
+        "value": 0.10000000149011612
+      },
+      {
+        "name": "Resample Scale",
+        "id": "Socket_38",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketFloat",
+        "value": 1
+      },
+      {
+        "name": "Caps",
+        "id": "Socket_39",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketBool",
+        "value": true
+      },
+      {
+        "name": "Caps Type",
+        "id": "Socket_10",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketMenu",
+        "value": "Flat",
+        "enum": [
+          "Flat",
+          "Round",
+          "Custom"
+        ]
+      },
+      {
+        "name": "Caps Input",
+        "id": "Socket_25",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketMenu",
+        "value": "Object",
+        "enum": [
+          "Object",
+          "Geometry"
+        ]
+      },
+      {
+        "name": "Caps Start",
+        "id": "Socket_21",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketObject",
+        "value": null
+      },
+      {
+        "name": "Caps End",
+        "id": "Socket_22",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketObject",
+        "value": null
+      },
+      {
+        "name": "Caps Start",
+        "id": "Socket_23",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketGeometry"
+      },
+      {
+        "name": "Caps End",
+        "id": "Socket_24",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketGeometry"
+      },
+      {
+        "name": "Caps Resolution",
+        "id": "Socket_28",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketInt",
+        "value": 12
+      },
+      {
+        "name": "Caps Smooth",
+        "id": "Socket_15",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketBool",
+        "value": false
+      },
+      {
+        "name": "Caps Merge",
+        "id": "Socket_13",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketBool",
+        "value": true
+      },
+      {
+        "name": "Caps Align Normals",
+        "id": "Socket_14",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketBool",
+        "value": false
+      },
+      {
+        "name": "Caps Extrapolate Radius",
+        "id": "Socket_30",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketBool",
+        "value": true
+      },
+      {
+        "name": "UV Map",
+        "id": "Socket_31",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketBool",
+        "value": true
+      },
+      {
+        "name": "UV Map Name",
+        "id": "Socket_17",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketString",
+        "value": "UVMap"
+      },
+      {
+        "name": "UV Map Parameter U",
+        "id": "Socket_19",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketMenu",
+        "value": "Length",
+        "enum": [
+          "Factor",
+          "Length",
+          "Index"
+        ]
+      },
+      {
+        "name": "UV Map Parameter V",
+        "id": "Socket_20",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketMenu",
+        "value": "Factor",
+        "enum": [
+          "Factor",
+          "Length",
+          "Index"
+        ]
+      },
+      {
+        "name": "Consider Curve Radius",
+        "id": "Socket_29",
+        "in_out": "INPUT",
+        "socket_type": "NodeSocketBool",
+        "value": true
+      }
+    ],
+    "native_error": "Error: Node type GeometryNodeCurveToTube undefined\n"
+  },
+  "observed_on": "2026-12-05",
+  "scope": "RNA schemas and small instance inspection, not full behavior validation. Class hasattr on Mesh returned false for skin_vertices, but the Mesh instance and RNA confirmed the supported property."
+}

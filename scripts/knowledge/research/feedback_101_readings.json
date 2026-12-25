@@ -1,0 +1,86 @@
+[
+  {
+    "page": "editors/3dview/display/gizmo.html",
+    "findings": "Gizmos can be toggled globally or per category. Object gizmos also apply to editable elements like vertices. Drag a colored axis or the two-axis square. Shift before dragging selects the plane perpendicular to the axis, while Shift after starting makes finer movements. Ctrl toggles snap. The four figures show Move, Rotate, Scale, and combined controls. Tool-specific gizmos can override the general checkboxes, and the camera focus gizmo requires Limits."
+  },
+  {
+    "page": "editors/3dview/display/index.html",
+    "findings": "The Display index routes object-type visibility, gizmos, overlays, and the four viewport shading modes to their separate references."
+  },
+  {
+    "page": "editors/3dview/display/overlays.html",
+    "findings": "General overlays include object relationships, origins, bones, normals-related Face Orientation, motion tracking, camera guides and statistics. The camera outline and passepartout are separate. Mesh overlays expose retopology offset, seams, creases, indices, normals and measurements; measurements use Sidebar Transform Space, so Global accounts for object scale. Active and All Zero Weights differ in group scope; weight contours reveal subtle changes. Sculpt displays masks and Face Sets. Grease Pencil distinguishes onion skin from Multiframe edit lines, plus active-layer fades, Bézier handles, stroke direction and drawing-plane canvas."
+  },
+  {
+    "page": "editors/3dview/display/shading.html",
+    "findings": "Solid uses Workbench and simplified lighting, with Material, Object, Attribute and active image/UV Texture color sources. Wireframe and Solid support X-Ray. Material Preview uses EEVEE and may substitute studio HDRI or virtual lights even when the scene uses another engine. HDRI background Blur does not diffuse its light. Check Scene Lights, Scene World, pass and viewport compositor mode before comparing. Rendered shading uses the selected scene engine; Material Preview is unavailable for Workbench scenes."
+  },
+  {
+    "page": "editors/3dview/display/visibility.html",
+    "findings": "Object Type Visibility and Selectability affect one viewport, classify objects by evaluated geometry, and can leave those objects accessible in another viewport or the Outliner."
+  },
+  {
+    "page": "editors/3dview/index.html",
+    "findings": "The viewport index maps regions, editing modes, navigation, cursor and selection, controls, display, toolbar and viewport rendering. Its navigation tree separately references Camera View."
+  },
+  {
+    "page": "editors/3dview/introduction.html",
+    "findings": "The illustrated header combines mode and context menus, orientation/pivot/snap controls, and shading/display controls. Tab toggles Edit Mode and Ctrl-Tab opens the mode pie or toggles Pose for an armature. In Pose Mode Alt-Z is a separate armature-in-front toggle. Toolbars, Sidebar and Asset Shelf vary with workflow."
+  },
+  {
+    "page": "editors/3dview/modes.html",
+    "findings": "Available modes depend on object type and affect shortcuts and other editors. Alt-Q or an Outliner mode dot transfers the mode to a compatible object. Multi-object Edit and Pose can be entered from a multiselection or extended with Ctrl-click on mode dots. Properties shows only the active object and geometry cannot be joined by an edge across two objects."
+  },
+  {
+    "page": "editors/3dview/navigate/align.html",
+    "findings": "Align View to Active produces an orthographic view of a local axis or active face normal. Align Active Camera to View moves and rotates the scene camera, while Align Active Camera to Selected centers selection without reorienting it. Shift-C also resets the cursor; Center View to Cursor preserves its location. View Lock to Active sets a tracked orbit target."
+  },
+  {
+    "page": "editors/3dview/navigate/index.html",
+    "findings": "The navigation index routes orbit, projection, local view, camera operation, viewport regions, and Quad View to separate articles."
+  },
+  {
+    "page": "editors/3dview/navigate/introduction.html",
+    "findings": "The navigation gizmo drag orbits, axis clicks align and repeated axis clicks flip sides. Its lower button switches from a projection toggle to Lock Camera to View in camera view, as shown by the two figures."
+  },
+  {
+    "page": "editors/3dview/navigate/local_view.html",
+    "findings": "Local View isolates selected objects per viewport and has an independent 3D Cursor position. The before/after figures show one sphere isolated. Alt-NumpadSlash removes the selected objects from the local set and the viewport returns to global view when the last one is removed."
+  },
+  {
+    "page": "editors/3dview/navigate/navigation.html",
+    "findings": "MMB orbits, Shift-MMB pans and Ctrl-MMB zooms toward a point of interest. When zoom reaches that target, Dolly moves the viewpoint and target together and changes orthographic to perspective. Alt-MMB can set an orbit center or align to axes according to gesture order. Home frames all; NumpadPeriod frames selection in Object/Edit/Pose and frames the last stroke in paint/sculpt modes."
+  },
+  {
+    "page": "editors/3dview/navigate/projections.html",
+    "findings": "Numpad5 changes viewport projection. The cube comparison shows equal apparent size across depth in orthographic view and diminishing apparent size in perspective. A rendered orthographic camera is configured separately under the camera Lens type."
+  },
+  {
+    "page": "editors/3dview/navigate/regions.html",
+    "findings": "Alt-B creates a persistent 3D clipping volume from a rectangle; the rotated view figure shows its effect after orbiting. It also limits selection, sculpting, paint and snap. Ctrl-B marks a rectangular Render Region and Ctrl-Alt-B clears it. In camera view, it affects final output and is controlled under Output; outside camera view, the region is viewport-only and separately stored. The manual limits viewport region effects to Cycles while documenting camera-region final output separately."
+  },
+  {
+    "page": "editors/3dview/navigate/viewpoint.html",
+    "findings": "Numpad1/3/7 show Front/Right/Top and Ctrl reverses each direction. Shift aligns to a selected item's local axis or active face orientation. The navigation gizmo and Alt-MMB also provide alignment."
+  },
+  {
+    "page": "editors/3dview/navigate/views.html",
+    "findings": "Quad View splits one viewport into three orthographic views and a perspective view as pictured. They share shading and overlays. Lock Rotation resets the side views, enables synchronized pan/zoom, and Clip Contents uses the combined viewing volume."
+  },
+  {
+    "page": "editors/3dview/navigate/walk_fly.html",
+    "findings": "Walk uses first-person movement, optional gravity and teleport to the crosshair. Fly steers outside its center safe zone and accelerates, with MMB panning without flying. Entering either from camera view moves the camera, and playback plus Auto Keying can record it. Confirm or exit before trying to stop playback. The figure locates the Walk/Fly preference."
+  },
+  {
+    "page": "editors/3dview/selecting.html",
+    "findings": "Ctrl modifies selection to use object origins, and Alt opens a choice menu for overlapping objects. They can be combined. Selection workflows vary across object, geometry, pose and particle modes."
+  },
+  {
+    "page": "editors/3dview/sidebar.html",
+    "findings": "View Sidebar controls viewport focal length, clip distances, local camera and local collections. An overly wide clip range can reduce depth precision. Render Region outside camera view has its own Sidebar setting. Camera to View moves the camera while navigating; Camera Parent Lock can transfer that motion to its root parent. View Lock can also target an object, the cursor or rotation."
+  },
+  {
+    "page": "editors/3dview/viewport_render.html",
+    "findings": "Viewport Preview and Playblast render current viewport settings with Workbench in Solid or EEVEE in Material Preview. Outside camera view a virtual camera matches the viewpoint. The three illustrations compare Solid, Material Preview and a final Cycles render. Output settings still supply resolution, aspect, format and path. Playblast on Keyframes renders the first frame and selected objects' keyed frames, repeating the preceding rendered image for other frames."
+  }
+]

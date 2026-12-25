@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F31",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Ten Geometry Nodes operation pages and twelve figures, plus one stable-ID transfer recipe.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "transfer_attributes_by_stable_id",
+      "card": "cards/transfer_attributes_by_stable_id.md",
+      "card_sha256": "6d3126ae88879ae0463b7d4a4d53a98aff4faeb970b3abbacdc7da4185a3baa7",
+      "tags": [
+        "transfer attributes by stable id",
+        "reordered point attribute transfer",
+        "missing point id"
+      ],
+      "search_phrases": [
+        "transfer attributes by stable id"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Reordering vertices moves attribute values to the wrong points",
+        "An unmatched point has a surprising default"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "NOT_APPLICABLE",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Point-domain transfer of one Float attribute using stable integer IDs and an index control.",
+      "mandatory_conditions": [
+        "Confirm a stable unique ID on the same intended source and target domain.",
+        "Use a names list and verify the connected output and intended names before evaluating transfer.",
+        "Check reordered and unmatched IDs and preserve or set defaults intentionally."
+      ],
+      "application_checks": [
+        "Confirm a stable unique ID on the same intended source and target domain.",
+        "Use a names list and verify the connected output and intended names before evaluating transfer.",
+        "Check reordered and unmatched IDs and preserve or set defaults intentionally."
+      ],
+      "detail_notes": "FEEDBACK_31_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_31_READING.md",
+      "source_sha256": {
+        "modeling/geometry_nodes/attribute/transfer_attributes.html": "47d8148e4e3e786d9221d492ca43032fd594eca4a85f4b814bd88c2d646d7f89",
+        "modeling/geometry_nodes/attribute/get_attribute_names.html": "747fe382229f3d4e587d1bc552478fcfe6c8c174f7b9330ea6869474c9f527d0"
+      },
+      "claims": [
+        {
+          "id": "stable-id-versus-index",
+          "statement": "Stable IDs preserved the intended attribute correspondence after reordering. The unmatched point retained its existing value or received zero for the new Float attribute.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/feedback_31_geometry_5_2_0.json#/measurement_summary",
+          "supporting_evidence_refs": [
+            "evidence/feedback_31_geometry_5_2_0.json#/cases"
+          ]
+        }
+      ]
+    }
+  ]
+}

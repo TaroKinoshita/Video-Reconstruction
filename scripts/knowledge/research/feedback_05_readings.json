@@ -1,0 +1,30 @@
+[
+  {
+    "page": "scene_layout/object/properties/visibility.html",
+    "findings": "Selectable affects picking. Viewport visibility, final render visibility and Cycles ray visibility have distinct scopes. The article notes that final render exclusion can differ from rendered viewport shading. Holdout produces a transparent matte. Test the final render when diagnosing an exterior blocker."
+  },
+  {
+    "page": "scene_layout/object/properties/relations.html",
+    "findings": "Parent and Parent Type control hierarchy. Vertex parenting may use original or evaluated indices. Camera Parent Lock moves the rig root in the documented view-lock case. Tracking and Up Axis apply to vertex instancing normal alignment. Object Index identifies objects in its pass and excludes volume objects."
+  },
+  {
+    "page": "modeling/geometry_nodes/instances/instance_bounds.html",
+    "findings": "Returns local Min and Max for each top-level instance. Nested geometry can lie outside these bounds. Use Radius changes bounds for supported curves, points and Grease Pencil. An exterior clearance check needs the actual world-space extent."
+  },
+  {
+    "page": "modeling/geometry_nodes/instances/instance_reference.html",
+    "findings": "Reference Index identifies shared referenced geometry. It can group placements of the same prototype. The page makes no promise of stable IDs between different graphs or evaluations."
+  },
+  {
+    "page": "modeling/geometry_nodes/instances/instance_transform.html",
+    "findings": "Outputs the top-level instance matrix in modifier-object local space. Compose with the modifier object's transform before applying a world-space view or sunlight check."
+  },
+  {
+    "page": "modeling/geometry_nodes/instances/set_instance_transform.html",
+    "findings": "Accepts a matrix for translation, rotation and scale of selected instances. The text describes Selection with rotation wording although the general transform input has broader scope. The fixture uses Object parenting and keeps this node as a reference."
+  },
+  {
+    "page": "modeling/geometry_nodes/instances/translate_instances.html",
+    "findings": "Moves selected top-level instances. Local Space follows the instance's initial rotation. With Local Space off, the vector is in the modifier object's local frame, which can differ from scene world space despite the introductory wording."
+  }
+]

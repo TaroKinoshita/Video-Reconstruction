@@ -1,0 +1,122 @@
+[
+  {
+    "page": "compositing/types/input/blank_image.html",
+    "findings": "Creates a constant-color image of explicit pixel dimensions. Use it when a mask or kernel needs a defined image extent."
+  },
+  {
+    "page": "compositing/types/input/bokeh_image.html",
+    "findings": "Creates an aperture kernel for Bokeh Blur. Flaps, Angle and Roundness define its outline. Catadioptric sets the central obstruction and Color Shift changes the channel separation."
+  },
+  {
+    "page": "compositing/types/input/constant/boolean.html",
+    "findings": "Outputs a reusable true/false value and has no input sockets."
+  },
+  {
+    "page": "compositing/types/input/constant/font.html",
+    "findings": "Outputs a font data-block with Blender's built-in font selected by default. Share it across String to Image nodes for consistent text."
+  },
+  {
+    "page": "compositing/types/input/constant/index.html",
+    "findings": "Routes the Boolean, Color, Font, Integer, Integer Vector, Menu, Normal, Object, Rotation, String, Value and Vector constant nodes."
+  },
+  {
+    "page": "compositing/types/input/constant/integer.html",
+    "findings": "Outputs a single integer constant through an Integer socket."
+  },
+  {
+    "page": "compositing/types/input/constant/integer_vector.html",
+    "findings": "Outputs two or three integer components. Use the floating-point Vector node for four components."
+  },
+  {
+    "page": "compositing/types/input/constant/menu.html",
+    "findings": "Gets its available items from the connected menu socket, including a custom Menu Switch. The unconnected node displays Menu Undefined."
+  },
+  {
+    "page": "compositing/types/input/constant/normal.html",
+    "findings": "The sphere widget sets a fixed direction and Ctrl snaps it in 45-degree increments."
+  },
+  {
+    "page": "compositing/types/input/constant/object.html",
+    "findings": "Provides a reusable Object reference. Connect it to Object Info when the graph needs a world-space transform or its components."
+  },
+  {
+    "page": "compositing/types/input/constant/rgb.html",
+    "findings": "Provides a color with alpha. Dragging a color swatch into the editor creates the node, using an alpha of 1 if the original swatch lacks alpha."
+  },
+  {
+    "page": "compositing/types/input/constant/rotation.html",
+    "findings": "Outputs a socket of type Rotation from the manual X, Y and Z Euler settings."
+  },
+  {
+    "page": "compositing/types/input/constant/string.html",
+    "findings": "Outputs a shared literal string, useful for labels or repeated attribute names."
+  },
+  {
+    "page": "compositing/types/input/constant/value.html",
+    "findings": "Outputs one floating-point value to multiple sockets. The manual's blur example uses math to derive related amounts from a single control."
+  },
+  {
+    "page": "compositing/types/input/constant/vector.html",
+    "findings": "Outputs two, three or four floating-point components. Change dimensionality in the Sidebar and edit the available components."
+  },
+  {
+    "page": "compositing/types/input/scene/active_camera.html",
+    "findings": "Returns the scene's active Camera object. Pass it to Camera Info to access the camera's projection and settings."
+  },
+  {
+    "page": "compositing/types/input/scene/camera_info.html",
+    "findings": "Exposes the projection matrix, focal length, sensor size, shift, clipping, focus distance and orthographic status and scale. The matrix includes lens and fit settings. Use Object Info on the camera object for its world transform."
+  },
+  {
+    "page": "compositing/types/input/scene/object_info.html",
+    "findings": "Returns an object's transform matrix and world-space location, rotation and scale. Drag an object into the editor to instantiate the node with that object."
+  },
+  {
+    "page": "compositing/types/input/sequencer_strip_info.html",
+    "findings": "In a Video Sequencer compositor modifier, provides the strip's timeline start and end frames and its 2D translation, rotation and scale. Outputs use defaults outside that strip evaluation context."
+  },
+  {
+    "page": "compositing/types/input/string_to_image.html",
+    "findings": "Renders grayscale text at a pixel size using a chosen Font. Controls include horizontal alignment and justification, vertical alignment and baselines, and word wrapping. Wrapping leaves a single long word intact."
+  },
+  {
+    "page": "compositing/types/texture/brick.html",
+    "findings": "Controls row offset and squash with independent frequencies. Brick dimensions and mortar profile shape the pattern, Bias changes the mix of brick colors, and Factor marks mortar with 1."
+  },
+  {
+    "page": "compositing/types/texture/checker.html",
+    "findings": "Outputs alternating colors and a binary factor with 1 on the first checker. Coordinates and Scale control the repeat. Inspect small repeats at output resolution for aliasing."
+  },
+  {
+    "page": "compositing/types/texture/gabor.html",
+    "findings": "Scale controls the overall pattern and Frequency controls the band spacing. Anisotropy ranges from isotropic to directional. Orientation is an angle in 2D or a direction in 3D. Phase is periodic, Intensity is low at singularities, and Value is a sine of phase weighted by the amplitude. The figures compare Value, Phase and Intensity at different frequencies and anisotropies."
+  },
+  {
+    "page": "compositing/types/texture/gradient.html",
+    "findings": "Linear, Quadratic and Easing use X. Diagonal uses the mean of X and Y. Spherical modes depend on distance and Radial on the angle about Z. Outputs scalar Factor and Color."
+  },
+  {
+    "page": "compositing/types/texture/index.html",
+    "findings": "Routes the procedural texture nodes and warns about Moire from narrow repeats with hard boundaries. Evaluate brick and checker patterns at their intended pixel size."
+  },
+  {
+    "page": "compositing/types/texture/magic.html",
+    "findings": "Outputs Color and Factor. Depth sets the number of iterations, Scale changes pattern size and Distortion varies the sinusoidal channels."
+  },
+  {
+    "page": "compositing/types/texture/noise.html",
+    "findings": "Combines Perlin noise octaves with Detail, Roughness and Lacunarity. A fractional Detail blends into the next octave. W supplies the coordinate in 1D and the extra coordinate in 4D. Regular sampling on the lattice can return 0.5. Vary scale, offset or dimensionality, rotate coordinates to reduce demonstrated banding, or use White Noise for discrete seeds."
+  },
+  {
+    "page": "compositing/types/texture/voronoi.html",
+    "findings": "F1 uses the nearest feature point and F2 the second nearest. Smooth F1 blends cell transitions, Distance to Edge finds boundaries and N-Sphere Radius measures the nonoverlapping neighborhood size. Minkowski exponent 1 gives Manhattan distance and 2 gives Euclidean distance. The figures show thresholded edges and a cell bevel made from differences involving F1 and Smooth F1. Normalization can still leave rare F2 values above 1."
+  },
+  {
+    "page": "compositing/types/texture/wave.html",
+    "findings": "Generates bands or rings in the chosen direction, with profile, Scale and Phase Offset. Fractal noise drives distortion. The manual illustrates approximating distortion by offsetting the coordinate using centered Noise Color and the Distortion-to-Scale ratio."
+  },
+  {
+    "page": "compositing/types/texture/white_noise.html",
+    "findings": "Hashes its coordinate to deterministic values from 0 to 1. W is the input in 1D and an extra coordinate in 4D. Small changes and even signed zero can produce different results. Remove a problematic constant coordinate, shift the input, or use Absolute where folding negative coordinates is acceptable; the comparison figures show the resulting block structure."
+  }
+]

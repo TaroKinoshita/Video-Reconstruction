@@ -1,0 +1,30 @@
+[
+  {
+    "page": "modeling/geometry_nodes/instances/instance_rotation.html",
+    "findings": "Reports top-level XYZ Euler angles in modifier-object local space. The display can show degrees while the output uses radians. Record the coordinate frame and units before comparing placements."
+  },
+  {
+    "page": "modeling/geometry_nodes/instances/instance_scale.html",
+    "findings": "Reports top-level scale on each axis in the modifier object's local space. This vector is not a world-space bound or the dimensions of the referenced asset."
+  },
+  {
+    "page": "modeling/geometry_nodes/instances/instances_to_points.html",
+    "findings": "Converts selected top-level instance origins to points and moves instance-domain attributes to points. Position and Radius can override placement and radius. Nested instances are skipped and the output does not retain the instance geometry as editable Objects."
+  },
+  {
+    "page": "scene_layout/object/editing/transform/randomize.html",
+    "findings": "Seed offset changes the result and objects get differing transforms. Delta Transform routes edits into the delta values. Location, rotation and scale have separate ranges and Scale Even correlates axes. Random jitter needs a shelf-specific occupancy and contact constraint."
+  },
+  {
+    "page": "scene_layout/object/editing/transform/texture_space.html",
+    "findings": "Transforms texture space separately from geometry and Object placement. The article points to a different source for coordinate details. Changing Generated texture coordinates does not reposition a book."
+  },
+  {
+    "page": "scene_layout/object/properties/instancing/faces.html",
+    "findings": "Each parent face places all instanced children and can inherit face scale. Child offset and face vertex ordering affect placement. Make Instance Face groups linked objects and Make Instances Real can return linked Objects. The cited legacy 2.70 note is not current API evidence."
+  },
+  {
+    "page": "scene_layout/object/properties/instancing/verts.html",
+    "findings": "Instantiates child geometry at parent vertices. Relative origins establish offsets and optional normal alignment depends on Tracking and Up Axis. Parent Object scaling affects instance sizes while Edit Mode scaling of the arranging mesh can just change spacing. Realization can create Objects and Join combines them."
+  }
+]

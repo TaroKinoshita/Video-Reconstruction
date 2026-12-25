@@ -1,0 +1,27 @@
+# Area light: control source extent without hiding power changes
+
+- Status: Square Area size/normalization/light-exposure comparisons rendered in Cycles, Blender 5.2.0.
+- Use for: an area emitter approximating an intended window, panel, screen, or softbox; infer scene-specific dimensions.
+- Create: `bpy.data.lights.new(name, 'AREA')`, link a light object, place it, and aim its local `-Z` toward the subject.
+- Match shape: `shape='SQUARE'/'DISK'/'RECTANGLE'/'ELLIPSE'`; use `size`, plus `size_y` for rectangular/elliptical shapes.
+- Explicitly set `normalize=True` when the experiment requires consistent total output while size changes.
+- With normalization enabled, `energy` is radiant watts; electrical bulb watts and marketing equivalents differ.
+- With `normalize=False`, larger emitters also emit more; equal numeric `energy` does not mean equal total power.
+- Diagnostic: size `0.2` versus `1.2 m`, `energy=450`, position `(-3,-1,4) m`; these are test inputs, not a room-lighting preset.
+- Larger apparent source extent softened the shadow in these matched-position views.
+- Distance also affects apparent source extent; do not fix every shadow by changing size alone.
+- Light `exposure` multiplies its output by `2**exposure`; view/camera exposure affects the whole image instead.
+- Diagnostic `exposure=1` brightened the same large normalized light; AgX PNG values are not a linear power meter.
+- Cycles `spread` controls the emission fan; the diagnostic kept it at `pi` radians. Spread sweeps remain untested.
+- If using Kelvin, set `use_temperature=True` and `temperature` deliberately; the enable/property existence was inspected only.
+- Important LOD (inference): preserve physically meaningful source shape, shadow/contact, and reflection structure.
+- Ordinary LOD (inference): simplify a fixture's visible housing separately from its required emitter size/direction.
+- Background LOD (inference): combine lights only after checking shadow/reflection changes; no universal light-count rule is validated.
+- Failure: enlarging a light unexpectedly brightens the room → check `normalize` before compensating with exposure.
+- Failure: soft spotlight boundary but hard object shadow → Blend controls cone falloff, not shadow-source extent.
+- Failure: a light seems absent in the picture → light objects emit illumination but are not themselves visible emitter meshes.
+- Check: are shadow direction and softness consistent with the intended source? If no, fix direction/extent/distance, then power.
+- Check: did a size-only edit preserve intended output? If no, inspect normalization, exposure, shape, and geometry-dependent illumination.
+- Sources: `render/lights/light_object.html` (Common Settings, Area Light, Power); `render/cycles/light_settings.html` (Beam Shape).
+- Evidence: `../evidence/wood_light_rna_5_2_0.json`, `../evidence/wood_light_renders_5_2_0.json`.
+- Limits: other shapes, temperature output, portals, EEVEE shadows, performance, and reconstructed-film lighting are not render-validated here.

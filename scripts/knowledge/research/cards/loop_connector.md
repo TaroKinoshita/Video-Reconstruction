@@ -1,0 +1,28 @@
+# Join loop-defined parts with an explicit cap and seam policy
+
+- Scope: Blender 5.2.0 LTS; finite BMesh controls, one capped bridge Cycles view.
+- Use for a connector/leg/neck built from known loops; keep distinct props as separate Objects.
+- Define ordered boundary correspondence, intended openings and solid versus hollow construction first.
+- Diagnostic: two 8-vertex rings, radius .75, z=-.75/.75 in unit-scale local coordinates.
+- `bmesh.ops.bridge_loops(edges=ring_edges, use_merge=False, use_cyclic=False, use_pairs=False, twist_offset=0)`.
+- Side walls alone retain 16 boundary edges; bridging does not automatically cap either end.
+- Tested solid: `bmesh.ops.holes_fill(edges=boundary_edges, sides=8)` adds two 8-gon caps.
+- Validate normals for this isolated shell; result 16 vertices/10 faces, positive volume 2.386485.
+- A hollow connector needs inner walls and rim connections, not filled end disks (inference; unimplemented).
+- Unequal 8/6 loops produced triangles; equal counts alone do not prove correspondence or no crossing.
+- UI Number of Cuts/profile/interpolation are absent from this BMesh bridge API; do not copy keywords.
+- Bridge Merge removes walls: factor 0 kept one source ring; .5 placed the merged ring midway.
+- Defaults differ: BMesh merge_factor=0 versus UI .5. Specify the intended value.
+- For a planar frame with an inner hole, hole-aware Triangle Fill preserved the opening; contextual n-gons overlapped it.
+- For BMesh Grid Fill, tested opposing chains needed other connecting boundary edges in the mesh.
+- Weld only declared seams: tested gap .0004 stayed split at dist=.0001, joined at .001.
+- Weld modifier ALL joined the tested loose patches; CONNECTED did not. Source meshes stayed editable.
+- Choose survivor/centroid and attribute policy explicitly; centroid changed the tested float attribute too.
+- Create custom-data layers before caching BMVert references, or reacquire and validate references afterwards.
+- Important LOD (inference): inspect seams, cap/interior geometry, clearances and correspondence from both sides.
+- Ordinary LOD (inference): reduce loop density while preserving openings, shape and independent parts.
+- Background LOD (inference): simplify loops; retain required closure, proportions and openings.
+- Check: intended opening visible through? If no, inspect accidental caps and overlapping faces.
+- Check: expected solid/surface/wire and attributes preserved? If no, audit faces, components, normals and weld policy.
+- Limits: arbitrary loops, hollow walls, UV/custom normals, transformed weld tolerances and general repair unvalidated.
+- Details/checks: `../CLOSURE_READING.md`; evidence `../evidence/closure_summary_5_2_0.json`.

@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "08A",
+  "status": "local_metadata_only_no_server",
+  "coverage": "Three new 08A cards; six other records in 06A/06B registries, 31 remaining cards not normalized.",
+  "alias_status": "Project vocabulary, not model/retrieval-quality evaluated.",
+  "entries": [
+    {
+      "id": "tablecloth_drape",
+      "card": "cards/tablecloth_drape.md",
+      "card_sha256": "8462e37fabecee035b757d4b6fe8be27bf120058a76aebb2a6c50f034e7191d5",
+      "tags": [
+        "cloth",
+        "drape",
+        "collision",
+        "tablecloth"
+      ],
+      "japanese_aliases": [
+        "テーブルクロス",
+        "布の衝突",
+        "布が貫通"
+      ],
+      "symptoms": [
+        "Cloth passes through support",
+        "Contact margins make cloth float",
+        "Tablecloth looks like a flat sheet"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "Small local actual Cloth/memory-cache probes; selected Cycles CPU renders. Self-collision/pressure/disk/characters not certified.",
+      "mandatory_conditions": [
+        "Nonpenetrating initial mesh, Cloth participation and a separate mesh collider are required in the tested setup.",
+        "Sequential positive frames and explicit render scene/context; self-collision was off and material values are not calibrated presets."
+      ],
+      "source_sha256": {
+        "physics/cloth/introduction.html": "9c9b7b4898fb0598e6ef45af93ca0dfae86ba3d7cdc3044653eb32d86b22c867",
+        "physics/cloth/settings/physical_properties.html": "ace7e0ae760520229d31bfabb0e7f1ea52a35b1597b4539b86d3b1ec2ec88344",
+        "physics/cloth/settings/collisions.html": "38a8dd6010f2cecd41605bee12f30fb83ef2372166859f087aa4b479f1a83b58",
+        "physics/collision.html": "52c9d26ee9d67ac5a0b63ffa37408d27da97c2c2f8edbc10df8cb8a81c347f57",
+        "modeling/modifiers/physics/cloth.html": "92d63ee3870af6ee473c29344ecd9eabe664e9f86cb9783120fa87478ee98139"
+      },
+      "claims": [
+        {
+          "id": "object-contact-control",
+          "statement": "Enabled contact kept the selected center above the .7 m table; disabled contact fell below its top.",
+          "documented": true,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/drape_probe_5_2_0.json#/collision",
+          "supporting_evidence_refs": [
+            "evidence/drape_probe_5_2_0.json#/no_collision",
+            "evidence/drape_renders_5_2_0.json#/records/1",
+            "evidence/drape_renders_5_2_0.json#/records/2"
+          ]
+        },
+        {
+          "id": "per-vertex-mass",
+          "statement": "The runtime mass property describes each Cloth vertex, not fabric area density.",
+          "documented": true,
+          "api_checked": true,
+          "numerically_checked": false,
+          "visually_checked": false,
+          "evidence_ref": "evidence/drape_rna_5_2_0.json#/settings/mass"
+        },
+        {
+          "id": "f63-checker-control",
+          "statement": "The linked checker passed its fixture and failed the deliberate broken control.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/feedback_63_checker_controls.json#/tablecloth_drape"
+        }
+      ],
+      "detail_notes": "DRAPE_READING.md",
+      "pitfalls_and_checks": "DRAPE_PITFALLS.md",
+      "search_phrases": [
+        "table cover",
+        "tablecloth looks like a flat sheet",
+        "tablecloth clips through table"
+      ]
+    },
+    {
+      "id": "pinned_cloth_panel",
+      "card": "cards/pinned_cloth_panel.md",
+      "card_sha256": "6f823d1f4e5624f0c20cea4a689a16158a229e77fd4733f0289360d0cf21cfb5",
+      "tags": [
+        "pin",
+        "vertex group",
+        "cloth",
+        "support"
+      ],
+      "japanese_aliases": [
+        "布の固定",
+        "ピン留め",
+        "固定点が落ちる"
+      ],
+      "symptoms": [
+        "Cloth falls away from intended support",
+        "Pin assignment does not affect the cloth"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "Small local actual Cloth/memory-cache probes; selected Cycles CPU renders. Self-collision/pressure/disk/characters not certified.",
+      "mandatory_conditions": [
+        "Assign current vertex group name and explicit weights; ordinary full-weight static edge pins only are verified.",
+        "Animated zero-to-nonzero goals, character modifiers and moving pins require separate evidence."
+      ],
+      "source_sha256": {
+        "physics/cloth/settings/shape.html": "c99345cc9af0e4ccecc6f3b0d7a8bc9e6028c417b9d13f439d30d132ded744e7",
+        "physics/cloth/settings/property_weights.html": "fac0b6c3bae26fc07455210ae25f01783e13978bf23ea30068ea0e2dc3a434a3",
+        "physics/cloth/examples.html": "56bdee118706705dd0451ce87ba3c6f91d891a9831cec2ca7850fbb4bf897635"
+      },
+      "claims": [
+        {
+          "id": "full-weight-edge",
+          "statement": "The tested full-weight pin row stayed fixed at frame 24.",
+          "documented": true,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/drape_probe_5_2_0.json#/pin"
+        },
+        {
+          "id": "pin-render-control",
+          "statement": "The corrected frame-36 pinned control visibly retains its support attachment.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": false,
+          "visually_checked": true,
+          "evidence_ref": "evidence/drape_renders_5_2_0.json#/records/3"
+        }
+      ],
+      "detail_notes": "DRAPE_READING.md",
+      "pitfalls_and_checks": "DRAPE_PITFALLS.md"
+    },
+    {
+      "id": "cloth_cache_static_pose",
+      "card": "cards/cloth_cache_static_pose.md",
+      "card_sha256": "e5bcbd6bc0f70c202bd828f2950114c9ed2b55315ce317a7bf23feb739091245",
+      "tags": [
+        "cache",
+        "bake",
+        "frame",
+        "static mesh",
+        "render context"
+      ],
+      "japanese_aliases": [
+        "布のキャッシュ",
+        "静的化",
+        "計算とレンダーの不一致"
+      ],
+      "symptoms": [
+        "Jumped frame has an inexact cloth pose",
+        "Render shows initial cloth despite evaluated deformation",
+        "Baked flag mistaken for fresh output"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "Small local actual Cloth/memory-cache probes; selected Cycles CPU renders. Self-collision/pressure/disk/characters not certified.",
+      "mandatory_conditions": [
+        "Explicit cache start/end, sequential evaluation, exact scene/frame/render context and configuration provenance.",
+        "Memory-only unsaved local fixture; disk/persistence/library/animated-mesh preservation are not certified."
+      ],
+      "source_sha256": {
+        "physics/cloth/settings/cache.html": "435820c980446e4721f8dc48f5a94d47b2ecb10f4c8b87b235a9f9fd7a0914d5",
+        "physics/particles/emitter/cache.html": "0bf5fc767d683f2a18eb90b50598d0d8991845e0b17321fb51eadd4452ada07f",
+        "physics/baking.html": "facaccde2d9ede319b5fe241a25f28ae7114b86fc0d9b7edd792084f9d7e1fe9"
+      },
+      "claims": [
+        {
+          "id": "memory-bake-free",
+          "statement": "A scoped unsaved memory cache was protected, freed and recomputed under the checked reset sequence.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/drape_probe_5_2_0.json#/memory_bake"
+        },
+        {
+          "id": "jump-inexact",
+          "statement": "Jumping 1 to 24 set frame-skip/inexact cache state in this fixture.",
+          "documented": true,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/drape_probe_5_2_0.json#/jump"
+        },
+        {
+          "id": "static-pose-match",
+          "statement": "Selected evaluated static extraction matched vertices and corrected final rendered pose.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/drape_renders_5_2_0.json#/freeze_comparison",
+          "supporting_evidence_refs": [
+            "evidence/drape_probe_5_2_0.json#/memory_bake"
+          ]
+        }
+      ],
+      "detail_notes": "DRAPE_READING.md",
+      "pitfalls_and_checks": "DRAPE_PITFALLS.md"
+    }
+  ]
+}

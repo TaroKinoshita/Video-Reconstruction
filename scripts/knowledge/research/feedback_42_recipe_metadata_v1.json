@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F42",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Twenty Geometry Nodes entries, 26 figures and one editable through-cut vent technique.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "through_cut_motor_vents",
+      "card": "cards/through_cut_motor_vents.md",
+      "card_sha256": "362cd78c58d91257833a67571988a00c62966046a2663f65154b2a90ec12bace",
+      "tags": [
+        "vent slots",
+        "recessed grilles",
+        "boolean difference",
+        "capsule cutter",
+        "interior baffle"
+      ],
+      "search_phrases": [
+        "motor vents",
+        "fan openings",
+        "openings on the fan",
+        "vents look painted",
+        "through cut motor vents",
+        "vent slots stick out",
+        "vents look like black bars",
+        "vent slots look raised"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Vent slots stick out",
+        "Vent grille looks like surface decoration"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Seven slots on one closed front plate with three fixed Cycles CPU views at 640 by 480.",
+      "mandatory_conditions": [
+        "Use a closed front plate and closed spaced cutters that extend past both sides.",
+        "Cut with Exact Difference, retain the cutters and bevel the evaluated opening edges. Position a separate dark backing.",
+        "Verify the evaluated front topology, center rays and target view; confirm editable modifiers survive reopen."
+      ],
+      "application_checks": [
+        "Use a closed front plate and closed spaced cutters that extend past both sides.",
+        "Cut with Exact Difference, retain the cutters and bevel the evaluated opening edges. Position a separate dark backing.",
+        "Verify the evaluated front topology, center rays and target view; confirm editable modifiers survive reopen."
+      ],
+      "detail_notes": "FEEDBACK_42_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_42_READING.md",
+      "source_sha256": {
+        "modeling/geometry_nodes/mesh/operations/mesh_boolean.html": "d95c365b750acd8a27852d802bbacb1f78577acf65e72e591bbb6359d6398a8a",
+        "modeling/modifiers/generate/booleans.html": "91cb6c892cfe5e7d4f5d8becc7e3a3b3f2a06ce1a97f2db16c286fcec47e125e",
+        "modeling/modifiers/generate/bevel.html": "9c7af968933392f81c7e002fe588bd3b4989cac53703fc5e127f4f5ef1ee9439"
+      },
+      "claims": [
+        {
+          "id": "open-vent-centers",
+          "statement": "The cut plate was manifold and all seven center samples passed through it. The separate baffle remained the deeper visible surface.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_42_renders_5_2_0.json#/cases",
+          "supporting_evidence_refs": [
+            "evidence/feedback_42_renders_5_2_0.json#/records",
+            "evidence/feedback_42_renders_5_2_0.json#/visual_reading"
+          ]
+        },
+        {
+          "id": "f63-checker-control",
+          "statement": "The linked checker passed its fixture and failed the deliberate broken control.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/feedback_63_checker_controls.json#/through_cut_motor_vents"
+        }
+      ]
+    }
+  ]
+}

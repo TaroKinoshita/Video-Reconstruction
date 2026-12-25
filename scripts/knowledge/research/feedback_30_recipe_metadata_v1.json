@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F30",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Seventeen attribute, material and geometry pages, eighteen figures and one camera first-surface recipe.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "camera_raycast_visibility",
+      "card": "cards/camera_raycast_visibility.md",
+      "card_sha256": "76264950f52a25eacad8ba61d887621a06ef05de1877c3bb9421f203086cdf7c",
+      "tags": [
+        "camera raycast visibility first surface",
+        "camera visibility occlusion",
+        "raycast origin hits at zero distance"
+      ],
+      "search_phrases": [
+        "camera raycast visibility"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "A point is inside the camera frame but may be occluded",
+        "Raycast source reports a hit at zero distance"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "NOT_APPLICABLE",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Evaluated Geometry Nodes Raycast on three candidate points and two opaque surfaces from one fixed perspective camera.",
+      "mandatory_conditions": [
+        "Confirm a forward point in frame, perspective camera, modeled target surfaces and common coordinate space.",
+        "Link the camera origin to Source Position and compare ray length with Euclidean distance to the intended point.",
+        "Gate outputs with Is Hit, then compare the first surface and distance against the expected result."
+      ],
+      "application_checks": [
+        "Confirm a forward point in frame, perspective camera, modeled target surfaces and common coordinate space.",
+        "Link the camera origin to Source Position and compare ray length with Euclidean distance to the intended point.",
+        "Gate outputs with Is Hit, then compare the first surface and distance against the expected result."
+      ],
+      "detail_notes": "FEEDBACK_30_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_30_READING.md",
+      "source_sha256": {
+        "modeling/geometry_nodes/geometry/sample/raycast.html": "6c3dddc75a6e8114cbe9fcdc73e5b2fdd0f3ef504d6a5988c6da62ed36fbb243",
+        "modeling/geometry_nodes/utilities/vector/3d_to_screen_space.html": "0bf97804c95d15dac644fe60bf38f70fd13b4d89d3fb3a6164506c363451f2ea"
+      },
+      "claims": [
+        {
+          "id": "first-hit-and-camera-origin",
+          "statement": "Explicit camera rays separated the foreground hit, visible receiver and miss. An unlinked source produced zero-distance self-hits.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/feedback_30_geometry_5_2_0.json#/cases",
+          "supporting_evidence_refs": [
+            "evidence/feedback_30_geometry_5_2_0.json#/unlinked_source_position"
+          ]
+        }
+      ]
+    }
+  ]
+}

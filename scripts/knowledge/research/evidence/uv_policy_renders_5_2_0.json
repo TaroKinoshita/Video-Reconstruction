@@ -1,0 +1,497 @@
+{
+  "records": [
+    {
+      "case": "zero_uv",
+      "image": "runs/manual_5_2/experiments/uv_04/zero_uv.png",
+      "render_invocations": 1,
+      "parameters": {
+        "vertices": 4,
+        "edges": 4,
+        "faces": 1,
+        "component_vertex_counts": [
+          4
+        ],
+        "boundary_edges": 4,
+        "nonmanifold_edges": 4,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 0,
+        "bounds": [
+          [
+            -1,
+            -0.5,
+            0
+          ],
+          [
+            1,
+            0.5,
+            0
+          ]
+        ],
+        "face_corner_counts": [
+          4
+        ],
+        "uv_layers": {
+          "SquareUV": {
+            "corners": 4,
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "bounds": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "uv_versions_per_vertex": {
+              "0": 1,
+              "1": 1,
+              "2": 1,
+              "3": 1
+            }
+          },
+          "MetricUV": {
+            "corners": 4,
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "bounds": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "uv_versions_per_vertex": {
+              "0": 1,
+              "1": 1,
+              "2": 1,
+              "3": 1
+            }
+          }
+        },
+        "active_uv": "SquareUV",
+        "active_render_uv": "SquareUV",
+        "seam_edges": 0
+      },
+      "settings": {
+        "selected_shader_uv": "SquareUV"
+      },
+      "shader_binding": {
+        "uv_map": "SquareUV",
+        "active_render_uv": "SquareUV",
+        "image_size": [
+          128,
+          128
+        ],
+        "image_source": "Original generated 8x8 checker; no external image, film projection or asset download.",
+        "image_colorspace": "Non-Color",
+        "extension": "REPEAT",
+        "interpolation": "Closest"
+      },
+      "limits": "2x1 open diagnostic surface; emission checker checks coordinate shape, not calibrated materials, closed geometry or arbitrary seam/UV distortion.",
+      "sha256": "56ee578c0d12a3e241536a24e48a0fd19b423c63f75448062a23e6ceccb88d8d"
+    },
+    {
+      "case": "map_square",
+      "image": "runs/manual_5_2/experiments/uv_04/map_square.png",
+      "render_invocations": 1,
+      "parameters": {
+        "vertices": 4,
+        "edges": 4,
+        "faces": 1,
+        "component_vertex_counts": [
+          4
+        ],
+        "boundary_edges": 4,
+        "nonmanifold_edges": 4,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 0,
+        "bounds": [
+          [
+            -1,
+            -0.5,
+            0
+          ],
+          [
+            1,
+            0.5,
+            0
+          ]
+        ],
+        "face_corner_counts": [
+          4
+        ],
+        "uv_layers": {
+          "SquareUV": {
+            "corners": 4,
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "bounds": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "uv_versions_per_vertex": {
+              "0": 1,
+              "1": 1,
+              "2": 1,
+              "3": 1
+            }
+          },
+          "MetricUV": {
+            "corners": 4,
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "bounds": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "uv_versions_per_vertex": {
+              "0": 1,
+              "1": 1,
+              "2": 1,
+              "3": 1
+            }
+          }
+        },
+        "active_uv": "SquareUV",
+        "active_render_uv": "SquareUV",
+        "seam_edges": 0
+      },
+      "settings": {
+        "selected_shader_uv": "SquareUV"
+      },
+      "shader_binding": {
+        "uv_map": "SquareUV",
+        "active_render_uv": "SquareUV",
+        "image_size": [
+          128,
+          128
+        ],
+        "image_source": "Original generated 8x8 checker; no external image, film projection or asset download.",
+        "image_colorspace": "Non-Color",
+        "extension": "REPEAT",
+        "interpolation": "Closest"
+      },
+      "limits": "2x1 open diagnostic surface; emission checker checks coordinate shape, not calibrated materials, closed geometry or arbitrary seam/UV distortion.",
+      "sha256": "4abe4d33b3f03d4bbaab992da8de6e8dcc848465d6b43dceb1007733ff526378"
+    },
+    {
+      "case": "map_metric",
+      "image": "runs/manual_5_2/experiments/uv_04/map_metric.png",
+      "render_invocations": 1,
+      "parameters": {
+        "vertices": 4,
+        "edges": 4,
+        "faces": 1,
+        "component_vertex_counts": [
+          4
+        ],
+        "boundary_edges": 4,
+        "nonmanifold_edges": 4,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 0,
+        "bounds": [
+          [
+            -1,
+            -0.5,
+            0
+          ],
+          [
+            1,
+            0.5,
+            0
+          ]
+        ],
+        "face_corner_counts": [
+          4
+        ],
+        "uv_layers": {
+          "SquareUV": {
+            "corners": 4,
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "bounds": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "uv_versions_per_vertex": {
+              "0": 1,
+              "1": 1,
+              "2": 1,
+              "3": 1
+            }
+          },
+          "MetricUV": {
+            "corners": 4,
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "bounds": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "uv_versions_per_vertex": {
+              "0": 1,
+              "1": 1,
+              "2": 1,
+              "3": 1
+            }
+          }
+        },
+        "active_uv": "SquareUV",
+        "active_render_uv": "SquareUV",
+        "seam_edges": 0
+      },
+      "settings": {
+        "selected_shader_uv": "MetricUV"
+      },
+      "shader_binding": {
+        "uv_map": "MetricUV",
+        "active_render_uv": "SquareUV",
+        "image_size": [
+          128,
+          128
+        ],
+        "image_source": "Original generated 8x8 checker; no external image, film projection or asset download.",
+        "image_colorspace": "Non-Color",
+        "extension": "REPEAT",
+        "interpolation": "Closest"
+      },
+      "limits": "2x1 open diagnostic surface; emission checker checks coordinate shape, not calibrated materials, closed geometry or arbitrary seam/UV distortion.",
+      "sha256": "032e8e2f0880586e053c388f8a57d1de3ffc04bd26da02a7b87af7a88fc3274c"
+    }
+  ],
+  "observed_on": "2026-12-06",
+  "manual_source_sha256": {
+    "modeling/meshes/uv/unwrapping/seams.html": "bfdcaf32719b57d98b0c5078400875a794e68993673f873324021cba3a8cdcd7",
+    "modeling/meshes/uv/unwrapping/introduction.html": "0d6e40fd2823a9783b2ee5f99f18160cfd5f14f3109aafa62f05c5305bd55aec",
+    "modeling/meshes/uv/workflows/layout.html": "7506d9a9655a4714eeb9a61309be1e944d4d73ec56bf1c2f12b2ec6c27ffac58",
+    "modeling/meshes/uv/applying_image.html": "771f17709fb0cd93f2d7748a00093af8f3eab3e094f029e00ea3542d548a8b21",
+    "modeling/meshes/editing/uv.html": "f8d42b6c48a25ea40618f0487b7cadfd197fba92760e180df8af4ede17621c4c",
+    "modeling/modifiers/modify/uv_project.html": "b9bc2b2c4acdee7f351e253f5adcf333a20ad62c37a32eced807dbe2497b5f5f",
+    "modeling/modifiers/modify/uv_warp.html": "a8d3285bd6fae2d4127223dfe8828beb745dc1e3d93d58cdfe5d95da690e7e5c"
+  },
+  "source_sha256": {
+    "src/vrecon/scene/manual_uv_policy.py": "0a7aa113c15318bcbcf44330a8b2a54cd17075190f6cd9fff252632c3cc6acfa",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74",
+    "src/vrecon/scene/manual_cloth.py": "1d4b8042fbb4511bf5c2f8898c1586ad93c0decaa90de7f4c1a9d7bb14114f31",
+    "src/vrecon/scene/manual_editmesh.py": "9d6724bca1d1fca58c029542777b7fba0deb999d4f1b9cc5ba1d1bcab61648dc",
+    "scripts/knowledge/research/checkpoint_uv_policy.py": "13a261ba459246ccba283b192544d5b949e510218b7c80b0de325c91f510dade"
+  },
+  "source_figures_reviewed": {
+    "modeling/meshes/uv/unwrapping/seams.html": {
+      "modeling_meshes_uv_unwrapping_seams_cylinder.png": "6daff94f51f9663a188145b67c11bb7db4cc170e5d80b594beafd1cca5b8b24f",
+      "modeling_meshes_uv_unwrapping_seams_suzanne.png": "b620e53a3167418093f6080a4afcc60dae0b829c9a361dc5546a5c9a5944130b"
+    },
+    "modeling/meshes/uv/unwrapping/introduction.html": {
+      "modeling_meshes_uv_unwrapping_introduction_uvtab.png": "2d1dba84e83f3e1903dc71c7958c54ce9968584730139041f048ce7539b8f07d"
+    },
+    "modeling/meshes/uv/workflows/layout.html": {
+      "modeling_meshes_uv_workflows_layout_combining-uv-maps-1.png": "8cd40518b52366f510bf3bfca1c1e5e347d185e806591fb362adf92907db6859",
+      "modeling_meshes_uv_workflows_layout_combining-uv-maps-2.png": "e55b7f884b57b9fca1c903bd65512ce5e2e11d03e7e82285f99424c89d550649",
+      "modeling_meshes_uv_workflows_layout_combining-uv-maps-3.png": "4e4917dc23cb30875b1cef7ed570b7370795adb0cc46a16feb7f8e576be3f5c2",
+      "modeling_meshes_uv_workflows_layout_combining-uv-maps-4.png": "527568a5bdfde5818d17aa45f7ccb290578ecc81068387003941d5d10deb37b5"
+    },
+    "modeling/meshes/uv/applying_image.html": {
+      "modeling_meshes_uv_applying-image_test-grid-uvs.png": "b772ed34adbee4bd6f1010dfcc9e9b3c5fd9553b8d358cd28351dfdad0750c64",
+      "modeling_meshes_uv_applying-image_test-grid-geometry.png": "1e3985ef05f691f0347ad22398b62233bcd233800fe32fdbcc7e90b0dc6258f3"
+    },
+    "modeling/meshes/editing/uv.html": {
+      "modeling_meshes_editing_uv_unwrap-example.png": "3b7d0245f2c5ac1363926dfce7d7f59841dff10e4374bd72de7056649ae329c6",
+      "modeling_meshes_editing_uv_smart-project.png": "587c375124b85377ae99cbf04d05d98652dbda31404bcc7b40a8a50981cf7f6a",
+      "modeling_meshes_editing_uv_unwrap-pole.png": "2cf8aa75315d06d8fcd7083ba4f43af5f61daa01a675b5ce1defc1670cbd1f5b",
+      "modeling_meshes_editing_uv_unwrap-pinch.png": "c3e1e791ac2ec0a0f4b40b70b1ce971602047afe18be4280a7c54a77d4cd58eb",
+      "modeling_meshes_editing_uv_unwrap-fan.png": "02af6e1e7d6d81e41bc04f9ebc4beb391150336fdd3bb52c25bb7a86a8dd7e40",
+      "modeling_meshes_editing_uv_sphere-projection.png": "bdcaf6a25a31fb0604ff1c3578c8c7760ee9bd9ceaf4db123551a4257fce41f4"
+    },
+    "modeling/modifiers/modify/uv_project.html": {
+      "modeling_modifiers_modify_uv-project_example.jpg": "aed15e06ac88d2f4df044f97245e50adf9d0c5c927b95fb6e4283e274a3ff221",
+      "modeling_modifiers_modify_uv-project_panel.png": "f4fca23432700797da243f216bc05e528c112ffc77a445c826df8e2162de4400"
+    },
+    "modeling/modifiers/modify/uv_warp.html": {
+      "modeling_modifiers_modify_uv-warp_panel.png": "f66c824debd3a1adf5ce68c1c9ada94bfe1e7e1e11f0bbaaf6299878aaa04848"
+    }
+  },
+  "unique_source_figures_reviewed": 18,
+  "source_contact_sheets_reviewed": {
+    "applying_0.png": "21d2ff5f6f9f5b322509121d5af0254d509390adac0b43a2bf16de5ab3518eaa",
+    "intro_0.png": "753592cfa88918ebc3792b26dec244ef617c37e4b92b218cdb5d6d87e156c1dd",
+    "layout_0.png": "471e2b0cabfe966b302502152fbc39b21fdc339c60326107ed9388aca70fa4ad",
+    "ops_0.png": "37f73182274297d822725effef2a063ba7d07d4d900e96f03b692ccef154c431",
+    "ops_4.png": "0cb22c5e76b5af81dfa49c808ba9b9fe7e784ddcb7f4b0a68458c82d73fa0d1d",
+    "project_0.png": "5d2145414d12cfeba508ff853b81d29e822a4fbfd6968489ec5a143d92aa02a5",
+    "seams_0.png": "211f9a31006f3185f0d2f2720281a72ace7e6cb6b738ddb6264661db9897350d",
+    "warp_0.png": "a6094c00b2ab62f217817a8ee094b694c53300e5952252b471e62237732d45e1"
+  },
+  "comparisons_reviewed": {
+    "uv_policy_comparison.png": "b58eddd3683e60356e2c69ad768ee117cb60df15044c52547587fda27e225a74"
+  },
+  "final_render_invocations": 3,
+  "physical_renderer_invocations_this_batch": 3,
+  "excluded_initial_render_trials": 0,
+  "numeric_execution": "Two 12-control local passes; final adds POINT field and corrects inferred controller sign. One actual Conformal Unwrap. No failed calls.",
+  "probe_sha256": "c1fc3e2fd4916cc19adbc9dfd95c60da8866ca674a094c796fc9c8c1f25fd657",
+  "summary_sha256": "ded586c019711947034375cdf7ae9fcd0dbb79bc7ff75fed6261b3e3860d67c0",
+  "api_sha256": "f487744b113ccb9fb3159dcb8ff4a6bb7affa9385c1feec9574daefce0bdb493",
+  "unwrap_sha256": "309018537123bcd95c2c3df7d78549b9fd16365daa347df89ba39f12499f1096",
+  "initial_probe_sha256": "7e0a1123c6efb32a4217a5af988ede0d1d5b6d5a701b0a896dba9467c4d836b7",
+  "checker_pixels_sha256": "81049ab5298409fb88773313e91afa6aeb6cc3420e9e6054477af1f2be2b83e1",
+  "final_state": {
+    "version": "5.2.0 LTS",
+    "scene": "Scene",
+    "filepath": "",
+    "object_count": 3,
+    "working_space": "Linear Rec.709",
+    "view_transform": "AgX",
+    "context_mode": "OBJECT",
+    "research_names": {
+      "scenes": [],
+      "objects": [],
+      "meshes": [],
+      "materials": [],
+      "lights": [],
+      "cameras": [],
+      "worlds": [],
+      "images": [],
+      "node_groups": []
+    }
+  },
+  "execution": "Unchanged ResearchScene/ImageScene/metrics extracted by AST; full original source via Blender MCP. Explicit render scene/view-layer and unwrap edit_object context.",
+  "limits": [
+    "Generated original checker image on open 2x1 panel, not a closed reconstructed prop or calibrated material.",
+    "Warp/unwrap/interpolation data-only; no generic overlap/distortion or categorical/UV transfer guarantee. UV Project source-only; no download or film projection."
+  ]
+}

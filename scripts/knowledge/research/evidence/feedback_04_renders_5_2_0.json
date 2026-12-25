@@ -1,0 +1,239 @@
+{
+  "records": [
+    {
+      "case": "window_key",
+      "image": "runs/knowledge_pilot/feedback_04/final/window_key.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "resolution": [
+        640,
+        480
+      ],
+      "samples": 16,
+      "seed": 7,
+      "direction": [
+        0.43912461400032043,
+        -0.7703940868377686,
+        -0.4622364640235901
+      ],
+      "fill_watts": 42,
+      "haze": false,
+      "render_seconds": 9.2087315999961,
+      "sha256": "6a12c92916acca7d59c0a3a892e56d8affcfaa3b1f93268cc9098fc56ab60bd0"
+    },
+    {
+      "case": "redirected_key",
+      "image": "runs/knowledge_pilot/feedback_04/final/redirected_key.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "resolution": [
+        640,
+        480
+      ],
+      "samples": 16,
+      "seed": 7,
+      "direction": [
+        0.08543577045202255,
+        -0.8543576598167419,
+        -0.5126146078109741
+      ],
+      "fill_watts": 42,
+      "haze": false,
+      "render_seconds": 8.55639529999462,
+      "sha256": "077c97960b5fde35c595b7370df76a74904d711c2276fdfebefafb4063eed0a6"
+    },
+    {
+      "case": "strong_fill",
+      "image": "runs/knowledge_pilot/feedback_04/final/strong_fill.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "resolution": [
+        640,
+        480
+      ],
+      "samples": 16,
+      "seed": 7,
+      "direction": [
+        0.43912461400032043,
+        -0.7703940868377686,
+        -0.4622364640235901
+      ],
+      "fill_watts": 270,
+      "haze": false,
+      "render_seconds": 9.142912399984198,
+      "sha256": "1ac79ced9e3d395f5158cb45c639c0c2633c80c790b52407714ff12a7c319d37"
+    },
+    {
+      "case": "bounded_haze",
+      "image": "runs/knowledge_pilot/feedback_04/final/bounded_haze.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "resolution": [
+        640,
+        480
+      ],
+      "samples": 16,
+      "seed": 7,
+      "direction": [
+        0.43912461400032043,
+        -0.7703940868377686,
+        -0.4622364640235901
+      ],
+      "fill_watts": 42,
+      "haze": true,
+      "render_seconds": 17.47955209997599,
+      "sha256": "45c92941b6ecc70f63c94ac576d3719a5136b8443bd031a12a254953c79ae508"
+    }
+  ],
+  "reopened": true,
+  "sun_strength": 3.2,
+  "sun_angle_degrees": 0.8,
+  "aperture_x": [
+    -1.83,
+    -0.4
+  ],
+  "aperture_z": [
+    0.78,
+    2.18
+  ],
+  "aperture_inner_y": 1.64,
+  "practical_watts": 32,
+  "haze_box_m": [
+    3.3,
+    1.6,
+    2.45
+  ],
+  "haze_density": 0.035,
+  "haze_anisotropy": 0.15,
+  "lighting_comparison": {
+    "regions_xyxy": {
+      "left_patch": [
+        158,
+        430,
+        178,
+        443
+      ],
+      "lit_floor": [
+        300,
+        423,
+        325,
+        439
+      ],
+      "nearby_floor": [
+        110,
+        408,
+        145,
+        425
+      ],
+      "shadow_wall": [
+        45,
+        170,
+        80,
+        225
+      ]
+    },
+    "display_rgb_means": {
+      "window_key": {
+        "left_patch": 38.702564102564104,
+        "lit_floor": 85.41916666666667,
+        "nearby_floor": 34.52829131652661,
+        "shadow_wall": 49.611948051948055
+      },
+      "redirected_key": {
+        "left_patch": 170.47307692307692,
+        "lit_floor": 150.67333333333335,
+        "nearby_floor": 98.00448179271709,
+        "shadow_wall": 49.51532467532468
+      },
+      "strong_fill": {
+        "left_patch": 111.48846153846154,
+        "lit_floor": 132.61416666666668,
+        "nearby_floor": 102.38375350140056,
+        "shadow_wall": 123.72588744588745
+      },
+      "bounded_haze": {
+        "left_patch": 38.83205128205128,
+        "lit_floor": 83.88083333333333,
+        "nearby_floor": 34.384313725490195,
+        "shadow_wall": 49.35619047619048
+      }
+    },
+    "lit_minus_nearby_floor": {
+      "window_key": 50.89087535014006,
+      "redirected_key": 52.66885154061626,
+      "strong_fill": 30.230413165266114,
+      "bounded_haze": 49.49651960784313
+    }
+  },
+  "haze_comparison": {
+    "mean_absolute_rgb_difference": 1.3338118489583333,
+    "clear_case": {
+      "case": "window_key",
+      "image": "runs/knowledge_pilot/feedback_04/final/window_key.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "resolution": [
+        640,
+        480
+      ],
+      "samples": 16,
+      "seed": 7,
+      "direction": [
+        0.43912461400032043,
+        -0.7703940868377686,
+        -0.4622364640235901
+      ],
+      "fill_watts": 42,
+      "haze": false,
+      "render_seconds": 9.2087315999961,
+      "sha256": "6a12c92916acca7d59c0a3a892e56d8affcfaa3b1f93268cc9098fc56ab60bd0"
+    },
+    "haze_case": {
+      "case": "bounded_haze",
+      "image": "runs/knowledge_pilot/feedback_04/final/bounded_haze.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "resolution": [
+        640,
+        480
+      ],
+      "samples": 16,
+      "seed": 7,
+      "direction": [
+        0.43912461400032043,
+        -0.7703940868377686,
+        -0.4622364640235901
+      ],
+      "fill_watts": 42,
+      "haze": true,
+      "render_seconds": 17.47955209997599,
+      "sha256": "45c92941b6ecc70f63c94ac576d3719a5136b8443bd031a12a254953c79ae508"
+    }
+  },
+  "preliminary_pass": {
+    "reason": "Original tall exterior wall intercepted window sunlight. Final pass uses an unobstructed aperture and common reduced render budget.",
+    "images": {
+      "runs/knowledge_pilot/feedback_04/bounded_haze.png": "e7eae0d880ee1ff165ac1af8a46d10e3c7bfdd5488fb0f4637e63cb7a54b74d4",
+      "runs/knowledge_pilot/feedback_04/redirected_key.png": "4304fa0531f03ec760dd5a8197e7491bae150113a4fb90b8b9f0db55e09f991a",
+      "runs/knowledge_pilot/feedback_04/strong_fill.png": "905092a01afc63eeb45453fc3241a527df0f6cb8a3005ffd07dc68615e710106",
+      "runs/knowledge_pilot/feedback_04/window_key.png": "7a923056deecb67dfeec84bb2fbecb17a3d08b1eb908d2c7a9154a8034ec62fc"
+    }
+  },
+  "source_sha256": {
+    "src/vrecon/scene/manual_room_light.py": "1ea248df83bb02a7b80f92756b0cde2de3f088aa92d908ed40fc5fafcaf636c8",
+    "src/vrecon/scene/manual_feedback_01.py": "91ff5843b0683bf0600992365a0103c98242224ebf22ab697eaebeef871230c4"
+  },
+  "blend_sha256": "b54548f651737e84699811e91247421841c304e118f595ce59bd6a2de1cc0057"
+}

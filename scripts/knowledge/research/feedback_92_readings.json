@@ -1,0 +1,18 @@
+[
+  {
+    "page": "addons/index.html",
+    "findings": "The Blender 5.2 Add-ons index links five references: Node Wrangler for node editing, Rigify for rig generation, glTF 2.0 for interchange, Manage UI Translations for translation maintenance, and VR Scene Inspection for viewport and location scouting."
+  },
+  {
+    "page": "addons/node_wrangler.html",
+    "findings": "Enable Node Wrangler in Preferences, then open its node-editor sidebar or Shift-W. Alt-RMB drag uses socket name, type and availability to infer a link; Shift-Alt-RMB lets you pick sockets and Shift-Ctrl-RMB mixes two node outputs. Automatic Merge uses output types (Mix, Math, Shader mix/add, Join Geometry); Geometry Nodes Integer, String and Boolean outputs are unsupported by Merge. Forced Mix/Math may make unsuitable connections; Z-Combine and Alpha Over are Compositor-specific and fall back to automatic Mix in other editors. Batch Change edits blend modes or math operations; Change Mix Factor affects Mix and Mix Shader. Swap Links may lose outputs when nodes have different connected output counts, while Detach Outputs preserves inputs. Shader preview routes to material/world output, Geometry Nodes preview routes geometry to Group Output; use its Viewer for other types. Ctrl-T adds coordinates/mapping and the relevant texture setup in Shader; Shift-Ctrl-T detects filename tags for texture files, wires Principled BSDF and chooses color spaces. Preferences control the tags. Reload Images updates images in the node tree; Add Multiple Images makes one node per file, while Add Image Sequence infers length from a single selected file and exposes relative path and start frame. Reset Nodes retains connections, settings copy applies to selected nodes of the same type, and label operations remain separate. Link Active to Selected can match node labels or output names and can replace existing links when explicitly forced. The page also covers node frames, alignment, reroutes, layout and compositor backdrop reset."
+  },
+  {
+    "page": "addons/ui_translations.html",
+    "findings": "Manage UI Translations is a bundled system add-on for maintaining Blender interface translations, including main PO files and script translations. Enable it in Preferences. The local article lists entry points in the File menu, Text Editor and UI controls and delegates the procedure to the Blender Developer Handbook."
+  },
+  {
+    "page": "addons/vr_scene_inspection.html",
+    "findings": "VR Scene Inspection uses an OpenXR session from 3D Viewport Sidebar > VR. Use Controller Actions enables navigation, tracking and haptics, and is required for controller visualization. Review per-view overlays, clip distances, view scale and fly speed. The Location Scouting Viewfinder records shot framing, focal length, depth of field, focus point and aperture. Live mode captures and playback browses the captures, which can later become a camera or a marker. Review VR Captures supports Up/Down, C for camera, M for marker and Esc or RMB to exit. Landmarks store reusable base viewer poses; select to edit, activate to change the view. Scene Camera follows the active camera; Custom Object and Custom Pose can include reference scale. The panels also cover controller bindings, gamepad navigation, desktop capture indicators, mirroring and turn/vignette controls. The Positional tracking prose describes rotation-only behavior without clearly stating the checkbox state; the figure shows the option checked. Confirm its polarity in a live session before relying on it."
+  }
+]

@@ -1,0 +1,22 @@
+# Zero-thickness transmissive sheet
+
+- Status: single-quad Principled Thin Wall comparison rendered in Blender 5.2.0 Cycles; EEVEE assignment only.
+- Keep each intended sheet/pane a separate editable object. A single quad is open geometry, not a bounded glass volume.
+- Diagnostic quad: width/height 1.6 scene units; no geometric thickness. This is not a recommended window construction dimension.
+- Set Principled `Transmission Weight=1`, `Thin Wall=True`, `Metallic=0`; tested IOR 1.5, Roughness 0, white Base Color.
+- Thin Wall assumes zero optical thickness and mirrored layers per source; it does not extrude the mesh or repair holes.
+- In the matched quad view, Thin Wall largely preserves checker direction compared with the thick-model unpaired interface.
+- Don't treat any closed solid as thin merely to remove refraction; the sphere toggle intentionally changes the optical model.
+- EEVEE source requirement: Thickness 0 with Slab approximation; actual property `material.thickness_mode='SLAB'`.
+- An unlinked Material Output Thickness socket may display default 0 yet use automatic smallest-dimension fallback.
+- Probe explicitly connected a Value node 0 to `output.inputs['Thickness']`; EEVEE rendered appearance remains pending.
+- Dithered/Blended and `use_raytrace_refraction` are separate engine choices, not a replacement for the intended material model.
+- Important LOD (inference): use real geometry when visible edges, thickness/cavities or contact require it; validate required views.
+- Ordinary LOD (inference): a sheet model can save geometry when consistent with the reference and scene contract.
+- Background LOD (inference): preserve meaningful transparency/reflection and separate editing even with simple geometry.
+- Failure: pane seems to bend the whole background incorrectly → check thick mode on an unpaired surface.
+- Failure: EEVEE ignores nearby interior objects → inspect thickness approximation and its skip distance; runtime test still required.
+- Check: does the sheet transmit/reflection response match its intended role? If no, compare actual thin and bounded models.
+- Sources: Principled Thin Wall, EEVEE Materials, Material Output; details in `../GLASS_READING.md`.
+- Evidence: `../evidence/glass_renders_5_2_0.json`, `../evidence/glass_probe_5_2_0.json`; `pane_comparison.png`.
+- Limits: EEVEE image validation, thin-sheet scattering, physical pane dimensions and animated/all-view consistency pending.

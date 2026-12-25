@@ -1,0 +1,21 @@
+# Fiber-like sheen on an editable fabric-shaped object
+
+- Status: Principled sheen-layer comparisons on a smooth sphere rendered in Blender 5.2.0 Cycles; actual fibers/fabric fitting pending.
+- Preserve editable shape and intended parts. Sheen is a reflection response, not threads, folds, seams or cloth thickness.
+- Set Principled Base Color and Roughness first, then `Sheen Weight`, `Sheen Roughness` and `Sheen Tint` deliberately.
+- Diagnostic base color (0.12,0.025,0.045), Roughness 0.7; sphere radius 0.65 scene units, not textile/product standards.
+- Compared Weight 0 versus 1, Roughness 0.3 versus 0.8, Tint (0.65,0.16,0.22).
+- The low-sheen-roughness case has more concentrated edge response; the high case has broader colored brightening in this rig.
+- Values illustrate mechanisms, not universal velvet/dust presets. More sheen is not automatically more realistic cloth.
+- Standalone `ShaderNodeBsdfSheen` has ASHIKHMIN/MICROFIBER distributions and is documented Cycles-only; only its schema was checked here.
+- The renders use Principled's integrated sheen layer, not a standalone distribution comparison.
+- Important LOD (inference): real macro folds/edge fuzz where required, plus surface response at the intended camera.
+- Ordinary LOD (inference): simplify tiny fibers while retaining folds/seams and useful sheen.
+- Background LOD (inference): omit insignificant microdetail while preserving silhouette and distinct editable objects.
+- Failure: dusty washed-out cloth → inspect sheen roughness/weight/tint before changing the whole base color.
+- Failure: smooth silhouette despite fuzzy highlights → add required geometry; the shader cannot create threads.
+- Check: is the intended fiber-like response visible without losing the base finish? If no, adjust the correct layer under matched lighting.
+- Check: are meaningful folds/seams present? If no, build them separately; this sphere test does not supply them.
+- Sources: Sheen BSDF; previously reviewed Principled Sheen section.
+- Evidence: `../evidence/cloth_rna_5_2_0.json`, `../evidence/cloth_renders_5_2_0.json`; `sheen_comparison.png`.
+- Limits: actual weave/fibers, standalone distributions, EEVEE, cloth simulation and production calibration remain pending.

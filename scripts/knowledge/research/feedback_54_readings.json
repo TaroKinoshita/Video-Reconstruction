@@ -1,0 +1,90 @@
+[
+  {
+    "page": "modeling/geometry_nodes/color/blackbody.html",
+    "findings": "Converts Kelvin to RGB. The warmer and cooler examples illustrate chromatic changes, without setting lamp exposure by themselves."
+  },
+  {
+    "page": "modeling/geometry_nodes/color/combine_color.html",
+    "findings": "Constructs color from RGB, HSV or HSL channels and a separate opacity input. Match the interpretation of upstream channel values."
+  },
+  {
+    "page": "modeling/geometry_nodes/color/gamma.html",
+    "findings": "Raises the channel input to Gamma. Reciprocal exponent gives the reverse power transform, which should be distinguished from a full color-space management workflow."
+  },
+  {
+    "page": "modeling/geometry_nodes/color/index.html",
+    "findings": "Routes color conversions, ramps, mixing, curves and direct power correction."
+  },
+  {
+    "page": "modeling/geometry_nodes/color/mix_rgb.html",
+    "findings": "Supports float, vector, color and rotation mode, with channel factors for nonuniform vectors and blend modes for color. Clamp Factor controls extrapolation separately from Clamp Result. Examples use two curves for brightness and contrast, and Add/Difference for watermark illustration."
+  },
+  {
+    "page": "modeling/geometry_nodes/color/rgb_curves.html",
+    "findings": "Maps input X to output Y per RGB channel or Combined, with factor blending. Standard and Filmlike and black/white remapping are presented as compositor-only. Examples include channel correction, inversion and contrast."
+  },
+  {
+    "page": "modeling/geometry_nodes/color/separate_color.html",
+    "findings": "Extracts RGB, HSV or HSL channels and alpha separately. Pair with the same model on Combine Color when reconstructing."
+  },
+  {
+    "page": "modeling/geometry_nodes/grease_pencil/index.html",
+    "findings": "Routes Grease Pencil layer readers, stroke writes and conversions. The introductory reference to meshes conflicts with its linked node categories."
+  },
+  {
+    "page": "modeling/geometry_nodes/grease_pencil/operations/grease_pencil_to_curves.html",
+    "findings": "Selects layers and exposes a Layers as Instances control. Figure and prose differ in socket wording and the realization note is ambiguous, so check the output instance structure before relying on its hierarchy."
+  },
+  {
+    "page": "modeling/geometry_nodes/grease_pencil/operations/index.html",
+    "findings": "Indexes the conversion to curves and the merge of existing Grease Pencil layers."
+  },
+  {
+    "page": "modeling/geometry_nodes/grease_pencil/operations/merge_layers.html",
+    "findings": "Merges selected layers by equal names or supplied group IDs. Unrelated layers can remain separate with explicit groups."
+  },
+  {
+    "page": "modeling/geometry_nodes/grease_pencil/read/index.html",
+    "findings": "Routes to the named layer Boolean field."
+  },
+  {
+    "page": "modeling/geometry_nodes/grease_pencil/read/named_layer_selection.html",
+    "findings": "Matches the exact layer name. A missing layer gives all false, which is also a reason to check lookup spelling before downstream writes."
+  },
+  {
+    "page": "modeling/geometry_nodes/grease_pencil/write/index.html",
+    "findings": "Routes stroke and fill color, layer compositing order and edge softness changes."
+  },
+  {
+    "page": "modeling/geometry_nodes/grease_pencil/write/set_grease_pencil_color.html",
+    "findings": "Writes selected stroke point colors or fill color and opacity depending on mode."
+  },
+  {
+    "page": "modeling/geometry_nodes/grease_pencil/write/set_grease_pencil_depth.html",
+    "findings": "2D Layers follows layer order. 3D Location uses stroke placement for depth. The explanation is scoped to objects without In Front."
+  },
+  {
+    "page": "modeling/geometry_nodes/grease_pencil/write/set_grease_pencil_softness.html",
+    "findings": "Writes edge fade to selected stroke points. The comparison at zero and 0.16 shows the affected silhouette edge."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/index.html",
+    "findings": "Indexes topology, measurement, nearest sampling, modification, primitives and UV work as separate mesh node families."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/uv/index.html",
+    "findings": "Routes procedural UV work to unwrap, packing and tangent derivation."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/uv/pack_uv_islands.html",
+    "findings": "Packs islands containing any selected face. Bounds, margin and optional rotation control placement. Exact Shape considers holes, hull is intermediate and boxes are fastest."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/uv/uv_tangent.html",
+    "findings": "Provides a unit vector along increasing U. Exact uses MikkTSpace, while Fast interpolates matching UV corners. Check for matching tangent conventions when shading and exporting."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/uv/uv_unwrap.html",
+    "findings": "Takes seam edges and selected faces, automatically packs, and allows virtual hole filling. No aspect correction is performed. Store the result as a named Face Corner 2D Vector UV attribute."
+  }
+]

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F28",
+  "status": "served_by_pilot_0.3",
+  "coverage": "The Vector Utilities family review with sixteen pages and 41 figures, plus one evaluated rotation recipe.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "rotation_space_and_axis_alignment",
+      "card": "cards/rotation_space_and_axis_alignment.md",
+      "card_sha256": "3597da91b5de709e9bba9ff6bebe131913bf856b4e8f615568742f06cc1aacf5",
+      "tags": [
+        "local versus global rotation composition",
+        "two axis alignment",
+        "axes to rotation normal and tangent"
+      ],
+      "search_phrases": [
+        "local versus global rotation composition"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "An additional turn uses the wrong axis",
+        "A surface instance faces outward but has the wrong roll"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "NOT_APPLICABLE",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Evaluated Geometry Nodes on one point, two 90-degree compositions and one tilted axis pair.",
+      "mandatory_conditions": [
+        "Confirm the initial orientation, node evaluation space and the asset axes that should face forward and up.",
+        "Verify the chosen Local or Global composition by checking where two known basis vectors land.",
+        "For surface placement, confirm the normal and secondary direction are usable and check the evaluated roll."
+      ],
+      "application_checks": [
+        "Confirm the initial orientation, node evaluation space and the asset axes that should face forward and up.",
+        "Verify the chosen Local or Global composition by checking where two known basis vectors land.",
+        "For surface placement, confirm the normal and secondary direction are usable and check the evaluated roll."
+      ],
+      "detail_notes": "FEEDBACK_28_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_28_READING.md",
+      "source_sha256": {
+        "modeling/geometry_nodes/utilities/rotation/rotate_rotation.html": "44f47dd9f47dde5937dfc5fb74f4294b677302d3c3485999c0e90f2668e974e6",
+        "modeling/geometry_nodes/utilities/rotation/rotate_vector.html": "deafc56ffddde54112e4e77d8ea29d58d5c2c03e6533cf7730ce3984a4c662ec",
+        "modeling/geometry_nodes/utilities/rotation/axes_to_rotation.html": "27c623f1a0b3f2403401399fda6c1c8122f70e0215768149a68bd742e4871151"
+      },
+      "claims": [
+        {
+          "id": "rotation-space-and-axis-priority",
+          "statement": "The two composition spaces send the basis axes to different directions. In the tested nonorthogonal pair Axes to Rotation aligned its primary axis and corrected the secondary axis.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/feedback_28_geometry_5_2_0.json#/directions",
+          "supporting_evidence_refs": [
+            "evidence/feedback_28_geometry_5_2_0.json#/expected_directions"
+          ]
+        }
+      ]
+    }
+  ]
+}

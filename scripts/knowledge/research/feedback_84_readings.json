@@ -1,0 +1,74 @@
+[
+  {
+    "page": "grease_pencil/animation/index.html",
+    "findings": "Routes drawing keyframes, frame interpolation and keyframe operations. Whole-object transform baking is listed separately from interpolation between drawings."
+  },
+  {
+    "page": "grease_pencil/animation/interpolation.html",
+    "findings": "Interpolate Sequence generates breakdown drawings between existing keys at the chosen Step. It can restrict by layer or selected Edit Mode strokes and omit existing breakdowns as endpoints. Flip matches stroke direction. Smooth and Iterations reduce jitter after interpolation."
+  },
+  {
+    "page": "grease_pencil/animation/introduction.html",
+    "findings": "Distinguishes whole-object motion, frame drawings, point deformation and inherited motion. Drawing keys hold strokes, and Auto Key can create a drawing key from an empty frame. With Auto Key disabled, edits go to the active drawing unless a key is inserted. Additive Drawing carries previous strokes into a new drawing. Add Weight Data and Multiframe control different aspects of editing."
+  },
+  {
+    "page": "grease_pencil/animation/tools.html",
+    "findings": "Blank key insertion can move to the next frame if the current one is occupied. Duplicate copies the last drawing to the current frame. The operations offer active or all layers. Bake Object Transform applies object animation to Grease Pencil drawings over a range with projection and destination controls. The Delete All Layers entry links to Duplicate, so verify the operator label before using it."
+  },
+  {
+    "page": "grease_pencil/index.html",
+    "findings": "Routes Grease Pencil object structure, primitive creation, layers and properties, geometry modifiers, visual effects, materials, multiframe and animation, and mode-specific editing."
+  },
+  {
+    "page": "grease_pencil/introduction.html",
+    "findings": "Grease Pencil stores drawings as points in 3D space. Draw Mode creates strokes on a drawing key and Edit or Sculpt adjusts them. The 2D Animation template sets a Front X-Z drawing plane, Standard view transform, white background and Line and Fill layers. Those defaults can differ from an existing reconstruction scene."
+  },
+  {
+    "page": "grease_pencil/materials/index.html",
+    "findings": "One material slot per stroke contains independently enabled outline and fill. New strokes use the active material, while changing a shared material affects every stroke linked to it. Strokes can carry vertex color overrides. Dedicated Grease Pencil materials are configured in Material Properties."
+  },
+  {
+    "page": "grease_pencil/materials/properties.html",
+    "findings": "Line connects points, while Dots and Squares have placement by count, radius or density and can vary color, size, rotation or strength. Texture UV Factor changes along-stroke mapping. Fill can use solid, linear or radial gradients, or texture with its own transform and clipping. Stroke and Fill Holdout mask underlying marks. Pass Index targets modifiers and compositing. Material locks, visibility and ghost visibility are separate."
+  },
+  {
+    "page": "grease_pencil/multiframe.html",
+    "findings": "Select the intended drawing keys first. Draw, Fill, Edit, Sculpt and Weight Paint can operate across those frames, with optional falloff from the current frame. Interpolation can pair strokes by selection order. Operator support varies."
+  },
+  {
+    "page": "grease_pencil/primitives.html",
+    "findings": "Blank starts empty and Stroke or Monkey supplies reference geometry. Scene, Collection and Object Line Art presets create a Grease Pencil object with a Line Art modifier scoped to the named source."
+  },
+  {
+    "page": "grease_pencil/properties/curve_data.html",
+    "findings": "The active stroke exposes Cyclic, NURBS knot mode and order, and evaluation Resolution for the supported spline types. Fill Opacity and the start and end caps are independent. Softness affects the edge falloff, U Scale changes texture repetition along the stroke and Aspect Ratio changes pattern proportions."
+  },
+  {
+    "page": "grease_pencil/properties/data.html",
+    "findings": "The Grease Pencil data-block can be shared between objects. The layer tree, onion skinning, stroke settings, layer-domain attributes and vertex groups are exposed through data properties. Some layer adjustments are stored as Layer attributes."
+  },
+  {
+    "page": "grease_pencil/properties/index.html",
+    "findings": "Routes object visibility and lighting, data-wide layer and stroke settings, and the active curve's evaluation and appearance controls."
+  },
+  {
+    "page": "grease_pencil/properties/layers.html",
+    "findings": "Each stroke belongs to one layer and the layer tree maps to Dope Sheet channels. Masks may reference layers above or below and support inversion. Layer tint, thickness, transforms, parent and Pass Index provide independent control. Use View Layer to route a drawing layer to a particular render layer and Use Masks in Render to control mask participation. Visibility, locking and lights are separate switches."
+  },
+  {
+    "page": "grease_pencil/properties/object.html",
+    "findings": "Object-level Use Light gates light response for the Grease Pencil object, and the layer controls provide finer scope. The paired parrot figure illustrates the visual difference."
+  },
+  {
+    "page": "grease_pencil/properties/onion_skinning.html",
+    "findings": "The viewport overlay is the main switch and layers opt in separately. Keyframes, Frames and Selected modes define the comparison set. Before/After measures depend on that mode. Use type filtering, opacity, colors and fade, and Show Start Frame for loop endpoint comparison."
+  },
+  {
+    "page": "grease_pencil/properties/strokes.html",
+    "findings": "For objects without In Front, 2D Layers follows layer order and composites the object at a camera-facing plane through its bounding-box midpoint. 3D Location uses the strokes' spatial positions instead. The colored stroke figures distinguish the stacking order at crossings."
+  },
+  {
+    "page": "grease_pencil/structure.html",
+    "findings": "Points store position, thickness, alpha, weight and texture UV rotation. Edit lines connect the control points as a viewport representation. The visible stroke is rendered with a material linked at stroke level."
+  }
+]

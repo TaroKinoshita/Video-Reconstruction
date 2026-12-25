@@ -1,0 +1,22 @@
+# Evaluate environment importance sampling under matched conditions
+
+- Status: World NONE/MANUAL compared on the same synthetic bright-patch environment in Blender 5.2.0 Cycles; no general speed benchmark.
+- Actual `world.cycles.sampling_method` enum: NONE, AUTOMATIC, MANUAL; Auto/Manual enable importance sampling per source.
+- Keep environment image, orientation, strength, geometry, view and seed fixed when comparing a sampling change.
+- Diagnostic pair: 16 samples, adaptive sampling off, denoising off, seed 0, Manual map resolution 256; not a universal preset.
+- Manual reduced obvious coarse bright speckling in this fixture; visible noise remains. Only one seed and scene were compared.
+- Don't report source examples' 25-second timings/sample counts as this experiment's performance.
+- `sample_map_resolution` trades small-feature representation against memory/overhead; increasing it is not automatically best.
+- Scene `use_light_tree` is another mechanism and was held True; material emission sampling is separate again.
+- Adaptive `use_adaptive_sampling`, `adaptive_threshold`, `adaptive_min_samples` were assigned/probed but not rendered as an optimization test.
+- Threshold 0 and Min Samples 0 mean automatic choices per source; sample cap is not generally an exact per-pixel count with adaptive on.
+- OIDN appearance tests use CPU, Albedo+Normal and Accurate prefilter; the raw MIS pair deliberately disables denoising.
+- More smoothness after denoising does not certify fine-detail retention or correct light transport.
+- Important-detail policy (inference): validate noise/detail around important materials, silhouettes and shadows before reducing samples.
+- Ordinary/background policy (inference): adaptive allocation can save work, but needs actual quality validation and predictable settings.
+- Failure: sampling test seems better only after changing denoising/exposure → restore matched controls before attributing the gain.
+- Check: does the change improve relevant noise at comparable conditions? If no, revisit the light/path problem.
+- Check: are important features retained? If no, inspect sample allocation and denoising rather than judging only smoothness.
+- Sources: Cycles World Settings, Cycles Sampling; prior Reducing Noise and Light Paths.
+- Evidence: `../evidence/world_renders_5_2_0.json`; world_sampling_comparison.png.
+- Limits: no repeated-seed error curves, timing/memory/convergence, automatic-map sweep, Guiding/Light Tree optimization or animation study.

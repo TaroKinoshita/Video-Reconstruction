@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "09A",
+  "status": "local_metadata_only_no_server",
+  "coverage": "Two new records; total 15 of 46 cards normalized across six registries.",
+  "alias_status": "Project vocabulary, not model/retrieval-quality evaluated.",
+  "entries": [
+    {
+      "id": "library_editable_import",
+      "card": "cards/library_editable_import.md",
+      "card_sha256": "ba728708e09cbc1324cdc1f9130a5e8a47256e02a44cc74feeaf5b80638177ae",
+      "tags": [
+        "append",
+        "link",
+        "asset",
+        "shared mesh",
+        "local data"
+      ],
+      "japanese_aliases": [
+        "アセット",
+        "リンク",
+        "アペンド",
+        "個別編集"
+      ],
+      "symptoms": [
+        "Changing one prop changes another",
+        "Local Object still has linked geometry"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "not applicable: data ownership, no renders",
+      "mechanism_probe_engine_scope": "Blender data identity/editability and an actual Edit Mode attempt; no renderer or persistence test.",
+      "mandatory_conditions": [
+        "Check Object, Mesh and Material ownership/identity separately.",
+        "One original local static fixture; nested libraries, packing and persistence not tested."
+      ],
+      "source_sha256": {
+        "files/asset_libraries/introduction.html": "2c44763a79735578ff70dd3dddc63bdfebc12f43a55fa1ee8cfa347d3630a955",
+        "files/linked_libraries/link_append.html": "69dc769d44cbb6e47e46e9c81368dfd09e006144a2532af3e791ad39f20d3c09",
+        "files/linked_libraries/library_overrides.html": "a1f49b9cbe97ee83b65ae2556b29befd6cd3a3131c3e0cab4eeb395c3749ea6e"
+      },
+      "claims": [
+        {
+          "id": "append-sharing",
+          "statement": "A clean append kept two Objects sharing one Mesh/Material; vertex editing propagated.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/library_probe_5_2_0.json#/cases/append"
+        },
+        {
+          "id": "mesh-vs-material",
+          "statement": "Copying Mesh broke Mesh sharing but retained Material sharing.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/library_probe_5_2_0.json#/cases/unique_mesh"
+        },
+        {
+          "id": "reuse-dependencies",
+          "statement": "Reuse-enabled repeated loads created distinct Collections/Objects with shared Mesh/Material.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/library_probe_5_2_0.json#/cases/reuse_enabled_from_start"
+        },
+        {
+          "id": "copied-dependencies",
+          "statement": "Explicit Object/Mesh/Material copies were local; vertex edit left original source Mesh unchanged.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/library_probe_5_2_0.json#/cases/local_dependencies"
+        }
+      ],
+      "detail_notes": "LIBRARY_READING.md",
+      "pitfalls_and_checks": "LIBRARY_PITFALLS.md"
+    },
+    {
+      "id": "library_override_scope",
+      "card": "cards/library_override_scope.md",
+      "card_sha256": "80e178335d1cfa499681fc80199001e25ca3963a4886b47947d84c6a72ab4124",
+      "tags": [
+        "override",
+        "edit mode",
+        "library",
+        "editable dependencies"
+      ],
+      "japanese_aliases": [
+        "ライブラリオーバーライド",
+        "編集モード",
+        "編集できない"
+      ],
+      "symptoms": [
+        "Override moves but Edit Mode fails",
+        "Poll succeeds but operation fails"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "not applicable: data ownership, no renders",
+      "mechanism_probe_engine_scope": "Blender data identity/editability and an actual Edit Mode attempt; no renderer or persistence test.",
+      "mandatory_conditions": [
+        "Supported property overrides do not promise arbitrary Mesh edits.",
+        "Save/reopen, source reload, resync and animation were not tested."
+      ],
+      "source_sha256": {
+        "files/asset_libraries/introduction.html": "2c44763a79735578ff70dd3dddc63bdfebc12f43a55fa1ee8cfa347d3630a955",
+        "files/linked_libraries/link_append.html": "69dc769d44cbb6e47e46e9c81368dfd09e006144a2532af3e791ad39f20d3c09",
+        "files/linked_libraries/library_overrides.html": "a1f49b9cbe97ee83b65ae2556b29befd6cd3a3131c3e0cab4eeb395c3749ea6e"
+      },
+      "claims": [
+        {
+          "id": "override-boundary",
+          "statement": "Fixture override Collection/Objects were local overrides, but Mesh/Material stayed linked.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/library_probe_5_2_0.json#/cases/override"
+        },
+        {
+          "id": "mode-attempt",
+          "statement": "Object location changed with unchanged source location; mode_set poll passed but entering Edit Mode raised linked-Mesh error.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/library_probe_5_2_0.json#/cases/override_edit"
+        }
+      ],
+      "detail_notes": "LIBRARY_READING.md",
+      "pitfalls_and_checks": "LIBRARY_PITFALLS.md"
+    }
+  ]
+}

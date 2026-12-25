@@ -1,0 +1,24 @@
+# Tablecloth drape — actual Cloth, static local support
+- Scope: Blender 5.2.0 local/static table fixture; self-collision/real fabric calibration pending.
+- Begin with quad cloth above a separate closed collider mesh, with no initial penetration.
+- Fixture: cloth 1.8 × 1.8 m at Z=1.2; table .9 × .9 × .7 m; METRIC scale_length=1.
+- Simulation grid 17×17 vertices; this is a fixture budget, not a production density rule.
+- Add Cloth with Angular bending. **Required when changing cloth size or mesh.** Set per-vertex mass from rest area and vertex count, then calibrate tension and bend against a throwaway solve. Copying per-vertex settings can give a visibly different sag on denser cloth.
+- For a uniform grid, use mass = areal mass × rest area / simulated vertex count. Use the paired edge-length and stiffness examples in the [cloth calibration](../../../../docs/CLOTH_MESH_CALIBRATION.md).
+- Failure: too stiff floats or reads like a board. Too soft forms tight, crumpled wrinkles or stretches out of shape. Check collision margins and pins first, then tune bending and tension separately.
+- Enable cloth `collision_settings.use_collision`; add COLLISION modifier to the table.
+- Fixture cloth distance=.01 m, collider outer=.01 m, collision_quality=6; not calibrated defaults.
+- Evaluate frame 1 through 36 sequentially at 24 fps; inspect cache frames and final pose.
+- Follow Cloth with display Subsurf level 1 (viewport=render) and Solidify .004 m.
+- Display thickness and collision distance are different quantities.
+- Render with explicit scene/View Layer context and intended frame; inspect against evaluated pose.
+- Important LOD (inference): sufficient simulation detail and tested self-contact for visible tight folds.
+- Ordinary LOD (inference): coarse simulation plus display smoothing where the view supports it.
+- Background LOD (inference): frozen simpler drape preserving required outline/contact.
+- Failure: passes through support → inspect cloth/collider participation and temporal evaluation.
+- Failure: inflated gap → inspect margins and unsettled motion; do not just increase distance.
+- **Required before final render.** Run the [tablecloth checker and command example](../../../../docs/CHECK_TABLECLOTH_DRAPE.md) on the settled pose. Side coverage confirms the visible drape while the interior test can reveal hidden penetration.
+- Self-collision was off in all batch fixtures; no universal fold/collision certificate.
+- API: ClothModifier.settings, ClothCollisionSettings, Object.collision, Scene.frame_set.
+- Sources: Cloth Introduction/Collision/Cache, Collision, Cloth Modifier; `../DRAPE_READING.md`.
+- Evidence: `../evidence/drape_probe_5_2_0.json#/collision`, `../evidence/drape_renders_5_2_0.json`.

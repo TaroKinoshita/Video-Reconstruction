@@ -1,0 +1,23 @@
+# Shape a tapered stem or tapered rod with editable curves
+
+- Scope: Blender 5.2 manual; straight legacy Curve/taper tests in 5.2.0 LTS.
+- Begin with a separate 3D Curve per editable stem/rod; preserve its control path.
+- Use ROUND bevel, explicit `bevel_depth`, point `radius` and unit Object scale.
+- Supply one noncyclic 2D Curve as `taper_object`; local X is position, Y is scale.
+- Tested active taper: AUTO Bezier points (-1,.25,0),(1,1,0), ascending X.
+- Path .08 m depth, point radii .5: OVERRIDE end radii .02/.08 m.
+- MULTIPLY produced .01/.04 m; ADD .06/.12 m (`taper_radius_mode`).
+- These .08 m/1.2 m dimensions are enlarged diagnostics, not botanical defaults.
+- Set intended real dimensions from the reconstructed object; measure endpoint response.
+- Descending X order stayed constant in both POLY and Bezier controls, despite source instruction.
+- Do not assume point-order changes preserve the graph; inspect actual end radii.
+- Use `use_fill_caps` for intended visual ends; inspect converted connectivity separately.
+- Hero LOD (inference): detailed curved path, branch junctions/separate leaves and controlled silhouette.
+- Ordinary LOD (inference): fewer path samples/branches while preserving taper and main bends.
+- Background LOD (inference): sparse paths with low section counts; keep useful alternate-view shape.
+- Failure: too-thick rod from ADD/OVERRIDE or constant thickness from graph ordering.
+- Visual question: does it narrow toward the intended end? If no, inspect graph order/mode/radii.
+- OVERRIDE/MULTIPLY appearance checked; no branching/junction/plant render or material calibration.
+- Sources: Curve Geometry, Shape; `../CURVE_SWEEP_READING.md`.
+- Evidence: `../evidence/curves_probe_5_2_0.json`, `../evidence/curves_renders_5_2_0.json`.
+- Pending: Map Taper/partial spans, zero/negative radii, arbitrary graph stability, general twist.

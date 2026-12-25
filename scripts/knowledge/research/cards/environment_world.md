@@ -1,0 +1,22 @@
+# Distant environment lighting with explicit direction and camera background
+
+- Status: original synthetic EXR World, rotation, strength, camera-ray background and world-shadow comparisons rendered in Blender 5.2.0 Cycles.
+- Keep required walls/exterior/unseen surroundings as separate editable geometry; an environment map is not the reconstructed place.
+- Use Environment Texture → Background → World Output Surface for the tested directional environment.
+- Actual projection `EQUIRECTANGULAR`; correct source color space and mapping matter. The test EXR is known Linear Rec.709, not generic Non-Color data.
+- Diagnostic fixture: 128 × 64 float EXR, dark background plus one bright rectangle. It is not a real HDRI or measured source.
+- Tested direction graph: World Generated → Mapping VECTOR → Environment; Mapping Z rotation 0 versus pi/2 changes shadows/highlights.
+- Background Strength 1 versus 2 changes environment power and visible background; final tone-mapped byte values need not double.
+- For deliberate camera-only presentation, Is Camera Ray → Mix Shader chooses another Background for camera rays only.
+- That art control retained the tested object's lighting/reflections; it is not a single physically unified environment or backdrop geometry.
+- Restore `world.cycles.use_shadows=True` when occlusion is intended. False removed contact shadows and made unchanged spheres look floating.
+- Actual World sampling lives under `world.cycles.sampling_method`; it is separate from background strength and scene Light Tree.
+- Important LOD (inference): preserve meaningful reflected/shadow sources and actual surrounding geometry in required views.
+- Ordinary LOD (inference): simplify unnecessary image detail only while maintaining useful lighting/reflections and editability.
+- Background LOD (inference): simplify modeled unseen surroundings appropriately; do not silently replace all of them with an image.
+- Failure: inconsistent light direction → inspect environment orientation and reflective response before moving props.
+- Failure: floating appearance → check shadow response as well as physical contact; don't immediately sink the object.
+- Check: do shadows/reflections support the intended environment? If no, fix orientation/source choice.
+- Sources: World Environment, Background, World Output, Environment Texture, Cycles World Settings.
+- Evidence: `../evidence/world_renders_5_2_0.json`, `../evidence/world_fixture_5_2_0.json`; environment and strength/shadow sheets.
+- Limits: actual HDRI/film fitting, EEVEE, infinite-volume/fog, caustics, mist and cross-engine compatibility pending.

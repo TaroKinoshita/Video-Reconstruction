@@ -1,0 +1,113 @@
+{
+  "records": [
+    {
+      "case": "start",
+      "position": "START",
+      "image": "runs/knowledge_pilot/feedback_26/shutter_start.png",
+      "shutter_frames": 0.75,
+      "render_invocations": 1,
+      "sha256": "05d689d2bad274319b4c954cc149f484bdedec35affdb65ec60f59858043af60"
+    },
+    {
+      "case": "end",
+      "position": "END",
+      "image": "runs/knowledge_pilot/feedback_26/shutter_end.png",
+      "shutter_frames": 0.75,
+      "render_invocations": 1,
+      "sha256": "5df57fde17ae3d1c273a1b41b666d923bd21943442bd4b535c80fb1267b43b4b"
+    }
+  ],
+  "version": "5.2.0 LTS",
+  "engine": "CYCLES",
+  "device": "CPU",
+  "samples": 32,
+  "frame": 2,
+  "reused_center": {
+    "case": "shutter_three_quarters",
+    "image": "runs/knowledge_pilot/feedback_25/shutter_three_quarters.png",
+    "blur": true,
+    "shutter_frames": 0.75,
+    "deform_motion": true,
+    "render_invocations": 1,
+    "sha256": "86cff3f0f0a8bde554e83bbd539a274790404b6ff33df49f9d7e888c1d42eb57"
+  },
+  "span_measurement": {
+    "rows_half_open": {
+      "transform": [
+        107,
+        115
+      ],
+      "deformation": [
+        285,
+        293
+      ]
+    },
+    "display_rgb_threshold": 20,
+    "cases": {
+      "center": {
+        "transform": {
+          "first_column": 181,
+          "last_column": 458,
+          "span_px": 278,
+          "midpoint_px": 319.5
+        },
+        "deformation": {
+          "first_column": 265,
+          "last_column": 524,
+          "span_px": 260,
+          "midpoint_px": 394.5
+        }
+      },
+      "start": {
+        "transform": {
+          "first_column": 267,
+          "last_column": 546,
+          "span_px": 280,
+          "midpoint_px": 406.5
+        },
+        "deformation": {
+          "first_column": 265,
+          "last_column": 565,
+          "span_px": 301,
+          "midpoint_px": 415.0
+        }
+      },
+      "end": {
+        "transform": {
+          "first_column": 92,
+          "last_column": 369,
+          "span_px": 278,
+          "midpoint_px": 230.5
+        },
+        "deformation": {
+          "first_column": 265,
+          "last_column": 482,
+          "span_px": 218,
+          "midpoint_px": 373.5
+        }
+      }
+    }
+  },
+  "inputs_sha256": {
+    "src/vrecon/scene/manual_motion_blur_shutter_position.py": "2c89a4ebf408d84ac3b23937de7bc839507971a69b9484fcbc1cdf3043a82154",
+    "runs/knowledge_pilot/feedback_25/motion_blur_channels.blend": "a4db20cf71218300ae3afa23911e6a0d1f642e204f191006001143e840c1cc9c"
+  },
+  "manual_figure_sha256": {
+    "node-types_FunctionNodeCombineMatrix.webp": "c1eceb72d08c7b90a8792d880868534f2c0437dc7e51a1d91c2250866b3c932b",
+    "node-types_FunctionNodeCombineTransform.webp": "2cc5f4c4c1ea1a0c2ad9d72c837f3132e71370816869b4790f8a7cf8a6bdba40",
+    "node-types_FunctionNodeInvertMatrix.webp": "c27a92500ae9a522120db4641ec57d0b043c8a2419fe237f7e2c59c05ea90b37",
+    "node-types_FunctionNodeMatrixDeterminant.webp": "9f010571a6c8fabfc2d5ab9b0b09f5eec65e224e1567baad39ab40b7e7247b59",
+    "node-types_FunctionNodeMatrixSVD.webp": "32520bb9149005c08439a11450c6ee401c0e2a317ab32ba12d9688daf9ef8e0a",
+    "node-types_FunctionNodeMatrixMultiply.webp": "e2f08864c78eb9cab30092d6c3f3633a933af37cd8a1ffb24cb851904b7972b0",
+    "node-types_FunctionNodeProjectPoint.webp": "6e06ebae45a15e59089b1368bc97cabc55b85d436d59b2935a55dfdf8622c059",
+    "node-types_FunctionNodeSeparateMatrix.webp": "e82010fab0af7898bf7e75acc01472e936745ec5ee84652b0817461a659a282e",
+    "node-types_FunctionNodeSeparateTransform.webp": "5d83d532bdd3ff38774e5593385b9adc57aa799028d229584d893bad171b4005",
+    "node-types_FunctionNodeTransformDirection.webp": "5eb998ab6de578bb865c63035379cf16dd79d1e1009e60d41c9cc2b8828c89e0",
+    "node-types_FunctionNodeTransformPoint.webp": "3d40f0142b211c448020efcb2e876e26746e9a2ffeef2ed397586da14638cafd",
+    "node-types_FunctionNodeTransposeMatrix.webp": "2cf98593bd6f9a6260f63917208ff76b24a444f8c46fe1dfa271e911d783f394"
+  },
+  "manual_contact_sheets": {
+    "manual_0.png": "bfe1bef51ec98cd33ac463cc58d7ba9690602c8156fec60896a709441e8bb6af",
+    "manual_1.png": "87b2b2a5be42db0a612f141e49ed52440a24a5acf43ba7895319097be16e3e9f"
+  }
+}

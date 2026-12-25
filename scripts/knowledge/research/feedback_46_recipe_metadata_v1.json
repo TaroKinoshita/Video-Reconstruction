@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F46",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Twenty-five priority texture and shader entries, 75 source figures and an object-local crevice grime technique.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "crevice_grime_local_ao",
+      "card": "cards/crevice_grime_local_ao.md",
+      "card_sha256": "ee8c020c1b7b16de449597bcffc19edf24731039debfbaebe9e5c8e16024dcda",
+      "tags": [
+        "crevice dirt",
+        "drawer grime",
+        "ambient occlusion",
+        "only local",
+        "painted furniture"
+      ],
+      "search_phrases": [
+        "drawer grooves look too clean",
+        "hardware leaves a dirt halo",
+        "grime in painted recesses"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Drawer grooves look too clean",
+        "Hardware leaves a dirt halo"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Fixed Cycles CPU renders of a green drawer front with a separate brass pull.",
+      "mandatory_conditions": [
+        "Use Cycles and keep the panel and its bordering profile in one mesh object.",
+        "Keep independent hardware separate. Enable Only Local and keep Inside off for a concave recess.",
+        "Set Distance from the profile size and check clean, recessed and hardware-adjacent patches at the shot camera."
+      ],
+      "application_checks": [
+        "Use Cycles and keep the panel and its bordering profile in one mesh object.",
+        "Keep independent hardware separate. Enable Only Local and keep Inside off for a concave recess.",
+        "Set Distance from the profile size and check clean, recessed and hardware-adjacent patches at the shot camera."
+      ],
+      "detail_notes": "FEEDBACK_46_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_46_READING.md",
+      "source_sha256": {
+        "render/shader_nodes/input/ao.html": "ef55b1be37949c96fdc8fa3c8f6826cd1a40ac379bfef382c4b456103b977390"
+      },
+      "claims": [
+        {
+          "id": "local-ao-keeps-color-in-recess",
+          "statement": "Only Local preserved the recess darkening while reducing additional tint below separate hardware.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_46_renders_5_2_0.json#/green_channel_patches",
+          "supporting_evidence_refs": [
+            "evidence/feedback_46_renders_5_2_0.json#/records",
+            "evidence/feedback_46_renders_5_2_0.json#/cases"
+          ]
+        }
+      ]
+    }
+  ]
+}

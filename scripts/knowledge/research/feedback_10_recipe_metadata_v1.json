@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F10",
+  "status": "served_by_pilot_0.3",
+  "coverage": "One curtain room study.",
+  "alias_status": "Project vocabulary.",
+  "entries": [
+    {
+      "id": "pleated_window_curtains",
+      "card": "cards/pleated_window_curtains.md",
+      "card_sha256": "6388a633e0ae987c1b5a2977392783ffbdad9e24d3bcf5d5f4a39d2b71be844c",
+      "tags": [
+        "curtain",
+        "pleated drape",
+        "drawn curtains",
+        "window fabric",
+        "backlit curtains",
+        "floor sun patch"
+      ],
+      "japanese_aliases": [
+        "カーテン",
+        "カーテンのひだ",
+        "カーテン越しの日差し"
+      ],
+      "symptoms": [
+        "Curtains block the desired floor light",
+        "Window fabric looks stiff or dark"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Static two-panel single-surface curtain. Four matched conditions in one unglazed room.",
+      "mandatory_conditions": [
+        "Confirm aperture coverage and an open-window render before choosing the drape shape.",
+        "Compare light on the fabric and the floor in matched images, and verify exterior readability separately.",
+        "Inspect fold silhouette, floor clearance and separate panel editability on reopen."
+      ],
+      "application_checks": [
+        "Confirm aperture coverage and an open-window render before choosing the drape shape.",
+        "Compare light on the fabric and the floor in matched images, and verify exterior readability separately.",
+        "Inspect fold silhouette, floor clearance and separate panel editability on reopen."
+      ],
+      "source_sha256": {
+        "render/shader_nodes/shader/translucent.html": "e60037e016fab3eb43f3682bc6c1ef12a2b398b987f702846f019661d5660e0b",
+        "render/shader_nodes/shader/mix.html": "17a79116fe989871b2910111a8ce6082503bc0bc83787503806b0c8b27c02f46",
+        "modeling/meshes/editing/mesh/transform/space_edge_loops_evenly.html": "7f29cfa45e1042f7db77fde966cdc9f61e88c91e10cf6e8e95eb71b39ddb9c49"
+      },
+      "detail_notes": "FEEDBACK_10_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_10_READING.md",
+      "claims": [
+        {
+          "id": "coverage-and-diffuse-light",
+          "statement": "Opening the curtain retained the floor patch. Diffuse scatter visibly lit drawn fabric without restoring a sharp floor patch.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_10_renders_5_2_0.json#/display_rgb_samples",
+          "supporting_evidence_refs": [
+            "evidence/feedback_10_renders_5_2_0.json#/records/0",
+            "evidence/feedback_10_renders_5_2_0.json#/records/1",
+            "evidence/feedback_10_renders_5_2_0.json#/records/2",
+            "evidence/feedback_10_renders_5_2_0.json#/records/3",
+            "evidence/feedback_10_renders_5_2_0.json#/panels"
+          ]
+        }
+      ]
+    }
+  ]
+}

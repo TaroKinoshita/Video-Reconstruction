@@ -1,0 +1,42 @@
+[
+  {
+    "page": "modeling/curves/index.html",
+    "findings": "The curve manual index organizes spline basics, primitives, tools, selection, editing, geometry and display. Separate editable guide profiles from the final mesh when a curved outline is easier to author as a spline."
+  },
+  {
+    "page": "modeling/curves/introduction.html",
+    "findings": "Bézier and NURBS use control polygons and interpolation; Bézier endpoints generally follow selected endpoints, as used for letters and logos. Curves store fewer modeling controls and can extrude profiles along paths; dense mesh editing gives direct vertex control. The illustration shows the Blender logo made from curves."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/operations/index.html",
+    "findings": "The mesh-operation index separates topology conversions, selection-scoped operations and mesh-to-grid/volume conversions. It does not imply all operations preserve face or corner domains."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/operations/subdivide_mesh.html",
+    "findings": "Subdivide Mesh adds faces by simple interpolation with a Level input; the one-image node layout shows only Mesh and Level. More samples without smoothing can preserve predesigned profile dimensions."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/operations/subdivision_surface.html",
+    "findings": "Catmull-Clark adds and smooths faces. Edge and vertex creases, Limit Surface, UV smoothing and open-boundary options alter the result. Inspect rim profile and UV seams after smoothing rather than assuming the control cage outline is retained."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/operations/flip_faces.html",
+    "findings": "Flip Faces reverses selected vertex and edge winding and face-corner attributes. Normal reversal follows the right-hand rule; the operation does not edit the normal directly. The screenshot confirms the Boolean Selection input."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/operations/scale_elements.html",
+    "findings": "Face and Edge element domains can scale uniformly or along a normalized single axis. Connected selections share averaged factors and pivots. The illustrated Extrude Mesh Top output feeds Scale Elements, allowing individually extruded face tops to taper."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/operations/triangulate.html",
+    "findings": "Triangulate takes a face selection and separate quad and n-gon methods. Quad diagonal policies include shortest and longest, while n-gons can use ear clipping or beauty. The before/after meshes show the exact topological conversion hidden by smooth shading."
+  },
+  {
+    "page": "modeling/geometry_nodes/geometry/write/set_geometry_name.html",
+    "findings": "Set Geometry Name overrides the geometry name seen in the Spreadsheet for tracing geometry flow. The node only takes geometry and a name; this is separate from changing the editable object identity or storage."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/primitives/index.html",
+    "findings": "The curve primitive index distinguishes open line and Bézier/arc inputs from closed circles, quadrilaterals, stars and spiral guides. These are outline sources rather than completed carved relief."
+  }
+]

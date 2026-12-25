@@ -1,0 +1,150 @@
+[
+  {
+    "page": "physics/forces/force_fields/index.html",
+    "findings": "Routes common effector and falloff settings and the individual force-field types. Type-specific exceptions belong with the relevant simulation."
+  },
+  {
+    "page": "physics/forces/force_fields/introduction.html",
+    "findings": "Add Force Field creates an empty, or configure Physics on an existing effector. Shape sets the origin, line, plane, surface or mesh-point evaluation basis where supported. Field Weights attenuate the receiver response. Free Cache and recalculate after changing force or collision settings. Wind Factor one retains the normal component on a surface. Flow adds velocity-opposing drag and Strength divided by Flow determines the described equilibrium flow velocity. Min Distance preserves full strength and Max Distance cuts it off."
+  },
+  {
+    "page": "physics/forces/force_fields/types/boid.html",
+    "findings": "The field identifies predator or goal targets for Boid Brain rules. The illustration shows the generic effector panel, while the article limits its purpose to behavioral targets."
+  },
+  {
+    "page": "physics/forces/force_fields/types/charge.html",
+    "findings": "Attraction or repulsion depends on the other particle's charge. An affected particle needs its own Charge field to respond."
+  },
+  {
+    "page": "physics/forces/force_fields/types/curve_guide.html",
+    "findings": "A Curve Object steers particles along its path over their lifetime. Free reserves part of the lifetime, falloff limits influence, and clumping changes convergence along the guide. Alignment uses particle velocity orientation and Dynamic rotation. The manual flags Kink as broken despite showing example images, and excludes soft bodies from this guide."
+  },
+  {
+    "page": "physics/forces/force_fields/types/drag.html",
+    "findings": "Slows particles with Linear and Quadratic terms proportional to velocity and velocity squared respectively."
+  },
+  {
+    "page": "physics/forces/force_fields/types/fluid_flow.html",
+    "findings": "References a smoke simulation domain and uses its velocity as a force on compatible simulations. Apply Density scales influence by local smoke density."
+  },
+  {
+    "page": "physics/forces/force_fields/types/force.html",
+    "findings": "Positive strength pushes away from the origin and negative pulls toward it. The radial visualization distinguishes Force from the axial Wind and rotating Vortex."
+  },
+  {
+    "page": "physics/forces/force_fields/types/harmonic.html",
+    "findings": "Uses a spring-like restoring field with Rest Length and Damping. Particle fields can pair target and field particles, while Multiple Springs lets multiple sources affect each point."
+  },
+  {
+    "page": "physics/forces/force_fields/types/index.html",
+    "findings": "Routes steering, attraction and repulsion, resistance, spring-like behavior, turbulence, texture-driven forces and axial or rotational fields."
+  },
+  {
+    "page": "physics/forces/force_fields/types/lennard_jones.html",
+    "findings": "A short-range particle field. It repels inside the combined-size separation and attracts farther out within reach, tending toward an equilibrium spacing."
+  },
+  {
+    "page": "physics/forces/force_fields/types/magnetic.html",
+    "findings": "Describes a magnetic-like field whose effect depends on particle speed. The included panel adds no field-specific setup beyond the common controls."
+  },
+  {
+    "page": "physics/forces/force_fields/types/texture.html",
+    "findings": "RGB mode maps red, green and blue to XYZ. A channel at 0.5 is neutral, below 0.5 accelerates positively and above 0.5 negatively. Gradient uses the direction of increasing grayscale brightness and Curl uses a color texture. Nabla sets the derivative offset, Use Coordinates anchors the field to an emitter transform and Root Texture Coordinates samples each hair at its root."
+  },
+  {
+    "page": "physics/forces/force_fields/types/turbulence.html",
+    "findings": "Applies three-dimensional noise. Size sets spatial scale and Global makes size and strength world-relative. The figure shows dispersion within a particle stream."
+  },
+  {
+    "page": "physics/forces/force_fields/types/vortex.html",
+    "findings": "Spirals points about the local Z axis. Inflow adds an inward component. The effector drawing indicates its orientation."
+  },
+  {
+    "page": "physics/forces/force_fields/types/wind.html",
+    "findings": "Applies directional force along the effector's local Z axis. The ring spacing illustrates strength. Inspect local rotation, field weights and the common Wind Factor when a cloth response is unexpected."
+  },
+  {
+    "page": "physics/forces/gravity.html",
+    "findings": "Scene Gravity applies across physics systems and defaults to -9.810 along Z in the manual. Per-system Field Weights can attenuate it."
+  },
+  {
+    "page": "physics/forces/index.html",
+    "findings": "Routes global scene gravity and local force-field effectors."
+  },
+  {
+    "page": "physics/index.html",
+    "findings": "Routes object simulations, force fields, collision, physics baking and Simulation Nodes. Use the individual system page for its cache and solver behavior."
+  },
+  {
+    "page": "physics/introduction.html",
+    "findings": "Quick Effects builds a starting setup in Object Mode. Quick Fur uses bundled Geometry Nodes assets with density, length, radius, viewport density, noise and frizz controls, and has an option to apply the generated Curves modifier."
+  },
+  {
+    "page": "physics/rigid_body/constraints/index.html",
+    "findings": "Routes connection setup and the eight joint types. Use the specific constraint article to verify the free axes in host-local space."
+  },
+  {
+    "page": "physics/rigid_body/constraints/introduction.html",
+    "findings": "A constraint host such as an Empty defines anchors and axes for two bodies. At simulation start the anchors are computed in each body's local coordinates and move with their bodies. Connect creates the Empty and fills both assignments. Equal zero limits lock an axis. Breakable uses an impulse threshold, and Override Iterations can change one joint's solver budget."
+  },
+  {
+    "page": "physics/rigid_body/constraints/types/fixed.html",
+    "findings": "The bodies move together through a single joint with some solver slack. The example uses an Empty plus two assigned objects."
+  },
+  {
+    "page": "physics/rigid_body/constraints/types/generic.html",
+    "findings": "Use per-axis linear and angular limits for custom degrees of freedom. Zero translations keep the anchor points coincident and zero rotations preserve alignment. A nonzero interval permits motion across that range."
+  },
+  {
+    "page": "physics/rigid_body/constraints/types/generic_spring.html",
+    "findings": "Adds per-axis angular and linear spring controls to Generic limits. Stiffness and Damping are independent. Limit unnecessary freedoms, and check excessive damping if anchors fail to realign. The panel shows limits and spring controls as separate groups."
+  },
+  {
+    "page": "physics/rigid_body/constraints/types/hinge.html",
+    "findings": "Locks translation and permits rotation about the host's local Z axis. The host pose defines the pivot and direction. Enabled Z Angle limits set lower and upper bounds."
+  },
+  {
+    "page": "physics/rigid_body/constraints/types/index.html",
+    "findings": "Routes Fixed, Point, Hinge, Slider, Piston, Generic, Generic Spring and Motor by joint behavior."
+  },
+  {
+    "page": "physics/rigid_body/constraints/types/motor.html",
+    "findings": "Applies linear or angular drive with separate Target Velocity and Max Impulse. The angular motor rotates about local X, so align it with the world direction of the Hinge host's local Z when they act together. Linear and angular drives can be blocked independently."
+  },
+  {
+    "page": "physics/rigid_body/constraints/types/piston.html",
+    "findings": "Permits translation along host-local X and rotation around host-local X. Separate linear and angular limits bound the motions."
+  },
+  {
+    "page": "physics/rigid_body/constraints/types/point.html",
+    "findings": "Holds the two local anchor points coincident while permitting relative rotation about the joint."
+  },
+  {
+    "page": "physics/rigid_body/constraints/types/slider.html",
+    "findings": "Allows translation on host-local X and locks the other linear and all angular axes. An optional limit bounds travel."
+  },
+  {
+    "page": "physics/rigid_body/index.html",
+    "findings": "Routes setup, body properties, collision response, dynamics, world collection and cache, constraints and stability notes."
+  },
+  {
+    "page": "physics/rigid_body/properties/dynamics.html",
+    "findings": "Active bodies have separate translational and rotational damping. Deactivation uses linear and angular thresholds to sleep resting objects. Start Deactivated wakes on moving-body proximity based on bounding boxes, which can affect the perceived contact timing."
+  },
+  {
+    "page": "physics/rigid_body/properties/index.html",
+    "findings": "Active bodies are simulation-controlled, while Passive bodies are animation-controlled colliders and do not have the Active Dynamics panel. Use collision response settings to choose how they interact."
+  },
+  {
+    "page": "physics/rigid_body/tips.html",
+    "findings": "For a keyframed Passive body, enable Animated so the collision follows the visible transform. To release an Active body, keyframe Animated off so simulation inherits the last pose and velocities. Use smaller timesteps for missed contact and more solver iterations for joints or stacks. Watch thin mesh colliders, scale, and abrupt joint activation. A Collision Modifier is needed when rigid body motion should affect other simulations."
+  },
+  {
+    "page": "physics/rigid_body/world.html",
+    "findings": "World collections determine participating bodies and constraints. Speed changes time, Substeps Per Frame changes temporal sampling and Solver Iterations strengthens constraints and stacking. Split Impulse reduces added collision velocity and can destabilize stacks. Set the cache range, save the blend file and bake in Object Mode."
+  },
+  {
+    "page": "physics/simulation_nodes.html",
+    "findings": "Simulation Zones feed prior-frame results into the next evaluation. Playback fills a cache marked by a purple timeline line. Save the blend file for a disk bake and change storage per modifier if needed. Baking from the panel covers all simulations of selected objects, and baked results support out-of-order frame rendering."
+  }
+]

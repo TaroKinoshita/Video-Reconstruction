@@ -1,0 +1,238 @@
+[
+  {
+    "page": "render/freestyle/index.html",
+    "findings": "Routes the Freestyle rendering switch, feature detection, line selection and style, material line colors, and Python style modules."
+  },
+  {
+    "page": "render/freestyle/introduction.html",
+    "findings": "Freestyle detects feature edges from faced mesh geometry and depth, then selects and stylizes strokes. The block diagram separates view-map detection, selection and chaining, line style and rendering. One view layer has one map and may use several line sets. The engine is memory intensive, omits face-intersection edges, emits no Z depth for its line output and excludes panoramic cameras."
+  },
+  {
+    "page": "render/freestyle/material.html",
+    "findings": "Material Freestyle Line settings provide a line color and a priority for competing colors at material boundaries."
+  },
+  {
+    "page": "render/freestyle/python.html",
+    "findings": "A style module is a blend-file text data-block that converts selected ViewEdges to Chains and then shaded Strokes. Selection uses predicates, chaining uses traversal and stop rules, splitting refines chains, sorting sets draw order, and stroke creation is last. Examples cover visibility, curvature splits and density. The text uses inconsistent split method spellings and 1D versus 0D terminology for selection, so verify API symbols before copying a sample."
+  },
+  {
+    "page": "render/freestyle/render.html",
+    "findings": "Enable Freestyle in Render Properties. Absolute line thickness uses fixed pixels and Relative scales unit thickness by render height divided by 480. The panel image shows the switch and both modes."
+  },
+  {
+    "page": "render/freestyle/view_layer/freestyle.html",
+    "findings": "One view map per view layer holds edge detection. Crease Angle affects creases and silhouettes, Face Smoothness affects curvature, Sphere Radius trades detail for smoothing, and Kr Derivative Epsilon filters suggestive contours. Culling trades continuity for cost. The shared cache helps repeated stylization with static camera-space geometry but can be overwritten by another view layer. As Render Pass separates the line image for Alpha Over."
+  },
+  {
+    "page": "render/freestyle/view_layer/index.html",
+    "findings": "Routes view-map detection, line-set selection and line-style controls. A view layer can have several styled line sets sharing one view map."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_set.html",
+    "findings": "Use visibility or Quantitative Invisibility to filter by the number of blocking surfaces. Border selects open-mesh edges, Crease sharp adjacent faces, Contour individual object outlines and External Contour only their combined outline against the background. Edge marks and one- or two-face mark conditions add manual selection, and a collection can include or exclude objects. Image Border can introduce temporal discontinuity at the frame edge."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/alpha.html",
+    "findings": "Base Transparency feeds the stroke alpha. Mix and Influence control modifier blending, and a mapping curve or inversion remaps the chosen driver. A linear uninverted map preserves an already normalized input."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/color.html",
+    "findings": "Base Color supplies the stroke color and each modifier maps its driver through a Color Ramp. Mix and Influence determine interaction with the current property."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/geometry.html",
+    "findings": "The top-to-bottom list deforms the generated 2D strokes. Changes apply to the stroke backbone and later modifiers receive the altered geometry."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/index.html",
+    "findings": "Stroke settings, color, alpha, thickness, geometry and texture define a reusable style. Multiple line sets can share one style. Lengths generally use pixels under the active render thickness convention."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/strokes.html",
+    "findings": "Choose butt, round or square ends, and use Plain or Sketchy chaining with optional Same Object restriction. Split by angle, length, material boundary or pattern. Sort using aggregate vertex distance, length or projected position. In Dashed Line a zero gap skips its matching dash, and each actual dash receives its own caps and modifiers."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/texture.html",
+    "findings": "In the documented Cycles workflow, UV Along Stroke exists only during Freestyle rendering. Use Tips reserves the lower quarters of the image for ends and the upper half for the body. The floral example drives Line Style Output alpha at full factor and keeps base color via Color Factor zero."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/thickness.html",
+    "findings": "Base Thickness sets line width. Inside, Outside and Relative placement apply to Silhouette and Border strokes only. The other edge types remain centered. The modifier stack combines results through Mix and Influence."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/alpha/along_stroke.html",
+    "findings": "The alpha modifier maps a range along each stroke's own length."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/alpha/crease_angle.html",
+    "findings": "The alpha modifier maps the angle of adjacent faces. Min and Max clamp the mapping, and stroke sections without crease nature keep their original property."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/alpha/curvature_3d.html",
+    "findings": "The alpha modifier maps radial curvature from the surface section defined by the camera and local normal. It requires Face Smoothness and a smooth-shaded mesh. Min and Max clamp the mapping."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/alpha/distance_from_camera.html",
+    "findings": "The alpha modifier maps distance from the active camera in scene units. The endpoint values apply outside the range, and Fill Range by Selection derives bounds from selected vertices."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/alpha/distance_from_object.html",
+    "findings": "The alpha modifier maps scene-unit distance from the target object. Values clamp to range endpoints and selected vertices can populate the range. The shared article also mentions camera distance."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/alpha/material.html",
+    "findings": "The alpha modifier uses the material under the stroke. Color can use a ramp for scalar inputs, while alpha and thickness average RGB inputs. Splitting chains at material boundaries preserves abrupt transitions."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/alpha/noise.html",
+    "findings": "The alpha modifier uses seeded noise along a stroke. Amplitude changes its strength and Period changes how rapidly it varies. Asymmetric displacement of left and right width is a thickness-only option."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/alpha/tangent.html",
+    "findings": "The alpha modifier uses the stroke's travel direction evaluated at its vertices."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/alpha/index.html",
+    "findings": "Routes alpha modifiers by stroke position, crease, 3D curvature, distance, material, noise and tangent."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/color/along_stroke.html",
+    "findings": "The color modifier maps a range along each stroke's own length."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/color/crease_angle.html",
+    "findings": "The color modifier maps the angle of adjacent faces. Min and Max clamp the mapping, and stroke sections without crease nature keep their original property."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/color/curvature_3d.html",
+    "findings": "The color modifier maps radial curvature from the surface section defined by the camera and local normal. It requires Face Smoothness and a smooth-shaded mesh. Min and Max clamp the mapping."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/color/distance_from_camera.html",
+    "findings": "The color modifier maps distance from the active camera in scene units. The endpoint values apply outside the range, and Fill Range by Selection derives bounds from selected vertices."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/color/distance_from_object.html",
+    "findings": "The color modifier maps scene-unit distance from the target object. Values clamp to range endpoints and selected vertices can populate the range. The shared article also mentions camera distance."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/color/material.html",
+    "findings": "The color modifier uses the material under the stroke. Color can use a ramp for scalar inputs, while alpha and thickness average RGB inputs. Splitting chains at material boundaries preserves abrupt transitions."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/color/noise.html",
+    "findings": "The color modifier uses seeded noise along a stroke. Amplitude changes its strength and Period changes how rapidly it varies. Asymmetric displacement of left and right width is a thickness-only option."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/color/tangent.html",
+    "findings": "The color modifier uses the stroke's travel direction evaluated at its vertices."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/color/index.html",
+    "findings": "Routes color modifiers by stroke position, crease, 3D curvature, distance, material, noise and tangent."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/thickness/along_stroke.html",
+    "findings": "The thickness modifier maps a range along each stroke's own length."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/thickness/crease_angle.html",
+    "findings": "The thickness modifier maps the angle of adjacent faces. Min and Max clamp the mapping, and stroke sections without crease nature keep their original property."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/thickness/curvature_3d.html",
+    "findings": "The thickness modifier maps radial curvature from the surface section defined by the camera and local normal. It requires Face Smoothness and a smooth-shaded mesh. Min and Max clamp the mapping."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/thickness/distance_from_camera.html",
+    "findings": "The thickness modifier maps distance from the active camera in scene units. The endpoint values apply outside the range, and Fill Range by Selection derives bounds from selected vertices."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/thickness/distance_from_object.html",
+    "findings": "The thickness modifier maps scene-unit distance from the target object. Values clamp to range endpoints and selected vertices can populate the range. The shared article also mentions camera distance."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/thickness/material.html",
+    "findings": "The thickness modifier uses the material under the stroke. Color can use a ramp for scalar inputs, while alpha and thickness average RGB inputs. Splitting chains at material boundaries preserves abrupt transitions."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/thickness/noise.html",
+    "findings": "The thickness modifier uses seeded noise along a stroke. Amplitude changes its strength and Period changes how rapidly it varies. Asymmetric displacement of left and right width is a thickness-only option."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/thickness/tangent.html",
+    "findings": "The thickness modifier uses the stroke's travel direction evaluated at its vertices."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/thickness/index.html",
+    "findings": "Routes thickness modifiers by stroke position, crease, 3D curvature, distance, material, noise and tangent. Calligraphy adds an orientation-based width control."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/thickness/calligraphy.html",
+    "findings": "Varies thickness by stroke orientation relative to a virtual broad pen. At zero angle, vertical strokes are widest and horizontal strokes narrowest."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/geometry/2d_offset.html",
+    "findings": "Moves the 2D backbone. Start and End offsets interpolate along the local normal, while X and Y move the whole stroke by a constant amount."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/geometry/2d_transform.html",
+    "findings": "Scales before rotating about an endpoint, median center, an interpolated point or an absolute image point from the bottom-left. Use the actual scaled render resolution for the absolute pivot. The car example shows offset contour copies."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/geometry/backbone_stretcher.html",
+    "findings": "Extends the stroke backbone at both ends by the chosen length."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/geometry/bezier_curve.html",
+    "findings": "Fits a Bézier approximation to the stroke. Error sets the maximum distance from the original stroke. The car example shows the smooth approximation."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/geometry/blueprint.html",
+    "findings": "Substitutes circles, ellipses or squares. Variation in radius, center or square backbone prevents multiple rounds from overlapping exactly. A minimum screen-space length can filter small strokes."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/geometry/guiding_lines.html",
+    "findings": "Replaces a stroke with a straight segment between its endpoints after applying Offset. Splitting by angle or length first can preserve the major shape over shorter segments."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/geometry/index.html",
+    "findings": "Routes offsets, transforms, endpoint changes, noise, resampling, approximation and stylized backbone deformation."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/geometry/perlin_noise_1d.html",
+    "findings": "Samples normalized distance along each stroke. Matching length and sampling interval can repeat the pattern with the same settings. Frequency, amplitude, octaves, seed and angle control the displacement."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/geometry/perlin_noise_2d.html",
+    "findings": "Uses screen-space XY coordinates of stroke vertices as inputs. Frequency, amplitude, octaves, seed and angle affect displacement. The article's opening calls the noise one-dimensional but its described input is 2D."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/geometry/polygonization.html",
+    "findings": "Approximates a smooth stroke with a polyline. Higher Error permits greater deviation and coarser shapes."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/geometry/sampling.html",
+    "findings": "Changes stroke resolution for following modifiers. Smaller spacing improves precision but can consume much more time and memory."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/geometry/simplification.html",
+    "findings": "Merges nearby stroke vertices. Higher Tolerance merges more points, and the Suzanne figure shows a faceted result."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/geometry/sinus_displacement.html",
+    "findings": "Offsets the backbone sinusoidally. Wavelength sets spacing, Amplitude height and Phase position. Phases separated by whole wavelengths give the same documented pattern."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/geometry/spatial_noise.html",
+    "findings": "Displaces vertices along their local normal. Scale and Octaves set the pattern, Smooth filters it, and disabling Pure Random correlates consecutive values."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/geometry/tip_remover.html",
+    "findings": "Shortens both stroke ends by the specified Tip Length."
+  },
+  {
+    "page": "render/freestyle/view_layer/line_style/modifiers/index.html",
+    "findings": "Routes the four modifier families. Color, alpha and thickness map stroke properties, while Geometry changes the stroke backbone."
+  }
+]

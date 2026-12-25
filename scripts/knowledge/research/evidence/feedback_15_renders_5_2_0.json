@@ -1,0 +1,194 @@
+{
+  "baseline": {
+    "samples": 32,
+    "diffuse_bounces": 4,
+    "max_bounces": 12,
+    "adaptive_sampling": true,
+    "adaptive_threshold": 0.009999999776482582,
+    "adaptive_min_samples": 0,
+    "denoising": true,
+    "seed": 7
+  },
+  "records": [
+    {
+      "case": "baseline",
+      "image": "runs/knowledge_pilot/feedback_15/baseline.png",
+      "samples": 32,
+      "diffuse_bounces": 4,
+      "seconds": 12.739853000006406,
+      "render_invocations": 1,
+      "sha256": "72351c3d73a7b0812b42f9d570febb2bdca0e326702ed8f8228e505e2ffb8a36"
+    },
+    {
+      "case": "fewer_samples",
+      "image": "runs/knowledge_pilot/feedback_15/fewer_samples.png",
+      "samples": 8,
+      "diffuse_bounces": 4,
+      "seconds": 4.5840220999962185,
+      "render_invocations": 1,
+      "sha256": "04c2d10814657273296d87f2e5688459282917bd346e4dd20af401397dcfd4a0"
+    },
+    {
+      "case": "one_diffuse_bounce",
+      "image": "runs/knowledge_pilot/feedback_15/one_diffuse_bounce.png",
+      "samples": 8,
+      "diffuse_bounces": 1,
+      "seconds": 4.368822000018554,
+      "render_invocations": 1,
+      "sha256": "14e61e0ef6101c1c122d9370758b5622d75f0f6993f1a34332de05c6af733fdc"
+    },
+    {
+      "case": "zero_diffuse_bounces",
+      "image": "runs/knowledge_pilot/feedback_15/zero_diffuse_bounces.png",
+      "samples": 8,
+      "diffuse_bounces": 0,
+      "seconds": 3.6348829999915324,
+      "render_invocations": 1,
+      "sha256": "b91a419deab7130a1cca9049b7d0ded4549a8ad93d52b1cf0adb3d8fb1b4a5d7"
+    }
+  ],
+  "version": "5.2.0 LTS",
+  "engine": "CYCLES",
+  "device": "CPU",
+  "view_transform": "AgX",
+  "exposure": 0.0,
+  "display_rgb_samples": {
+    "regions_xyxy": {
+      "facade": [
+        262,
+        207,
+        280,
+        231
+      ],
+      "chair": [
+        395,
+        241,
+        430,
+        264
+      ],
+      "bookshelf": [
+        69,
+        200,
+        87,
+        245
+      ],
+      "lamp_wall": [
+        558,
+        253,
+        583,
+        285
+      ],
+      "far_wall": [
+        353,
+        144,
+        373,
+        164
+      ],
+      "floor_lit": [
+        258,
+        358,
+        274,
+        364
+      ],
+      "floor_dark": [
+        236,
+        358,
+        246,
+        364
+      ]
+    },
+    "cases": {
+      "baseline": {
+        "samples": {
+          "facade": 60.847993827160494,
+          "chair": 44.10973084886128,
+          "bookshelf": 40.16213991769548,
+          "lamp_wall": 146.65208333333334,
+          "far_wall": 66.28333333333333,
+          "floor_lit": 76.45138888888889,
+          "floor_dark": 40.34444444444444
+        },
+        "mean_absolute_difference": 0.0
+      },
+      "fewer_samples": {
+        "samples": {
+          "facade": 61.28317901234568,
+          "chair": 44.23395445134575,
+          "bookshelf": 40.17654320987654,
+          "lamp_wall": 146.17791666666668,
+          "far_wall": 65.85166666666667,
+          "floor_lit": 76.01388888888889,
+          "floor_dark": 40.36666666666667
+        },
+        "mean_absolute_difference": 0.8957335069444444
+      },
+      "one_diffuse_bounce": {
+        "samples": {
+          "facade": 60.22222222222222,
+          "chair": 42.8824016563147,
+          "bookshelf": 38.849794238683124,
+          "lamp_wall": 144.76958333333334,
+          "far_wall": 62.52166666666667,
+          "floor_lit": 74.95833333333333,
+          "floor_dark": 38.73888888888889
+        },
+        "mean_absolute_difference": 2.7239887152777778
+      },
+      "zero_diffuse_bounces": {
+        "samples": {
+          "facade": 49.85030864197531,
+          "chair": 39.34616977225673,
+          "bookshelf": 34.647736625514405,
+          "lamp_wall": 135.43708333333333,
+          "far_wall": 54.9275,
+          "floor_lit": 72.87847222222223,
+          "floor_dark": 35.47222222222222
+        },
+        "mean_absolute_difference": 9.450349392361112
+      }
+    }
+  },
+  "inputs_sha256": {
+    "src/vrecon/scene/manual_reading_room_preview.py": "2d825004c9228da7dde19c705b6b1e426dcc952fd12160aad1210de11ad0dee7",
+    "runs/knowledge_pilot/feedback_11/reading_room_light_balance.blend": "aa12a55562106384c3635dd373e0a2e53c366ab478df02080c7cb7d1c9e99547"
+  },
+  "manual_figure_sha256": {
+    "modeling_meshes_editing_edge_extrude-edges_after.png": "2e5bc98c22bbad9049117768b8278329e92bc0a084abde6b0e5a971fc416022f",
+    "modeling_meshes_editing_edge_extrude-edges_before.png": "0f3ab16f5c266723084349bd17edaaa20404dda58f90e23b4ae0e64ea4a5da9a",
+    "modeling_meshes_editing_edge_offset-edge-slide_after.png": "b70bf647eb47d22a82583968a6158823224ad1bcf400134d5d93217a2e99bdd0",
+    "modeling_meshes_editing_edge_offset-edge-slide_before.png": "90761588bafcdb5c1a7f2e04f38270daea20742fa9b9eb6f7a6c57a7d46ee9e9",
+    "modeling_meshes_editing_edge_offset-edge-slide_cap.png": "d6ee3418c64509859337885098e08493df6ff4c0f5dd034aef056cc6b9298ce1",
+    "modeling_meshes_editing_edge_offset-edge-slide_even-flip.png": "224a74f5fd64f745d2d72a5be02348b76abee4fc30de48af00f34e955149bc6c",
+    "modeling_meshes_editing_edge_offset-edge-slide_even.png": "1c8113165fed651be0ad0c29f52ce01e9e935c1b30c98970f4e38bd3165e0414",
+    "modeling_meshes_editing_edge_rotate-edge_face-mode1.png": "ad84dc53a2487918caaf7071d83450301a04f4d7b63afad1cbc2e3dace5c0164",
+    "modeling_meshes_editing_edge_rotate-edge_face-mode2.png": "658af88900c394cc2b1b433692d6b36dec05e93e84cd109dd4003e22aea756b5",
+    "modeling_meshes_editing_edge_rotate-edge_flip-after.png": "257b40246b730683c6b392d87bf4471d46911dea5b9e5b2b27a84ec9902bef91",
+    "modeling_meshes_editing_edge_rotate-edge_flip-before.png": "c94e4dadceda73ca1c58cb0f662a43142bac08e76e1fd3a2eb2a1546a8cedd87",
+    "modeling_meshes_editing_edge_screw_angular-vector-example1.png": "fb6807a373d5cd65de75f75180eee9f35daf510f44f59ef2650d49ae95921f1d",
+    "modeling_meshes_editing_edge_screw_angular-vector-example2.png": "5082c2fb5ac3d7c25929590fd3c4a846d8ffcacb12dfbe3604c11e8c61896141",
+    "modeling_meshes_editing_edge_screw_circle-moved-x-3units.png": "547d0137a6467844df7ef5fe8d883bcd2a4718ebe909c51ecb714bfc28a420a7",
+    "modeling_meshes_editing_edge_screw_example-shell.png": "d16b6653d15394139b093c8c5e29f07661c0ae586870a86e0b6af77aac64b213",
+    "modeling_meshes_editing_edge_screw_example-spring.png": "9d40fb25be7e36419e8f86f8f692d738264f9b10c7c24918d9ab7564d677085c",
+    "modeling_meshes_editing_edge_screw_generated-perfect-spindle.png": "3652ac0987d62e7b3d75828ff3047d09420bec2fce6b05ac7c3ad6a9acf6ae97",
+    "modeling_meshes_editing_edge_screw_generated-with-base-vector-angle.png": "dff2691f845d7120516ea6c1bbf138af5f099f16ebab535154d85f03317a4753",
+    "modeling_meshes_editing_edge_screw_interactive-panel.png": "159d5102048dea43c47f13c2b2ceb35420a4596a58c9f003eb87f1419ff3c8f4",
+    "modeling_meshes_editing_edge_screw_perfect-spindle-profile.png": "d37da13e092b7e3b54485af80a18f7ecb55137b5cb7bf55c1886af8b26dfab3e",
+    "modeling_meshes_editing_edge_screw_profile-with-vector-angle.png": "38d88046d3352df8fd0b168fa5aa7be95f6bf82be182dbc6b6d717188ceb869f",
+    "modeling_meshes_editing_edge_screw_ramp-like-generated.png": "3bb8c8c3fc2d95dc1887bf3e7f54b603dbc262f1a36a66ddb6b57a84f9b88557",
+    "modeling_meshes_editing_edge_screw_ramp-like-profile.png": "15037068af1ebbd3be9c121c146253e7fb8798073d0aa7255e9727c5bd3ae33c",
+    "modeling_meshes_editing_edge_screw_spring-clockwise.png": "d1284a7baa3fa9913a13ba9d4b59a5e0b75cc4e30c6c2bf1f1c9880eb2d456c6",
+    "modeling_meshes_editing_edge_screw_spring-counterclockwise.png": "0be164e4a4d91afe7191c97ea990d330684c6f42a20df5f75cc4d3f1f02f5008",
+    "modeling_meshes_editing_edge_screw_spring-profile-ready.png": "7d2a699cb9b417760a849fca0d29887e52558eeee4c6138fda2b6db324c36e1e",
+    "modeling_meshes_editing_face_beautify-faces_after.png": "75a941505fb6408f73f2082fec80cd95789ae05c0ec30c0a07e9f120ff0a2497",
+    "modeling_meshes_editing_face_beautify-faces_before.png": "338878e188d1c8c25a22a05ede488536c0c222cdc3f6d42490a30d36db10e437",
+    "modeling_meshes_editing_face_triangles-quads_after.png": "1a0d719be9dfaf2135cf6f24f9df9ad2251d1a8f5e7c485c01dced7b6aae9499",
+    "modeling_meshes_editing_face_triangles-quads_before.png": "5124b8f88d2683c004cc575faec08ea9589d5e5240c58a46d6f1dfb5d878eec1"
+  },
+  "manual_contact_sheets": {
+    "manual_0.png": "636be77366ec0a557b82ad150c1468d202d68cff73916259750772a6bc428386",
+    "manual_1.png": "edeb02f86232875c78be0506431233b7880e81d7442c4cde9f29f309777f33f8",
+    "manual_2.png": "dbbccc98260da378db2b041fa7bf652057b196012ad6c276f7dd35160d36128d",
+    "manual_3.png": "357eede897eb9c066e92ab23ad62f040b0f2168b059a1d6b079abd075c8d0bc2",
+    "manual_4.png": "7d1fe8f997c120f270fe54c45c82543046c34366549834b012dec73b82cbb928"
+  }
+}

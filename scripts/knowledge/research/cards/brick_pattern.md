@@ -1,0 +1,25 @@
+# Brick-pattern material with explicit coordinates and joint polarity
+
+- Scope: Blender 5.2.0 LTS / Cycles CPU; one planar shader surface, not independent bricks.
+- Start from editable wall/prop geometry with required closure, thickness and separate Objects.
+- Define coordinate source, surface axes and reference dimensions before setting pattern scale.
+- Tested: unit-scale 2 × 1.2 plane; Object → Mapping → Brick Vector.
+- Mapping Point Scale (2,2,2) makes smaller bricks; Texture with the same scale makes larger bricks.
+- Point transforms S→R→T; Texture uses the inverse. Python rotation is in radians.
+- Vector/Normal modes have no Location input; resolve actual sockets after selecting the mode.
+- Brick inputs: `Color1`, `Color2`, `Mortar`; output label `Factor` has identifier `Fac`.
+- Diagnostic Brick: Scale 1, Brick Width .5, Row Height .25, Mortar Size .02, Smooth 0, offset .5.
+- Factor is 1 in mortar, 0 inside a brick in the selected constant-coordinate probes.
+- For recessed joint shading use `1-Factor` → Bump Height; raw Factor reverses height polarity.
+- Tested Bump Strength 1 / Distance .004 changes normals only; four vertices/one face remain.
+- Keep Brick Color → Base Color separate from masks for Roughness/Height/Alpha.
+- Diagnostic Factor → Map Range 0.5–0.85 → Roughness is illustrative, not calibrated clay.
+- Float Map Range Clamp on limits target range; off can extrapolate (.8 versus 1.1 tested).
+- Mix: use `ShaderNodeMix`, set data type, then select active typed Factor/A/B/Result sockets.
+- Important LOD (inference): real editable bricks/gaps where silhouette/contact/individual edits matter.
+- Ordinary LOD (inference): closed supporting geometry with shader joints where adequate.
+- Background LOD (inference): simplify shader detail while preserving required geometry and orientation.
+- Check spacing/direction: wrong → inspect coordinate source and Mapping mode before rescaling.
+- Check relief polarity: wrong → inspect Factor versus 1-Factor; more Bump cannot create a gap.
+- Limits: side projections, curved walls, UV seams, transforms and physical brick dimensions unvalidated.
+- Details/checks: `../PATTERN_READING.md`; evidence `../evidence/pattern_summary_5_2_0.json`.

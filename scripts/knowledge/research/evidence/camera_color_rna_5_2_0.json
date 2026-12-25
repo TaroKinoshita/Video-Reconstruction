@@ -1,0 +1,244 @@
+{
+  "schema": {
+    "version": "5.2.0 LTS",
+    "camera": {
+      "type": {
+        "type": "ENUM",
+        "value": "PERSP",
+        "enum": [
+          "PERSP",
+          "ORTHO",
+          "PANO",
+          "CUSTOM"
+        ]
+      },
+      "lens": {
+        "type": "FLOAT",
+        "value": 50,
+        "enum": null
+      },
+      "lens_unit": {
+        "type": "ENUM",
+        "value": "MILLIMETERS",
+        "enum": [
+          "MILLIMETERS",
+          "FOV"
+        ]
+      },
+      "sensor_fit": {
+        "type": "ENUM",
+        "value": "AUTO",
+        "enum": [
+          "AUTO",
+          "HORIZONTAL",
+          "VERTICAL"
+        ]
+      },
+      "sensor_width": {
+        "type": "FLOAT",
+        "value": 36,
+        "enum": null
+      },
+      "sensor_height": {
+        "type": "FLOAT",
+        "value": 24,
+        "enum": null
+      },
+      "angle": {
+        "type": "FLOAT",
+        "value": 0.6911112070083618,
+        "enum": null
+      },
+      "angle_x": {
+        "type": "FLOAT",
+        "value": 0.6911112070083618,
+        "enum": null
+      },
+      "angle_y": {
+        "type": "FLOAT",
+        "value": 0.4710899591445923,
+        "enum": null
+      },
+      "shift_x": {
+        "type": "FLOAT",
+        "value": 0,
+        "enum": null
+      },
+      "shift_y": {
+        "type": "FLOAT",
+        "value": 0,
+        "enum": null
+      },
+      "clip_start": {
+        "type": "FLOAT",
+        "value": 0.10000000149011612,
+        "enum": null
+      },
+      "clip_end": {
+        "type": "FLOAT",
+        "value": 1000,
+        "enum": null
+      },
+      "ortho_scale": {
+        "type": "FLOAT",
+        "value": 6,
+        "enum": null
+      },
+      "panorama_type": {
+        "type": "ENUM",
+        "value": "FISHEYE_EQUISOLID",
+        "enum": [
+          "EQUIRECTANGULAR",
+          "EQUIANGULAR_CUBEMAP_FACE",
+          "MIRRORBALL",
+          "FISHEYE_EQUIDISTANT",
+          "FISHEYE_EQUISOLID",
+          "FISHEYE_LENS_POLYNOMIAL",
+          "CENTRAL_CYLINDRICAL"
+        ]
+      }
+    },
+    "dof": {
+      "use_dof": {
+        "type": "BOOLEAN",
+        "value": false,
+        "enum": null
+      },
+      "focus_distance": {
+        "type": "FLOAT",
+        "value": 10,
+        "enum": null
+      },
+      "aperture_fstop": {
+        "type": "FLOAT",
+        "value": 2.799999952316284,
+        "enum": null
+      },
+      "aperture_blades": {
+        "type": "INT",
+        "value": 0,
+        "enum": null
+      },
+      "aperture_rotation": {
+        "type": "FLOAT",
+        "value": 0,
+        "enum": null
+      },
+      "aperture_ratio": {
+        "type": "FLOAT",
+        "value": 1,
+        "enum": null
+      }
+    },
+    "view": {
+      "view_transform": {
+        "type": "ENUM",
+        "value": "AgX",
+        "enum": [
+          "NONE"
+        ]
+      },
+      "look": {
+        "type": "ENUM",
+        "value": "None",
+        "enum": [
+          "NONE"
+        ]
+      },
+      "exposure": {
+        "type": "FLOAT",
+        "value": 0,
+        "enum": null
+      },
+      "gamma": {
+        "type": "FLOAT",
+        "value": 1,
+        "enum": null
+      },
+      "use_curve_mapping": {
+        "type": "BOOLEAN",
+        "value": false,
+        "enum": null
+      },
+      "use_white_balance": {
+        "type": "BOOLEAN",
+        "value": false,
+        "enum": null
+      }
+    },
+    "display": {
+      "display_device": {
+        "type": "ENUM",
+        "value": "sRGB",
+        "enum": [
+          "NONE"
+        ]
+      }
+    },
+    "blend_color_properties": {
+      "colorspace": "BlendFileColorspace"
+    }
+  },
+  "dynamic_views_and_scope": {
+    "views": {
+      "AgX": {
+        "accepted": true,
+        "actual": "AgX",
+        "look": "None"
+      },
+      "Standard": {
+        "accepted": true,
+        "actual": "Standard",
+        "look": "None"
+      },
+      "Khronos PBR Neutral": {
+        "accepted": true,
+        "actual": "Khronos PBR Neutral",
+        "look": "None"
+      },
+      "ACES 2.0": {
+        "accepted": true,
+        "actual": "ACES 2.0",
+        "look": "None"
+      },
+      "False Color": {
+        "accepted": true,
+        "actual": "False Color",
+        "look": "None"
+      },
+      "Raw": {
+        "accepted": true,
+        "actual": "Raw",
+        "look": "None"
+      }
+    },
+    "view_properties": [
+      "rna_type",
+      "look",
+      "view_transform",
+      "exposure",
+      "gamma",
+      "curve_mapping",
+      "use_curve_mapping",
+      "use_white_balance",
+      "white_balance_temperature",
+      "white_balance_tint",
+      "white_balance_whitepoint",
+      "is_hdr",
+      "support_emulation"
+    ],
+    "file_colorspace": {
+      "working_space": "Linear Rec.709",
+      "working_space_interop_id": "lin_rec709_scene",
+      "is_missing_opencolorio_config": false
+    },
+    "image_format": {
+      "file_format": "PNG",
+      "color_mode": "RGBA",
+      "color_depth": "8",
+      "color_management": "FOLLOW_SCENE"
+    }
+  },
+  "observed_on": "2026-12-05",
+  "note": "Static enum_items returned NONE for some dynamic color settings despite valid current values. Actual assignments in a temporary scene verified the listed views; global file working space was read only."
+}

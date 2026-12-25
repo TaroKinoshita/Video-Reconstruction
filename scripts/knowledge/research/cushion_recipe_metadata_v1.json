@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "08C",
+  "status": "local_metadata_only_no_server",
+  "coverage": "Two 08C cards plus eleven prior records; 31 of 44 cards remain unnormalized.",
+  "alias_status": "Project vocabulary, not model/retrieval-quality evaluated.",
+  "entries": [
+    {
+      "id": "pressure_cushion",
+      "card": "cards/pressure_cushion.md",
+      "card_sha256": "18d40158c5773dee1468a6287e1368741c19d1d4d2d8ad77f07651b248b97d2b",
+      "tags": [
+        "cushion",
+        "pressure",
+        "closed mesh",
+        "target volume"
+      ],
+      "japanese_aliases": [
+        "クッション",
+        "圧力",
+        "目標体積"
+      ],
+      "symptoms": [
+        "Pressure target change has no effect",
+        "Volume matches but cushion shape differs"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "One zero-gravity seam-pinned closed shell; selected frozen-pose Cycles CPU renders. Compact summaries reference full raw geometry only on demand.",
+      "mandatory_conditions": [
+        "Known closed oriented seam-pinned shell, zero gravity/24-frame fixture; no foam/fluid/contact/material calibration.",
+        "Return automatic/custom volume mode with target value. Raw metrics precede display subdivision and floor offset."
+      ],
+      "source_sha256": {
+        "physics/cloth/settings/physical_properties.html": "ace7e0ae760520229d31bfabb0e7f1ea52a35b1597b4539b86d3b1ec2ec88344",
+        "modeling/meshes/editing/edge/subdivide.html": "4f6233d4ec502aea6078187fb786e9392962c20bd587acb6ecef559394b9928a",
+        "modeling/meshes/editing/face/grid_fill.html": "c3ff6365d930e4c3fa21e751e6f4091aabdda30bee50194c779351b54fec7a33",
+        "modeling/meshes/editing/face/fill.html": "d0c81fe73faf7b8baa28932a5408de280399d7d50e74427260bf20437d9ffa1a"
+      },
+      "claims": [
+        {
+          "id": "pressure-shape-response",
+          "statement": "Regular pressure changed the selected shell shape; strong uniform pressure did not conserve the initial signed volume.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/cushion_renders_5_2_0.json#/numeric_case_summary",
+          "supporting_evidence_refs": [
+            "evidence/cushion_renders_5_2_0.json#/records/1",
+            "evidence/cushion_renders_5_2_0.json#/records/3"
+          ]
+        },
+        {
+          "id": "inactive-target-mode",
+          "statement": "Changing stored target volume while automatic mode remained active produced identical final vertices.",
+          "documented": true,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/cushion_probe_5_2_0.json#/inactive_target_change_max_vertex_error",
+          "supporting_evidence_refs": [
+            "evidence/cushion_probe_5_2_0.json#/cases/pressure_auto_target_changed/settings",
+            "evidence/cushion_probe_5_2_0.json#/cases/pressure_on/settings"
+          ]
+        },
+        {
+          "id": "custom-auto-shape-difference",
+          "statement": "Custom measured initial target and solver-auto reference produced similar signed volumes but different corresponding vertices.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/cushion_probe_5_2_0.json#/custom_vs_auto_max_vertex_difference",
+          "supporting_evidence_refs": [
+            "evidence/cushion_renders_5_2_0.json#/numeric_case_summary"
+          ]
+        },
+        {
+          "id": "closed-fixture-topology",
+          "statement": "The base cube-derived shell had 386 vertices/384 quads, no boundary/nonmanifold edges and positive signed volume.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/cushion_probe_5_2_0.json#/cases/pressure_off/initial_topology"
+        }
+      ],
+      "detail_notes": "CUSHION_READING.md",
+      "pitfalls_and_checks": "CUSHION_PITFALLS.md"
+    },
+    {
+      "id": "cloth_internal_springs",
+      "card": "cards/cloth_internal_springs.md",
+      "card_sha256": "6a534f382345bcc3f686d6e1e66424b6a1714ed74a4f268714cd725a0acab9e6",
+      "tags": [
+        "internal springs",
+        "eligibility",
+        "normal",
+        "length",
+        "cushion stiffness"
+      ],
+      "japanese_aliases": [
+        "内部ばね",
+        "作成距離",
+        "ばねが効かない"
+      ],
+      "symptoms": [
+        "Enabled internal springs have no effect",
+        "Pressure cushion stays too box-like"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "One zero-gravity seam-pinned closed shell; selected frozen-pose Cycles CPU renders. Compact summaries reference full raw geometry only on demand.",
+      "mandatory_conditions": [
+        "Creation length/diversion/normal rules and stiffness matter together; actual spring count/connectivity was not inspected.",
+        "Selected zero-gravity closed shell only; no weighted spring groups, physical filling or cross-topology calibration."
+      ],
+      "source_sha256": {
+        "physics/cloth/settings/physical_properties.html": "ace7e0ae760520229d31bfabb0e7f1ea52a35b1597b4539b86d3b1ec2ec88344"
+      },
+      "claims": [
+        {
+          "id": "internal-response",
+          "statement": "The .2 m eligible-length control changed geometry and reduced raw height compared with the no-spring pressure control.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/cushion_probe_5_2_0.json#/internal_vs_no_springs_max_vertex_difference",
+          "supporting_evidence_refs": [
+            "evidence/cushion_renders_5_2_0.json#/numeric_case_summary",
+            "evidence/cushion_renders_5_2_0.json#/records/6"
+          ]
+        },
+        {
+          "id": "short-limit-match",
+          "statement": "The .04 m creation limit matched final no-spring vertices exactly in this shell; no universal spring-count conclusion follows.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/cushion_probe_5_2_0.json#/short_springs_vs_no_springs_max_vertex_error",
+          "supporting_evidence_refs": [
+            "evidence/cushion_probe_5_2_0.json#/cases/pressure_short_springs/settings"
+          ]
+        },
+        {
+          "id": "unlimited-length-doc",
+          "statement": "The source/RNA describes zero maximum creation length as unlimited; enabled zero-length behavior was not tested.",
+          "documented": true,
+          "api_checked": true,
+          "numerically_checked": false,
+          "visually_checked": false,
+          "evidence_ref": "evidence/cushion_rna_5_2_0.json#/properties/internal_spring_max_length"
+        }
+      ],
+      "detail_notes": "CUSHION_READING.md",
+      "pitfalls_and_checks": "CUSHION_PITFALLS.md"
+    }
+  ]
+}

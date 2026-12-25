@@ -1,0 +1,32 @@
+{
+  "scope": "Blender 5.2 motion tracking and masking documentation",
+  "manual_figure_sha256": {
+    "editors_clip_introduction_example.png": "603d77fb48cb65b1de6f2214bf1afa0c08fa0b6c020db9f20a8af911cb4837c1",
+    "compositing_types_input_mask_example.png": "9214112a5807ff7d7c3cbfe6f230d642830c865c90c90b29704308fe9be83a72",
+    "movie-clip_masking_scurve_schematic.svg": "b0e2d2ead8eea6b3e6fd4dfcf94bb6f24f7927d1a27bcaa1656441dd8e6a7c79",
+    "movie-clip_masking_sidebar_active-point-panel.png": "c2c7ba38a93b68a3d88c3be35b41c4159e94560b7a8ad638df0d4562db27cc8b",
+    "movie-clip_masking_sidebar_active-spline-panel.png": "3a3e4127ba0a363d6ad91dbe1163d5ddcb213680e1f64662d742fef5cec9504e",
+    "movie-clip_masking_sidebar_example-holes.png": "00b222186bc8b6ff2b740a221242cd7dd88e47830dbfb7c77ebf5116b1a47ce7",
+    "movie-clip_masking_sidebar_example-overlap.png": "5698c50539febefd9b1360cd5d9b0d7b1a50a58de190d16dcd19886403bce537",
+    "movie-clip_masking_sidebar_mask-layer-panel.png": "f7d94fa76d5d068a71252fd61c3b2b2db0891b12ad2e8a7a0da337414777f875",
+    "movie-clip_tracking_clip_marker_schematic.svg": "ea6e55d0d808a1aa5ebc2415a48ccb2100a2837f3597d8b7ce952134ef776961",
+    "movie-clip_tracking_clip_sidebar_stabilization_introduction_canvas.jpg": "c002b4228e7dfb5f9a4f0cf276232893b20054e84a58c988ad092205afedd33e",
+    "movie-clip_tracking_clip_sidebar_stabilization_introduction_panning.jpg": "6567c9aadab2738fe621f94f137808a30c4562095b6b28d514c4c9299eb760b9",
+    "movie-clip_tracking_clip_sidebar_stabilization_introduction_perspective.jpg": "58aacab5adc885e0f6d85b4d3b6a49443f0d067b53c75fe2cc114d1d16e92ce3",
+    "movie-clip_tracking_clip_sidebar_stabilization_panel_panel.png": "7af5628649071a7951461a916184148362aaf31bda168467eace0acbbeddf5fd",
+    "movie-clip_tracking_clip_sidebar_stabilization_workflow_irregular-tracks.png": "3f2d4c26c031bdb42aaf886e40776a961f35c8774e52b97815bde3e4b0951274",
+    "movie-clip_tracking_clip_sidebar_track_camera_lens-distortion-k.png": "3ec06e7e31b79f1fd75f82cf0b74a1855fe48255a77ab8edf97f6c9c67453688",
+    "movie-clip_tracking_clip_sidebar_track_camera_lens-distortions-p.png": "4d071b9fc2e9f8be6b951432a06325d05e7aec4e27ea81d2a542d4d2a745e2c2",
+    "movie-clip_tracking_clip_sidebar_track_marker_parameter.svg": "491fc768f334cfb87c377af52707b45082c1d57a9027b150cf706d6d2b43f3c1",
+    "movie-clip_tracking_clip_sidebar_track_objects_panel.png": "ddb47e2c9cd244362c384bc2d48fc32925ada5a16840d277890ef8af8a6816e6",
+    "movie-clip_tracking_clip_sidebar_track_plane-track_panel.png": "5229cf07275bed2d15a72fb84f976cc478ea20ebfdaded7053a4291b5bb4fa31",
+    "movie-clip_tracking_clip_sidebar_track_track_panel.png": "7b669fb0974c184e9cd0523768d59149a44d1e294a51dd1b93a35f71cf9b52ed",
+    "movie-clip_tracking_dope-sheet_example.png": "ee9bc6e53d409b89661f3312f9e9a7454db5e0b7fac49be2f37faed50ed00b99",
+    "movie-clip_tracking_dope-sheet_sort.png": "fe7127fcdbbd0d3dd37d6bbe5128c2aed3e684dcda982eef498b485b8b749efa",
+    "movie-clip_tracking_graph_example.png": "a8096b1d0baab779c23c7699825c5aa96c5b2fdc8afcda7004823a9b2d89ecc4"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "8b3205f018d30a9aed594377c937a7fd4a3531d9e8877d96c85230755910b5ea",
+    "manual_02.png": "c81eacf249d70712e646ce80a002a39071045ceb11ea048fe3659b75b06c804b"
+  }
+}

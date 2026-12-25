@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "06A",
+  "status": "local_metadata_only_no_server",
+  "coverage": "Only the three new 06A cards; older cards are not yet normalized by this registry.",
+  "alias_status": "Human-readable project vocabulary, not model/retrieval-quality evaluated.",
+  "entries": [
+    {
+      "id": "hinged_door",
+      "card": "cards/hinged_door.md",
+      "card_sha256": "a78262b0f4f04c6ad9f036119d3a048c4fda67a2beaf09f73bfc577f3178f0ee",
+      "tags": [
+        "door",
+        "hinge",
+        "origin",
+        "pivot"
+      ],
+      "japanese_aliases": [
+        "ドア",
+        "蝶番",
+        "回転中心"
+      ],
+      "symptoms": [
+        "Door moves away from frame when opened"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "Data-API probes do not certify another renderer; visual controls are Cycles CPU only.",
+      "mandatory_conditions": [
+        "Use unique local mesh before rebasing coordinates.",
+        "Origin helper is tested unparented; constraints, shape keys and singular transforms are outside scope."
+      ],
+      "source_sha256": {
+        "scene_layout/object/origin.html": "687a3f36d4a0581eab5e8b8b40022180b00cd8ff20b817014a70084b06fb4433",
+        "scene_layout/object/properties/transforms.html": "7bff3cf1e0a06c35fcb7bad5e06059a7d7f0d0055afcbee1a45950c88d8e0def"
+      },
+      "claims": [
+        {
+          "id": "origin-rebase-world-shape",
+          "statement": "Unique unparented mesh origin rebase preserved world vertices within 1e-5 Blender unit.",
+          "documented": true,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/layout_probe_5_2_0.json#/origin"
+        },
+        {
+          "id": "door-hinge-visual",
+          "statement": "The hinge-origin control keeps the leaf attached differently from center rotation.",
+          "documented": true,
+          "api_checked": true,
+          "numerically_checked": false,
+          "visually_checked": true,
+          "evidence_ref": "evidence/layout_renders_5_2_0.json#/records/0"
+        }
+      ],
+      "detail_notes": "LAYOUT_READING.md",
+      "pitfalls_and_checks": "LAYOUT_PITFALLS.md"
+    },
+    {
+      "id": "linked_parts",
+      "card": "cards/linked_parts.md",
+      "card_sha256": "34bff418adffba3e50c57df666ec87405f44e0740662f1bf2464a22bbaf8d01c",
+      "tags": [
+        "duplicate",
+        "shared mesh",
+        "single user",
+        "parent inverse"
+      ],
+      "japanese_aliases": [
+        "リンク複製",
+        "メッシュ共有",
+        "親子付け"
+      ],
+      "symptoms": [
+        "Editing one part changes all replicas",
+        "Child jumps after parenting"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "Data-API probes do not certify another renderer; visual controls are Cycles CPU only.",
+      "mandatory_conditions": [
+        "Separate Object identity does not imply separate mesh/material data.",
+        "Keep-parent helper requires invertible ordinary Object parenting; shear/constraints need separate handling."
+      ],
+      "source_sha256": {
+        "scene_layout/object/editing/duplicate.html": "1d94ca8ae7136182d49103b939f0d127797be107fafaf4445c8dc6e4db3b87d6",
+        "scene_layout/object/editing/duplicate_linked.html": "538b3d7a19419ab8d4c385e5edc661d160ddd0fa10b08e1446539ae1d1135869",
+        "scene_layout/object/editing/relations/make_single_user.html": "8435be2bec432337c406daa4b68893f2a57b093444f7febfc938ae7ddd67ca08",
+        "scene_layout/object/editing/parent.html": "14969fdf9ff100835036197ad02d2ac7d601b1bad1aa117faa1174f862c7f692"
+      },
+      "claims": [
+        {
+          "id": "shared-mesh-edit",
+          "statement": "Shared users followed the vertex edit; an explicitly copied mesh did not.",
+          "documented": true,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/layout_probe_5_2_0.json#/sharing"
+        },
+        {
+          "id": "ordinary-keep-parent",
+          "statement": "The ordinary uniform-scale parent fixture preserved child world vertices.",
+          "documented": true,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/layout_probe_5_2_0.json#/parenting"
+        },
+        {
+          "id": "shear-unparent-limit",
+          "statement": "Unparent/restore changed sheared geometry in the nonuniform-scale fixture.",
+          "documented": true,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/layout_probe_5_2_0.json#/shear"
+        }
+      ],
+      "detail_notes": "LAYOUT_READING.md",
+      "pitfalls_and_checks": "LAYOUT_PITFALLS.md"
+    },
+    {
+      "id": "collection_prefab",
+      "card": "cards/collection_prefab.md",
+      "card_sha256": "f209885a859162536a3d80a4efb0d18638e5002e3484db9dfae180837e3c8e30",
+      "tags": [
+        "collection",
+        "instance",
+        "realize",
+        "hierarchy"
+      ],
+      "japanese_aliases": [
+        "コレクション",
+        "インスタンス",
+        "実体化"
+      ],
+      "symptoms": [
+        "Realized parts still share mesh edits",
+        "Assembly shifts after conversion"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "Data-API probes do not certify another renderer; visual controls are Cycles CPU only.",
+      "mandatory_conditions": [
+        "Simple local static collection only; recursive/library/animation cases are not certified.",
+        "Realization needs explicit hierarchy flags and does not make meshes/materials independent."
+      ],
+      "source_sha256": {
+        "scene_layout/collections/introduction.html": "0a5701a3dd029d9336b864158a7fc9f7456e3cff8ae26ed445aad7a682cfa5e8",
+        "scene_layout/collections/collections.html": "41f40fa239a37c66ba9ca27f868b1c251daec9dda7076053ab3199c7fb1efe9e",
+        "scene_layout/object/properties/instancing/collection.html": "94cdce741b48946d1c336c905731a36e91a1507f635d7f553026ee346f557a2b",
+        "scene_layout/object/editing/apply.html": "5b64da23c30163683f43d1ccf846d0b138d37c75879a584537cebb0604648bab"
+      },
+      "claims": [
+        {
+          "id": "realization-sharing",
+          "statement": "Two actual Objects retained source mesh sharing and the requested simple hierarchy.",
+          "documented": true,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/layout_probe_5_2_0.json#/realization"
+        },
+        {
+          "id": "realization-appearance",
+          "statement": "Fixed-seed before/after RGB images matched exactly in this fixture.",
+          "documented": true,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/layout_renders_5_2_0.json#/instance_real_comparison"
+        }
+      ],
+      "detail_notes": "LAYOUT_READING.md",
+      "pitfalls_and_checks": "LAYOUT_PITFALLS.md"
+    }
+  ]
+}

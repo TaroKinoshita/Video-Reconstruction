@@ -1,0 +1,504 @@
+{
+  "version": "5.2.0 LTS",
+  "nodes": {
+    "GeometryNodeResampleCurve": [
+      {
+        "mode": "Count",
+        "inputs": [
+          {
+            "name": "Curve",
+            "identifier": "Curve",
+            "type": "GEOMETRY",
+            "default": null
+          },
+          {
+            "name": "Selection",
+            "identifier": "Selection",
+            "type": "BOOLEAN",
+            "default": true
+          },
+          {
+            "name": "Mode",
+            "identifier": "Mode",
+            "type": "MENU",
+            "default": "Count"
+          },
+          {
+            "name": "Count",
+            "identifier": "Count",
+            "type": "INT",
+            "default": 10
+          },
+          {
+            "name": "Length",
+            "identifier": "Length",
+            "type": "VALUE",
+            "default": 0.10000000149011612
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Curve",
+            "type": "GEOMETRY"
+          }
+        ]
+      },
+      {
+        "mode": "Length",
+        "inputs": [
+          {
+            "name": "Curve",
+            "identifier": "Curve",
+            "type": "GEOMETRY",
+            "default": null
+          },
+          {
+            "name": "Selection",
+            "identifier": "Selection",
+            "type": "BOOLEAN",
+            "default": true
+          },
+          {
+            "name": "Mode",
+            "identifier": "Mode",
+            "type": "MENU",
+            "default": "Length"
+          },
+          {
+            "name": "Count",
+            "identifier": "Count",
+            "type": "INT",
+            "default": 10
+          },
+          {
+            "name": "Length",
+            "identifier": "Length",
+            "type": "VALUE",
+            "default": 0.10000000149011612
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Curve",
+            "type": "GEOMETRY"
+          }
+        ]
+      },
+      {
+        "mode": "Evaluated",
+        "inputs": [
+          {
+            "name": "Curve",
+            "identifier": "Curve",
+            "type": "GEOMETRY",
+            "default": null
+          },
+          {
+            "name": "Selection",
+            "identifier": "Selection",
+            "type": "BOOLEAN",
+            "default": true
+          },
+          {
+            "name": "Mode",
+            "identifier": "Mode",
+            "type": "MENU",
+            "default": "Evaluated"
+          },
+          {
+            "name": "Count",
+            "identifier": "Count",
+            "type": "INT",
+            "default": 10
+          },
+          {
+            "name": "Length",
+            "identifier": "Length",
+            "type": "VALUE",
+            "default": 0.10000000149011612
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Curve",
+            "type": "GEOMETRY"
+          }
+        ]
+      }
+    ],
+    "GeometryNodeCurveToPoints": [
+      {
+        "mode": "COUNT",
+        "inputs": [
+          {
+            "name": "Curve",
+            "identifier": "Curve",
+            "type": "GEOMETRY",
+            "default": null
+          },
+          {
+            "name": "Count",
+            "identifier": "Count",
+            "type": "INT",
+            "default": 10
+          },
+          {
+            "name": "Length",
+            "identifier": "Length",
+            "type": "VALUE",
+            "default": 0.10000000149011612
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Points",
+            "type": "GEOMETRY"
+          },
+          {
+            "name": "Tangent",
+            "type": "VECTOR"
+          },
+          {
+            "name": "Normal",
+            "type": "VECTOR"
+          },
+          {
+            "name": "Rotation",
+            "type": "ROTATION"
+          }
+        ]
+      },
+      {
+        "mode": "LENGTH",
+        "inputs": [
+          {
+            "name": "Curve",
+            "identifier": "Curve",
+            "type": "GEOMETRY",
+            "default": null
+          },
+          {
+            "name": "Count",
+            "identifier": "Count",
+            "type": "INT",
+            "default": 10
+          },
+          {
+            "name": "Length",
+            "identifier": "Length",
+            "type": "VALUE",
+            "default": 0.10000000149011612
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Points",
+            "type": "GEOMETRY"
+          },
+          {
+            "name": "Tangent",
+            "type": "VECTOR"
+          },
+          {
+            "name": "Normal",
+            "type": "VECTOR"
+          },
+          {
+            "name": "Rotation",
+            "type": "ROTATION"
+          }
+        ]
+      },
+      {
+        "mode": "EVALUATED",
+        "inputs": [
+          {
+            "name": "Curve",
+            "identifier": "Curve",
+            "type": "GEOMETRY",
+            "default": null
+          },
+          {
+            "name": "Count",
+            "identifier": "Count",
+            "type": "INT",
+            "default": 10
+          },
+          {
+            "name": "Length",
+            "identifier": "Length",
+            "type": "VALUE",
+            "default": 0.10000000149011612
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Points",
+            "type": "GEOMETRY"
+          },
+          {
+            "name": "Tangent",
+            "type": "VECTOR"
+          },
+          {
+            "name": "Normal",
+            "type": "VECTOR"
+          },
+          {
+            "name": "Rotation",
+            "type": "ROTATION"
+          }
+        ]
+      }
+    ],
+    "GeometryNodeSetCurveNormal": [
+      {
+        "mode": "Minimum Twist",
+        "inputs": [
+          {
+            "name": "Curve",
+            "identifier": "Curve",
+            "type": "GEOMETRY",
+            "default": null
+          },
+          {
+            "name": "Selection",
+            "identifier": "Selection",
+            "type": "BOOLEAN",
+            "default": true
+          },
+          {
+            "name": "Mode",
+            "identifier": "Mode",
+            "type": "MENU",
+            "default": "Minimum Twist"
+          },
+          {
+            "name": "Normal",
+            "identifier": "Normal",
+            "type": "VECTOR",
+            "default": [
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Curve",
+            "type": "GEOMETRY"
+          }
+        ]
+      },
+      {
+        "mode": "Z Up",
+        "inputs": [
+          {
+            "name": "Curve",
+            "identifier": "Curve",
+            "type": "GEOMETRY",
+            "default": null
+          },
+          {
+            "name": "Selection",
+            "identifier": "Selection",
+            "type": "BOOLEAN",
+            "default": true
+          },
+          {
+            "name": "Mode",
+            "identifier": "Mode",
+            "type": "MENU",
+            "default": "Z Up"
+          },
+          {
+            "name": "Normal",
+            "identifier": "Normal",
+            "type": "VECTOR",
+            "default": [
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Curve",
+            "type": "GEOMETRY"
+          }
+        ]
+      },
+      {
+        "mode": "Free",
+        "inputs": [
+          {
+            "name": "Curve",
+            "identifier": "Curve",
+            "type": "GEOMETRY",
+            "default": null
+          },
+          {
+            "name": "Selection",
+            "identifier": "Selection",
+            "type": "BOOLEAN",
+            "default": true
+          },
+          {
+            "name": "Mode",
+            "identifier": "Mode",
+            "type": "MENU",
+            "default": "Free"
+          },
+          {
+            "name": "Normal",
+            "identifier": "Normal",
+            "type": "VECTOR",
+            "default": [
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Curve",
+            "type": "GEOMETRY"
+          }
+        ]
+      }
+    ],
+    "GeometryNodeSetCurveTilt": [
+      {
+        "mode": null,
+        "inputs": [
+          {
+            "name": "Curve",
+            "identifier": "Curve",
+            "type": "GEOMETRY",
+            "default": null
+          },
+          {
+            "name": "Selection",
+            "identifier": "Selection",
+            "type": "BOOLEAN",
+            "default": true
+          },
+          {
+            "name": "Tilt",
+            "identifier": "Tilt",
+            "type": "VALUE",
+            "default": 0
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Curve",
+            "type": "GEOMETRY"
+          }
+        ]
+      }
+    ],
+    "GeometryNodeSetSplineResolution": [
+      {
+        "mode": null,
+        "inputs": [
+          {
+            "name": "Curve",
+            "identifier": "Geometry",
+            "type": "GEOMETRY",
+            "default": null
+          },
+          {
+            "name": "Selection",
+            "identifier": "Selection",
+            "type": "BOOLEAN",
+            "default": true
+          },
+          {
+            "name": "Resolution",
+            "identifier": "Resolution",
+            "type": "INT",
+            "default": 12
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Curve",
+            "type": "GEOMETRY"
+          }
+        ]
+      }
+    ],
+    "GeometryNodeInputTangent": [
+      {
+        "mode": null,
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "Tangent",
+            "type": "VECTOR"
+          }
+        ]
+      }
+    ],
+    "GeometryNodeInputNormal": [
+      {
+        "mode": null,
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "Normal",
+            "type": "VECTOR"
+          },
+          {
+            "name": "True Normal",
+            "type": "VECTOR"
+          }
+        ]
+      }
+    ],
+    "GeometryNodeSplineParameter": [
+      {
+        "mode": null,
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "Factor",
+            "type": "VALUE"
+          },
+          {
+            "name": "Length",
+            "type": "VALUE"
+          },
+          {
+            "name": "Index",
+            "type": "INT"
+          }
+        ]
+      }
+    ]
+  },
+  "initial_menu_spelling_probe": {
+    "GeometryNodeResampleCurve": {
+      "default": "Count",
+      "accepted": [],
+      "errors": [
+        "bpy_struct: item.attr = val: enum \"COUNT\" not found in ('Evaluated', 'Count', 'Length')",
+        "bpy_struct: item.attr = val: enum \"LENGTH\" not found in ('Evaluated', 'Count', 'Length')",
+        "bpy_struct: item.attr = val: enum \"EVALUATED\" not found in ('Evaluated', 'Count', 'Length')"
+      ]
+    },
+    "GeometryNodeSetCurveNormal": {
+      "default": "Minimum Twist",
+      "accepted": [],
+      "errors": [
+        "bpy_struct: item.attr = val: enum \"MINIMUM_TWIST\" not found in ('Minimum Twist', 'Z Up', 'Free')",
+        "bpy_struct: item.attr = val: enum \"Z_UP\" not found in ('Minimum Twist', 'Z Up', 'Free')",
+        "bpy_struct: item.attr = val: enum \"FREE\" not found in ('Minimum Twist', 'Z Up', 'Free')"
+      ]
+    }
+  }
+}

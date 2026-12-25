@@ -1,0 +1,1884 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "runtime": "Blender 5.2.0 LTS",
+  "status": "rendered_and_visually_reviewed",
+  "records": [
+    {
+      "case": "sheen_none",
+      "image": "runs/manual_5_2/experiments/cloth_04/sheen_none_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "sheen_weight": 0,
+        "sheen_roughness": 0.8,
+        "sheen_tint": [
+          0.65,
+          0.16,
+          0.22
+        ],
+        "base_roughness": 0.7,
+        "geometry": "smooth sphere; no generated fibers",
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            }
+          ]
+        },
+        "evaluated_subject": {
+          "vertices": 1986,
+          "faces": 2048,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 1.1457334788013953,
+          "bounds": [
+            [
+              -0.649999,
+              -0.65,
+              0
+            ],
+            [
+              0.65,
+              0.65,
+              1.3
+            ]
+          ],
+          "materials": [
+            "ManualResearch_FabricBase"
+          ],
+          "material_face_counts": {
+            "0": 2048
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "light_paths": {
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 8,
+          "transparent_max_bounces": 8,
+          "volume_bounces": 0,
+          "caustics_reflective": false,
+          "caustics_refractive": false,
+          "sample_clamp_direct": 0,
+          "sample_clamp_indirect": 0,
+          "blur_glossy": 0
+        },
+        "lights": [
+          [
+            "Key",
+            [
+              -3,
+              -4,
+              5
+            ],
+            650,
+            3
+          ],
+          [
+            "Fill",
+            [
+              3,
+              1,
+              4
+            ],
+            350,
+            2
+          ]
+        ]
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "c160c74a5aab4e6a94512a169a5d85e39168ea5b570820907a33db019f5b62ce"
+    },
+    {
+      "case": "sheen_low",
+      "image": "runs/manual_5_2/experiments/cloth_04/sheen_low_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "sheen_weight": 1,
+        "sheen_roughness": 0.3,
+        "sheen_tint": [
+          0.65,
+          0.16,
+          0.22
+        ],
+        "base_roughness": 0.7,
+        "geometry": "smooth sphere; no generated fibers",
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            }
+          ]
+        },
+        "evaluated_subject": {
+          "vertices": 1986,
+          "faces": 2048,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 1.1457334788013953,
+          "bounds": [
+            [
+              -0.649999,
+              -0.65,
+              0
+            ],
+            [
+              0.65,
+              0.65,
+              1.3
+            ]
+          ],
+          "materials": [
+            "ManualResearch_FabricBase"
+          ],
+          "material_face_counts": {
+            "0": 2048
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "light_paths": {
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 8,
+          "transparent_max_bounces": 8,
+          "volume_bounces": 0,
+          "caustics_reflective": false,
+          "caustics_refractive": false,
+          "sample_clamp_direct": 0,
+          "sample_clamp_indirect": 0,
+          "blur_glossy": 0
+        },
+        "lights": [
+          [
+            "Key",
+            [
+              -3,
+              -4,
+              5
+            ],
+            650,
+            3
+          ],
+          [
+            "Fill",
+            [
+              3,
+              1,
+              4
+            ],
+            350,
+            2
+          ]
+        ]
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "aea2c91fec2e09b18174d9ce568f2e65771468968f7f66aadda6a05d48baebe5"
+    },
+    {
+      "case": "sheen_high",
+      "image": "runs/manual_5_2/experiments/cloth_04/sheen_high_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "sheen_weight": 1,
+        "sheen_roughness": 0.8,
+        "sheen_tint": [
+          0.65,
+          0.16,
+          0.22
+        ],
+        "base_roughness": 0.7,
+        "geometry": "smooth sphere; no generated fibers",
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            }
+          ]
+        },
+        "evaluated_subject": {
+          "vertices": 1986,
+          "faces": 2048,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 1.145733478801395,
+          "bounds": [
+            [
+              -0.649999,
+              -0.65,
+              0
+            ],
+            [
+              0.65,
+              0.65,
+              1.3
+            ]
+          ],
+          "materials": [
+            "ManualResearch_FabricBase"
+          ],
+          "material_face_counts": {
+            "0": 2048
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "light_paths": {
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 8,
+          "transparent_max_bounces": 8,
+          "volume_bounces": 0,
+          "caustics_reflective": false,
+          "caustics_refractive": false,
+          "sample_clamp_direct": 0,
+          "sample_clamp_indirect": 0,
+          "blur_glossy": 0
+        },
+        "lights": [
+          [
+            "Key",
+            [
+              -3,
+              -4,
+              5
+            ],
+            650,
+            3
+          ],
+          [
+            "Fill",
+            [
+              3,
+              1,
+              4
+            ],
+            350,
+            2
+          ]
+        ]
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "fffb12270bf529a27a7a8fede09d6e40794035dfd0d26de1058b9cd6296dc473"
+    },
+    {
+      "case": "cloth_opaque",
+      "image": "runs/manual_5_2/experiments/cloth_04/cloth_opaque_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "geometry": "static analytic open folded sheet; not Cloth simulation",
+        "mix_translucent": 0,
+        "transparent": false,
+        "backlit": true,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            }
+          ]
+        },
+        "evaluated_subject": {
+          "vertices": 1025,
+          "faces": 960,
+          "boundary_edges": 128,
+          "nonmanifold_edges": 128,
+          "absolute_signed_volume": 0.02139671877102242,
+          "bounds": [
+            [
+              -1,
+              -0.139911,
+              0.02
+            ],
+            [
+              1,
+              0.139911,
+              1.82
+            ]
+          ],
+          "materials": [
+            "ManualResearch_FabricBase"
+          ],
+          "material_face_counts": {
+            "0": 960
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "light_paths": {
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 8,
+          "transparent_max_bounces": 8,
+          "volume_bounces": 0,
+          "caustics_reflective": false,
+          "caustics_refractive": false,
+          "sample_clamp_direct": 0,
+          "sample_clamp_indirect": 0,
+          "blur_glossy": 0
+        },
+        "lights": [
+          [
+            "Back",
+            [
+              0,
+              0.8,
+              2.4
+            ],
+            700,
+            1.3
+          ],
+          [
+            "Front",
+            [
+              1,
+              -3,
+              3
+            ],
+            80,
+            2
+          ]
+        ]
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "0da64e4a6fbfd643e702a71efb855fbbbb167683bf078a212fc618792015830b"
+    },
+    {
+      "case": "cloth_translucent",
+      "image": "runs/manual_5_2/experiments/cloth_04/cloth_translucent_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "geometry": "static analytic open folded sheet; not Cloth simulation",
+        "mix_translucent": 0.65,
+        "transparent": false,
+        "backlit": true,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            },
+            {
+              "name": "Translucent BSDF",
+              "type": "ShaderNodeBsdfTranslucent"
+            },
+            {
+              "name": "Mix Shader",
+              "type": "ShaderNodeMixShader"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Mix Shader",
+              "to_socket": "Shader",
+              "to_index": 1
+            },
+            {
+              "from_node": "Translucent BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Mix Shader",
+              "to_socket": "Shader_001",
+              "to_index": 2
+            },
+            {
+              "from_node": "Mix Shader",
+              "from_socket": "Shader",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            }
+          ]
+        },
+        "evaluated_subject": {
+          "vertices": 1025,
+          "faces": 960,
+          "boundary_edges": 128,
+          "nonmanifold_edges": 128,
+          "absolute_signed_volume": 0.02139671877102242,
+          "bounds": [
+            [
+              -1,
+              -0.139911,
+              0.02
+            ],
+            [
+              1,
+              0.139911,
+              1.82
+            ]
+          ],
+          "materials": [
+            "ManualResearch_FabricBase"
+          ],
+          "material_face_counts": {
+            "0": 960
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "light_paths": {
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 8,
+          "transparent_max_bounces": 8,
+          "volume_bounces": 0,
+          "caustics_reflective": false,
+          "caustics_refractive": false,
+          "sample_clamp_direct": 0,
+          "sample_clamp_indirect": 0,
+          "blur_glossy": 0
+        },
+        "lights": [
+          [
+            "Back",
+            [
+              0,
+              0.8,
+              2.4
+            ],
+            700,
+            1.3
+          ],
+          [
+            "Front",
+            [
+              1,
+              -3,
+              3
+            ],
+            80,
+            2
+          ]
+        ]
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "46b2673b1468007bc5dce55582d45ebbc8b2c5d1e9e037f0a6bf78adb6ccc39e"
+    },
+    {
+      "case": "cloth_transparent",
+      "image": "runs/manual_5_2/experiments/cloth_04/cloth_transparent_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "geometry": "static analytic open folded sheet; not Cloth simulation",
+        "mix_translucent": 0,
+        "transparent": true,
+        "backlit": true,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            },
+            {
+              "name": "Transparent BSDF",
+              "type": "ShaderNodeBsdfTransparent"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Transparent BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            }
+          ]
+        },
+        "evaluated_subject": {
+          "vertices": 1025,
+          "faces": 960,
+          "boundary_edges": 128,
+          "nonmanifold_edges": 128,
+          "absolute_signed_volume": 0.02139671877102242,
+          "bounds": [
+            [
+              -1,
+              -0.139911,
+              0.02
+            ],
+            [
+              1,
+              0.139911,
+              1.82
+            ]
+          ],
+          "materials": [
+            "ManualResearch_FabricBase"
+          ],
+          "material_face_counts": {
+            "0": 960
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "light_paths": {
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 8,
+          "transparent_max_bounces": 8,
+          "volume_bounces": 0,
+          "caustics_reflective": false,
+          "caustics_refractive": false,
+          "sample_clamp_direct": 0,
+          "sample_clamp_indirect": 0,
+          "blur_glossy": 0
+        },
+        "lights": [
+          [
+            "Back",
+            [
+              0,
+              0.8,
+              2.4
+            ],
+            700,
+            1.3
+          ],
+          [
+            "Front",
+            [
+              1,
+              -3,
+              3
+            ],
+            80,
+            2
+          ]
+        ]
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "58be00aed73bfd1c3264446249fd7b8350d1289c7d70e8cfdbe631f4b98fe93e"
+    },
+    {
+      "case": "normal_zero",
+      "image": "runs/manual_5_2/experiments/cloth_04/normal_zero_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "color_space": "Non-Color",
+        "convention": "OPENGL",
+        "image_uv": "SurfaceUV",
+        "tangent_uv": "SurfaceUV",
+        "strength": 0,
+        "normal_space": "TANGENT",
+        "base": "DISPLACED",
+        "interpolation": "Linear",
+        "image_size": [
+          256,
+          256
+        ],
+        "geometry": "unchanged open quad; no displacement or actual relief",
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            },
+            {
+              "name": "Image Texture",
+              "type": "ShaderNodeTexImage"
+            },
+            {
+              "name": "UV Map",
+              "type": "ShaderNodeUVMap"
+            },
+            {
+              "name": "Normal Map",
+              "type": "ShaderNodeNormalMap"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            },
+            {
+              "from_node": "UV Map",
+              "from_socket": "UV",
+              "from_index": 0,
+              "to_node": "Image Texture",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Image Texture",
+              "from_socket": "Color",
+              "from_index": 0,
+              "to_node": "Normal Map",
+              "to_socket": "Color",
+              "to_index": 1
+            },
+            {
+              "from_node": "Normal Map",
+              "from_socket": "Normal",
+              "from_index": 0,
+              "to_node": "Principled BSDF",
+              "to_socket": "Normal",
+              "to_index": 6
+            }
+          ]
+        },
+        "evaluated_subject": {
+          "vertices": 4,
+          "faces": 1,
+          "boundary_edges": 4,
+          "nonmanifold_edges": 4,
+          "absolute_signed_volume": 0.12799999904632564,
+          "bounds": [
+            [
+              -1,
+              -0.8,
+              0.12
+            ],
+            [
+              1,
+              0.8,
+              0.12
+            ]
+          ],
+          "materials": [
+            "ManualResearch_NormalData"
+          ],
+          "material_face_counts": {
+            "0": 1
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "light_paths": {
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 8,
+          "transparent_max_bounces": 8,
+          "volume_bounces": 0,
+          "caustics_reflective": false,
+          "caustics_refractive": false,
+          "sample_clamp_direct": 0,
+          "sample_clamp_indirect": 0,
+          "blur_glossy": 0
+        },
+        "lights": [
+          [
+            "Key",
+            [
+              -3,
+              -4,
+              5
+            ],
+            650,
+            3
+          ],
+          [
+            "Fill",
+            [
+              3,
+              1,
+              4
+            ],
+            350,
+            2
+          ]
+        ]
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "03f628ae401f98e1e993e8b48932b37092f61bea29bba9fe5644d5bfa2ea4bca",
+      "fixture": "analytic_normal_opengl.png",
+      "fixture_sha256": "b79cfa5e7501e18336c27b0b3e9efdf4aefd46bedd0bd02deccdca6770c26cc5"
+    },
+    {
+      "case": "normal_gl",
+      "image": "runs/manual_5_2/experiments/cloth_04/normal_gl_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "color_space": "Non-Color",
+        "convention": "OPENGL",
+        "image_uv": "SurfaceUV",
+        "tangent_uv": "SurfaceUV",
+        "strength": 1,
+        "normal_space": "TANGENT",
+        "base": "DISPLACED",
+        "interpolation": "Linear",
+        "image_size": [
+          256,
+          256
+        ],
+        "geometry": "unchanged open quad; no displacement or actual relief",
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            },
+            {
+              "name": "Image Texture",
+              "type": "ShaderNodeTexImage"
+            },
+            {
+              "name": "UV Map",
+              "type": "ShaderNodeUVMap"
+            },
+            {
+              "name": "Normal Map",
+              "type": "ShaderNodeNormalMap"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            },
+            {
+              "from_node": "UV Map",
+              "from_socket": "UV",
+              "from_index": 0,
+              "to_node": "Image Texture",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Image Texture",
+              "from_socket": "Color",
+              "from_index": 0,
+              "to_node": "Normal Map",
+              "to_socket": "Color",
+              "to_index": 1
+            },
+            {
+              "from_node": "Normal Map",
+              "from_socket": "Normal",
+              "from_index": 0,
+              "to_node": "Principled BSDF",
+              "to_socket": "Normal",
+              "to_index": 6
+            }
+          ]
+        },
+        "evaluated_subject": {
+          "vertices": 4,
+          "faces": 1,
+          "boundary_edges": 4,
+          "nonmanifold_edges": 4,
+          "absolute_signed_volume": 0.12799999904632564,
+          "bounds": [
+            [
+              -1,
+              -0.8,
+              0.12
+            ],
+            [
+              1,
+              0.8,
+              0.12
+            ]
+          ],
+          "materials": [
+            "ManualResearch_NormalData"
+          ],
+          "material_face_counts": {
+            "0": 1
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "light_paths": {
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 8,
+          "transparent_max_bounces": 8,
+          "volume_bounces": 0,
+          "caustics_reflective": false,
+          "caustics_refractive": false,
+          "sample_clamp_direct": 0,
+          "sample_clamp_indirect": 0,
+          "blur_glossy": 0
+        },
+        "lights": [
+          [
+            "Key",
+            [
+              -3,
+              -4,
+              5
+            ],
+            650,
+            3
+          ],
+          [
+            "Fill",
+            [
+              3,
+              1,
+              4
+            ],
+            350,
+            2
+          ]
+        ]
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "5d99372d5ff285c3ad52968e8725870b71ee7d03c097276fc458bdbd744d3855",
+      "fixture": "analytic_normal_opengl.png",
+      "fixture_sha256": "b79cfa5e7501e18336c27b0b3e9efdf4aefd46bedd0bd02deccdca6770c26cc5"
+    },
+    {
+      "case": "normal_dx_wrong",
+      "image": "runs/manual_5_2/experiments/cloth_04/normal_dx_wrong_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "color_space": "Non-Color",
+        "convention": "DIRECTX",
+        "image_uv": "SurfaceUV",
+        "tangent_uv": "SurfaceUV",
+        "strength": 1,
+        "normal_space": "TANGENT",
+        "base": "DISPLACED",
+        "interpolation": "Linear",
+        "image_size": [
+          256,
+          256
+        ],
+        "geometry": "unchanged open quad; no displacement or actual relief",
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            },
+            {
+              "name": "Image Texture",
+              "type": "ShaderNodeTexImage"
+            },
+            {
+              "name": "UV Map",
+              "type": "ShaderNodeUVMap"
+            },
+            {
+              "name": "Normal Map",
+              "type": "ShaderNodeNormalMap"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            },
+            {
+              "from_node": "UV Map",
+              "from_socket": "UV",
+              "from_index": 0,
+              "to_node": "Image Texture",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Image Texture",
+              "from_socket": "Color",
+              "from_index": 0,
+              "to_node": "Normal Map",
+              "to_socket": "Color",
+              "to_index": 1
+            },
+            {
+              "from_node": "Normal Map",
+              "from_socket": "Normal",
+              "from_index": 0,
+              "to_node": "Principled BSDF",
+              "to_socket": "Normal",
+              "to_index": 6
+            }
+          ]
+        },
+        "evaluated_subject": {
+          "vertices": 4,
+          "faces": 1,
+          "boundary_edges": 4,
+          "nonmanifold_edges": 4,
+          "absolute_signed_volume": 0.12799999904632564,
+          "bounds": [
+            [
+              -1,
+              -0.8,
+              0.12
+            ],
+            [
+              1,
+              0.8,
+              0.12
+            ]
+          ],
+          "materials": [
+            "ManualResearch_NormalData"
+          ],
+          "material_face_counts": {
+            "0": 1
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "light_paths": {
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 8,
+          "transparent_max_bounces": 8,
+          "volume_bounces": 0,
+          "caustics_reflective": false,
+          "caustics_refractive": false,
+          "sample_clamp_direct": 0,
+          "sample_clamp_indirect": 0,
+          "blur_glossy": 0
+        },
+        "lights": [
+          [
+            "Key",
+            [
+              -3,
+              -4,
+              5
+            ],
+            650,
+            3
+          ],
+          [
+            "Fill",
+            [
+              3,
+              1,
+              4
+            ],
+            350,
+            2
+          ]
+        ]
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "66f07f8ca194033678dec5371082312b44d5b9fac905d39c8caa732a10d7415e",
+      "fixture": "analytic_normal_opengl.png",
+      "fixture_sha256": "b79cfa5e7501e18336c27b0b3e9efdf4aefd46bedd0bd02deccdca6770c26cc5"
+    },
+    {
+      "case": "normal_srgb_wrong",
+      "image": "runs/manual_5_2/experiments/cloth_04/normal_srgb_wrong_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "color_space": "sRGB",
+        "convention": "OPENGL",
+        "image_uv": "SurfaceUV",
+        "tangent_uv": "SurfaceUV",
+        "strength": 1,
+        "normal_space": "TANGENT",
+        "base": "DISPLACED",
+        "interpolation": "Linear",
+        "image_size": [
+          256,
+          256
+        ],
+        "geometry": "unchanged open quad; no displacement or actual relief",
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            },
+            {
+              "name": "Image Texture",
+              "type": "ShaderNodeTexImage"
+            },
+            {
+              "name": "UV Map",
+              "type": "ShaderNodeUVMap"
+            },
+            {
+              "name": "Normal Map",
+              "type": "ShaderNodeNormalMap"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            },
+            {
+              "from_node": "UV Map",
+              "from_socket": "UV",
+              "from_index": 0,
+              "to_node": "Image Texture",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Image Texture",
+              "from_socket": "Color",
+              "from_index": 0,
+              "to_node": "Normal Map",
+              "to_socket": "Color",
+              "to_index": 1
+            },
+            {
+              "from_node": "Normal Map",
+              "from_socket": "Normal",
+              "from_index": 0,
+              "to_node": "Principled BSDF",
+              "to_socket": "Normal",
+              "to_index": 6
+            }
+          ]
+        },
+        "evaluated_subject": {
+          "vertices": 4,
+          "faces": 1,
+          "boundary_edges": 4,
+          "nonmanifold_edges": 4,
+          "absolute_signed_volume": 0.12799999904632564,
+          "bounds": [
+            [
+              -1,
+              -0.8,
+              0.12
+            ],
+            [
+              1,
+              0.8,
+              0.12
+            ]
+          ],
+          "materials": [
+            "ManualResearch_NormalData"
+          ],
+          "material_face_counts": {
+            "0": 1
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "light_paths": {
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 8,
+          "transparent_max_bounces": 8,
+          "volume_bounces": 0,
+          "caustics_reflective": false,
+          "caustics_refractive": false,
+          "sample_clamp_direct": 0,
+          "sample_clamp_indirect": 0,
+          "blur_glossy": 0
+        },
+        "lights": [
+          [
+            "Key",
+            [
+              -3,
+              -4,
+              5
+            ],
+            650,
+            3
+          ],
+          [
+            "Fill",
+            [
+              3,
+              1,
+              4
+            ],
+            350,
+            2
+          ]
+        ]
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "ab58f0f8fa5af4f31d765be845f526b8754c1141e0e217cccaf27b27946e1cf4",
+      "fixture": "analytic_normal_opengl.png",
+      "fixture_sha256": "b79cfa5e7501e18336c27b0b3e9efdf4aefd46bedd0bd02deccdca6770c26cc5"
+    },
+    {
+      "case": "normal_uv_wrong",
+      "image": "runs/manual_5_2/experiments/cloth_04/normal_uv_wrong_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "color_space": "Non-Color",
+        "convention": "OPENGL",
+        "image_uv": "SurfaceUV",
+        "tangent_uv": "RotatedTangents",
+        "strength": 1,
+        "normal_space": "TANGENT",
+        "base": "DISPLACED",
+        "interpolation": "Linear",
+        "image_size": [
+          256,
+          256
+        ],
+        "geometry": "unchanged open quad; no displacement or actual relief",
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            },
+            {
+              "name": "Image Texture",
+              "type": "ShaderNodeTexImage"
+            },
+            {
+              "name": "UV Map",
+              "type": "ShaderNodeUVMap"
+            },
+            {
+              "name": "Normal Map",
+              "type": "ShaderNodeNormalMap"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            },
+            {
+              "from_node": "UV Map",
+              "from_socket": "UV",
+              "from_index": 0,
+              "to_node": "Image Texture",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Image Texture",
+              "from_socket": "Color",
+              "from_index": 0,
+              "to_node": "Normal Map",
+              "to_socket": "Color",
+              "to_index": 1
+            },
+            {
+              "from_node": "Normal Map",
+              "from_socket": "Normal",
+              "from_index": 0,
+              "to_node": "Principled BSDF",
+              "to_socket": "Normal",
+              "to_index": 6
+            }
+          ]
+        },
+        "evaluated_subject": {
+          "vertices": 4,
+          "faces": 1,
+          "boundary_edges": 4,
+          "nonmanifold_edges": 4,
+          "absolute_signed_volume": 0.12799999904632564,
+          "bounds": [
+            [
+              -1,
+              -0.8,
+              0.12
+            ],
+            [
+              1,
+              0.8,
+              0.12
+            ]
+          ],
+          "materials": [
+            "ManualResearch_NormalData"
+          ],
+          "material_face_counts": {
+            "0": 1
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "light_paths": {
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 8,
+          "transparent_max_bounces": 8,
+          "volume_bounces": 0,
+          "caustics_reflective": false,
+          "caustics_refractive": false,
+          "sample_clamp_direct": 0,
+          "sample_clamp_indirect": 0,
+          "blur_glossy": 0
+        },
+        "lights": [
+          [
+            "Key",
+            [
+              -3,
+              -4,
+              5
+            ],
+            650,
+            3
+          ],
+          [
+            "Fill",
+            [
+              3,
+              1,
+              4
+            ],
+            350,
+            2
+          ]
+        ]
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "ef1f22a77d54ee64664a22a282f0ec9203d0bf6580f6afdb4f0672a97f57ea33",
+      "fixture": "analytic_normal_opengl.png",
+      "fixture_sha256": "b79cfa5e7501e18336c27b0b3e9efdf4aefd46bedd0bd02deccdca6770c26cc5"
+    },
+    {
+      "case": "normal_gl",
+      "image": "runs/manual_5_2/experiments/cloth_04/normal_gl_asymmetric_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "color_space": "Non-Color",
+        "convention": "OPENGL",
+        "image_uv": "SurfaceUV",
+        "tangent_uv": "SurfaceUV",
+        "strength": 1,
+        "normal_space": "TANGENT",
+        "base": "DISPLACED",
+        "interpolation": "Linear",
+        "image_size": [
+          256,
+          256
+        ],
+        "geometry": "unchanged open quad; no displacement or actual relief",
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            },
+            {
+              "name": "Image Texture",
+              "type": "ShaderNodeTexImage"
+            },
+            {
+              "name": "UV Map",
+              "type": "ShaderNodeUVMap"
+            },
+            {
+              "name": "Normal Map",
+              "type": "ShaderNodeNormalMap"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            },
+            {
+              "from_node": "UV Map",
+              "from_socket": "UV",
+              "from_index": 0,
+              "to_node": "Image Texture",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Image Texture",
+              "from_socket": "Color",
+              "from_index": 0,
+              "to_node": "Normal Map",
+              "to_socket": "Color",
+              "to_index": 1
+            },
+            {
+              "from_node": "Normal Map",
+              "from_socket": "Normal",
+              "from_index": 0,
+              "to_node": "Principled BSDF",
+              "to_socket": "Normal",
+              "to_index": 6
+            }
+          ]
+        },
+        "evaluated_subject": {
+          "vertices": 4,
+          "faces": 1,
+          "boundary_edges": 4,
+          "nonmanifold_edges": 4,
+          "absolute_signed_volume": 0.12799999904632564,
+          "bounds": [
+            [
+              -1,
+              -0.8,
+              0.12
+            ],
+            [
+              1,
+              0.8,
+              0.12
+            ]
+          ],
+          "materials": [
+            "ManualResearch_NormalData"
+          ],
+          "material_face_counts": {
+            "0": 1
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "light_paths": {
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 8,
+          "transparent_max_bounces": 8,
+          "volume_bounces": 0,
+          "caustics_reflective": false,
+          "caustics_refractive": false,
+          "sample_clamp_direct": 0,
+          "sample_clamp_indirect": 0,
+          "blur_glossy": 0
+        },
+        "lights": [
+          [
+            "Key",
+            [
+              -3,
+              -4,
+              5
+            ],
+            650,
+            3
+          ],
+          [
+            "Fill",
+            [
+              3,
+              1,
+              4
+            ],
+            350,
+            2
+          ]
+        ]
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "variant": "asymmetric_y_bias",
+      "fixture": "analytic_normal_asymmetric_opengl.png",
+      "file_alias": "normal_gl_asymmetric",
+      "sha256": "0a5db9e99e6f1c39800f4c4ff1f858135d74536b64775254cefc765f365e1fe3",
+      "fixture_sha256": "b4f74893d7bc24c42d5e380ed873e87c86d05ac5e140e7b6586400137b38dc2a"
+    },
+    {
+      "case": "normal_dx_wrong",
+      "image": "runs/manual_5_2/experiments/cloth_04/normal_dx_wrong_asymmetric_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "color_space": "Non-Color",
+        "convention": "DIRECTX",
+        "image_uv": "SurfaceUV",
+        "tangent_uv": "SurfaceUV",
+        "strength": 1,
+        "normal_space": "TANGENT",
+        "base": "DISPLACED",
+        "interpolation": "Linear",
+        "image_size": [
+          256,
+          256
+        ],
+        "geometry": "unchanged open quad; no displacement or actual relief",
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            },
+            {
+              "name": "Image Texture",
+              "type": "ShaderNodeTexImage"
+            },
+            {
+              "name": "UV Map",
+              "type": "ShaderNodeUVMap"
+            },
+            {
+              "name": "Normal Map",
+              "type": "ShaderNodeNormalMap"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            },
+            {
+              "from_node": "UV Map",
+              "from_socket": "UV",
+              "from_index": 0,
+              "to_node": "Image Texture",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Image Texture",
+              "from_socket": "Color",
+              "from_index": 0,
+              "to_node": "Normal Map",
+              "to_socket": "Color",
+              "to_index": 1
+            },
+            {
+              "from_node": "Normal Map",
+              "from_socket": "Normal",
+              "from_index": 0,
+              "to_node": "Principled BSDF",
+              "to_socket": "Normal",
+              "to_index": 6
+            }
+          ]
+        },
+        "evaluated_subject": {
+          "vertices": 4,
+          "faces": 1,
+          "boundary_edges": 4,
+          "nonmanifold_edges": 4,
+          "absolute_signed_volume": 0.12799999904632564,
+          "bounds": [
+            [
+              -1,
+              -0.8,
+              0.12
+            ],
+            [
+              1,
+              0.8,
+              0.12
+            ]
+          ],
+          "materials": [
+            "ManualResearch_NormalData"
+          ],
+          "material_face_counts": {
+            "0": 1
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "light_paths": {
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 8,
+          "transparent_max_bounces": 8,
+          "volume_bounces": 0,
+          "caustics_reflective": false,
+          "caustics_refractive": false,
+          "sample_clamp_direct": 0,
+          "sample_clamp_indirect": 0,
+          "blur_glossy": 0
+        },
+        "lights": [
+          [
+            "Key",
+            [
+              -3,
+              -4,
+              5
+            ],
+            650,
+            3
+          ],
+          [
+            "Fill",
+            [
+              3,
+              1,
+              4
+            ],
+            350,
+            2
+          ]
+        ]
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "variant": "asymmetric_y_bias",
+      "fixture": "analytic_normal_asymmetric_opengl.png",
+      "file_alias": "normal_dx_wrong_asymmetric",
+      "sha256": "23761566c5d64face11b1c7b44770e08d23071bbf0b744979b649b5f233fe8f9",
+      "fixture_sha256": "b4f74893d7bc24c42d5e380ed873e87c86d05ac5e140e7b6586400137b38dc2a"
+    }
+  ],
+  "final_live_state": {
+    "version": "5.2.0 LTS",
+    "scene": "Scene",
+    "file": "",
+    "object_count": 3,
+    "research_scenes": [],
+    "research_data": {
+      "objects": [],
+      "meshes": [],
+      "curves": [],
+      "textures": [],
+      "materials": [],
+      "node_groups": [],
+      "lights": [],
+      "cameras": [],
+      "worlds": [],
+      "images": []
+    }
+  },
+  "source_sha256": {
+    "src/vrecon/scene/manual_cloth.py": "1d4b8042fbb4511bf5c2f8898c1586ad93c0decaa90de7f4c1a9d7bb14114f31",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74",
+    "src/vrecon/scene/manual_materials.py": "89c8c9b87122e5d20639eb9ab62f5e32915e3f10bc3be657bb0783ad94c9bcb4",
+    "src/vrecon/scene/manual_glass.py": "daac1eb38cc713be52486100239c020f9638afb03fb46c8ff781a1dde8d5e430",
+    "scripts/knowledge/research/make_normal_fixture.py": "874f3108718e331420849235062ac29b92a67c236c950a473fa54bbb27f7d3b3"
+  },
+  "execution": "Unchanged ResearchScene/sphere/graph_record/checker_backdrop extracted by AST and concatenated with cloth module after removing project imports; code directly submitted to Blender MCP.",
+  "source_figures_reviewed": {
+    "render/shader_nodes/shader/sheen.html": {
+      "node-types_ShaderNodeBsdfSheen.png": "7eadffcac2e9ce8f1a4240ad17a350b3257867c1ff43750eecde2b9dc2bb3685",
+      "render_shader-nodes_shader_sheen_example.png": "628f2ea1bb430a2319d1b0a619b2471ec58c4a2c95429db51ce8bd1d39e8cb83"
+    },
+    "render/shader_nodes/shader/translucent.html": {
+      "node-types_ShaderNodeBsdfTranslucent.webp": "db0cb056c3b22704845dbef747127d3651198c2f0cfdead7e6bffd60f7009053",
+      "render_shader-nodes_shader_translucent_example.jpg": "33c78687d5ce4064c2ab5185d3af84bcfa8ba8892c1270d3e1d13ac1c10977dd"
+    },
+    "render/shader_nodes/displacement/normal_map.html": {
+      "node-types_ShaderNodeNormalMap.webp": "60d9dadf8a629c20cfc7e7d0a3aa776c393383ede9f6ea95c43e45d2fed15891",
+      "render_shader-nodes_vector_normal-map_strength.jpg": "07975370ba403d78c1b73e7c85221c01527db2a2ba1d3fa5bbaf2e9b1b60f477",
+      "render_shader-nodes_vector_normal-map_example.jpg": "61433f58d427a1f3acaf3a508aafb9553ea938e99094be0a2c9cdb6eb53a85fb"
+    },
+    "render/shader_nodes/input/tangent.html": {
+      "node-types_ShaderNodeTangent.webp": "5fa69ad7a850ddc2538fdaf908d26ad6b8c31ef265b0b5af2b766b073e3c599b"
+    },
+    "render/shader_nodes/textures/image.html": {
+      "node-types_ShaderNodeTexImage.webp": "edcd7e210a966712cee144773145eff6a711483af3549dfd7ced3b133c481be2",
+      "render_shader-nodes_textures_image_projection-flat.png": "e2da9f624a8cb5ae4250c83033797ea5891a0d4e86889d82e962eae1cac3b5f2",
+      "render_shader-nodes_textures_image_projection-box.png": "07e0fdd2d185191d0228306826078409cbace96fbf4cbbb06a8b36826b86267b",
+      "render_shader-nodes_textures_image_projection-sphere.png": "11b9092ff2c1a34c8fdd8db1a9a26a1919ace0b9671a81eb946310a04f59b015",
+      "render_shader-nodes_textures_image_projection-tube.png": "6089f860f0268823262145b866ab7b742c6dca0a9a2b0cebcb73fa52a929850a",
+      "render_shader-nodes_textures_image_example.jpg": "57782ecbf1b5a28e4a96b23b1261a4ec2a15ed4cdd1f4ed26017876eff58a31c"
+    },
+    "editors/image/image_settings.html": {
+      "editors_image_image-settings_movie-image-panel.png": "64f4a94f21e417e7c896ba3295edfd882bd8c199a66a48319eada165bd04f6ca",
+      "editors_image_image-settings_seam-margin.png": "6b8d1d1ecb6ef20d33a68f857209c73d79611229d8b8767b5e8afc2c05ed66ca"
+    },
+    "render/shader_nodes/shader/mix.html": {
+      "node-types_ShaderNodeMixShader.webp": "379a499fe77bb156fd4795d25f4062b26df52ba1f46c1c70ccf215c14e51b5d6",
+      "render_shader-nodes_shader_mix_example.jpg": "2f080541d05ad104ed1cdb89feb7094fe90b4bc01fdf87a64c0044281af30245"
+    }
+  },
+  "source_figures_pending": {
+    "render/shader_nodes/shader/sheen.html": {
+      "render_shader-nodes_shader_sheen_behavior.svg": "b2c53e0373ea77734bd904e14d3962e149475f682712011d7f13c1441e56d174"
+    },
+    "render/shader_nodes/shader/translucent.html": {
+      "render_shader-nodes_shader_translucent_behavior.svg": "2164ae576dc414ef0d8ef815e8b7946f74540e4c81f0d5878c7d11b3dfa16f2b"
+    }
+  },
+  "comparisons_reviewed": {
+    "normal_comparison.png": "bce7d1371daeac5cea427839ed5ecf6f6801627ef2ac5fb031ce3c06c5740aa2",
+    "normal_convention_comparison.png": "e29adb97c468d933e7beb9503f79f675df1515a1d8afac93a74128d364d48537",
+    "sheen_comparison.png": "dbceb37a3177765f65a9924d18795793b9ca80cdeadd46d6af71f871468efd28",
+    "translucency_comparison.png": "c7c2b4b45bc820a3ff97031439d390e4f1aaec93ba1363a61718728f8d867caf"
+  },
+  "fixtures": [
+    {
+      "file": "analytic_normal_opengl.png",
+      "size": [
+        256,
+        256
+      ],
+      "channels": "RGB, 8-bit PNG, opaque",
+      "meaning": "Normalized analytic direction field; no photograph, bake, imported material or calibrated physical relief.",
+      "formula": "normalize((-0.65*cos(8*pi*u), -0.35*cos(6*pi*v), 1)); RGB=(normal+1)/2",
+      "row_order": "Top row v=1; u increases left to right. OpenGL positive-Y encoding.",
+      "sha256": "b79cfa5e7501e18336c27b0b3e9efdf4aefd46bedd0bd02deccdca6770c26cc5"
+    },
+    {
+      "file": "analytic_normal_asymmetric_opengl.png",
+      "size": [
+        256,
+        256
+      ],
+      "channels": "RGB, 8-bit PNG, opaque",
+      "meaning": "Normalized analytic direction field; no photograph, bake, imported material or calibrated physical relief.",
+      "formula": "normalize((-0.65*cos(8*pi*u), 0.3-0.35*cos(6*pi*v), 1)); RGB=(normal+1)/2",
+      "row_order": "Top row v=1; u increases left to right. OpenGL positive-Y encoding.",
+      "sha256": "b4f74893d7bc24c42d5e380ed873e87c86d05ac5e140e7b6586400137b38dc2a",
+      "purpose": "Additional two-render convention diagnostic; not a natural material or measured normal bake."
+    }
+  ],
+  "limits": [
+    "Small Cycles CPU diagnostic renders only; no fabric fit, simulation or film benchmark.",
+    "Static analytic folded sheet has no Cloth physics, hem, weave, fiber or thickness construction.",
+    "Normal maps affect shading only; open-quad signed-volume fields are not physical volume.",
+    "Symmetric periodic fixture made convention differences less obvious; two additional biased controls were inspected.",
+    "Eevee, displacement bases, deformation/mirrored UVs and cross-OCIO/platform behavior unvalidated."
+  ]
+}

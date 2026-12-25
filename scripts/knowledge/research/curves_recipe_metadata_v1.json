@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "07A",
+  "status": "local_metadata_only_no_server",
+  "coverage": "Three new records; total 20 of 51 cards normalized across eight registries.",
+  "alias_status": "Project vocabulary, not model/retrieval-quality evaluated.",
+  "entries": [
+    {
+      "id": "tapered_stem",
+      "card": "cards/tapered_stem.md",
+      "card_sha256": "253949c6e32ef4793592cfa4d594f739a5927ddaf5b0736d7c10fc6c7016a770",
+      "tags": [
+        "taper",
+        "stem",
+        "rod",
+        "curve radius"
+      ],
+      "japanese_aliases": [
+        "テーパー",
+        "茎",
+        "先細り",
+        "太さ"
+      ],
+      "symptoms": [
+        "Taper is constant",
+        "Taper mode changes size unexpectedly"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "20 numeric cases, 4 taper-order controls, welded-cap copy, 6 Cycles CPU renders. Trim/tilt/modifier controls numeric-only.",
+      "mandatory_conditions": [
+        "One straight 1.2 m path and positive taper graph; fixture radii are not botanical presets.",
+        "Descending X failed in both tested graph types despite source instruction; measure intended endpoint response."
+      ],
+      "source_sha256": {
+        "modeling/curves/properties/geometry.html": "31da7769404cdc709a5311dc4dba618bb4fab0f256ec68bfd1e6d7ecacf9b8f2",
+        "modeling/curves/properties/shape.html": "adfcd2356264ac70116f9613298c9d6e0fa154d28bc0da0a4a966f5c44b4c42a",
+        "modeling/geometry_nodes/curve/operations/curve_to_mesh.html": "57d01504ecdb110b3c0ac7dfbc7a85014ed9be44f48377974b612a731ff14d2c",
+        "modeling/geometry_nodes/curve/write/set_curve_radius.html": "32c5e2bf0fdea99f3adf2e576e5929bbd9060a6e58e65370a9ab9ac019f8b1f4",
+        "modeling/geometry_nodes/curve/primitives/curve_circle.html": "e5a0b5920d5b0dbfc3f1287fa56d68c38a5e9f58ed331cb1c13ebafe74c9a5cb"
+      },
+      "claims": [
+        {
+          "id": "taper-modes",
+          "statement": "Override/Multiply/Add combined graph scale and point radii differently in the selected fixture.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/curves_probe_5_2_0.json#/cases/legacy_taper_multiply/endpoint_rings",
+          "supporting_evidence_refs": [
+            "evidence/curves_probe_5_2_0.json#/cases/legacy_taper_override/endpoint_rings",
+            "evidence/curves_probe_5_2_0.json#/cases/legacy_taper_add/endpoint_rings",
+            "evidence/curves_renders_5_2_0.json#/records/2",
+            "evidence/curves_renders_5_2_0.json#/records/3"
+          ]
+        },
+        {
+          "id": "taper-order",
+          "statement": "Ascending X varied section radius; descending order with the same coordinates stayed constant in both POLY and Bezier controls.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/curves_probe_5_2_0.json#/taper_controls"
+        }
+      ],
+      "detail_notes": "CURVE_SWEEP_READING.md",
+      "pitfalls_and_checks": "CURVE_SWEEP_PITFALLS.md"
+    },
+    {
+      "id": "profile_trim",
+      "card": "cards/profile_trim.md",
+      "card_sha256": "b5897c6e257df7e86124dc144bed3058005576369fe253bb0255264f3e56567a",
+      "tags": [
+        "trim",
+        "profile",
+        "tilt",
+        "bevel object"
+      ],
+      "japanese_aliases": [
+        "縁取り",
+        "モールディング",
+        "断面",
+        "傾き"
+      ],
+      "symptoms": [
+        "Trim section faces wrong direction",
+        "Profile modifiers do not affect sweep"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "20 numeric cases, 4 taper-order controls, welded-cap copy, 6 Cycles CPU renders. Trim/tilt/modifier controls numeric-only.",
+      "mandatory_conditions": [
+        "Straight legacy Curve with a rectangular local-XY profile; no trim render or arbitrary frame certification.",
+        "Legacy bevel ignored evaluated profile modifier; end-to-end GN workaround remains unimplemented."
+      ],
+      "source_sha256": {
+        "modeling/curves/properties/geometry.html": "31da7769404cdc709a5311dc4dba618bb4fab0f256ec68bfd1e6d7ecacf9b8f2",
+        "modeling/curves/properties/shape.html": "adfcd2356264ac70116f9613298c9d6e0fa154d28bc0da0a4a966f5c44b4c42a",
+        "modeling/geometry_nodes/curve/operations/curve_to_mesh.html": "57d01504ecdb110b3c0ac7dfbc7a85014ed9be44f48377974b612a731ff14d2c",
+        "modeling/geometry_nodes/curve/write/set_curve_radius.html": "32c5e2bf0fdea99f3adf2e576e5929bbd9060a6e58e65370a9ab9ac019f8b1f4",
+        "modeling/geometry_nodes/curve/primitives/curve_circle.html": "e5a0b5920d5b0dbfc3f1287fa56d68c38a5e9f58ed331cb1c13ebafe74c9a5cb"
+      },
+      "claims": [
+        {
+          "id": "profile-tilt",
+          "statement": "pi/2 point tilt swapped rectangular section x/y widths.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/curves_probe_5_2_0.json#/cases/legacy_profile_tilt/endpoint_rings",
+          "supporting_evidence_refs": [
+            "evidence/curves_probe_5_2_0.json#/cases/legacy_profile/endpoint_rings"
+          ]
+        },
+        {
+          "id": "profile-modifier-ignore",
+          "statement": "Sweep coordinates matched the unmodified-profile control exactly, although the profile evaluated mesh moved +.2 m in x.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/curves_probe_5_2_0.json#/profile_modifier_path_exact_match",
+          "supporting_evidence_refs": [
+            "evidence/curves_probe_5_2_0.json#/cases/legacy_profile_modifier/profile_modifier_evaluated"
+          ]
+        }
+      ],
+      "detail_notes": "CURVE_SWEEP_READING.md",
+      "pitfalls_and_checks": "CURVE_SWEEP_PITFALLS.md"
+    },
+    {
+      "id": "gn_profile_sweep",
+      "card": "cards/gn_profile_sweep.md",
+      "card_sha256": "d75b73bd963d96f470fd16d2f1ae01d50f4fac53a44a8b05b74e00d8b2fe46a3",
+      "tags": [
+        "curve to mesh",
+        "radius field",
+        "scale",
+        "caps"
+      ],
+      "japanese_aliases": [
+        "カーブをメッシュに",
+        "半径が効かない",
+        "断面スケール",
+        "端面"
+      ],
+      "symptoms": [
+        "Set Curve Radius has no size effect",
+        "Fill Caps does not close an open profile"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "20 numeric cases, 4 taper-order controls, welded-cap copy, 6 Cycles CPU renders. Trim/tilt/modifier controls numeric-only.",
+      "mandatory_conditions": [
+        "Current built-in Curve to Mesh Scale=1 did not implicitly use stored radius; explicitly connect the intended field.",
+        "One straight path and circle/open profile; no arbitrary solid, branches, UV/material or interpolation guarantee."
+      ],
+      "source_sha256": {
+        "modeling/curves/properties/geometry.html": "31da7769404cdc709a5311dc4dba618bb4fab0f256ec68bfd1e6d7ecacf9b8f2",
+        "modeling/curves/properties/shape.html": "adfcd2356264ac70116f9613298c9d6e0fa154d28bc0da0a4a966f5c44b4c42a",
+        "modeling/geometry_nodes/curve/operations/curve_to_mesh.html": "57d01504ecdb110b3c0ac7dfbc7a85014ed9be44f48377974b612a731ff14d2c",
+        "modeling/geometry_nodes/curve/write/set_curve_radius.html": "32c5e2bf0fdea99f3adf2e576e5929bbd9060a6e58e65370a9ab9ac019f8b1f4",
+        "modeling/geometry_nodes/curve/primitives/curve_circle.html": "e5a0b5920d5b0dbfc3f1287fa56d68c38a5e9f58ed331cb1c13ebafe74c9a5cb"
+      },
+      "claims": [
+        {
+          "id": "explicit-radius-field",
+          "statement": "Stored radius .5 left Scale=1 output at .08 m; Radius -> Scale produced .04 m in the fixture.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/curves_probe_5_2_0.json#/cases/gn_radius_field",
+          "supporting_evidence_refs": [
+            "evidence/curves_probe_5_2_0.json#/cases/gn_radius_half",
+            "evidence/curves_probe_5_2_0.json#/cases/gn_set_radius_half",
+            "evidence/curves_renders_5_2_0.json#/records/4",
+            "evidence/curves_renders_5_2_0.json#/records/5"
+          ]
+        },
+        {
+          "id": "profile-and-caps",
+          "statement": "Cyclic Circle+caps had zero boundary/nonmanifold edges; open profile stayed open, and no profile emitted a loose edge.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/curves_probe_5_2_0.json#/cases/gn_open_profile",
+          "supporting_evidence_refs": [
+            "evidence/curves_probe_5_2_0.json#/cases/gn_default",
+            "evidence/curves_probe_5_2_0.json#/cases/gn_no_profile"
+          ]
+        }
+      ],
+      "detail_notes": "CURVE_SWEEP_READING.md",
+      "pitfalls_and_checks": "CURVE_SWEEP_PITFALLS.md"
+    }
+  ]
+}

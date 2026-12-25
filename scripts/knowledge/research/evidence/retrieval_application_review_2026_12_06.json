@@ -1,0 +1,47 @@
+{
+  "observed_on": "2026-12-06",
+  "status": "design_only_not_implemented",
+  "sources": [
+    {
+      "url": "https://modelcontextprotocol.io/specification/2025-06-18/server/tools",
+      "scope": "Structured results/output schemas and compatibility text; not host support."
+    },
+    {
+      "url": "https://modelcontextprotocol.io/specification/2025-06-18/server/resources",
+      "scope": "Application-controlled context inclusion."
+    },
+    {
+      "url": "https://www.anthropic.com/research/advanced-tool-use",
+      "published": "2025-11-24",
+      "scope": "Discovery, orchestration, examples and their trade-offs; no project performance transfer."
+    },
+    {
+      "url": "https://www.anthropic.com/research/code-execution-with-mcp",
+      "published": "2025-11-04",
+      "scope": "On-demand loading and filtered intermediate results; execution/state requirements."
+    }
+  ],
+  "artifact_sha256": {
+    "RETRIEVAL_APPLICATION_REVIEW.md": "26fa5998c6fbde4a437a684ce83319dca3f968376c49029c1d186e8fc37eb8fd",
+    "MODEL_USE_GUIDE.md": "b774ba460e9bb3cc515fc7bb51e8a50bcd80fe6137aebb414fe1191ab5bc6875",
+    "MCP_KNOWLEDGE_DESIGN.md": "5c1e54b1ba0034166d2e606b6e574a803363380bbd43f7a93195255b5181a51e",
+    "mcp_contract_v1.json": "47e5125d7a69e06ecd1e40fc7270d0fc93350cf6160821d01f39c8fd4f22c688"
+  },
+  "existing_contract_version": "1.0-draft",
+  "existing_contract_tools": [
+    "blender_knowledge_search",
+    "blender_knowledge_get",
+    "blender_knowledge_evidence"
+  ],
+  "new_proposals": [
+    "Per-claim relevance/applicability separation",
+    "Bounded complete condition-bearing units",
+    "Observed application outcomes and stale-scene checks",
+    "Local baseline before optional host adapters"
+  ],
+  "implemented_components": [],
+  "retrieval_ranking_evaluated": false,
+  "model_calls": 0,
+  "comparison": "paused",
+  "check_scope": "Local artifact existence, hashes, existing three-tool draft and short entry-guide bound; not operational retrieval/application."
+}

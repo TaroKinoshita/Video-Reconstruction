@@ -1,0 +1,165 @@
+{
+  "version": "5.2.0 LTS",
+  "cycles": {
+    "dicing_rate": {
+      "type": "FLOAT",
+      "value": 1,
+      "enum": null
+    },
+    "preview_dicing_rate": {
+      "type": "FLOAT",
+      "value": 8,
+      "enum": null
+    },
+    "max_subdivisions": {
+      "type": "INT",
+      "value": 12,
+      "enum": null
+    },
+    "offscreen_dicing_scale": {
+      "type": "FLOAT",
+      "value": 4,
+      "enum": null
+    }
+  },
+  "view_layer": {
+    "pass_debug_sample_count": {
+      "type": "BOOLEAN",
+      "value": false,
+      "enum": null
+    }
+  },
+  "modifier": {
+    "subdivision_type": {
+      "type": "ENUM",
+      "description": "Select type of subdivision algorithm",
+      "enum": [
+        "CATMULL_CLARK",
+        "SIMPLE"
+      ]
+    },
+    "levels": {
+      "type": "INT",
+      "description": "Number of subdivisions to perform in the 3D viewport",
+      "enum": null
+    },
+    "render_levels": {
+      "type": "INT",
+      "description": "Number of subdivisions to perform when rendering",
+      "enum": null
+    },
+    "use_adaptive_subdivision": {
+      "type": "BOOLEAN",
+      "description": "Adaptively subdivide mesh based on camera distance",
+      "enum": null
+    },
+    "adaptive_space": {
+      "type": "ENUM",
+      "description": "How to adaptively subdivide the mesh",
+      "enum": [
+        "PIXEL",
+        "OBJECT"
+      ]
+    },
+    "adaptive_pixel_size": {
+      "type": "FLOAT",
+      "description": "Target polygon pixel size for adaptive subdivision",
+      "enum": null
+    },
+    "adaptive_object_edge_length": {
+      "type": "FLOAT",
+      "description": "Target object space edge length for adaptive subdivision",
+      "enum": null
+    }
+  },
+  "material": {
+    "displacement_method": {
+      "value": "BUMP",
+      "type": "ENUM",
+      "enum": [
+        "BUMP",
+        "DISPLACEMENT",
+        "BOTH"
+      ]
+    },
+    "max_vertex_displacement": {
+      "value": 0,
+      "type": "FLOAT",
+      "enum": null
+    }
+  },
+  "nodes": {
+    "ShaderNodeDisplacement": {
+      "inputs": [
+        {
+          "name": "Height",
+          "id": "Height",
+          "value": 0
+        },
+        {
+          "name": "Midlevel",
+          "id": "Midlevel",
+          "value": 0.5
+        },
+        {
+          "name": "Scale",
+          "id": "Scale",
+          "value": 0.009999999776482582
+        },
+        {
+          "name": "Normal",
+          "id": "Normal",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "enums": {
+        "space": [
+          "OBJECT",
+          "WORLD"
+        ]
+      }
+    },
+    "ShaderNodeVectorDisplacement": {
+      "inputs": [
+        {
+          "name": "Vector",
+          "id": "Vector",
+          "value": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1
+          ]
+        },
+        {
+          "name": "Midlevel",
+          "id": "Midlevel",
+          "value": 0
+        },
+        {
+          "name": "Scale",
+          "id": "Scale",
+          "value": 0.009999999776482582
+        }
+      ],
+      "enums": {
+        "space": [
+          "TANGENT",
+          "OBJECT",
+          "WORLD"
+        ]
+      }
+    }
+  },
+  "additional_runtime_checks": {
+    "feature_set_present": false,
+    "dicing_camera_present": true,
+    "original_scene": "Scene",
+    "original_file": "",
+    "original_object_count": 3
+  }
+}

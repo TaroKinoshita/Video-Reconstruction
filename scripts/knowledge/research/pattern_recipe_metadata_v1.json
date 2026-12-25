@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "04D",
+  "status": "local_metadata_only_no_server",
+  "coverage": "One new card; 30 of 61 cards normalized across fourteen registries.",
+  "alias_status": "Project vocabulary, not model/retrieval-quality evaluated.",
+  "entries": [
+    {
+      "id": "brick_pattern",
+      "card": "cards/brick_pattern.md",
+      "card_sha256": "b7c40daca696391a3ff26e4130b5794a5fc29e9327ca023c9b35505635e6c612",
+      "tags": [
+        "brick",
+        "mortar",
+        "mapping",
+        "texture coordinates",
+        "bump",
+        "typed mix"
+      ],
+      "japanese_aliases": [
+        "レンガ模様",
+        "目地",
+        "模様が大きい",
+        "凹凸が逆",
+        "座標変換"
+      ],
+      "symptoms": [
+        "Pattern size changes in the opposite direction",
+        "Mortar appears raised",
+        "Typed shader socket resolves incorrectly"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "18 constant linear-EXR shader samples plus three planar material views; no all-mode or other-engine validation.",
+      "mandatory_conditions": [
+        "Explicit coordinate source, surface axes and scale convention; Mapping type changes transform meaning.",
+        "Brick Factor marks mortar; Bump changes normals only. Use real editable geometry for necessary silhouette/contact gaps.",
+        "Select enabled typed Mix sockets; distinguish shader color, scalar masks and alpha."
+      ],
+      "source_sha256": {
+        "render/shader_nodes/textures/brick.html": "1eedcadc4dbe74cad8c3960f3f9ea48e7f715a3f70ab605a15f2b3a28e13d76c",
+        "render/shader_nodes/textures/gradient.html": "8c833b4ba3eec6fdeb3b0bf3dfb9bbcd250e61ccaef0d8d4b8a2683e20ba1176",
+        "render/shader_nodes/utilities/vector/mapping.html": "f383666441aa61cfd9c0aaa9886a7c8ed9837783e30d74391eaab27d2846f3c5",
+        "render/shader_nodes/utilities/math/map_range.html": "222dd8594878af162684ac925267b369aec76bdf45d511f3d3fe11d48e34b32b",
+        "render/shader_nodes/color/color_ramp.html": "e22d7e69b9ad055b0604267225ce38e4928e7f00a2c7c39d037616aa637548df",
+        "render/shader_nodes/color/mix.html": "6555f8d7c2fbc88be0f4016ca0304cca76312c98e6252e010f40ac07cfa9042f",
+        "interface/controls/templates/color_ramp.html": "54284dfa7de82316335c70aeab0fb06aecc77c88af6544d301d278db50504cc2"
+      },
+      "detail_notes": "PATTERN_READING.md",
+      "pitfalls_and_checks": "PATTERN_READING.md",
+      "claims": [
+        {
+          "id": "mapping-modes",
+          "statement": "Four selected Mapping transforms matched expected forward/inverse/vector/normal results.",
+          "documented": true,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/pattern_summary_5_2_0.json#/cases/mapping_POINT",
+          "supporting_evidence_refs": [
+            "evidence/pattern_summary_5_2_0.json#/cases/mapping_TEXTURE",
+            "evidence/pattern_summary_5_2_0.json#/cases/mapping_VECTOR",
+            "evidence/pattern_summary_5_2_0.json#/cases/mapping_NORMAL"
+          ]
+        },
+        {
+          "id": "gradient-range",
+          "statement": "Linear Gradient clamped X=-.5/.25/1.5 to 0/.25/1 in this runtime.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/pattern_summary_5_2_0.json#/cases/linear_-0.5",
+          "supporting_evidence_refs": [
+            "evidence/pattern_summary_5_2_0.json#/cases/linear_0.25",
+            "evidence/pattern_summary_5_2_0.json#/cases/linear_1.5"
+          ]
+        },
+        {
+          "id": "mortar-polarity",
+          "statement": "Selected mortar/interior samples yielded Factor 1/0; material controls compare raw/inverted height and Point/Texture scale.",
+          "documented": true,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/pattern_summary_5_2_0.json#/cases/mortar",
+          "supporting_evidence_refs": [
+            "evidence/pattern_summary_5_2_0.json#/cases/interior",
+            "evidence/pattern_renders_5_2_0.json#/records/1",
+            "evidence/pattern_renders_5_2_0.json#/records/2",
+            "evidence/pattern_renders_5_2_0.json#/records/3"
+          ]
+        },
+        {
+          "id": "scalar-clamping",
+          "statement": "Range clamp and Float Mix factor clamp produced .8 versus unclamped 1.1 in the selected extrapolation controls.",
+          "documented": true,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/pattern_summary_5_2_0.json#/cases/range_clamp",
+          "supporting_evidence_refs": [
+            "evidence/pattern_summary_5_2_0.json#/cases/range_extend",
+            "evidence/pattern_summary_5_2_0.json#/cases/mix_clamp",
+            "evidence/pattern_summary_5_2_0.json#/cases/mix_extend"
+          ]
+        }
+      ]
+    }
+  ]
+}

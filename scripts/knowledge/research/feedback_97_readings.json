@@ -1,0 +1,50 @@
+[
+  {
+    "page": "sculpt_paint/sculpting/editing/expand.html",
+    "findings": "Expand is interactive and affects visible geometry. Shift-A starts Mask by Topology with geodesic distance; keys 1–4 choose geodesic, edge flood fill, diagonals plus edges, and spherical distance. Starting on an open boundary expands from the loop with topology falloff. Ctrl snaps to Face Sets; F inverts, E toggles preservation, and Space moves the origin. Mask Expand can set a transform pivot at its border. W/Q sets loop count, G/B enables linear or brush gradients, and R/Alt-R restarts from the current boundary with geodesic or topology falloff. Texture distortion requires 3D mapping of the active brush texture and Y/T adjusts it. The images show the diagonal footprint, wrist pivot, and patterns generated with loops, gradients or recursion. Shift-Alt-A follows surface normals until a falloff key replaces that mode. Shift-W expands a new Face Set without the gradient features, and Shift-Alt-W expands an existing Face Set geodesically with Ctrl to join adjacent sets."
+  },
+  {
+    "page": "sculpt_paint/sculpting/editing/face_sets.html",
+    "findings": "Create a Face Set from masks, visible faces, or the Edit Mode face selection. Initialize Face Sets operates across the whole mesh using loose parts, existing set boundaries, materials, normals, UV seams, creases, bevel weights or sharp edges. Threshold applies the relevant boundary test. Grow/Shrink adds or removes surrounding faces. Extract Face Set creates a new mesh and selects it in Object Mode. Randomize Colors and overlay opacity change the display of sets."
+  },
+  {
+    "page": "sculpt_paint/sculpting/editing/index.html",
+    "findings": "The Sculpt Editing index routes visibility, transforms, fairing, filters and trim to Sculpt; mask adjustment and extraction to Mask; grouping to Face Sets; and modal expansion and geodesic variants to Expand."
+  },
+  {
+    "page": "sculpt_paint/sculpting/editing/mask.html",
+    "findings": "Fill, Clear and Invert act on visible mask values; Clear Sculpt-Mask Data in Object/Edit Mode removes the data layer. The mask pie also offers smoothing, sharpening, grow/shrink and contrast filters with automatic or manual iterations. Mask Extract creates a duplicate object from the masked geometry, with threshold, boundary loop, smoothing, projection and optional Solidify. Mask Slice removes masked vertices from the original mesh, can place them in a new object and can fill resulting holes. With nothing masked and Fill Holes enabled it can serve as a hole-fill operation. Cavity, Mesh Boundary and Face Sets Boundary create stored masks and can mix them with the current one. Mask by Color uses an active Color Attribute with threshold, contiguity, inversion and preserve options. Random masks group by vertex, set or loose island."
+  },
+  {
+    "page": "sculpt_paint/sculpting/editing/sculpt.html",
+    "findings": "Sculpt Show & Hide operates on Face Sets or masks and changes visibility. Shift-H isolates the active set or reveals when already hidden; Alt-H reveals all, Invert Visible swaps the hidden and visible regions, and PageUp/PageDown grows or shrinks the visible patch. Fair Positions flattens a Face Set patch without changing vertex IDs; Fair Tangency minimizes changes in tangents for a smooth curved patch. Mesh Filters respect masks, visibility and auto-masking. Surface Smooth targets volume preservation, Relax Topology evens quads, and Erase Multires Displacement can clear or, with negative strokes, intensify details. Set Pivot supports origin, unmasked average, mask border, active vertex and cursor surface. Rebuild BVH targets Dyntopo performance, and Alt-Q transfers Sculpt Mode to the hovered object."
+  },
+  {
+    "page": "sculpt_paint/sculpting/tools/edit_face_set.html",
+    "findings": "Edit Face Set targets the set under the cursor. Grow and Shrink move the boundary by one face, Delete Geometry removes the set's faces, and the fairing modes deform the patch. The ear comparison shows a flatter Fair Positions result and a rounded Fair Tangency result. Fairing has a Strength setting and Modify Hidden opts hidden sets into editing."
+  },
+  {
+    "page": "sculpt_paint/sculpting/tools/face_set_tools.html",
+    "findings": "Box, Lasso, Line and Polyline Face Set assign one new Face Set to faces inside the gesture. Front Faces Only restricts assignment to view-facing surfaces."
+  },
+  {
+    "page": "sculpt_paint/sculpting/tools/hide_tools.html",
+    "findings": "Hide gestures affect vertices and their connected edges and faces. Ctrl reverses the action to reveal geometry. The Visibility Area setting chooses inside or outside. Clicking without dragging reveals the mesh for supported gestures; Polyline Hide is the documented exception. The Line and Polyline reference boxes say Mask while their headings and descriptions identify Hide, so use the named tools in the toolbar."
+  },
+  {
+    "page": "sculpt_paint/sculpting/tools/line_project.html",
+    "findings": "Line Project flattens existing geometry against a plane determined by the view and drawn line. The before/after wireframes show the upper mesh compressed into a flat region. Orient the viewport first and inspect the shaded side. F flips sides, Ctrl snaps to 15-degree intervals for this tool, and Ctrl-Spacebar moves the line. Limit to Segment limits the affected span."
+  },
+  {
+    "page": "sculpt_paint/sculpting/tools/mask_by_color.html",
+    "findings": "Mask by Color samples the active Color Attribute. Threshold controls how similar a color must be, Contiguous excludes disconnected matching areas, Invert reverses the result, and Preserve Previous Mask combines it with existing protection."
+  },
+  {
+    "page": "sculpt_paint/sculpting/tools/mask_tools.html",
+    "findings": "Box, Lasso, Line and Polyline Mask normally fully protect vertices in the gesture. Holding Ctrl clears the mask in the gesture area. Front Faces Only restricts it to the view-facing side. The Box Mask menu entry separately documents Shift or MMB for clearing."
+  },
+  {
+    "page": "sculpt_paint/sculpting/tools/trim_tools.html",
+    "findings": "Trim creates or removes geometry and assigns newly added or cut interior geometry to a new Face Set. Box, Lasso and Polyline offer Difference, Union and Join; Line is Difference-only. Join leaves separate geometry without Boolean intersection. Exact supports overlaps at higher cost, Float lacks overlap support, and Manifold requires manifold input except the documented plane Difference case. The manual advises against Exact Difference/Union above 100,000 vertices and suggests Line Project or Fair Positions for high-resolution shaping. Set view or surface orientation, fixed or perspective depth extrusion, and cursor radius/depth or full-object depth. The example shows Lasso Join followed by symmetrizing and voxel remeshing."
+  }
+]

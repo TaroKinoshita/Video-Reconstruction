@@ -1,0 +1,104 @@
+{
+  "version": "5.2.0 LTS",
+  "engine": "CYCLES",
+  "resolution": [
+    640,
+    480
+  ],
+  "reopened": true,
+  "scene_linear_paint_rgba": [
+    0.057,
+    0.235,
+    0.077,
+    1
+  ],
+  "normalized_patch": [
+    0.44437265396118164,
+    0.47076719999313354
+  ],
+  "patch_sample": "7 x 7 pixels, loaded PNG RGB via Blender Image.pixels, not a scene-linear material estimate",
+  "cases": {
+    "blown_mask": {
+      "body_gate": 1,
+      "band_gate": 1,
+      "threshold": -0.01,
+      "center_loaded_png_rgb": [
+        0.31668668559619356,
+        0.31772710170064655,
+        0.3173269416604723
+      ]
+    },
+    "intact_paint": {
+      "body_gate": 0,
+      "band_gate": 0,
+      "threshold": 0.54,
+      "center_loaded_png_rgb": [
+        0.2568227435861315,
+        0.45530215331486296,
+        0.27811125772339956
+      ]
+    },
+    "edge_chips": {
+      "body_gate": 0,
+      "band_gate": 1,
+      "threshold": 0.54,
+      "center_loaded_png_rgb": [
+        0.2568227435861315,
+        0.45538218532289776,
+        0.2781912897314344
+      ]
+    }
+  },
+  "records": [
+    {
+      "case": "blown_mask",
+      "image": "runs/knowledge_pilot/feedback_34/blown_mask.png",
+      "sha256": "eea79aa0f8449e6bde5b524a9d87067ca6b68ca7edc0f30237b44a34850c121c",
+      "render_invocations": 1
+    },
+    {
+      "case": "intact_paint",
+      "image": "runs/knowledge_pilot/feedback_34/intact_paint.png",
+      "sha256": "910b5f739178a387e3eeb6082fb71f0baa0a1ba0d418e02163adc395655b0de7",
+      "render_invocations": 1
+    },
+    {
+      "case": "edge_chips",
+      "image": "runs/knowledge_pilot/feedback_34/edge_chips.png",
+      "sha256": "3b1c1ddfa9fcfa8e5516b4d49ce508291cb9d09c950b3dcd826dcf477ae70ea6",
+      "render_invocations": 1
+    }
+  ],
+  "blend_sha256": "c3f6b3e79d57ee61a1f86f5d785e10bf960f893f817e6b979108f99cacc5d810",
+  "script_sha256": "f655781fcc72e0e9687037e3a8d71729004e5d895b1bb96e7b058c2d6725ef50",
+  "visual_reading": "Edge chips are visible as broken neutral highlights over a green housing. The misconfigured mask makes the housing neutral metallic.",
+  "manual_figure_sha256": {
+    "node-types_GeometryNodeMeshBevel.webp": "7788791799dfc998f68589659bf538121234b15bf1121b663efd830d6bc70cb5",
+    "node-types_GeometryNodeMeshBevel_example.webp": "2c9872618a58de4ccd2ef7123402cdf6a6117217a5d93bf0927f29ccce57f7e1",
+    "render_materials_preview_shapes.png": "61a5eed931715744a1c72d4e798851e2fbc8b98b3046f01c39c2e45f1f3d8d85",
+    "node-types_ShaderNodeNormal.webp": "9cfa7d7833cb741dcb73bf49ecd394f203be4be17fbd046e1143142c88e8d5e5",
+    "node-types_ShaderNodeTexNoise.webp": "6d9dcb739e10bd4a82a1507deadae451fded7fec2ced50c54520d115b6d766f1",
+    "render_shader-nodes_textures_musgrave_example-type-fbm.jpg": "d42f0e2bce2506aed36189c2686cf00173b97c90395551709787c6fe88d6cdfb",
+    "render_shader-nodes_textures_musgrave_example-type-hybrid.jpg": "76c80c2e12ab9e06dfe62c42fab19227c3b809b6050ba02b71703b658cd5fb51",
+    "render_shader-nodes_textures_musgrave_example-type-multifractal.jpg": "74e4bde9404fb05aca7706f4ba39507c27adf16cf1fa3c2104121205a36b9e06",
+    "render_shader-nodes_textures_musgrave_example-type-ridged.jpg": "bf29ef287b018b10eca73d532b6ab1b21784f6fc9caf64fb5b9e5973420b0693",
+    "render_shader-nodes_textures_musgrave_example-type-terrain.jpg": "554e1f7889a3170780fd5aaec21ff698e1277e1532e2f64da2ab692e0d287678",
+    "render_shader-nodes_textures_noise_1d-noise-plot.png": "6a40e55c59bdaf974583d8f14fa0e6b13a0c77b588084fa6dcb95c93734e381e",
+    "render_shader-nodes_textures_noise_example.jpg": "12f0b58f64fe40fccd72f5260132265b47f5f22448c5bd40be70699e0b19667c",
+    "render_shader-nodes_textures_noise_issue-banding.png": "30d70f87473ac456e36f0604b727fc195e9f37e31501d37b8ff3cf2805dcec86",
+    "render_shader-nodes_textures_noise_issue-constant-value.png": "f7f4102a0602fbe5dae260622ebb3d92ec403926d343aab86139b07e423a4cf5",
+    "render_shader-nodes_textures_noise_solution-banding.png": "a5889d4a2ae02c020394f9b8b8ec52a4922f189b180c89475ce20477627a9d96",
+    "render_shader-nodes_textures_noise_solution1-constant-value.png": "fa2f35d2533a6783a4dfd2a25ff8aae51b34e48e1a1755ad766523f15f00d87f",
+    "render_shader-nodes_textures_noise_solution2-constant-value.png": "063ef520778d6336d0f922af985de23752d96e4a05ffea29828430089842ba63",
+    "render_shader-nodes_textures_noise_solution3-constant-value.png": "b3ff949a8ba34015c0becf28193342ae51a4af09d8aa8b4ae9e36f6abda16283",
+    "compositing_types_converter_color-ramp_colorizing-image.png": "fa2831eeeb35901560309772a28bc5e0434c9c950265cd1301ecdd3796e7d3a5",
+    "compositing_types_converter_color-ramp_create-alpha-mask.png": "68bb9c9feddf83139bfb7e48c03aa21dae69a3e2b870de514df78502c734230a",
+    "node-types_ShaderNodeValToRGB.webp": "7a527cf1adc81d64caf3ebfef898fbdc87c46a829a2bf52bf56c743d444c26dc",
+    "render_shader-nodes_shader_mix_node.jpg": "aaf28cc6f1473beebc19b6ea1c6cde73a3caef18f36cc7382ed959bf08438122"
+  },
+  "manual_contact_sheets": {
+    "manual_0.png": "57bef9d3bea363fc5eb138f00d40697a98c9e184b81a954a71d371d6b085bd96",
+    "manual_12.png": "fd762c2b02fc0a54f97ff5f7a671af2f6a991ab62b3524281a9d948b9431152d",
+    "manual_6.png": "1a579f1b8b5de6525ff69d95553fb27c75a775cbccd9cd9aed62a798c5730b27"
+  }
+}

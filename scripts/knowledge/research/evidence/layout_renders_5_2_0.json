@@ -1,0 +1,467 @@
+{
+  "records": [
+    {
+      "case": "door_hinge",
+      "image": "runs/manual_5_2/experiments/layout_06/door_hinge_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "adaptive_sampling": false,
+      "denoising": "CPU OIDN",
+      "view": "AgX",
+      "render_invocations": 1,
+      "parameters": {
+        "rotation_radians": 0.7853981852531433,
+        "origin": [
+          -0.44999998807907104,
+          0,
+          0
+        ],
+        "door_vertices": [
+          [
+            -0.4287867844104767,
+            -0.02121320180594921,
+            0
+          ],
+          [
+            0.20760926604270935,
+            0.6151828765869141,
+            0
+          ],
+          [
+            0.16518285870552063,
+            0.657609224319458,
+            0
+          ],
+          [
+            -0.4712131917476654,
+            0.02121320180594921,
+            0
+          ],
+          [
+            -0.4287867844104767,
+            -0.02121320180594921,
+            2
+          ],
+          [
+            0.20760926604270935,
+            0.6151828765869141,
+            2
+          ],
+          [
+            0.16518285870552063,
+            0.657609224319458,
+            2
+          ],
+          [
+            -0.4712131917476654,
+            0.02121320180594921,
+            2
+          ]
+        ]
+      },
+      "production_preset": false,
+      "sha256": "957801fa6e8366d18c19cda5154ac406da0dd1b32e9fb30602b03221af8f65de"
+    },
+    {
+      "case": "door_center",
+      "image": "runs/manual_5_2/experiments/layout_06/door_center_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "adaptive_sampling": false,
+      "denoising": "CPU OIDN",
+      "view": "AgX",
+      "render_invocations": 1,
+      "parameters": {
+        "rotation_radians": 0.7853981852531433,
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "door_vertices": [
+          [
+            -0.29698482155799866,
+            -0.3394112288951874,
+            0
+          ],
+          [
+            0.3394112288951874,
+            0.29698482155799866,
+            0
+          ],
+          [
+            0.29698482155799866,
+            0.3394112288951874,
+            0
+          ],
+          [
+            -0.3394112288951874,
+            -0.29698482155799866,
+            0
+          ],
+          [
+            -0.29698482155799866,
+            -0.3394112288951874,
+            2
+          ],
+          [
+            0.3394112288951874,
+            0.29698482155799866,
+            2
+          ],
+          [
+            0.29698482155799866,
+            0.3394112288951874,
+            2
+          ],
+          [
+            -0.3394112288951874,
+            -0.29698482155799866,
+            2
+          ]
+        ]
+      },
+      "production_preset": false,
+      "sha256": "5526577061ba4d522e9fc0a5f5aee3f7d4be4bbeefdd03bace24f92ecfdc0556"
+    },
+    {
+      "case": "mesh_shared",
+      "image": "runs/manual_5_2/experiments/layout_06/mesh_shared_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "adaptive_sampling": false,
+      "denoising": "CPU OIDN",
+      "view": "AgX",
+      "render_invocations": 1,
+      "parameters": {
+        "object_count": 2,
+        "mesh_shared": true,
+        "material_shared": true
+      },
+      "production_preset": false,
+      "sha256": "cfa0474b5e3406451e4c390f92d9e00448ab0705177989059ab8c4563fd32bbc"
+    },
+    {
+      "case": "mesh_unique",
+      "image": "runs/manual_5_2/experiments/layout_06/mesh_unique_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "adaptive_sampling": false,
+      "denoising": "CPU OIDN",
+      "view": "AgX",
+      "render_invocations": 1,
+      "parameters": {
+        "object_count": 2,
+        "mesh_shared": false,
+        "material_shared": true
+      },
+      "production_preset": false,
+      "sha256": "157d063db7d84aad4390b48b5059f76060cf88ba1a9b3ac92ee3b7dd7b788892"
+    },
+    {
+      "case": "collection_instance",
+      "image": "runs/manual_5_2/experiments/layout_06/collection_instance_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "adaptive_sampling": false,
+      "denoising": "CPU OIDN",
+      "view": "AgX",
+      "render_invocations": 1,
+      "parameters": {
+        "before_instances": [
+          {
+            "object": "ManualResearch_Base",
+            "matrix_world": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "object": "ManualResearch_Cap",
+            "matrix_world": [
+              [
+                1,
+                0,
+                0,
+                0.20000000298023224
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0.15000000596046448
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        ],
+        "source_linked_to_scene": false,
+        "instance_offset": [
+          1,
+          0,
+          0
+        ]
+      },
+      "production_preset": false,
+      "sha256": "b458407d5962a5833bc310a7a738e48b7b6de3fe45d2571d19335b9daa983118"
+    },
+    {
+      "case": "collection_real",
+      "image": "runs/manual_5_2/experiments/layout_06/collection_real_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "adaptive_sampling": false,
+      "denoising": "CPU OIDN",
+      "view": "AgX",
+      "render_invocations": 1,
+      "parameters": {
+        "before_instances": [
+          {
+            "object": "ManualResearch_Base",
+            "matrix_world": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "object": "ManualResearch_Cap",
+            "matrix_world": [
+              [
+                1,
+                0,
+                0,
+                0.20000000298023224
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0.15000000596046448
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        ],
+        "source_linked_to_scene": false,
+        "instance_offset": [
+          1,
+          0,
+          0
+        ],
+        "operator_result": [
+          "FINISHED"
+        ],
+        "real_objects": [
+          {
+            "name": "ManualResearch_Base.001",
+            "data": "ManualResearch_Base",
+            "parent": "ManualResearch_Instancer"
+          },
+          {
+            "name": "ManualResearch_Cap.001",
+            "data": "ManualResearch_Cap",
+            "parent": "ManualResearch_Base.001"
+          }
+        ]
+      },
+      "production_preset": false,
+      "sha256": "cafd29f0cb979fbd55a32f0f1de1702fed04da66e273c6ea641ad052e90a89cb"
+    }
+  ],
+  "source_sha256": {
+    "src/vrecon/scene/manual_layout.py": "ab9c43b062be1f9d97ffbb9262253ba539592a76ca31f13820be0bea83ef5d0f",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74"
+  },
+  "execution": "Unchanged ResearchScene extracted by AST and concatenated with new module excluding its project import; directly submitted to Blender MCP.",
+  "source_figures_reviewed": {
+    "scene_layout/object/origin.html": {},
+    "scene_layout/object/properties/transforms.html": {
+      "scene-layout_object_properties_transforms_panel.png": "cf4d23302a23f588b68807b1726412b9f7c2f422d39143b5f668edd5382d2495"
+    },
+    "scene_layout/object/editing/duplicate.html": {
+      "scene-layout_object_editing_duplicate_example.png": "7dc472f9037bcb6dca1fdf29740a863a2717bdcff20550a3538e8ead29547828"
+    },
+    "scene_layout/object/editing/duplicate_linked.html": {
+      "scene-layout_object_editing_duplicate-linked_example.png": "9966bc0fe5a3e5104d7f4c2e132aaf257df5f9898d8fef14ccea9ff5aaa6c8b7"
+    },
+    "scene_layout/object/editing/parent.html": {
+      "scene-layout_object_editing_parent_keep-transform-a.png": "7556a56aa983170a41e318a2e98137ebc6bfa451c6deb71e867846726fae465e",
+      "scene-layout_object_editing_parent_keep-transform-b.png": "ade47f08c90e4a969ed32967d37ec1cc75573dc8da8a7b5d48e2c3a8ab58f443",
+      "scene-layout_object_editing_parent_keep-transform-c.png": "77393aecafa77b89751603b04864503c6fc9db10e2d9739f52974cfc8cd457af",
+      "scene-layout_object_editing_parent_keep-transform-d.png": "767b63efeae69b4d0097a772d867d862eb33c7d10388a7fc3448c1e778b46a7a",
+      "scene-layout_object_editing_parent_bone1.png": "d1b6b509735b30925d635115ca70c1ccf1072e38117aedf45670674a2463330c",
+      "scene-layout_object_editing_parent_bone2.png": "0f850900ab5175d57c69f68905667b249c082e9335d5a160d1540dd54322d157",
+      "scene-layout_object_editing_parent_bone3.png": "a0352e89e3f4e32005593d3284dfbb2be44080d7c7b9171ce64515a466b01ea4",
+      "scene-layout_object_editing_parent_object-mode-example-1.png": "925679f0fb26c2efeeda640e54d9a49a06868187c63fce28d66a91fa2cbcea5f",
+      "scene-layout_object_editing_parent_object-mode-example-2.png": "7190736e871468e51e17e86830c98f455d83ef7f0856c8bc6323f113015bf171",
+      "scene-layout_object_editing_parent_object-mode-example-3.png": "5a08f79dd8a91dba4a67e6aa54b82f5bcf86e43eec262a28689110f3ec5c2f6f"
+    },
+    "scene_layout/collections/introduction.html": {
+      "scene-layout_collections_introduction_database-preview.png": "bcae691c20f404d3937123de8748c704159ce8c4efc417a32a96e929966e62df",
+      "scene-layout_collections_introduction_scene-collection.png": "aced6311fa0c80974c19dd22a59b0b7060d7593c661eefb8f3e6228cd857286f",
+      "scene-layout_collections_introduction_venn-diagram.png": "bc0907bc243e9834857078167d9b30526a342f5c6f203615c84c05215311f6d3",
+      "scene-layout_collections_introduction_scene-organization.png": "8f27713046255cf443762e3c38125971ae8dbe22eb5203b2f07151486952e0d7",
+      "scene-layout_collections_introduction_collections-nested.png": "f289e9e207b7c247b43f2a603679726c2d8f61efc287bdb6a504bd437cc26032"
+    },
+    "scene_layout/collections/collections.html": {
+      "scene-layout_collections_property_panel.png": "96ff802d3db4be2bc317108a95b545aad823e1331242965d0a01ccaf0ee1a790",
+      "scene-layout_collections_collections_panel.png": "96de7c01c05c2b7b4f866014a6f54138cd8c0b84c37a14f4101dc7c3729db750"
+    },
+    "scene_layout/object/properties/instancing/collection.html": {},
+    "scene_layout/object/editing/relations/make_single_user.html": {},
+    "scene_layout/object/editing/apply.html": {}
+  },
+  "comparisons_reviewed": {
+    "origin_comparison.png": "9f25ec32ea97ec0e90da3e4c874c34b23be4e78cf9d0496351890dbc2cb3218f",
+    "realization_comparison.png": "e25c17f2a5d64cb44f9fb394999a2a41dda2e015fd1972c9a78a71e9bfaa1a00",
+    "sharing_comparison.png": "6299b25be046a5953d3e16f89a9837086bb83af7e044fa9c4834489fefa719cf"
+  },
+  "instance_real_comparison": {
+    "records": [
+      4,
+      5
+    ],
+    "decoded_rgb_max_absolute_byte_difference": 0,
+    "different_rgb_components": 0,
+    "scope": "Same fixed-seed/settings local two-mesh fixture; appearance equality does not prove data independence."
+  },
+  "final_state": {
+    "version": "5.2.0 LTS",
+    "scene": "Scene",
+    "filepath": "",
+    "object_count": 3,
+    "working_space": "Linear Rec.709",
+    "owned_research_blocks": {
+      "scenes": [],
+      "collections": [],
+      "objects": [],
+      "meshes": [],
+      "materials": [],
+      "lights": [],
+      "cameras": [],
+      "worlds": [],
+      "images": []
+    }
+  },
+  "limits": [
+    "Six actual Cycles CPU renders, 4 threads, 32 fixed samples, seed 0, CPU OIDN/AgX, 480x400.",
+    "Local static fixtures only; no external libraries, bone/vertex/Action/constraints/recursive realization certification.",
+    "Door dimensions and rotations are diagnostic choices, not manual building specifications or production presets.",
+    "Image equality is not independent object/mesh identity; numerical/API probes establish selected data relationships.",
+    "No speed/memory or general reconstruction-quality improvement measured."
+  ]
+}

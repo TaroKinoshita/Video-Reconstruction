@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F40",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Seven priority modifiers, four supplementary physics or sculpt pages, and one cushion compression technique.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "cushion_compression_under_load",
+      "card": "cards/cushion_compression_under_load.md",
+      "card_sha256": "d8b9e296191f6b42ef04faebdb9235c705f7e5e628331e35a78ab09306a02558",
+      "tags": [
+        "seat cushion",
+        "cloth pressure",
+        "load proxy",
+        "compression pose",
+        "collision margin"
+      ],
+      "search_phrases": [
+        "cushion stays flat under weight",
+        "seat cushion does not sink",
+        "prop clips through the cushion"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Cushion stays flat under weight",
+        "A prop clips through the cushion"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Static held poses of a pressure shell under an animated collider in Cycles CPU.",
+      "mandatory_conditions": [
+        "Use a closed shell, stable seam pins, active Cloth Pressure and a separate rounded proxy above the shell at the start.",
+        "Keep the base and proxy collision geometry explicit. Move the proxy gradually and evaluate sequentially from the cache start.",
+        "Measure central compression, visible gaps and intrusions at the approved frame before freezing to an editable copy."
+      ],
+      "application_checks": [
+        "Use a closed shell, stable seam pins, active Cloth Pressure and a separate rounded proxy above the shell at the start.",
+        "Keep the base and proxy collision geometry explicit. Move the proxy gradually and evaluate sequentially from the cache start.",
+        "Measure central compression, visible gaps and intrusions at the approved frame before freezing to an editable copy."
+      ],
+      "detail_notes": "FEEDBACK_40_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_40_READING.md",
+      "source_sha256": {
+        "physics/cloth/settings/physical_properties.html": "ace7e0ae760520229d31bfabb0e7f1ea52a35b1597b4539b86d3b1ec2ec88344",
+        "physics/cloth/settings/collisions.html": "38a8dd6010f2cecd41605bee12f30fb83ef2372166859f087aa4b479f1a83b58",
+        "physics/cloth/settings/cache.html": "435820c980446e4721f8dc48f5a94d47b2ecb10f4c8b87b235a9f9fd7a0914d5",
+        "modeling/modifiers/physics/soft_body.html": "b01d7bd66af6f6681918aa8a43b1a04613ffdc8fd8eb4970949b1349034a8aea"
+      },
+      "claims": [
+        {
+          "id": "animated-compression-pose",
+          "statement": "The rounded active proxy reduced the measured central height and removed sampled intrusions while preserving fixed seam positions.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_40_renders_5_2_0.json#/comparison",
+          "supporting_evidence_refs": [
+            "evidence/feedback_40_renders_5_2_0.json#/records",
+            "evidence/feedback_40_renders_5_2_0.json#/cases"
+          ]
+        }
+      ]
+    }
+  ]
+}

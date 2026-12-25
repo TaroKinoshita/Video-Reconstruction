@@ -1,0 +1,82 @@
+[
+  {
+    "page": "editors/3dview/3d_cursor.html",
+    "findings": "The 3D Cursor stores location and rotation. New objects start at its location by default; pivot uses its position and Cursor orientation uses its rotation. The Cursor tool can align to view, surface normal or transform orientation; Shift-RMB uses view orientation. Surface projection can be disabled. Two perpendicular orthographic views help resolve depth, as illustrated. Use Sidebar numeric fields or snap the cursor to selection, active origin, grid or world origin."
+  },
+  {
+    "page": "editors/3dview/animation/index.html",
+    "findings": "The Animation subsection indexes Global Transform and its Mirror, Relative and Fix to Camera operations. The linked operation reference is separate from this index."
+  },
+  {
+    "page": "editors/3dview/controls/index.html",
+    "findings": "The Controls index links independent orientation, pivot, snap and proportional falloff settings. Inspect the relevant settings when a transform follows the right axis but starts from the wrong point."
+  },
+  {
+    "page": "editors/3dview/controls/orientation.html",
+    "findings": "Global follows world axes, Local follows the active object, and Edit Mode Normal aligns its Z to the average selected normal. Gimbal exposes actual rotation axes, View uses screen axes, Cursor uses cursor rotation and Parent uses the parent's axes. After locking an axis, pressing it again switches to the documented alternate Local or Global orientation. A custom basis uses a selected object's local axes or a mesh selection's average normal, with options to use the view, activate the result or overwrite a name. The gizmo figures compare these axes on a rotated object."
+  },
+  {
+    "page": "editors/3dview/controls/pivot_point/3d_cursor.html",
+    "findings": "The 3D Cursor pivot uses the cursor's location for rotation and scaling. The example contrasts an edge-like hinge with the selection's median."
+  },
+  {
+    "page": "editors/3dview/controls/pivot_point/active_element.html",
+    "findings": "Active Element rotates or scales about the active object's origin or the active edit element's center. The figures show other elements orbiting the active one; an active vertex remains fixed during rotation."
+  },
+  {
+    "page": "editors/3dview/controls/pivot_point/bounding_box_center.html",
+    "findings": "Bounding Box Center uses the center of world-axis bounds around selected object origins in Object Mode and around selected mesh elements in Edit Mode. The diagrams show that an offset origin still controls a single object and that the box midpoint differs from the selection average."
+  },
+  {
+    "page": "editors/3dview/controls/pivot_point/index.html",
+    "findings": "The pivot selector opens with Period and determines where the transform gizmo is placed. The wheel spoke figure illustrates why a manually positioned 3D Cursor pivot can serve as the center of a radial layout."
+  },
+  {
+    "page": "editors/3dview/controls/pivot_point/individual_origins.html",
+    "findings": "Individual Origins transforms each selected object about its own origin or each chosen mesh element about its own center. Adjacent edges or faces are treated as one element to preserve their connection. The figures show independent versus shared rotation and scaling."
+  },
+  {
+    "page": "editors/3dview/controls/pivot_point/median_point.html",
+    "findings": "Median Point averages object origins in Object Mode and selected vertex coordinates in Edit Mode. Object size is irrelevant to the former. A denser part of the selection pulls the edit-mode pivot toward it, as shown by equally sized cubes with different vertex counts."
+  },
+  {
+    "page": "editors/3dview/controls/proportional_editing.html",
+    "findings": "Proportional Editing affects neighboring unselected elements inside an adjustable radius. Use O to toggle, wheel or PageUp/PageDown during a transform to change radius, and Shift-O for falloff. In Object Mode it affects neighboring objects. Connected Only uses mesh paths in Edit Mode; Projected from View ignores depth. The supplied profile figures compare eight falloffs, and the cylinder and landscape examples show object and mesh use."
+  },
+  {
+    "page": "editors/3dview/controls/snapping.html",
+    "findings": "Snap Base chooses the point on the moving selection: Closest, current transform Center, Median, or Active. Snap Target chooses a scene destination such as an increment, actual grid, edge, surface, or interior volume. Face Project follows viewing direction; Face Nearest uses closest surfaces and can include occluded ones. Check Backface Culling, include flags, Same Target, and Affect before transforming. Active mesh snapping is ignored when Proportional Editing is enabled. Align Rotation to Target aligns Z to the target normal. The figures compare Closest, Median and Active on the same scene."
+  },
+  {
+    "page": "editors/3dview/startup_scene.html",
+    "findings": "The startup figure identifies the selected cube and orange origin, camera, light, 3D Cursor, and world grid. The startup file can be customized so these are defaults rather than required scene objects."
+  },
+  {
+    "page": "editors/3dview/toolbar/add_cone.html",
+    "findings": "Add Cone places a base then height. Depth can start on a surface, an oriented cursor plane or a view-aligned cursor plane. Set orientation and plane axis separately, and choose base and height origin or aspect constraints. Ctrl toggles snap, Alt origin and Shift aspect. Vertices set base resolution and the base can use triangle fan, N-gon or no fill."
+  },
+  {
+    "page": "editors/3dview/toolbar/add_cube.html",
+    "findings": "Add Cube uses two-stage base and height placement. Surface, Cursor Plane and Cursor View define placement depth. Surface versus default orientation and Plane Axis or Auto Axis define alignment. Fixed base aspect gives equal width and depth; fixed height equals the largest base side. Ctrl, Alt and Shift toggle snap, origin and aspect."
+  },
+  {
+    "page": "editors/3dview/toolbar/add_cylinder.html",
+    "findings": "Add Cylinder shares base/height placement and placement-plane controls. Set cap vertex count and choose triangle fan, N-gon, or no fill for open ends. Edge and Center settings independently reference the base and height placement."
+  },
+  {
+    "page": "editors/3dview/toolbar/add_icosphere.html",
+    "findings": "Add Icosphere uses the interactive placement controls with a subdivisions setting. Level 1 starts with 20 triangles and each higher level quadruples the face count. Use this topology and cost difference when choosing between sphere tools."
+  },
+  {
+    "page": "editors/3dview/toolbar/add_uvsphere.html",
+    "findings": "Add UV Sphere shares the depth, orientation and independent base/height controls. Segments run pole-to-pole like meridians. Rings count horizontal face loops, distinct from edge-loop count."
+  },
+  {
+    "page": "editors/3dview/toolbar/index.html",
+    "findings": "The Toolbar index links the mode-specific Object, mesh and curve Edit, Sculpt and Paint, and Grease Pencil toolbars."
+  },
+  {
+    "page": "editors/3dview/toolbar/measure.html",
+    "findings": "Measure can place several rulers; Ctrl snaps endpoints to vertices and edges, while Shift measures through parallel faces. Drag a midpoint to make a protractor. Scene units and scale control labels. Measurements are visible with Measure selected, stored in the RulerData3D annotation layer, and absent from render output. Edit Mode overlays can display lengths and areas without a manually placed ruler."
+  }
+]

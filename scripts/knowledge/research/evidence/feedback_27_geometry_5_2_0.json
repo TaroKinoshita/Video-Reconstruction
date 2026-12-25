@@ -1,0 +1,147 @@
+{
+  "version": "5.2.0 LTS",
+  "input": [
+    1,
+    2,
+    -1
+  ],
+  "cases": {
+    "RegularMatrix": {
+      "scale": [
+        2,
+        3,
+        4
+      ],
+      "values": {
+        "forward_point": [
+          4.000000476837158,
+          22.0,
+          26.0
+        ],
+        "forward_direction": [
+          -5.999999523162842,
+          2.0,
+          -4.0
+        ],
+        "inverse_result": [
+          0.9999990463256836,
+          1.999999761581421,
+          -1.0
+        ],
+        "project_negative_w": [
+          0.5,
+          1.0,
+          -0.5
+        ],
+        "invertible": true,
+        "determinant": 23.999996185302734
+      }
+    },
+    "SingularMatrix": {
+      "scale": [
+        2,
+        0,
+        4
+      ],
+      "values": {
+        "forward_point": [
+          10.0,
+          22.0,
+          26.0
+        ],
+        "forward_direction": [
+          6.845708355740499e-08,
+          1.9999998807907104,
+          -4.0
+        ],
+        "inverse_result": [
+          10.0,
+          22.0,
+          26.0
+        ],
+        "project_negative_w": [
+          0.5,
+          1.0,
+          -0.5
+        ],
+        "invertible": false,
+        "determinant": 0.0
+      }
+    }
+  },
+  "reopened": true,
+  "measurement_summary": {
+    "input": [
+      1,
+      2,
+      -1
+    ],
+    "regular": {
+      "forward_point": [
+        4.000000476837158,
+        22.0,
+        26.0
+      ],
+      "forward_direction": [
+        -5.999999523162842,
+        2.0,
+        -4.0
+      ],
+      "inverse_result": [
+        0.9999990463256836,
+        1.999999761581421,
+        -1.0
+      ],
+      "project_negative_w": [
+        0.5,
+        1.0,
+        -0.5
+      ],
+      "invertible": true,
+      "determinant": 23.999996185302734
+    },
+    "singular": {
+      "forward_point": [
+        10.0,
+        22.0,
+        26.0
+      ],
+      "forward_direction": [
+        6.845708355740499e-08,
+        1.9999998807907104,
+        -4.0
+      ],
+      "inverse_result": [
+        10.0,
+        22.0,
+        26.0
+      ],
+      "project_negative_w": [
+        0.5,
+        1.0,
+        -0.5
+      ],
+      "invertible": false,
+      "determinant": 0.0
+    }
+  },
+  "blend_sha256": "7c0674120090c7664ec8051b1dfe59985470650b1e61f61fd285f71881ee2322",
+  "script_sha256": "f9e2e87b099f491dbf13f6b80134f101fd3c5d3f01a39550f4c44f041733ece5",
+  "manual_figure_sha256": {
+    "node-types_FunctionNodeAlignRotationToVector.webp": "9200be6fa295dcb5b51ba24d97a92453ff21631cca2450daf420088f543340ba",
+    "node-types_FunctionNodeAxesToRotation.webp": "886df28c923d244029bb45ecca322c3d6541cd7bff86f1584aac920b251570bf",
+    "node-types_FunctionNodeAxisAngleToRotation.webp": "bcee1222869ba3bd6d0da5803b6a3b46f78c6c89fbe6ef71aefe0a600f714a44",
+    "node-types_FunctionNodeEulerToRotation.webp": "355dc3602dc288de6c209f12c5fa3b0a9270a0956fbbb363c2ca161fac6130c7",
+    "node-types_FunctionNodeInvertRotation.webp": "49a0c995343907c719bd5b57e8750e5cfedc2af00c84ca07c921f44ef37eaf72",
+    "render_shader-nodes_shader_mix_node.jpg": "aaf28cc6f1473beebc19b6ea1c6cde73a3caef18f36cc7382ed959bf08438122",
+    "node-types_FunctionNodeQuaternionToRotation.webp": "454a8a8472a0fe3a639e1f6fccdebc6d2987405e0dc70351981e3770e808794a",
+    "node-types_FunctionNodeRotateRotation.webp": "a38e2fd96ba9a7db923369e97577b5a843b19a795565581ad0f2ca0e81e84cc1",
+    "node-types_FunctionNodeRotateVector.webp": "48e57d8a8a7d864d9ce358e348eea41bcc9885dbaba4a5775339e244d15744db",
+    "node-types_FunctionNodeRotationToEuler.webp": "3a201f9a333e82ac3951caab68d6c80924d18afef10b447d9431804311d92a76",
+    "node-types_FunctionNodeRotationToQuaternion.webp": "169055c4759540e6f1387f9ac942874ed09e902d1894c0186cfe9f5d6148fbf1"
+  },
+  "manual_contact_sheets": {
+    "manual_0.png": "662257519bed45f213f147b4898a99b36c191a72050a67a8956889161689f2a4",
+    "manual_1.png": "58b7a570b22dcc2990a26d1165d573a3bc8d15f5071bb366deeab731c332475d"
+  }
+}

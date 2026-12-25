@@ -1,0 +1,586 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "runtime": "Blender 5.2.0 LTS",
+  "renderer_source": "src/vrecon/scene/manual_construction.py",
+  "evidence_kind": "Original small procedural construction scenes; no film-scene benchmark or arbitrary-topology guarantee",
+  "geometry_metrics_scope": "Vertex/face/edge/volume metrics concern the evaluated mesh component only. Instance output can have zero mesh counts and still render visible geometry; zero nonmanifold count on an empty mesh does not certify anything.",
+  "records": [
+    {
+      "case": "array_line",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/construction_03/array_line_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "parameters": {
+        "array_settings": {
+          "Count": 5,
+          "Shape": "Line",
+          "Offset Method": "Offset",
+          "Translation": [
+            0.55,
+            0,
+            0
+          ],
+          "Realize Instances": false,
+          "Randomize": false,
+          "Merge": false
+        },
+        "evaluated_subject": {
+          "vertices": 0,
+          "faces": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0,
+          "bounds": null,
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {},
+          "instances": [
+            [
+              -1.1,
+              0,
+              0
+            ],
+            [
+              -0.55,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0.55,
+              0,
+              0
+            ],
+            [
+              1.1,
+              0,
+              0
+            ]
+          ],
+          "instance_count": 5
+        }
+      },
+      "production_preset": false,
+      "png_sha256": "8068f152089d600d084abfb7c46bcf7a9e9fc60475b0aa87f48967aa0f6e7ecf"
+    },
+    {
+      "case": "mirror_welded",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/construction_03/mirror_welded_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "parameters": {
+        "evaluated_subject": {
+          "vertices": 112,
+          "faces": 114,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0.7193307428359282,
+          "bounds": [
+            [
+              -0.8,
+              -0.25,
+              0
+            ],
+            [
+              0.8,
+              0.25,
+              0.9
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 114
+          },
+          "instances": [],
+          "instance_count": 0
+        }
+      },
+      "production_preset": false,
+      "png_sha256": "f0ade3718b4f64bb9597d7a6876a1d6b1caa7929751d0171680f6795a25770b3"
+    },
+    {
+      "case": "mirror_gap",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/construction_03/mirror_gap_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "parameters": {
+        "evaluated_subject": {
+          "vertices": 128,
+          "faces": 114,
+          "boundary_edges": 32,
+          "nonmanifold_edges": 32,
+          "absolute_signed_volume": 0.7373217453272344,
+          "bounds": [
+            [
+              -0.86,
+              -0.25,
+              0
+            ],
+            [
+              0.86,
+              0.25,
+              0.9
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {
+            "0": 114
+          },
+          "instances": [],
+          "instance_count": 0
+        }
+      },
+      "production_preset": false,
+      "png_sha256": "a29f6bc314b2fdf2c9a8afe37900acb365b437cf1520a6c515d0a2bfac3aa3fa"
+    },
+    {
+      "case": "array_circle",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/construction_03/array_circle_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "parameters": {
+        "array_settings": {
+          "Count": 8,
+          "Shape": "Circle",
+          "Offset Method": "Offset",
+          "Translation": [
+            0.55,
+            0,
+            0
+          ],
+          "Realize Instances": false,
+          "Randomize": false,
+          "Merge": false,
+          "Radius": 1.2,
+          "Central Axis": "Z",
+          "Align Rotation": true
+        },
+        "evaluated_subject": {
+          "vertices": 0,
+          "faces": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0,
+          "bounds": null,
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {},
+          "instances": [
+            [
+              -1.2,
+              0,
+              0
+            ],
+            [
+              -0.848528,
+              -0.848528,
+              0
+            ],
+            [
+              -0.848528,
+              0.848528,
+              0
+            ],
+            [
+              0,
+              -1.2,
+              0
+            ],
+            [
+              0,
+              1.2,
+              0
+            ],
+            [
+              0.848528,
+              -0.848528,
+              0
+            ],
+            [
+              0.848528,
+              0.848529,
+              0
+            ],
+            [
+              1.2,
+              0,
+              0
+            ]
+          ],
+          "instance_count": 8
+        }
+      },
+      "production_preset": false,
+      "png_sha256": "b1f690977afbbc0fe200a8e40059fbb3fc7c5a4a1d16407e96e4cc2bd53d2a48"
+    },
+    {
+      "case": "array_seeded",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/construction_03/array_seeded_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "parameters": {
+        "array_settings": {
+          "Count": 5,
+          "Shape": "Line",
+          "Offset Method": "Offset",
+          "Translation": [
+            0.55,
+            0,
+            0
+          ],
+          "Realize Instances": false,
+          "Randomize": true,
+          "Merge": false,
+          "Seed": 7,
+          "Randomize Offset": [
+            0.07,
+            0.05,
+            0
+          ],
+          "Randomize Rotation": [
+            0,
+            0,
+            0.2
+          ],
+          "Exclude First": false,
+          "('Randomize Scale', 'NodeSocketFloat')": 0.05
+        },
+        "evaluated_subject": {
+          "vertices": 0,
+          "faces": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0,
+          "bounds": null,
+          "materials": [
+            "ManualResearch_Surface"
+          ],
+          "material_face_counts": {},
+          "instances": [
+            [
+              -1.063809,
+              -0.043755,
+              0
+            ],
+            [
+              -0.523263,
+              -0.029032,
+              0
+            ],
+            [
+              0.039473,
+              -0.028927,
+              0
+            ],
+            [
+              0.514697,
+              -0.010414,
+              0
+            ],
+            [
+              1.115844,
+              0.020996,
+              0
+            ]
+          ],
+          "instance_count": 5
+        }
+      },
+      "production_preset": false,
+      "png_sha256": "fea1ed56198c10cd3698cd56f3184e94b8f130fafcd42ba51068f76f5ffe93b5"
+    },
+    {
+      "case": "boolean_index",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/construction_03/boolean_index_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "parameters": {
+        "boolean_solver": "EXACT",
+        "material_mode": "INDEX",
+        "cutter_hide_render": true,
+        "cutter_display_type": "WIRE",
+        "cutter_segments": 32,
+        "evaluated_subject": {
+          "vertices": 352,
+          "faces": 324,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 1.093753297704979,
+          "bounds": [
+            [
+              -1.1,
+              -0.16,
+              0
+            ],
+            [
+              1.1,
+              0.16,
+              1.7
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface",
+            "ManualResearch_Cut"
+          ],
+          "material_face_counts": {
+            "0": 324
+          },
+          "instances": [],
+          "instance_count": 0
+        }
+      },
+      "production_preset": false,
+      "png_sha256": "27b7e4c6e8494a815660780f8a5e6bf163b35a85f25f690aa5e88ea8a6c1a91d"
+    },
+    {
+      "case": "boolean_transfer",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/construction_03/boolean_transfer_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "parameters": {
+        "boolean_solver": "EXACT",
+        "material_mode": "TRANSFER",
+        "cutter_hide_render": true,
+        "cutter_display_type": "WIRE",
+        "cutter_segments": 32,
+        "evaluated_subject": {
+          "vertices": 352,
+          "faces": 324,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 1.093753297704979,
+          "bounds": [
+            [
+              -1.1,
+              -0.16,
+              0
+            ],
+            [
+              1.1,
+              0.16,
+              1.7
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface",
+            "ManualResearch_Cut"
+          ],
+          "material_face_counts": {
+            "0": 196,
+            "1": 128
+          },
+          "instances": [],
+          "instance_count": 0
+        }
+      },
+      "production_preset": false,
+      "png_sha256": "a359445cdcccbd54631a61a74f664c7695fe846313673d4736c4c0461c908e9e"
+    },
+    {
+      "case": "boolean_cutter_visible",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/construction_03/boolean_cutter_visible_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "parameters": {
+        "boolean_solver": "EXACT",
+        "material_mode": "TRANSFER",
+        "cutter_hide_render": false,
+        "cutter_display_type": "WIRE",
+        "cutter_segments": 32,
+        "evaluated_subject": {
+          "vertices": 352,
+          "faces": 324,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 1.093753297704979,
+          "bounds": [
+            [
+              -1.1,
+              -0.16,
+              0
+            ],
+            [
+              1.1,
+              0.16,
+              1.7
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface",
+            "ManualResearch_Cut"
+          ],
+          "material_face_counts": {
+            "0": 196,
+            "1": 128
+          },
+          "instances": [],
+          "instance_count": 0
+        }
+      },
+      "production_preset": false,
+      "png_sha256": "bba814028307c5fa48d0f4773ead25a3ff5f18bde4a3f74211dc474e21c12ffd"
+    },
+    {
+      "case": "boolean_transfer",
+      "view": "rear",
+      "image": "runs/manual_5_2/experiments/construction_03/boolean_transfer_rear.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "parameters": {
+        "boolean_solver": "EXACT",
+        "material_mode": "TRANSFER",
+        "cutter_hide_render": true,
+        "cutter_display_type": "WIRE",
+        "cutter_segments": 32,
+        "evaluated_subject": {
+          "vertices": 352,
+          "faces": 324,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 1.093753297704979,
+          "bounds": [
+            [
+              -1.1,
+              -0.16,
+              0
+            ],
+            [
+              1.1,
+              0.16,
+              1.7
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Surface",
+            "ManualResearch_Cut"
+          ],
+          "material_face_counts": {
+            "0": 196,
+            "1": 128
+          },
+          "instances": [],
+          "instance_count": 0
+        }
+      },
+      "production_preset": false,
+      "png_sha256": "01877b84902c908fbffac37fa4039ef33c75b1c86be05ad154b1e989a685330b"
+    }
+  ],
+  "renderer_sha256": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74",
+  "official_asset_sha256": "4592ec2a51b1adbd87467812979ddebb09f6606a49aa75549fdd2b40b7ffac86",
+  "figure_anomaly": {
+    "file": "C:/Users/kinos/Downloads/blender_manual_v520_en.html/_images/modeling_modifiers_generate_array_example-fractal-2.png",
+    "observation": "Actual supplied image shows Snap To settings, while the Array Legacy caption describes a fractal.",
+    "sha256": "6ab0915911f21d76a023184229f8cca24d4f7fd4f8a4795ece50b556e7bbaeee"
+  },
+  "final_live_state": {
+    "version": "5.2.0 LTS",
+    "scene": "Scene",
+    "file": "",
+    "object_count": 3,
+    "research_scenes": [],
+    "research_materials": [],
+    "node_groups": [],
+    "rendering": false
+  }
+}

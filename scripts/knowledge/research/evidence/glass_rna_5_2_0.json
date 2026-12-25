@@ -1,0 +1,383 @@
+{
+  "version": "5.2.0 LTS",
+  "material": {
+    "surface_render_method": {
+      "type": "ENUM",
+      "value": "DITHERED",
+      "enum": [
+        "DITHERED",
+        "BLENDED"
+      ]
+    },
+    "displacement_method": {
+      "type": "ENUM",
+      "value": "BUMP",
+      "enum": [
+        "BUMP",
+        "DISPLACEMENT",
+        "BOTH"
+      ]
+    },
+    "use_transparency_overlap": {
+      "type": "BOOLEAN",
+      "value": true,
+      "enum": null
+    },
+    "use_backface_culling": {
+      "type": "BOOLEAN",
+      "value": false,
+      "enum": null
+    },
+    "use_backface_culling_shadow": {
+      "type": "BOOLEAN",
+      "value": false,
+      "enum": null
+    },
+    "use_backface_culling_lightprobe_volume": {
+      "type": "BOOLEAN",
+      "value": true,
+      "enum": null
+    },
+    "use_transparent_shadow": {
+      "type": "BOOLEAN",
+      "value": true,
+      "enum": null
+    },
+    "use_raytrace_refraction": {
+      "type": "BOOLEAN",
+      "value": false,
+      "enum": null
+    },
+    "thickness_mode": {
+      "type": "ENUM",
+      "value": "SPHERE",
+      "enum": [
+        "SPHERE",
+        "SLAB"
+      ]
+    },
+    "use_thickness_from_shadow": {
+      "type": "BOOLEAN",
+      "value": false,
+      "enum": null
+    },
+    "volume_intersection_method": {
+      "type": "ENUM",
+      "value": "FAST",
+      "enum": [
+        "FAST",
+        "ACCURATE"
+      ]
+    }
+  },
+  "material_cycles": {
+    "emission_sampling": {
+      "type": "ENUM",
+      "value": "AUTO",
+      "enum": [
+        "NONE",
+        "AUTO",
+        "FRONT",
+        "BACK",
+        "FRONT_BACK"
+      ]
+    },
+    "use_bump_map_correction": {
+      "type": "BOOLEAN",
+      "value": true,
+      "enum": null
+    },
+    "volume_sampling": {
+      "type": "ENUM",
+      "value": "MULTIPLE_IMPORTANCE",
+      "enum": [
+        "DISTANCE",
+        "EQUIANGULAR",
+        "MULTIPLE_IMPORTANCE"
+      ]
+    },
+    "volume_interpolation": {
+      "type": "ENUM",
+      "value": "LINEAR",
+      "enum": [
+        "LINEAR",
+        "CUBIC"
+      ]
+    },
+    "volume_step_rate": {
+      "type": "FLOAT",
+      "value": 1,
+      "enum": null
+    }
+  },
+  "nodes": {
+    "ShaderNodeBsdfGlass": {
+      "inputs": [
+        {
+          "name": "Color",
+          "id": "Color",
+          "type": "RGBA",
+          "enabled": true,
+          "value": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Roughness",
+          "id": "Roughness",
+          "type": "VALUE",
+          "enabled": true,
+          "value": 0
+        },
+        {
+          "name": "IOR",
+          "id": "IOR",
+          "type": "VALUE",
+          "enabled": true,
+          "value": 1.5
+        },
+        {
+          "name": "Normal",
+          "id": "Normal",
+          "type": "VECTOR",
+          "enabled": true,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Weight",
+          "id": "Weight",
+          "type": "VALUE",
+          "enabled": false,
+          "value": 0
+        },
+        {
+          "name": "Thin Film Thickness",
+          "id": "Thin Film Thickness",
+          "type": "VALUE",
+          "enabled": true,
+          "value": 0
+        },
+        {
+          "name": "Thin Film IOR",
+          "id": "Thin Film IOR",
+          "type": "VALUE",
+          "enabled": true,
+          "value": 1.3300000429153442
+        }
+      ],
+      "enums": {
+        "distribution": [
+          "BECKMANN",
+          "GGX",
+          "MULTI_GGX"
+        ]
+      }
+    },
+    "ShaderNodeBsdfTransparent": {
+      "inputs": [
+        {
+          "name": "Color",
+          "id": "Color",
+          "type": "RGBA",
+          "enabled": true,
+          "value": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Weight",
+          "id": "Weight",
+          "type": "VALUE",
+          "enabled": false,
+          "value": 0
+        }
+      ],
+      "enums": {}
+    },
+    "ShaderNodeBsdfRefraction": {
+      "inputs": [
+        {
+          "name": "Color",
+          "id": "Color",
+          "type": "RGBA",
+          "enabled": true,
+          "value": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Roughness",
+          "id": "Roughness",
+          "type": "VALUE",
+          "enabled": true,
+          "value": 0
+        },
+        {
+          "name": "IOR",
+          "id": "IOR",
+          "type": "VALUE",
+          "enabled": true,
+          "value": 1.4500000476837158
+        },
+        {
+          "name": "Normal",
+          "id": "Normal",
+          "type": "VECTOR",
+          "enabled": true,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Weight",
+          "id": "Weight",
+          "type": "VALUE",
+          "enabled": false,
+          "value": 0
+        }
+      ],
+      "enums": {
+        "distribution": [
+          "BECKMANN",
+          "GGX"
+        ]
+      }
+    },
+    "ShaderNodeVolumeAbsorption": {
+      "inputs": [
+        {
+          "name": "Color",
+          "id": "Color",
+          "type": "RGBA",
+          "enabled": true,
+          "value": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1
+          ]
+        },
+        {
+          "name": "Density",
+          "id": "Density",
+          "type": "VALUE",
+          "enabled": true,
+          "value": 1
+        },
+        {
+          "name": "Weight",
+          "id": "Weight",
+          "type": "VALUE",
+          "enabled": false,
+          "value": 0
+        }
+      ],
+      "enums": {}
+    },
+    "ShaderNodeOutputMaterial": {
+      "inputs": [
+        {
+          "name": "Surface",
+          "id": "Surface",
+          "type": "SHADER",
+          "enabled": true,
+          "value": null
+        },
+        {
+          "name": "Volume",
+          "id": "Volume",
+          "type": "SHADER",
+          "enabled": true,
+          "value": null
+        },
+        {
+          "name": "Displacement",
+          "id": "Displacement",
+          "type": "VECTOR",
+          "enabled": true,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Thickness",
+          "id": "Thickness",
+          "type": "VALUE",
+          "enabled": true,
+          "value": 0
+        }
+      ],
+      "enums": {
+        "target": [
+          "ALL",
+          "EEVEE",
+          "CYCLES"
+        ]
+      }
+    }
+  },
+  "cycles_scene_defaults": {
+    "max_bounces": {
+      "value": 12,
+      "type": "INT"
+    },
+    "diffuse_bounces": {
+      "value": 4,
+      "type": "INT"
+    },
+    "glossy_bounces": {
+      "value": 4,
+      "type": "INT"
+    },
+    "transmission_bounces": {
+      "value": 12,
+      "type": "INT"
+    },
+    "transparent_max_bounces": {
+      "value": 8,
+      "type": "INT"
+    },
+    "volume_bounces": {
+      "value": 0,
+      "type": "INT"
+    },
+    "sample_clamp_direct": {
+      "value": 0,
+      "type": "FLOAT"
+    },
+    "sample_clamp_indirect": {
+      "value": 10,
+      "type": "FLOAT"
+    },
+    "blur_glossy": {
+      "value": 1,
+      "type": "FLOAT"
+    },
+    "caustics_reflective": {
+      "value": true,
+      "type": "BOOLEAN"
+    },
+    "caustics_refractive": {
+      "value": true,
+      "type": "BOOLEAN"
+    }
+  },
+  "observed_on": "2026-12-05"
+}

@@ -1,0 +1,24 @@
+# Editable broadleaf houseplant with folded and drooping leaves
+
+- Scope: generic broadleaf construction, Blender5.2.0/CyclesCPU; no named species or photorealism certification.
+- Build stems/petioles as capped 3D Bezier tubes; attach petiole bases to sampled stem positions.
+- Build each leaf as its own editable mesh, with a pointed base/tip and intermediate cross-sections; avoid a flat oval primitive.
+- Tested leaf: length0.55m, width0.28m; 12 longitudinal intervals, five cross-section samples, one vertex at each endpoint.
+- Width profile (inference): `0.5*width*sin(pi*t)^0.7*(1-0.35*t)` with a small asymmetric side multiplier.
+- Local shape (inference): `z=arch*sin(pi*t)-droop*t*t+fold*(1-abs(s))*sin(pi*t)`; s spans[-1,1], t spans[0,1].
+- Diagnostic fold0.035m/droop0.16m/arch0.05m produced nonplanar relief; flat control used all three0.
+- Recalculate consistent faces, smooth shade, then Solidify0.0008m/offset0 for a closed evaluated blade.
+- In this fixture, 57 vertices/48 faces had zero zero-area faces; Solidify yielded zero boundary/nonmanifold edges.
+- Thickness is a diagnostic inference. Inspect at small scale; closure alone does not exclude self-intersection.
+- Plant study: four stems × six leaves, seed23; vary azimuth, length0.25–0.39m, width0.12–0.19m and droop0.035–0.11m.
+- Preserve24 Object identities and24 unique meshes if individual shape edits are required; sharing/instances need an explicit policy.
+- Before use: choose an actual leaf silhouette/growth habit; measure plant height and expected leaf size in the final image.
+- Check: does side/rear view show a ridge and droop? If no, change geometry; a normal map will not repair silhouette.
+- Check: are petioles attached and canopy gaps plausible? If no, fix branch sampling/placement; random rotation alone is insufficient.
+- Check: are leaves plastic or overly regular? If yes, revise roughness, tone, maturity and species-based shape variation.
+- Important LOD (inference): distinct leaf outlines, secondary veins/material variation and a hollow planter as separate work.
+- Ordinary LOD (inference): retain ridge/droop and clustered growth; use fewer sections only after silhouette inspection.
+- Background LOD (inference): reduce leaf count while preserving canopy silhouette and visible depth; avoid flat billboards as prop substitutes.
+- Sources: Grid, Active Spline, Randomize Transforms, Instance on Elements; shape/placement equations are project inferences.
+- Details/checks/evidence: `../FEEDBACK_01_READING.md`; `../evidence/feedback_01_summary_5_2_0.json`.
+- Limits: generic uniform green material, modest canopy, solid pot placeholder; no species, veins/translucency, collision or A/B gain validated.

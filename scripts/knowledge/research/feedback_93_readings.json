@@ -1,0 +1,42 @@
+[
+  {
+    "page": "sculpt_paint/weight_paint/brushes.html",
+    "findings": "The Essentials asset library offers Paint (Draw), Blur, Average and Smear. Mix moves toward a target weight, Add and Subtract change the weight by a strength-scaled amount capped at one or zero, Lighten and Darken affect only weights on the appropriate side of the target, and Multiply scales existing influence. Blur uses neighbor values and ignores target Weight, Average paints the mean under the brush, and Smear drags existing values. The Mix paragraph gives a zero-target claim that is hard to reconcile with its definition; verify zero-target painting in Blender or use a documented bulk Set Weight operation when an exact zero is required."
+  },
+  {
+    "page": "sculpt_paint/weight_paint/editing.html",
+    "findings": "Use Normalize All for the per-vertex sum across groups, respecting group locks and optional Lock Active. Normalize instead scales the active group's highest value to one while preserving ratios. Mirror Weights exchanges the weights if both counterparts are selected, or copies to the selected side when only one is selected. Flip Group Names remaps assignments such as .L/.R. The rest-pose X symmetry rule has a topology-based alternative for matching topology. Invert follows 1 minus weight as shown by figures; Add Weights includes missing members and Remove Weights unassigns results of zero, with locked groups unaffected. Clean unassigns below a threshold and Keep Single preserves at least one group assignment; Limit Total removes lowest influences first. Quantize creates discrete steps and Levels offsets and scales within zero to one. Smooth requires vertex selection and blends across connected neighbors; its illustrations compare a vertex, several vertices and a complete edge loop. For Transfer Weights select source(s), then the active target; align the meshes for spatial mappings, keep them visible, and use the fresh operator after any intervening edits because Adjust Last Operation restores the earlier pre-transfer state. Check the subset and the vertex or face selection mask before using a bulk operation."
+  },
+  {
+    "page": "sculpt_paint/weight_paint/index.html",
+    "findings": "The section index routes to active-group colors and the normalized workflow, brush behavior, gradient and sampling tools, symmetry and painting options, use in armature deformation and particles, and weight-specific mesh operators."
+  },
+  {
+    "page": "sculpt_paint/weight_paint/introduction.html",
+    "findings": "Weight Paint displays the active vertex group using blue for zero and red for one by default. The optional black overlay shows unreferenced vertices, separate from the painted zero shown in the scale. The Armature modifier uses relative deform influence, while the normalized painting workflow begins with Normalize All (correct subset and Lock Active disabled as intended), then uses Auto Normalize to maintain totals. Group locks preserve influence during redistribution. Lock Relative changes the displayed balance among unlocked groups and Multi-Paint edits a combined weight while retaining ratios; the manual's mouth or eyelid example uses the two together to distinguish intra-loop balance from group-wide falloff."
+  },
+  {
+    "page": "sculpt_paint/weight_paint/tool_settings/brush_settings.html",
+    "findings": "The illustrated panel shows Weight, Radius, Strength and Blend. The page routes detailed controls to shared Brush, Stroke, Falloff and Cursor pages, with parameters governing application and cursor appearance documented separately."
+  },
+  {
+    "page": "sculpt_paint/weight_paint/tool_settings/index.html",
+    "findings": "The tool settings index connects brush assets and shared brush settings to the mode-specific Symmetry and Options pages. Consult Options for normalization and group restrictions and Symmetry for repeated or mirrored strokes."
+  },
+  {
+    "page": "sculpt_paint/weight_paint/tool_settings/options.html",
+    "findings": "Auto Normalize maintains the sum of deform groups while painting pre-normalized weights. Lock Relative can display unlocked values as if the locked deform groups were removed and the remaining groups renormalized, without editing the stored values. Multi-Paint works across selected pose-bone groups: the display uses the sum with Auto Normalize or average without it, and painting preserves ratios. It cannot start from all-zero weights or reduce the selected combination to zero. A low-factor one-iteration Smooth pass on Selected Pose Bones can seed target vertices. X Mirror preserves exact symmetry only from initially symmetric weights. Restrict limits painting to existing group members, including members with weight zero."
+  },
+  {
+    "page": "sculpt_paint/weight_paint/tool_settings/symmetry.html",
+    "findings": "Mirror Vertex Groups targets matching left/right groups by name or paints the active group symmetrically if there is no counterpart. Axis mirroring and radial replication use local mesh axes, and matching topology can support topology-based pairing. The article sits in Weight Paint but its reference box says Vertex Paint Mode; treat that label as unverified. Distinguish stroke mirroring during painting from the separate Weights > Mirror operator for existing assignments."
+  },
+  {
+    "page": "sculpt_paint/weight_paint/tools.html",
+    "findings": "Gradient starts at the current Weight and fades to zero along a line or from a center; lower Strength blends with existing weights. The shared figure shows a linear gradient bounded by selected vertices. The Sample tool can set the numeric brush weight or pick a vertex group under the cursor. Annotation variants are separate viewport tools."
+  },
+  {
+    "page": "sculpt_paint/weight_paint/usage.html",
+    "findings": "For bone weights, put the armature in Pose Mode, disable Lock Object Modes, switch the mesh to Weight Paint, enable Bone Selection and choose a bone to activate its vertex group. In Front helps when bones are inside the mesh. Painting creates a missing group, and Mirror Vertex Groups can create the matching group for a symmetric mesh and rig. The single-bone statement on this page is qualified by the Options page's separate Multi-Paint workflow using pose-bone selection. The particle figure shows vertex weights modulating distribution and strand properties without relying on armature deformation."
+  }
+]

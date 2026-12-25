@@ -1,0 +1,40 @@
+{
+  "scope": "Blender 5.2 Rigify generation, bone fitting and bundled rig types",
+  "manual_figure_sha256": {
+    "addons_rigging_rigify_basics_advanced-panel.png": "6b7f78c28517d65e26aa0ce89aea2c27e1277409281508f0801dd86411af74e9",
+    "addons_rigging_rigify_bone-positioning_face-eyes-nose-bones.png": "f566480fd9f30b6cf4493f44e59c077047fbb9b53281a56bf912cf637c9c57ef",
+    "addons_rigging_rigify_bone-positioning_face-eyes-nose-landmarks.png": "51de9baee823789e57a10350cd05d13a3bb73fb2b636814a532f3f133ed7af9b",
+    "addons_rigging_rigify_bone-positioning_face-eyes-pivot-position.png": "c11f3ce8a0c15a4fccdb2a240bf2cee9b3c92ed33f7c471ffbd3bbc01bf681cb",
+    "addons_rigging_rigify_bone-positioning_face-jaw-ear-bones.png": "ba169af7644beca4d9da853b31d4a6ae1e96cbd4154303db773d18cd5793c746",
+    "addons_rigging_rigify_bone-positioning_face-landmarks.png": "d74aa091660538ab949b7bc6be990655ff8a13e9dd65cffa311d2fb78188daf5",
+    "addons_rigging_rigify_bone-positioning_face-lips-merge-point.png": "a5ba6a2bb0d8db2a8bff5421e870ca830e30f334ff8fd2a67d0ce0c0e31a8e21",
+    "addons_rigging_rigify_bone-positioning_face-mouth-teeth-positions.png": "730a3a49aa5eed8c20b6ec5de90e1ec4a79c388e5f304db34c63298ddde121aa",
+    "addons_rigging_rigify_bone-positioning_face-stretcher-bones.png": "48a4a1a05f7d0920a02300940b8006b6e750c370808c6f4eb385799f9dabf1ac",
+    "addons_rigging_rigify_bone-positioning_fingers-bend-axis.png": "6fc8a09e2c23f54d9b9b93e6cba0d5c507533f684c0d008f9a6d5bc2959ea52e",
+    "addons_rigging_rigify_bone-positioning_fingers-edge-loops.png": "0f2aecb289a26b4b0de29f8861614b5b2017603577316078a2d2473e2ae48b40",
+    "addons_rigging_rigify_bone-positioning_fingers-palm-alignment.png": "35588398120d5e79dab814d269038c61be41ff743cba9dc526f798bf2da31775",
+    "addons_rigging_rigify_bone-positioning_limbs-arm-bones.png": "8e8ce5a7a202f9cacd94d3b0b31822a2f049fee5b82166be548e77f4c208d359",
+    "addons_rigging_rigify_bone-positioning_limbs-leg-bones.png": "2c50e652cccae808c3950ec3ba2f05612f6eabae6d6ad7edc444937164d44711",
+    "addons_rigging_rigify_bone-positioning_torso-bones.png": "3b948f912b2748890fc606f4262575eedf7ab73d566165653b52a9362ef6391e",
+    "addons_rigging_rigify_bone-positioning_torso-landmarks.png": "2b59223f9fbde00ca742980b67eab377419f08743a6b50fdabd2af93ba9da223",
+    "addons_rigging_rigify_rig-types_limbs_arm-required.png": "4565c2c14dc4a8ab87fb2e95bc2542165b0945eade9e6e5e22f0ea8441b3dcb9",
+    "addons_rigging_rigify_rig-types_limbs_leg-required.png": "2d5195c9b69710d3dd0d506fc17849f03d310df8a8d86d973b5bc1462edab3a3",
+    "addons_rigging_rigify_rig-types_limbs_paw-required.png": "23f8762aee5f2150c4eb0a632e5649dbe1c8daaaecb7a969c5e01ad3fec3e273",
+    "addons_rigging_rigify_rig-types_spines-default.png": "cecd7d3dbed32d48484fe406d6f772777e4a429b8dc7ed008848af1ebde16a71",
+    "addons_rigging_rigify_rig-types_spines-example.png": "ce546017715dcfa4bfea9779d786dbc19edde9f9144954e76e75e3709bce5f78",
+    "addons_rigging_rigify_rig-types_spines-required.png": "818c7797cbc70f7612084619dd0e1e732ccf4432dce742803aa50d43a0cc3026"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "c8b4777225a6770f1b1bcb4fd7cbf128f359dbf25d7b8eba6ef61fb609c4ac21",
+    "manual_02.png": "e78132b1e786d6f953947923a8b582aa87ccf66bdc46a18b22da06abc076500d",
+    "manual_03.png": "d1a364a9a323165b50d493b9cc4bb4b7f7fadec1a0790d392734da464b621e81",
+    "manual_04.png": "39d2e627480b34753c3095a08e71d61538d4070cb8ef2f846c52d2a4956a28c2",
+    "manual_05.png": "03d9e45673841d5b53c110ba31e3dd70391f5aa5f798365dd9283df380cb6a30",
+    "manual_06.png": "fe4acffa5d48af2924519d96f15bb658575fcb44898511d248b42f65ab13a2dd",
+    "manual_07.png": "71a0e36f46f9c4c2ca5001a14c390d158b3c94f23af89d38aa8e4575eb410928",
+    "manual_08.png": "eb4164773d16f5e4713f84daabcc2b2ae0445083905c6937816487f8598dcea7",
+    "manual_09.png": "e3a56d5263e911f6e639486949c803269d7abb88611891e162f523b24c4cb53d",
+    "manual_10.png": "6a2ffec91bf6ba85fd0c2c760e0784347c1fcad134f751b1c444c0387ecc138d",
+    "manual_11.png": "ee72cd479c3d79d76a2d0c238e21dc17bbe3d34e41873c83c690871dec65aeb5"
+  }
+}

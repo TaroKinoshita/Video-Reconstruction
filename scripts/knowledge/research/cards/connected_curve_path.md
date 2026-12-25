@@ -1,0 +1,23 @@
+# Connect intended path endpoints deliberately
+
+- Scope: Blender 5.2.0 LTS; two POLY segments and one degree-three branch fixture.
+- Keep unrelated scene props separate; combine only parts intended as one physical path.
+- Join Geometry combines data, not coincident endpoints; tested output stayed two splines.
+- Direct Merge by Distance on curves did not join the selected endpoints.
+- Tested bridge: Curve to Mesh without profile -> Merge by Distance -> Mesh to Curve EDGES.
+- Merge Menu 'All', distance .001 m joined coincident points; 'Connected' kept loose pieces separate.
+- Both sides must be eligible in Selection; false points did not accept selected points.
+- Gap .0005 m merged to midpoint x=.00025 m; gap .01 m stayed separate at .001 m tolerance.
+- Diagnostic dimensions/tolerance are not production welding defaults; use scale-aware intent.
+- Mesh bridge returns POLY; preserve source Bezier controls if they must remain editable.
+- Welded degree-three mesh split into three splines; no branch union is implied.
+- Attribute values averaged/promoted in controls; reconcile semantic IDs/materials deliberately.
+- Hero LOD (inference): deliberate endpoints, junction geometry, preserved editable controls and clearance.
+- Ordinary LOD (inference): simple path with correct connectivity and separate prop boundaries.
+- Background LOD (inference): fewer samples/parts without changing intended path topology.
+- Failure: matching positions or one Object mistaken for one connected spline.
+- Visual question: is the intended seam absent? If no, inspect spline counts/caps/connectivity.
+- Join/weld pair rendered; branch, attributes/modes/gaps numeric-only; no surface-validity certificate.
+- Sources: Join Geometry, Merge by Distance, Mesh to Curve; `../CURVE_JOIN_READING.md`.
+- Evidence: `../evidence/join_summary_5_2_0.json`, `../evidence/join_renders_5_2_0.json`.
+- Pending: curved/closed joins, source control retention strategy, branch/hollow-wall junctions and animation.

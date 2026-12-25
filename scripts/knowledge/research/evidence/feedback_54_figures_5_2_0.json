@@ -1,0 +1,36 @@
+{
+  "scope": "Blender 5.2 documentation review",
+  "manual_figure_sha256": {
+    "node-types_ShaderNodeBlackbody.webp": "164dc450cac0106d0fc08747886e87b0cf0c2ef0fae5fe8341838689fb870f99",
+    "render_shader-nodes_converter_blackbody_example.jpg": "7ed677360ddb3b5a8fc88195aea14a39dcf2a9ea21d6496b681b0c57c4b25afa",
+    "node-types_FunctionNodeCombineColor.webp": "8750f714051245adfbba8cc47dafca271d9d10500c595474b57e6e4c8560f607",
+    "compositing_types_color_gamma_example.jpg": "5817d793802d0ff4c8bee32b42ce7ec6587beb3d3655902382b186a3e68440d6",
+    "node-types_ShaderNodeGamma.webp": "6d6141eac7ec99f51a7833b3f8b89c15dbacf3d4683cb8f43144571845bb16c2",
+    "compositing_types_color_mix_blend-modes.png": "31a534b4e28f396e3700d261e52ff18483c9917f76dfba86103336f05e8d7203",
+    "compositing_types_color_mix_contrast-enhancement.png": "609d7966e151bb01b3cd386987c1f26330d09e141c9f638f7e51903bcd0c1f5a",
+    "compositing_types_color_mix_watermark-decode.png": "e2e645532d7ac39b0bacf087b0681405163089fca2f120b29969c212d73f011f",
+    "compositing_types_color_mix_watermark-encode.png": "7bfd73acb0a8f40e984d467b85d49c33ad24db22047c8c62722cc37a91daab0c",
+    "render_shader-nodes_shader_mix_node.jpg": "aaf28cc6f1473beebc19b6ea1c6cde73a3caef18f36cc7382ed959bf08438122",
+    "compositing_types_color_rgb-curves_black-white-levels.png": "cde27aadd4e359d0977c1ea9565262134c1b3a514fee611b2f3394d1b70d4d34",
+    "compositing_types_color_rgb-curves_ex.png": "28dc9f6e8652a6e1c7cc3f3b0076c40f872937651828dcbb5799cfea4a5496bb",
+    "compositing_types_color_rgb-curves_example-common-use.png": "359f91b80901f2f2acfa1a1ad63e3a3bb642446c644a49534ca7ba982224f142",
+    "compositing_types_color_rgb-curves_example-rgb.png": "31d2459af77603a7988f9b1a87994d5c33ced3238b224624db322c40defe1292",
+    "node-types_CompositorNodeCurveRGB.webp": "4bce14dd5c6395e14887fccbf555405eec1e73b82d9f12ea30c1395f19162ce5",
+    "node-types_FunctionNodeSeparateColor.webp": "35825d7ae4980f4240f527b806aa93ade042d42998dc718d36cdad4cefd7bf07",
+    "node-types_GeometryNodeGreasePencilToCurves.png": "7d4bde36c5d9ec1dfa7d584f771858c38f73d34523c72d1955d4af1ba4310441",
+    "node-types_GeometryNodeMergeLayers.webp": "f9127b88ab1c86831888bca62223e2338ab02ac5375bb559e7f08caf95a470fc",
+    "node-types_GeometryNodeInputNamedLayerSelection.webp": "d2e741f0303997fbd093b260449424166cee4b9d7c83b8e1123589018651db54",
+    "node-types_GeometryNodeSetGreasePencilColor.webp": "cb5f01045763964d8ce52c8eebfdbe4b8e6abded968909d6ae4f9648cd603bdf",
+    "node-types_GeometryNodeSetGreasePencilDepth.webp": "f1e6109a7081c6d7383aa99980b9c1ea9e03eb0860ec6b5c5bd11090696ecd90",
+    "geometry_nodes-grease_pencil-set_gp_softness.png": "54dea56d9f26cef26e7c26d2c53476f55bd7843c8bf659f298192d001fade2e2",
+    "node-types_GeometryNodeSetGreasePencilSoftness.webp": "4a9097a25d3d4b38e196807fee3fd0edd95260502a12b80dad17a63a75606bba",
+    "node-types_GeometryNodeUVPackIslands.webp": "6135d5fa3c6b2bd66ac004d44c13b515f17aa73a4357c3a084b21915c495bbb3",
+    "node-types_GeometryNodeUVTangent.webp": "c89f33e27f6a3bbc5cb13abb0173ec9de3aeabcd60a849e357f9e207377b7840",
+    "node-types_GeometryNodeUVUnwrap.webp": "a5ef70b8dd4bb20668c9651d0a2ada7e3b69f173bbc14e44e8d27e7fade463c1"
+  },
+  "manual_contact_sheets": {
+    "manual_sheet_01.png": "da55bda7945f0feae9d2d12150627a9b491b46a3bacaebec7e0673612d762f46",
+    "manual_sheet_02.png": "05c0718a908f7440eef3c392e4c2dfc3a78525915f48fd8a6e11c95049d2752c",
+    "manual_sheet_03.png": "d30c406d9ad353f32822a65089e1638eebf37a040c4431cfc0dbeb301440f965"
+  }
+}

@@ -1,0 +1,278 @@
+[
+  {
+    "page": "compositing/types/creative/kuwahara.html",
+    "findings": "Classic preserves edges with a fast square neighborhood and can look blocky. Anisotropic smooths along edge flow and gives painterly strokes. Larger Size removes fine fur detail in the examples and increases cost. Tune Uniformity until changes level off, Sharpness for edges and Eccentricity for directionality. High Precision Classic addresses noise. Chaining flattens detail, and downsample/filter/upsample can reduce cost."
+  },
+  {
+    "page": "compositing/types/layout/index.html",
+    "findings": "Introduces layout and connectivity controls in the compositor. The article itself gives a short overview of their role."
+  },
+  {
+    "page": "compositing/types/utilities/implicit_conversion.html",
+    "findings": "Makes compatible socket conversion explicit for debugging and controlling the tree. The selected data type determines the output and the context determines supported options."
+  },
+  {
+    "page": "compositing/types/utilities/index.html",
+    "findings": "Routes math, vector, matrix, rotation and text tools, plus image statistics, switches, pixel conversion and retiming."
+  },
+  {
+    "page": "compositing/types/utilities/index_switch.html",
+    "findings": "Zero-based integer selects a single evaluated branch. An out-of-range index has a type-dependent fallback. An Integer Menu Switch upstream can label index values."
+  },
+  {
+    "page": "compositing/types/utilities/levels.html",
+    "findings": "Measures mean, standard deviation, minimum and maximum across the image in Combined RGB, an individual channel or Luminance. Outputs are single values. Mean and spread can diagnose broad brightness changes."
+  },
+  {
+    "page": "compositing/types/utilities/math/clamp.html",
+    "findings": "Min Max returns Max for reversed bounds. Range sorts reversed bounds. The illustration raises the floor on a Voronoi signal to 0.2."
+  },
+  {
+    "page": "compositing/types/utilities/math/float_curve.html",
+    "findings": "Remaps a float using a curve, with Factor setting how much the curve influences the result."
+  },
+  {
+    "page": "compositing/types/utilities/math/index.html",
+    "findings": "Routes Clamp, Float Curve, Map Range, Math and Mix by numerical operation."
+  },
+  {
+    "page": "compositing/types/utilities/math/map_range.html",
+    "findings": "Remaps float or vector inputs between explicit intervals. Linear, stepped linear, Smooth Step and Smoother Step offer distinct transition behavior. Steps controls quantization. Clamp bounds the target output. The example remaps noise from [0,1] to [-1,1]."
+  },
+  {
+    "page": "compositing/types/utilities/math/math.html",
+    "findings": "Inputs depend on the operation. Divide by zero returns zero, comparisons output 0 or 1, Compare uses an inclusive epsilon, and trig inputs use radians. The examples demonstrate per-pixel minimum and maximum depth, a sinusoidal pulse, and channel scaling. Clamp limits to 0–1."
+  },
+  {
+    "page": "compositing/types/utilities/math/mix.html",
+    "findings": "Interpolates A and B in float, vector, color or rotation mode. Vector factors can be uniform or per component. Disabling factor clamping permits extrapolation. Clamp Result and the blend-mode menu apply to Color."
+  },
+  {
+    "page": "compositing/types/utilities/matrix/combine_matrix.html",
+    "findings": "Builds a 4×4 matrix with columns as panels and four row values inside each panel."
+  },
+  {
+    "page": "compositing/types/utilities/matrix/index.html",
+    "findings": "Routes matrix construction and decomposition, inverse, determinant, multiplication, transpose and distinct point, direction and projection operations."
+  },
+  {
+    "page": "compositing/types/utilities/matrix/invert_matrix.html",
+    "findings": "Returns inverse and Invertible. A singular matrix such as a zero-scale transform returns identity, so use the flag to distinguish failure from a valid identity."
+  },
+  {
+    "page": "compositing/types/utilities/matrix/matrix_determinant.html",
+    "findings": "Returns a scalar determinant for the input matrix. Use the inverse node's Invertible output when you also need a safe validity signal."
+  },
+  {
+    "page": "compositing/types/utilities/matrix/multiply_matrices.html",
+    "findings": "Multiplies two matrices. Keep transform order explicit when composing transforms."
+  },
+  {
+    "page": "compositing/types/utilities/matrix/project_point.html",
+    "findings": "Promotes XYZ to homogeneous (X,Y,Z,1), multiplies by the projection and divides XYZ by the absolute value of the resulting W. Keep this perspective operation separate from affine point transforms."
+  },
+  {
+    "page": "compositing/types/utilities/matrix/separate_matrix.html",
+    "findings": "Splits a 4×4 matrix into four column panels, with four row values per column."
+  },
+  {
+    "page": "compositing/types/utilities/matrix/transform_direction.html",
+    "findings": "Applies the transform to a direction vector. Choose the point transform for positions that must follow translation."
+  },
+  {
+    "page": "compositing/types/utilities/matrix/transform_point.html",
+    "findings": "Applies the transform matrix to a position vector. Choose Project Point for a matrix operation requiring the documented perspective division."
+  },
+  {
+    "page": "compositing/types/utilities/matrix/transpose_matrix.html",
+    "findings": "Swaps rows and columns across the matrix diagonal."
+  },
+  {
+    "page": "compositing/types/utilities/menu_switch.html",
+    "findings": "Evaluates the active branch and hides sockets linked to inactive paths. Renaming menu items preserves links. Different switches sharing a menu output conflict even when labels match. Reuse instances of the same group containing the switch. Per-item Boolean outputs expose the selected choice."
+  },
+  {
+    "page": "compositing/types/utilities/normalize.html",
+    "findings": "Finds image-wide extrema in one channel and maps the values to 0–1. Useful for viewing Z depth. Use explicit bounds when a common scale across different images is important."
+  },
+  {
+    "page": "compositing/types/utilities/relative_to_pixel.html",
+    "findings": "Converts a relative float or vector using the connected image dimensions. Per Dimension scales X and Y independently. Other options use width, height, greater or smaller dimension, or diagonal."
+  },
+  {
+    "page": "compositing/types/utilities/retime.html",
+    "findings": "Provides a remapped frame number to downstream frame inputs. Positive Offset delays, negative advances. Step selects frames at intervals, Speed scales time, and Cyclic uses a specified Cycle Length."
+  },
+  {
+    "page": "compositing/types/utilities/rotation/align_rotation_to_vector.html",
+    "findings": "Aligns a selected local axis toward a local direction using Factor and a fixed or automatic pivot. Automatic minimizes the angle. A zero direction leaves the input unchanged. The starting socket requires a Rotation value."
+  },
+  {
+    "page": "compositing/types/utilities/rotation/axes_to_rotation.html",
+    "findings": "Fits the primary direction exactly and the secondary direction as closely as possible. Orthogonal directions, such as a normal and tangent, define a consistent frame."
+  },
+  {
+    "page": "compositing/types/utilities/rotation/axis_angle_to_rotation.html",
+    "findings": "Constructs a Rotation from a unit axis vector and angle."
+  },
+  {
+    "page": "compositing/types/utilities/rotation/euler_to_rotation.html",
+    "findings": "Converts Euler values to a typed Rotation socket for downstream rotation operations."
+  },
+  {
+    "page": "compositing/types/utilities/rotation/index.html",
+    "findings": "Routes alignment, basis construction, rotation composition and conversions. Quaternion to Rotation is also linked here and shares the same representation as Rotation to Quaternion."
+  },
+  {
+    "page": "compositing/types/utilities/rotation/invert_rotation.html",
+    "findings": "Returns the inverse of the supplied Rotation."
+  },
+  {
+    "page": "compositing/types/utilities/rotation/mix_rotation.html",
+    "findings": "Uses Mix in Rotation mode with A, B and Factor. The shared documentation does not specify the interpolation algorithm for rotations."
+  },
+  {
+    "page": "compositing/types/utilities/rotation/quaternion_to_rotation.html",
+    "findings": "Uses explicit W, X, Y and Z component sockets to construct a Rotation."
+  },
+  {
+    "page": "compositing/types/utilities/rotation/rotate_rotation.html",
+    "findings": "Composes an additional rotation with a starting Rotation. Global and Local select the axes used by the added rotation. Convert Euler input to Rotation first."
+  },
+  {
+    "page": "compositing/types/utilities/rotation/rotate_vector.html",
+    "findings": "Applies a typed Rotation to the supplied vector."
+  },
+  {
+    "page": "compositing/types/utilities/rotation/rotation_to_euler.html",
+    "findings": "Exposes the Euler representation of a typed Rotation for angle-based consumers."
+  },
+  {
+    "page": "compositing/types/utilities/rotation/rotation_to_quaternion.html",
+    "findings": "Converts a typed Rotation to explicit W, X, Y and Z components."
+  },
+  {
+    "page": "compositing/types/utilities/split.html",
+    "findings": "Presents two images across a line for grade or shot comparisons. The text describes a normalized XY position, angle and gizmo. The node illustration shows X/Y and Factor controls. Verify the available controls in the target runtime."
+  },
+  {
+    "page": "compositing/types/utilities/switch.html",
+    "findings": "Uses a Boolean to pass through one of two inputs. Inactive regular values are skipped. The shared Geometry Nodes note says both field inputs can still be evaluated."
+  },
+  {
+    "page": "compositing/types/utilities/switch_stereo_view.html",
+    "findings": "Combines separate left-eye and right-eye images. The active scene defines the views rendered, independent of the sources' resolutions or originating scenes."
+  },
+  {
+    "page": "compositing/types/utilities/text/find_in_string.html",
+    "findings": "Reports the matching start index and total occurrences. From End returns the position of the last occurrence in First Found. Use Count zero to detect no match."
+  },
+  {
+    "page": "compositing/types/utilities/text/format_string.html",
+    "findings": "Formats Float, Integer and String inputs with supported Python-style or Blender templates. Put unnamed placeholders before named ones and use unique valid identifiers for named sockets. Padding works. The documented subset excludes conversion flags, subattributes, percent formatting, alternate forms, locale and grouping."
+  },
+  {
+    "page": "compositing/types/utilities/text/index.html",
+    "findings": "Routes formatting, matching, replacing, reversal, slicing, trimming, searching, length, conversion and special characters."
+  },
+  {
+    "page": "compositing/types/utilities/text/match_string.html",
+    "findings": "Returns a Boolean from Starts With, Ends With or Contains against a key."
+  },
+  {
+    "page": "compositing/types/utilities/text/replace_string.html",
+    "findings": "Substitutes occurrences of Find with Replace. The shared screenshot shows a placeholder replaced with a newline."
+  },
+  {
+    "page": "compositing/types/utilities/text/reverse_string.html",
+    "findings": "Reverses the character sequence of the input string."
+  },
+  {
+    "page": "compositing/types/utilities/text/slice_string.html",
+    "findings": "Extracts Length characters from a zero-based Position."
+  },
+  {
+    "page": "compositing/types/utilities/text/special_characters.html",
+    "findings": "A source node with Line Break and Tab outputs. Combine with a string operation to produce multiline labels or indentation."
+  },
+  {
+    "page": "compositing/types/utilities/text/string_length.html",
+    "findings": "Returns the number of characters as an integer."
+  },
+  {
+    "page": "compositing/types/utilities/text/string_to_value.html",
+    "findings": "Parses a numeric prefix and returns both the value and parsed length. Integer mode accepts a base. Failure outputs zero with zero parsed length, which distinguishes it from a valid numeric zero."
+  },
+  {
+    "page": "compositing/types/utilities/text/trim_string.html",
+    "findings": "Trims any listed characters repeatedly from enabled boundaries. Characters form a set, and Whitespace can extend that set. Characters in the interior are preserved."
+  },
+  {
+    "page": "compositing/types/utilities/text/value_to_string.html",
+    "findings": "Float mode sets decimal precision. Integer mode uses a numeric base and pads with leading zeros to the minimum width."
+  },
+  {
+    "page": "compositing/types/utilities/vector/3d_to_screen_space.html",
+    "findings": "Projects a position via a camera into normalized coordinates and depth. Bottom-left is (0,0), top-right (1,1), and off-frame XY can exceed the range. Clamp Depth bounds depth to the camera clipping interval when enabled."
+  },
+  {
+    "page": "compositing/types/utilities/vector/combine_cylindrical.html",
+    "findings": "Builds XYZ from XY-plane radius, azimuth around Z and height Z."
+  },
+  {
+    "page": "compositing/types/utilities/vector/combine_spherical.html",
+    "findings": "Builds XYZ from radius, Phi and Theta. This article describes Theta from the ground plane, while Separate Spherical describes it from the Z axis. Confirm the runtime convention before relying on an angle or inverse pair."
+  },
+  {
+    "page": "compositing/types/utilities/vector/combine_xyz.html",
+    "findings": "Assembles X, Y and Z into a vector and preserves the components without normalization."
+  },
+  {
+    "page": "compositing/types/utilities/vector/index.html",
+    "findings": "Routes component operations, tiling, camera space projection and reconstruction, and coordinate system conversions."
+  },
+  {
+    "page": "compositing/types/utilities/vector/mix_vector.html",
+    "findings": "Mixes vectors using a uniform float or one weight per XYZ component. An unclamped Factor allows extrapolation."
+  },
+  {
+    "page": "compositing/types/utilities/vector/project_with_depth.html",
+    "findings": "Reconstructs 3D from normalized XY and depth using explicit projection and clipping values, then applies Transform to the reconstructed position."
+  },
+  {
+    "page": "compositing/types/utilities/vector/radial_tiling.html",
+    "findings": "Divides planar coordinates into repeated sectors. Fractional Sides create a narrower sector. Use Segment Width to fit motifs and Segment Rotation for globally aligned motifs, as shown by the heart examples. Normalize can remove pavement seams while distorting coordinates. Roundness independently softens the sector-coordinate shape."
+  },
+  {
+    "page": "compositing/types/utilities/vector/screen_space_to_3d.html",
+    "findings": "Reconstructs a 3D position from normalized XY, depth and camera. Use corresponding depth and the same camera when reversing 3D to Screen Space."
+  },
+  {
+    "page": "compositing/types/utilities/vector/separate_cylindrical.html",
+    "findings": "Returns XY radius, angle around Z and the original Z height from XYZ."
+  },
+  {
+    "page": "compositing/types/utilities/vector/separate_spherical.html",
+    "findings": "Returns radius, azimuth around Z and Theta, described here as an angle from Z in radians. The Combine Spherical article instead describes Theta from the ground plane, so verify the convention in use."
+  },
+  {
+    "page": "compositing/types/utilities/vector/separate_xyz.html",
+    "findings": "Outputs X, Y and Z from the input vector as individual values."
+  },
+  {
+    "page": "compositing/types/utilities/vector/transform_and_project.html",
+    "findings": "Applies Transform before Projection and outputs normalized XY and depth. The matrix-based counterpart reconstructs the point and applies its Transform afterward."
+  },
+  {
+    "page": "compositing/types/utilities/vector/vector_curves.html",
+    "findings": "Remaps X, Y and Z individually with a curve. The shared article describes Factor as an extra shader-context control, and the compositor figure shows only Vector input."
+  },
+  {
+    "page": "compositing/types/utilities/vector/vector_math.html",
+    "findings": "Selects vector or scalar output by operation. Dot Product, Distance and Length produce scalars. Componentwise division by zero returns zero and Normalize preserves the zero vector. Project, Reflect, Refract and Faceforward use different vector roles."
+  },
+  {
+    "page": "compositing/types/utilities/vector/vector_rotate.html",
+    "findings": "Rotates coordinates about Center using a fixed axis, axis-angle or XYZ Euler. Invert reverses the rotation angle. The supplied comparison shows the socket changes across modes."
+  }
+]

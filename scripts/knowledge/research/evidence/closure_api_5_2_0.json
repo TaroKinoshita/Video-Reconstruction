@@ -1,0 +1,153 @@
+{
+  "version": "5.2.0 LTS",
+  "bmesh_ops": {
+    "triangle_fill": "BMeshOpFunc bmesh.ops.triangle_fill(bmesh, use_beauty=False, use_dissolve=False, edges=[], normal=Vector())\n  -> dict(geom=[])",
+    "grid_fill": "BMeshOpFunc bmesh.ops.grid_fill(bmesh, edges=[], mat_nr=0, use_smooth=False, use_interp_simple=False)\n  -> dict(faces=[])",
+    "contextual_create": "BMeshOpFunc bmesh.ops.contextual_create(bmesh, geom=[], mat_nr=0, use_smooth=False)\n  -> dict(faces=[], edges=[])",
+    "bridge_loops": "BMeshOpFunc bmesh.ops.bridge_loops(bmesh, edges=[], use_pairs=False, use_cyclic=False, use_merge=False, merge_factor=0.0, twist_offset=0)\n  -> dict(faces=[], edges=[])",
+    "remove_doubles": "BMeshOpFunc bmesh.ops.remove_doubles(bmesh, verts=[], use_connected=False, dist=0.0)\n  -> dict()",
+    "find_doubles": "BMeshOpFunc bmesh.ops.find_doubles(bmesh, verts=[], keep_verts=[], use_connected=False, dist=0.0)\n  -> dict(targetmap={})",
+    "weld_verts": "BMeshOpFunc bmesh.ops.weld_verts(bmesh, targetmap={}, use_centroid=False, average_vert_data=False)\n  -> dict()",
+    "pointmerge": "BMeshOpFunc bmesh.ops.pointmerge(bmesh, verts=[], merge_co=Vector(), vert_target=None)\n  -> dict()",
+    "collapse": "BMeshOpFunc bmesh.ops.collapse(bmesh, edges=[], uvs=False)\n  -> dict()",
+    "holes_fill": "BMeshOpFunc bmesh.ops.holes_fill(bmesh, edges=[], sides=0)\n  -> dict(faces=[])"
+  },
+  "mesh_ops": {
+    "bridge_edge_loops": [
+      {
+        "name": "type",
+        "type": "ENUM",
+        "default": "SINGLE"
+      },
+      {
+        "name": "use_merge",
+        "type": "BOOLEAN",
+        "default": "False"
+      },
+      {
+        "name": "merge_factor",
+        "type": "FLOAT",
+        "default": "0.5"
+      },
+      {
+        "name": "twist_offset",
+        "type": "INT",
+        "default": "0"
+      },
+      {
+        "name": "number_cuts",
+        "type": "INT",
+        "default": "0"
+      },
+      {
+        "name": "interpolation",
+        "type": "ENUM",
+        "default": "PATH"
+      },
+      {
+        "name": "smoothness",
+        "type": "FLOAT",
+        "default": "1.0"
+      },
+      {
+        "name": "profile_shape_factor",
+        "type": "FLOAT",
+        "default": "0.0"
+      },
+      {
+        "name": "profile_shape",
+        "type": "ENUM",
+        "default": "SMOOTH"
+      }
+    ],
+    "fill_grid": [
+      {
+        "name": "span",
+        "type": "INT",
+        "default": "1"
+      },
+      {
+        "name": "offset",
+        "type": "INT",
+        "default": "0"
+      },
+      {
+        "name": "use_interp_simple",
+        "type": "BOOLEAN",
+        "default": "False"
+      }
+    ],
+    "fill": [
+      {
+        "name": "use_beauty",
+        "type": "BOOLEAN",
+        "default": "True"
+      }
+    ],
+    "edge_face_add": [],
+    "merge": [
+      {
+        "name": "type",
+        "type": "ENUM",
+        "default": "CENTER"
+      },
+      {
+        "name": "uvs",
+        "type": "BOOLEAN",
+        "default": "False"
+      }
+    ],
+    "remove_doubles": [
+      {
+        "name": "threshold",
+        "type": "FLOAT",
+        "default": "9.999999747378752e-05"
+      },
+      {
+        "name": "use_centroid",
+        "type": "BOOLEAN",
+        "default": "True"
+      },
+      {
+        "name": "use_unselected",
+        "type": "BOOLEAN",
+        "default": "False"
+      },
+      {
+        "name": "use_sharp_edge_from_normals",
+        "type": "BOOLEAN",
+        "default": "False"
+      }
+    ]
+  },
+  "weld_modifier": {
+    "mode": {
+      "type": "ENUM",
+      "default": "ALL",
+      "enum": [
+        "ALL",
+        "CONNECTED"
+      ]
+    },
+    "merge_threshold": {
+      "type": "FLOAT",
+      "default": "0.0010000000474974513",
+      "enum": null
+    },
+    "vertex_group": {
+      "type": "STRING",
+      "default": "",
+      "enum": null
+    },
+    "invert_vertex_group": {
+      "type": "BOOLEAN",
+      "default": "False",
+      "enum": null
+    },
+    "loose_edges": {
+      "type": "BOOLEAN",
+      "default": "False",
+      "enum": null
+    }
+  }
+}

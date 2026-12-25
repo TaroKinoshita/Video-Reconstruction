@@ -1,0 +1,42 @@
+{
+  "version": "5.2.0 LTS",
+  "collision_properties": {
+    "distance_min": {
+      "value": 0.014999999664723873,
+      "description": "Minimum distance between collision objects before collision response takes effect"
+    },
+    "collision_quality": {
+      "value": 2,
+      "description": "How many collision iterations should be done (higher is better quality but slower)"
+    },
+    "impulse_clamp": {
+      "value": 0,
+      "description": "Clamp collision impulses to avoid instability (0.0 to disable clamping)"
+    },
+    "use_self_collision": {
+      "value": false,
+      "description": "Enable self collisions"
+    },
+    "self_distance_min": {
+      "value": 0.014999999664723873,
+      "description": "Minimum distance between cloth faces before collision response takes effect"
+    },
+    "self_friction": {
+      "value": 5,
+      "description": "Friction with self contact"
+    },
+    "vertex_group_self_collisions": {
+      "value": "",
+      "description": "Triangles with all vertices in this group are not used during self collisions"
+    },
+    "vertex_group_object_collisions": {
+      "value": "",
+      "description": "Triangles with all vertices in this group are not used during object collisions"
+    },
+    "self_impulse_clamp": {
+      "value": 0,
+      "description": "Clamp collision impulses to avoid instability (0.0 to disable clamping)"
+    }
+  },
+  "lock_property": "Maintain the relative weights for the group"
+}

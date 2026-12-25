@@ -1,0 +1,1138 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "runtime": "Blender 5.2.0 LTS",
+  "status": "rendered_and_visually_reviewed",
+  "records": [
+    {
+      "case": "lens_35",
+      "image": "runs/manual_5_2/experiments/camera_color_05/lens_35_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "type": "PERSP",
+        "lens": 35,
+        "sensor_fit": "HORIZONTAL",
+        "sensor_width": 36,
+        "sensor_height": 24,
+        "shift_x": 0,
+        "shift_y": 0,
+        "clip_start": 0.10000000149011612,
+        "clip_end": 100,
+        "ortho_scale": 6,
+        "location": [
+          0,
+          -6,
+          1.2999999523162842
+        ],
+        "rotation_euler": [
+          1.5707964897155762,
+          0,
+          0
+        ],
+        "resolution": [
+          480,
+          400
+        ],
+        "pixel_aspect": [
+          1,
+          1
+        ],
+        "dof": {
+          "enabled": false,
+          "focus_object": null,
+          "focus_distance": 10,
+          "fstop": 2.799999952316284
+        },
+        "same_width_segments": {
+          "0": [
+            [
+              0.41898148755232495,
+              0.4999998145633337,
+              6
+            ],
+            [
+              0.5810185124476751,
+              0.4999998145633337,
+              6
+            ]
+          ],
+          "2": [
+            [
+              0.4392361156642437,
+              0.49999981340397426,
+              8
+            ],
+            [
+              0.5607638843357563,
+              0.49999981340397426,
+              8
+            ]
+          ],
+          "-2": [
+            [
+              0.3784722313284874,
+              0.49999981688206674,
+              4
+            ],
+            [
+              0.6215277686715126,
+              0.49999981688206674,
+              4
+            ]
+          ]
+        },
+        "vertical_line": [
+          [
+            0.6620370248953501,
+            0.24722204605738324,
+            6
+          ],
+          [
+            0.6620370120178054,
+            0.830555333252324,
+            6.000000476837158
+          ]
+        ]
+      },
+      "render_invocations": 1,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "9ec779ddb2a69ecea5fb4d98df2a484277bd0faf3f7a3d10cd2e6a47c1d5a6f3"
+    },
+    {
+      "case": "lens_70",
+      "image": "runs/manual_5_2/experiments/camera_color_05/lens_70_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "type": "PERSP",
+        "lens": 70,
+        "sensor_fit": "HORIZONTAL",
+        "sensor_width": 36,
+        "sensor_height": 24,
+        "shift_x": 0,
+        "shift_y": 0,
+        "clip_start": 0.10000000149011612,
+        "clip_end": 100,
+        "ortho_scale": 6,
+        "location": [
+          0,
+          -6,
+          1.2999999523162842
+        ],
+        "rotation_euler": [
+          1.5707964897155762,
+          0,
+          0
+        ],
+        "resolution": [
+          480,
+          400
+        ],
+        "pixel_aspect": [
+          1,
+          1
+        ],
+        "dof": {
+          "enabled": false,
+          "focus_object": null,
+          "focus_distance": 10,
+          "fstop": 2.799999952316284
+        },
+        "same_width_segments": {
+          "0": [
+            [
+              0.3379629751046499,
+              0.49999962912666734,
+              6
+            ],
+            [
+              0.6620370248953501,
+              0.49999962912666734,
+              6
+            ]
+          ],
+          "2": [
+            [
+              0.3784722313284874,
+              0.4999996268079485,
+              8
+            ],
+            [
+              0.6215277686715126,
+              0.4999996268079485,
+              8
+            ]
+          ],
+          "-2": [
+            [
+              0.2569444626569748,
+              0.4999996337641335,
+              4
+            ],
+            [
+              0.7430555373430252,
+              0.4999996337641335,
+              4
+            ]
+          ]
+        },
+        "vertical_line": [
+          [
+            0.8240740497907002,
+            -0.005555907885233524,
+            6
+          ],
+          [
+            0.8240740240356108,
+            1.161110666504648,
+            6.000000476837158
+          ]
+        ]
+      },
+      "render_invocations": 1,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "938a5c135ad11861f1957bc7e2d8316841add2ad015c68864b674e7fa0437ea6"
+    },
+    {
+      "case": "lens_70_dolly",
+      "image": "runs/manual_5_2/experiments/camera_color_05/lens_70_dolly_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "type": "PERSP",
+        "lens": 70,
+        "sensor_fit": "HORIZONTAL",
+        "sensor_width": 36,
+        "sensor_height": 24,
+        "shift_x": 0,
+        "shift_y": 0,
+        "clip_start": 0.10000000149011612,
+        "clip_end": 100,
+        "ortho_scale": 6,
+        "location": [
+          0,
+          -12,
+          1.2999999523162842
+        ],
+        "rotation_euler": [
+          1.5707964897155762,
+          0,
+          0
+        ],
+        "resolution": [
+          480,
+          400
+        ],
+        "pixel_aspect": [
+          1,
+          1
+        ],
+        "dof": {
+          "enabled": false,
+          "focus_object": null,
+          "focus_distance": 10,
+          "fstop": 2.799999952316284
+        },
+        "same_width_segments": {
+          "0": [
+            [
+              0.41898148755232495,
+              0.49999962912666734,
+              12
+            ],
+            [
+              0.5810185124476751,
+              0.49999962912666734,
+              12
+            ]
+          ],
+          "2": [
+            [
+              0.43055556075913565,
+              0.4999996278016689,
+              14
+            ],
+            [
+              0.5694444392408643,
+              0.4999996278016689,
+              14
+            ]
+          ],
+          "-2": [
+            [
+              0.40277778506278994,
+              0.49999963098164246,
+              10
+            ],
+            [
+              0.5972222149372101,
+              0.49999963098164246,
+              10
+            ]
+          ]
+        },
+        "vertical_line": [
+          [
+            0.6620370248953501,
+            0.2472218672434489,
+            12
+          ],
+          [
+            0.6620370120178054,
+            0.8305551544384039,
+            12.000000953674316
+          ]
+        ]
+      },
+      "render_invocations": 1,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "afccfdebf2985e004e5e8723018f49759e2b36626ea999bff54eaeedbb351fca"
+    },
+    {
+      "case": "shift_vertical",
+      "image": "runs/manual_5_2/experiments/camera_color_05/shift_vertical_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "type": "PERSP",
+        "lens": 35,
+        "sensor_fit": "HORIZONTAL",
+        "sensor_width": 36,
+        "sensor_height": 24,
+        "shift_x": 0,
+        "shift_y": 0.1599999964237213,
+        "clip_start": 0.10000000149011612,
+        "clip_end": 100,
+        "ortho_scale": 6,
+        "location": [
+          0,
+          -6,
+          1.2999999523162842
+        ],
+        "rotation_euler": [
+          1.5707964897155762,
+          0,
+          0
+        ],
+        "resolution": [
+          480,
+          400
+        ],
+        "pixel_aspect": [
+          1,
+          1
+        ],
+        "dof": {
+          "enabled": false,
+          "focus_object": null,
+          "focus_distance": 10,
+          "fstop": 2.799999952316284
+        },
+        "same_width_segments": {
+          "0": [
+            [
+              0.41898148755232495,
+              0.3079998095830282,
+              6
+            ],
+            [
+              0.5810185124476751,
+              0.3079998095830282,
+              6
+            ]
+          ],
+          "2": [
+            [
+              0.4392361156642437,
+              0.30799978971481323,
+              8
+            ],
+            [
+              0.5607638843357563,
+              0.30799978971481323,
+              8
+            ]
+          ],
+          "-2": [
+            [
+              0.3784722313284874,
+              0.3079998046159744,
+              4
+            ],
+            [
+              0.6215277686715126,
+              0.3079998046159744,
+              4
+            ]
+          ]
+        },
+        "vertical_line": [
+          [
+            0.6620370248953501,
+            0.0552220344543457,
+            6
+          ],
+          [
+            0.6620370120178054,
+            0.6385553170398619,
+            6.000000476837158
+          ]
+        ]
+      },
+      "render_invocations": 1,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "86323c226c473458e6fe916350aadcce3a64f84da1066b4891f6b80de0be1a56"
+    },
+    {
+      "case": "tilt_up",
+      "image": "runs/manual_5_2/experiments/camera_color_05/tilt_up_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "type": "PERSP",
+        "lens": 35,
+        "sensor_fit": "HORIZONTAL",
+        "sensor_width": 36,
+        "sensor_height": 24,
+        "shift_x": 0,
+        "shift_y": 0,
+        "clip_start": 0.10000000149011612,
+        "clip_end": 100,
+        "ortho_scale": 6,
+        "location": [
+          0,
+          -6,
+          1.2999999523162842
+        ],
+        "rotation_euler": [
+          1.7359449863433838,
+          0,
+          0
+        ],
+        "resolution": [
+          480,
+          400
+        ],
+        "pixel_aspect": [
+          1,
+          1
+        ],
+        "dof": {
+          "enabled": false,
+          "focus_object": null,
+          "focus_distance": 10,
+          "fstop": 2.799999952316284
+        },
+        "same_width_segments": {
+          "0": [
+            [
+              0.41786393842813574,
+              0.3055555891260091,
+              5.918363571166992
+            ],
+            [
+              0.5821360615718643,
+              0.3055555891260091,
+              5.918363571166992
+            ]
+          ],
+          "2": [
+            [
+              0.4383979538211018,
+              0.30555558409044103,
+              7.891151428222656
+            ],
+            [
+              0.5616020461788982,
+              0.30555558409044103,
+              7.891151428222656
+            ]
+          ],
+          "-2": [
+            [
+              0.37679591508703425,
+              0.3055555958400974,
+              3.9455759525299072
+            ],
+            [
+              0.6232040849129658,
+              0.3055555958400974,
+              3.9455759525299072
+            ]
+          ]
+        },
+        "vertical_line": [
+          [
+            0.6704264021054693,
+            0.03602312967066179,
+            5.704645156860352
+          ],
+          [
+            0.6568646200358106,
+            0.6299734986267309,
+            6.197842121124268
+          ]
+        ]
+      },
+      "render_invocations": 1,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "86f98afef364a2a72d80b2d5f635d6788eb83a8d7e98cd6fd00f0079689406c1"
+    },
+    {
+      "case": "orthographic",
+      "image": "runs/manual_5_2/experiments/camera_color_05/orthographic_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "type": "ORTHO",
+        "lens": 35,
+        "sensor_fit": "HORIZONTAL",
+        "sensor_width": 36,
+        "sensor_height": 24,
+        "shift_x": 0,
+        "shift_y": 0,
+        "clip_start": 0.10000000149011612,
+        "clip_end": 100,
+        "ortho_scale": 6,
+        "location": [
+          0,
+          -6,
+          1.2999999523162842
+        ],
+        "rotation_euler": [
+          1.5707964897155762,
+          0,
+          0
+        ],
+        "resolution": [
+          480,
+          400
+        ],
+        "pixel_aspect": [
+          1,
+          1
+        ],
+        "dof": {
+          "enabled": false,
+          "focus_object": null,
+          "focus_distance": 10,
+          "fstop": 2.799999952316284
+        },
+        "same_width_segments": {
+          "0": [
+            [
+              0.4166666641831398,
+              0.4999998092651339,
+              6
+            ],
+            [
+              0.5833333358168602,
+              0.4999998092651339,
+              6
+            ]
+          ],
+          "2": [
+            [
+              0.4166666641831398,
+              0.4999997440968684,
+              8
+            ],
+            [
+              0.5833333358168602,
+              0.4999997440968684,
+              8
+            ]
+          ],
+          "-2": [
+            [
+              0.4166666641831398,
+              0.49999987443341354,
+              4
+            ],
+            [
+              0.5833333358168602,
+              0.49999987443341354,
+              4
+            ]
+          ]
+        },
+        "vertical_line": [
+          [
+            0.6666666716337204,
+            0.23999980092048645,
+            6
+          ],
+          [
+            0.6666666716337204,
+            0.8399998247623444,
+            6.000000476837158
+          ]
+        ]
+      },
+      "render_invocations": 1,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "911966e4c3fa5c5105cf944f95e3b8b5ebcac7f292233e033630afbd2b23413d"
+    },
+    {
+      "case": "dof_front",
+      "image": "runs/manual_5_2/experiments/camera_color_05/dof_front_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "type": "PERSP",
+        "lens": 70,
+        "sensor_fit": "HORIZONTAL",
+        "sensor_width": 36,
+        "sensor_height": 24,
+        "shift_x": 0,
+        "shift_y": 0,
+        "clip_start": 0.10000000149011612,
+        "clip_end": 100,
+        "ortho_scale": 6,
+        "location": [
+          0,
+          -6,
+          1.2999999523162842
+        ],
+        "rotation_euler": [
+          1.5707964897155762,
+          0,
+          0
+        ],
+        "resolution": [
+          480,
+          400
+        ],
+        "pixel_aspect": [
+          1,
+          1
+        ],
+        "dof": {
+          "enabled": true,
+          "focus_object": "ManualResearch_Focus",
+          "focus_distance": 10,
+          "fstop": 0.699999988079071
+        },
+        "same_width_segments": {
+          "0": [
+            [
+              0.3379629751046499,
+              0.49999962912666734,
+              6
+            ],
+            [
+              0.6620370248953501,
+              0.49999962912666734,
+              6
+            ]
+          ],
+          "2": [
+            [
+              0.3784722313284874,
+              0.4999996268079485,
+              8
+            ],
+            [
+              0.6215277686715126,
+              0.4999996268079485,
+              8
+            ]
+          ],
+          "-2": [
+            [
+              0.2569444626569748,
+              0.4999996337641335,
+              4
+            ],
+            [
+              0.7430555373430252,
+              0.4999996337641335,
+              4
+            ]
+          ]
+        },
+        "vertical_line": [
+          [
+            0.8240740497907002,
+            -0.005555907885233524,
+            6
+          ],
+          [
+            0.8240740240356108,
+            1.161110666504648,
+            6.000000476837158
+          ]
+        ]
+      },
+      "render_invocations": 1,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "a6de6a34127c8b8edbec3bea8e6226e0e4b97fd4e054da038f57b618db10f3d3"
+    },
+    {
+      "case": "linear_chart",
+      "image": "runs/manual_5_2/experiments/camera_color_05/linear_chart.exr",
+      "version": "5.2.0 LTS",
+      "render_invocations": 1,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 1,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "working_space": "Linear Rec.709",
+      "patches": [
+        {
+          "index": 0,
+          "expected_linear": [
+            0.01,
+            0.01,
+            0.01
+          ],
+          "sample_pixel_bottom_origin": [
+            79,
+            293
+          ],
+          "observed_linear": [
+            0.009999999776482582,
+            0.009999999776482582,
+            0.009999999776482582
+          ]
+        },
+        {
+          "index": 1,
+          "expected_linear": [
+            0.18,
+            0.18,
+            0.18
+          ],
+          "sample_pixel_bottom_origin": [
+            186,
+            293
+          ],
+          "observed_linear": [
+            0.18000000715255737,
+            0.18000000715255737,
+            0.18000000715255737
+          ]
+        },
+        {
+          "index": 2,
+          "expected_linear": [
+            1,
+            1,
+            1
+          ],
+          "sample_pixel_bottom_origin": [
+            293,
+            293
+          ],
+          "observed_linear": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "index": 3,
+          "expected_linear": [
+            4,
+            4,
+            4
+          ],
+          "sample_pixel_bottom_origin": [
+            400,
+            293
+          ],
+          "observed_linear": [
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "index": 4,
+          "expected_linear": [
+            1,
+            0.02,
+            0.02
+          ],
+          "sample_pixel_bottom_origin": [
+            79,
+            200
+          ],
+          "observed_linear": [
+            1,
+            0.019999999552965164,
+            0.019999999552965164
+          ]
+        },
+        {
+          "index": 5,
+          "expected_linear": [
+            0.02,
+            1,
+            0.02
+          ],
+          "sample_pixel_bottom_origin": [
+            186,
+            200
+          ],
+          "observed_linear": [
+            0.019999999552965164,
+            1,
+            0.019999999552965164
+          ]
+        },
+        {
+          "index": 6,
+          "expected_linear": [
+            0.02,
+            0.02,
+            1
+          ],
+          "sample_pixel_bottom_origin": [
+            293,
+            200
+          ],
+          "observed_linear": [
+            0.019999999552965164,
+            0.019999999552965164,
+            1
+          ]
+        },
+        {
+          "index": 7,
+          "expected_linear": [
+            16,
+            16,
+            16
+          ],
+          "sample_pixel_bottom_origin": [
+            400,
+            200
+          ],
+          "observed_linear": [
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "index": 8,
+          "expected_linear": [
+            4,
+            0.08,
+            0.08
+          ],
+          "sample_pixel_bottom_origin": [
+            79,
+            106
+          ],
+          "observed_linear": [
+            4,
+            0.07999999821186066,
+            0.07999999821186066
+          ]
+        },
+        {
+          "index": 9,
+          "expected_linear": [
+            0.08,
+            4,
+            0.08
+          ],
+          "sample_pixel_bottom_origin": [
+            186,
+            106
+          ],
+          "observed_linear": [
+            0.07999999821186066,
+            4,
+            0.07999999821186066
+          ]
+        },
+        {
+          "index": 10,
+          "expected_linear": [
+            0.08,
+            0.08,
+            4
+          ],
+          "sample_pixel_bottom_origin": [
+            293,
+            106
+          ],
+          "observed_linear": [
+            0.07999999821186066,
+            0.07999999821186066,
+            4
+          ]
+        },
+        {
+          "index": 11,
+          "expected_linear": [
+            0.5,
+            0.25,
+            0.1
+          ],
+          "sample_pixel_bottom_origin": [
+            400,
+            106
+          ],
+          "observed_linear": [
+            0.5,
+            0.25,
+            0.10000000149011612
+          ]
+        }
+      ],
+      "display_exports": [
+        {
+          "case": "chart_agx",
+          "image": "runs/manual_5_2/experiments/camera_color_05/chart_agx_front.png",
+          "view": "AgX",
+          "exposure": 0,
+          "gamma": 1,
+          "display": "sRGB",
+          "look": "None",
+          "source_render": "linear_chart.exr",
+          "render_invocations": 0,
+          "sha256": "2274e33482a613bb29eeb9ee728d18f729b75f35254d44e5bbe8293674162413"
+        },
+        {
+          "case": "chart_standard",
+          "image": "runs/manual_5_2/experiments/camera_color_05/chart_standard_front.png",
+          "view": "Standard",
+          "exposure": 0,
+          "gamma": 1,
+          "display": "sRGB",
+          "look": "None",
+          "source_render": "linear_chart.exr",
+          "render_invocations": 0,
+          "sha256": "21fba73689aa199ed111677d8939d74e3a7766a8e11af16e6538c56416caf3d8"
+        },
+        {
+          "case": "chart_neutral",
+          "image": "runs/manual_5_2/experiments/camera_color_05/chart_neutral_front.png",
+          "view": "Khronos PBR Neutral",
+          "exposure": 0,
+          "gamma": 1,
+          "display": "sRGB",
+          "look": "None",
+          "source_render": "linear_chart.exr",
+          "render_invocations": 0,
+          "sha256": "ab9037fd616b4208851f5ee8554522c7921cf8c7ecb44596b59f162812dce580"
+        },
+        {
+          "case": "chart_aces2",
+          "image": "runs/manual_5_2/experiments/camera_color_05/chart_aces2_front.png",
+          "view": "ACES 2.0",
+          "exposure": 0,
+          "gamma": 1,
+          "display": "sRGB",
+          "look": "None",
+          "source_render": "linear_chart.exr",
+          "render_invocations": 0,
+          "sha256": "090a27a3bd11c3fb8306780baa5dbc5b8980751900a607a1aa2021b1f1025ee2"
+        },
+        {
+          "case": "chart_falsecolor",
+          "image": "runs/manual_5_2/experiments/camera_color_05/chart_falsecolor_front.png",
+          "view": "False Color",
+          "exposure": 0,
+          "gamma": 1,
+          "display": "sRGB",
+          "look": "None",
+          "source_render": "linear_chart.exr",
+          "render_invocations": 0,
+          "sha256": "e032225e570227948711026de9ecd9b35620c29fb1c8fd765f94bf43151bf683"
+        },
+        {
+          "case": "chart_agx_plus1",
+          "image": "runs/manual_5_2/experiments/camera_color_05/chart_agx_plus1_front.png",
+          "view": "AgX",
+          "exposure": 1,
+          "gamma": 1,
+          "display": "sRGB",
+          "look": "None",
+          "source_render": "linear_chart.exr",
+          "render_invocations": 0,
+          "sha256": "3cc6dd71a954fdeff91364875b2bdc9f4a509627d73846c55802499458c31a1a"
+        },
+        {
+          "case": "chart_agx_gamma2",
+          "image": "runs/manual_5_2/experiments/camera_color_05/chart_agx_gamma2_front.png",
+          "view": "AgX",
+          "exposure": 0,
+          "gamma": 2,
+          "display": "sRGB",
+          "look": "None",
+          "source_render": "linear_chart.exr",
+          "render_invocations": 0,
+          "sha256": "b1bf017de726919b61a27b2661e7ce9d74c4187ea5958aa8b340cd9d0dcbdb2c"
+        }
+      ],
+      "linear_samples_unchanged_after_exports": true,
+      "production_preset": false,
+      "sha256": "3b0df97d2dda4d10e04d134ecd269e2326268f9840fcd4cfe3c45e91fd008c62"
+    }
+  ],
+  "render_invocations": 8,
+  "final_png_outputs": 14,
+  "final_live_state": {
+    "version": "5.2.0 LTS",
+    "scene": "Scene",
+    "file": "",
+    "object_count": 3,
+    "working_space": "Linear Rec.709",
+    "research_scenes": [],
+    "research_data": {
+      "objects": [],
+      "meshes": [],
+      "curves": [],
+      "textures": [],
+      "materials": [],
+      "node_groups": [],
+      "lights": [],
+      "cameras": [],
+      "worlds": [],
+      "images": []
+    }
+  },
+  "source_sha256": {
+    "src/vrecon/scene/manual_camera_color.py": "3df6ab15676fc828eb5874bdd515150bd5707265c7dd6361707bab96e6f03967",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74",
+    "src/vrecon/scene/manual_cloth.py": "1d4b8042fbb4511bf5c2f8898c1586ad93c0decaa90de7f4c1a9d7bb14114f31"
+  },
+  "execution": "Unchanged ResearchScene and ImageScene classes extracted by AST and concatenated with camera/color module after removing project imports; code directly submitted to Blender MCP.",
+  "source_figures_reviewed": {
+    "render/cameras.html": {
+      "render_cameras_traintracks-perspective-BI.jpg": "ebcb80b0231e5fbf4c9a67e3a19c5c0d8e29cc61cd95337b868d71b6800f267f",
+      "render_cameras_traintracks-perspective-telephoto-BI.jpg": "97262d63e38006a5dcd3730bb8740d8779e9d20bba8b78dac853e83f34fecefc",
+      "render_cameras_traintracks-orthographic-BI.jpg": "0e080c92a0316993a29dcc9859b337af0141e6830001fa29f1b04405ab06e80f",
+      "render_cameras_traintracks-perspective-lens-shift-BI.jpg": "b91db9b2980bc72df22d86c2c9bdd24cd25804a1c10a18dc43d9df6cf8702e0c",
+      "render_cameras_traintracks-perspective-rotate-BI.jpg": "d7adc051b1f41be6391c4f4375801d7a9ed53b4a1d9522e4b320ee6309b07d9f",
+      "render_cameras_dof-bokeh.jpg": "2c006c2ce3ed36580c53085feb231b0cffd01358efdb46c7efad150809100de2",
+      "render_cameras_safe-areas-main-BI.png": "ed32af31d7d793825e2e8231e6ad10e18efcadb7209df68fe640112d3746ee8b",
+      "render_cameras_safe-areas-cuts-BI.png": "f9fef23445781ef995b88f4665285c00912db8ff2d03551281eb9d34df293ad3",
+      "render_cameras_display-view-BI.png": "9536e59ca0d1cd9b66589487df27fd2677c69b7e61231af5f7bf2b2f61d133fe"
+    },
+    "render/cycles/object_settings/cameras.html": {},
+    "render/color_management/index.html": {},
+    "render/color_management/color_spaces.html": {},
+    "render/color_management/displays_views.html": {
+      "render_color-management_white-balance-curve.png": "2b9bd7aceedf0a35d89a4ae89002e061f2cacd0d1f73e6ec94047308d789e27b"
+    },
+    "render/color_management/opencolorio.html": {},
+    "render/color_management/system_configuration.html": {},
+    "render/output/properties/format.html": {
+      "render_output_properties_format_panel.png": "94c12ebdbedc5c4b17caf7e343960c61581abc920274a70cdf34e2da7dc69423"
+    },
+    "render/shader_nodes/shader/emission.html": {
+      "node-types_ShaderNodeEmission.webp": "c46402268d5db62655b2e05147f74c42bee7dda0788c4780a53f2f91c63e839d",
+      "render_shader-nodes_shader_emission_example.jpg": "47aca86e568dc2c27301de51f4f0ca8fcf2d26e91001450f510fd495af352a3f",
+      "render_shader-nodes_shader_emission_example-bright.jpg": "6b36f1139efcd0966d7b25ac1f73eb7772efb7aebe804200a1cf4db272d97f04"
+    }
+  },
+  "source_figures_pending": {
+    "render/cameras.html": {
+      "render_cameras_perspective.svg": "43ad096b3b0dec1db423998a8227224b618326a3c337a100abc8b177b07aaec5",
+      "render_cameras_orthographic.svg": "f0594b5c8d67077feffa498cfccee1090519bf19c66f09d1d36d5df2db35c243"
+    },
+    "render/color_management/color_spaces.html": {
+      "render_color-management_linear-workflow.svg": "f2cc9777e2f2c7e3fc6a386046642ef19cf0fc0e808be8c8b46a860df717e04e"
+    },
+    "render/color_management/displays_views.html": {
+      "render_color-management_linear-display-space.svg": "fb445eb743c2bf1ae43d3f90020becf2f8fa8c98b267329b899840eb222a5239"
+    }
+  },
+  "comparisons_reviewed": {
+    "exposure_comparison.png": "f73604873f7e792d2796f45305cdc3315f5252a2f15e27680d46d061a5245990",
+    "orientation_comparison.png": "7edb8f7650eb7a989d83172568f422be64595f6955a061094e6638d0953b80dd",
+    "perspective_comparison.png": "f885a409e41b33b88150b6783dd03f6dd4e48e60e39fd2ba65f86b27120bce5c",
+    "projection_focus_comparison.png": "d7004b7f3f9b970ad9e09fe579a12d13d345225d9f71d1550ac0a267cb3b8eb2",
+    "view_comparison.png": "52b745b46801c277fb1310088e5e4e0f6ff0fbe2239429b18116de41bcced758"
+  },
+  "additional_visual_review": [
+    "chart_falsecolor_front.png"
+  ],
+  "limits": [
+    "Controlled temporary camera/projection/color fixtures, not a reconstruction-quality benchmark.",
+    "One chart render exported seven views; no independent render was performed for each display variant.",
+    "Only SDR sRGB 8-bit PNG and linear 32-bit EXR tested; no hardware calibration/HDR/video compatibility.",
+    "File-wide working space was read only and remained Linear Rec.709.",
+    "Camera matrix projection points are analytical controls, not detected image correspondences or a fitted film camera."
+  ],
+  "display_sample_evidence": {
+    "path": "scripts/knowledge/research/evidence/camera_color_export_samples_5_2_0.json",
+    "sha256": "85576dac9047670ad58c37525a5541a2abe593db6b3f380373621f5aa54f1bd0",
+    "interpretation": "Encoded PNG center bytes, not linear energy or physical monitor luminance"
+  }
+}

@@ -1,0 +1,23 @@
+# Physics vertex groups — membership, weights and consumer roles
+- Scope: local data-API probes in Blender 5.2.0; not arbitrary modifier/rig certification.
+- Create separate named groups for support pins, exclusions and other intentional masks.
+- Assign explicit vertex indices/weights with `group.add(indices, weight, 'REPLACE')`.
+- Weights range 0..1 per group; one vertex can belong to multiple groups.
+- Two unrelated physics groups each at weight 1 gave sum 2; no automatic normalization.
+- Bone-deform normalization rules do not imply unrelated pin/exclusion masks must sum to one.
+- Zero stored weight and absent membership differ; `group.weight` returned 0 vs raised RuntimeError.
+- `group.remove(indices)` removes memberships, not vertices; deleting a group also retained geometry.
+- UI assignment/selection is additive; do not infer it clears previously included members.
+- `lock_weight=True` did not stop direct Python add changing the tested weight to .25.
+- Explicitly guard intended generated-code changes; the UI lock is not an enforcement boundary.
+- Cloth pin reference followed the tested group rename; read back actual consumer references anyway.
+- Set `settings.vertex_group_mass` for pins and `collision_settings.vertex_group_self_collisions` for exclusions.
+- Full-weight all-mesh self exclusion matched self-contact Off; partial/zero exclusions remain pending.
+- Numeric values are weights/probe controls, not physical sizes or universal strength presets.
+- Important LOD (inference): explicit role-specific regions and mesh-index/reference audits.
+- Ordinary LOD (inference): simpler masks while preserving intended attachment/contact regions.
+- Background LOD (inference): retain required roles even on simplified/frozen objects.
+- Failure: unexpected physics after copy/edit → inspect indices, membership, normalization and references.
+- Check: do assigned groups represent the intended regions/roles? If no, repair data before simulating again.
+- Sources: Vertex Groups Introduction/Panel/Assigning/Weights; `../SELF_CONTACT_READING.md`.
+- Evidence: `../evidence/selfcontact_probe_5_2_0.json#/vertex_groups`.

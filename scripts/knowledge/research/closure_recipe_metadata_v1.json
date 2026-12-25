@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "03D",
+  "status": "local_metadata_only_no_server",
+  "coverage": "One new card; 32 of 63 cards normalized across sixteen registries.",
+  "alias_status": "Project vocabulary, not model/retrieval-quality evaluated.",
+  "entries": [
+    {
+      "id": "loop_connector",
+      "card": "cards/loop_connector.md",
+      "card_sha256": "0e8d2cb9682bb86eecf76bab883431a40148a92bd9704112ddb7f3cdd0543ac7",
+      "tags": [
+        "bridge loops",
+        "caps",
+        "hole",
+        "fill",
+        "grid fill",
+        "weld",
+        "merge",
+        "attribute policy"
+      ],
+      "japanese_aliases": [
+        "輪郭の接続",
+        "ブリッジ",
+        "穴が埋まる",
+        "頂点結合",
+        "属性が変わる",
+        "端面"
+      ],
+      "symptoms": [
+        "Bridge still has open ends",
+        "Fill covers an intended hole",
+        "Welding changes geometry or data",
+        "Low-level Grid Fill makes no faces"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "18 numeric mesh controls plus reference lifetime; three Cycles CPU appearances. Nonvisual claims are numeric-only.",
+      "mandatory_conditions": [
+        "Explicit loop correspondence and cap/opening/solid versus hollow policy; inspect face count and topology, not operator success alone.",
+        "Only weld declared seams with explicit target/position/attribute policy; semantic identity is not inferred from averaged data.",
+        "Respect UI/BMesh parameter/input differences and reacquire element references after custom-data mutations. Distinct props remain separate Objects."
+      ],
+      "source_sha256": {
+        "modeling/meshes/editing/face/fill.html": "d0c81fe73faf7b8baa28932a5408de280399d7d50e74427260bf20437d9ffa1a",
+        "modeling/meshes/editing/face/grid_fill.html": "c3ff6365d930e4c3fa21e751e6f4091aabdda30bee50194c779351b54fec7a33",
+        "modeling/meshes/editing/edge/bridge_edge_loops.html": "27f848fa57e83e2da73748d0afddb0f20c8458eb1280fe5828395f42e1e1e4d0",
+        "modeling/meshes/editing/mesh/merge.html": "2fe81315799429669b90104a678dfd14900e5341c9278779bbe9003cdbeb8c0d",
+        "modeling/meshes/editing/vertex/make_face_edge.html": "2edb1987ee8f0a06f6c927658fae8d34e1d25109106f91b20c8c4550d693bc53",
+        "modeling/modifiers/generate/weld.html": "46cf32e30063f8d01d7b68cdd31d681dd06497ab11b1e0db9bab451e717081eb"
+      },
+      "detail_notes": "CLOSURE_READING.md",
+      "pitfalls_and_checks": "CLOSURE_READING.md",
+      "claims": [
+        {
+          "id": "opening-policy",
+          "statement": "Triangle fill retained the selected planar opening; contextual create made overlapping caps.",
+          "documented": true,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/closure_summary_5_2_0.json#/cases/annulus_triangles",
+          "supporting_evidence_refs": [
+            "evidence/closure_summary_5_2_0.json#/cases/annulus_context",
+            "evidence/closure_renders_5_2_0.json#/records/0",
+            "evidence/closure_renders_5_2_0.json#/records/1"
+          ]
+        },
+        {
+          "id": "grid-input-preparation",
+          "statement": "Two selected chains needed other connecting edges in this low-level Grid Fill control.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/closure_summary_5_2_0.json#/cases/grid_chains",
+          "supporting_evidence_refs": [
+            "evidence/closure_summary_5_2_0.json#/cases/grid_connected_chains",
+            "evidence/closure_summary_5_2_0.json#/cases/grid_closed_loop"
+          ]
+        },
+        {
+          "id": "bridge-cap-policy",
+          "statement": "Explicit end caps formed the closed octagonal prism shown in the inspected render; uncapped geometry is supporting numeric evidence.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/closure_summary_5_2_0.json#/cases/bridge_open",
+          "supporting_evidence_refs": [
+            "evidence/closure_summary_5_2_0.json#/cases/bridge_capped",
+            "evidence/closure_renders_5_2_0.json#/records/2"
+          ]
+        },
+        {
+          "id": "bridge-mode-policy",
+          "statement": "Merge produced wire rings at the selected factor locations; unequal loops produced triangles.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/closure_summary_5_2_0.json#/cases/bridge_merge_zero",
+          "supporting_evidence_refs": [
+            "evidence/closure_summary_5_2_0.json#/cases/bridge_merge_half",
+            "evidence/closure_summary_5_2_0.json#/cases/bridge_uneven"
+          ]
+        },
+        {
+          "id": "weld-position-data",
+          "statement": "Explicit survivor, centroid and attribute-only averaging had different position/data outcomes.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/closure_summary_5_2_0.json#/cases/weld_keep",
+          "supporting_evidence_refs": [
+            "evidence/closure_summary_5_2_0.json#/cases/weld_centroid",
+            "evidence/closure_summary_5_2_0.json#/cases/weld_average"
+          ]
+        },
+        {
+          "id": "weld-eligibility",
+          "statement": "Selected distance and modifier All/Connected policies joined or retained the same finite seam differently.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/closure_summary_5_2_0.json#/cases/distance_small",
+          "supporting_evidence_refs": [
+            "evidence/closure_summary_5_2_0.json#/cases/distance_seam",
+            "evidence/closure_summary_5_2_0.json#/cases/modifier_all",
+            "evidence/closure_summary_5_2_0.json#/cases/modifier_connected"
+          ]
+        },
+        {
+          "id": "element-reference-lifetime",
+          "statement": "Adding a float vertex layer invalidated the cached BMVert; reacquiring restored a valid reference in the tested sequence.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/closure_layer_lifetime_5_2_0.json#/after_layer_old_reference_valid"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "version": "5.2.0 LTS",
+  "observed_on": "2026-12-06",
+  "trial_render_invocations": 1,
+  "issue": "Initial wide-distance oblique view clipped the lifted fold.",
+  "repair": "Matched wider overview renders for both regular and wide-distance cases show the full shape.",
+  "image": "runs/manual_5_2/experiments/selfcontact_08/initial_framing/self_wide_front.png",
+  "image_sha256": "870d0c2a125d998d2547be22d046398b1dcacc760113f5bfd305736464dc7b36",
+  "initial_source": "runs/manual_5_2/experiments/selfcontact_08/initial_framing/manual_selfcontact.py",
+  "initial_source_sha256": "8e6c4f67915f6688982e5bb986adfeb0d354526c84fdeeb3abd15996f90831a9",
+  "included_in_final_diagnostic_render_counts": false
+}

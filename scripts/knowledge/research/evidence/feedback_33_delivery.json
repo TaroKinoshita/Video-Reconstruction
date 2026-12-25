@@ -1,0 +1,12 @@
+{
+  "corpus_revision": "9d1918ed795d00efd2e1b3b28237a1314f011ef1235401dc62fc1ed613a9f0e5",
+  "units": 412,
+  "card": "armrest_throw_collision",
+  "tablecloth_card": "tablecloth_drape",
+  "reference": "evidence/feedback_33_renders_5_2_0.json#/cases",
+  "evidence_resolved": true,
+  "legacy_workflow": "curtained_window_lighting",
+  "studio_conflicting_cards": 0,
+  "direct_usage_gate": "revalidate_lighting_setup",
+  "transport": "local MCP stdio"
+}

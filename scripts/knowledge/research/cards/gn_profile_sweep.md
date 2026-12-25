@@ -1,0 +1,24 @@
+# Build a Geometry Nodes sweep with explicit section scale
+
+- Scope: direct built-in GN nodes, Blender 5.2.0 LTS; distinct from the 03B Curve to Tube asset.
+- Begin with an editable Curve path, native bevel depth zero, a GN modifier and output.
+- Feed path -> `GeometryNodeCurveToMesh` Curve input.
+- Feed `GeometryNodeCurvePrimitiveCircle` Curve -> Profile Curve; set Radius/Resolution explicitly.
+- Tested Circle radius .08 m, resolution 16, straight path 1.2 m: 32 vertices/18 capped faces.
+- These are diagnostic dimensions; derive production section radius from measured metres.
+- Scale input defaults to 1: stored path radius .5 or Set Curve Radius .5 did not change .08 m output.
+- Connect `GeometryNodeInputRadius` Radius -> Curve to Mesh Scale to use stored radius explicitly.
+- That link produced .04 m radius; explicit constant Scale=2 instead produced .16 m.
+- Do not assume another implicit radius multiplication or infer behavior from node labels.
+- Set Fill Caps and use a cyclic profile for the tested closed topology.
+- No profile produced only an edge; an open profile stayed open despite Fill Caps.
+- Hero LOD (inference): enough path and profile samples for silhouette; preserve procedural source.
+- Ordinary LOD (inference): reduce samples independently according to visible error.
+- Background LOD (inference): low section counts while retaining required volume/silhouette.
+- Failure: radius edits ineffective because Scale remains constant, or empty surface without profile.
+- Visual question: does intended radius variation change thickness? If no, inspect Scale links.
+- Explicit Radius-field vs Scale=1 comparison rendered; masks/interpolation/twists remain untested.
+- Keep original Curve separately if converting evaluated geometry to editable Mesh Objects.
+- Sources: Curve to Mesh, Set Curve Radius, Curve Circle; `../CURVE_SWEEP_READING.md`.
+- Evidence: `../evidence/curves_probe_5_2_0.json`, `../evidence/curves_renders_5_2_0.json`.
+- Pending: branches/self-intersections, UV/material/attribute transfer and general cap validity.

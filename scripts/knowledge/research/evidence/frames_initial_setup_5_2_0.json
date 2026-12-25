@@ -1,0 +1,13 @@
+{
+  "error": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Error executing tool execute_blender_code: Blender error: RuntimeError: KeyError: 'bpy_prop_collection[key]: key \"Count\" not found'\nOutput before error: "
+      }
+    ],
+    "isError": true
+  },
+  "reason": "Curve to Points input collection changes with mode; unconditional Count access failed in Evaluated mode. Final code checks sockets after mode selection.",
+  "render_invocations": 0
+}

@@ -1,0 +1,16 @@
+{
+  "observed_on": "2026-12-06",
+  "status": "static_design_walkthrough_only",
+  "artifact_sha256": {
+    "APPLICATION_CONDITION_CHECKLIST.md": "418deee0688c6e912da6c552ca301c05b83ed7e0caefb39ff49db7bf3379608b",
+    "cards/normal_geometry_policy.md": "214516e5397b862c952625f5c1d4190cee451a8faae3939700d6e221c6124548",
+    "normal_policy_recipe_metadata_v1.json": "4f43093bdfdba28aae9dc5cb240ff53ca10523c2f1e3809e8830464e28df4d6b"
+  },
+  "example_card": "normal_geometry_policy",
+  "basis": "Observed corner-normal/render discrepancy, crease consumer and disconnected topology controls.",
+  "contract_changed": false,
+  "applicability_engine_implemented": false,
+  "retrieval_ranking_evaluated": false,
+  "model_calls": 0,
+  "comparison": "paused"
+}

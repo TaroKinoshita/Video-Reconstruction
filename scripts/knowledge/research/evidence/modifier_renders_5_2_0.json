@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "runtime": "Blender 5.2.0 LTS",
+  "renderer_source": "src/vrecon/scene/manual_render.py",
+  "evidence_kind": "Controlled diagnostic renders inspected by the agent; no film-scene benchmark or production-dimension validation",
+  "records": [
+    {
+      "case": "bevel_none",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/modifiers_02/bevel_none_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "geometry": {
+        "vertices": 8,
+        "faces": 6,
+        "base_scale": [
+          1,
+          1,
+          1
+        ],
+        "normal_attributes": []
+      },
+      "diagnostic_dimensions_only": true,
+      "png_sha256": "1bb9f3718428bc58b05af7ffc1b8e603f4cac20f474598b6212558dfb93ca138"
+    },
+    {
+      "case": "bevel_1_flat",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/modifiers_02/bevel_1_flat_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "geometry": {
+        "vertices": 24,
+        "faces": 26,
+        "base_scale": [
+          1,
+          1,
+          1
+        ],
+        "normal_attributes": []
+      },
+      "diagnostic_dimensions_only": true,
+      "png_sha256": "cd1b6746ec498c87b3b97dd5d9030d507a6a40ff11806905af63863e8980509b"
+    },
+    {
+      "case": "bevel_3_smooth",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/modifiers_02/bevel_3_smooth_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "geometry": {
+        "vertices": 96,
+        "faces": 98,
+        "base_scale": [
+          1,
+          1,
+          1
+        ],
+        "normal_attributes": []
+      },
+      "diagnostic_dimensions_only": true,
+      "png_sha256": "08f173007e4f295889a59f30cba96c9a9617667ff2bbce4b46c1c0e9fb798ee9"
+    },
+    {
+      "case": "bevel_3_harden",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/modifiers_02/bevel_3_harden_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "geometry": {
+        "vertices": 96,
+        "faces": 98,
+        "base_scale": [
+          1,
+          1,
+          1
+        ],
+        "normal_attributes": [
+          "custom_normal"
+        ]
+      },
+      "diagnostic_dimensions_only": true,
+      "png_sha256": "00125226124297efe14414605633b7beecabb9a6b1391c89b677b230cc15c12e"
+    },
+    {
+      "case": "bevel_3_weighted",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/modifiers_02/bevel_3_weighted_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "geometry": {
+        "vertices": 96,
+        "faces": 98,
+        "base_scale": [
+          1,
+          1,
+          1
+        ],
+        "normal_attributes": [
+          "__mod_weightednormals_faceweight",
+          "custom_normal"
+        ]
+      },
+      "diagnostic_dimensions_only": true,
+      "png_sha256": "c0fc0c1460ae7f85adaa81adabc2e5a21c411509889d86a058d08c082f065892"
+    },
+    {
+      "case": "solidify_scaled",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/modifiers_02/solidify_scaled_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "geometry": {
+        "vertices": 12,
+        "faces": 10,
+        "base_scale": [
+          1,
+          1,
+          3
+        ],
+        "normal_attributes": []
+      },
+      "diagnostic_dimensions_only": true,
+      "png_sha256": "b7b3c54c2840b52644f10b0fbab28fcef6f4f6f4eece1699b9386a8127d111a2"
+    },
+    {
+      "case": "solidify_unit",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/modifiers_02/solidify_unit_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "geometry": {
+        "vertices": 12,
+        "faces": 10,
+        "base_scale": [
+          1,
+          1,
+          1
+        ],
+        "normal_attributes": []
+      },
+      "diagnostic_dimensions_only": true,
+      "png_sha256": "b8c421b72670c8c3f66cf9699243600db99a310736b114fe443d5480908a3289"
+    },
+    {
+      "case": "solidify_simple_rim",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/modifiers_02/solidify_simple_rim_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "geometry": {
+        "vertices": 8,
+        "faces": 5,
+        "base_scale": [
+          1,
+          1,
+          1
+        ],
+        "normal_attributes": []
+      },
+      "diagnostic_dimensions_only": true,
+      "png_sha256": "af9ecf677cb37c56fdb6f160f51ff2bb3dc87b43678e0b4fe7615a8a6b5a4ef7"
+    },
+    {
+      "case": "solidify_complex_rim",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/modifiers_02/solidify_complex_rim_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "geometry": {
+        "vertices": 8,
+        "faces": 4,
+        "base_scale": [
+          1,
+          1,
+          1
+        ],
+        "normal_attributes": []
+      },
+      "diagnostic_dimensions_only": true,
+      "png_sha256": "b7c0dbd1db77c987286dbf6b45708cf1abdd7286422837dfea17dc56bade744a"
+    },
+    {
+      "case": "bevel_3_smooth",
+      "view": "rear",
+      "image": "runs/manual_5_2/experiments/modifiers_02/bevel_3_smooth_rear.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "geometry": {
+        "vertices": 96,
+        "faces": 98,
+        "base_scale": [
+          1,
+          1,
+          1
+        ],
+        "normal_attributes": []
+      },
+      "diagnostic_dimensions_only": true,
+      "png_sha256": "a36d62bc0051a9c566f0ef90df8fd48c0e4513bab8fa0af2fa21f2cf1bdd1f89"
+    },
+    {
+      "case": "bevel_3_harden",
+      "view": "rear",
+      "image": "runs/manual_5_2/experiments/modifiers_02/bevel_3_harden_rear.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "geometry": {
+        "vertices": 96,
+        "faces": 98,
+        "base_scale": [
+          1,
+          1,
+          1
+        ],
+        "normal_attributes": [
+          "custom_normal"
+        ]
+      },
+      "diagnostic_dimensions_only": true,
+      "png_sha256": "ac1726db3f1b07f6121d76570046630d91053fc57af9c5fa10724416d81865c6"
+    },
+    {
+      "case": "solidify_scaled",
+      "view": "rear",
+      "image": "runs/manual_5_2/experiments/modifiers_02/solidify_scaled_rear.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "geometry": {
+        "vertices": 12,
+        "faces": 10,
+        "base_scale": [
+          1,
+          1,
+          3
+        ],
+        "normal_attributes": []
+      },
+      "diagnostic_dimensions_only": true,
+      "png_sha256": "ebd0ae3d6d57babf49a4598597dd333c350aa469195b730d44b3d5d0ed8f151b"
+    },
+    {
+      "case": "solidify_unit",
+      "view": "rear",
+      "image": "runs/manual_5_2/experiments/modifiers_02/solidify_unit_rear.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "resolution": [
+        480,
+        400
+      ],
+      "threads": 4,
+      "view_transform": "AgX",
+      "geometry": {
+        "vertices": 12,
+        "faces": 10,
+        "base_scale": [
+          1,
+          1,
+          1
+        ],
+        "normal_attributes": []
+      },
+      "diagnostic_dimensions_only": true,
+      "png_sha256": "7e63239a06e525252f24257452d38fc4380845ca5a08846caa6f1036e15b915d"
+    }
+  ],
+  "renderer_sha256": "983091aaa7e023d8c279ba384f5bbf822ba3c141197293f020d831ab08495e84",
+  "source_scene_preservation": "Each successful render call completed finally cleanup and asserted original active scene and filepath; no project file was saved.",
+  "supplementary_query": "A later optional CurveProfile/Subsurf RNA query could not run: Blender connection unavailable. Process log reported normal Blender quit; no cause inferred."
+}

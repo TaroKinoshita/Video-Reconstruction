@@ -1,0 +1,1075 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "runtime": "Blender 5.2.0 LTS",
+  "status": "rendered_and_visually_reviewed",
+  "records": [
+    {
+      "case": "transparent_white",
+      "image": "runs/manual_5_2/experiments/glass_04/transparent_white_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "geometry": "closed_sphere_radius_0.65",
+        "shader": "Transparent BSDF",
+        "thin_wall": false,
+        "roughness": 0,
+        "ior": null,
+        "surface_color": [
+          1,
+          1,
+          1
+        ],
+        "absorption_color": null,
+        "absorption_density": 0,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            },
+            {
+              "name": "Transparent BSDF",
+              "type": "ShaderNodeBsdfTransparent"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Transparent BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            }
+          ]
+        },
+        "evaluated_subject": {
+          "vertices": 1986,
+          "faces": 2048,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 1.145733478801395,
+          "bounds": [
+            [
+              -0.649999,
+              -0.65,
+              0
+            ],
+            [
+              0.65,
+              0.65,
+              1.3
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Transmission"
+          ],
+          "material_face_counts": {
+            "0": 2048
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "light_paths": {
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 8,
+          "transparent_max_bounces": 8,
+          "volume_bounces": 0,
+          "caustics_reflective": false,
+          "caustics_refractive": false,
+          "sample_clamp_direct": 0,
+          "sample_clamp_indirect": 0,
+          "blur_glossy": 0
+        }
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 48,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "84e5f975b327019a1e080905cb9a88d203edda1cfeeac5e1b032eeb1562f535e"
+    },
+    {
+      "case": "transparent_gray",
+      "image": "runs/manual_5_2/experiments/glass_04/transparent_gray_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "geometry": "closed_sphere_radius_0.65",
+        "shader": "Transparent BSDF",
+        "thin_wall": false,
+        "roughness": 0,
+        "ior": null,
+        "surface_color": [
+          0.65,
+          0.65,
+          0.65
+        ],
+        "absorption_color": null,
+        "absorption_density": 0,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            },
+            {
+              "name": "Transparent BSDF",
+              "type": "ShaderNodeBsdfTransparent"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Transparent BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            }
+          ]
+        },
+        "evaluated_subject": {
+          "vertices": 1986,
+          "faces": 2048,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 1.1457334788013953,
+          "bounds": [
+            [
+              -0.649999,
+              -0.65,
+              0
+            ],
+            [
+              0.65,
+              0.65,
+              1.3
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Transmission"
+          ],
+          "material_face_counts": {
+            "0": 2048
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "light_paths": {
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 8,
+          "transparent_max_bounces": 8,
+          "volume_bounces": 0,
+          "caustics_reflective": false,
+          "caustics_refractive": false,
+          "sample_clamp_direct": 0,
+          "sample_clamp_indirect": 0,
+          "blur_glossy": 0
+        }
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 48,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "e2dcf568cd8f468bf6110ed3474f8c5de9023ddce6d4d6be79adcb502f1ab144"
+    },
+    {
+      "case": "glass_solid",
+      "image": "runs/manual_5_2/experiments/glass_04/glass_solid_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "geometry": "closed_sphere_radius_0.65",
+        "shader": "Principled BSDF",
+        "thin_wall": false,
+        "roughness": 0,
+        "ior": 1.5,
+        "surface_color": [
+          1,
+          1,
+          1
+        ],
+        "absorption_color": null,
+        "absorption_density": 0,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            }
+          ]
+        },
+        "evaluated_subject": {
+          "vertices": 1986,
+          "faces": 2048,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 1.1457334788013955,
+          "bounds": [
+            [
+              -0.649999,
+              -0.65,
+              0
+            ],
+            [
+              0.65,
+              0.65,
+              1.3
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Transmission"
+          ],
+          "material_face_counts": {
+            "0": 2048
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "light_paths": {
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 8,
+          "transparent_max_bounces": 8,
+          "volume_bounces": 0,
+          "caustics_reflective": false,
+          "caustics_refractive": false,
+          "sample_clamp_direct": 0,
+          "sample_clamp_indirect": 0,
+          "blur_glossy": 0
+        }
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 48,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "3afb8a2e5bd24c350f94174218e6c23037cc72ffbecb82a9b3226cbe11fb027d"
+    },
+    {
+      "case": "glass_thinwall",
+      "image": "runs/manual_5_2/experiments/glass_04/glass_thinwall_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "geometry": "closed_sphere_radius_0.65",
+        "shader": "Principled BSDF",
+        "thin_wall": true,
+        "roughness": 0,
+        "ior": 1.5,
+        "surface_color": [
+          1,
+          1,
+          1
+        ],
+        "absorption_color": null,
+        "absorption_density": 0,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            }
+          ]
+        },
+        "evaluated_subject": {
+          "vertices": 1986,
+          "faces": 2048,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 1.145733478801395,
+          "bounds": [
+            [
+              -0.649999,
+              -0.65,
+              0
+            ],
+            [
+              0.65,
+              0.65,
+              1.3
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Transmission"
+          ],
+          "material_face_counts": {
+            "0": 2048
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "light_paths": {
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 8,
+          "transparent_max_bounces": 8,
+          "volume_bounces": 0,
+          "caustics_reflective": false,
+          "caustics_refractive": false,
+          "sample_clamp_direct": 0,
+          "sample_clamp_indirect": 0,
+          "blur_glossy": 0
+        }
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 48,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "e1a77fd4d6cf822a9ddc4bde3c07fcae8f1fab024b6d0e049aff1016ed70b7e6"
+    },
+    {
+      "case": "glass_rough",
+      "image": "runs/manual_5_2/experiments/glass_04/glass_rough_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "geometry": "closed_sphere_radius_0.65",
+        "shader": "Principled BSDF",
+        "thin_wall": false,
+        "roughness": 0.28,
+        "ior": 1.5,
+        "surface_color": [
+          1,
+          1,
+          1
+        ],
+        "absorption_color": null,
+        "absorption_density": 0,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            }
+          ]
+        },
+        "evaluated_subject": {
+          "vertices": 1986,
+          "faces": 2048,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 1.1457334788013953,
+          "bounds": [
+            [
+              -0.649999,
+              -0.65,
+              0
+            ],
+            [
+              0.65,
+              0.65,
+              1.3
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Transmission"
+          ],
+          "material_face_counts": {
+            "0": 2048
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "light_paths": {
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 8,
+          "transparent_max_bounces": 8,
+          "volume_bounces": 0,
+          "caustics_reflective": false,
+          "caustics_refractive": false,
+          "sample_clamp_direct": 0,
+          "sample_clamp_indirect": 0,
+          "blur_glossy": 0
+        }
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 48,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "add1c8e41713cdac65106b5d96ee4617ea41a6a103e7193d43130cb1007775cb"
+    },
+    {
+      "case": "glass_absorption",
+      "image": "runs/manual_5_2/experiments/glass_04/glass_absorption_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "geometry": "closed_sphere_radius_0.65",
+        "shader": "Principled BSDF",
+        "thin_wall": false,
+        "roughness": 0,
+        "ior": 1.5,
+        "surface_color": [
+          1,
+          1,
+          1
+        ],
+        "absorption_color": [
+          0.15,
+          0.55,
+          0.8
+        ],
+        "absorption_density": 1.5,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            },
+            {
+              "name": "Volume Absorption",
+              "type": "ShaderNodeVolumeAbsorption"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            },
+            {
+              "from_node": "Volume Absorption",
+              "from_socket": "Volume",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Volume",
+              "to_index": 1
+            }
+          ]
+        },
+        "evaluated_subject": {
+          "vertices": 1986,
+          "faces": 2048,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 1.1457334788013955,
+          "bounds": [
+            [
+              -0.649999,
+              -0.65,
+              0
+            ],
+            [
+              0.65,
+              0.65,
+              1.3
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Transmission"
+          ],
+          "material_face_counts": {
+            "0": 2048
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "light_paths": {
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 8,
+          "transparent_max_bounces": 8,
+          "volume_bounces": 0,
+          "caustics_reflective": false,
+          "caustics_refractive": false,
+          "sample_clamp_direct": 0,
+          "sample_clamp_indirect": 0,
+          "blur_glossy": 0
+        }
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 48,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "9d1c73b7a022e4bc5f97beed52cd91a84b2f7786edd875280423b8cc752ff659"
+    },
+    {
+      "case": "glass_limited",
+      "image": "runs/manual_5_2/experiments/glass_04/glass_limited_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "geometry": "closed_sphere_radius_0.65",
+        "shader": "Principled BSDF",
+        "thin_wall": false,
+        "roughness": 0,
+        "ior": 1.5,
+        "surface_color": [
+          1,
+          1,
+          1
+        ],
+        "absorption_color": null,
+        "absorption_density": 0,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            }
+          ]
+        },
+        "evaluated_subject": {
+          "vertices": 1986,
+          "faces": 2048,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 1.1457334788013955,
+          "bounds": [
+            [
+              -0.649999,
+              -0.65,
+              0
+            ],
+            [
+              0.65,
+              0.65,
+              1.3
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Transmission"
+          ],
+          "material_face_counts": {
+            "0": 2048
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "light_paths": {
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 0,
+          "transparent_max_bounces": 8,
+          "volume_bounces": 0,
+          "caustics_reflective": false,
+          "caustics_refractive": false,
+          "sample_clamp_direct": 0,
+          "sample_clamp_indirect": 0,
+          "blur_glossy": 0
+        }
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 48,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "ceb19910e3e4595aa2d3df4c5d588c3f5ed871c6725d3696233f09843f487111"
+    },
+    {
+      "case": "pane_open",
+      "image": "runs/manual_5_2/experiments/glass_04/pane_open_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "geometry": "single_quad",
+        "shader": "Principled BSDF",
+        "thin_wall": false,
+        "roughness": 0,
+        "ior": 1.5,
+        "surface_color": [
+          1,
+          1,
+          1
+        ],
+        "absorption_color": null,
+        "absorption_density": 0,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            }
+          ]
+        },
+        "evaluated_subject": {
+          "vertices": 4,
+          "faces": 1,
+          "boundary_edges": 4,
+          "nonmanifold_edges": 4,
+          "absolute_signed_volume": 0,
+          "bounds": [
+            [
+              -0.8,
+              0,
+              0
+            ],
+            [
+              0.8,
+              0,
+              1.6
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Transmission"
+          ],
+          "material_face_counts": {
+            "0": 1
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "light_paths": {
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 8,
+          "transparent_max_bounces": 8,
+          "volume_bounces": 0,
+          "caustics_reflective": false,
+          "caustics_refractive": false,
+          "sample_clamp_direct": 0,
+          "sample_clamp_indirect": 0,
+          "blur_glossy": 0
+        }
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 48,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "edaa6d9adb7be21bb12574edd06cbc59cfae73d8bae6cb3e27ffc49a62073dfc"
+    },
+    {
+      "case": "pane_thinwall",
+      "image": "runs/manual_5_2/experiments/glass_04/pane_thinwall_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "geometry": "single_quad",
+        "shader": "Principled BSDF",
+        "thin_wall": true,
+        "roughness": 0,
+        "ior": 1.5,
+        "surface_color": [
+          1,
+          1,
+          1
+        ],
+        "absorption_color": null,
+        "absorption_density": 0,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            }
+          ]
+        },
+        "evaluated_subject": {
+          "vertices": 4,
+          "faces": 1,
+          "boundary_edges": 4,
+          "nonmanifold_edges": 4,
+          "absolute_signed_volume": 0,
+          "bounds": [
+            [
+              -0.8,
+              0,
+              0
+            ],
+            [
+              0.8,
+              0,
+              1.6
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Transmission"
+          ],
+          "material_face_counts": {
+            "0": 1
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "light_paths": {
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 8,
+          "transparent_max_bounces": 8,
+          "volume_bounces": 0,
+          "caustics_reflective": false,
+          "caustics_refractive": false,
+          "sample_clamp_direct": 0,
+          "sample_clamp_indirect": 0,
+          "blur_glossy": 0
+        }
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 48,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "2790ece7a11388ed769e1b0525e43a1b2687c96fa41480cb231e469df5bf7e5b"
+    },
+    {
+      "case": "pane_solid",
+      "image": "runs/manual_5_2/experiments/glass_04/pane_solid_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "geometry": "closed_0.12_pane",
+        "shader": "Principled BSDF",
+        "thin_wall": false,
+        "roughness": 0,
+        "ior": 1.5,
+        "surface_color": [
+          1,
+          1,
+          1
+        ],
+        "absorption_color": null,
+        "absorption_density": 0,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            }
+          ]
+        },
+        "evaluated_subject": {
+          "vertices": 8,
+          "faces": 6,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0.3072000022888182,
+          "bounds": [
+            [
+              -0.8,
+              -0.06,
+              0
+            ],
+            [
+              0.8,
+              0.06,
+              1.6
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Transmission"
+          ],
+          "material_face_counts": {
+            "0": 6
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "light_paths": {
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 8,
+          "transparent_max_bounces": 8,
+          "volume_bounces": 0,
+          "caustics_reflective": false,
+          "caustics_refractive": false,
+          "sample_clamp_direct": 0,
+          "sample_clamp_indirect": 0,
+          "blur_glossy": 0
+        }
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 48,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "b72b9db45b97475b058083732a3ba1b9824d30ff69594e77691494b9f4632e1a"
+    }
+  ],
+  "final_live_state": {
+    "version": "5.2.0 LTS",
+    "scene": "Scene",
+    "file": "",
+    "object_count": 3,
+    "research_scenes": [],
+    "research_data": {
+      "objects": [],
+      "meshes": [],
+      "curves": [],
+      "textures": [],
+      "materials": [],
+      "node_groups": [],
+      "lights": [],
+      "cameras": [],
+      "worlds": []
+    }
+  },
+  "source_sha256": {
+    "src/vrecon/scene/manual_glass.py": "daac1eb38cc713be52486100239c020f9638afb03fb46c8ff781a1dde8d5e430",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74",
+    "src/vrecon/scene/manual_materials.py": "89c8c9b87122e5d20639eb9ab62f5e32915e3f10bc3be657bb0783ad94c9bcb4"
+  },
+  "execution": "Unchanged ResearchScene class, sphere and graph_record functions extracted by AST and concatenated with glass module after removing project imports; code directly submitted to Blender MCP.",
+  "source_figures_reviewed": {
+    "render/shader_nodes/shader/glass.html": {
+      "node-types_ShaderNodeBsdfGlass.webp": "aab97efa21fd55e120e1a81a9ba312a320e46ca3c71afb3600d9857b2bf8d209",
+      "render_shader-nodes_shader_glass_example.jpg": "b461ea31cc209f7badf906b82b0eba3e5babfdaa1e6b6a7a87a934fc4f8e47a5",
+      "render_shader-nodes_shader_glass_example-rough.jpg": "c42951d26374dc90cb48a6d6190a59c92868c11abb96edcb6d1544fd213cb2e1"
+    },
+    "render/shader_nodes/shader/transparent.html": {
+      "node-types_ShaderNodeBsdfTransparent.webp": "6fd9e45b362e9cb2f2967e03596a34254c6a4b3a626d2adc1bac6d1f3258779d",
+      "render_shader-nodes_shader_transparent_example.jpg": "d9deef900df2afb29d2db93bd8073452ed9659ed52666a0eaf6f5e44d72dddef",
+      "render_shader-nodes_shader_transparent_example-dark.jpg": "6b5449a68b788042c47eb55518703a49619bde4c8c83561c19445e5d6485ca46"
+    },
+    "render/shader_nodes/shader/refraction.html": {
+      "node-types_ShaderNodeBsdfRefraction.webp": "4510497d109a2e0627d02d03a8f92e3b5c0aec5877e1c28a7835c73e03cf16bc",
+      "render_shader-nodes_shader_refraction_example.jpg": "aad5dc27519f68fa17b7558f1f697e9cbf15a3ffbdc80aa7e848ff0204ec69d8"
+    },
+    "render/shader_nodes/shader/volume_absorption.html": {
+      "node-types_ShaderNodeVolumeAbsorption.webp": "d8d4d9a89f75b597e63fe7e2d00f8af979cfb0e9068dc7778e91dafaf4ad0bba",
+      "render_shader-nodes_shader_volume-absorption_example.png": "45e0eea9d4e79ff587ca055803c6bf46fe42449256b371ae3400d9f1d5ed79b7"
+    },
+    "render/materials/components/surface.html": {},
+    "render/materials/components/volume.html": {
+      "render_materials_components_volume_principled.jpg": "ab3875b3f834f5ea11fab2ddf3aec08eb6afe4866a2f53c344aa405b0fe6dc2f",
+      "render_materials_components_volume_node.jpg": "b20eaa5f4ed861373f3b84455f4415cecb8a70ff503182d04b6c1b9392a58724"
+    },
+    "render/cycles/material_settings.html": {},
+    "render/eevee/material_settings.html": {
+      "render_eevee_alpha_clip.png": "9e163d5fca5f5b15b9afd4471e544411e25385f527cd4373914d48835b7c0399"
+    },
+    "render/cycles/render_settings/light_paths.html": {},
+    "render/cycles/optimizations/reducing_noise.html": {
+      "render_cycles_optimizations_reducing-noise_fisheye-reference.jpg": "555f3e8f10e93f6b5a00c8dc678475d17bb9210d88a4256f38398d65f72b774f",
+      "render_cycles_optimizations_reducing-noise_fisheye.jpg": "e80ff17f8d6150d1228740c94e609e5fdf1ab4909b0b8982dfcee85f2f8655e1",
+      "render_cycles_optimizations_reducing-noise_fisheye-hotspot.jpg": "2fcdaa1417c9afe79ca9f69ea5c4ea41af12b35b22f1e0930beebebec7a89df6",
+      "render_cycles_optimizations_reducing-noise_fisheye-blur-reference.jpg": "7cc0ca06212fbe9c4e187f903f5fc417dc0074443aff2901393c41f756bff462",
+      "render_cycles_optimizations_reducing-noise_fisheye-blur.jpg": "5972ad325739c57f2b1e623883fa1680e9e8fb457c81791a403798b13c49c9d5",
+      "render_cycles_optimizations_reducing-noise_fisheye-blur-hotspot.jpg": "4237604b0742fb1ff17386effa14ecfa727f99541166ec53655a16160561ccc3",
+      "render_cycles_optimizations_reducing-noise_0bounce.jpg": "418575a988db059d590c27802eeb93a864fc5f50b5aad11b77657214b9a4b28f",
+      "render_cycles_optimizations_reducing-noise_2bounce.jpg": "99d802dc331e7f636d8de48d31a1ac66eac6ad137079eebb2d6936ebb8cacdb9",
+      "render_cycles_optimizations_reducing-noise_4bounce.jpg": "0afe5a8013e4174fd048fea0e0af442e47e477649aea1dae825fa7f805d51552",
+      "render_cycles_optimizations_reducing-noise_reference.jpg": "7259f46578318b1c1cc3a979f08acbc3340ca819fda038a2e0c0fe109ba21ae1",
+      "render_cycles_optimizations_reducing-noise_no-caustics.jpg": "7904ea4356f5df30a61d0c1ed0de04ecae55c58bfea828f3c7ec5e28447fef74",
+      "render_cycles_optimizations_reducing-noise_filter-glossy.jpg": "0b988c6437303f8fc357f6de9a79f2f3a9e9413884102760328d642af74306b5",
+      "render_cycles_optimizations_reducing-noise_falloff-hard.jpg": "c05595f98f745bd2693dc23c1f10f9293333ec4468a9ed6b6a4dc0d16eae7f48",
+      "render_cycles_optimizations_reducing-noise_falloff-soft.jpg": "f65b6a7ee9ea4764a66e0643cc42e7b55224a4451f5583d7456014ef6bc35b78",
+      "render_cycles_optimizations_reducing-noise_sample-lamp.jpg": "a67c8b2236fb03da0b0b391f66000d7d8c02692648e1ddece8ff9e509f31b55a",
+      "render_cycles_optimizations_reducing-noise_no-sample-lamp.jpg": "52558e0af7cb84942b0099c4e4b053ec9303771608f8d6ae6fb0c5c63527135a",
+      "render_cycles_optimizations_reducing-noise_glass-group.png": "6514569abdaadd072b38bfbd402d2ede1aad91e8f60378680af7c3156facb55c",
+      "render_cycles_optimizations_reducing-noise_glass-too-much-shadow.jpg": "4b0d6609525ff92b0ca9288ff2099c82dd7bb607daa5e9137dbe23658cc3a920",
+      "render_cycles_optimizations_reducing-noise_glass-trick.jpg": "a80223d4f4b0a9f59067fd4424d818bed201f2c36a8d137006f5eba0940d3b39",
+      "render_cycles_light-settings_portals2.jpg": "ecb8d371c0d129911ad39d41a4e78a888a469ae9e1add949dc8804a629b55699",
+      "render_cycles_light-settings_portals.jpg": "7cc0bdbaa4f945d831c4042cda6dc7575fb277e7b8f04518261809f657bf458d",
+      "render_layers_denoising_example1.jpg": "a0abacae47b49454e7b81f67a0e8abbd0e229e1a163f653a1467c54fefecdfd6",
+      "render_layers_denoising_example2.jpg": "ab2ba81a00a68d0ca2189accbfdf9916a105d7fc23f9ef92c0f10002b7bf158c",
+      "render_cycles_optimizations_reducing-noise_no-clamp.jpg": "70f89abe30e4cebdf16420a11885ac3b72c164bafad658a12c9ad16348de07ae",
+      "render_cycles_optimizations_reducing-noise_clamp4.jpg": "dd8c19691db2693655b68ec984dfa5b08172b354b98bed64811bdc7171c1a75f"
+    },
+    "render/shader_nodes/output/material.html": {
+      "node-types_ShaderNodeOutputMaterial.webp": "a8f4c63b5b4198604c15913efbb7886cf31f3cae895eb3383e23c42d50163189"
+    }
+  },
+  "source_figures_pending": {
+    "render/shader_nodes/shader/glass.html": {
+      "render_shader-nodes_shader_glass_behavior-sharp.svg": "487dbcb18a9f8574b986ce7cde8170421b324bf7be05d3fd1d2b23948e848ac6",
+      "render_shader-nodes_shader_glass_behavior.svg": "cde893d7f7cbd125c6c30af21c3d619a0a6090e74e76788a55e5dca0a2c7ea38"
+    },
+    "render/shader_nodes/shader/transparent.html": {
+      "render_shader-nodes_shader_transparent_behavior.svg": "0b4b9d0e91378283192ae7d085c3548b822e1f523ea8dc50a972f69c51048c61"
+    },
+    "render/cycles/render_settings/light_paths.html": {
+      "render_cycles_render-settings_light-paths_rays.svg": "da2111d0300be27e7a574680f47b9e15a887f11da94f423184ae3ccefa4cc5b0"
+    },
+    "render/cycles/optimizations/reducing_noise.html": {
+      "render_cycles_render-settings_light-paths_rays.svg": "da2111d0300be27e7a574680f47b9e15a887f11da94f423184ae3ccefa4cc5b0"
+    }
+  },
+  "comparisons_reviewed": {
+    "glass_controls_comparison.png": "47e101d351d4d21fd7d608dbc9306ab3be630aea30b59550319cb787fefccc5f",
+    "pane_comparison.png": "05115e31ac0b566831e1158452109db9fad74450ee9b95cf343a09150a4d12c1",
+    "transmission_comparison.png": "03d25f5960cff3f54c8e09af62cfef3c4396e94b2f674abdd884ee869be3c3e4"
+  },
+  "source_inspection_sheets": {
+    "source_nodes_0.png": "d4713134d3cbb54e13569d5d7fd7e75e8b6dd71200a3b2ac75bea57e174ee107",
+    "source_nodes_1.png": "f9c4bc53b806bf25409480ca3aa89848a0bae282cfc9fe8dd7a59b461bf7ac70",
+    "source_noise_0.png": "707cd4fe3df49ef76658dedb9fe02ecbb548fc52fcbd541e7e571ba98faf0d63",
+    "source_noise_1.png": "7c9526bb219d6f233b56b0b011c72ee8e77ab673dc0232659b2659cffa82d05b",
+    "source_noise_2.png": "ba80e8a8a5b032a950037480dad34c1df26f67570a18ee3ef168a406e684f93a",
+    "source_noise_3.png": "5a68bb6b1c5f83bea74e2c99bc1c8949ef4f01be5c65553dd805ccd40292a290",
+    "source_noise_4.png": "f1af3ee81cc0b3ba00bdef024a331b5b8c1738de2212478c384717e7d3094ce5"
+  },
+  "limits": [
+    "Cycles CPU diagnostic renders only; no film benchmark or production presets.",
+    "Caustics both off; transmitted shadows/illumination are not physically certified.",
+    "All samples 48 with denoising; no convergence/performance study.",
+    "Explicit EEVEE Thickness connection checked as API state, not EEVEE rendered behavior.",
+    "Open plane has an unpaired interface; Thin Wall sphere intentionally changes the optical model.",
+    "Open-mesh signed-volume fields are not physical volume."
+  ]
+}

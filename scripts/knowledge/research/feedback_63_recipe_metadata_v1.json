@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F63",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Fixed camera woven textile comparison.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "woven_textile_appearance",
+      "card": "cards/woven_textile_appearance.md",
+      "card_sha256": "0d4ac47bfab1b026aec35a8ddc51e7d927f417a6850080dc657a9f3fd4e3613b",
+      "tags": [
+        "woven textile",
+        "warp weft",
+        "cloth material",
+        "fabric pattern"
+      ],
+      "search_phrases": [
+        "plaid cloth",
+        "thread detail",
+        "fabric weave",
+        "weave not visible",
+        "throw looks like plain sheet",
+        "gingham",
+        "woven blanket texture",
+        "fabric pattern washed out"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Weak yarn relief",
+        "Low contrast checks at final shot size"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Fixed 640 by 480 swatch under neutral area and fill lighting, plus a separate fixed 640 by 480 chair comparison for the height-only claim.",
+      "mandatory_conditions": [
+        "Carry metre-calibrated rest UVs with the deformed cloth so the yarn pitch stays stable across folds.",
+        "Review colour contrast and relief at output size in the final shot camera under matched lighting and exposure."
+      ],
+      "application_checks": [
+        "Carry metre-calibrated rest UVs with the deformed cloth so the yarn pitch stays stable across folds.",
+        "Review colour contrast and relief at output size in the final shot camera under matched lighting and exposure."
+      ],
+      "detail_notes": "FEEDBACK_63_WOVEN_TEXTILE.md",
+      "pitfalls_and_checks": "FEEDBACK_63_WOVEN_TEXTILE.md",
+      "source_sha256": {
+        "render/shader_nodes/shader/principled.html": "6817840f5f56fa56dc6fbf75b6cb7d4eeb1eab57069bcb33fb14a4ba01cd3f04",
+        "render/shader_nodes/displacement/bump.html": "b306bc747ad8893fc94054302e2b03ea26602379238d85bb2d9fe6db6ba1e316"
+      },
+      "claims": [
+        {
+          "id": "fixed-camera-weave",
+          "statement": "Independent colour and relief inputs kept broad bands readable while allowing subtle yarn relief at the tested shot scale.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_63_woven_textile.json#/central_crop"
+        },
+        {
+          "id": "chair-height-only",
+          "statement": "At the tested 640 x 480 fixed chair framing, alternating yarn height had little visible impact on the full frame after the broad pattern was held fixed.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/gpt_woven_material_validation_2026_12_14.json#/fixed_pattern_comparison"
+        },
+        {
+          "id": "woven-transfer-check",
+          "statement": "Selected opaque chair bands showed a median display luma gap of 40.62 against 1.07 within the same band. Crop placement and target threshold are shot-specific.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/transfer_checks_2026_12_14.json#/woven"
+        },
+        {
+          "id": "throw-uv-stages",
+          "statement": "At the diagnostic limit of 1.2, 8781 of 44880 evaluated chair throw triangles exceeded the ratio and 313 of 5400 still exceeded it with Subsurf and Solidify disabled. Visibility is unmeasured.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/transfer_checks_2026_12_14.json#/throw_stages"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "records": [
+    {
+      "case": "base",
+      "image": "runs/knowledge_pilot/feedback_09/final/base.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 16,
+      "resolution": [
+        640,
+        480
+      ],
+      "sha256": "b77a0af207298e2836a9fe08b7eac8a91a0fcd39ebc9b454a2795cd1473f261d"
+    },
+    {
+      "case": "assembled",
+      "image": "runs/knowledge_pilot/feedback_09/final/assembled.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 16,
+      "resolution": [
+        640,
+        480
+      ],
+      "sha256": "2126626547bfedc6bd5dde03a0260e9955629f41923fd2c28e62f0d8ae76bffc"
+    },
+    {
+      "case": "alternate",
+      "image": "runs/knowledge_pilot/feedback_09/final/alternate.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 16,
+      "resolution": [
+        640,
+        480
+      ],
+      "sha256": "bdfa0cfe4ac34f6f48b476372c94f4ca28971c0b645d37a2c0fe68ef954ca339"
+    }
+  ],
+  "reopened": true,
+  "books": 80,
+  "book_meshes": 5,
+  "leaves": 24,
+  "rug_packed": true,
+  "rug_uvs": [
+    "UVMap",
+    "MotifUV"
+  ],
+  "groups": {
+    "BookshelfAssets": {
+      "meshes": 91,
+      "bounds": [
+        [
+          -2.3314998149871826,
+          -0.3800000548362732,
+          0.0
+        ],
+        [
+          -1.9099998474121094,
+          1.2200000286102295,
+          1.8799999952316284
+        ]
+      ]
+    },
+    "RugAssets": {
+      "meshes": 1,
+      "bounds": [
+        [
+          -0.6699999570846558,
+          -1.4200000762939453,
+          0.0
+        ],
+        [
+          1.4299999475479126,
+          -0.020000040531158447,
+          0.02199999988079071
+        ]
+      ]
+    },
+    "PlantAssets": {
+      "meshes": 25,
+      "bounds": [
+        [
+          -1.9683538675308228,
+          -0.940994918346405,
+          0.0
+        ],
+        [
+          -1.0214606523513794,
+          -0.07425197958946228,
+          1.032589077949524
+        ]
+      ]
+    }
+  },
+  "check_scope": "Local appended object hierarchies. Bounds use source boxes. Room fixture uses an unglazed aperture.",
+  "preliminary_images": {
+    "alternate.png": "6f822e60940f783d7201a9ed08899ca8bc3a65bad673c1c80ccbb20062526c00",
+    "assembled.png": "4fbaa5e24160e141d030e18f00536de881b962743598012aac43c08feeb05a7a",
+    "base.png": "89f08fda969a505e94822d20c0c8e338ab24bfe504802cc051e4a95563cc9d10"
+  },
+  "blend_sha256": "59645639b3eae86a6108da1593f6926e19b3075bea8356e8333f8bbc418973b1",
+  "inputs_sha256": {
+    "src/vrecon/scene/manual_reading_room.py": "afcebe6b286b93598a50f139c026ce7005aa1ff5205e107db44d10528bc31246",
+    "src/vrecon/scene/manual_room_light.py": "1ea248df83bb02a7b80f92756b0cde2de3f088aa92d908ed40fc5fafcaf636c8",
+    "src/vrecon/scene/manual_window_exterior.py": "9e5b2bc1d010aead73bd3a896c4387433ea9eea7da422c56ea89f89f2ed021bf",
+    "src/vrecon/scene/manual_feedback_01.py": "91ff5843b0683bf0600992365a0103c98242224ebf22ab697eaebeef871230c4",
+    "runs/knowledge_pilot/feedback_08/bookshelf.blend": "18cc7a6edf5a41348a1bf6122d2a4f98cda0c4d5d39af8b708b2178ac7bf0975",
+    "runs/knowledge_pilot/feedback_02/pattern_study.blend": "96b6cd827b8e649067dc9301e0870f274989305b055eabe14bd6c04f773e030d",
+    "runs/knowledge_pilot/feedback_01/leaf_plant.blend": "0b50ca4484df7ee3acf8f2f4607d43370f5de28e073fcc5eb5a40002a6e21457"
+  },
+  "manual_figure_sha256": {
+    "modeling_meshes_editing_mesh_mirror_cursor-after.png": "e5d83d48754e53849fce4a124ed6b5896d72f2710c0062789eb769ab47021ff6",
+    "modeling_meshes_editing_mesh_mirror_cursor-before.png": "e7eb6880dec902e6e7e21c747e91d9d0c5cc9bb9df57040c41152500911dc739",
+    "modeling_meshes_editing_mesh_mirror_individual-after.png": "20e25c082247115b0bc49c1c06ccae564f2a324223d6f92df12f083267b30f41",
+    "sculpt-paint_weight-paint_editing_clean-example.png": "e079ed27adda5536780a3307bbaaedd6360fe79be24f8cac9e240d1f197e7f74"
+  },
+  "manual_contact_sheet_sha256": "ca56a31550db98aa91e3afd00a91c1f7776167faf455118659261476593dfc61"
+}

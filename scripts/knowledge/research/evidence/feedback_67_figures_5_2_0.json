@@ -1,0 +1,21 @@
+{
+  "scope": "Blender 5.2 files and interchange documentation",
+  "manual_figure_sha256": {
+    "files_blend_open-save_file-browser-open.png": "5f74455961c7ba07fbdfc1f34d3bbba535b26642fc3e04b2cd3ea6ecfa59c2c5",
+    "files_blend_open-save_file-browser-save.png": "1bee82c874951bfadd523159635ab519b47a33ea88f56f5f871dc8939653e480",
+    "files_data-blocks_add.png": "f0b066290cbd16ee1625a9718dc8fda171043c9f56a18e559702532616508e20",
+    "files_data-blocks_edit.png": "9b18400d8b5f0fbffa60c99b39b971bf3f4c9c51e1b53a1f6b683a220e1b14fb",
+    "files_data-blocks_outliner-blender-file-view.png": "2ea2a100fd3b17c3b7139d2350c81f827b2744df38bf00b7e889b933fa8e4e1e",
+    "files_file_paths-invalid_path_template.png": "ce83a4e8c75912c671eb5fb7e1c30374799b492f191654770b03050fd0e45543",
+    "files_file_paths-invalid_path_template_tooltip.png": "7bc9159446f28be650b0695df273b8d435c8f4c4033def560473b3bcd7b58d30",
+    "files_import-export_alembic_export-panel-general-options.png": "a38ff5a7b329c006d8fab8d874386d9229e27c1019d0ae2e13b2d8889f34c1fd",
+    "files_import-export_alembic_export-panel-geometry-options.png": "4d549269b755031bf098c69f41820a3c80b15763a821757f8df30f42e0b7a7e8",
+    "files_import-export_alembic_export-panel-particle-systems.png": "894f75ff5ca86d67d23bc38b9549fc00fbb873151b242add70af8d4a9436c10b",
+    "files_import-export_alembic_export-panel-scene-options.png": "21849d51a01e413c5320f5b7003a45dcb18be5bb52d6ba6f8f8b871dcbdaa6db",
+    "files_import-export_usd_example.png": "2aa713af437bc74e35ecb03b5caca172c62556056f6e2cea13b700ccd6ab45e4"
+  },
+  "manual_contact_sheets": {
+    "manual_file_management.png": "50fefe3119aafaf5d66606318d14f510f8e58c0644333e49c138f0e8455eb605",
+    "manual_usd.png": "79caa43dfdd4af3b88ae865f21959aa67257030270bb06be8e43d52dd73f7c51"
+  }
+}

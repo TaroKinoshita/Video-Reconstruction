@@ -1,0 +1,615 @@
+{
+  "batch": "07A",
+  "records": [
+    {
+      "case": "legacy_open",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/curves_07/legacy_open.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "vertices": 20,
+        "faces": 10,
+        "boundary_edges": 20,
+        "nonmanifold_edges": 20,
+        "absolute_signed_volume": 0.015047302104635566,
+        "bounds": [
+          [
+            -0.08,
+            -0.076085,
+            0
+          ],
+          [
+            0.08,
+            0.076085,
+            1.2
+          ]
+        ],
+        "materials": [],
+        "material_face_counts": {
+          "0": 10
+        },
+        "instances": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "instance_count": 1,
+        "endpoint_rings": {
+          "start": {
+            "vertex_count": 10,
+            "max_radial_distance": 0.0800003441617597,
+            "width_x": 0.16,
+            "width_y": 0.15217
+          },
+          "end": {
+            "vertex_count": 10,
+            "max_radial_distance": 0.0800003441617597,
+            "width_x": 0.16,
+            "width_y": 0.15217
+          }
+        },
+        "source_control_points": 2,
+        "settings": {
+          "bevel_depth": 0.07999999821186066,
+          "bevel_resolution": 3,
+          "resolution_u": 12,
+          "render_resolution_u": 0,
+          "use_fill_caps": false,
+          "bevel_mode": "ROUND",
+          "taper_radius_mode": "OVERRIDE",
+          "twist_mode": "MINIMUM"
+        },
+        "point_radii": [
+          1,
+          1
+        ],
+        "object_scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "rendered_evaluated_static_snapshot": true,
+      "surface": "Solid-sided tube surface, not a hollow-wall pipe or fluid volume.",
+      "production_preset": false,
+      "sha256": "32022af13675f30c2f191c75fc454cbf9277c20637ef4410f5a8e14d0edc16bd"
+    },
+    {
+      "case": "legacy_capped",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/curves_07/legacy_capped.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "vertices": 40,
+        "faces": 26,
+        "boundary_edges": 40,
+        "nonmanifold_edges": 40,
+        "absolute_signed_volume": 0.022570953156953354,
+        "bounds": [
+          [
+            -0.08,
+            -0.076085,
+            0
+          ],
+          [
+            0.08,
+            0.076085,
+            1.2
+          ]
+        ],
+        "materials": [],
+        "material_face_counts": {
+          "0": 26
+        },
+        "instances": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "instance_count": 1,
+        "endpoint_rings": {
+          "start": {
+            "vertex_count": 20,
+            "max_radial_distance": 0.0800003441617597,
+            "width_x": 0.16,
+            "width_y": 0.15217
+          },
+          "end": {
+            "vertex_count": 20,
+            "max_radial_distance": 0.0800003441617597,
+            "width_x": 0.16,
+            "width_y": 0.15217
+          }
+        },
+        "source_control_points": 2,
+        "settings": {
+          "bevel_depth": 0.07999999821186066,
+          "bevel_resolution": 3,
+          "resolution_u": 12,
+          "render_resolution_u": 0,
+          "use_fill_caps": true,
+          "bevel_mode": "ROUND",
+          "taper_radius_mode": "OVERRIDE",
+          "twist_mode": "MINIMUM"
+        },
+        "point_radii": [
+          1,
+          1
+        ],
+        "object_scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "rendered_evaluated_static_snapshot": true,
+      "surface": "Solid-sided tube surface, not a hollow-wall pipe or fluid volume.",
+      "production_preset": false,
+      "sha256": "fb9ee6fc47346af55e9417401ce375feb70e9a9442afe9bb0a12a4929c9cffe3"
+    },
+    {
+      "case": "legacy_taper_override",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/curves_07/legacy_taper_override.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "vertices": 40,
+        "faces": 26,
+        "boundary_edges": 40,
+        "nonmanifold_edges": 40,
+        "absolute_signed_volume": 0.009874792006167091,
+        "bounds": [
+          [
+            -0.08,
+            -0.076085,
+            0
+          ],
+          [
+            0.08,
+            0.076085,
+            1.2
+          ]
+        ],
+        "materials": [],
+        "material_face_counts": {
+          "0": 26
+        },
+        "instances": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "instance_count": 1,
+        "endpoint_rings": {
+          "start": {
+            "vertex_count": 20,
+            "max_radial_distance": 0.02,
+            "width_x": 0.04,
+            "width_y": 0.038042
+          },
+          "end": {
+            "vertex_count": 20,
+            "max_radial_distance": 0.0800003441617597,
+            "width_x": 0.16,
+            "width_y": 0.15217
+          }
+        },
+        "source_control_points": 2,
+        "settings": {
+          "bevel_depth": 0.07999999821186066,
+          "bevel_resolution": 3,
+          "resolution_u": 12,
+          "render_resolution_u": 0,
+          "use_fill_caps": true,
+          "bevel_mode": "ROUND",
+          "taper_radius_mode": "OVERRIDE",
+          "twist_mode": "MINIMUM"
+        },
+        "point_radii": [
+          0.5,
+          0.5
+        ],
+        "object_scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "rendered_evaluated_static_snapshot": true,
+      "surface": "Solid-sided tube surface, not a hollow-wall pipe or fluid volume.",
+      "production_preset": false,
+      "sha256": "d83c193d9238fbe7c1a5dc5ac84a6b4746b0244877f8cf33782e5b38a180ac00"
+    },
+    {
+      "case": "legacy_taper_multiply",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/curves_07/legacy_taper_multiply.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "vertices": 40,
+        "faces": 26,
+        "boundary_edges": 40,
+        "nonmanifold_edges": 40,
+        "absolute_signed_volume": 0.002468698001541773,
+        "bounds": [
+          [
+            -0.04,
+            -0.038042,
+            0
+          ],
+          [
+            0.04,
+            0.038042,
+            1.2
+          ]
+        ],
+        "materials": [],
+        "material_face_counts": {
+          "0": 26
+        },
+        "instances": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "instance_count": 1,
+        "endpoint_rings": {
+          "start": {
+            "vertex_count": 20,
+            "max_radial_distance": 0.01000036104348238,
+            "width_x": 0.02,
+            "width_y": 0.019022
+          },
+          "end": {
+            "vertex_count": 20,
+            "max_radial_distance": 0.04000001802499594,
+            "width_x": 0.08,
+            "width_y": 0.076084
+          }
+        },
+        "source_control_points": 2,
+        "settings": {
+          "bevel_depth": 0.07999999821186066,
+          "bevel_resolution": 3,
+          "resolution_u": 12,
+          "render_resolution_u": 0,
+          "use_fill_caps": true,
+          "bevel_mode": "ROUND",
+          "taper_radius_mode": "MULTIPLY",
+          "twist_mode": "MINIMUM"
+        },
+        "point_radii": [
+          0.5,
+          0.5
+        ],
+        "object_scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "rendered_evaluated_static_snapshot": true,
+      "surface": "Solid-sided tube surface, not a hollow-wall pipe or fluid volume.",
+      "production_preset": false,
+      "sha256": "2eb098bc2dbd73e4a3f5da3a5d42588d932ac4005bb5ef6f9bdad60b78751aca"
+    },
+    {
+      "case": "gn_radius_half",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/curves_07/gn_radius_half.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "vertices": 32,
+        "faces": 18,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "absolute_signed_volume": 0.02351206933532871,
+        "bounds": [
+          [
+            -0.08,
+            -0.08,
+            0
+          ],
+          [
+            0.08,
+            0.08,
+            1.2
+          ]
+        ],
+        "materials": [],
+        "material_face_counts": {
+          "0": 18
+        },
+        "instances": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "instance_count": 1,
+        "endpoint_rings": {
+          "start": {
+            "vertex_count": 16,
+            "max_radial_distance": 0.08000064700988362,
+            "width_x": 0.16,
+            "width_y": 0.16
+          },
+          "end": {
+            "vertex_count": 16,
+            "max_radial_distance": 0.08000064700988362,
+            "width_x": 0.16,
+            "width_y": 0.16
+          }
+        },
+        "source_control_points": 2,
+        "settings": {
+          "bevel_depth": 0,
+          "bevel_resolution": 3,
+          "resolution_u": 12,
+          "render_resolution_u": 0,
+          "use_fill_caps": true,
+          "bevel_mode": "ROUND",
+          "taper_radius_mode": "OVERRIDE",
+          "twist_mode": "MINIMUM"
+        },
+        "point_radii": [
+          0.5,
+          0.5
+        ],
+        "object_scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "rendered_evaluated_static_snapshot": true,
+      "surface": "Solid-sided tube surface, not a hollow-wall pipe or fluid volume.",
+      "production_preset": false,
+      "sha256": "d67baabf298d952d80c0d983b17de0eef27ad8b340e71fad32b7f566cbbe7348"
+    },
+    {
+      "case": "gn_radius_field",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/curves_07/gn_radius_field.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "vertices": 32,
+        "faces": 18,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "absolute_signed_volume": 0.005878017333832177,
+        "bounds": [
+          [
+            -0.04,
+            -0.04,
+            0
+          ],
+          [
+            0.04,
+            0.04,
+            1.2
+          ]
+        ],
+        "materials": [],
+        "material_face_counts": {
+          "0": 18
+        },
+        "instances": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "instance_count": 1,
+        "endpoint_rings": {
+          "start": {
+            "vertex_count": 16,
+            "max_radial_distance": 0.04,
+            "width_x": 0.08,
+            "width_y": 0.08
+          },
+          "end": {
+            "vertex_count": 16,
+            "max_radial_distance": 0.04,
+            "width_x": 0.08,
+            "width_y": 0.08
+          }
+        },
+        "source_control_points": 2,
+        "settings": {
+          "bevel_depth": 0,
+          "bevel_resolution": 3,
+          "resolution_u": 12,
+          "render_resolution_u": 0,
+          "use_fill_caps": true,
+          "bevel_mode": "ROUND",
+          "taper_radius_mode": "OVERRIDE",
+          "twist_mode": "MINIMUM"
+        },
+        "point_radii": [
+          0.5,
+          0.5
+        ],
+        "object_scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "rendered_evaluated_static_snapshot": true,
+      "surface": "Solid-sided tube surface, not a hollow-wall pipe or fluid volume.",
+      "production_preset": false,
+      "sha256": "9a1fce3e3fc233a75c1914647044187d5e5269214728cbbb494dc54cab23ba1b"
+    }
+  ],
+  "observed_on": "2026-12-06",
+  "source_sha256": {
+    "src/vrecon/scene/manual_curves.py": "93ecf2fa5415f15d1e4eda418a4683077e3d077aea5aa8bc282a6774b16fb332",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74",
+    "scripts/knowledge/research/checkpoint_curves.py": "5402d14b8ddf9c45175d3e2db0184c6387e37f4eaa8229838fc5393116c7eac3",
+    "scripts/knowledge/research/build_curves_metadata.py": "7a4b248e6df79b30909eee2bb888868b7c35feaedba61d9b5253461988afc232"
+  },
+  "manual_source_sha256": {
+    "modeling/curves/properties/geometry.html": "31da7769404cdc709a5311dc4dba618bb4fab0f256ec68bfd1e6d7ecacf9b8f2",
+    "modeling/curves/properties/shape.html": "adfcd2356264ac70116f9613298c9d6e0fa154d28bc0da0a4a966f5c44b4c42a",
+    "modeling/geometry_nodes/curve/operations/curve_to_mesh.html": "57d01504ecdb110b3c0ac7dfbc7a85014ed9be44f48377974b612a731ff14d2c",
+    "modeling/geometry_nodes/curve/write/set_curve_radius.html": "32c5e2bf0fdea99f3adf2e576e5929bbd9060a6e58e65370a9ab9ac019f8b1f4",
+    "modeling/geometry_nodes/curve/primitives/curve_circle.html": "e5a0b5920d5b0dbfc3f1287fa56d68c38a5e9f58ed331cb1c13ebafe74c9a5cb"
+  },
+  "source_figures_reviewed": {
+    "modeling/curves/properties/geometry.html": {
+      "modeling_curves_properties_geometry_panel.png": "afc5d5c557f3354dfc3e958fa35d7ea1e4a70d5e558d32519b9593864f8006e0",
+      "modeling_curves_properties_geometry_intro.png": "16ef3feb504cb6eb74ab57209585aff170fbd9d24eaf39f8893d95c50af04d22",
+      "modeling_curves_properties_geometry_taper-mode-override.png": "48c4f112dcb1edd8f06cedae391e02e873f5ac32800a00c182e4b17bfac23434",
+      "modeling_curves_properties_geometry_taper-mode-multiply.png": "67d79ba10a8be3544a38407d57e4f995ac997f66f5a710a72fbf11c8f219d5ba",
+      "modeling_curves_properties_geometry_taper-mode-add.png": "276503fab6565d5aa777d7045e5bedeb49fb379080fc9e2aead980aa0f549ccf",
+      "modeling_curves_properties_geometry_bevel-depth.png": "86a52cc67cc4cf4c2e4cb79977c24d9e2aacc9b4f8b43f40a729370b19e59449",
+      "modeling_curves_properties_geometry_bevel.png": "238b14c176ce88eba8d7680dc58a3d75df94e9cfdbe0a1f680f6783581cd6b70",
+      "modeling_curves_properties_geometry_bevel-resolution.png": "d36cdd45bfa5434e84d6dfc44021132be2fe85d2d119642f5fafcae06d9efdf7",
+      "modeling_curves_properties_geometry_bevel_object.png": "3696c735312fac829c77ce1d3e33c8bfd807534053ebba65ade5cda0e8486eef",
+      "modeling_curves_properties_geometry_bevel_profile.png": "09f14f616848e21b1e131ae9f80849c9b69e7a47176b5b05ef7f0d42e1c9ba82",
+      "modeling_curves_properties_geometry_bevel-start-end-factor.png": "d8446eb29f5121e2d8e44554f3b7d0cc36aab07072d44cf699ed8feeff50ce11",
+      "modeling_curves_properties_geometry_extrude-open-curve.png": "1a61f9f604d40e97c98e291ea84d066108d588d8653f60dfce9ecefb7fd979dc",
+      "modeling_curves_properties_geometry_extrude-closed-curve.png": "e6d5c8f0f1508e42ca2853a5fea8f185ed16b55581aa6b3b3ee2de904fe6a37f",
+      "modeling_curves_properties_geometry_extrude-taper-example.png": "57521bf68eec747292fef4e4b4f810690855b11f58ae3c9656ce902a1e699ce1",
+      "modeling_curves_properties_geometry_extrude-bevel-curve-tilt.png": "417605f769c1ee4b2ebe84f1651fbe094a3a7e3f39c0986b57f1b36bbe801dfc"
+    },
+    "modeling/curves/properties/shape.html": {
+      "modeling_curves_properties_shape_curves-shape-panel.png": "c0062e535e840900ca991633bd426ceb1a69f1771742a527aed766d4abab6543",
+      "modeling_curves_properties_shape_resolution-3.png": "e82f9fe45b2d7c26cf2144d4d4e3e200643196282d8414b31b0d52dbba61a10e",
+      "modeling_curves_properties_shape_resolution-12.png": "1204dfa417cc7f0bca8d2897d5342a5687d56ce33f68d8414fddd5891560f55a",
+      "modeling_curves_properties_shape_twisting.png": "da32917cf93531cf01ddd69969a36f40a5c4fe760780baaf6c0e3db498e8b470",
+      "modeling_curves_properties_shape_fill-half.png": "4b970bd2f1db36a2b2c6a867f467bfd3c9303c1888a604f509e827823dde1a1a",
+      "modeling_curves_properties_shape_fill-full.png": "97b40f16aa2c8d7923a528c6c2e9709c5d04f365b8b0a9c9fc32c7e9807f6abf"
+    },
+    "modeling/geometry_nodes/curve/operations/curve_to_mesh.html": {
+      "node-types_GeometryNodeCurveToMesh.webp": "30c1ee956b4e55129b68d36e3cdf98b63c5635c82f31b7050116740ce584d2fc"
+    },
+    "modeling/geometry_nodes/curve/write/set_curve_radius.html": {
+      "node-types_GeometryNodeSetCurveRadius.webp": "fb2309a00df547918bc4ea150dc5840c038cbeb16f363e2b772a150d6fb319e3"
+    },
+    "modeling/geometry_nodes/curve/primitives/curve_circle.html": {
+      "node-types_GeometryNodeCurvePrimitiveCircle.webp": "89687182d48c5fa7d5768b501e59e0d5deb44c52749e2fca140776f80dc8c522"
+    }
+  },
+  "source_figure_occurrences": 27,
+  "unique_source_figures_reviewed": 24,
+  "source_contact_sheets_reviewed": {
+    "source_figures_0.png": "3d8b2e81dba42b92133df5bb9f97659b9fa797a7b4dbd9734e92293805d13ea3",
+    "source_figures_1.png": "fe32b9cace8c1c94cf9e5aac8a659be3f10162c5f40c35930f11f0cb381921ba",
+    "source_figures_2.png": "7f6707c104c1900f9be3d7377f41fb588e485b6076bb0fc6000f1888a7a9b714",
+    "source_figures_3.png": "65d75d16abbc8d5de0b6a3e1680de916135a3ad8503b3671368c26820285e748"
+  },
+  "comparisons_reviewed": {
+    "caps_comparison.png": "3865943ec957aaf55309982799420b9b08dd5430ec5748c4dce9f8a854675947",
+    "radius_comparison.png": "d4bd6d02f2c62546d5f3155bd0440792cb2c279b0d9b8cbd1dc94bb0fdcc0cd5",
+    "taper_comparison.png": "d2f1d453609b0e68e05041462a75165dc86197deb88e0eb2339220a4b8c3ee54"
+  },
+  "probe_sha256": "2dcc7cb44e4be852ea8c249a3ffeb3d3fabdfe3d52e6a17965bb62ba1001fee1",
+  "api_sha256": "2f897793a4b226a55c6b0faa04b707ba5d89ea783806cf24200c6de1470eebe5",
+  "final_state": {
+    "version": "5.2.0 LTS",
+    "scene": "Scene",
+    "filepath": "",
+    "object_count": 3,
+    "working_space": "Linear Rec.709",
+    "research_names": {
+      "objects": [],
+      "meshes": [],
+      "curves": [],
+      "materials": [],
+      "lights": [],
+      "cameras": [],
+      "worlds": [],
+      "node_groups": [],
+      "scenes": []
+    }
+  },
+  "final_render_invocations": 6,
+  "physical_renderer_invocations_this_batch": 6,
+  "excluded_initial_render_trials": 0,
+  "probe_executions": {
+    "setup_failure": 1,
+    "initial_geometry": 1,
+    "corrected_geometry": 1,
+    "supplemental_node_graphs": 1
+  },
+  "instrumentation": "Node graph scalar inputs/links added after renders; every earlier recorded render parameter exactly matches final numeric probe.",
+  "execution": "Unchanged ResearchScene helper extracted by AST; full new module submitted directly to Blender MCP with project import removed; explicit curves ownership cleanup.",
+  "limits": [
+    "Selected straight two-point POLY and three-point AUTO Bezier curves; actual render snapshots, not arbitrary Curve-to-Mesh certificates.",
+    "Cap/edge checks do not certify thickness, orientation, self-intersections or a fluid-ready solid; render objects are not hollow-wall pipes.",
+    "Ascending-X taper controls worked, contrary to source descending-first instruction in these cases. No universal taper rule asserted.",
+    "Custom profile/tilt/modifier-ignore and path LOD tests numeric-only; partial maps, branch junctions, material/UV transfer and performance pending."
+  ]
+}

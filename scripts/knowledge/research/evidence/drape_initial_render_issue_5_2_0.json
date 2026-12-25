@@ -1,0 +1,49 @@
+{
+  "version": "5.2.0 LTS",
+  "observed_on": "2026-12-06",
+  "trial_render_invocations": 6,
+  "issue": "Dynamic Cloth appeared flat under scene-argument-only rendering despite deformed evaluated samples; static extraction displayed the pose.",
+  "repair": "Explicit temporary scene/View Layer context around render; all corrected final frames and images inspected.",
+  "limits": "Context-dependent failure in this session; exact internal renderer/cache cause not isolated. Do not infer a blanket scene-argument bug.",
+  "initial_source": "runs/manual_5_2/experiments/drape_08/initial_unscoped/manual_drape.py",
+  "initial_source_sha256": "3693d9cc5af87f141b7a930d3e5be7f6bd784fff92b15b0fcc24a34e99405202",
+  "trial_records": [
+    {
+      "case": "cloth_start",
+      "image": "runs/manual_5_2/experiments/drape_08/initial_unscoped/cloth_start_front.png",
+      "sha256": "23cdbf8aa9e7fffc0b48e19d3978437a1d0ecca6203f35983187b8cd505567bf",
+      "render_invocations": 1
+    },
+    {
+      "case": "cloth_collision",
+      "image": "runs/manual_5_2/experiments/drape_08/initial_unscoped/cloth_collision_front.png",
+      "sha256": "47ee6e79aceb3ef4db1ed138a6ed7fb425927485cf3ed5aba02b6579683e7e5d",
+      "render_invocations": 1
+    },
+    {
+      "case": "cloth_no_collision",
+      "image": "runs/manual_5_2/experiments/drape_08/initial_unscoped/cloth_no_collision_front.png",
+      "sha256": "1930a4b7fa1fc081bd459cba46dbc15e034b23f3d05b60e11cea2bfcd8fdb315",
+      "render_invocations": 1
+    },
+    {
+      "case": "cloth_pinned",
+      "image": "runs/manual_5_2/experiments/drape_08/initial_unscoped/cloth_pinned_front.png",
+      "sha256": "0c3d13b6874a137a63e24332732a03c6939cf1fcfc24495e860e8a4f96d81522",
+      "render_invocations": 1
+    },
+    {
+      "case": "cloth_unpinned",
+      "image": "runs/manual_5_2/experiments/drape_08/initial_unscoped/cloth_unpinned_front.png",
+      "sha256": "5908ad2423cebd2c9febd31439db8f2be9d65293ecb7e4a23d2255bb78032b27",
+      "render_invocations": 1
+    },
+    {
+      "case": "cloth_frozen",
+      "image": "runs/manual_5_2/experiments/drape_08/initial_unscoped/cloth_frozen_front.png",
+      "sha256": "80c8accf742302064bf806866e44de08be98fc663a7e624a4defe20f046aa9d2",
+      "render_invocations": 1
+    }
+  ],
+  "included_in_final_diagnostic_render_counts": false
+}

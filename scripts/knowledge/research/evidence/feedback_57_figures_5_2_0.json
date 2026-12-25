@@ -1,0 +1,39 @@
+{
+  "scope": "Blender 5.2 documentation review",
+  "manual_figure_sha256": {
+    "render_materials_legacy-textures_types_distorted-noise_panel.png": "0d01d0db0971a7360ff43adab29affaa39915b10374f48eefd2f09e7e8bf9617",
+    "render_materials_legacy-textures_types_image-movie_alpha-calculate.png": "2e82a9b93e62f56d7a879ac2bf7b03a2064c83750f82ef87fef595b5c5d31780",
+    "render_materials_legacy-textures_types_image-movie_alpha-use.png": "1f414c43f0ac230a62f57e757091e464d1ddf362e8f86a4996c99c9b4d11ea35",
+    "render_materials_legacy-textures_types_image-movie_image-mapping-panel.png": "0f1c001cef55f50fdb780b148e8c637849baf6770356cc569e0b701f33f92d70",
+    "render_materials_legacy-textures_types_image-movie_image-sampling-panel.png": "0b5366f19d298b2c1fb474649d38c1efa484ec6c1d8909254b8b602b30a39692",
+    "render_materials_legacy-textures_types_image-movie_interpolation-off.png": "615a5f89ee2f58defe7eae104c1636197ac0f0d438eb968f605ecfcce8469490",
+    "render_materials_legacy-textures_types_image-movie_interpolation-on.png": "38b3045d575aa7982c2018f6c522eee5ca0b4413e29292576efdf7a45899f7bd",
+    "render_materials_legacy-textures_types_magic_panel.png": "441e82ceeabac48d84f3465380a67a3085b277b9d6ea6392730910609bc79ca4",
+    "render_materials_legacy-textures_types_marble_panel.png": "8f1ecc806248f12d96ff36ed0568a41a017aeb4585e39f3a6c6719cd8e111ea2",
+    "render_materials_legacy-textures_types_musgrave_fbm.jpg": "22020d982bf88bc9ac727b3a685f8b9cb272aa4b45bab99c8e40cc5766b1c7fa",
+    "render_materials_legacy-textures_types_musgrave_heteroterrain.jpg": "d138fe65bfab405a189d59841594315b5f350551880acb224803d98b83ab299c",
+    "render_materials_legacy-textures_types_musgrave_hybridmultifractal.jpg": "9aca082b3d636fdd9867e67e3e5feb5c1a5aee6969c2ba47de0cc6c32ccba0f2",
+    "render_materials_legacy-textures_types_musgrave_multifractal.jpg": "ada316b5fe35efcdf7f2d97f6958d21d0c4dcd5b63600c50325e9cb3131e3c7f",
+    "render_materials_legacy-textures_types_musgrave_panel.png": "637849751e1b9b57d31fe1f9a84aa5f8b914777d4ed4d55b50b4a68100715e1d",
+    "render_materials_legacy-textures_types_musgrave_ridgedmultifractal.jpg": "e19a78e21e8cf32c7ae372be1b9761adc1a01e8ec5b3104a24246bb92224418c",
+    "render_materials_legacy-textures_types_noise_panel.png": "053021edd7b3c32d17670eb07e03a594a48a8afbdfca048b54dfa649ef9881fb",
+    "render_materials_legacy-textures_types_stucci_panel.png": "0a4c052c650c8f578afd22646e5605e294ef091eeea2390f76ebec7baf4ff964",
+    "render_materials_legacy-textures_types_voronoi_distancesquared.jpg": "f669f5e4c148abd680f33e71b621b8f85c64edb3aeecf8eb4283d42f278fdc28",
+    "render_materials_legacy-textures_types_voronoi_minkowski0-5.jpg": "6d122ed3f2bff68fadcaab3e0ca4d429d3e9fd667586420dc54f058213865cac",
+    "render_materials_legacy-textures_types_voronoi_minkowski1.jpg": "c8abc022c1fcb2500e495eea17903a8dca0adbf222d8a436257fefddb76182a9",
+    "render_materials_legacy-textures_types_voronoi_minkowski10.jpg": "cbd4d4ff4213d726aaf0c18e2244b2fc2ead39e3a795e81f8822a01ac2bbf5a5",
+    "render_materials_legacy-textures_types_voronoi_minkowski2.jpg": "8720f6226443aa9c1bd056b73e752074507a6879e415867bc256067faa06376d",
+    "render_materials_legacy-textures_types_voronoi_minkowski4.jpg": "479b0844c8ccd8b6c50373011c6722fecbb3ad929a5b8fcfe3ceb8d44d4143cb",
+    "render_materials_legacy-textures_types_voronoi_panel.png": "73d816c180776d399776f7a1d96e0558d5e6314dcb078c0815c230dd53b7f04a",
+    "render_materials_legacy-textures_types_wood_panel.png": "ca8c5eede0358014f8028acbaf9694c869c1acefcbbf73edb76ba2e332a564ee",
+    "render_materials_line-art_panel.png": "62045d331ad6d754326a86c865ea447f4580d3d0ff7fa3f51a87ddd61c9e6820",
+    "node-types_ShaderNodeParticleInfo.webp": "7edc7b261102b91a6cca49dd60ed74491979b9cc5458a07faca814f8ee2c69fc",
+    "node-types_ShaderNodeOutputLight.webp": "2a521e3f7a492ccf9ea80bef8990ecf3eed9e8f8dba55135c1ffd90c2a630baf",
+    "node-types_ShaderNodeTexMagic.webp": "5393d05427d945b1152ff4191b6725f479222a62c5380643cd017e84f55bbed8",
+    "render_shader-nodes_textures_magic_example.jpg": "619f19fd8058346a4f4fe0ac2dfd1bdc72c17ab53e4245dc75e54464bdd65d35"
+  },
+  "manual_contact_sheets": {
+    "manual_sheet_01.png": "49975d01eb5cd13d0006e990a9c3802c77b8c4684556b5ba6a033a3b27d07bea",
+    "manual_sheet_02.png": "f067dcb7ed14e4955dafd68bcefe94e3c39568f9343ed1ca3eec1cb100202cfd"
+  }
+}

@@ -1,0 +1,22 @@
+# Define a controlled curved stem or segment
+
+- Scope: built-in Bezier Segment/Quadratic Bezier, Blender 5.2.0 LTS; numeric-only.
+- Cubic Bezier Segment takes Start, End and two handles in geometry coordinates.
+- POSITION handles are absolute; OFFSET handles are relative to their corresponding endpoints.
+- Convert a desired handle H at endpoint P with offset=H-P; do not reuse H unchanged.
+- Test: Start=(0,0,0), End=(1,0,1); absolute handles (0,1,0)/(1,1,0).
+- Equivalent offsets (0,1,0)/(0,1,-1) produced identical sampled positions.
+- Reusing absolute End Handle as offset overshot x to 1.279 m despite correct endpoints.
+- These metre-sized controls are diagnostics; derive real stem/trim dimensions from the target.
+- Despite source's 2D wording, tested 3D handles produced a nonplanar cubic path.
+- Quadratic Middle is a shaping control; Start=(0,0), Middle=(.5,1), End=(1,0) does not pass through Middle.
+- Cubic Resolution=16 gave 16 edges; quadratic 5/17 gave 5/17 edges in the tested controls.
+- Hero LOD (inference): intentional handles and tangent direction, enough evaluation for silhouette/clearance.
+- Ordinary LOD (inference): fewer samples while preserving endpoint and bulge constraints.
+- Background LOD (inference): simple approximate path, no hidden fine branch detail.
+- Failure: correct endpoints conceal wrong handle convention or overshooting bulge.
+- Visual question: is the whole curve inside intended clearance? If no, inspect handles/mode, not only endpoints.
+- No cubic/quadratic render or branch/junction continuity proof in this batch.
+- Sources: Bezier Segment, Quadratic Bezier; `../CURVE_BENDS_READING.md`.
+- Evidence: `../evidence/bends_summary_5_2_0.json`.
+- Pending: joining segments, general world transforms, degenerate/animated paths and botanical geometry.

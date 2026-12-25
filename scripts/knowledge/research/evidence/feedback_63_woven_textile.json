@@ -1,0 +1,45 @@
+{
+  "blender": "5.2.0 LTS",
+  "engine": "CYCLES",
+  "resolution": [
+    640,
+    480
+  ],
+  "swatch_m": [
+    0.57,
+    0.43
+  ],
+  "ortho_width_m": 0.7,
+  "yarn_pitch_m": 0.0032,
+  "bump_distance_m": 0.00041600000000000003,
+  "bump_strength": 0.34,
+  "controls": [
+    "muted_flat",
+    "contrast_flat",
+    "woven"
+  ],
+  "images_sha256": {
+    "muted_flat": "3eded63758a4711ac4d8562b25aa8ea5c524d3036bdca1633163d6fe767efb3c",
+    "contrast_flat": "d260922d605e4a29f0c891154b3388fad30f6f0409e124e26e3fd3a417ba48ed",
+    "woven": "d981ff5cf8e34753e290bc9beb479a94b334104b0cfadedaeff874857f4a5385"
+  },
+  "scene_sha256": "52f4b7cdbd58e5bb6e3a4a1e016eb9c5ce182a5d7bb0cff32816fd8f7cb9e0ef",
+  "central_crop": {
+    "bounds_xyxy": [
+      220,
+      190,
+      420,
+      290
+    ],
+    "metric": "Pillow 8-bit display luma standard deviation; includes lighting and folds",
+    "muted_flat": 11.9849,
+    "contrast_flat": 21.4255,
+    "woven": 21.3934,
+    "bump_control_mean_absolute_display_rgb_difference": [
+      0.7634,
+      0.80835,
+      0.8975
+    ]
+  },
+  "visual_reading": "The restored bands read clearly at full view. The extra height relief is subtle and is easiest to see on lit folds in the native-pixel comparison. Fringe was not tested."
+}

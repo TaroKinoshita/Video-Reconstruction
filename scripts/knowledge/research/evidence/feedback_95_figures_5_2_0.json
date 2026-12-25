@@ -1,0 +1,33 @@
+{
+  "scope": "Blender 5.2 Curves Sculpting, shared Brushes and painting foundations",
+  "manual_figure_sha256": {
+    "sculpt-paint_brush_brush-management_asset-operators.png": "c807140d10c601d5b683996d3febd12cf9d00a854fee8f677dfc13ec586358fa",
+    "sculpt-paint_brush_brush-management_mark-as-asset.png": "14036c81893916ecb742c2a303e1b0646e1bb51a960b16862ec02d7500b68816",
+    "sculpt-paint_sculpting_tool-settings_dyntopo_topology-rake.jpg": "55edc361e6e7c9dbe6303c6fc159f0ae36377f939ead5492162d4f8d335e707d",
+    "sculpt-paint_brush_cursor_panel.png": "eb58a37e9cbe28177464a05edf3e95fe22370e5bedf0ad165b4e711ad5655ed2",
+    "sculpt-paint_brush_falloff_brush-curve.png": "45a2df60920abed7d48454c82fc6dea9cb889c3b20ceaa6cb97f68ca1e8b44c5",
+    "sculpt-paint_brush_falloff_constant.png": "8da58c5b18369de856027692cb0189b9d939477734eac5bda7a845460b487a09",
+    "sculpt-paint_brush_falloff_invsquare.png": "fac497394a02dbfcd28f78721ce54c14c17d026f937cb0424443735ee74dc8cc",
+    "sculpt-paint_brush_falloff_linear.png": "b473fb91ffaeeba54539f9689e64a9ce307563524db92ceee592f22d84631a96",
+    "sculpt-paint_brush_falloff_root.png": "9bd15fe36bde5a03b82d1187667de4cbd593850bf26e1c546ce181ee0db6d51e",
+    "sculpt-paint_brush_falloff_sharp.png": "981de90003d7917489339c752fb5361876cc83989ddae4248e223ab43863902f",
+    "sculpt-paint_brush_falloff_sharper.png": "57a476a04b43fcf82edf0678470fb5acb30603c1ebd735632eb71efe57e302a3",
+    "sculpt-paint_brush_falloff_smooth.png": "ac602ea2a8e7856f9905110ca5e18f90d6aa7cc53cafd038c321f795e9e5ed8b",
+    "sculpt-paint_brush_falloff_smoother.png": "cf4306a32d57b9087c8a98675457b44add245b9426acfd6bdcce28eb0ebe19d7",
+    "sculpt-paint_brush_falloff_sphere.png": "5c02f1980e5e836d2e5c8fc185a2a6d10825d2af833d703cfe825798de1d2d68",
+    "sculpt-paint_brush_introduction_brush-asset-shelf.png": "9bfe2d6c40f790f1443e99c0c2bcf7cc51a10f5b467383a8715406cf9fbe7194",
+    "sculpt-paint_brush_introduction_brush-tool.png": "72296e9b753fae91a312ea5679ba1b4b87a3a5ce569571abb575f48af01910e8",
+    "sculpt-paint_brush_stroke_stroke-panel.png": "d1dab23166accb49a895ad31ba28ad9388dba8341529f38c9025422211489570",
+    "sculpt-paint_brush_texture_ui-example.jpg": "131e303f1482a1e06a9d01460daadc9bb174be56d6029e712ee4fd79a9beb7de",
+    "sculpt-paint_brush_introduction_border-select.png": "ce41624e0b93d037d4aaad5a5a6dc5949a5c15246c6efcc93fdfb27aa608c573",
+    "sculpt-paint_brush_introduction_face-select-hidden.png": "74caa565f87ca3090fbc513f2c1c2a0bc1db397f0768f4c4768a82808876e5ca",
+    "sculpt-paint_brush_introduction_face-select.png": "4ff9b67708dc843ab5cf016b3b9f9fd53f0e7201161f49f1c291b813d8bc07ba",
+    "sculpt-paint_brush_introduction_select.webp": "180491e1775b40b3771b9ef02a470f090e9b7d7c55e9485bd431f564617bab8e",
+    "sculpt-paint_brush_introduction_vertex-select.png": "a96241e5172a56aa9df3f1f1b69342eca83af82d63180fd92a2a50f4cf0e1121"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "a97eae37927a53bc31010967d426301c9eb26516ccc5e2faf87effdfac4296f8",
+    "manual_02.png": "24449847bf0fa5fa964d5d7046a816978c6d97af6e1ec1f7b08a344bc14abb80",
+    "manual_03.png": "d7244a199a9aa77cc668c91bb1948ba7f9e41044024ca5c2f874511e06a1a677"
+  }
+}

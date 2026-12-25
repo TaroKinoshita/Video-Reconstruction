@@ -1,0 +1,58 @@
+[
+  {
+    "page": "modeling/geometry_nodes/curve/index.html",
+    "findings": "Curve-only nodes require a curve component. An earlier modifier can expose the curve as mesh geometry, in which case Mesh to Curve may be required. The index distinguishes evaluated reads, sampling, editing and topology."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/operations/index.html",
+    "findings": "The operations index separates conversion, attachment, fill/fillet, sampling density and trim/reverse. A cord sweep is a geometry conversion after defining a valid route."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/operations/deform_curves_on_surface.html",
+    "findings": "Transforms each root from original to evaluated surface using implicit Curves surface and UV inputs, rest_position and curve-domain surface_uv_coordinate. Subdivision UV smoothing can invalidate root correspondence; the page advises UV Smooth None. This root-driven deformation is distinct from fitting every piping point."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/operations/subdivide_curve.html",
+    "findings": "Adds control points after each point by Cuts, with a field evaluated at the preceding point. Bézier and poly shapes stay unchanged. Resample instead converts to poly, so choose based on required spline editability."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/read/curve_tilt.html",
+    "findings": "Tilt is a per-control-point angle in radians about the tangent, interpolated for evaluated Bézier/NURBS points. A circular pipe profile does not need a tilt adjustment to orient its cross-section."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/read/index.html",
+    "findings": "The index separates tangent, tilt, handle and endpoints from length, spline parameter, cyclic status, resolution, and NURBS values."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/read/nurbs_order.html",
+    "findings": "Reads the built-in nurbs_order per spline. Higher order broadens control-point influence. The output is zero for non-NURBS curves."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/read/nurbs_weight.html",
+    "findings": "Reads per-control-point nurbs_weight, where larger values pull the curve nearer the control point. Non-NURBS returns zero."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/read/spline_resolution.html",
+    "findings": "Spline resolution applies to NURBS, Bézier and Catmull-Rom. It does not insert points into a poly spline or a Bézier segment bounded by Vector handles. Add actual route samples for tight curvature when using poly."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/sample/sample_curve.html",
+    "findings": "Sample by distance or normalized factor, optionally accumulating across all splines in spreadsheet order. Sample outputs interpolate across neighboring evaluated points and include tangent and normal. The illustration maps Mesh Line Z to factor and uses Position to place each mesh sample."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/topology/curve_of_point.html",
+    "findings": "Maps a point index to its spline index and zero-based local index. Use the point-domain context when relying on the implicit index."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/topology/index.html",
+    "findings": "Groups point ownership, neighboring offsets and per-curve point retrieval. These are control-point topology operations rather than geometric nearest-surface queries."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/topology/offset_point_in_curve.html",
+    "findings": "Moves from a control point by a signed offset on the same spline. Only closed splines wrap beyond their end. Check Is Valid Offset for open seam paths."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/topology/points_of_curve.html",
+    "findings": "Returns a point index from one curve and its total point count. Weights can redefine sort order; an oversized sort index wraps. Default context uses the curve domain."
+  }
+]

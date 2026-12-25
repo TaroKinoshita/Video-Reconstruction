@@ -1,0 +1,8 @@
+{
+  "transport": "MCP stdio",
+  "query": "motion blur transform versus deformation shutter length",
+  "card": "motion_blur_transform_and_deformation",
+  "scope": "tested_runtime_engine_only",
+  "evidence_reference": "evidence/feedback_25_renders_5_2_0.json#/width_measurement",
+  "model_calls": 0
+}

@@ -1,0 +1,34 @@
+{
+  "pages": {
+    "modeling/meshes/editing/mesh/transform/bend.html": "82bac5c9005345d5bccc1f0dc2ad543f77dda1d8cb1b3e33c7efe7d24141b256",
+    "modeling/meshes/editing/mesh/transform/shear.html": "8ef3fadc0cd2e5ca42f6a4a7e87db05b9d2f666295ed71cf9e838a57bf829536",
+    "modeling/geometry_nodes/mesh/primitives/grid.html": "9e5809f4b1169e421033ec3e744fe9ef96869c74a3e4ca89422537d9adcef478",
+    "modeling/geometry_nodes/instances/randomize_transforms.html": "8013396b9ff6d6f49e33f73b02392a5c48c5289f4c94fcefba308e5dde991152",
+    "modeling/geometry_nodes/instances/instance_on_elements.html": "866383d52306e762520a811408fd27c446e9c72844e107354e15ca66ed6fee7e",
+    "modeling/curves/properties/active_spline.html": "4779e9ede533a0fad86d39a66b0da98daf1f63d6f3dd0170a328131f11240b9b"
+  },
+  "figures": {
+    "modeling_meshes_editing_mesh_transform_bend_example-clamp-1.png": "edf156964940c3f4c4ed3e9346e1a2642f1b6ec6dda2d78a85fe3454143de27d",
+    "modeling_meshes_editing_mesh_transform_bend_example-clamp-2.png": "92c142eaa018627d072a4012db66f1f6fe1f2119a0e6dde44cfcc3e72ea83226",
+    "modeling_meshes_editing_mesh_transform_bend_example-clamp-3.png": "e7aa9240bf1c4856c2434aae2d9d2362a3a86b5671809051dbe5006697bc006b",
+    "modeling_meshes_editing_mesh_transform_bend_example-usage.png": "a44f925ebb9aba0ab7797ccb299adc60687b91a124be328424f00b0dd15bb0ee",
+    "modeling_meshes_editing_mesh_transform_shear_tool.png": "bc7dbeb4e60cab09a50022eab824178593f2d84484e3accfe083032dd36387a7",
+    "modeling_meshes_editing_mesh_transform_shear_operator.png": "8271ac1093fc7adfc0aad16a44d862a618c8812c3bf69218966f6d893dab4812",
+    "node-types_GeometryNodeMeshGrid.webp": "ece8edb838e8ec37a38e4a8c0b561c3fdefab75d41ab6cf0280fa19fc69c82ca",
+    "node-types_GeometryNodeRandomizeTransforms.webp": "01665293810c3c83274718d65b4703968871361ef7747be9a4ef273a0f125d46",
+    "node-types_GeometryNodeInstanceOnElements.webp": "a163a79eb78c3b53e52c46bae16056ae9487f954fbfc23c2716d9c383799e3ee",
+    "modeling_curves_properties_active-spline_nurbs-default.png": "18ec5bb797e0e0427f6a90fb9dc67a0362dbe0a2c859d9c0799dd8177b9008d7",
+    "modeling_curves_properties_active-spline_nurbs-cyclic.png": "24c16e2c2047fd9240ed023b53ff94566be903f51fde503f2ea12cf51053a8cc",
+    "modeling_curves_properties_active-spline_panel-poly.png": "167913f5609a82df6f209765d3ffdb73ffbfadae0be8944b03bacd92314d9d01",
+    "modeling_curves_properties_active-spline_panel-bezier.png": "7bce01caa8d9039f8bdc3c3d899775d26e50b11f350e298c02f0b02efbdb3840",
+    "modeling_curves_properties_active-spline_panel-nurbs.png": "6df469808db40c778651022069b2c016709f04a23cfa6583cbadf3335d1ea8bc",
+    "modeling_curves_properties_active-spline_nurbs-endpoint.png": "5d154f141bc141e555c8be336c4ae0b5cf8e0569506a49ec535a993b1bc47d51",
+    "modeling_curves_properties_active-spline_nurbs-order.png": "1a4d2cea2bf527403e3173194076659799dda61cf3e1b08fcff10766d12eb34d"
+  },
+  "contact_sheets": {
+    "source_0.png": "f786540467cebcdeffdf5b222197b8a0957467e2c206c43bc499ab71e2d05e71",
+    "source_1.png": "3d19e442aa88f6cfb703eda552d443979b534245844601665cdd676b1af4c6cf",
+    "source_2.png": "d83a8488e73ec48192918bb2b0ffb6c74536c8e3b169ebfe66ff9eecde4df81e"
+  },
+  "new_full_text_articles": 6
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F36",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Thirteen shader entries and eight figures, plus one base-color-preserving velvet wear technique.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "velvet_local_nap_wear",
+      "card": "cards/velvet_local_nap_wear.md",
+      "card_sha256": "7ca4abcadd3e201e21fb07b416b7c221320ae0facbf4be19bc6b3934f34cebdc",
+      "tags": [
+        "velvet seat",
+        "upholstery sheen",
+        "rubbed nap",
+        "preserve base color",
+        "wear mask"
+      ],
+      "search_phrases": [
+        "velvet looks pale mint",
+        "green velvet looks pale",
+        "rubbed velvet loses its sheen"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Velvet looks pale mint",
+        "No variation on the rubbed upholstery"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Fixed Cycles CPU beauty renders and mask diagnostic on one cushion at 640 by 480.",
+      "mandatory_conditions": [
+        "Validate the intended Base Color and Sheen Tint on intact material in the same camera and light.",
+        "Use a named point-domain Float mask feeding only bounded Sheen Weight. Verify the authored region with a diagnostic.",
+        "Compare intact and worn target pixels while keeping color, lighting and geometry fixed."
+      ],
+      "application_checks": [
+        "Validate the intended Base Color and Sheen Tint on intact material in the same camera and light.",
+        "Use a named point-domain Float mask feeding only bounded Sheen Weight. Verify the authored region with a diagnostic.",
+        "Compare intact and worn target pixels while keeping color, lighting and geometry fixed."
+      ],
+      "detail_notes": "FEEDBACK_36_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_36_READING.md",
+      "source_sha256": {
+        "render/shader_nodes/shader/principled.html": "6817840f5f56fa56dc6fbf75b6cb7d4eeb1eab57069bcb33fb14a4ba01cd3f04",
+        "render/shader_nodes/shader/sheen.html": "cbc2d57c1d7bf2a48af463b90e3b8f0d81283f6326cded2b52aa04ab7e9ec01d",
+        "render/shader_nodes/input/attribute.html": "562938a0665ef6008040302c87195cef0cd08b76f1c09c2298c325fa50bb79b0",
+        "render/shader_nodes/output/aov.html": "e5b5baf7af6c864ca0b604c1a18be0004a7ee8722c64ceb0a03ec2682daa5b99"
+      },
+      "claims": [
+        {
+          "id": "local-sheen-attenuation",
+          "statement": "The named mask reduced front-lip brightness while keeping the same Base Color and preserving the untouched top patch.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_36_renders_5_2_0.json#/cases",
+          "supporting_evidence_refs": [
+            "evidence/feedback_36_renders_5_2_0.json#/records",
+            "evidence/feedback_36_renders_5_2_0.json#/emissive_mask_patches"
+          ]
+        }
+      ]
+    }
+  ]
+}

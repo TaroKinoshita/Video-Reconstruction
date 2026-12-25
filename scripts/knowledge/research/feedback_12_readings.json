@@ -1,0 +1,9 @@
+[
+  {"page":"render/shader_nodes/input/constant/index.html","findings":"Index of Boolean, Color, Integer, Menu, Value and Vector nodes, grouped as inputs to other nodes. Inspect the individual pages and active node tree before choosing socket types."},
+  {"page":"render/shader_nodes/input/constant/boolean.html","findings":"Provides a constant true/false Boolean from a single property with no input sockets. The image shows a checkbox and a Boolean output."},
+  {"page":"render/shader_nodes/input/constant/color.html","findings":"Outputs a constant color chosen with the picker. Dragging a color into a node editor creates a Color node and retains alpha when supplied, with alpha 1 for a source without it. The illustrated RGB node has an RGBA output."},
+  {"page":"render/shader_nodes/input/constant/integer.html","findings":"Provides one integer value with no inputs. The documented output is Integer, distinct from the floating-point Value node."},
+  {"page":"render/shader_nodes/input/constant/menu.html","findings":"Outputs a selection whose available items come from a compatible connected menu socket. A predefined enum or a custom Menu Switch can provide those options. The disconnected screenshot shows an undefined menu."},
+  {"page":"render/shader_nodes/input/constant/value.html","findings":"Outputs one floating-point constant. The Compositor figure shows one control feeding multiple sockets. An intervening Math node can make dependent values proportional instead of equal."},
+  {"page":"render/shader_nodes/input/constant/vector.html","findings":"Outputs a fixed 2-, 3- or 4-component vector. The sidebar Dimensions control determines which of X, Y, Z and W are available. The screenshot shows the three-component form; uses include a direction, coordinate or offset."}
+]

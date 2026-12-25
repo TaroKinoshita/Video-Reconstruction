@@ -1,0 +1,27 @@
+# Symmetric solid part: a correct plane before more detail
+
+- Status: Mirror seam/reference/copy-count mechanisms checked in Blender 5.2.0; selected seam cases rendered.
+- Use for: one symmetric structural part, not independent props that need separate transforms.
+- Start: model half the part; place seam vertices exactly on the intended plane; avoid an internal cap at that seam.
+- Diagnostic half: `0.8 × 0.5 × 0.9` units; dimensions are illustrative, not furniture standards.
+- Add `obj.modifiers.new(name, 'MIRROR')`; set `use_axis=(True,False,False)` for the X-normal plane.
+- The plane passes through the object origin, unless `mirror_object` supplies a different position/orientation.
+- Keep a meaningful hinge/editing pivot; use a reference Empty when moving the object origin would break that purpose.
+- Set `use_mirror_merge=True` and a deliberate `merge_threshold`; position the seam instead of hiding a large gap with tolerance.
+- `use_clip=True` constrains Edit Mode transformations; it did not repair the probe's already distant seam.
+- Merge disabled leaves duplicate seam vertices even with Clipping enabled.
+- At identity scale, the tested threshold compared the mirrored pair: distances to the plane double into pair distance.
+- Use `use_bisect_axis`/`use_bisect_flip_axis` only when intentionally choosing a source side; their corner cases remain untested.
+- Add downstream detail after checking symmetry/seam. The rendered example used Mirror → Bevel without applying either.
+- Two active axes produce four total copies; three produce eight, before merges. They are still one owner object.
+- Important LOD (inference): inspect the seam, opposite side, silhouette, and downstream detail close-up.
+- Ordinary LOD (inference): simplify the source while preserving symmetry and intended closure.
+- Background LOD (inference): retain a correct plane and closure; extra segments cannot compensate for a wrong center.
+- Failure: doubled/offset structure → inspect origin/reference axes, source side, and overlap before adding subdivisions.
+- Failure: crack at center → inspect actual pair distance, Merge, and topology; Clipping alone is insufficient.
+- Mirrored vertex groups need matching left/right names and an existing empty counterpart; not validated by these shape tests.
+- Check: is the intended center continuous in the render? If no, fix the source seam and merge settings.
+- Check: is the reflected side placed correctly from another angle? If no, fix the plane/reference, not the camera.
+- Source: `modeling/modifiers/generate/mirror.html`; related Object Origin page.
+- Evidence: `../evidence/construction_probe_5_2_0.json`, `../evidence/construction_input_tolerance_5_2_0.json`, rendered `mirror_comparison.png`.
+- Limits: rotated/nonuniform/parented references, UV/UDIM, group weights, and animated editing are not fully tested.

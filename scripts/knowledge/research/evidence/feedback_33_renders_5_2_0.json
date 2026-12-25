@@ -1,0 +1,94 @@
+{
+  "version": "5.2.0 LTS",
+  "resolution": [
+    640,
+    480
+  ],
+  "engine": "CYCLES",
+  "reopened": true,
+  "cases": {
+    "flat": {
+      "frame": 1,
+      "pin_drift_m": 0.0,
+      "center": [
+        0.30000001192092896,
+        0.0,
+        0.8799999952316284
+      ],
+      "min_free_edge_z_m": 0.8725000023841858,
+      "arm_core_vertices": 0,
+      "frozen_max_error_m": 0.0,
+      "vertices": 841
+    },
+    "no_collision": {
+      "frame": 72,
+      "pin_drift_m": 0.0,
+      "center": [
+        0.029786543920636177,
+        -8.461958350380883e-05,
+        0.5163559913635254
+      ],
+      "min_free_edge_z_m": 0.1980726420879364,
+      "arm_core_vertices": 239,
+      "frozen_max_error_m": 0.0,
+      "vertices": 841
+    },
+    "contact": {
+      "frame": 72,
+      "pin_drift_m": 0.0,
+      "center": [
+        0.19890819489955902,
+        0.0006374618387781084,
+        0.688616156578064
+      ],
+      "min_free_edge_z_m": 0.3148959279060364,
+      "arm_core_vertices": 0,
+      "frozen_max_error_m": 0.0,
+      "vertices": 841
+    }
+  },
+  "records": [
+    {
+      "case": "flat",
+      "image": "runs/knowledge_pilot/feedback_33/flat.png",
+      "sha256": "8d4b9c861a48bceb7d41bcf186bed7ffc8cd339b07ce345264f4d09b1f2a4d58",
+      "render_invocations": 1
+    },
+    {
+      "case": "no_collision",
+      "image": "runs/knowledge_pilot/feedback_33/no_collision.png",
+      "sha256": "18328c30aa943be51c5e67fb0157021f42d9b1e830cc9b22a2bfe56961b9a43a",
+      "render_invocations": 1
+    },
+    {
+      "case": "contact",
+      "image": "runs/knowledge_pilot/feedback_33/contact.png",
+      "sha256": "84f8ed68e1bd1490c93f4d480197ec4fb2a783b40380d3e83891f71ed3beeb55",
+      "render_invocations": 1
+    }
+  ],
+  "blend_sha256": "bd404b7e14a22aca7830a7013a396de7052aecb2cdf98d44f61f0b41f692a684",
+  "script_sha256": "77c7371d3f9a3ec7cb192294d9edba2af6f900935645c9e040b523ae237c46c6",
+  "measurement_scope": "Sampled world-space vertices in the central arm region, not a surface intersection proof.",
+  "visual_reading": "Flat control floats above the arm. With collision disabled, cloth emerges below the arm. With collision enabled, it drapes continuously over the outer radius.",
+  "manual_figure_sha256": {
+    "physics_soft-body_introduction_windcone.jpg": "9c639c2deddb98aa930e9412bd3351c4c353e4e367b52c92f8475ccfd7f248d0",
+    "physics_soft-body_collision_cube-plane-1.png": "2655e4864f7278509cd4aa92531e51e2e4368c0bd08cf3047b9588cab4ad1417",
+    "physics_soft-body_collision_cube-plane-2.png": "9fb15ff3e44c2560aa38da8500cdf978c33e9a1ac86241d35634ab3b82ec4248",
+    "physics_soft-body_examples_physics-cache-goal.png": "93d77732b5592b22b36f493b0cdbc113e4b435917a26b14b27098ebe6d332966",
+    "physics_soft-body_examples_physics-edges-self.png": "68568d1c150edaeefdbdc2615b3e8704dc4fa4671ba549f6409f67def7c6a5ab",
+    "physics_soft-body_examples_scene-ready.png": "c1eb1015348e126b8c7ae8e0d7c041244fa611bba7baa2878731147dc54fc94b",
+    "physics_soft-body_forces_interior_quadvstri-bending-001.png": "fde612bd9e765e49282248a36ebb2bd783985e55f05d545ac911198f8da488a1",
+    "physics_soft-body_forces_interior_quadvstri-bending-101.png": "2317f3162b65584884f7a903e9b707f9736a72eb841364904a73818793f4c59b",
+    "physics_soft-body_forces_interior_quadvstri-bending-high-101.png": "00090351eaa33f260f43fd2c814d4191af06fc3fed5b7cb8cfe277c20e8b997c",
+    "physics_soft-body_forces_interior_quadvstri-sb-001.png": "531853ee77cb34d30ec8dd978fb8204c2518ee82f433ff5db194b52ce1e227fc",
+    "physics_soft-body_forces_interior_quadvstri-sb-036.png": "bbd99fd2432aa2fc3da44011af40fa8100e824a1137944f86b552863878ceb25",
+    "physics_soft-body_forces_interior_quadvstri-sb-401.png": "057eeb7f54f7b4eb505e0d2d0b15d7eda363c49ca82c872fcad27207e198ce42",
+    "physics_soft-body_forces_interior_quadvstri-sb-bs-036.png": "e882abafd3806cc1ac6c1cbd30d1e31dcd55142a12a5774c472c9d670c892a9f",
+    "physics_soft-body_forces_interior_quadvstri-sb-bs-401.png": "7231aa653c1c7b598851aaff6d8d62efc2d86ab3af50eb4865aa213e80508e13",
+    "physics_soft-body_forces_interior_quadvstri-sb-sq-036.png": "de831d82db5d0c124ae86ecb0a48859894acb6e9ecacce6c8ecd088e58fad7e3",
+    "physics_soft-body_forces_interior_quadvstri-sb-sq-401.png": "bd676cc2afd3916ea3a1f17e93bbfac2b233f6a15a69024c4520ccf5422149e1",
+    "node-types_GeometryNodeArray.webp": "a8449d558bb47df20c6592bd1182d1bc03c32f03afede079700db32443e1cd15"
+  },
+  "manual_contact_sheets": {}
+}

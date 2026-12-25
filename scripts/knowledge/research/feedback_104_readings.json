@@ -1,0 +1,74 @@
+[
+  {
+    "page": "editors/preferences/addons.html",
+    "findings": "Use Preferences Add-ons to search, enable, and inspect bundled or installed modules. Install from Disk accepts an extension ZIP or legacy .py/.zip, and a legacy install still requires enabling. Refresh Local rescans modules and metadata. An enabled add-on may expose additional preferences whose features are initially off; inspect the console if activation fails. Loose-file legacy add-ons can be discovered from an addons subdirectory of a configured Script Directory after restart."
+  },
+  {
+    "page": "editors/preferences/animation.html",
+    "findings": "Animation preferences cover timeline grid, timecode, View Frame zoom range and optional negative frames. Negative frames can affect audio and export. Default Key Channels apply without a keying set. Only Insert Needed can separately constrain manual and automatic keying, while Only Insert Available limits Auto Keying to pre-existing F-Curves. Visual Keying captures constraint-driven motion. Defaults for interpolation, handles and smoothing affect newly created keys or curves as documented."
+  },
+  {
+    "page": "editors/preferences/developer_tools.html",
+    "findings": "Developer Extras reveals Developer Tools. Its options expose legacy undo, engine and viewport diagnostics, asset debugging, full disk rescans when asset indexing is off, and a way to suspend automatic library override resync for legacy troubleshooting."
+  },
+  {
+    "page": "editors/preferences/editing.html",
+    "findings": "Link Materials To determines whether a newly assigned material belongs to the object or shared object data, as shown by the two hierarchies. Copy on Duplicate decides which data-block types become independent. New objects can align to world, view or cursor axes and optionally enter Edit Mode. The page also covers cursor surface projection, annotations, custom weight colors, Grease Pencil movement thresholds and text/node editing defaults."
+  },
+  {
+    "page": "editors/preferences/experimental.html",
+    "findings": "The Experimental page describes incomplete options for Daily Builds. The supplied screenshot illustrates one configuration and is insufficient to identify options installed in a particular build."
+  },
+  {
+    "page": "editors/preferences/extensions.html",
+    "findings": "Extensions can be installed from the browser, inside Blender, or from a ZIP. Disk install uses a local repository and does not receive remote updates. Refresh Remote checks releases; Refresh Local rescans installed modules. Remote repositories can check for updates at startup. Local repositories can be User or System, with System used for bundled deployments. Disabling an extension is reversible; repository removal offers a separate option that deletes its files."
+  },
+  {
+    "page": "editors/preferences/file_paths.html",
+    "findings": "Double slash resolves to the current blend-file's directory. File Paths distinguishes temporary files, Render Output, Render Cache and Cycles .tx Texture Cache. A nonexistent temporary directory falls back to the system directory. Script Directory subfolders startup, addons, modules and presets have distinct discovery rules and path changes require restart. External editor settings supply program and path/line/column arguments. The screenshot is a location guide; current asset libraries have their own Preferences section."
+  },
+  {
+    "page": "editors/preferences/index.html",
+    "findings": "The Preferences index routes persistence and searching to the introduction, then lists Interface, Viewport, Lights, Editing, Animation, extensions, add-ons, asset libraries, input, keymap, system and file settings."
+  },
+  {
+    "page": "editors/preferences/input.html",
+    "findings": "Emulate Numpad maps ordinary number keys to numpad actions. Emulate 3 Button Mouse uses Alt-LMB and can conflict with existing Alt-LMB shortcuts. Continuous Grab wraps relative inputs but is disabled per absolute tablet action. Release Confirms changes transform confirmation. Windows tablets can use Windows Ink or Wintab if pressure needs troubleshooting. Drag and motion thresholds, touchpad gestures and NDOF device navigation are configured separately."
+  },
+  {
+    "page": "editors/preferences/interface.html",
+    "findings": "Interface controls scale, line width, Developer Extras, tooltips, hidden data-block search, area controls, color-picker arrangement and temporary editor behavior. Translation has separate toggles for Interface, Tooltips and New Data. Developer Extras exposes operator search, Python command copying and debug UI. The five picker figures show HSV/HSL circle and different square channel layouts. Status Bar options include scene statistics, duration, memory and Blender version."
+  },
+  {
+    "page": "editors/preferences/introduction.html",
+    "findings": "Open Preferences with Ctrl-Comma. By default changes save at exit; disabling Auto-Save Preferences exposes Save Preferences. Revert loads the saved profile. Load Factory Preferences temporarily disables session autosave and leaves startup-file settings to File > Defaults. Preferences search excludes Extensions and Add-ons, which each have their own search."
+  },
+  {
+    "page": "editors/preferences/keymap.html",
+    "findings": "The default Blender keymap is used in the manual. Compare presets and filter by operator name or key binding. Tool Keys Immediate runs the operation while Active Tool selects the toolbar tool. Mouse selection, Spacebar, Tab, MMB and the Alt transform navigation option can change documented gestures. Keymap entries contain operator ID, input event, modifiers and defaults. Export can include all entries or modified assignments only. Custom mappings may need adjustment across versions."
+  },
+  {
+    "page": "editors/preferences/lights.html",
+    "findings": "Studio Lights illuminate Solid View and support up to four enabled/configurable source slots with at least one active. MatCaps can use multilayer OpenEXR with diffuse and specular layers; ordinary images provide diffuse only. HDRI preferences manage environments for Material Preview or supported rendered viewport settings."
+  },
+  {
+    "page": "editors/preferences/navigation.html",
+    "findings": "Turntable keeps the horizon upright and Trackball permits arbitrary roll. Orbit Around Selection uses different centers in Object, Edit/Pose and Paint modes. Auto Perspective switches between axis-aligned orthographic and orbiting perspective. Auto Depth pairs with Zoom to Mouse Position. View smoothing, step angle, zoom modes and Fly/Walk defaults are separate controls."
+  },
+  {
+    "page": "editors/preferences/save_load.html",
+    "findings": "Save Modified Images offers Ask Every Time, Always Save and Never Save when saving the blend-file. Temporary Render Result and Viewer output can be lost when replaced or closed. Save Versions creates numbered adjacent backups, while Auto Save writes temporary recoverable copies. Relative Paths, Compress File and Load UI are defaults. Auto Run Python Scripts and Excluded Paths govern automatic script execution from files. The screenshot illustrates a profile, not a universal default backup count."
+  },
+  {
+    "page": "editors/preferences/system.html",
+    "findings": "Cycles Render Devices sets compute availability such as CPU, CUDA, OptiX, HIP, oneAPI and Metal. Display Graphics separately sets OpenGL/Vulkan and the Vulkan display device, with restart required. Device-specific ray tracing and memory sharing depend on support. Global Undo also controls Adjust Last Operation. Shader compilation process/thread options depend on backend and platform. Video Sequencer Memory Cache Limit covers the Movie Clip Editor as well; Sound settings here are for live playback rather than export."
+  },
+  {
+    "page": "editors/preferences/themes.html",
+    "findings": "Themes customize editor colors and point sizes. Save Theme writes an XML preset, Install loads one, and Reset restores the default colors. The reference shows the themes panel and a Blender Light workspace."
+  },
+  {
+    "page": "editors/preferences/viewport.html",
+    "findings": "Viewport Preferences control text overlays, FPS smoothing, axis gizmos, display antialiasing and wire quality. Texture Limit Size reduces displayed texture resolution; anisotropic filtering improves oblique texture sampling. Clip Alpha affects viewport display. GPU Subdivision can interpolate normals and tangents differently from the CPU path, so shading can change."
+  }
+]

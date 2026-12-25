@@ -1,0 +1,10 @@
+{
+  "transport": "MCP stdio",
+  "query": "bevel preserve narrow strip near support edge",
+  "card": "bevel_preserve_narrow_panel_strip",
+  "evidence_references": [
+    "evidence/feedback_20_geometry_5_2_0.json#/measurement_summary",
+    "evidence/feedback_21_renders_5_2_0.json#/dark_inlay_band"
+  ],
+  "model_calls": 0
+}

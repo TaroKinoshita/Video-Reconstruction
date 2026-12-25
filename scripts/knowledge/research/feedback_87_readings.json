@@ -1,0 +1,62 @@
+[
+  {
+    "page": "grease_pencil/modes/draw/tools/arc.html",
+    "findings": "Drag endpoints and adjust the arc using one cyan control before confirmation. Shift constrains arc shape, Alt draws from the center and M flips. E extends the endpoint into a connected arc. Subdivisions set point density and the illustrated profile controls thickness from start to end."
+  },
+  {
+    "page": "grease_pencil/modes/draw/tools/box.html",
+    "findings": "Drag a rectangle and refine its endpoints using the yellow handles. Shift constrains a square and Alt draws from the center. Subdivisions, the thickness profile, F and Shift-F change sampling or appearance before confirming."
+  },
+  {
+    "page": "grease_pencil/modes/draw/tools/brush.html",
+    "findings": "Selecting a Draw brush asset activates the freehand tool. Shift temporarily toggles stabilization, Alt constrains horizontal or vertical marks and Ctrl switches to the chosen eraser. The spiral figures show the stabilizer cursor leading the stroke. B removes points in a rectangular area."
+  },
+  {
+    "page": "grease_pencil/modes/draw/tools/circle.html",
+    "findings": "Drag the bounds of an oval, then refine using the yellow handles. Shift constrains a circle and Alt draws from the center. Point count and thickness or opacity are adjustable before committing."
+  },
+  {
+    "page": "grease_pencil/modes/draw/tools/curve.html",
+    "findings": "Creates a Bézier-style curve with two cyan control handles. Shift uses a single control, Alt starts from a center point, and E adds connected curved segments before confirmation. The supplied profiles show one-sided and two-sided taper."
+  },
+  {
+    "page": "grease_pencil/modes/draw/tools/erase.html",
+    "findings": "Dissolve fades or thins under the eraser before deletion, Point removes individual points, and Stroke removes a complete touched stroke. The visual comparisons distinguish a softened end, point removal and removal of entire parallel lines."
+  },
+  {
+    "page": "grease_pencil/modes/draw/tools/eyedropper.html",
+    "findings": "Samples visible viewport colors into a material, palette or brush. Within material sampling, click for Stroke, Shift-click for Fill and Shift-Ctrl-click for both. Dragging averages the colors sampled along the pointer path."
+  },
+  {
+    "page": "grease_pencil/modes/draw/tools/fill.html",
+    "findings": "Delaunay computes a region from stroke geometry and is independent of viewport raster resolution. Pixel rasterizes boundaries and flood fills. Check direction, eligible layers, boundary types and transparency threshold before increasing gap closure. Alt-click draws a manual guide, and Pixel Radius joins nearby ends while Extend prolongs them to close a region. The output is a new closed filled stroke."
+  },
+  {
+    "page": "grease_pencil/modes/draw/tools/index.html",
+    "findings": "Routes the Draw Mode freehand, erasing, fill, trimming and color-sampling tools, primitive stroke tools and single-key interpolation."
+  },
+  {
+    "page": "grease_pencil/modes/draw/tools/interpolate.html",
+    "findings": "Drag between existing keys to place one breakdown at the chosen factor. Check layer scope, selected strokes, eligible breakdowns, flip mode and smoothing. The documented type priority is NURBS, Bézier, Catmull-Rom, then Polyline. More smoothing can lose shape fidelity."
+  },
+  {
+    "page": "grease_pencil/modes/draw/tools/line.html",
+    "findings": "Drag a segment, refine endpoints and confirm. Shift snaps horizontally, vertically or to 45-degree increments and Alt draws from its center. E extends a connected segment before confirmation. The thickness profile controls taper along the stroke."
+  },
+  {
+    "page": "grease_pencil/modes/draw/tools/polyline.html",
+    "findings": "After dragging the first segment, add more segments by clicking points before confirmation. Shift constrains direction and the profile adjusts thickness across the connected stroke, as shown in the tapered zigzags."
+  },
+  {
+    "page": "grease_pencil/modes/draw/tools/trim.html",
+    "findings": "A gesture chooses stroke spans to erase, and intersections determine where trimming stops. Threshold sets intersection sensitivity and Flat Caps controls the new ends. The figures show removal of part of the inner loop and crossing segment."
+  },
+  {
+    "page": "grease_pencil/modes/object/index.html",
+    "findings": "Routes Grease Pencil Object Mode image tracing from an Image Empty."
+  },
+  {
+    "page": "grease_pencil/modes/object/trace_image.html",
+    "findings": "Converts an Image Empty into strokes, with the option to preserve the empty by creating a new object. High input resolution can generate dense strokes. Radius and color threshold affect the output. Turn Policy resolves ambiguous connections using foreground, background, direction or local frequency. Single mode traces one image, and Sequence can trace a chosen frame or all frames where Trace Frame is zero."
+  }
+]

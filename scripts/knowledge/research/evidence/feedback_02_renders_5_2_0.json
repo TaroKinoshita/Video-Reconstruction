@@ -1,0 +1,94 @@
+{
+  "records": [
+    {
+      "case": "room_scale",
+      "image": "runs/knowledge_pilot/feedback_02/room_scale.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "resolution": [
+        800,
+        600
+      ],
+      "samples": 32,
+      "seed": 7,
+      "sha256": "9a0a1d71e363fa752befb3d0999ddae7b3a5bc2cf7451f4f430bc04c1a7149a2"
+    },
+    {
+      "case": "detail_weave",
+      "image": "runs/knowledge_pilot/feedback_02/detail_weave.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "resolution": [
+        800,
+        600
+      ],
+      "samples": 32,
+      "seed": 7,
+      "sha256": "0c5391062fa77a8ded71ff2579d0cea7a2ae37c8047b39b545fd08fb6a1b11ed"
+    },
+    {
+      "case": "detail_print_only",
+      "image": "runs/knowledge_pilot/feedback_02/detail_print_only.png",
+      "render_invocations": 1,
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "resolution": [
+        800,
+        600
+      ],
+      "samples": 32,
+      "seed": 7,
+      "sha256": "9fd16353d5ad8c4b65f30545cf3015e2c2a5d7953ffa63747c5df2893181023a"
+    }
+  ],
+  "surfaces": {
+    "Rug": {
+      "dimensions": [
+        2.0999999046325684,
+        1.399999976158142,
+        0.02199999988079071
+      ],
+      "pattern_pitch_m": 0.34,
+      "atlas_pixels": [
+        1008,
+        672
+      ],
+      "packed": true,
+      "uv": "MotifUV",
+      "bump_connected": true
+    },
+    "PrintedPaper": {
+      "dimensions": [
+        4.199999809265137,
+        0.11999999731779099,
+        2.4000000953674316
+      ],
+      "pattern_pitch_m": 0.46,
+      "atlas_pixels": [
+        2016,
+        1152
+      ],
+      "packed": true,
+      "uv": "MotifUV",
+      "bump_connected": false
+    }
+  },
+  "saved_file_reopened": true,
+  "scope": "Synthetic repeat, horizontal rug and vertical wallpaper diagnostic.",
+  "matched_detail_difference": {
+    "mean_absolute_rgb_8bit": 0.5955326388888889,
+    "p95_absolute_channel_8bit": 2.0,
+    "max_absolute_channel_8bit": 11,
+    "fraction_pixels_max_channel_gt_3": 0.0013583333333333334
+  },
+  "source_sha256": {
+    "src/vrecon/scene/manual_pattern_feedback.py": "b573e8b02a76f703e4ed77e738cf8a45719a3763b9c7762378f6ffe62cec4bf3",
+    "src/vrecon/scene/manual_feedback_01.py": "91ff5843b0683bf0600992365a0103c98242224ebf22ab697eaebeef871230c4"
+  },
+  "blend_sha256": "96b6cd827b8e649067dc9301e0870f274989305b055eabe14bd6c04f773e030d"
+}

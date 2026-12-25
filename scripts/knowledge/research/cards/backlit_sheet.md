@@ -1,0 +1,22 @@
+# Diffusely transmitting sheet surface
+
+- Status: opaque, mixed Translucent and white Transparent on one static folded sheet rendered in Blender 5.2.0 Cycles.
+- Keep each intended curtain/leaf/paper prop separate and editable. Construct required thickness/hem/shape independently of the shader.
+- Diagnostic sheet: width 2, height 1.8 scene units, 40 × 24 quad grid with analytic folds; not a Cloth simulation or product standard.
+- `ShaderNodeBsdfTranslucent` provides Lambertian diffuse transmission through Color/Normal, not glass IOR/refraction.
+- Tested graph: Principled BSDF → Mix Shader first input; Translucent → second input; Mix → Material Output Surface.
+- Set Mix input Factor 0.65 for the diagnostic, meaning 65% second shader; this is not measured cloth transmittance.
+- Duplicate Shader sockets require indices/identifiers; current Factor identifier is Fac despite display name Factor.
+- Base color (0.12,0.025,0.045), Roughness 0.7; Translucent Color (0.65,0.35,0.23) is deliberately warm.
+- Compared under fixed rear/front lights: mixed sheet brightens diffusely; pure white Transparent disappears and exposes the sharp background.
+- Component colors and scattering change together in this recipe; do not infer a calibrated scalar brightness relationship.
+- Mixing BSDFs is not automatically an ordered physical layer stack or simulated fiber volume.
+- Important LOD (inference): refine required folds, thickness, seams and silhouette; fit diffuse transmission to reference lighting.
+- Ordinary LOD (inference): retain recognizable folds/surface response with simpler geometry and moderate shader complexity.
+- Background LOD (inference): simplify tiny weave while preserving meaningful shape, closure/editability and light response.
+- Failure: sharp background visible through supposed diffuse cloth → inspect Transparent versus Translucent rather than only opacity.
+- Failure: overly bright sheet → inspect component color, mixing and actual lights before changing exposure.
+- Check: does backlighting illuminate the sheet without unintended clear-through visibility? If no, repair material model/light setup.
+- Sources: Translucent BSDF, Mix Shader; prior Transparent and Light Paths reading.
+- Evidence: `../evidence/cloth_renders_5_2_0.json`; `translucency_comparison.png`.
+- Limits: Cloth pinning/collision/cache, weave, thickness-dependent transmission, EEVEE and all-view production behavior pending.

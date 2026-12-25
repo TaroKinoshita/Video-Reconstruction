@@ -1,0 +1,28 @@
+# Solid wall with an editable opening
+
+- Status: closed wall/cylinder Boolean probes and front/rear opening renders checked in Blender 5.2.0.
+- Start: a consistently oriented closed wall solid and a separate closed cutter extending through its thickness.
+- Diagnostic dimensions: wall `2.2 × 0.32 × 1.7`, cutter radius `0.32`, 32 sides; illustrative geometry, not building standards.
+- Add `obj.modifiers.new(name, 'BOOLEAN')`; set `operation='DIFFERENCE'`, `operand_type='OBJECT'`, and `object=cutter`.
+- Tested solver identifiers: `FLOAT`, `EXACT`, `MANIFOLD`; the old `FAST` identifier is not in this runtime's enum.
+- Use a solver appropriate to geometry; the simple closed specimen worked with all three, without establishing a speed ranking.
+- General nonmanifold input is not guaranteed. Manifold has the documented/tested special case Difference with a plane.
+- A plane's orientation determines the retained half; that exception does not validate arbitrary open cutters.
+- Exact `material_mode='INDEX'` maps cutter face slot indices onto target slots; out-of-range indices fall back to the first target material.
+- Exact `material_mode='TRANSFER'` used the cutter's orange material on the probe's cut faces.
+- Inspect evaluated materials; nondestructive evaluation did not permanently expand the probe wall's original one-slot mesh list.
+- Set `cutter.hide_render=True` when it is a construction helper; preserve it as an editable modifier operand.
+- `display_type='WIRE'` alone did not hide the solid cutter from the camera render.
+- The example keeps Boolean → Bevel editable; inspect small opening edges after both operations.
+- Add frame, glass, door or other intended parts separately. One perforated wall is not a complete enclosed scene.
+- Important LOD (inference): inspect curved cutter resolution, opening profile/thickness, cut-face material and opposite view.
+- Ordinary LOD (inference): reduce unnecessary cutter divisions only while keeping the required opening silhouette.
+- Background LOD (inference): use a simpler opening if evidence permits; preserve walls/closures and meaningful holes.
+- Failure: filled-looking hole → check cutter render visibility as well as Boolean settings.
+- Failure: facets on curved opening → inspect actual cutter geometry; smoothing normals cannot change a polygonal outline.
+- Failure: damaged or missing faces → inspect topology/orientation/overlap and solver; don't enable Hole Tolerant indiscriminately.
+- Check: is the opening visibly through the intended thickness from both sides? If no, fix cutter depth, geometry and visibility.
+- Check: is the cut-face material correct? If no, distinguish Index mapping from Transfer and check source face slots.
+- Source: `modeling/modifiers/generate/booleans.html`; related Assignment and Viewport Display pages.
+- Evidence: `../evidence/construction_probe_5_2_0.json`, `../evidence/construction_renders_5_2_0.json`; `boolean_comparison.png` and rear image.
+- Limits: coplanar/self-intersecting degeneracy, collection operands, mixed solver options, production curvature and performance remain unvalidated.

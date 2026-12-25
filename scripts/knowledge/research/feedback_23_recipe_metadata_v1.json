@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F23",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Ten Object editing pages and one measured Laplacian Deform anchor recipe.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "laplacian_deform_anchor_transfer",
+      "card": "cards/laplacian_deform_anchor_transfer.md",
+      "card_sha256": "86a64c791c401cd33ecdd4c0160c1abe35102d1681076de71ef0808088e5dbc8",
+      "tags": [
+        "laplacian deform anchor drift",
+        "propagate hook boundary motion",
+        "bound deform anchor rail"
+      ],
+      "search_phrases": [
+        "laplacian deform anchor drift"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "A Hook moves the border without moving the middle of a mesh",
+        "Fixed Laplacian anchors shift after binding"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "NOT_APPLICABLE",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "9 by 7 quad grid, Hook and bound Laplacian Deform, one moved pose and five iterations.",
+      "mandatory_conditions": [
+        "Confirm a populated anchor group and the intended rest pose before binding after the Hook.",
+        "Compare evaluated positions with and without the solver at the same controller pose.",
+        "Measure fixed and moved anchor errors against the intended tolerance and confirm the binding after reopening."
+      ],
+      "application_checks": [
+        "Confirm a populated anchor group and the intended rest pose before binding after the Hook.",
+        "Compare evaluated positions with and without the solver at the same controller pose.",
+        "Measure fixed and moved anchor errors against the intended tolerance and confirm the binding after reopening."
+      ],
+      "detail_notes": "FEEDBACK_23_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_23_READING.md",
+      "source_sha256": {
+        "modeling/modifiers/deform/laplacian_deform.html": "90608cf61458907426cce5d9441115c9293df69e9ab7f3fc5239f689c0eb26ad",
+        "modeling/modifiers/deform/hooks.html": "60e84aa2275117405a5282b6e361727504b712b8c0345171e6df1d1c8c8a557d"
+      },
+      "claims": [
+        {
+          "id": "interior-motion-and-anchor-error",
+          "statement": "The bound solver transferred the rail move into the interior and allowed small positional errors on both anchor rails.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/feedback_23_geometry_5_2_0.json#/measurement_summary",
+          "supporting_evidence_refs": [
+            "evidence/feedback_23_geometry_5_2_0.json#/direct",
+            "evidence/feedback_23_geometry_5_2_0.json#/bound"
+          ]
+        }
+      ]
+    }
+  ]
+}

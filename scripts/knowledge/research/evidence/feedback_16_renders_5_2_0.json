@@ -1,0 +1,141 @@
+{
+  "records": [
+    {
+      "case": "open_unglazed",
+      "image": "runs/knowledge_pilot/feedback_16/open_unglazed.png",
+      "panes_hidden": true,
+      "pane_visible_shadow": true,
+      "drawn": false,
+      "render_invocations": 1,
+      "sha256": "09c6721159aa598014842eeed86e632681bfcf4fd3e776a01712dcb173667461"
+    },
+    {
+      "case": "open_clear",
+      "image": "runs/knowledge_pilot/feedback_16/open_clear.png",
+      "panes_hidden": false,
+      "pane_visible_shadow": true,
+      "drawn": false,
+      "render_invocations": 1,
+      "sha256": "3e037a1434bd8dfe927f681c8eba8adf840959639a85c6ee81e513f356fa12f0"
+    },
+    {
+      "case": "open_override",
+      "image": "runs/knowledge_pilot/feedback_16/open_override.png",
+      "panes_hidden": false,
+      "pane_visible_shadow": false,
+      "drawn": false,
+      "render_invocations": 1,
+      "sha256": "0c6ccec07b41c2245c6b86527f8f5845fce81b90a76e6a6b2d3606d9a46f6361"
+    },
+    {
+      "case": "drawn_override",
+      "image": "runs/knowledge_pilot/feedback_16/drawn_override.png",
+      "panes_hidden": false,
+      "pane_visible_shadow": false,
+      "drawn": true,
+      "render_invocations": 1,
+      "sha256": "735aaff9db153d2052ac466be2ceefd700ac9c022720bed9bc7047f8882b6daf"
+    }
+  ],
+  "reopened": {
+    "panes": [
+      "ReadingRoomPane_0_0",
+      "ReadingRoomPane_0_1",
+      "ReadingRoomPane_1_0",
+      "ReadingRoomPane_1_1"
+    ],
+    "visible_shadow": true,
+    "curtains": "open"
+  },
+  "versions": {
+    "blender": "5.2.0 LTS",
+    "engine": "CYCLES",
+    "device": "CPU"
+  },
+  "samples": 8,
+  "diffuse_bounces": 4,
+  "transmission_bounces": 12,
+  "ior": 1.45,
+  "pane_thickness_m": 0.006,
+  "display_rgb_samples": {
+    "regions_xyxy": {
+      "aperture": [
+        212,
+        166,
+        273,
+        194
+      ],
+      "floor_patch": [
+        275,
+        358,
+        302,
+        369
+      ],
+      "near_curtain": [
+        292,
+        156,
+        303,
+        186
+      ],
+      "lamp_wall": [
+        558,
+        253,
+        583,
+        285
+      ]
+    },
+    "cases": {
+      "open_unglazed": {
+        "aperture": 59.72833723653396,
+        "floor_patch": 85.28395061728395,
+        "near_curtain": 81.22323232323232,
+        "lamp_wall": 145.68541666666667
+      },
+      "open_clear": {
+        "aperture": 101.20491803278688,
+        "floor_patch": 50.190796857463525,
+        "near_curtain": 61.653535353535354,
+        "lamp_wall": 145.69791666666666
+      },
+      "open_override": {
+        "aperture": 105.21975019516003,
+        "floor_patch": 104.79685746352413,
+        "near_curtain": 113.41111111111111,
+        "lamp_wall": 145.86833333333334
+      },
+      "drawn_override": {
+        "aperture": 129.2660031225605,
+        "floor_patch": 39.75757575757576,
+        "near_curtain": 131.5161616161616,
+        "lamp_wall": 145.87083333333334
+      }
+    }
+  },
+  "blend_sha256": "9df640427c947ca8a081cb281dad64916f16c6db3e03f21458a86bd77fc82528",
+  "inputs_sha256": {
+    "src/vrecon/scene/manual_reading_room_glazing.py": "bc4bf9decfe75aafc8cba1d620da1f766c9695980bf9cbdba14696b1856e24e4",
+    "src/vrecon/scene/manual_reading_room_curtains.py": "4ab8901ce88b2e412739de71fbf5705b4fb4726dabd46991cf5a8495381b5fd5",
+    "src/vrecon/scene/manual_feedback_01.py": "91ff5843b0683bf0600992365a0103c98242224ebf22ab697eaebeef871230c4",
+    "runs/knowledge_pilot/feedback_10/reading_room_curtains.blend": "1894c10bff905746fa50ce82c3e57d3c6fabd7c30ab2bc494ee94546e7e3c3cf"
+  },
+  "manual_figure_sha256": {
+    "modeling_meshes_editing_face_flip-tessellation_after.png": "291da837ff59d80b12de3bd04c54e3a3124482ef103530da2fd0727318de61f3",
+    "modeling_meshes_editing_face_flip-tessellation_before.png": "b0a920e2cf1a7be159a0b54dd99512f50f0a96f4b0a560fe1fa68c7ac1430cfe",
+    "modeling_meshes_editing_face_intersect-boolean_example.png": "1878d101741689c67353ec643a627683b3458c95590bdecd66ac49412001a1ba",
+    "modeling_meshes_editing_face_intersect-knife_after.png": "450c5bf453e738062abd59d7baffe12b4247842bab7827ff2942ee1f495f0c88",
+    "modeling_meshes_editing_face_intersect-knife_before.png": "323c8a76fa5198a0bcabcbab92cbc32ad62ca6b3f4047d1610f042403bf96fde",
+    "modeling_meshes_editing_face_intersect-knife_separate-all.png": "7bdd3d16066091b4ddd953376fa6ff11d35c5bb4da95ad63887d4e53b9a66b6a",
+    "modeling_meshes_editing_face_intersect-knife_separate-cut.png": "1edd0c5b3c3482e17d778b0fe8cbc9e40fedb0395b2513b86470e8515728f82f",
+    "modeling_meshes_editing_face_intersect-knife_separate-merge.png": "4e4539a4970ec9be21a814560b7061fd6e46b353a77068594c2ca41f438f1df2",
+    "modeling_meshes_editing_face_poke-faces_after.png": "7a34fd8b782287fb4f83e1576027ac1d88e8257097dbf71d333c6861f32aa3a6",
+    "modeling_meshes_editing_face_poke-faces_before.png": "af2df574e5dbfd12614ec567fe6d35aa0477248b1828b7dcec86ce4ffef9fa8a",
+    "modeling_meshes_editing_face_poke-faces_offset.png": "8fb8ceb52a4cde4ecbcf64c54f8c0a04a5f9004eac9a7ec013795d19409b68ab",
+    "modeling_meshes_editing_face_weld-edges-faces_after.png": "db5e11cadd3087b38859cc56781a39d1dfb9e219483782edf00b7e5c6ab618cf",
+    "modeling_meshes_editing_face_weld-edges-faces_before.png": "853ae9d8d7a13e3c7ccd48fcb5ab862a78cb8df673fd142734730b0cd7fd7fde"
+  },
+  "manual_contact_sheets": {
+    "manual_0.png": "924a3e1e645c0bf680ce1eb3d3742946d21882d238eed5d327a563892fcb3c1b",
+    "manual_1.png": "0b4b35bc777bff313c17a1ce8ecfc709c0f7f6c87470bbca23658fb593949493",
+    "manual_2.png": "a9716ecf82dda6d3535c4acd1030381104a133cfecdca8ef65f63e8c03bf35da"
+  }
+}

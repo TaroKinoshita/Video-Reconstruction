@@ -1,0 +1,42 @@
+[
+  {
+    "page": "modeling/geometry_nodes/instances/index.html",
+    "findings": "Instance tools separate creating or extracting instances, realizing them, reading their transforms/references/bounds, and changing their transforms. Ordinary linked book Objects with shared meshes were used in the fixture; Geometry Nodes instances were read as a separate approach."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/text/index.html",
+    "findings": "The text index separates formatting, joining, matching, trimming/slicing, conversions, glyph curves and special characters. This groups future spine typography inputs and geometry output by function."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/text/string_to_curves.html",
+    "findings": "String to Curves reuses one curve per unique glyph and outputs per-character instances with line, word and pivot fields. The Truncate mode emits leftover text, which the illustration feeds to a second fit-to-box node before Fill Curve. Review font, line spacing and text box before realizing glyphs for unique local edits."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/text/join_strings.html",
+    "findings": "The vertical order of the multi-input links defines concatenation order. A delimiter is inserted between inputs. Pass the Special Characters Line Break output for multiline typography."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/text/format_string.html",
+    "findings": "Dynamic formatting inputs are Float, Integer or String. Named sockets require unique identifiers and unnamed placeholders come first. Python-like formatting covers padding and decimal precision but not conversions, attribute access, percent formatting, locale or grouping. The large figure shows a frame socket formatting a CSV filename and a joined directory being passed to Import CSV."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/text/trim_string.html",
+    "findings": "Trim repeatedly removes a set of individual boundary characters rather than a substring. Start and End can be enabled separately. Whitespace broadens the removed set; internal characters are preserved."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/text/special_characters.html",
+    "findings": "This input-free node exposes line-break and tab strings. The screenshot confirms the two sockets. Use line break as a delimiter or replacement for editable multiline labels."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/text/set_string_case.html",
+    "findings": "The Case menu converts alphabetic text to uppercase or lowercase. The screenshot shows Uppercase. This is a string transform before glyph generation, not a font size or layout control."
+  },
+  {
+    "page": "scene_layout/object/properties/index.html",
+    "findings": "The properties index links transforms, parent inverse, relation and collection panels, instance sources, visibility, Viewport Display and line art. Object display color and the material assigned to mesh faces are separate sources."
+  },
+  {
+    "page": "scene_layout/object/properties/instancing/index.html",
+    "findings": "Object vertex and face instancers duplicate the owner's children on mesh geometry. Collection instancing uses an Object transform and can be animated or overridden. The manual links Geometry Nodes Instance on Points for flexible placement. Neither is identical to separate linked-mesh objects sharing source geometry."
+  }
+]

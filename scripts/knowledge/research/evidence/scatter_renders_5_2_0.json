@@ -1,0 +1,1151 @@
+{
+  "records": [
+    {
+      "case": "scatter_random",
+      "image": "runs/manual_5_2/experiments/scatter_06/scatter_random_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view": "AgX",
+      "denoising": "CPU OIDN",
+      "render_invocations": 1,
+      "parameters": {
+        "distribution": "RANDOM",
+        "seed": 7,
+        "density": 18,
+        "distance_min": null,
+        "scale_range": [
+          0.7,
+          1.25
+        ],
+        "variation_seed": 13,
+        "realize_node": false,
+        "instance_count": 94,
+        "mesh_snapshot": {
+          "vertices": 0,
+          "faces": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0,
+          "bounds": null,
+          "materials": [],
+          "material_face_counts": {},
+          "instances": [
+            [
+              -1.291711,
+              0.302853,
+              0
+            ],
+            [
+              -1.242505,
+              0.505987,
+              0
+            ],
+            [
+              -1.208582,
+              0.081166,
+              0
+            ],
+            [
+              -1.191776,
+              0.856727,
+              0
+            ],
+            [
+              -1.173051,
+              0.035828,
+              0
+            ],
+            [
+              -1.155892,
+              -0.11944,
+              0
+            ],
+            [
+              -1.140379,
+              0.357496,
+              0
+            ],
+            [
+              -1.12958,
+              0.24739,
+              0
+            ],
+            [
+              -1.032815,
+              0.047923,
+              0
+            ],
+            [
+              -1.027847,
+              0.037582,
+              0
+            ],
+            [
+              -1.024557,
+              0.811843,
+              0
+            ],
+            [
+              -1.024441,
+              0.424641,
+              0
+            ],
+            [
+              -0.956758,
+              -0.296386,
+              0
+            ],
+            [
+              -0.807875,
+              -0.666852,
+              0
+            ],
+            [
+              -0.80246,
+              -0.05442,
+              0
+            ],
+            [
+              -0.741922,
+              -0.844937,
+              0
+            ],
+            [
+              -0.708423,
+              0.548,
+              0
+            ],
+            [
+              -0.676384,
+              0.865357,
+              0
+            ],
+            [
+              -0.656252,
+              0.359377,
+              0
+            ],
+            [
+              -0.646523,
+              0.711027,
+              0
+            ],
+            [
+              -0.637446,
+              -0.735448,
+              0
+            ],
+            [
+              -0.610936,
+              -0.090788,
+              0
+            ],
+            [
+              -0.580507,
+              0.70457,
+              0
+            ],
+            [
+              -0.505993,
+              0.640793,
+              0
+            ],
+            [
+              -0.479957,
+              -0.71788,
+              0
+            ],
+            [
+              -0.454439,
+              0.510848,
+              0
+            ],
+            [
+              -0.424288,
+              0.465466,
+              0
+            ],
+            [
+              -0.392218,
+              0.156318,
+              0
+            ],
+            [
+              -0.327003,
+              -0.896092,
+              0
+            ],
+            [
+              -0.30457,
+              0.629861,
+              0
+            ],
+            [
+              -0.250795,
+              0.234935,
+              0
+            ],
+            [
+              -0.242815,
+              -0.808516,
+              0
+            ],
+            [
+              -0.168922,
+              -0.844356,
+              0
+            ],
+            [
+              -0.168291,
+              0.623964,
+              0
+            ],
+            [
+              -0.109304,
+              0.506323,
+              0
+            ],
+            [
+              -0.095932,
+              0.737757,
+              0
+            ],
+            [
+              -0.095628,
+              0.48515,
+              0
+            ],
+            [
+              -0.084484,
+              0.707161,
+              0
+            ],
+            [
+              -0.004876,
+              0.999087,
+              0
+            ],
+            [
+              0.009151,
+              -0.982523,
+              0
+            ],
+            [
+              0.016332,
+              0.562903,
+              0
+            ],
+            [
+              0.051346,
+              0.06758,
+              0
+            ],
+            [
+              0.05894,
+              0.936117,
+              0
+            ],
+            [
+              0.095628,
+              0.388003,
+              0
+            ],
+            [
+              0.114561,
+              -0.112891,
+              0
+            ],
+            [
+              0.175362,
+              -0.841252,
+              0
+            ],
+            [
+              0.180407,
+              -0.752872,
+              0
+            ],
+            [
+              0.185299,
+              0.986857,
+              0
+            ],
+            [
+              0.202103,
+              0.786428,
+              0
+            ],
+            [
+              0.210433,
+              -0.001164,
+              0
+            ],
+            [
+              0.230326,
+              0.339861,
+              0
+            ],
+            [
+              0.233362,
+              -0.339054,
+              0
+            ],
+            [
+              0.298814,
+              -0.823649,
+              0
+            ],
+            [
+              0.318109,
+              0.055774,
+              0
+            ],
+            [
+              0.331547,
+              -0.332498,
+              0
+            ],
+            [
+              0.339551,
+              0.859513,
+              0
+            ],
+            [
+              0.401687,
+              -0.190283,
+              0
+            ],
+            [
+              0.419362,
+              -0.627605,
+              0
+            ],
+            [
+              0.422834,
+              -0.436426,
+              0
+            ],
+            [
+              0.427011,
+              0.666635,
+              0
+            ],
+            [
+              0.458908,
+              0.966397,
+              0
+            ],
+            [
+              0.48005,
+              0.768383,
+              0
+            ],
+            [
+              0.486623,
+              -0.31165,
+              0
+            ],
+            [
+              0.503719,
+              0.195706,
+              0
+            ],
+            [
+              0.505655,
+              0.564253,
+              0
+            ],
+            [
+              0.507522,
+              -0.401135,
+              0
+            ],
+            [
+              0.550757,
+              -0.090524,
+              0
+            ],
+            [
+              0.557504,
+              0.065653,
+              0
+            ],
+            [
+              0.626675,
+              -0.975412,
+              0
+            ],
+            [
+              0.626892,
+              0.236823,
+              0
+            ],
+            [
+              0.637566,
+              0.441029,
+              0
+            ],
+            [
+              0.6431,
+              0.808452,
+              0
+            ],
+            [
+              0.687955,
+              -0.525755,
+              0
+            ],
+            [
+              0.712506,
+              0.976079,
+              0
+            ],
+            [
+              0.81831,
+              -0.632702,
+              0
+            ],
+            [
+              0.84931,
+              0.550044,
+              0
+            ],
+            [
+              0.888538,
+              -0.512793,
+              0
+            ],
+            [
+              0.90042,
+              0.676979,
+              0
+            ],
+            [
+              0.923028,
+              -0.105257,
+              0
+            ],
+            [
+              0.924402,
+              0.507999,
+              0
+            ],
+            [
+              0.960009,
+              0.526912,
+              0
+            ],
+            [
+              0.994006,
+              0.951385,
+              0
+            ],
+            [
+              1.00753,
+              0.371323,
+              0
+            ],
+            [
+              1.032637,
+              0.764695,
+              0
+            ],
+            [
+              1.051733,
+              0.263895,
+              0
+            ],
+            [
+              1.051918,
+              0.044054,
+              0
+            ],
+            [
+              1.07551,
+              -0.663203,
+              0
+            ],
+            [
+              1.118541,
+              -0.863198,
+              0
+            ],
+            [
+              1.147425,
+              -0.701692,
+              0
+            ],
+            [
+              1.184194,
+              0.388672,
+              0
+            ],
+            [
+              1.214449,
+              0.324553,
+              0
+            ],
+            [
+              1.2325,
+              0.644453,
+              0
+            ],
+            [
+              1.234482,
+              0.650878,
+              0
+            ],
+            [
+              1.23891,
+              0.056462,
+              0
+            ]
+          ],
+          "instance_count": 94
+        },
+        "editable_conversion": null
+      },
+      "production_preset": false,
+      "sha256": "b7827f65ebd33d9f6556bef40d24a51910d1a0390db7c9c05a552f7796184534"
+    },
+    {
+      "case": "scatter_poisson",
+      "image": "runs/manual_5_2/experiments/scatter_06/scatter_poisson_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view": "AgX",
+      "denoising": "CPU OIDN",
+      "render_invocations": 1,
+      "parameters": {
+        "distribution": "POISSON",
+        "seed": 7,
+        "density": 18,
+        "distance_min": 0.34,
+        "scale_range": [
+          0.7,
+          1.25
+        ],
+        "variation_seed": 13,
+        "realize_node": false,
+        "instance_count": 24,
+        "mesh_snapshot": {
+          "vertices": 0,
+          "faces": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0,
+          "bounds": null,
+          "materials": [],
+          "material_face_counts": {},
+          "instances": [
+            [
+              -1.291711,
+              0.302853,
+              0
+            ],
+            [
+              -1.191776,
+              0.856727,
+              0
+            ],
+            [
+              -1.027847,
+              0.037582,
+              0
+            ],
+            [
+              -0.956758,
+              -0.296386,
+              0
+            ],
+            [
+              -0.656252,
+              0.359377,
+              0
+            ],
+            [
+              -0.637446,
+              -0.735448,
+              0
+            ],
+            [
+              -0.610936,
+              -0.090788,
+              0
+            ],
+            [
+              -0.580507,
+              0.70457,
+              0
+            ],
+            [
+              -0.250795,
+              0.234935,
+              0
+            ],
+            [
+              -0.242815,
+              -0.808516,
+              0
+            ],
+            [
+              0.016332,
+              0.562903,
+              0
+            ],
+            [
+              0.051346,
+              0.06758,
+              0
+            ],
+            [
+              0.05894,
+              0.936117,
+              0
+            ],
+            [
+              0.175362,
+              -0.841252,
+              0
+            ],
+            [
+              0.233362,
+              -0.339054,
+              0
+            ],
+            [
+              0.458908,
+              0.966397,
+              0
+            ],
+            [
+              0.503719,
+              0.195706,
+              0
+            ],
+            [
+              0.505655,
+              0.564253,
+              0
+            ],
+            [
+              0.626675,
+              -0.975412,
+              0
+            ],
+            [
+              0.687955,
+              -0.525755,
+              0
+            ],
+            [
+              0.90042,
+              0.676979,
+              0
+            ],
+            [
+              0.923028,
+              -0.105257,
+              0
+            ],
+            [
+              1.118541,
+              -0.863198,
+              0
+            ],
+            [
+              1.184194,
+              0.388672,
+              0
+            ]
+          ],
+          "instance_count": 24
+        },
+        "editable_conversion": null
+      },
+      "production_preset": false,
+      "sha256": "8bf5132d5b3996a5fb504cfe81d509b686052ea4f96fd48529508b7edd74f497"
+    },
+    {
+      "case": "scatter_realized",
+      "image": "runs/manual_5_2/experiments/scatter_06/scatter_realized_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view": "AgX",
+      "denoising": "CPU OIDN",
+      "render_invocations": 1,
+      "parameters": {
+        "distribution": "POISSON",
+        "seed": 7,
+        "density": 18,
+        "distance_min": 0.34,
+        "scale_range": [
+          0.7,
+          1.25
+        ],
+        "variation_seed": 13,
+        "realize_node": true,
+        "instance_count": 0,
+        "mesh_snapshot": {
+          "vertices": 192,
+          "faces": 144,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "absolute_signed_volume": 0.10800319101913358,
+          "bounds": [
+            [
+              -1.370038,
+              -1.050211,
+              0
+            ],
+            [
+              1.260757,
+              1.051705,
+              0.374282
+            ]
+          ],
+          "materials": [
+            "ManualResearch_Ochre"
+          ],
+          "material_face_counts": {
+            "0": 144
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "editable_conversion": null
+      },
+      "production_preset": false,
+      "sha256": "5ccb2ab38de2162c9a9ccb7944b5deada5d7275831a28e905acc6152a0053c4b"
+    },
+    {
+      "case": "id_full",
+      "image": "runs/manual_5_2/experiments/scatter_06/id_full_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view": "AgX",
+      "denoising": "CPU OIDN",
+      "render_invocations": 1,
+      "parameters": {
+        "stable_id_before_deletion": true,
+        "delete_first": false,
+        "seed": 17,
+        "scale_range": [
+          0.6,
+          1.4
+        ]
+      },
+      "production_preset": false,
+      "sha256": "d43c26eb2b3ca17f2fe5e61833139e83eaa3845a5e17d9be3b2a75b6da50c753"
+    },
+    {
+      "case": "id_deleted",
+      "image": "runs/manual_5_2/experiments/scatter_06/id_deleted_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view": "AgX",
+      "denoising": "CPU OIDN",
+      "render_invocations": 1,
+      "parameters": {
+        "stable_id_before_deletion": true,
+        "delete_first": true,
+        "seed": 17,
+        "scale_range": [
+          0.6,
+          1.4
+        ]
+      },
+      "production_preset": false,
+      "sha256": "4d7ba575002a6e429bcd14348064e021af6d72d433dbac9c8936a3bed13421fe"
+    },
+    {
+      "case": "index_deleted",
+      "image": "runs/manual_5_2/experiments/scatter_06/index_deleted_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view": "AgX",
+      "denoising": "CPU OIDN",
+      "render_invocations": 1,
+      "parameters": {
+        "stable_id_before_deletion": false,
+        "delete_first": true,
+        "seed": 17,
+        "scale_range": [
+          0.6,
+          1.4
+        ]
+      },
+      "production_preset": false,
+      "sha256": "d066270fb2d89dbaaf0c2affaf3486ef44075ab5b0c7ff30e2076973e9620eab"
+    },
+    {
+      "case": "scatter_objects",
+      "image": "runs/manual_5_2/experiments/scatter_06/scatter_objects_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view": "AgX",
+      "denoising": "CPU OIDN",
+      "render_invocations": 1,
+      "parameters": {
+        "distribution": "POISSON",
+        "seed": 7,
+        "density": 18,
+        "distance_min": 0.34,
+        "scale_range": [
+          0.7,
+          1.25
+        ],
+        "variation_seed": 13,
+        "realize_node": false,
+        "instance_count": 0,
+        "mesh_snapshot": {
+          "vertices": 4,
+          "faces": 1,
+          "boundary_edges": 4,
+          "nonmanifold_edges": 4,
+          "absolute_signed_volume": 0,
+          "bounds": [
+            [
+              -1.3,
+              -1,
+              0
+            ],
+            [
+              1.3,
+              1,
+              0
+            ]
+          ],
+          "materials": [],
+          "material_face_counts": {
+            "0": 1
+          },
+          "instances": [],
+          "instance_count": 0
+        },
+        "editable_conversion": {
+          "generated_before": 24,
+          "owner_mesh_before": {
+            "vertices": 0,
+            "faces": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0,
+            "bounds": null,
+            "materials": [],
+            "material_face_counts": {},
+            "instances": [
+              [
+                -1.291711,
+                0.302853,
+                0
+              ],
+              [
+                -1.191776,
+                0.856727,
+                0
+              ],
+              [
+                -1.027847,
+                0.037582,
+                0
+              ],
+              [
+                -0.956758,
+                -0.296386,
+                0
+              ],
+              [
+                -0.656252,
+                0.359377,
+                0
+              ],
+              [
+                -0.637446,
+                -0.735448,
+                0
+              ],
+              [
+                -0.610936,
+                -0.090788,
+                0
+              ],
+              [
+                -0.580507,
+                0.70457,
+                0
+              ],
+              [
+                -0.250795,
+                0.234935,
+                0
+              ],
+              [
+                -0.242815,
+                -0.808516,
+                0
+              ],
+              [
+                0.016332,
+                0.562903,
+                0
+              ],
+              [
+                0.051346,
+                0.06758,
+                0
+              ],
+              [
+                0.05894,
+                0.936117,
+                0
+              ],
+              [
+                0.175362,
+                -0.841252,
+                0
+              ],
+              [
+                0.233362,
+                -0.339054,
+                0
+              ],
+              [
+                0.458908,
+                0.966397,
+                0
+              ],
+              [
+                0.503719,
+                0.195706,
+                0
+              ],
+              [
+                0.505655,
+                0.564253,
+                0
+              ],
+              [
+                0.626675,
+                -0.975412,
+                0
+              ],
+              [
+                0.687955,
+                -0.525755,
+                0
+              ],
+              [
+                0.90042,
+                0.676979,
+                0
+              ],
+              [
+                0.923028,
+                -0.105257,
+                0
+              ],
+              [
+                1.118541,
+                -0.863198,
+                0
+              ],
+              [
+                1.184194,
+                0.388672,
+                0
+              ]
+            ],
+            "instance_count": 24
+          },
+          "operator_result": [
+            "FINISHED"
+          ],
+          "created_count": 24,
+          "meshes_shared_with_source": true,
+          "modifier_remains": true,
+          "remaining_generated_instances": 24,
+          "explicit_repair": {
+            "generator_modifier_viewport_and_render_disabled": true,
+            "generator_owner_hide_render": true,
+            "remaining_generated_instances": 0,
+            "unique_prop_mesh_count": 24,
+            "source_mesh_users": 1,
+            "world_matrix_max_error": 1.4901161193847656e-07,
+            "materials_still_deliberately_shared": true,
+            "scope": "Local static Object Info references; owner retained as disabled construction root."
+          }
+        }
+      },
+      "production_preset": false,
+      "sha256": "a4c0128e2fae8c3e9d96625104cf7d9dca190498ea300fd7c0596a49f1c5c20c"
+    }
+  ],
+  "source_sha256": {
+    "src/vrecon/scene/manual_scatter.py": "0ea540855082608e0087d6dd4b28c559d915e97d45270edb92fe31dc8cddb63e",
+    "src/vrecon/scene/manual_layout.py": "ab9c43b062be1f9d97ffbb9262253ba539592a76ca31f13820be0bea83ef5d0f",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74"
+  },
+  "execution": "Unchanged ResearchScene/LayoutScene/update/instance_records extracted by AST; new module project imports removed; concatenated source directly submitted to Blender MCP.",
+  "source_figures_reviewed": {
+    "modeling/geometry_nodes/fields.html": {
+      "modeling_geometry-nodes_fields_title.png": "d66a4048d931957921c620502324a5eeba419558c960ccd14abd97300e4b37b9",
+      "modeling_geometry-nodes_fields_visualization.webp": "f9c00bbebef848479d99cf7a429cb3fb1b35419579f4ea2579470aa7b349ec6f",
+      "modeling_geometry-nodes_fields_flow-1.png": "ec5924f4a9568758bc0d9ed17a0c008a2004d0917f94781372d41841ae2035a8",
+      "modeling_geometry-nodes_fields_flow-2.png": "78e48281259cf234187a05c02a74076625d9936dc6a21e563c5a080f4dc198cf",
+      "modeling_geometry-nodes_fields_flow-3.png": "98665c6ca968346c2358a1f072e488c00cd0e3a73e7f7369f8e9f68f9168e146"
+    },
+    "modeling/geometry_nodes/point/distribute_points_on_faces.html": {
+      "node-types_GeometryNodeDistributePointsOnFaces.webp": "15ee7c8e77e7e73df713eb92b71fe38aebda51ea3d76e18d145ff6a9255b5ba6"
+    },
+    "modeling/geometry_nodes/utilities/random_value.html": {
+      "node-types_FunctionNodeRandomValue.webp": "ea006d875dba22bb5f027f61a4d1c7eb23a907689ad7063c39e74c2e1425cb46"
+    },
+    "modeling/geometry_nodes/geometry/write/set_id.html": {
+      "node-types_GeometryNodeSetID.webp": "46143e0a752d5d20ca7b922e0808672542edb02c310d2e45fafd5a21d1ba339b"
+    },
+    "modeling/geometry_nodes/geometry/read/id.html": {
+      "node-types_GeometryNodeInputID.webp": "ecf70b3cd7c841c41fa6a06c3cee3928473995a6fd558520c5a38fb215d97c81"
+    },
+    "modeling/geometry_nodes/geometry/read/input_index.html": {
+      "node-types_GeometryNodeInputIndex.webp": "0ae4eeb9142ceeb6e09b364cfb018d052feb9a58213de18f061f160a07289eef"
+    },
+    "modeling/geometry_nodes/instances/rotate_instances.html": {
+      "node-types_GeometryNodeRotateInstances.webp": "b42fe38ac37ac5ea7ec17d54d94c4d73ca78d84e661714dfd4a1435860a6c3f3"
+    },
+    "modeling/geometry_nodes/instances/scale_instances.html": {
+      "node-types_GeometryNodeScaleInstances.webp": "3c2e6ca7baeca0e214591fb6fb1aa5b55f0343fbe90238661d878af8720fd4e7"
+    },
+    "modeling/geometry_nodes/instances/instance_on_points.html": {
+      "node-types_GeometryNodeInstanceOnPoints.webp": "522004f8ecc242127dcc72928565fb5de2721c7aadf5b9fddc056931b5e7c598"
+    },
+    "modeling/geometry_nodes/instances/realize_instances.html": {
+      "node-types_GeometryNodeRealizeInstances.webp": "83a34618d01a5761106ea7223d28c404df5a6b975bd916ca0ba0300ff8b9d23e"
+    },
+    "modeling/geometry_nodes/input/scene/object_info.html": {
+      "node-types_GeometryNodeObjectInfo.webp": "6a309352ad9d800613607c5870f39e6b1843292d7a3cd4c47c14b8f20e857ac2"
+    },
+    "modeling/geometry_nodes/attribute/store_named_attribute.html": {
+      "node-types_GeometryNodeStoreNamedAttribute.webp": "2fff01729b7368deff8702a97a38824b20332538e090e37004b6f2384b2dcfa0"
+    },
+    "modeling/geometry_nodes/geometry/operations/delete_geometry.html": {
+      "node-types_GeometryNodeDeleteGeometry.webp": "4e2b6d132eb1b9f0a8b3ecf111419314f60574a0981fb605ffbdb0456455c760"
+    },
+    "modeling/geometry_nodes/geometry/read/named_attribute.html": {
+      "node-types_GeometryNodeInputNamedAttribute.webp": "e205ae05bc6ff14a76dbf8256f845da19be70df9b05646deb8a2f38a27864f52"
+    },
+    "modeling/geometry_nodes/utilities/math/compare.html": {
+      "node-types_FunctionNodeCompare.webp": "ddd81d820fc3bb63f17d8d9b24b49b568397a54ab080d70dd9f7c1d63d3bc90b",
+      "modeling_geometry-nodes_utilities_compare_direction.png": "372f8b8f50bb361da11d391e097c7d1eb34a2af3a12cca476d2bab4bf88d3019"
+    }
+  },
+  "comparisons_reviewed": {
+    "distribution_comparison.png": "e0422782df53dcbf52d2e268d55a411253a9cb384913e33392c636234e0cf658",
+    "identity_comparison.png": "ede4e7933d9a4d8a774e0f3d674a5a2bda3dcb3a6d4a5d40ddd842486755f828",
+    "realization_comparison.png": "8368520aaedff386e8a4f54f109d34fef27598bd1cb2c6d866ede26ac362a16b"
+  },
+  "final_state": {
+    "version": "5.2.0 LTS",
+    "scene": "Scene",
+    "filepath": "",
+    "object_count": 3,
+    "working_space": "Linear Rec.709",
+    "owned_research_blocks": {
+      "scenes": [],
+      "collections": [],
+      "objects": [],
+      "meshes": [],
+      "materials": [],
+      "lights": [],
+      "cameras": [],
+      "worlds": [],
+      "images": [],
+      "node_groups": []
+    }
+  },
+  "appearance_comparisons": {
+    "scatter_realized": {
+      "records": [
+        1,
+        2
+      ],
+      "max_absolute_byte_difference": 1,
+      "mean_absolute_byte_difference": 0.00018229166666666667,
+      "different_rgb_components": 105,
+      "scope": "Fixed-seed denoised display PNG comparison only; not a geometry/identity/performance certificate."
+    },
+    "scatter_objects": {
+      "records": [
+        1,
+        6
+      ],
+      "max_absolute_byte_difference": 1,
+      "mean_absolute_byte_difference": 0.00019270833333333333,
+      "different_rgb_components": 111,
+      "scope": "Fixed-seed denoised display PNG comparison only; not a geometry/identity/performance certificate."
+    }
+  },
+  "limits": [
+    "Seven actual renders/PNG outputs, CPU four threads, fixed 32 samples, seed 0, CPU OIDN/AgX, 480x400.",
+    "Same-runtime static local prototype, flat emitter and fixed six-point identity fixture; no semantic/cross-version/animation guarantee.",
+    "Spacing measures centers, not shape collision; density/scale/unit changes and arbitrary slopes/fields remain pending.",
+    "Realize node gives geometry inside one Object; Make Instances Real retained active GN until explicit shutdown; separate mesh copies verified locally.",
+    "No complete scene, production scatter/collision/LOD system, speed/memory or model-quality improvement claimed."
+  ]
+}

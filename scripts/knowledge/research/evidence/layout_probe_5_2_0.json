@@ -1,0 +1,169 @@
+{
+  "version": "5.2.0 LTS",
+  "scope": "Local static mesh/object/collection probes, not library or animation certification",
+  "sharing": {
+    "object_names": [
+      "ManualResearch_Original",
+      "ManualResearch_Copy",
+      "ManualResearch_Copy.001"
+    ],
+    "mesh_names": [
+      "ManualResearch_Original",
+      "ManualResearch_Original",
+      "ManualResearch_Original.001"
+    ],
+    "shared_mesh_users": 2,
+    "top_vertex_z": [
+      1.2999999523162842,
+      1.2999999523162842,
+      1
+    ],
+    "copied_mesh_material_was_shared": true,
+    "explicit_material_copy_is_independent": true,
+    "locked_location_changed_by_python": 1.5
+  },
+  "parenting": {
+    "keep_world_vertex_error": 0,
+    "parent_translation_vertex_error": 1.1920928955078125e-07,
+    "clear_inverse_moves_child": 3.1301041085957,
+    "parent_still_assigned": true
+  },
+  "shear": {
+    "unparent_restore_world_vertex_error": 0.16455385623285174,
+    "preserved_exact_shape": false,
+    "reason": "Sheared world matrix is not representable by standalone object location/rotation/scale"
+  },
+  "origin": {
+    "world_vertex_error_after_rebase": 5.960464477539063e-08,
+    "new_world_origin": [
+      0.2854127287864685,
+      0.45319297909736633,
+      0.10000000149011612
+    ]
+  },
+  "collections": {
+    "two_memberships_same_object": 2,
+    "one_link_removed_object_stays_in_scene": true,
+    "last_link_removed_stays_in_database": true,
+    "last_link_removed_absent_from_scene": true
+  },
+  "apply_scale": {
+    "operator_result": [
+      "FINISHED"
+    ],
+    "world_vertex_error": 0,
+    "scale_after": [
+      1,
+      1,
+      1
+    ],
+    "scope": "Unique local mesh, no modifiers/children; operator defaults explicitly overridden"
+  },
+  "realization": {
+    "before": [
+      {
+        "object": "ManualResearch_Base",
+        "matrix_world": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "object": "ManualResearch_Cap",
+        "matrix_world": [
+          [
+            1,
+            0,
+            0,
+            0.20000000298023224
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0.15000000596046448
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    ],
+    "operator_result": [
+      "FINISHED"
+    ],
+    "new_objects": [
+      {
+        "name": "ManualResearch_Base.001",
+        "mesh": "ManualResearch_Base",
+        "mesh_users": 2,
+        "parent": "ManualResearch_Instancer"
+      },
+      {
+        "name": "ManualResearch_Cap.001",
+        "mesh": "ManualResearch_Cap",
+        "mesh_users": 2,
+        "parent": "ManualResearch_Base.001"
+      }
+    ],
+    "remaining_generated_instances": 0,
+    "world_matrix_error": 0,
+    "geometry_still_shared": true,
+    "scope": "Local source collection, one level, two static mesh objects; both hierarchy flags enabled"
+  },
+  "assertions_passed": true,
+  "observed_on": "2026-12-06",
+  "source_sha256": {
+    "src/vrecon/scene/manual_layout.py": "ab9c43b062be1f9d97ffbb9262253ba539592a76ca31f13820be0bea83ef5d0f",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74"
+  },
+  "final_state": {
+    "version": "5.2.0 LTS",
+    "scene": "Scene",
+    "filepath": "",
+    "object_count": 3,
+    "working_space": "Linear Rec.709",
+    "owned_research_blocks": {
+      "scenes": [],
+      "collections": [],
+      "objects": [],
+      "meshes": [],
+      "materials": [],
+      "lights": [],
+      "cameras": [],
+      "worlds": [],
+      "images": []
+    }
+  }
+}

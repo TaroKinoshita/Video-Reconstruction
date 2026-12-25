@@ -1,0 +1,258 @@
+{
+  "version": "5.2.0 LTS",
+  "nodes": {
+    "GeometryNodePointsToCurves": {
+      "properties": {},
+      "inputs": [
+        {
+          "name": "Points",
+          "identifier": "Points",
+          "type": "GEOMETRY",
+          "hide_value": false,
+          "value": null
+        },
+        {
+          "name": "Curve Group ID",
+          "identifier": "Curve Group ID",
+          "type": "INT",
+          "hide_value": true,
+          "value": 0
+        },
+        {
+          "name": "Weight",
+          "identifier": "Weight",
+          "type": "VALUE",
+          "hide_value": true,
+          "value": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Curves",
+          "type": "GEOMETRY"
+        }
+      ]
+    },
+    "GeometryNodeSortElements": {
+      "properties": {
+        "domain": {
+          "value": "POINT",
+          "enum": [
+            "POINT",
+            "EDGE",
+            "FACE",
+            "CURVE",
+            "INSTANCE"
+          ]
+        }
+      },
+      "inputs": [
+        {
+          "name": "Geometry",
+          "identifier": "Geometry",
+          "type": "GEOMETRY",
+          "hide_value": false,
+          "value": null
+        },
+        {
+          "name": "Selection",
+          "identifier": "Selection",
+          "type": "BOOLEAN",
+          "hide_value": true,
+          "value": true
+        },
+        {
+          "name": "Group ID",
+          "identifier": "Group ID",
+          "type": "INT",
+          "hide_value": true,
+          "value": 0
+        },
+        {
+          "name": "Sort Weight",
+          "identifier": "Sort Weight",
+          "type": "VALUE",
+          "hide_value": true,
+          "value": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Geometry",
+          "type": "GEOMETRY"
+        }
+      ]
+    },
+    "GeometryNodeSampleIndex": {
+      "properties": {
+        "data_type": {
+          "value": "FLOAT",
+          "enum": [
+            "FLOAT",
+            "INT",
+            "BOOLEAN",
+            "FLOAT_VECTOR",
+            "FLOAT_COLOR",
+            "QUATERNION",
+            "FLOAT4X4",
+            "STRING",
+            "INT8",
+            "INT16_2D",
+            "INT32_2D",
+            "FLOAT2",
+            "FLOAT4",
+            "BYTE_COLOR"
+          ]
+        },
+        "domain": {
+          "value": "POINT",
+          "enum": [
+            "POINT",
+            "EDGE",
+            "FACE",
+            "CORNER",
+            "CURVE",
+            "INSTANCE",
+            "LAYER"
+          ]
+        },
+        "clamp": {
+          "value": false,
+          "enum": null
+        }
+      },
+      "inputs": [
+        {
+          "name": "Geometry",
+          "identifier": "Geometry",
+          "type": "GEOMETRY",
+          "hide_value": false,
+          "value": null
+        },
+        {
+          "name": "Value",
+          "identifier": "Value",
+          "type": "VALUE",
+          "hide_value": true,
+          "value": 0
+        },
+        {
+          "name": "Index",
+          "identifier": "Index",
+          "type": "INT",
+          "hide_value": false,
+          "value": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "VALUE"
+        }
+      ]
+    },
+    "GeometryNodeSetPosition": {
+      "properties": {},
+      "inputs": [
+        {
+          "name": "Geometry",
+          "identifier": "Geometry",
+          "type": "GEOMETRY",
+          "hide_value": false,
+          "value": null
+        },
+        {
+          "name": "Selection",
+          "identifier": "Selection",
+          "type": "BOOLEAN",
+          "hide_value": true,
+          "value": true
+        },
+        {
+          "name": "Position",
+          "identifier": "Position",
+          "type": "VECTOR",
+          "hide_value": true,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Offset",
+          "identifier": "Offset",
+          "type": "VECTOR",
+          "hide_value": false,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Geometry",
+          "type": "GEOMETRY"
+        }
+      ]
+    },
+    "GeometryNodeMeshToPoints": {
+      "properties": {
+        "mode": {
+          "value": "VERTICES",
+          "enum": [
+            "VERTICES",
+            "EDGES",
+            "FACES",
+            "CORNERS"
+          ]
+        }
+      },
+      "inputs": [
+        {
+          "name": "Mesh",
+          "identifier": "Mesh",
+          "type": "GEOMETRY",
+          "hide_value": false,
+          "value": null
+        },
+        {
+          "name": "Selection",
+          "identifier": "Selection",
+          "type": "BOOLEAN",
+          "hide_value": true,
+          "value": true
+        },
+        {
+          "name": "Position",
+          "identifier": "Position",
+          "type": "VECTOR",
+          "hide_value": true,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Radius",
+          "identifier": "Radius",
+          "type": "VALUE",
+          "hide_value": false,
+          "value": 0.05000000074505806
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Points",
+          "type": "GEOMETRY"
+        }
+      ]
+    }
+  },
+  "scene": "Scene",
+  "filepath": "",
+  "object_count": 3
+}

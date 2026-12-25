@@ -1,0 +1,884 @@
+{
+  "pages": [
+    {
+      "page": "modeling/modifiers/deform/lattice.html",
+      "inspect": [
+        "modeling_modifiers_deform_lattice_panel.png"
+      ],
+      "sha256": "f8c7e3743f8b6a358651d99e23f3e8c4c0d445054ac5e279d1bc0e82ad7a1ea1"
+    },
+    {
+      "page": "modeling/modifiers/deform/mesh_deform.html",
+      "inspect": [
+        "modeling_modifiers_deform_mesh-deform_panel.png"
+      ],
+      "sha256": "1937bd9758dbb6f73a834a499a55bf4a04f20839d9813ea966c140910f00114c"
+    },
+    {
+      "page": "modeling/modifiers/generate/multiresolution.html",
+      "inspect": [
+        "modeling_modifiers_generate_multiresolution_panel.png"
+      ],
+      "sha256": "afc23bc4609d1954c947843aaea82c26fad4bebcae1098c751ea10a62de6a72b"
+    },
+    {
+      "page": "modeling/modifiers/modify/data_transfer.html",
+      "inspect": [
+        "modeling_modifiers_modify_data-transfer_example.png"
+      ],
+      "sha256": "3e9734282c066d92057ae32b471972db7a8d4bbde4e4b3b1faad0bbb680a486c"
+    },
+    {
+      "page": "modeling/modifiers/modify/weight_proximity.html",
+      "inspect": [
+        "modeling_modifiers_modify_weight-proximity_panel.png"
+      ],
+      "sha256": "eb425b6f8f94cc2d5cc755b0839713f694890b624cc7e6877fcc33eb9eb53f95"
+    },
+    {
+      "page": "render/color_management/color_spaces.html",
+      "inspect": [
+        "render_color-management_linear-workflow.svg"
+      ],
+      "sha256": "83fd365bdc47750214e332ef993d5fa3257ed8793435aedb43e92ce2ae8c834c"
+    },
+    {
+      "page": "render/color_management/displays_views.html",
+      "inspect": [
+        "render_color-management_linear-display-space.svg"
+      ],
+      "sha256": "a242276322fd708e1e4c43ca44e8b0e51225400719fc6f5ed73aef133a3af391"
+    },
+    {
+      "page": "render/cycles/optimizations/reducing_noise.html",
+      "inspect": [
+        "render_cycles_render-settings_light-paths_rays.svg"
+      ],
+      "sha256": "5e80088d1595aa1b79e3f776025f17f3bf74f9c07371362b6764928657368181"
+    },
+    {
+      "page": "render/cycles/render_settings/light_paths.html",
+      "inspect": [
+        "render_cycles_render-settings_light-paths_rays.svg"
+      ],
+      "sha256": "040e98521c0f14091a242a676370086af49a296607a7e19c71b18ed5ebe4abe7"
+    },
+    {
+      "page": "render/materials/introduction.html",
+      "inspect": [
+        "render_materials_introduction_shaders.svg"
+      ],
+      "sha256": "abf04f559615b663b9305b8507259f6d4a5dba9ea223c2919b105b43c883aba7"
+    },
+    {
+      "page": "render/shader_nodes/shader/sheen.html",
+      "inspect": [
+        "render_shader-nodes_shader_sheen_behavior.svg"
+      ],
+      "sha256": "cbc2d57c1d7bf2a48af463b90e3b8f0d81283f6326cded2b52aa04ab7e9ec01d"
+    },
+    {
+      "page": "render/shader_nodes/shader/translucent.html",
+      "inspect": [
+        "render_shader-nodes_shader_translucent_behavior.svg"
+      ],
+      "sha256": "e60037e016fab3eb43f3682bc6c1ef12a2b398b987f702846f019661d5660e0b"
+    },
+    {
+      "page": "render/shader_nodes/shader/transparent.html",
+      "inspect": [
+        "render_shader-nodes_shader_transparent_behavior.svg"
+      ],
+      "sha256": "a46c9cfa43dbea5bdce7b6e48ed7a37d835a71c91699896f0d4123b6931ef8a1"
+    },
+    {
+      "page": "render/shader_nodes/shader/volume_coefficients.html",
+      "inspect": [
+        "node-types_ShaderNodeVolumeCoefficients.png"
+      ],
+      "sha256": "fb810e3f32ed3707c7da7ff0e9bb20207b3ab0ae9e547b4e5113eeb7654cbf0e"
+    },
+    {
+      "page": "render/shader_nodes/utilities/implicit_conversion.html",
+      "inspect": [
+        "node-types_NodeImplicitConversion.webp"
+      ],
+      "sha256": "88b6c5be2e96badd28f8f7f4641f93710aae4534dd4f795917ff9c836b4e4c13"
+    },
+    {
+      "page": "render/shader_nodes/utilities/math/float_curve.html",
+      "inspect": [
+        "node-types_ShaderNodeFloatCurve.webp"
+      ],
+      "sha256": "d1c0e059b5f02d8223fb63a931fc8dbb9542cf204548d07cf4365d5e32e84311"
+    },
+    {
+      "page": "render/shader_nodes/utilities/math/mix.html",
+      "inspect": [
+        "render_shader-nodes_shader_mix_node.jpg"
+      ],
+      "sha256": "91318d1ee6f17b58258b1bf566f7d9bdbbaf9d57f72024ac9c9e74d50f8c021e"
+    },
+    {
+      "page": "render/shader_nodes/utilities/vector/combine_xyz.html",
+      "inspect": [
+        "node-types_ShaderNodeCombineXYZ.webp"
+      ],
+      "sha256": "4a76b702bb21e0cd4df188493c1786a9fee6fecbdfa94c1633d1b7adeff97516"
+    },
+    {
+      "page": "scene_layout/object/editing/link_transfer/transfer_mesh_data.html",
+      "inspect": [
+        "scene-layout_object_editing_link-transfer_transfer-mesh-data_menu.png"
+      ],
+      "sha256": "13b774a2273ca5b7f812b662974126ecff2cafe505abedd1e5fc5ad10899f6cc"
+    },
+    {
+      "page": "scene_layout/object/editing/link_transfer/transfer_mesh_data_layout.html",
+      "inspect": [
+        "scene-layout_object_editing_link-transfer_transfer-mesh-data_menu.png"
+      ],
+      "sha256": "cc576a4c6cb8aa7227d1c87a20ee8f0f4c91da38d04b27f823e7bc214b8c5e59"
+    },
+    {
+      "page": "modeling/modifiers/deform/cast.html",
+      "inspect": [
+        "modeling_modifiers_deform_cast_panel.png",
+        "modeling_modifiers_deform_cast_example.jpg"
+      ],
+      "sha256": "9fa390a2ec0ec9e901729ae30a58c33cc34292767172f202db0c8ba219cd172a"
+    },
+    {
+      "page": "modeling/modifiers/deform/surface_deform.html",
+      "inspect": [
+        "modeling_modifiers_deform_surface-deform_panel.png",
+        "modeling_modifiers_deform_surface-deform_example.png"
+      ],
+      "sha256": "8eac933a4f86b7371c4f16efa4f3f59637ebe0b39c32fc4986715a8980aa6b95"
+    },
+    {
+      "page": "modeling/modifiers/generate/mesh_to_volume.html",
+      "inspect": [
+        "modeling_modifiers_generate_mesh-to-volume_panel.png",
+        "modeling_modifiers_generate_mesh-to-volume_example.png"
+      ],
+      "sha256": "52c2148d5a6f638f411245f66ead0e7e35c2b044ea2ed1699af68add995a4cbd"
+    },
+    {
+      "page": "modeling/modifiers/generate/volume_to_mesh.html",
+      "inspect": [
+        "modeling_modifiers_generate_volume-to-mesh_panel.png",
+        "modeling_modifiers_generate_volume-to-mesh_example.png"
+      ],
+      "sha256": "39a3e2aac4b81ac122f756769aabfb47fba1041c104eeeae8f2b51a35788e517"
+    },
+    {
+      "page": "modeling/modifiers/normals/normal_edit.html",
+      "inspect": [
+        "modeling_modifiers_modify_normal-edit_panel.png",
+        "modeling_modifiers_modify_normal-edit_example.jpg"
+      ],
+      "sha256": "bc811d5e25c47b3107ca7d0c7e12012956c16df8cb3b64ad1f44a0df86918b26"
+    },
+    {
+      "page": "render/cameras.html",
+      "inspect": [
+        "render_cameras_perspective.svg",
+        "render_cameras_orthographic.svg"
+      ],
+      "sha256": "b522809941b8b11d6fa3e9e42da067aeea31fb10aecf97401a587b997cdddc64"
+    },
+    {
+      "page": "render/shader_nodes/color/blackbody.html",
+      "inspect": [
+        "node-types_ShaderNodeBlackbody.webp",
+        "render_shader-nodes_converter_blackbody_example.jpg"
+      ],
+      "sha256": "d320b21073ca00d7a11f7d25eb5cb3601db24ed0e2d7c8a63ec9eeaa8ad4401f"
+    },
+    {
+      "page": "render/shader_nodes/shader/add.html",
+      "inspect": [
+        "node-types_ShaderNodeAddShader.webp",
+        "render_shader-nodes_shader_mix_example.jpg"
+      ],
+      "sha256": "4ddb33d34608badfc2af22a1badd7fcab624c5b3601bbff7e00fa82e5117ff2c"
+    },
+    {
+      "page": "render/shader_nodes/shader/glass.html",
+      "inspect": [
+        "render_shader-nodes_shader_glass_behavior-sharp.svg",
+        "render_shader-nodes_shader_glass_behavior.svg"
+      ],
+      "sha256": "748991863c9f81074df74595577e85ab45ac4fa6fec0f172a5e271bdfea55343"
+    },
+    {
+      "page": "render/shader_nodes/shader/principled.html",
+      "inspect": [
+        "render_shader-nodes_principled_layers.svg",
+        "render_shader-nodes_principled_thin_layers.svg"
+      ],
+      "sha256": "6817840f5f56fa56dc6fbf75b6cb7d4eeb1eab57069bcb33fb14a4ba01cd3f04"
+    },
+    {
+      "page": "render/shader_nodes/textures/checker.html",
+      "inspect": [
+        "node-types_ShaderNodeTexChecker.webp",
+        "render_shader-nodes_textures_checker_example.jpg"
+      ],
+      "sha256": "ba4e7628a1ab8513793dc8e74d055c12f4c99fd01b14360f769fe9231760ab65"
+    },
+    {
+      "page": "render/shader_nodes/utilities/math/clamp.html",
+      "inspect": [
+        "node-types_ShaderNodeClamp.webp",
+        "render_shader-nodes_converter_clamp_example.jpg"
+      ],
+      "sha256": "a5feb5fae67fb7b66f294ee1a4267ce444ebab3e3f011d23590cb1ad2167eebc"
+    },
+    {
+      "page": "render/shader_nodes/utilities/vector/vector_rotate.html",
+      "inspect": [
+        "node-types_ShaderNodeVectorRotate.png",
+        "render_shader-nodes_vector_vector-rotate_example.png"
+      ],
+      "sha256": "c1e58af398e5b74af33eea9b8eb5ffbf3e447124de76d3ec64010dca2521c11f"
+    },
+    {
+      "page": "modeling/modifiers/deform/corrective_smooth.html",
+      "inspect": [
+        "modeling_modifiers_deform_corrective-smooth_panel.png",
+        "modeling_modifiers_deform_corrective-smooth_example-pose-before.png",
+        "modeling_modifiers_deform_corrective-smooth_example-pose-after.png"
+      ],
+      "sha256": "7454397994ad797e97b8e2c40bb29c23449132f3a02070f9701d183d28b3d3b6"
+    },
+    {
+      "page": "modeling/modifiers/generate/decimate.html",
+      "inspect": [
+        "modeling_modifiers_generate_decimate_panel-collapse.png",
+        "modeling_modifiers_generate_decimate_panel-un-subdivide.png",
+        "modeling_modifiers_generate_decimate_panel-planar.png"
+      ],
+      "sha256": "086c13ba8bb8aa439e51dccec70150646bd5c1151384ae67ad7ecb8662d5f614"
+    },
+    {
+      "page": "render/shader_nodes/input/volume_info.html",
+      "inspect": [
+        "node-types_ShaderNodeVolumeInfo.webp",
+        "render_shader-nodes_input_volume-info_example.jpg",
+        "render_shader-nodes_input_volume-info_example-fire.jpg"
+      ],
+      "sha256": "ed01c3b49bbdaa2ba5ca3a17711886dc1d912ec8e6688fe435e15fc3d14aac2b"
+    },
+    {
+      "page": "render/shader_nodes/shader/volume_scatter.html",
+      "inspect": [
+        "node-types_ShaderNodeVolumeScatter.png",
+        "render_shader-nodes_shader_volume-scatter_phase.svg",
+        "render_shader-nodes_shader_volume-scatter_example.png"
+      ],
+      "sha256": "c8ae17d16f19e958310a148fb132da148042655c2ba838ce5dfecb60b3e64787"
+    },
+    {
+      "page": "modeling/meshes/structure.html",
+      "inspect": [
+        "modeling_meshes_structure_example.svg",
+        "modeling_meshes_structure_cube-example.png",
+        "modeling_meshes_structure_viewport.png",
+        "modeling_meshes_structure_edge-face-loops.png"
+      ],
+      "sha256": "5711cf0c58c8b41495a53ea3f1af1c1efa88ed80a2d06c6a562fba499e26963c"
+    },
+    {
+      "page": "modeling/modifiers/deform/curve.html",
+      "inspect": [
+        "modeling_modifiers_deform_curve_panel.png",
+        "modeling_modifiers_deform_curve_example-edit-curve.png",
+        "modeling_modifiers_deform_curve_example-monkeyoncurve1.png",
+        "modeling_modifiers_deform_curve_example-monkeyoncurve2.png"
+      ],
+      "sha256": "7bae6651e8507910fb2a893cd225897e071f0beb83aff5862506fc52c7ab88d6"
+    },
+    {
+      "page": "modeling/modifiers/deform/shrinkwrap.html",
+      "inspect": [
+        "modeling_modifiers_deform_shrinkwrap_nearest-surface-point.png",
+        "modeling_modifiers_deform_shrinkwrap_project.png",
+        "modeling_modifiers_deform_shrinkwrap_nearest-vertex.png",
+        "modeling_modifiers_deform_shrinkwrap_normal-project.png"
+      ],
+      "sha256": "f29f9b612d6534fd4ed0c198259be4cb231fdf8df833bbb0f7fc0ac99b5b17ff"
+    },
+    {
+      "page": "modeling/modifiers/deform/smooth.html",
+      "inspect": [
+        "modeling_modifiers_deform_smooth_panel.png",
+        "modeling_modifiers_deform_smooth_mesh-before.png",
+        "modeling_modifiers_deform_smooth_mesh-one-iteration.png",
+        "modeling_modifiers_deform_smooth_mesh-ten-iterations.png"
+      ],
+      "sha256": "ff85fb9a7137c0a9d06305428541d74175127343efadd46f2bc609a6493e7108"
+    },
+    {
+      "page": "modeling/modifiers/generate/wireframe.html",
+      "inspect": [
+        "modeling_modifiers_generate_wireframe_panel.png",
+        "modeling_modifiers_generate_wireframe_result.jpg",
+        "modeling_modifiers_generate_wireframe_example-weights.png",
+        "modeling_modifiers_generate_wireframe_example-crease.png"
+      ],
+      "sha256": "d7a6b6001d72d139d5362e00406060ae375d3884259a9ad5fa99acefc0c8ce32"
+    },
+    {
+      "page": "render/shader_nodes/shader/diffuse.html",
+      "inspect": [
+        "node-types_ShaderNodeBsdfDiffuse.webp",
+        "render_shader-nodes_shader_diffuse_example.jpg",
+        "render_shader-nodes_shader_diffuse_behavior.svg",
+        "render_shader-nodes_shader_diffuse_example-oren-nayar.jpg"
+      ],
+      "sha256": "d514514653069402da399dbb2044d27dccaa26dd40f9e8d919d85fbf984889e8"
+    },
+    {
+      "page": "modeling/meshes/uv/editing.html",
+      "inspect": [
+        "modeling_meshes_uv_tools_rip_before.png",
+        "modeling_meshes_uv_tools_rip_after.png",
+        "addons_import-export_mesh-uv-layout_uv-editor.png",
+        "addons_import-export_mesh-uv-layout_export.png",
+        "addons_import-export_mesh-uv-layout_export-panel.png"
+      ],
+      "sha256": "6945a4f941a7471145f0c0f6e7d2ea2f8b3f27048e9f4f02b219ad880b86c6e8"
+    },
+    {
+      "page": "modeling/modifiers/generate/mask.html",
+      "inspect": [
+        "modeling_modifiers_generate_mask_vertex-group.png",
+        "modeling_modifiers_generate_mask_panel-vertex-group.png",
+        "modeling_modifiers_generate_mask_armature.png",
+        "modeling_modifiers_generate_mask_panel-armature.png",
+        "modeling_modifiers_generate_mask_vertex-group_smooth.png"
+      ],
+      "sha256": "9bf132b0b305e60d86d1c5a4caa4321403eec5a52dd531cb09e58d57d415c954"
+    },
+    {
+      "page": "modeling/meshes/editing/edge/bevel.html",
+      "inspect": [
+        "modeling_meshes_editing_edge_bevel_cubes.png",
+        "modeling_meshes_editing_edge_bevel_example-1.png",
+        "modeling_meshes_editing_edge_bevel_example-2.png",
+        "modeling_meshes_editing_edge_bevel_example-3.png",
+        "modeling_meshes_editing_edge_bevel_loop-slide-before.png",
+        "modeling_meshes_editing_edge_bevel_loop-slide-off.png",
+        "modeling_meshes_editing_edge_bevel_loop-slide-on.png",
+        "modeling_meshes_editing_edge_bevel_mark-seams-before.png",
+        "modeling_meshes_editing_edge_bevel_mark-seams-off.png",
+        "modeling_meshes_editing_edge_bevel_mark-seams-on.png",
+        "modeling_meshes_editing_edge_bevel_miter-2.png",
+        "modeling_meshes_editing_edge_bevel_miter-3.png",
+        "modeling_meshes_editing_edge_bevel_miter-4.png",
+        "modeling_meshes_editing_edge_bevel_miter-5.png",
+        "modeling_meshes_editing_edge_bevel_miter-6.png",
+        "modeling_meshes_editing_edge_bevel_profile-shape.png",
+        "modeling_meshes_editing_edge_bevel_vmesh-1.png",
+        "modeling_meshes_editing_edge_bevel_vmesh-2.png",
+        "modeling_meshes_editing_edge_bevel_vmesh-3.png",
+        "modeling_meshes_editing_edge_bevel_width-type-absolute.png",
+        "modeling_meshes_editing_edge_bevel_width-type-depth.png",
+        "modeling_meshes_editing_edge_bevel_width-type-offset.png",
+        "modeling_meshes_editing_edge_bevel_width-type-original.png",
+        "modeling_meshes_editing_edge_bevel_width-type-percent.png",
+        "modeling_meshes_editing_edge_bevel_width-type-width.png",
+        "modeling_modifiers_generate_bevel_profile-widget.png"
+      ],
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json",
+      "sha256": "d767ad93942c71de9ca8be5a0c6756a1f3da3db8d260241eb60218aff7579678"
+    }
+  ],
+  "assets": {
+    "modeling_modifiers_deform_lattice_panel.png": {
+      "sha256": "74372803e8aed0d349e431a50538ae96e7c925cba39dbf7a4304a1f301ae0fca",
+      "sheet": "review_00.png"
+    },
+    "modeling_modifiers_deform_mesh-deform_panel.png": {
+      "sha256": "00e8d698c704a6180681de3dc98d6340fae8ef9f59bc7d3acfa07b89e7f487e7",
+      "sheet": "review_00.png"
+    },
+    "modeling_modifiers_generate_multiresolution_panel.png": {
+      "sha256": "062308e20997fb036f2cb25603fec1f46937e653dcb3ac14c0254e5efb29e54f",
+      "sheet": "review_00.png"
+    },
+    "modeling_modifiers_modify_data-transfer_example.png": {
+      "sha256": "96fcc87e662f55a2537e5d6c4cea238fd894c17350d1e9c25222ae1e297edfa0",
+      "sheet": "review_00.png"
+    },
+    "modeling_modifiers_modify_weight-proximity_panel.png": {
+      "sha256": "ce17dd527961548ef8badc6814354bdc3a3b10968080d28edaba02e25c72f906",
+      "sheet": "review_00.png"
+    },
+    "render_color-management_linear-workflow.svg": {
+      "sha256": "f2cc9777e2f2c7e3fc6a386046642ef19cf0fc0e808be8c8b46a860df717e04e",
+      "sheet": "review_00.png"
+    },
+    "render_color-management_linear-display-space.svg": {
+      "sha256": "fb445eb743c2bf1ae43d3f90020becf2f8fa8c98b267329b899840eb222a5239",
+      "sheet": "review_00.png"
+    },
+    "render_cycles_render-settings_light-paths_rays.svg": {
+      "sha256": "da2111d0300be27e7a574680f47b9e15a887f11da94f423184ae3ccefa4cc5b0",
+      "sheet": "review_01.png"
+    },
+    "render_materials_introduction_shaders.svg": {
+      "sha256": "e3712b2eedbad070def8a49313e21286e29d7e0b6363a67fda07b33c33e6f0e4",
+      "sheet": "review_01.png"
+    },
+    "render_shader-nodes_shader_sheen_behavior.svg": {
+      "sha256": "b2c53e0373ea77734bd904e14d3962e149475f682712011d7f13c1441e56d174",
+      "sheet": "review_01.png"
+    },
+    "render_shader-nodes_shader_translucent_behavior.svg": {
+      "sha256": "2164ae576dc414ef0d8ef815e8b7946f74540e4c81f0d5878c7d11b3dfa16f2b",
+      "sheet": "review_01.png"
+    },
+    "render_shader-nodes_shader_transparent_behavior.svg": {
+      "sha256": "0b4b9d0e91378283192ae7d085c3548b822e1f523ea8dc50a972f69c51048c61",
+      "sheet": "review_01.png"
+    },
+    "node-types_ShaderNodeVolumeCoefficients.png": {
+      "sha256": "56452e0c278b6e572b86f1134acf83971b65ec33d8356c484ab192084538cab4",
+      "sheet": "review_01.png"
+    },
+    "node-types_NodeImplicitConversion.webp": {
+      "sha256": "09209c8ab9d9521110d3789239d7871242f349fecd95c4240131375bd70ebbc0",
+      "sheet": "review_01.png"
+    },
+    "node-types_ShaderNodeFloatCurve.webp": {
+      "sha256": "b7bc326cc493e4febb8a4a07d02e2884de4231235b8d0b720c9cd5aa63f364df",
+      "sheet": "review_01.png"
+    },
+    "render_shader-nodes_shader_mix_node.jpg": {
+      "sha256": "aaf28cc6f1473beebc19b6ea1c6cde73a3caef18f36cc7382ed959bf08438122",
+      "sheet": "review_02.png"
+    },
+    "node-types_ShaderNodeCombineXYZ.webp": {
+      "sha256": "c94522c36dedaf9078a9eb9779f10cb3ef6b00c71373f1fafc58a7afcbf700b0",
+      "sheet": "review_02.png"
+    },
+    "scene-layout_object_editing_link-transfer_transfer-mesh-data_menu.png": {
+      "sha256": "64f922892ac02ded8587aad62e14954ca5a6ff239b0694d9edb463d720e149cc",
+      "sheet": "review_02.png"
+    },
+    "modeling_modifiers_deform_cast_panel.png": {
+      "sha256": "864ad912b80f7ad660b440103380238ec4e91ea27ee3f80091a5e5bfb916635c",
+      "sheet": "review_02.png"
+    },
+    "modeling_modifiers_deform_cast_example.jpg": {
+      "sha256": "25b87662e52fb869e2a64aa8f8cc48efa20480fc8e1fc13429ba97e892998914",
+      "sheet": "review_02.png"
+    },
+    "modeling_modifiers_deform_surface-deform_panel.png": {
+      "sha256": "023b8d3b14beb7f8ec09811a2c2c057e37f5971d25d779f3ad35084118637b4b",
+      "sheet": "review_02.png"
+    },
+    "modeling_modifiers_deform_surface-deform_example.png": {
+      "sha256": "d05c926dcaeabba2e2ba164424b2f5ed3058b3c55fd72c02e794bc4fefdb49c9",
+      "sheet": "review_02.png"
+    },
+    "modeling_modifiers_generate_mesh-to-volume_panel.png": {
+      "sha256": "091bce6d3e7d964282c3c02f8aa1abec2196bcfcdd0aeb4e5a62000bdae71456",
+      "sheet": "review_02.png"
+    },
+    "modeling_modifiers_generate_mesh-to-volume_example.png": {
+      "sha256": "41369b9ed43a8936ea379472f1bdf98d8f7c7addc3d8014fa9716d4796b11b22",
+      "sheet": "review_03.png"
+    },
+    "modeling_modifiers_generate_volume-to-mesh_panel.png": {
+      "sha256": "1823a053e029a272a45748b27fe942a6854ef1169aa688952445a4dcb2e76f38",
+      "sheet": "review_03.png"
+    },
+    "modeling_modifiers_generate_volume-to-mesh_example.png": {
+      "sha256": "c49ad0ce45957921dba6680745614ffea2154c3d6f434dd9683c25d4628e2670",
+      "sheet": "review_03.png"
+    },
+    "modeling_modifiers_modify_normal-edit_panel.png": {
+      "sha256": "e6f69c25993264a776be1c5ecb802c010eb513dea82c76924beddafee8bc547e",
+      "sheet": "review_03.png"
+    },
+    "modeling_modifiers_modify_normal-edit_example.jpg": {
+      "sha256": "3d1a768bd61fe2c3729a1adbaa2a684593ae439b7d84d0875c14b9791d00571c",
+      "sheet": "review_03.png"
+    },
+    "render_cameras_perspective.svg": {
+      "sha256": "43ad096b3b0dec1db423998a8227224b618326a3c337a100abc8b177b07aaec5",
+      "sheet": "review_03.png"
+    },
+    "render_cameras_orthographic.svg": {
+      "sha256": "f0594b5c8d67077feffa498cfccee1090519bf19c66f09d1d36d5df2db35c243",
+      "sheet": "review_03.png"
+    },
+    "node-types_ShaderNodeBlackbody.webp": {
+      "sha256": "164dc450cac0106d0fc08747886e87b0cf0c2ef0fae5fe8341838689fb870f99",
+      "sheet": "review_03.png"
+    },
+    "render_shader-nodes_converter_blackbody_example.jpg": {
+      "sha256": "7ed677360ddb3b5a8fc88195aea14a39dcf2a9ea21d6496b681b0c57c4b25afa",
+      "sheet": "review_04.png"
+    },
+    "node-types_ShaderNodeAddShader.webp": {
+      "sha256": "0d8d7f322be4417f075a5d7aa2b84e2878340bc967bee27f136133a9d821e5c8",
+      "sheet": "review_04.png"
+    },
+    "render_shader-nodes_shader_mix_example.jpg": {
+      "sha256": "2f080541d05ad104ed1cdb89feb7094fe90b4bc01fdf87a64c0044281af30245",
+      "sheet": "review_04.png"
+    },
+    "render_shader-nodes_shader_glass_behavior-sharp.svg": {
+      "sha256": "487dbcb18a9f8574b986ce7cde8170421b324bf7be05d3fd1d2b23948e848ac6",
+      "sheet": "review_04.png"
+    },
+    "render_shader-nodes_shader_glass_behavior.svg": {
+      "sha256": "cde893d7f7cbd125c6c30af21c3d619a0a6090e74e76788a55e5dca0a2c7ea38",
+      "sheet": "review_04.png"
+    },
+    "render_shader-nodes_principled_layers.svg": {
+      "sha256": "4e20fa1a1d84181025ec24eaa6ddc94c63fe004eafc6d9d916647962956a5225",
+      "sheet": "review_04.png"
+    },
+    "render_shader-nodes_principled_thin_layers.svg": {
+      "sha256": "91804ff9db9b68ce98d8415a84b65949b7fc7fd60ad77be78b18129a5c50cf02",
+      "sheet": "review_04.png"
+    },
+    "node-types_ShaderNodeTexChecker.webp": {
+      "sha256": "759139ced6ba1aab8b5523cbae46286880d856393b0e7e6c4f37a5365a714a24",
+      "sheet": "review_04.png"
+    },
+    "render_shader-nodes_textures_checker_example.jpg": {
+      "sha256": "4c8aa027d3e06a63b67464702377da6e01204c1614df655aa1f0c847149fd680",
+      "sheet": "review_05.png"
+    },
+    "node-types_ShaderNodeClamp.webp": {
+      "sha256": "2e9dd8eb9db9a004b1e12ad0183c4574cdc1e3c37592b5c598fa937e77e311a4",
+      "sheet": "review_05.png"
+    },
+    "render_shader-nodes_converter_clamp_example.jpg": {
+      "sha256": "a47169819204f172536f2f4d5edc590b531dc5fa45cc366160e4daa57204e06a",
+      "sheet": "review_05.png"
+    },
+    "node-types_ShaderNodeVectorRotate.png": {
+      "sha256": "7e79fdb8babf1ee9344e2a5772816245ba1fb5bdb2d82391170bf90b9de1e718",
+      "sheet": "review_05.png"
+    },
+    "render_shader-nodes_vector_vector-rotate_example.png": {
+      "sha256": "f93d027b7a2376f5ff983710708797f449bd1bd1319b0f7c7090983dc9806072",
+      "sheet": "review_05.png"
+    },
+    "modeling_modifiers_deform_corrective-smooth_panel.png": {
+      "sha256": "64cce16882f396751688e838ac52ce30769c749c301f58b56f5426cd9748ac3a",
+      "sheet": "review_05.png"
+    },
+    "modeling_modifiers_deform_corrective-smooth_example-pose-before.png": {
+      "sha256": "508932d51794a2d786a5aa4b09c100193faf2e175ff9eb9bfebe52fbb7343d3f",
+      "sheet": "review_05.png"
+    },
+    "modeling_modifiers_deform_corrective-smooth_example-pose-after.png": {
+      "sha256": "9a7f2c0bb787291d0e987a35e96585af6e8860444b6f6ed575d6881b7a7e3f86",
+      "sheet": "review_05.png"
+    },
+    "modeling_modifiers_generate_decimate_panel-collapse.png": {
+      "sha256": "b848a9f114fe75165cd02838a8b718ddcd57dd10da98ace9accabc03ecf36de6",
+      "sheet": "review_06.png"
+    },
+    "modeling_modifiers_generate_decimate_panel-un-subdivide.png": {
+      "sha256": "463aa7c294d8ddff751691f75d6c4d530961f208a88afba8f916b1d77a585002",
+      "sheet": "review_06.png"
+    },
+    "modeling_modifiers_generate_decimate_panel-planar.png": {
+      "sha256": "331f92d559334804597fc0322ba9b2d0444c82eacc1347e7458087683be1d025",
+      "sheet": "review_06.png"
+    },
+    "node-types_ShaderNodeVolumeInfo.webp": {
+      "sha256": "e6542f16a520e8892db02bdc67bfde3a5898f927473d5c6599113bb88da4a562",
+      "sheet": "review_06.png"
+    },
+    "render_shader-nodes_input_volume-info_example.jpg": {
+      "sha256": "1a5316daa3d1ba6c22f9705c45bdf6bf1782188f3def381cd87833ca33cbb780",
+      "sheet": "review_06.png"
+    },
+    "render_shader-nodes_input_volume-info_example-fire.jpg": {
+      "sha256": "9e75aeb6e0410d8e4c3b8c6d58d86346eb587333c35c2659dc1e72dd31814f05",
+      "sheet": "review_06.png"
+    },
+    "node-types_ShaderNodeVolumeScatter.png": {
+      "sha256": "926096250679112d9a18eb90f864fca8334d8cc965c463d3793a110723c8ebda",
+      "sheet": "review_06.png"
+    },
+    "render_shader-nodes_shader_volume-scatter_phase.svg": {
+      "sha256": "a56f921fddd987777f95b48db3a2dba5688b40ae2c8e865b937493403b4d3f41",
+      "sheet": "review_06.png"
+    },
+    "render_shader-nodes_shader_volume-scatter_example.png": {
+      "sha256": "8dd0e3b85b3059202bd90dab37d18823b4679152647301bcf271c7b6698cff7f",
+      "sheet": "review_07.png"
+    },
+    "modeling_meshes_structure_example.svg": {
+      "sha256": "4f8b6a5db49121bf3280792edfe4a2d8d85a4761b8a167ce3ccdacf865713536",
+      "sheet": "review_07.png"
+    },
+    "modeling_meshes_structure_cube-example.png": {
+      "sha256": "1bafb36f723b564b62da876ff6f647df843d147e41f3a705107e5fa54e27f4ef",
+      "sheet": "review_07.png"
+    },
+    "modeling_meshes_structure_viewport.png": {
+      "sha256": "33bd5dedffc202282c6a308100e99176fecc4c1daa9664d96ca22e68ee38b4b6",
+      "sheet": "review_07.png"
+    },
+    "modeling_meshes_structure_edge-face-loops.png": {
+      "sha256": "ef65c34d10fc7e8cbb7e104160d4e01110d1643e05d8603eb685b46fbd33cf6a",
+      "sheet": "review_07.png"
+    },
+    "modeling_modifiers_deform_curve_panel.png": {
+      "sha256": "c6d7883f21717e9740286f4ddfb686badc235263c51dec7cafa7e49772825d94",
+      "sheet": "review_07.png"
+    },
+    "modeling_modifiers_deform_curve_example-edit-curve.png": {
+      "sha256": "3b98ca8958f8ecda88fb1ea09233eda2014ffb281b9680788dffd7962013909e",
+      "sheet": "review_07.png"
+    },
+    "modeling_modifiers_deform_curve_example-monkeyoncurve1.png": {
+      "sha256": "10eb936a303b87e66b0b9aa6d7ac56a190d700ce2e31b7aa18557ca4f2b622d9",
+      "sheet": "review_07.png"
+    },
+    "modeling_modifiers_deform_curve_example-monkeyoncurve2.png": {
+      "sha256": "d3e31fd3a9563f287c40239aff72a93843d486c80e6c25cdf662345b34707ab5",
+      "sheet": "review_08.png"
+    },
+    "modeling_modifiers_deform_shrinkwrap_nearest-surface-point.png": {
+      "sha256": "dc59f876b0cd16ee51d92d61f0aa7202d5d702baad7ee7cbe685ce0d7400b68d",
+      "sheet": "review_08.png"
+    },
+    "modeling_modifiers_deform_shrinkwrap_project.png": {
+      "sha256": "a5469700ca531614ee8cfc52564af38c44932e47d2f204a30ee27e66d0a64659",
+      "sheet": "review_08.png"
+    },
+    "modeling_modifiers_deform_shrinkwrap_nearest-vertex.png": {
+      "sha256": "f79ee71e285a85eb4079b8ff1e4c7c9ed7b8cd744eb09b22dd38d1a225099962",
+      "sheet": "review_08.png"
+    },
+    "modeling_modifiers_deform_shrinkwrap_normal-project.png": {
+      "sha256": "9f8818022ca3516e37b45b91ba0525287dd6efb5d5b207033545c486acdf2332",
+      "sheet": "review_08.png"
+    },
+    "modeling_modifiers_deform_smooth_panel.png": {
+      "sha256": "a4fbc8b67e2cd4d2a07b2665673229565dc3ec09ceaaba4f787726e53b4ab8d5",
+      "sheet": "review_08.png"
+    },
+    "modeling_modifiers_deform_smooth_mesh-before.png": {
+      "sha256": "c1b19adbf3c1ce314c93ddffc9bc1717f20179aae558a9d4b9342e3d06e8662b",
+      "sheet": "review_08.png"
+    },
+    "modeling_modifiers_deform_smooth_mesh-one-iteration.png": {
+      "sha256": "f7c2c43c9d3ab1d7a6a085f874d5b8484fa843c8b3d92fda7ab5acaead1ecba2",
+      "sheet": "review_08.png"
+    },
+    "modeling_modifiers_deform_smooth_mesh-ten-iterations.png": {
+      "sha256": "f7a5f2bd1b812001d96756beba7fcd4b694f5e3d7f3ebeb67f501a768d14a137",
+      "sheet": "review_09.png"
+    },
+    "modeling_modifiers_generate_wireframe_panel.png": {
+      "sha256": "a0a6196081f556358d27671b4d4ce62924dd542e282ce6acddd1e9ba37dd4b0f",
+      "sheet": "review_09.png"
+    },
+    "modeling_modifiers_generate_wireframe_result.jpg": {
+      "sha256": "e715aefdbdb7db8c86a95a6c6f6a29a8ec2fd114572d6a70ed34b0a83f2837b6",
+      "sheet": "review_09.png"
+    },
+    "modeling_modifiers_generate_wireframe_example-weights.png": {
+      "sha256": "9008e35aac69c1f54b0e53757cd3b06c4d87d09af5a3d45aaca75552b4e12023",
+      "sheet": "review_09.png"
+    },
+    "modeling_modifiers_generate_wireframe_example-crease.png": {
+      "sha256": "98f14d28e984f7c89fc595bb576cc1e1e677768aeda830af135afc679caac403",
+      "sheet": "review_09.png"
+    },
+    "node-types_ShaderNodeBsdfDiffuse.webp": {
+      "sha256": "986a921229bb107cce40184e02674ffdc6d7048decefda2cbf8e9b58443a37aa",
+      "sheet": "review_09.png"
+    },
+    "render_shader-nodes_shader_diffuse_example.jpg": {
+      "sha256": "d68974bf6114fd9987028805ca7ee7049c2c9d2cbd714c5156aea35ce5186085",
+      "sheet": "review_09.png"
+    },
+    "render_shader-nodes_shader_diffuse_behavior.svg": {
+      "sha256": "e92f66e88922b3386ce30e8a14f4aa97e7a75e0d64330e6bf67cf13fe7dbd517",
+      "sheet": "review_09.png"
+    },
+    "render_shader-nodes_shader_diffuse_example-oren-nayar.jpg": {
+      "sha256": "c924cdfbfe917be28d009070138a5fe6837e833a8888a4eebc836fa46f3db295",
+      "sheet": "review_10.png"
+    },
+    "modeling_meshes_uv_tools_rip_before.png": {
+      "sha256": "50140a064dd131dc58d17e9c1ef0c01f43efcfc7f9514a457345e116f8b03f77",
+      "sheet": "review_10.png"
+    },
+    "modeling_meshes_uv_tools_rip_after.png": {
+      "sha256": "18105467caf1f2d7cdc59d1ccb0ff5a1b51fddd4c99bc4b56b8075782cfd55f6",
+      "sheet": "review_10.png"
+    },
+    "addons_import-export_mesh-uv-layout_uv-editor.png": {
+      "sha256": "da9019b3d4b374bfc13c69ef626dac508fff30801aeeb6bcab00a96c955a590d",
+      "sheet": "review_10.png"
+    },
+    "addons_import-export_mesh-uv-layout_export.png": {
+      "sha256": "57af9fd2e28ba6301e03e100d79b5f872c44bb5761176235d4f7c9304dcc5b36",
+      "sheet": "review_10.png"
+    },
+    "addons_import-export_mesh-uv-layout_export-panel.png": {
+      "sha256": "b333c897fe5cdabe7b410cf0092f067df17ffaa3fc4e17663536a1a685db337b",
+      "sheet": "review_10.png"
+    },
+    "modeling_modifiers_generate_mask_vertex-group.png": {
+      "sha256": "91accb16cbff4abc89df7186e1fd79dc3816697c8becc291e17a7132f0e23c13",
+      "sheet": "review_10.png"
+    },
+    "modeling_modifiers_generate_mask_panel-vertex-group.png": {
+      "sha256": "ec93325fcfe091053820e31ce8cdee9c2bd9d0fe5e98ca1bc3f7cfe5e79a160b",
+      "sheet": "review_10.png"
+    },
+    "modeling_modifiers_generate_mask_armature.png": {
+      "sha256": "bd52def68cb1b7e8de0a8870fcc6ae104502d578291eb18ef4c0037c7c96fa49",
+      "sheet": "review_11.png"
+    },
+    "modeling_modifiers_generate_mask_panel-armature.png": {
+      "sha256": "9f107a71aef5eee5fa5d0acf457e3a27bd4e4c3a7db07289b21656596347ca94",
+      "sheet": "review_11.png"
+    },
+    "modeling_modifiers_generate_mask_vertex-group_smooth.png": {
+      "sha256": "c1158abb541af997c6dac0ee6e514d1321dac7476445cb904cdb65aee3a7a869",
+      "sheet": "review_11.png"
+    },
+    "modeling_meshes_editing_edge_bevel_cubes.png": {
+      "sha256": "f619e2f2d1c2d6743b8482cd8beeb4f7ce47e6f3f02f51390bb7e7d99c1e28f8",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_example-1.png": {
+      "sha256": "c3e4c4a9a4ba418e3618fad0f85074339cbb71e489142827baf147ffd891da54",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_example-2.png": {
+      "sha256": "8296badcdb2e84d7e449e161ee99fd0c9195df9d027290630b00c97ea86555c8",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_example-3.png": {
+      "sha256": "38657c2493db8c66477e155feb7ca4b9e7d1be0ba66d368facb27ec336e33b89",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_loop-slide-before.png": {
+      "sha256": "4014af2ce3973d1d2afc441d99e5e488aed321ad52e5efe2748c1e2586811d74",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_loop-slide-off.png": {
+      "sha256": "7770529612b9d2d5bed217125eb0a994ea7c6b5a048fcd281580afc1b7fcf731",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_loop-slide-on.png": {
+      "sha256": "434f2205f983bab46e5cb9c4b321e48057443f445553f11bb8b47d26c503b688",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_mark-seams-before.png": {
+      "sha256": "a36f16daf35c6bdf699367d3864b2bea4507eadb1022e409249c26efb77161f6",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_mark-seams-off.png": {
+      "sha256": "adc93e1f10ca64cfa9bf8da45cf4e0b4af3711f03911b733f37456ce793c9f44",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_mark-seams-on.png": {
+      "sha256": "c9e98ccd88f61261e08c9f8ed12ca8be2272ef49ea447b40769ab7b2785c7cbe",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_miter-2.png": {
+      "sha256": "e6371bd6e4c9a1e15f79c26c161c193dc84abbc05569bc63cb8706a7035bc098",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_miter-3.png": {
+      "sha256": "140fb587e75d5904bb46f915ac82e3f70ce04f2108a64c8ac45c42a3f686b00a",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_miter-4.png": {
+      "sha256": "6d2be0df5129417d6e0d0efd3b38d97e3fed6e8d203bdfee0add79e7e70f1e5e",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_miter-5.png": {
+      "sha256": "d0812f02108ff582ef696525b5c0fe56242dcb9315b1ea5ea7a5400f9bd3495e",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_miter-6.png": {
+      "sha256": "aa57169efdd13f5b3e05fc441a3b14e856029aff94af6e9044095b8457c1b7d5",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_profile-shape.png": {
+      "sha256": "a0646f65008999bb4eba938e482c5bc1dad8410b0a754c2bea06f5dea9dcbf4d",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_vmesh-1.png": {
+      "sha256": "69dcc3f263f4fbfe70e9f58c6585cdb519b41b519b9822e00ec4d17242df5a1b",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_vmesh-2.png": {
+      "sha256": "77220a4268ea060d68c65bb6228da3b6395463da5ed2fbee39f11ec4bf66984c",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_vmesh-3.png": {
+      "sha256": "7a2365d067000eb54178684ab63aa46437189cd9c8494bb50e4a3389507c13c1",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_width-type-absolute.png": {
+      "sha256": "778c566dc134d16077f41f94c61b603df0d4a656a3d1c9c5ba38ad3476517f59",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_width-type-depth.png": {
+      "sha256": "c4b7beb8fcbf54dd06a519c2ef650d491b3e7e0301b3ca9e6888053515e4364c",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_width-type-offset.png": {
+      "sha256": "6a1f62d315d89a680abb66ed05bfd875195d6fe43a69f0b2c8a1726dbe468a61",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_width-type-original.png": {
+      "sha256": "fa89b05121bd42577707a13f8b24d160798a2af62a7851ea2bf145806b4355cf",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_width-type-percent.png": {
+      "sha256": "7687aecd720380addbdde0500360a14d839d124f0fd1e72881053a0270841ade",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_meshes_editing_edge_bevel_width-type-width.png": {
+      "sha256": "82da043d994f343e21666180e1cca9244261a95456af951117e0d4924aaf003f",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    },
+    "modeling_modifiers_generate_bevel_profile-widget.png": {
+      "sha256": "d7f9330cb87f0e91384e0913240bca3c78e45991cd067b8b03a53cb2a73a445c",
+      "reused_figure_evidence": "evidence/feedback_19_geometry_5_2_0.json"
+    }
+  },
+  "sheets": {
+    "review_00.png": "c34968723bb2bc1696e50c0da45989c264442b49e0668a01abe7ea2f75c7169c",
+    "review_01.png": "a44cf1c99cb3586bfaa409ef30a768e133018470d3653fc37cdaf1f2e69d8182",
+    "review_02.png": "928103fc8f3b0c343495a0ab5a01b5ab90db44660719187a144314a282e30d6d",
+    "review_03.png": "5e4c71c33b653b13228eccea92aa44281f5a435cdc613be15f3008a369347f7f",
+    "review_04.png": "cd2db4dac5ab61c8eee62e25251d3c1cb77990a83f47904da1f81f9adcfdcf0d",
+    "review_05.png": "2d33105f9c3cbbc6b548961015637108d1db934f7b3c316ebd33dc0eb90ea13d",
+    "review_06.png": "2ecfe7160f91173771a4d4f02be0e1916ddeca8d120d4c75d6bf97f1be21432d",
+    "review_07.png": "b30e3ce8163b80bf8fb143df87c17fb76dfd834595b173312a22f7fd09c92599",
+    "review_08.png": "99a54c024c20988b0dfc8cd091c1cbe943273d9a83c6daa54948012de4a8aa36",
+    "review_09.png": "9a9fbf5fdec45918fdcc454b752c884188b9ba4ea423aca35b9f9f216bfb4517",
+    "review_10.png": "e04cc50d5021fb72b0ed26cf67aedf30c7e250dd6f9beb1d22bba05579f004ea",
+    "review_11.png": "1299ce45103aab5b20f7e9d4cd3c622a27d703207225a445656ef5355e1ce7f2"
+  },
+  "sampled_animation": {
+    "page": "modeling/meshes/tools/extrude_manifold.html",
+    "asset": "modeling_meshes_tools_extrude-manifold_example.gif",
+    "sequence_sha256": "c9e80ae621eb2e2c724def11a227fe6aedcb60aa1f1e8499ef000d2e1c6eae0a"
+  }
+}

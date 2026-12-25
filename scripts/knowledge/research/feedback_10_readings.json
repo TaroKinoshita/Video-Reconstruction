@@ -1,0 +1,30 @@
+[
+  {
+    "page": "modeling/meshes/editing/mesh/transform/basic.html",
+    "findings": "Edit Mode transforms vertices, edges or faces, while retaining the Object transform. The panel can show local/global coordinates. Its Median label denotes centroid here. Vertex and edge bevel/crease fields are distinct attributes with separate consumers. Skin radius fields are conditional."
+  },
+  {
+    "page": "modeling/meshes/editing/mesh/transform/flatten.html",
+    "findings": "Factor controls motion toward a fitted plane. Best Fit uses selected vertices, Normal uses averaged face normals, and View depends on the view direction. Axis locks constrain the move. Keep intentional pleats outside a flatten selection."
+  },
+  {
+    "page": "modeling/meshes/editing/mesh/transform/shrink-fatten.html",
+    "findings": "Offsets vertices along normals, with Offset Even changing the distance interpretation from vertex to edge. Symmetry and proportional editing can widen the region affected. Moving a fabric sheet along normals is different from generating a closed second surface."
+  },
+  {
+    "page": "modeling/meshes/editing/mesh/transform/space_edge_loops_evenly.html",
+    "findings": "Redistributes selected loop vertices with a factor and axis locks. Cubic better follows curvature, while linear follows existing edge segments and preserves straight portions. Recheck silhouette and support coordinates when using it for folds."
+  },
+  {
+    "page": "modeling/meshes/editing/vertex/smooth_vertices.html",
+    "findings": "Moves points to smooth a surface. Repeat and axis controls govern the geometric result. Insufficient density can leave visible facets. Shade Smooth changes normals, and Subdivision Surface uses a different smoothing algorithm."
+  },
+  {
+    "page": "modeling/meshes/editing/vertex/laplacian_smooth.html",
+    "findings": "Smooths selected vertex positions and refers to the modifier for algorithm details. This short page does not specify every operator setting or establish equivalent modifier and Edit Mode behavior."
+  },
+  {
+    "page": "modeling/meshes/editing/vertex/slide_vertices.html",
+    "findings": "Slides along adjacent edges. The default motion is a fraction of each edge; Even targets equal distances and Flipped measures from opposing vertices. Disabling Clamp permits extrapolation. Mirror Editing and UV correction have separate prerequisites and consequences."
+  }
+]

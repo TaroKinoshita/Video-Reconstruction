@@ -1,0 +1,67 @@
+{
+  "version": "5.2.0 LTS",
+  "engine": "CYCLES",
+  "resolution": [
+    640,
+    480
+  ],
+  "surface_projected_footprint_px": [
+    109.68517303466797,
+    140.51962852478027
+  ],
+  "reopened": true,
+  "ribs": 7,
+  "cases": {
+    "no_ribs": {
+      "shape_key": 0,
+      "evaluated_max_displacement_m": 0.0,
+      "maximum_measurement_error_m": 0.0
+    },
+    "shallow_ribs": {
+      "shape_key": 0.125,
+      "evaluated_max_displacement_m": 0.0008344985544681549,
+      "maximum_measurement_error_m": 2.2312352870260815e-09
+    },
+    "deep_ribs": {
+      "shape_key": 1,
+      "evaluated_max_displacement_m": 0.006675980985164642,
+      "maximum_measurement_error_m": 3.2850033014966695e-09
+    }
+  },
+  "records": [
+    {
+      "case": "no_ribs",
+      "image": "runs/knowledge_pilot/feedback_39/no_ribs.png",
+      "sha256": "fa2d5a834051c492683a8835df0a8bc28405577b500084c028d9debd9713ab1f",
+      "render_invocations": 1
+    },
+    {
+      "case": "shallow_ribs",
+      "image": "runs/knowledge_pilot/feedback_39/shallow_ribs.png",
+      "sha256": "b010decfb7d98772f9040a825f30554da89f3cc4ef2388738c3126f11d0128a4",
+      "render_invocations": 1
+    },
+    {
+      "case": "deep_ribs",
+      "image": "runs/knowledge_pilot/feedback_39/deep_ribs.png",
+      "sha256": "3edd4d4466b8d33fc6527a5f4bc4df3afcbe4ea558835decacc11d0fc1929374",
+      "render_invocations": 1
+    }
+  ],
+  "blend_sha256": "9f001b5bd66edc3745f03b02fec98b4c1a12dab4a4eafe5aa8168b5b854e6538",
+  "script_sha256": "8dfd36493c75d5dd2e770cdda7f34f68cbde1ea578d12a93080db034cc551403",
+  "visual_reading": "At the locked camera, the shallow case has soft flutes, and the deeper case has more distinct ridge highlights and dark grooves under the same side light.",
+  "manual_figure_sha256": {
+    "modeling_curves_introduction_logo.png": "e28d6175fadab3eb0fbfcbc0789dbd48db442d0d674617242b54125e5ee40e3a",
+    "node-types_GeometryNodeSubdivideMesh.webp": "868b190ed460e58c84eec27019b2e0dc620d443e0ae7deab5fe57788d3cfdaed",
+    "node-types_GeometryNodeSubdivisionSurface.webp": "1b57d8a26eb168ea3b0c53d9acc00dea7d2c1cd0888c50003e84b1fd9168997c",
+    "node-types_GeometryNodeFlipFaces.webp": "bac115b32496a4b3e0af2fdfa27610018e026ec95e339ac1f536cc6be5947ed5",
+    "modeling_geometry-nodes_flip-faces_extrude.png": "d9bfce7c69e8861fa09fd1f6c5cb082b8ed4e4c6d22cbd639c58235be9e9c3f0",
+    "node-types_GeometryNodeScaleElements.webp": "abc88269b44e46c2f8ec306307e42baad39fd8eb23803f2c8282e0c80ed9b6a0",
+    "modeling_modifiers_generate_triangulate_after.png": "e3af5dec2b6282916416e6cca7ed6361227b4cecf6ec8fe0c313ff643aff42ae",
+    "modeling_modifiers_generate_triangulate_before.png": "e4e8775111cfe4a69e37913d1cd479a1dd313d08ec0dfd4e8a85d3ab7bee79d0",
+    "node-types_GeometryNodeTriangulate.webp": "0cd882fc19c2048c7cbcbf54ed5c5e1aa4159f5543f7f003a2e6fb61ef6df706",
+    "node-types_GeometryNodeSetGeometryName.png": "a1fa897ff02a9a1ebcb77ccd45a65217340e650906a68d10892fed627a6c2056"
+  },
+  "manual_contact_sheets": {}
+}

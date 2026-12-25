@@ -1,0 +1,42 @@
+{
+  "scope": "Blender 5.2 documentation review",
+  "manual_figure_sha256": {
+    "node-types_GeometryNodeGridClip.webp": "0a32e6ef613f3fdb58e8425b74512c1a7930b9f0f372050468061d32e2bc96f7",
+    "node-types_GeometryNodeFieldToGrid.webp": "ded66095e09dae6e833d2c82921c1cb52824712a9553dc584feeb0279b46bf34",
+    "node-types_GeometryNodeGridDilateAndErode.webp": "2dd1e543dc68175badde20ecf631407ecfe9650285583fe85302f13dda17a057",
+    "node-types_GeometryNodeGridMean.webp": "9dbc647588f97fb711e919ff27cfce0eb72c62b7594ef9884f5e2e8098121b54",
+    "node-types_GeometryNodeGridMedian.webp": "041929b8a2ec26d395586b853f7ba4c4bde500ca23b7404135f34b0634fa186f",
+    "node-types_GeometryNodeGridToMesh.webp": "ec0927b9b6ecfc53fc77216d5fd6bd6da5763a2705557eec88d7ff34bc27f206",
+    "node-types_GeometryNodeGridToPoints.webp": "21cb3c44380a548a8f1124af458779bf909ec6b17540ea8fcb441b6974153acd",
+    "node-types_GeometryNodeGridPrune.webp": "4a87fe04d91d1cd3034d39039c2ef72d07f0c42e58270b800f7d9bd5dbbf0692",
+    "node-types_GeometryNodeSDFGridBoolean.webp": "026f791c4ec281c28781a2027b6ea3d6f32a7dc97faf27c0d276b76b7827f11f",
+    "node-types_GeometryNodeSDFGridFillet.webp": "dbb959f821cf8b83e305947f6c47de03d4bb180bb2fb663ec880e2e4d0f2da16",
+    "node-types_GeometryNodeSDFGridLaplacian.webp": "4e3e2595d34ffb18449b3f8d808905baddc1c6f5c4d4da1eb2a644e2ab1ad91f",
+    "node-types_GeometryNodeSDFGridMean.webp": "7b43b5e6ba032aa13593c178397fa1ba50a874a166facd08b87d4fbef72abe60",
+    "node-types_GeometryNodeSDFGridMeanCurvature.webp": "07c3c169a52f8be2a72f13d56787f6f1253548ee77cd92696de5d5748b087b44",
+    "node-types_GeometryNodeSDFGridMedian.webp": "045d81e2c19e9ba77583ff82c07dbe504e33aa765226cb390f9f031d36a35489",
+    "node-types_GeometryNodeSDFGridOffset.webp": "cf3791ee9dc1bef0522d560c6eead6f8ba23c07a258b9ca38d3a80c9719a28c9",
+    "node-types_GeometryNodeVolumeToMesh.webp": "fd03263960d377af70f26e5f64072ca6a18a32184bb9217e9caa62e4b9d7ba7c",
+    "node-types_GeometryNodeGridVoxelize.webp": "2013df850f98cda2a15904198e2e7f88d45f0431dccbca819ef813633bf240e4",
+    "node-types_GeometryNodeCubeGridTopology.webp": "f12bc0eab517fb3a6aa53d4e500f4fcb1f9b85aefef5f8583933eb17700e3249",
+    "node-types_GeometryNodeVolumeCube.webp": "d00b47a2bfeead2a3ea60ebf5d973bd9bc1ca74f30e72f330292eb9659475563",
+    "node-types_GeometryNodeGetNamedGrid.webp": "50a6cb9478e240b05f415ea90514e9d65bfe2835d1c56935409e122810abc788",
+    "node-types_GeometryNodeGridInfo.webp": "1d9459154f0060cc9ea0b1dd00ede2619805367f04118816732b7f5c5aead9e5",
+    "node-types_GeometryNodeInputVoxelIndex.webp": "abbe9d124568320b34deb7695ff6ee7f70598842cd9c35d1721de6a33c05b0b5",
+    "node-types_GeometryNodeGridAdvect.webp": "1bcdc72c06bd2af67c842d1f2a88642de580a652b4edb35b7f9ebf780094a2d2",
+    "node-types_GeometryNodeGridCurl.webp": "29daf0e62282015644cd459204bf6962f8de4811d7ad52a891b123ae5802846e",
+    "node-types_GeometryNodeGridDivergence.webp": "3d7900ce5c638303e6160598453c9e08ba65f032afaed854e78d318bfa69085d",
+    "node-types_GeometryNodeGridGradient.webp": "29816b08969c2e23d9be6b2077210b6866b64dd49c7b56e8305491c4c7580ebb",
+    "node-types_GeometryNodeGridLaplacian.webp": "17c17c9c04abedadc7a931e0b884581502f7eb94e648211541eae35b68130ea9",
+    "node-types_GeometryNodeSampleGrid.webp": "b04bb303a549e933e823fe8bb3eabe42e156900266bb6dfe56f029b7d205cb22",
+    "node-types_GeometryNodeSampleGridIndex.webp": "a032f1236c1192834e5af3275b53b8d0bfaba0e12b86cf960f347cb721e5be4c",
+    "node-types_GeometryNodeSetGridBackground.webp": "8da9c14919c8adc1e5e68a306b9715865234941d1bd87085610e27e922cb481f",
+    "node-types_GeometryNodeSetGridTransform.webp": "63687cd75eb3a3d58b06d43bf140dad71579ac612362bbac6bae44f06432e651",
+    "node-types_GeometryNodeStoreNamedGrid.webp": "20022b19525affbd08a6e869079b1cb1d24f4d6a3bdc6b9644c6b1839cf80604"
+  },
+  "manual_contact_sheets": {
+    "manual_sheet_01.png": "e5d1f44340f7618d004ac276c36744f36cfc90bd936833c19bf2f3783b4439a1",
+    "manual_sheet_02.png": "52e25e91023db48d123af9de6b49ae0f32b0701ce6b192684cc72ef4b6c1a83e",
+    "manual_sheet_03.png": "e3c0c1c57e2fdb38ecd92006150ea7610dcd3a8cd46a87383eb7fa3b99b3f620"
+  }
+}

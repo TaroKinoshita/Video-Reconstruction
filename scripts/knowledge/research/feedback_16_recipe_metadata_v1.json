@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F16",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Seven face-editing pages, thirteen figures, one combined glazing and curtain card and four matched renders.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "curtains_and_glazing_daylight",
+      "card": "cards/curtains_and_glazing_daylight.md",
+      "card_sha256": "a2e434b9900e30754fd3d17f19207ca3c8345417a28b32f06eb6eb2529bad105",
+      "tags": [
+        "curtains and glazing daylight",
+        "window glass and curtain coverage",
+        "combined curtain and pane shadows"
+      ],
+      "search_phrases": [
+        "window glass and curtain coverage",
+        "pane shadow override with drawn curtains"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Closing curtains blocks a floor patch despite the pane shadow override",
+        "Glass reflection obscures the view through open curtains"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Fixed room at 8 denoised samples, static single-surface curtains and closed clear panes.",
+      "mandatory_conditions": [
+        "Start with unglazed and open curtains and keep the camera, Sun controls and exposure fixed.",
+        "Compare clear panes with standard shadows and check the visible facade and floor patch separately.",
+        "Hold the pane setting fixed while checking curtain coverage and record any deliberate shadow override."
+      ],
+      "application_checks": [
+        "Start with unglazed and open curtains and keep the camera, Sun controls and exposure fixed.",
+        "Compare clear panes with standard shadows and check the visible facade and floor patch separately.",
+        "Hold the pane setting fixed while checking curtain coverage and record any deliberate shadow override."
+      ],
+      "detail_notes": "FEEDBACK_16_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_16_READING.md",
+      "source_sha256": {
+        "render/shader_nodes/shader/glass.html": "748991863c9f81074df74595577e85ab45ac4fa6fec0f172a5e271bdfea55343",
+        "render/shader_nodes/shader/translucent.html": "e60037e016fab3eb43f3682bc6c1ef12a2b398b987f702846f019661d5660e0b",
+        "render/cycles/object_settings/object_data.html": "a57b241db85a44d2bdb911372690bde189558f8b2949520879b667c0f385b361"
+      },
+      "claims": [
+        {
+          "id": "pane-shadows-and-curtain-coverage",
+          "statement": "The pane shadow override restored broad floor light with open curtains, and drawing the curtains reduced that patch with the same pane setting.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_16_renders_5_2_0.json#/display_rgb_samples",
+          "supporting_evidence_refs": [
+            "evidence/feedback_16_renders_5_2_0.json#/records/0",
+            "evidence/feedback_16_renders_5_2_0.json#/records/1",
+            "evidence/feedback_16_renders_5_2_0.json#/records/2",
+            "evidence/feedback_16_renders_5_2_0.json#/records/3",
+            "evidence/feedback_16_renders_5_2_0.json#/reopened"
+          ]
+        }
+      ]
+    }
+  ]
+}

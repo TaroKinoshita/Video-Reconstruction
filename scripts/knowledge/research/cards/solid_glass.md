@@ -1,0 +1,23 @@
+# Bounded clear or rough glass
+
+- Status: closed Principled-transmission sphere/pane, roughness and path-budget comparisons rendered in Blender 5.2.0 Cycles.
+- Use a separate editable closed solid with consistent outward normals; preserve real walls, rim/base and intended internal cavities.
+- Diagnostic sphere radius 0.65; pane 1.6 × 0.12 × 1.6 scene units. These are comparison dimensions, not window standards.
+- Tested Principled inputs: Base Color white, Metallic 0, Transmission Weight 1, IOR 1.5, Roughness 0, Thin Wall False.
+- Assign inputs through `.inputs[name].default_value`; exact sockets are `Transmission Weight` and Boolean `Thin Wall`.
+- Source default IOR 1.5 approximates glass; it is not a measured value for every transparent object.
+- Diagnostic Roughness 0.28 blurs transmitted checker/reflections without changing geometry; no measured frosting microstructure is claimed.
+- A single plane with the thick material is not a closed entry/exit solid; construct thickness or choose a thin-sheet model deliberately.
+- Cycles test budgets: total 12, transmission 8, transparency 8. These are diagnostic, not universal optimum settings.
+- Transmission 0 produced a mostly black sphere with reflected highlights. More Transparent bounces would target another mechanism.
+- Caustics were disabled in tests; transmitted floor lighting/shadows are not physically certified by these images.
+- Important LOD (inference): retain edge/wall thickness and cavities; inspect reflection/refraction from required views.
+- Ordinary LOD (inference): simplify hidden profile subdivisions while retaining meaningful interfaces and separate props.
+- Background LOD (inference): consider a thin approximation only if its appearance and editability requirements allow.
+- Failure: dark glass → inspect background, ray budgets, normals and interfaces before changing exposure/color.
+- Failure: distorted plane → inspect thick/thin model and missing exit interface.
+- Check: is intended refraction visible without unexplained black regions? If no, fix the corresponding geometry/material/path condition.
+- Check: are meaningful pane edges present? If no, add geometry; Thin Wall cannot create thickness.
+- Sources: Principled BSDF, Surfaces, Volumes, Light Paths; standalone Glass/Refraction nodes are schema-only here.
+- Evidence: `../evidence/glass_probe_5_2_0.json`, `../evidence/glass_renders_5_2_0.json`; `glass_controls_comparison.png`, `pane_comparison.png`.
+- Limits: actual window thickness, alpha compositing, caustics, EEVEE, nested glass/liquid boundaries and all-view production QA pending.

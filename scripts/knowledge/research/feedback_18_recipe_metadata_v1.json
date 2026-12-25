@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F18",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Seven vertex editing pages, 22 unique figures and one native symmetry repair card with four Blender cases.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "mesh_symmetry_repair",
+      "card": "cards/mesh_symmetry_repair.md",
+      "card_sha256": "ff84129a8644d29de0708f27a406637da94cc29c77008ef152f3272e5d6b71e4",
+      "tags": [
+        "snap to symmetry versus symmetrize",
+        "mesh symmetry repair",
+        "preserve existing UVs",
+        "symmetry_snap"
+      ],
+      "search_phrases": [
+        "snap to symmetry versus symmetrize"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "A nearly symmetrical mesh has drifted on one side",
+        "Symmetry repair must preserve topology and UVs"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "NOT_APPLICABLE",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Native Edit Mode mesh operators on a planar fixture. No renderer involved.",
+      "mandatory_conditions": [
+        "Confirm the local mirror plane, source direction and whether the destination topology should be preserved.",
+        "For positional snapping, inspect pairing tolerance and verify unmatched vertices after the operator returns.",
+        "Before replacing one half, preserve a copy and compare the resulting geometry, loop UVs and intentional asymmetry."
+      ],
+      "application_checks": [
+        "Confirm the local mirror plane, source direction and whether the destination topology should be preserved.",
+        "For positional snapping, inspect pairing tolerance and verify unmatched vertices after the operator returns.",
+        "Before replacing one half, preserve a copy and compare the resulting geometry, loop UVs and intentional asymmetry."
+      ],
+      "detail_notes": "FEEDBACK_18_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_18_READING.md",
+      "source_sha256": {
+        "modeling/meshes/editing/mesh/snap_symmetry.html": "590f4d1c4b3ef99058fa20c94624168efda00d228a9145e023cf9c851d50e769",
+        "modeling/meshes/editing/mesh/symmetrize.html": "4b890bca39a8f5925aa3a9a492e635d5525bb4a38537bfe6ca344e347afd6a46"
+      },
+      "claims": [
+        {
+          "id": "repair-versus-replace",
+          "statement": "Positional snapping preserved the tested connectivity and UVs while Symmetrize replaced the destination face, vertex and UV data.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/feedback_18_geometry_5_2_0.json#/cases"
+        }
+      ]
+    }
+  ]
+}

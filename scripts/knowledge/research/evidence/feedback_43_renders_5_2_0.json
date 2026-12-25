@@ -1,0 +1,90 @@
+{
+  "version": "5.2.0 LTS",
+  "engine": "CYCLES",
+  "resolution": [
+    640,
+    480
+  ],
+  "reopened": true,
+  "cases": {
+    "cap_ring": {
+      "control_points": 96,
+      "cyclic": true,
+      "cord_radius_m": 0.0042,
+      "centerline_signed_range_m": [
+        0.001970454555703327,
+        0.0020000407021143474
+      ],
+      "segment_midpoint_signed_range_m": [
+        0.0017937731026904657,
+        0.002000067528570071
+      ],
+      "y_travel_m": 0.0003514885902404785
+    },
+    "floating_seam": {
+      "control_points": 157,
+      "cyclic": false,
+      "cord_radius_m": 0.0042,
+      "centerline_signed_range_m": [
+        0.01599990960676223,
+        0.01600009174671868
+      ],
+      "segment_midpoint_signed_range_m": [
+        0.015853715492994525,
+        0.016000074233488704
+      ],
+      "y_travel_m": 1.0022879838943481
+    },
+    "fitted_seam": {
+      "control_points": 157,
+      "cyclic": false,
+      "cord_radius_m": 0.0042,
+      "centerline_signed_range_m": [
+        -0.0014000927403685637,
+        -0.0013986566619337282
+      ],
+      "segment_midpoint_signed_range_m": [
+        -0.001540589248179458,
+        -0.0013993771854075021
+      ],
+      "y_travel_m": 0.9948390424251556
+    }
+  },
+  "records": [
+    {
+      "case": "cap_ring",
+      "image": "runs/knowledge_pilot/feedback_43/cap_ring.png",
+      "sha256": "a49e4c26b59a318c1016a2171881b350bb2cca5966cddf655725bfb5d37afa95",
+      "render_invocations": 1
+    },
+    {
+      "case": "floating_seam",
+      "image": "runs/knowledge_pilot/feedback_43/floating_seam.png",
+      "sha256": "3783bd9f5746db7e1cf4542801371524d4ca1204fe225b276162653babc8bfcf",
+      "render_invocations": 1
+    },
+    {
+      "case": "fitted_seam",
+      "image": "runs/knowledge_pilot/feedback_43/fitted_seam.png",
+      "sha256": "13fd5333a281f8f0974e99ba3b30539684d660442afa92e70cac85569f9123c8",
+      "render_invocations": 1
+    }
+  ],
+  "blend_sha256": "0bc20e142e3037eee116a720431274afee55fd7780665090d3e23e06a50f5cab",
+  "script_sha256": "570dd6204aaf9cc90e59f24e3960a4a673da1e95adb2682e5716db869f6b9ce3",
+  "visual_reading": "The cap ring stops at the nose, the raised U-shaped cord casts an obvious gap shadow, and the inset piping reads as a continuous seam along the arm.",
+  "manual_figure_sha256": {
+    "node-types_GeometryNodeDeformCurvesOnSurface.webp": "6d1c016d33c21a1090ab8a25a18894b06a34d34996c12897b2b334daba6fbdea",
+    "node-types_GeometryNodeSubdivideCurve.webp": "03875e103d511e12a8a8ce3bfe0ca43e5aeb1811d66f8e368db271a649686dbc",
+    "node-types_GeometryNodeInputCurveTilt.webp": "c07dab6d095ef2b9d66381cd2f9091058b3320cf41a2050591374216b275ebc7",
+    "node-types_GeometryNodeNURBSOrder.webp": "2d898d21ac4177fc59750d1e3a6acd16135812a56b9b8cd2874d2af3d22428ab",
+    "node-types_GeometryNodeNURBSWeight.webp": "cfd439c607db80b57e4136684ab19a8241f45f67575b72f87b0060dc52cf86b8",
+    "node-types_GeometryNodeInputSplineResolution.webp": "cd043f2976f01132646d9d9da3464e095abe9cdcb5457f01e5a04af9032e6799",
+    "modeling_geometry-nodes_curve_sample-curve_example.png": "9882547460b75e6a9f599437fd5c6914a4ef20085a8c3b2fcd6418f8ed242c58",
+    "node-types_GeometryNodeSampleCurve.webp": "67edcbafc537746f6cfa2aa2be82e39085b582c5c66d55f5a9a7d707b9bb6658",
+    "node-types_GeometryNodeCurveOfPoint.webp": "75feaa66d29c16a319096f70a8d4d1e15b8e077f9a4f8798e7794bf2fb12d7bf",
+    "node-types_GeometryNodeOffsetPointInCurve.webp": "71f6bd034c164c54e977672b104bdbbfb851fa36abf6119e995d18306c0ee50a",
+    "node-types_GeometryNodePointsOfCurve.webp": "9f3e5013328c20a0f6ee6a7d8b6a61cc0c2e1e074e128daedf63a618d6a45e9b"
+  },
+  "manual_contact_sheets": {}
+}

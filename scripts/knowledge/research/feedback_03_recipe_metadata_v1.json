@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F03",
+  "status": "served_by_pilot_0.2",
+  "coverage": "One tested wall-wear recipe.",
+  "alias_status": "Project vocabulary.",
+  "entries": [
+    {
+      "id": "local_plaster_wear",
+      "card": "cards/local_plaster_wear.md",
+      "card_sha256": "aa0ca41b1f2ffdb753945efa6abdc9218c80e248ffed30cea9216cedbc7a1ece",
+      "tags": [
+        "plaster",
+        "wall wear",
+        "aged wall",
+        "skirting",
+        "baseboard",
+        "switch plate",
+        "localized stains"
+      ],
+      "japanese_aliases": [
+        "壁の汚れ",
+        "古びた壁",
+        "巾木"
+      ],
+      "symptoms": [
+        "Flat uniform plaster wall"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Three matched static renders and Object Attribute persistence on one wall.",
+      "mandatory_conditions": [
+        "Measure the wall base and mesh-local vertical axis before choosing a mask origin and reach.",
+        "Verify the scalar WearAmount property and Factor binding. Compare lower and upper wall regions in the same camera.",
+        "Check separate skirting and switch meshes and inspect the wear band at the final output size."
+      ],
+      "application_checks": [
+        "Measure the wall base and mesh-local vertical axis before choosing a mask origin and reach.",
+        "Verify the scalar WearAmount property and Factor binding. Compare lower and upper wall regions in the same camera.",
+        "Check separate skirting and switch meshes and inspect the wear band at the final output size."
+      ],
+      "source_sha256": {
+        "render/shader_nodes/input/ao.html": "ef55b1be37949c96fdc8fa3c8f6826cd1a40ac379bfef382c4b456103b977390",
+        "render/shader_nodes/input/attribute.html": "562938a0665ef6008040302c87195cef0cd08b76f1c09c2298c325fa50bb79b0",
+        "render/shader_nodes/input/bevel.html": "51f0ff642ca28af0f8be8dde7a9d522d27bf8664f6e4e5b860fab6ccdd62372f"
+      },
+      "detail_notes": "FEEDBACK_03_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_03_READING.md",
+      "claims": [
+        {
+          "id": "localized-tone-change",
+          "statement": "Per-object float values 0, 0.55 and 1 produced increasing changes in the lower wall region with the upper region stable.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_03_renders_5_2_0.json#/mean_absolute_display_rgb_difference",
+          "supporting_evidence_refs": [
+            "evidence/feedback_03_renders_5_2_0.json#/parts",
+            "evidence/feedback_03_renders_5_2_0.json#/reopened_wear_amount"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "transport": "MCP stdio",
+  "query": "local versus global rotation composition and axis alignment",
+  "card": "rotation_space_and_axis_alignment",
+  "scope": "tested_runtime_only",
+  "evidence_reference": "evidence/feedback_28_geometry_5_2_0.json#/directions",
+  "model_calls": 0
+}

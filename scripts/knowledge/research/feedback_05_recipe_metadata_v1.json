@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F05",
+  "status": "served_by_pilot_0.2",
+  "coverage": "One exterior study card.",
+  "alias_status": "Project vocabulary.",
+  "entries": [
+    {
+      "id": "layered_window_exterior",
+      "card": "cards/layered_window_exterior.md",
+      "card_sha256": "781853204ac87071f100d6ec8f71ed06cd30c812c7688d1e4d786b19b57c8ca2",
+      "tags": [
+        "window exterior",
+        "facade",
+        "outdoor windows",
+        "parallax",
+        "background depth",
+        "sun clearance"
+      ],
+      "japanese_aliases": [
+        "窓の外",
+        "窓外の奥行き",
+        "向かいの建物"
+      ],
+      "symptoms": [
+        "Blank block outside window",
+        "Exterior facade blocks sunlight"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Static two-facade aperture with one camera shift and one Sun setting.",
+      "mandatory_conditions": [
+        "Set world-space aperture and facade depths. Inspect two camera positions for overlap and independent editability.",
+        "Trace the incoming Sun direction from the aperture and compare lit and dark floor samples in the fixed camera.",
+        "Inspect coplanar trim joints, window panel treatment and apparent detail at final resolution."
+      ],
+      "application_checks": [
+        "Set world-space aperture and facade depths. Inspect two camera positions for overlap and independent editability.",
+        "Trace the incoming Sun direction from the aperture and compare lit and dark floor samples in the fixed camera.",
+        "Inspect coplanar trim joints, window panel treatment and apparent detail at final resolution."
+      ],
+      "source_sha256": {
+        "scene_layout/object/properties/visibility.html": "b1f2ff120f97d0192d888d2ca8a6ed413e449eba8a64351a4520febad08f9724",
+        "scene_layout/object/properties/relations.html": "9070620e14bf6948d47dbff6c3b8cf73e41dd18e8886777a623b263e272f5728",
+        "render/cameras.html": "b522809941b8b11d6fa3e9e42da067aeea31fb10aecf97401a587b997cdddc64"
+      },
+      "detail_notes": "FEEDBACK_05_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_05_READING.md",
+      "claims": [
+        {
+          "id": "depth-parallax",
+          "statement": "Projected points at increasing depths moved approximately 38, 24 and 17 pixels with a 0.38 m lateral camera shift.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_05_renders_5_2_0.json#/horizontal_pixel_shifts",
+          "supporting_evidence_refs": [
+            "evidence/feedback_05_renders_5_2_0.json#/facade_children",
+            "evidence/feedback_05_renders_5_2_0.json#/records/2"
+          ]
+        },
+        {
+          "id": "daylight-clearance",
+          "statement": "Sixteen sampled center-direction aperture rays were clear and the fixed-camera floor contrast stayed visible.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_05_renders_5_2_0.json#/aperture_ray_samples",
+          "supporting_evidence_refs": [
+            "evidence/feedback_05_renders_5_2_0.json#/fixed_camera_comparison"
+          ]
+        }
+      ]
+    }
+  ]
+}

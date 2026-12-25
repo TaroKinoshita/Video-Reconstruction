@@ -1,0 +1,35 @@
+{
+  "scope": "Blender 5.2 Preferences and configuration",
+  "manual_figure_sha256": {
+    "editors_preferences_section_addons.webp": "0ae4da28f578cdd7b2b81648ea9317591783ec2eaf9b116f8a8e42870d9bf3d5",
+    "editors_preferences_section_animation.webp": "b3fbcf04051d48f7c666ad8ff9e10af9611e98f1292534abf167779a3fd563b1",
+    "editors_preferences_editing_data-blocks-hierarchy.png": "8391df1e4bd6d5737b7d1e4a2631f3c95c5a8138cc9593219983fd2319895c90",
+    "editors_preferences_editing_data-blocks-link.png": "65dd1184cfafc7a543ce3537339a6270f01e23e9685a976cb18c08f674b298f2",
+    "editors_preferences_section_editing.webp": "d8727d452a28ef1000046392c9039e5c7e00652d3549580ddd39f56965a27df0",
+    "editors_preferences_section_experimental.webp": "4a60a708313a06055b551b29dee46da6e42600fba7f43143f4cb24b171323081",
+    "editor_preferences_section_extensions_repositories.png": "f154b5e4efef112b75e1e512cd9761f1a5bb20538a9e62784898fffac5c14ebb",
+    "editors_preferences_section_extensions.webp": "3019b09266a63617a16430e02897f45f94a0aea9d93a0df08d011b3be2350470",
+    "editors_preferences_section_file-paths.webp": "046b5c68007821267f74c37f53bbaf599cec7662ca83dd3d7d223d6b5fb0d31f",
+    "editors_preferences_section_input.webp": "55f858b4896e92ff4105aac30ee0ab4dd868efedefab67353813ac2a8c719c75",
+    "editors_preferences_section_interface.webp": "b9875462d56dd0066ee04891bdb7f7abc064b7a86b85c6c0ff7258a669999504",
+    "interface_controls_templates_color-picker_circle-hsl.png": "56d5585f1746c202ad0163815913a1270f7f262cc0753de53b9357c9af766922",
+    "interface_controls_templates_color-picker_circle-hsv.png": "5c7bffb7f489b742c8bd64ec26767435a22eb9af6253d59bbeb16e30d1c8000b",
+    "interface_controls_templates_color-picker_square-hs-v.png": "6a7d26e20f0df37ca9accf3aa217d1894b00e3703ee932f39224ae38ffa0ed1b",
+    "interface_controls_templates_color-picker_square-hv-s.png": "8f86d6bb9c677e67648432f35ef9157a4de0b0a6f74a152917ba9104b9c9d1df",
+    "interface_controls_templates_color-picker_square-sv-h.png": "d038b1d4310ce9d334371a2afb4cd3b6cfc5f8fd738c92679f96ccf7479f82b7",
+    "editors_preferences_keymap_keymap-editor.png": "7d48524f5b6d202210e02de714bb03102cb1fad7e6025492027c698081d5920e",
+    "editors_preferences_section_keymap.webp": "3c7586ca8af54a65af7c96008d3ce61797a0ef7c81335cecf778c3b72b19bde7",
+    "editors_preferences_section_lights.webp": "96db31f1ae80ce544028e3012146c5baab518263e0bf164430f0fae624bd9782",
+    "editors_preferences_section_navigation.webp": "f9eff451dafb09171401f4f5952459a4c672737f5174e42640b006e3639c89ad",
+    "editors_preferences_section_save-load.webp": "c11fe229a147211b5569ee1e6c4ebabca8e1aaeb7158bdb271ca9537859c031a",
+    "editors_preferences_section_system.webp": "c7e73eb549025f36fc05dc126b9b62b313882cba5a16370f236ca0c8420d78d8",
+    "editors_preferences_section_themes.webp": "99247cc777299e97e03bf311d94417cd1a93733abcdf34448c7ff1a3cf813031",
+    "editors_preferences_themes_example.png": "78cc8b11c2c4de2ecc1e317a06791b931f96a36dbc9074a28c0a320672a39aee",
+    "editors_preferences_section_viewport.webp": "c659100becb26e2e6b46961bf95e81806bc8e6079faadc8514e1e8bc0fa03d7c"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "8a313da1395fd536acd357da14321fcf4fbe0ad5f80a373c0b5713b0fdc2402a",
+    "manual_02.png": "34f276b562a71568b43763092e011ba6b7dc33e17a3448236e5c9f6165ec53e8",
+    "manual_03.png": "721ff986530e11765812094a7ce56255b279d8f7ca2f8d3f5aaee9b6d498fa41"
+  }
+}

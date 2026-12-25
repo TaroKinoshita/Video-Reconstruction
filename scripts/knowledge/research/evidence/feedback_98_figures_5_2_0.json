@@ -1,0 +1,19 @@
+{
+  "scope": "Blender 5.2 Sculpting toolbar, filters, transforms and deformation brushes",
+  "manual_figure_sha256": {
+    "sculpt-paint_sculpting_grab_active_vertex.jpg": "4a87c6035126e4e1c4f657c108075c391199cb9d1d14d5c90476b9cb7dead9eb",
+    "sculpt-paint_sculpting_grab_example.jpg": "94b1de937331461f618e6bea6a34b7a1df8fba7ce75a89dbd1792e3b79704a34",
+    "sculpt-paint_sculpting_grab_projected.jpg": "eba524bd4dced04763b060dee845859d0cdcfa9c9a05d8775fc96195dee4d0df",
+    "sculpt-paint_sculpting_grab_silhouette.jpg": "400e65ca9e8fb590e8be4875d86e0455f054be9b1eb458f02149df21dbfb2c59",
+    "sculpt-paint_sculpting_toolbar_brush.png": "43d7dab7ea8146ba3dcaa993de51cb0d71a75c84c889ab0fd80cf31331f771ac",
+    "sculpt-paint_sculpting_toolbar_filters.png": "e7760deb873f6d957e8657387cb1679e40253d36c33703b9ac98697510dc76ee",
+    "sculpt-paint_sculpting_toolbar_general.png": "0e827a8cd7496d67503598c6bde4ca4ea35314e43db65e8aefaca1f443c4eefd",
+    "sculpt-paint_sculpting_toolbar_gestures.png": "cec335b4d55c9cd504583870d445c929ac3ce7fdf16ab2a37a178a898bd9c152",
+    "sculpt-paint_sculpting_toolbar_primitives.png": "5b330cbaa2b5cb023799ce51e69b24460cdc0cd375e475fa689f9d038494a582",
+    "sculpt-paint_sculpting_toolbar_singleclick.png": "74f835872aab2175acb770e4a140bb27159e1f0998fb73faadebf779a08f78af"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "0692ee8da8e6a88f436f302a60ec0b6fb290bcc32dfe881076a263df77bd5586",
+    "manual_02.png": "a2748500d110e7f5fe517a2ca41d57274b09108c54eb2d6c707e15c176563a64"
+  }
+}

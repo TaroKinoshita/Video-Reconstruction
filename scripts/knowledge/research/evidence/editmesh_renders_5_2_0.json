@@ -1,0 +1,664 @@
+{
+  "records": [
+    {
+      "case": "recess_flat",
+      "image": "runs/manual_5_2/experiments/editmesh_03/recess_flat.png",
+      "render_invocations": 1,
+      "parameters": {
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "component_vertex_counts": [
+          12
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.999999999999999,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "vertices_coordinates": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -0.800000011920929,
+            -0.800000011920929,
+            1
+          ],
+          [
+            -1,
+            1,
+            -1
+          ],
+          [
+            -0.800000011920929,
+            0.800000011920929,
+            1
+          ],
+          [
+            1,
+            -1,
+            -1
+          ],
+          [
+            0.800000011920929,
+            -0.800000011920929,
+            1
+          ],
+          [
+            1,
+            1,
+            -1
+          ],
+          [
+            0.800000011920929,
+            0.800000011920929,
+            1
+          ],
+          [
+            -1,
+            -1,
+            1
+          ],
+          [
+            -1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            -1,
+            1
+          ]
+        ],
+        "face_centers_and_normals": [
+          {
+            "center": [
+              -1,
+              0,
+              0
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ],
+            "area": 4
+          },
+          {
+            "center": [
+              0,
+              1,
+              0
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ],
+            "area": 4
+          },
+          {
+            "center": [
+              1,
+              0,
+              0
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "area": 4
+          },
+          {
+            "center": [
+              0,
+              -1,
+              0
+            ],
+            "normal": [
+              0,
+              -1,
+              0
+            ],
+            "area": 4
+          },
+          {
+            "center": [
+              0,
+              0,
+              -1
+            ],
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "area": 4
+          },
+          {
+            "center": [
+              0,
+              0,
+              1
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "area": 2.56000018119812
+          },
+          {
+            "center": [
+              -0.8999999761581421,
+              0,
+              1
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "area": 0.35999995470046997
+          },
+          {
+            "center": [
+              0,
+              0.8999999761581421,
+              1
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "area": 0.35999998450279236
+          },
+          {
+            "center": [
+              0.8999999761581421,
+              0,
+              1
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "area": 0.35999995470046997
+          },
+          {
+            "center": [
+              0,
+              -0.8999999761581421,
+              1
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "area": 0.35999998450279236
+          }
+        ]
+      },
+      "limits": "One closed cube, inset .2, recess 0/-.25 local units. No bevel, cut-through, separate insert or material calibration.",
+      "sha256": "69f35f215a587d78d522f7a93c58e5483ed9105d81c6a5d1cb2f785eb01163a6"
+    },
+    {
+      "case": "recess_depth",
+      "image": "runs/manual_5_2/experiments/editmesh_03/recess_depth.png",
+      "render_invocations": 1,
+      "parameters": {
+        "vertices": 16,
+        "edges": 28,
+        "faces": 14,
+        "component_vertex_counts": [
+          16
+        ],
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_discontinuities": 0,
+        "zero_length_edges": 0,
+        "zero_area_faces": 0,
+        "coincident_vertex_pairs": 0,
+        "signed_volume": 7.359999980926512,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "vertices_coordinates": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -0.800000011920929,
+            -0.800000011920929,
+            1
+          ],
+          [
+            -1,
+            1,
+            -1
+          ],
+          [
+            -0.800000011920929,
+            0.800000011920929,
+            1
+          ],
+          [
+            1,
+            -1,
+            -1
+          ],
+          [
+            0.800000011920929,
+            -0.800000011920929,
+            1
+          ],
+          [
+            1,
+            1,
+            -1
+          ],
+          [
+            0.800000011920929,
+            0.800000011920929,
+            1
+          ],
+          [
+            -1,
+            -1,
+            1
+          ],
+          [
+            -1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            -1,
+            1
+          ],
+          [
+            -0.800000011920929,
+            -0.800000011920929,
+            0.75
+          ],
+          [
+            -0.800000011920929,
+            0.800000011920929,
+            0.75
+          ],
+          [
+            0.800000011920929,
+            0.800000011920929,
+            0.75
+          ],
+          [
+            0.800000011920929,
+            -0.800000011920929,
+            0.75
+          ]
+        ],
+        "face_centers_and_normals": [
+          {
+            "center": [
+              -1,
+              0,
+              0
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ],
+            "area": 4
+          },
+          {
+            "center": [
+              0,
+              1,
+              0
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ],
+            "area": 4
+          },
+          {
+            "center": [
+              1,
+              0,
+              0
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "area": 4
+          },
+          {
+            "center": [
+              0,
+              -1,
+              0
+            ],
+            "normal": [
+              0,
+              -1,
+              0
+            ],
+            "area": 4
+          },
+          {
+            "center": [
+              0,
+              0,
+              -1
+            ],
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "area": 4
+          },
+          {
+            "center": [
+              0.800000011920929,
+              0,
+              0.875
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ],
+            "area": 0.3999999761581421
+          },
+          {
+            "center": [
+              -0.8999999761581421,
+              0,
+              1
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "area": 0.35999995470046997
+          },
+          {
+            "center": [
+              0,
+              0.8999999761581421,
+              1
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "area": 0.35999998450279236
+          },
+          {
+            "center": [
+              0.8999999761581421,
+              0,
+              1
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "area": 0.35999995470046997
+          },
+          {
+            "center": [
+              0,
+              -0.8999999761581421,
+              1
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "area": 0.35999998450279236
+          },
+          {
+            "center": [
+              0,
+              0,
+              0.75
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "area": 2.56000018119812
+          },
+          {
+            "center": [
+              -0.800000011920929,
+              0,
+              0.875
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "area": 0.3999999761581421
+          },
+          {
+            "center": [
+              0,
+              -0.800000011920929,
+              0.875
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ],
+            "area": 0.4000000059604645
+          },
+          {
+            "center": [
+              0,
+              0.800000011920929,
+              0.875
+            ],
+            "normal": [
+              0,
+              -1,
+              0
+            ],
+            "area": 0.4000000059604645
+          }
+        ]
+      },
+      "limits": "One closed cube, inset .2, recess 0/-.25 local units. No bevel, cut-through, separate insert or material calibration.",
+      "sha256": "f38c0135e3d5d44e31342e89d9d9557b1a1c20bba13af6e864ff1de8cf210d08"
+    }
+  ],
+  "observed_on": "2026-12-06",
+  "manual_source_sha256": {
+    "modeling/meshes/tools/extrude_region.html": "adaca1ae517f2d69b7ff9175be5b1b734038189aee175b5274353a89d56468c5",
+    "modeling/meshes/editing/face/extrude_faces.html": "57897d1d7f76d6db033ce869549be5a2a42979b85e7c9b3eb5cdf11913038a33",
+    "modeling/meshes/editing/face/extrude_faces_normal.html": "3aa13ba161ef5074ad9c062f499e2abc10705626751b800f0ba355834ad3711d",
+    "modeling/meshes/editing/face/extrude_individual_faces.html": "8a39117a7900e8484d6633a579af0553fdb2957945809135a1e915b69ff05bd5",
+    "modeling/meshes/tools/extrude_manifold.html": "d8158fb6bb0da4e2a35f48ad14711c90ae1452eed76c6a4f941e574ab1199371",
+    "modeling/meshes/editing/face/inset_faces.html": "aad01f998bd464daf1d5acd0989b1125da4415255d8b7ded501d2a0612a763bc",
+    "modeling/meshes/editing/face/solidify_faces.html": "8fee9220e499edbef67d93c6ae1ca656d9ae2f333d516b992ae9428bdebbed69",
+    "modeling/meshes/editing/mesh/extrude.html": "bd537db30137ec62a0fbbbdd01186a577cd50f755b7b37079dd7af70525566f4"
+  },
+  "source_sha256": {
+    "src/vrecon/scene/manual_editmesh.py": "9d6724bca1d1fca58c029542777b7fba0deb999d4f1b9cc5ba1d1bcab61648dc",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74",
+    "scripts/knowledge/research/checkpoint_editmesh.py": "b729945eeda50084058dd3b2ac7741031b18e1acca80a704141366771dcad646"
+  },
+  "static_source_figures_reviewed": 25,
+  "static_source_figure_occurrences": 28,
+  "source_figures": {
+    "modeling/meshes/tools/extrude_region.html": {
+      "modeling_meshes_tools_extrude-region_vert.png": "e6328c22792a9e0099d07a7fd040b5d78bf52fb420466fb5f9844f8ac806f957",
+      "modeling_meshes_tools_extrude-region_edge.png": "5cfc87159cb404cd3b82c661b4c1dc01879967cb14ea0f5ae6f11705bf0da7ac",
+      "modeling_meshes_tools_extrude-region_face-before.png": "817c567f81bb9de5a918a60bca9fed8baf36f06ad1a266b7fd13b270139f584a",
+      "modeling_meshes_tools_extrude-region_face-after.png": "7737bf9cf572c3401d5598c9ad68d65e4b51c2345d070f2a9c9da54585135f6b",
+      "modeling_meshes_tools_extrude-region_face-after-zaxis.png": "00c7f9726e56e77a8d2be633b1adc15b94223c80e16fb8088e46d369c9c168f6"
+    },
+    "modeling/meshes/editing/face/extrude_faces.html": {
+      "modeling_meshes_tools_extrude-region_face-before.png": "817c567f81bb9de5a918a60bca9fed8baf36f06ad1a266b7fd13b270139f584a",
+      "modeling_meshes_tools_extrude-region_face-after.png": "7737bf9cf572c3401d5598c9ad68d65e4b51c2345d070f2a9c9da54585135f6b",
+      "modeling_meshes_tools_extrude-region_face-after-zaxis.png": "00c7f9726e56e77a8d2be633b1adc15b94223c80e16fb8088e46d369c9c168f6"
+    },
+    "modeling/meshes/editing/face/extrude_faces_normal.html": {
+      "modeling_meshes_editing_face_extrude-faces-normal_before.png": "963ec1ad43eaaec1511e594976586e561bf247751ea31d2699d5e7efd7f01385",
+      "modeling_meshes_editing_face_extrude-faces-normal_extrude-standard.png": "855769289e0b88a161fa2a1befe4334c4b0c02c8b6e9120da13a11053244f5b7",
+      "modeling_meshes_editing_face_extrude-faces-normal_extrude-normals.png": "24fd4c9a5e329e082156d5da18b140a4435d8a2c82dba5babed325520c4a8253",
+      "modeling_meshes_editing_face_extrude-faces-normal_offset-even-before.png": "af4a700faebc6030d315c975cac8bdbb69f693104c914cba891389b3562a72cf",
+      "modeling_meshes_editing_face_extrude-faces-normal_offset-even-off.png": "166c1b34abc068b71ffacc1a6068bf2dcbf79261a9ec5328d57e67a6d6ba2671",
+      "modeling_meshes_editing_face_extrude-faces-normal_offset-even-on.png": "aabb2daa48ab05f522cf1ca6a577584bf61775384f4d35f7d7256ed9f1e15212"
+    },
+    "modeling/meshes/editing/face/extrude_individual_faces.html": {
+      "modeling_meshes_editing_face_extrude-individual-faces_multi.png": "3c77da1f958901f8f3f5e9ba0eb5fed1b62cfde191212dbd399309bc5045e5ad",
+      "modeling_meshes_editing_face_extrude-individual-faces_multi-region.png": "6f7634edd27284d1754cb3e5a4b9536c0859fc8630a57f2883cc8c9e2fafcb98",
+      "modeling_meshes_editing_face_extrude-individual-faces_multi-individual.png": "1a85b32d17d74c57011851c038b51d2c01ae39560745970f1b98b67dc4c12458"
+    },
+    "modeling/meshes/tools/extrude_manifold.html": {
+      "modeling_meshes_tools_extrude-manifold_example.gif": "9e1526b12af3903742db672c7e8ad4d87bb93cc7998ccf3c7e4b88fcc51a7dd3"
+    },
+    "modeling/meshes/editing/face/inset_faces.html": {
+      "modeling_meshes_editing_face_inset-faces_before.png": "c56a012a7efa760b2cef79055fc02b90c48de09146b977518e86c614fe2cf713",
+      "modeling_meshes_editing_face_inset-faces_after.png": "eef0ec180ee81443b79f811cb71881a56ab2d78b036e29a862625cedf1275733",
+      "modeling_meshes_editing_face_inset-faces_after-2.png": "711077e86acf47f1bac4706578599134b739dbff9c872ead94744c606ba4802f",
+      "modeling_meshes_editing_face_inset-faces_options.png": "13f7849e692f88083f88af64eed3d931c3e07caeb7c1b466f0c679bbb6e2acbb",
+      "modeling_meshes_editing_face_inset-faces_offset-even-on.png": "7669c35bae7a5ae7b7ecde1626e1e11a0335479e752642874cc6a2ccfc5a3818",
+      "modeling_meshes_editing_face_inset-faces_offset-even-off.png": "abab33357c96a9ccce8d4a8ef1357935e425d77a2f146deb8b8e917828e1efb2",
+      "modeling_meshes_editing_face_inset-faces_edge-rail-off.png": "928a7dc179fd852d0625008efe315cfadb6394a5fd023c733eae8c7e0390df96",
+      "modeling_meshes_editing_face_inset-faces_edge-rail-on.png": "317426c09618cff1fca9fc9aa17c362baa82b68e93d3acfeceb8d18bbe38ee97"
+    },
+    "modeling/meshes/editing/face/solidify_faces.html": {
+      "modeling_meshes_editing_face_solidify-faces_before.png": "96d58d6b85d32dee26c78cf056c51a69f9fe8bf9f124ca456d0afc40ae6db3c7",
+      "modeling_meshes_editing_face_solidify-faces_after.png": "dddd2031957532163cd32f305aa7f13a5b97cae3b075b6568d1be3580bc9a086",
+      "modeling_meshes_editing_face_solidify-faces_after2.png": "d062f246ff237b8cbe8843cf837ce46daba2018086b8a80a0178641353bcfc53"
+    },
+    "modeling/meshes/editing/mesh/extrude.html": {}
+  },
+  "partially_reviewed_animation": {
+    "file": "modeling_meshes_tools_extrude-manifold_example.gif",
+    "decoded_frames": 217,
+    "inspected_frames": [
+      0,
+      19,
+      39,
+      58,
+      78,
+      98,
+      117,
+      137,
+      157,
+      176,
+      196,
+      216
+    ],
+    "overview_sha256": "09695042a158b34aa5825adaa8229a4302d719d1fe388d2a1ede3f72e3c5f09a",
+    "full_animation_reviewed": false
+  },
+  "static_figure_contact_sheets_reviewed": {
+    "extrude_0.png": "ce66b14e1d0d473f2507d4045adee973e51c8e0effa4dd91180cd85dd25cac29",
+    "extrude_4.png": "aba35d68c743fce846f720344f843d3976fa0f0385fbd8d73238705d2350d1f8",
+    "individual_0.png": "f76b4001eb893ba1aeebea6b010535b88865033fc217636fa2c5a4d09558c422",
+    "inset_0.png": "d3ef83ad5534bdd260f7beff4def450c5da604f634a004613c050a98865b984a",
+    "inset_4.png": "c1349da47f83fe1333f0fa74ec21bb3e5374e0a83a206683046c3f5f98f7b98a",
+    "normal_0.png": "f5085494c252ab5b73bbace552191eba2bd7bd2fb555b804aaad76da021a97e3",
+    "normal_4.png": "290e06ea085cfde11340c9a0593902489ad524e5fc4d38cc59c3ff87b4b13432",
+    "solidify_0.png": "42f407e80bffda32edd46edf4d551ccad319705beecbe9211d53d9c6a7d3dce2"
+  },
+  "comparisons_reviewed": {
+    "recess_comparison.png": "9d28c3bb2e21a6198024b8cb91cb628fcd63ee96a86a646744093914d2685e5d"
+  },
+  "final_render_invocations": 2,
+  "physical_renderer_invocations_this_batch": 2,
+  "excluded_initial_render_trials": 0,
+  "numeric_passes": {
+    "initial": 14,
+    "final": 16,
+    "reason": "Added matching two-quad region inset and negative-solidify normal-recalculation controls."
+  },
+  "probe_sha256": "91917e948bef2adf274f7d97ce1c5ef2f1cae76160ffd9ded436d0143b130222",
+  "summary_sha256": "94f2a633a0ce39b79e634fbbe55331e5f0d29ccdbe923ebd8d383005adf7193f",
+  "api_sha256": "628aa2560d4de98c971c0ce3b79243f9e751568c3566da291faba44cb8ae3506",
+  "final_state": {
+    "version": "5.2.0 LTS",
+    "scene": "Scene",
+    "filepath": "",
+    "object_count": 3,
+    "working_space": "Linear Rec.709",
+    "view_transform": "AgX",
+    "research_names": {
+      "scenes": [],
+      "objects": [],
+      "meshes": [],
+      "materials": [],
+      "lights": [],
+      "cameras": [],
+      "worlds": [],
+      "images": [],
+      "node_groups": []
+    }
+  },
+  "execution": "Unchanged ResearchScene extracted by AST; full original BMesh/render source submitted through Blender MCP. Explicit scene/view-layer override.",
+  "limits": [
+    "Sixteen finite local-coordinate mesh cases; no arbitrary self-intersection/solid certification.",
+    "Only two recessed-panel appearances rendered. UI cancellation, normal extrusion and manifold tool source-only."
+  ]
+}

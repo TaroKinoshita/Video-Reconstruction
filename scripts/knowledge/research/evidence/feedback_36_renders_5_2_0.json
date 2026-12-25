@@ -1,0 +1,159 @@
+{
+  "version": "5.2.0 LTS",
+  "engine": "CYCLES",
+  "resolution": [
+    640,
+    480
+  ],
+  "reopened": true,
+  "patch_type": "Fixed 7x7 pixel patches from loaded PNG, not material input values.",
+  "patch_uv": {
+    "untouched_top": [
+      0.5887460112571716,
+      0.603905975818634
+    ],
+    "rubbed_lip": [
+      0.33117279410362244,
+      0.5047875642776489
+    ]
+  },
+  "mask_range": [
+    2.8196637054629603e-27,
+    0.9666152000427246
+  ],
+  "cases": {
+    "washed_out": {
+      "base_rgba": [
+        0.3,
+        0.54,
+        0.33,
+        1
+      ],
+      "sheen_tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_attenuation": 0.0,
+      "patches": {
+        "untouched_top": [
+          0.7761505331311908,
+          0.8176071132932391,
+          0.7791117174284798
+        ],
+        "rubbed_lip": [
+          0.6916366839895443,
+          0.7524610222602377,
+          0.6953181575755684
+        ]
+      }
+    },
+    "intact_green": {
+      "base_rgba": [
+        0.022,
+        0.095,
+        0.032,
+        1
+      ],
+      "sheen_tint": [
+        0.26,
+        0.42,
+        0.28,
+        1
+      ],
+      "local_attenuation": 0.0,
+      "patches": {
+        "untouched_top": [
+          0.49003604480198454,
+          0.6200880578586033,
+          0.5022009100232806
+        ],
+        "rubbed_lip": [
+          0.33693479092753664,
+          0.4807523318699428,
+          0.35430173788751873
+        ]
+      }
+    },
+    "rubbed_green": {
+      "base_rgba": [
+        0.022,
+        0.095,
+        0.032,
+        1
+      ],
+      "sheen_tint": [
+        0.26,
+        0.42,
+        0.28,
+        1
+      ],
+      "local_attenuation": -0.8,
+      "patches": {
+        "untouched_top": [
+          0.49003604480198454,
+          0.6200880578586033,
+          0.5022009100232806
+        ],
+        "rubbed_lip": [
+          0.31460586007760494,
+          0.4621048739978245,
+          0.3336534785981081
+        ]
+      }
+    }
+  },
+  "emissive_mask_patches": {
+    "untouched_top": [
+      0.00040016008769066966,
+      0.00040016008769066966,
+      0.00040016008769066966
+    ],
+    "rubbed_lip": [
+      0.7486995142333361,
+      0.7490196459147395,
+      0.748779546241371
+    ]
+  },
+  "records": [
+    {
+      "case": "washed_out",
+      "image": "runs/knowledge_pilot/feedback_36/washed_out.png",
+      "sha256": "a500a14027584bf4d698d063b5277c0c24e31ad7ed9e43eaa50761044b2b2029",
+      "render_invocations": 1
+    },
+    {
+      "case": "intact_green",
+      "image": "runs/knowledge_pilot/feedback_36/intact_green.png",
+      "sha256": "6dd56492db0cbb016a7da852b83cd7b22c9b593323ed027515aa848603ab6fa0",
+      "render_invocations": 1
+    },
+    {
+      "case": "rubbed_green",
+      "image": "runs/knowledge_pilot/feedback_36/rubbed_green.png",
+      "sha256": "45a26ae8ba4ff2b3c6fc2e9c9664b72c71bbc972bd640c39d424f0d451f30650",
+      "render_invocations": 1
+    },
+    {
+      "case": "mask_diagnostic",
+      "image": "runs/knowledge_pilot/feedback_36/mask_diagnostic.png",
+      "sha256": "f7072176a0169e1da619e96b488efe39f77d50088af5b6fae3538aea9ac96235",
+      "render_invocations": 1
+    }
+  ],
+  "blend_sha256": "0c7867ca79d03d3794802192086451a3f971675ac2e85038dfd41350bf33cffd",
+  "script_sha256": "64aeb141f795ae15a0e853f6f7f6276f3e18a0915fc31b482fe28f31ba093f45",
+  "visual_reading": "The pale control looks mint. The two green controls preserve the dominant color, with a subtle darker front-lip appearance where the mask is active.",
+  "manual_figure_sha256": {
+    "node-types_ShaderNodeHairInfo.webp": "91906ac66412d7d8aaf93b7dcbd69f48904173a526afcbe4c3567958a7026c61",
+    "node-types_ShaderNodeOutputAOV.webp": "926077fc7f27c28acfee848436cbf95a5e46ab0adf2f20e3dcdffa0b35907962",
+    "node-types_ShaderNodePointInfo.webp": "fe26e21a6dd44ac1ef0ca796d13ee4e06314ff9eebdffd3c2dda889552f2baa5",
+    "node-types_ShaderNodeWireframe.webp": "178fd29b151a0077911b4ac1da407dda2e2e74c6cb4039fb3078b3f313e3ab92",
+    "render_shader-nodes_input_wireframe_example.jpg": "42b37551d2b138682becb29852206e3ea1d00724a9cbdda77ec794cf0c885647",
+    "node-types_ShaderNodeCurveVec.webp": "1afb1099f0a40446baa3a4ae8ec4aa3db4a65c3aecb8ffb5e089ed168ec79870",
+    "node-types_ShaderNodeVectorTransform.webp": "eb20ade2b56d4c9074601043f423ffde829ff6f12433069d592aa8d0ce746434",
+    "render_shader-nodes_shader_mix_node.jpg": "aaf28cc6f1473beebc19b6ea1c6cde73a3caef18f36cc7382ed959bf08438122"
+  },
+  "manual_contact_sheets": {}
+}

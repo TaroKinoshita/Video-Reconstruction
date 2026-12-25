@@ -1,0 +1,31 @@
+{
+  "scope": "Remaining Blender 5.2 Grease Pencil editing and paint mode references",
+  "manual_figure_sha256": {
+    "grease-pencil_modes_edit_grease-pencil-menu_reproject-strokes-1.png": "97f30d5175d7af817396a3b901c347e5223962da9d9b9f9a5d6cdaf65bcaeaf2",
+    "grease-pencil_modes_edit_grease-pencil-menu_reproject-strokes-2.png": "570eaa4c5576821727cd42c6f5c48d739fb7eeba499d1e667c3ec6c6f304c248",
+    "grease-pencil_modes_edit_grease-pencil-menu_reproject-strokes-3.png": "794a333be6215ffd85bc332a1059a11aace418033cdc2a288850f6f52d0e9d48",
+    "grease-pencil_modes_edit_stroke-menu_outline-1.png": "01da3862e4f3176e74d65bef5f247d0512b81d82cc0459b88f7465abb351fa35",
+    "grease-pencil_modes_edit_stroke-menu_outline-2.png": "bbcbbf1fc07b8e83961e20bfb05cc2f63c627239e61501426119cfc279a71453",
+    "grease-pencil_selecting_example.png": "62fb37b350a0a7d0c12a8c005b323595f30f3fd188c318715df07fea53082221",
+    "grease-pencil_selecting_mode-buttons.png": "6bba61b624c77a1395b68d5f551a1b735b111e3c40f2d6e132f8784df5c4e494",
+    "grease-pencil_modes_edit_stroke-menu_cap-1.png": "7436676c81f7c60d91f2b53a83bfb14d0300b2e51817873be2221ed71f751e54",
+    "grease-pencil_modes_edit_stroke-menu_cap-2.png": "73c8d430714dd53c6cce44a880e2bf0ea8b22d7609cb2b2ecff4a1a35a616a9d",
+    "grease-pencil_modes_edit_stroke-menu_cap-3.png": "54a0f0813eb3bccccc82e88c83134e3683fdc37e6a63146ab55fd84bf97d595d",
+    "grease-pencil_modes_edit_stroke-menu_trim-1.png": "b91a00a8a00b1b5e9298d2378a8ae56cade6b54e876f144fb6f040dabd222c9d",
+    "grease-pencil_modes_edit_stroke-menu_trim-2.png": "b9f44a1544871b26b636a87d5cb14896979202885e60d612b0025c06499ea5ea",
+    "grease-pencil_modes_edit_tools_toolbar.png": "0434f74704b3beeeafbed59a3f5383ad1158bc68d40a8be33329eb3bbf668c1b",
+    "grease-pencil_modes_sculpting_tools_brushes.png": "851a055f2f1bd0295462af9584d7751133923f8c0f6eded36687cdb059b15f18",
+    "grease-pencil_modes_sculpting_introduction_auto-masking.png": "f974d709bfadce0be856469cd958bc92a53aa5cd59238cf8ce730e6e3574f963",
+    "grease-pencil_modes_sculpting_introduction_mode-selector.png": "ec42d8625fd94cebb535f76a014a3de855b4cb3a35bbf90b6e3d7357659ca910",
+    "grease-pencil_modes_vertex-paint_introduction_mode-selector.png": "e34c91c222e1a8872ce4a4b42285c513e3a49d17ef403ea65de51ac75b27bc96",
+    "grease-pencil_modes_vertex-paint_introduction_sample.png": "ec827c2e1615ba98f2a96790a0ee2c8c243dc2a01df0b82fb94f7930d4fbc57c",
+    "grease-pencil_modes_vertex-paint_tools_brushes.png": "b6cd8ad9ba90107d946756c4479af90d98060c2b04a18041db3a42a66cfb8685",
+    "grease-pencil_modes_weight-paint_introduction_mode-selector.png": "9c6567d80f59b84b3559f018b8da6526b241f83e750a104e006e865295f62874",
+    "grease-pencil_modes_weight-paint_tools_brushes.png": "16a9e271d267f4061577278ba0a41e60ab556bf39dbb5df0490ee8919b29f34c"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "927a7d22304afa1f6e1b5853a05098f298e0a173a76bdd9d5c03c4cff44b56fb",
+    "manual_02.png": "fd5be8844480f861eea2026fd75635b72cd3a21ac46e9498ea3f120c4ca31b10",
+    "manual_03.png": "2ae67442fe63f0a6eb2ea08dff7de2b555ce254fd94629a57e56e8e4b33941e1"
+  }
+}

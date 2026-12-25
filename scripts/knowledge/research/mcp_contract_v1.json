@@ -1,0 +1,544 @@
+{
+  "status": "draft_not_implemented",
+  "version": "1.0-draft",
+  "protocol_policy": "Root-object results; negotiate host protocol; optional resource support has a tool fallback.",
+  "tools": [
+    {
+      "name": "blender_knowledge_search",
+      "description": "Find Blender recipes by object, mechanism, API or visible failure. Returns compact candidates, not full reports. Supply actual runtime scope; UNKNOWN/null does not establish compatibility.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "object",
+            "properties": {
+              "blender_version": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "engine": {
+                "type": "string",
+                "enum": [
+                  "CYCLES",
+                  "EEVEE",
+                  "UNKNOWN"
+                ]
+              }
+            },
+            "required": [
+              "blender_version",
+              "engine"
+            ],
+            "additionalProperties": false
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "query",
+          "scope",
+          "limit",
+          "cursor"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "contract_version": {
+            "const": "1.0-draft"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "candidates",
+              "scope_mismatch",
+              "no_evidence"
+            ]
+          },
+          "hits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "why_match": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "scope_note": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence_summary": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "why_match",
+                "scope_note",
+                "evidence_summary"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "next_action": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "contract_version",
+          "status",
+          "hits",
+          "next_cursor",
+          "next_action"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "blender_knowledge_get",
+      "description": "Fetch selected recipe units with mandatory prerequisites, numeric provenance, tested scope and checks. Use before generating or repairing Blender code. Incompatible scope returns no compatible recipe.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "maxItems": 3
+          },
+          "scope": {
+            "type": "object",
+            "properties": {
+              "blender_version": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "engine": {
+                "type": "string",
+                "enum": [
+                  "CYCLES",
+                  "EEVEE",
+                  "UNKNOWN"
+                ]
+              }
+            },
+            "required": [
+              "blender_version",
+              "engine"
+            ],
+            "additionalProperties": false
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "recipe",
+              "evidence"
+            ]
+          }
+        },
+        "required": [
+          "ids",
+          "scope",
+          "detail"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "contract_version": {
+            "const": "1.0-draft"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "compatible_evidence",
+              "scope_mismatch",
+              "no_evidence"
+            ]
+          },
+          "requested_scope": {
+            "type": "object",
+            "properties": {
+              "blender_version": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "engine": {
+                "type": "string",
+                "enum": [
+                  "CYCLES",
+                  "EEVEE",
+                  "UNKNOWN"
+                ]
+              }
+            },
+            "required": [
+              "blender_version",
+              "engine"
+            ],
+            "additionalProperties": false
+          },
+          "recipes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "revision_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "target_manual_version": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "tested_runtime": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "tested_engine": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "tested_device": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "prerequisites": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "origin": {
+                        "type": "string",
+                        "enum": [
+                          "source_default",
+                          "rna_default",
+                          "test_fixture",
+                          "measured",
+                          "project_inference"
+                        ]
+                      },
+                      "reference": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "value",
+                      "unit",
+                      "origin",
+                      "reference"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "api_names": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "claims": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "statement": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "documented": {
+                        "type": "boolean"
+                      },
+                      "api_checked": {
+                        "type": "boolean"
+                      },
+                      "numerically_checked": {
+                        "type": "boolean"
+                      },
+                      "visually_checked": {
+                        "type": "boolean"
+                      },
+                      "source_pages": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "evidence_refs": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "limits": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "statement",
+                      "documented",
+                      "api_checked",
+                      "numerically_checked",
+                      "visually_checked",
+                      "source_pages",
+                      "evidence_refs",
+                      "limits"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "checks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "question": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "if_no": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "question",
+                      "if_no"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "limits": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "revision_sha256",
+                "target_manual_version",
+                "tested_runtime",
+                "tested_engine",
+                "tested_device",
+                "prerequisites",
+                "steps",
+                "values",
+                "api_names",
+                "claims",
+                "checks",
+                "limits"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_action": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "contract_version",
+          "status",
+          "requested_scope",
+          "recipes",
+          "next_action"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "compatible_evidence"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "recipes": {
+                  "minItems": 1
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "recipes": {
+                  "maxItems": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "blender_knowledge_evidence",
+      "description": "Read one allowlisted evidence ID/section to resolve a claim; does not read arbitrary paths or execute Blender code. Unknown IDs return actionable tool errors.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "evidence_id",
+          "section"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "limits": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "evidence_id",
+          "section",
+          "text",
+          "revision_sha256",
+          "limits"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

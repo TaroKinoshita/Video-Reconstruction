@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F19",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Seven mesh editing pages, 37 figures and one distance-weld recipe with five native Blender cases.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "mesh_weld_preserve_panel_gaps",
+      "card": "cards/mesh_weld_preserve_panel_gaps.md",
+      "card_sha256": "0ec33d8e4a2ae61f57a2feffaa2ba0a77ccddfc214b2a4b1ebc310a7b6ead043",
+      "tags": [
+        "merge by distance preserve panel gaps",
+        "mesh weld threshold",
+        "local merge distance",
+        "preserve loop UVs"
+      ],
+      "search_phrases": [
+        "merge by distance preserve panel gaps"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Mesh cleanup removes an intentional panel gap",
+        "Close disconnected panel edges need to become shared"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "NOT_APPLICABLE",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Native Edit Mode cleanup on three planar quads with separated loop UVs. No renderer involved.",
+      "mandatory_conditions": [
+        "Confirm which boundaries should join and measure the smallest intentional gap in local coordinates.",
+        "Restrict cleanup to the intended selection and test with the actual object scale.",
+        "Verify the resulting shared edges, remaining gaps and per-corner UV values independently."
+      ],
+      "application_checks": [
+        "Confirm which boundaries should join and measure the smallest intentional gap in local coordinates.",
+        "Restrict cleanup to the intended selection and test with the actual object scale.",
+        "Verify the resulting shared edges, remaining gaps and per-corner UV values independently."
+      ],
+      "detail_notes": "FEEDBACK_19_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_19_READING.md",
+      "source_sha256": {
+        "modeling/meshes/editing/mesh/cleanup.html": "0721aa8aaa92ef005a1c2e777cfe4fd10c4b69ea6b1fc718eb16bfd1e2b349b6"
+      },
+      "claims": [
+        {
+          "id": "threshold-and-uv-boundary",
+          "statement": "A local threshold between the two tested gap widths joined only the intended boundary and retained face-corner UVs.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/feedback_19_geometry_5_2_0.json#/measurement_summary",
+          "supporting_evidence_refs": [
+            "evidence/feedback_19_geometry_5_2_0.json#/cases"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# Subdivision surface with deliberate support placement
+
+- Scope: Blender 5.2.0 LTS, closed convex cube controls; three Cycles CPU appearances.
+- Use for a smoothly rounded part with defined features; choose geometry from scene evidence.
+- Keep each prop a separate editable Object; encode dimensions in mesh coordinates at scale one.
+- Start with a closed coherent quad surface; preserve required unseen sides and thickness.
+- Diagnostic size: 2 × 2 × 2 units; not a furniture standard or universal corner-radius recipe.
+- Coarse source: 8 vertices/6 faces. Uniform/support sources both: 56 vertices/54 faces.
+- Tested coordinate stations per axis: uniform [-1,-1/3,1/3,1]; support [-1,-.9,.9,1].
+- Reuse shared boundary vertices across the six surface grids; check closure before modifiers.
+- Add SUBSURF, subdivision_type='CATMULL_CLARK', levels=render_levels=2 in the diagnostic.
+- Both denser sources evaluated to 866 vertices/864 faces; support placement retained much tighter corners.
+- Source/evaluated volumes: uniform about 7.153, support about 7.964 versus original 8.
+- These values and nearest-vertex measurements are fixture evidence, not physical fillet tolerances.
+- Smooth face shading is separate: polygon.use_smooth=True was explicit in renders.
+- SIMPLE level 2 increased coarse-cube density while retaining its shape; Catmull-Clark deformed it.
+- BMesh Subdivide cuts defaults to 0 versus UI 1. Set cuts, smooth/fractal and grid flags explicitly.
+- Full quad cuts=2 made 9 quads; cutting all hexagon edges once left one 12-sided face.
+- Loop Cut routing through arbitrary poles/n-gons and Edge Slide Even/UV behavior were read, not executed.
+- Un-Subdivide did not exactly invert the selected open grid and discarded an edited bump; preserve sources.
+- Important LOD (inference): place support at important features; inspect silhouette/highlights and tight junctions.
+- Ordinary LOD (inference): reduce unnecessary loops/levels after preserving shape and closed topology.
+- Background LOD (inference): use fewer features/levels where image scale permits; preserve required shape.
+- Failure: swollen/melted part → inspect edge placement and subdivision type before increasing density.
+- Check: intended corner profile recognizable? If no, revise support distribution or choose another mechanism.
+- Check: required face grid exists? If no, inspect selected edges/cuts/n-gons, not vertex count alone.
+- Limits: arbitrary poles/deformation, UVs, creases, exact radii and automatic retopology unvalidated.
+- Details/checks: ../EDGEFLOW_READING.md; evidence ../evidence/edgeflow_summary_5_2_0.json.

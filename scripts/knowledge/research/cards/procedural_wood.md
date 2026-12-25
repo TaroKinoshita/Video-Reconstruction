@@ -1,0 +1,29 @@
+# Procedural wood: orientation, variation, and restrained relief
+
+- Status: illustrative node mechanism rendered in Blender 5.2.0; species accuracy and production finish are unvalidated.
+- For straight furniture veneer, start with `straight_veneer.md`; this distorted-ring specimen is not the default furniture look.
+- Start: an editable solid part with dimensions in mesh coordinates; choose a grain axis for each part.
+- Diagnostic size: `3 × 0.9 × 0.18 m`; this is a legible test specimen, not a standard board dimension.
+- Coordinates: explicit Texture Coordinate `Object` → orientation Mapping → frequency Mapping; both `vector_type='POINT'`.
+- Rotation goes before anisotropic scaling in this chain; use radians. The 90-degree orientation difference was rendered.
+- Trial frequency scale (inference): `(0.32, 2, 2)`; adjust physical grain spacing for the intended object and image size.
+- Broad field: `ShaderNodeTexWave`, `wave_type='RINGS'`, `rings_direction='X'`, `wave_profile='SIN'`.
+- Fine field: `ShaderNodeTexNoise`, `noise_dimensions='3D'`, `noise_type='FBM'`, `normalize=True`.
+- Diagnostic mix: `0.65 * wave + 0.35 * noise`; field weights/distortion are craft choices, not species parameters.
+- Map the shared field separately to Color Ramp / Base Color and a restrained Principled Roughness range.
+- Verified shader socket names include `Factor`, `Color`, `Base Color`, `Roughness`, and Wave `Detail Roughness`.
+- Keep `Metallic=0` for this dielectric example; a brown metallic material is not a wood substitute.
+- Optional relief: shared field → Bump `Height`; Bump `Normal` → Principled `Normal`.
+- The diagnostic used Strength `0.4`, Distance `0.002`, Filter Width `0.1`; these are not universal groove-depth settings.
+- Bump changes shading, not outline geometry. Use real geometry when a groove must affect silhouette or editability.
+- Important LOD (inference): inspect grain/cut direction, end faces, finish, and relief at close and alternate views.
+- Ordinary LOD (inference): retain broad grain and roughness; reduce unresolved fine octaves/relief after visual checking.
+- Background LOD (inference): preserve average tone and meaningful broad variation; avoid subpixel sparkling detail.
+- Failure: regular barcode stripes → inspect distortion, broad/fine mixture, coordinate scale, and actual cut pattern.
+- Failure: grain crosses a part unexpectedly → check orientation order and each part's local axes.
+- Failure: noisy/broken highlights → reduce bump or fine frequency; inspect filtered and final-resolution views.
+- Check: is intended grain direction apparent on top, side, and end? If no, fix the 3D field/cut orientation.
+- Check: does relief stay subtle under a bright reflection? If no, lower height/strength or revise the height channel.
+- Sources: Noise, Wave, Texture Coordinate, Mapping, Bump, Color Ramp, and Principled BSDF pages listed in `../WOOD_LIGHT_READING.md`.
+- Evidence: `../evidence/wood_light_renders_5_2_0.json`; source `src/vrecon/scene/manual_wood_light.py`.
+- Limits: no named species, knots, measured finish, animation stability, UV/instancer behavior, or V2V detail survival is established.

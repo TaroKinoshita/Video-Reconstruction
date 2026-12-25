@@ -1,0 +1,11 @@
+{
+  "scope": "Remaining Blender 5.2 EEVEE and Workbench documentation and rendering overview",
+  "manual_figure_sha256": {
+    "render_eevee_introduction_final-render.png": "a48e9ed18168547beea766508faa2e8356a9ff0de809b3caf90310188da9a287",
+    "render_eevee_introduction_viewport.png": "78dcb88ece87a17aec8f4e848c96b6d65aad02c5ac5d884377d45a662ca16f7e",
+    "render_workbench_introduction_example.png": "61dd96a2644235b1d4b5db5a2ddbb094e6fe408b1e6108f133237e1f28ed1403"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "5cfbd67c766fbf9fab155102609e6cb945f38c817bb66bfbdba014e60cad2f76"
+  }
+}

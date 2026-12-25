@@ -1,0 +1,295 @@
+{
+  "version": "5.2.0 LTS",
+  "rest": {
+    "base_local": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        2.0,
+        2.0,
+        0.0
+      ]
+    ],
+    "evaluated_world": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        2.0,
+        2.0,
+        0.0
+      ]
+    ],
+    "children": {
+      "ObjectChild": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent_type": "OBJECT",
+        "indices": [
+          0,
+          0,
+          0
+        ]
+      },
+      "PointChild": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent_type": "VERTEX",
+        "indices": [
+          0,
+          0,
+          0
+        ]
+      },
+      "TriangleChild": {
+        "location": [
+          0.3333333432674408,
+          0.3333333432674408,
+          0.0
+        ],
+        "rotation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent_type": "VERTEX_3",
+        "indices": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "moved": {
+    "base_local": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        2.0,
+        2.0,
+        0.0
+      ]
+    ],
+    "evaluated_world": [
+      [
+        0.25,
+        -0.10000000149011612,
+        0.20000000298023224
+      ],
+      [
+        0.9571067690849304,
+        0.6071067452430725,
+        0.20000000298023224
+      ],
+      [
+        -0.4571067690849304,
+        0.6071067452430725,
+        0.20000000298023224
+      ],
+      [
+        2.0,
+        2.0,
+        0.0
+      ]
+    ],
+    "children": {
+      "ObjectChild": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent_type": "OBJECT",
+        "indices": [
+          0,
+          0,
+          0
+        ]
+      },
+      "PointChild": {
+        "location": [
+          0.25,
+          -0.10000000149011612,
+          0.20000000298023224
+        ],
+        "rotation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent_type": "VERTEX",
+        "indices": [
+          0,
+          0,
+          0
+        ]
+      },
+      "TriangleChild": {
+        "location": [
+          0.2500000298023224,
+          0.3714044988155365,
+          0.20000000298023224
+        ],
+        "rotation": [
+          0.9238795638084412,
+          0.0,
+          0.0,
+          0.3826834559440613
+        ],
+        "parent_type": "VERTEX_3",
+        "indices": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "reopened": true,
+  "hook_vertices": [
+    0,
+    1,
+    2
+  ],
+  "measurement_summary": {
+    "ObjectChild": {
+      "parent_type": "OBJECT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "movement": 0.0,
+      "turn_degrees": 0.0
+    },
+    "PointChild": {
+      "parent_type": "VERTEX",
+      "location": [
+        0.25,
+        -0.10000000149011612,
+        0.20000000298023224
+      ],
+      "movement": 0.3354101988463024,
+      "turn_degrees": 0.0
+    },
+    "TriangleChild": {
+      "parent_type": "VERTEX_3",
+      "location": [
+        0.2500000298023224,
+        0.3714044988155365,
+        0.20000000298023224
+      ],
+      "movement": 0.21998603412475048,
+      "turn_degrees": 44.99999062831112
+    }
+  },
+  "blend_sha256": "d5016cc6cc64b48bbb9312202d746eabe92e700eeda9eaa17e71a935e503b067",
+  "script_sha256": "6d44bbf220e68750ddf381a5aee49f4ca904d6951918025987214d52d2b877a5",
+  "manual_figure_sha256": {
+    "modeling_modifiers_deform_armature_panel.png": "5f8e8f3db2e6c7408a5d124b4900fda364d7b18b5f67995ce6de3a4d1a1f641a",
+    "modeling_modifiers_deform_armature_preserve-volume-1.png": "ce006a0cbfe196537e14da79d927d69b7c69ea553af3e041b8e0a848333f3c24",
+    "modeling_modifiers_deform_armature_preserve-volume-2.png": "340b979e87dcce51bdd1a46eed16be5c3e8d7fc6bb7256f32d0e7ccacf14220e",
+    "modeling_modifiers_deform_armature_preserve-volume-3.png": "20f3f288490d7dd7a064cc72fa4d67e671e73aff09cbb1ccb2ef2f0c982f9658",
+    "modeling_modifiers_deform_armature_preserve-volume-4.png": "21293720622cd0432c4bc914aa1cfe66b00beea4d102e38c7696691ced5089a4",
+    "modeling_modifiers_deform_armature_preserve-volume-5.png": "76cc5e2ce9eaf74330582e79c6ace10beb9f87a2164300867bb87d8d69a1f04e",
+    "modeling_modifiers_deform_armature_preserve-volume-6.png": "13791ff4e2661a4c2cba3ca2898ffc6466f9a3540fe2debbb24ef116bcdaeef8",
+    "modeling_modifiers_deform_armature_vertex-groups-skinning-1.png": "8d7f8f492b75a8c56bfb96192d0835f294f38a0e6f98799f363c58fd3ce0f396",
+    "modeling_modifiers_deform_armature_vertex-groups-skinning-2.png": "43f80c55eb6e34fa93235c5dedda7abafeb3769f162356f7f305442d9a48dd72",
+    "modeling_modifiers_deform_armature_vertex-groups-skinning-3.png": "4cbce69e6fe4ef37eb130b82a70f01f623eb39305c398dfbc803d1b429385f23",
+    "modeling_modifiers_deform_armature_vertex-groups-skinning-4.png": "c5775c9378bf851f4184b734709226abdad6c9cf0f2e336fa4ea72f2603c5f11",
+    "modeling_modifiers_deform_hooks_example.png": "f104b40f8baaa02b311962950f32454aa01989263e36d9ab94b6bfc2fed19abb",
+    "modeling_modifiers_deform_hooks_panel.png": "e4e5daf54e5d53e3e32c82e72765454a302c1afbf1a0ff51cc418d164cf7a52a",
+    "modeling_modifiers_deform_laplacian-deform_cactus-repeat1.png": "ee6425bbf96fe9e433604b75aed3bf7f93904a2d7d19dddb6d107a9106adf39a",
+    "modeling_modifiers_deform_laplacian-deform_cactus-repeat2.png": "9fa74dd57ead34a68ab474c4df800632dcf122e0dcae3e18c2812bbee63badb3",
+    "modeling_modifiers_deform_laplacian-deform_cactus-repeat5.png": "5e4f075f257320a35687527c69960fcca5695617d3fd933d9554941633cf2d8b",
+    "modeling_modifiers_deform_laplacian-deform_cactus09.png": "53b0b772445613765c5b6aa017c3bc0d6ea377ef3934cb71def9ed717e299c1b",
+    "modeling_modifiers_deform_laplacian-deform_diagram-differential-coordinate.png": "8e22035c4d7471a5b56eb1ed407ed7681625179a7282105010c745b75afae8b8",
+    "modeling_modifiers_deform_laplacian-deform_horse-repeat0.jpg": "d400d42fd03e71569bb7d5b734e0ebddc195c14d5be1ffb5604397d38597125d",
+    "modeling_modifiers_deform_laplacian-deform_horse-repeat1.jpg": "b7356e80459ba90184bb4507f3b23a271b1de459189d01711ed5d23dbef2cd50",
+    "modeling_modifiers_deform_laplacian-deform_horse-repeat10.jpg": "b44dae0ccddf1c87d25b460f5293d9ae52bd13477e365c4a7a89fdfb8d2eb8ff",
+    "modeling_modifiers_deform_laplacian-deform_horse-repeat2.jpg": "596fed5893d8905e2256f7c494153a60e0a166c967a34c81d190ce5e33cf4988",
+    "modeling_modifiers_deform_laplacian-deform_panel.png": "0e69aa097b1ce2f0ee819d97321310fe4f0479ba06a5154fcbca35418b2fe922",
+    "modeling_modifiers_deform_volume-displace_example.png": "e1511873e0dafd29bef004b7ea835ce79feb2491f151744c38a2c7e65bc142b6",
+    "modeling_modifiers_deform_volume-displace_panel.png": "49f66cbb4f0c8db194e5745ed8aeac17022aa58c012195b045b3eb41ae9677cc",
+    "modeling_modifiers_deform_warp_example-curve-falloff.png": "cb51722aab7cbae354666967b34bceae54eef80e498cbc170255b3bfdcdf4cd5",
+    "modeling_modifiers_deform_warp_example.png": "0dfac5302243d16117b6c97c2f885595ef5f3f57b7d99678714edf4ee6c40be6",
+    "modeling_modifiers_deform_warp_panel.png": "30f39095b2d64c14793523432e855ccfffeee0bf30d6bcd16eb1175accd76ecf",
+    "modeling_modifiers_deform_wave_example-circular.jpg": "296c6f0fdd6e705d307fcf8dc221b8246058d198e909b648056d8b4acc2c94bd",
+    "modeling_modifiers_deform_wave_example-linear.jpg": "110316913bd324c1ba5827bade98ea4537a1f7feb179f934f03c046f42a9235e",
+    "modeling_modifiers_deform_wave_example-normals.jpg": "163cb4c564e9bc1a04e16f5ad3c62cfb4e636365dda1a6afc0bc63bfc4e19016",
+    "modeling_modifiers_deform_wave_front-characteristics.png": "7dc6f8f45c3c64b7859af9c79a35f7bdd88258326bf32d2ae5d2412191f6be3c",
+    "modeling_modifiers_deform_wave_panel.png": "fe92374ac83a2675f2684daa0325947b531cb6bc320aedb6435bc2c096b7d7e1"
+  },
+  "manual_contact_sheets": {
+    "manual_0.png": "925ca557f67428a3505eb23d906d79b3cf60c8afdb48549a589114cd6c0c4423",
+    "manual_1.png": "94ff7c0e5c8cf95394d236e453977369f1a2766ff85f111162fce7a47e5eafdb",
+    "manual_2.png": "85eb379f2c85a76d202cd8bdffcfdab3b61d2bfc70adf0a2a960d774cb2e7061",
+    "manual_3.png": "50416e95d9a1263b8f0a9a8f57890cf91eb6c382250dc6e41187a97a2143b2bd",
+    "manual_4.png": "aebe52980c4f4a9a09747f19cf8c15c84a21769e554f1756eb2691d1f4757564"
+  }
+}

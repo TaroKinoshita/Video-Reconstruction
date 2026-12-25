@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F08",
+  "status": "served_by_pilot_0.3",
+  "coverage": "One editable bookshelf card.",
+  "alias_status": "Project vocabulary.",
+  "entries": [
+    {
+      "id": "editable_bookshelf_arrangement",
+      "card": "cards/editable_bookshelf_arrangement.md",
+      "card_sha256": "ef13b03362ac69b9d420e3757e73dd8a67a7f3811aa6feb93459992fb45044c6",
+      "tags": [
+        "bookshelf",
+        "bookcase",
+        "books",
+        "shelf clutter",
+        "grouped books",
+        "separate props",
+        "linked mesh"
+      ],
+      "japanese_aliases": [
+        "本棚",
+        "本の並べ方",
+        "本棚が単調"
+      ],
+      "symptoms": [
+        "Books look like an identical row",
+        "Books need editable shapes"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "One static four-row shelf with upright books, compared in three images.",
+      "mandatory_conditions": [
+        "Use measured shelf bounds and each prototype bottom plane. Check spacing, support and clearance at selected rotation.",
+        "Verify the Object Info Color connection and count separate Objects versus shared meshes after reopening.",
+        "Copy the mesh before a selective geometry edit and verify that the other book stays unchanged."
+      ],
+      "application_checks": [
+        "Use measured shelf bounds and each prototype bottom plane. Check spacing, support and clearance at selected rotation.",
+        "Verify the Object Info Color connection and count separate Objects versus shared meshes after reopening.",
+        "Copy the mesh before a selective geometry edit and verify that the other book stays unchanged."
+      ],
+      "source_sha256": {
+        "scene_layout/object/editing/duplicate_linked.html": "538b3d7a19419ab8d4c385e5edc661d160ddd0fa10b08e1446539ae1d1135869",
+        "render/shader_nodes/input/object_info.html": "b4fd69bc84ce778c28398ef53edcde71f5986250af942eff093b5b8b3c58e1c5",
+        "scene_layout/object/editing/transform/randomize.html": "a5bcb18452b79b09137b3ef2f90c60bce6feeae9e5c6ee8a43c07fb2b2c233d9"
+      },
+      "detail_notes": "FEEDBACK_08_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_08_READING.md",
+      "claims": [
+        {
+          "id": "editable-shared-books",
+          "statement": "80 Objects and five source meshes reopened. Copying one mesh isolated the subsequent vertex edit.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/feedback_08_renders_5_2_0.json#/reopened_counts",
+          "supporting_evidence_refs": [
+            "evidence/feedback_08_renders_5_2_0.json#/isolated_edit"
+          ]
+        },
+        {
+          "id": "grouping-appearance",
+          "statement": "Grouped sizes, palette, count and accents changed together, producing visibly varied groups and gaps.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": false,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_08_renders_5_2_0.json#/records/1",
+          "supporting_evidence_refs": [
+            "evidence/feedback_08_renders_5_2_0.json#/records/0",
+            "evidence/feedback_08_renders_5_2_0.json#/records/2"
+          ]
+        }
+      ]
+    }
+  ]
+}

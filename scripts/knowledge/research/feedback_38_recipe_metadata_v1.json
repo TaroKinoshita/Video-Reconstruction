@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F38",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Eight priority pages, one supplementary page, ten figures and one weighted ornament fit technique.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "weighted_claw_surface_contact",
+      "card": "cards/weighted_claw_surface_contact.md",
+      "card_sha256": "0f9b0e2526f30165aac1c1974c5ee8e4e6413d539e5cd5feebca55204a117fde",
+      "tags": [
+        "ball and claw foot",
+        "carving relief",
+        "shrinkwrap vertex group",
+        "curved surface fit",
+        "contact strip"
+      ],
+      "search_phrases": [
+        "claws float off the ball",
+        "shrinkwrap flattens the carving",
+        "claw does not touch the ball"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Claws float off the ball",
+        "Full shrinkwrap flattens the visible carving"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Fixed Cycles CPU renders of three fits with a convex target at 640 by 480.",
+      "mandatory_conditions": [
+        "Start with shaped separate geometry and choose the correct curved target and intended side.",
+        "Wrap a full-weight contact strip with feathered neighbors. Keep the outer face and root out of the fit.",
+        "Compare evaluated inner gap and outer relief in world space, inspect the root and verify the shot silhouette."
+      ],
+      "application_checks": [
+        "Start with shaped separate geometry and choose the correct curved target and intended side.",
+        "Wrap a full-weight contact strip with feathered neighbors. Keep the outer face and root out of the fit.",
+        "Compare evaluated inner gap and outer relief in world space, inspect the root and verify the shot silhouette."
+      ],
+      "detail_notes": "FEEDBACK_38_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_38_READING.md",
+      "source_sha256": {
+        "modeling/modifiers/deform/shrinkwrap.html": "f29f9b612d6534fd4ed0c198259be4cb231fdf8df833bbb0f7fc0ac99b5b17ff",
+        "animation/constraints/relationship/shrinkwrap.html": "b156f027ec0bfec3c0c9f30a1140322c248ea7f69f19a4436a29c809823d007b",
+        "modeling/geometry_nodes/mesh/sample/sample_nearest_surface.html": "911a580d14949d27d54f594a46a89bbeb325b7473a6207007b3b26da4fa19cfc"
+      },
+      "claims": [
+        {
+          "id": "weighted-contact-with-relief",
+          "statement": "Weighted wrapping reduced measured inner clearance while preserving outer relief; a full wrap collapsed both outer and inner samples onto the offset surface.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_38_renders_5_2_0.json#/comparison",
+          "supporting_evidence_refs": [
+            "evidence/feedback_38_renders_5_2_0.json#/records",
+            "evidence/feedback_38_renders_5_2_0.json#/cases"
+          ]
+        }
+      ]
+    }
+  ]
+}

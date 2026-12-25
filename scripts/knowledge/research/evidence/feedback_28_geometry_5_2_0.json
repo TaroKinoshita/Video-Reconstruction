@@ -1,0 +1,122 @@
+{
+  "version": "5.2.0 LTS",
+  "directions": {
+    "local_x": [
+      0.0,
+      0.0,
+      0.9999998807907104
+    ],
+    "local_z": [
+      0.0,
+      -0.9999998807907104,
+      0.0
+    ],
+    "global_x": [
+      0.0,
+      0.9999998807907104,
+      0.0
+    ],
+    "global_z": [
+      0.9999998807907104,
+      0.0,
+      0.0
+    ],
+    "aligned_x": [
+      1.0000001192092896,
+      0.0,
+      0.0
+    ],
+    "aligned_z": [
+      0.0,
+      0.7071068286895752,
+      0.7071068286895752
+    ]
+  },
+  "reopened": true,
+  "expected_directions": {
+    "local_x": [
+      0,
+      0,
+      1
+    ],
+    "local_z": [
+      0,
+      -1,
+      0
+    ],
+    "global_x": [
+      0,
+      1,
+      0
+    ],
+    "global_z": [
+      1,
+      0,
+      0
+    ],
+    "aligned_x": [
+      1,
+      0,
+      0
+    ],
+    "aligned_z": [
+      0,
+      0.7071067811865475,
+      0.7071067811865475
+    ]
+  },
+  "max_direction_error": 1.1920928955078125e-07,
+  "blend_sha256": "a3f80f6e54f474b67ffeba1630d144d2e3ad509d0f12553c9aab6996fdaad81d",
+  "script_sha256": "a42c814afc204f1223fc0220512dcdd2c0e9f4d266c97f22527b4e077fe73728",
+  "manual_figure_sha256": {
+    "node-types_GeometryNode3dToScreenSpace.webp": "39ead822dc75359240b3a053c0dd5f4ff6f4f017501ec7d46f1da59d83eed21c",
+    "node-types_GeometryNodeCombineCylindrical.webp": "7b1d0a71c184d58a4aecc764947f95b7a32a11db51f38601bddc4b036ea7a43e",
+    "node-types_GeometryNodeCombineSpherical.webp": "abe246fa9f22c1b7b68682d8e4b86e3957a8a4f3c3688ec82d331cd4947e5851",
+    "node-types_ShaderNodeCombineXYZ.webp": "c94522c36dedaf9078a9eb9779f10cb3ef6b00c71373f1fafc58a7afcbf700b0",
+    "render_shader-nodes_shader_mix_node.jpg": "aaf28cc6f1473beebc19b6ea1c6cde73a3caef18f36cc7382ed959bf08438122",
+    "node-types_GeometryNodeProjectWithDepth.webp": "e309ac193ecd649388d990a00e4a0b53fb20f3ccfddb269ad13f4d61a3789903",
+    "node-types_ShaderNodeRadialTiling.png": "699663209d73d3996a1e405ab209c6b979b9d7e4e14b6bc118a676461a1fec3a",
+    "render_shader-nodes_radial_tiling_example_normalize-disabled-pavement.png": "7cc1db660177c72f4d6a3e19dc56458c5baf7b07866a9dbb80b8eb2f49550904",
+    "render_shader-nodes_radial_tiling_example_normalize-enabled-pavement.png": "2061dd787c65a766323f6f418551c25b8663de38a94b71f000791f84d9bf97f5",
+    "render_shader-nodes_radial_tiling_example_roundness-0_0-pavement.png": "cd52ab78b9b35a17b74e684852d39fd64dc886ce22893c5b9db580df1eb9bec0",
+    "render_shader-nodes_radial_tiling_example_roundness-0_25-pavement.png": "321b4c8b7cbdf3ad0445612adf05cda393199e8839a145e7be00656d45b72ee2",
+    "render_shader-nodes_radial_tiling_example_roundness-0_5-pavement.png": "fcbfac28163fc2d3e137f00c984670071f8e180cd5528a1078e8c06661ef841e",
+    "render_shader-nodes_radial_tiling_example_roundness-1_0-pavement.png": "5a595fef8c4a3e0220399f599e357aad06c2ac6a2fc5f491ca93cbdf261a8c2c",
+    "render_shader-nodes_radial_tiling_example_segments-5_0-heart-scaled-rotated.png": "25124f77e99eedef7a420347bc0f6f7ba09ab87f34cb00131d6781ff9e9bc57b",
+    "render_shader-nodes_radial_tiling_example_segments-5_0-heart-scaled.png": "e116b66e509bb002f69e6ab8d4740e1fc3838f6e406ed6fa6a07e44e7cff008b",
+    "render_shader-nodes_radial_tiling_example_segments-5_0-heart.png": "6c3b8a5b973f04dd1c11f1a521dd2d61e0f952503f7f226e657453e8e0802c70",
+    "render_shader-nodes_radial_tiling_example_segments-6_5-heart-nodetree.png": "d1a6794ff5d8f26eb87e96dc3352b6714fb07466bdadef5761d1783c557d2491",
+    "render_shader-nodes_radial_tiling_example_segments-6_5-heart-scaled-nodetree.png": "f9eb43628cf29e1c88eb8f8fa53f184aed4cddfd93ec549dd365a3eeb9a36e82",
+    "render_shader-nodes_radial_tiling_example_segments-6_5-heart-scaled-rotated-nodetree.png": "628d79f4007e9973010c9aef0893cd92cc135a934958b9bef12d8729628dd43f",
+    "render_shader-nodes_radial_tiling_example_segments-6_5-heart-scaled-rotated.png": "9c9b3f233c1bb59974bf0e52db36dfcc4ff4a2320580ceb73af8e92cb84057a2",
+    "render_shader-nodes_radial_tiling_example_segments-6_5-heart-scaled.png": "ff1bbd4fe5c1f0492847aa2035928847869d6c8ff52c0d85affa9aa43c696d69",
+    "render_shader-nodes_radial_tiling_example_segments-6_5-heart.png": "2eb1510e0f593c9d864e396a6d68b48de20b6ad8c4e745fa84c64a302f17938f",
+    "render_shader-nodes_radial_tiling_normalize-disabled.png": "c3203d497856e71c6aebde69ec05df0ea033c91a4f87f295ae289d4348788131",
+    "render_shader-nodes_radial_tiling_normalize-enabled.png": "453bda22014515dbf7738a842ddc943f154120c7fa4008c1addf88783f01de62",
+    "render_shader-nodes_radial_tiling_roundness-0_0.png": "7bea992ca25214e851afe85d7008fc14266e036f832904cd843fe25b17dc9bc5",
+    "render_shader-nodes_radial_tiling_roundness-0_25.png": "19fb0317d6ac100a2628f082b6a6729ab71d89ccd9caa0ff3f7a9355be406983",
+    "render_shader-nodes_radial_tiling_roundness-0_5.png": "e2f8034ddf79d1934d1c1fe02bdd34a54e662a1e3371464492f1e12892195719",
+    "render_shader-nodes_radial_tiling_roundness-1_0.png": "2c24e1fd874519db1b63c3d42c83ca0044e16ac2391313625f3b69d6ceb73e0d",
+    "render_shader-nodes_radial_tiling_segments-5_0.png": "316835742f9fa28b9d232d9050f2bcbe4d3a761aff435ca7b703fb4b077e09c9",
+    "render_shader-nodes_radial_tiling_segments-5_25.png": "28f395b1f8e566130d956452516d53cb5a11fdff03cc80ab3195b3b99a69121e",
+    "render_shader-nodes_radial_tiling_segments-5_5.png": "21e166178a21719b5c7875c1146cb7d7fc0cc110c3c94dc3daa8872c2952a6db",
+    "render_shader-nodes_radial_tiling_segments-6_0.png": "07f9f46b4cb4d8eb8df58c0b53f4f09ee764470383bd8b4463073f57c9967974",
+    "node-types_GeometryNodeScreenSpaceTo3D.webp": "a59b1c6f6fdc8e909dd2b5a5cbda3bc76ab26e376db648d6a62449683b1341f7",
+    "node-types_GeometryNodeSeparateCylindrical.webp": "e657ef9a053dfd440770e025dfb5f8dc71eee1a86ab1f6e36b9854ff553e24f6",
+    "node-types_GeometryNodeSeparateSpherical.webp": "677bc04cccdbae48582548123aed31d57099238b0e2e3ff97b2758fbc7c0516b",
+    "node-types_ShaderNodeSeparateXYZ.webp": "9d0f05130606c0b6bf1f74d8383f7e0391c69af55d15009b6b55b358a96883ac",
+    "node-types_GeometryNodeTransformAndProject.webp": "7525af73f86ecdfc8b4b991fb32d8f6ddfd6fb10931de7c6cee278c3a2f40355",
+    "node-types_ShaderNodeCurveVec.webp": "1afb1099f0a40446baa3a4ae8ec4aa3db4a65c3aecb8ffb5e089ed168ec79870",
+    "node-types_ShaderNodeVectorMath.webp": "c1533c35858848c1572f86452fdbf72d1d3b4b95d692563a645f4fee024c60d7",
+    "node-types_ShaderNodeVectorRotate.png": "7e79fdb8babf1ee9344e2a5772816245ba1fb5bdb2d82391170bf90b9de1e718",
+    "render_shader-nodes_vector_vector-rotate_example.png": "f93d027b7a2376f5ff983710708797f449bd1bd1319b0f7c7090983dc9806072"
+  },
+  "manual_contact_sheets": {
+    "manual_0.png": "ce339fd7f94123383168a6302b01949331c0d0f698419d0cde5b6778767ba4a6",
+    "manual_1.png": "4d3adefeaa6f23e3289b65676f2bd42ee3ab810f1ab067a1331a72749ea7f144",
+    "manual_2.png": "48833e5926a2cd81826dff73628216bf7681ab000859fc25f87e5f78995b2690",
+    "manual_3.png": "17d6228bb3419386269f7c30a5fd4cb4483c6c024dcdcb15e8ec68f1a593dc42",
+    "manual_4.png": "4ad4100170f6fad8c64f9864758c01c51af91db654376664320ef3117e99bbff",
+    "manual_5.png": "55d92edddab39d185b96727e0be95d84b83257ea301eb42796e5a9cb34a607e9"
+  }
+}

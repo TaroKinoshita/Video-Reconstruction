@@ -1,0 +1,20 @@
+{
+  "version": "5.2.0 LTS",
+  "mass_property_unit": "MASS",
+  "scene": "Scene",
+  "filepath": "",
+  "object_count": 3,
+  "working_space": "Linear Rec.709",
+  "owned_research_blocks": {
+    "scenes": [],
+    "collections": [],
+    "objects": [],
+    "meshes": [],
+    "materials": [],
+    "lights": [],
+    "cameras": [],
+    "worlds": [],
+    "images": [],
+    "node_groups": []
+  }
+}

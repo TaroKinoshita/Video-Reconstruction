@@ -1,0 +1,64 @@
+{
+  "zero_uv": {
+    "horizontal_transition_pixels": [],
+    "vertical_transition_pixels": [],
+    "median_horizontal_cell_pixels": null,
+    "median_vertical_cell_pixels": null,
+    "cell_aspect_ratio": null
+  },
+  "map_square": {
+    "horizontal_transition_pixels": [
+      90,
+      140,
+      190,
+      240,
+      290,
+      340,
+      390
+    ],
+    "vertical_transition_pixels": [
+      75,
+      100,
+      125,
+      150,
+      175,
+      200,
+      225
+    ],
+    "median_horizontal_cell_pixels": 50.0,
+    "median_vertical_cell_pixels": 25.0,
+    "cell_aspect_ratio": 2.0
+  },
+  "map_metric": {
+    "horizontal_transition_pixels": [
+      65,
+      90,
+      115,
+      140,
+      165,
+      190,
+      215,
+      240,
+      265,
+      290,
+      315,
+      340,
+      365,
+      390,
+      415
+    ],
+    "vertical_transition_pixels": [
+      75,
+      100,
+      125,
+      150,
+      175,
+      200,
+      225
+    ],
+    "median_horizontal_cell_pixels": 25.0,
+    "median_vertical_cell_pixels": 25.0,
+    "cell_aspect_ratio": 1.0
+  },
+  "scope": "Display checker transition measurements on the fixed orthographic 2x1 panel; not a general UV distortion metric or radiometric test."
+}

@@ -1,0 +1,21 @@
+# Metallic surface with controlled reflection roughness
+
+- Status: same gray sphere with Metallic 1/0 and roughness comparisons rendered in Blender 5.2.0.
+- Preserve editable object geometry; material changes do not replace required bevels, wall thickness or silhouette detail.
+- Use current Principled `inputs['Metallic'].default_value=1` for the tested fully metallic model.
+- Diagnostic Base Color (0.35,0.35,0.35), Roughness 0.12 versus 0.65; values illustrate lobe behavior, not a measured alloy preset.
+- Metallic 1 reflects with base-color tint and no diffuse/transmission base. Roughness changes reflection spread, not material category.
+- The matched Metallic 0/Roughness 0.65 sphere is a dielectric comparison, not another rough metal.
+- Supply the intended scene/reflection surroundings; dark regions on polished metal may reflect a dark environment.
+- Keep camera, exposure, light size and geometry fixed when diagnosing one material parameter.
+- Specular anisotropy has its own tangent/rotation controls; brushed-metal tangent fields were not rendered in this batch.
+- Important LOD (inference): inspect reflected shapes, geometric edges, roughness structure and tangent direction if relevant.
+- Ordinary LOD (inference): retain silhouette and reflection response; simplify fine surface fields.
+- Background LOD (inference): a simple correct metallic model may suffice; do not turn it dielectric merely to brighten it.
+- Failure: painted gray appearance → inspect Metallic, not only roughness.
+- Failure: dark mirror appearance → inspect what it reflects before changing its base color/exposure.
+- Check: does the object reflect the intended sources/environment? If no, diagnose material model and scene lighting together.
+- Check: is outline faceting visible? If yes, fix geometry; smooth highlights cannot repair silhouette.
+- Source: `render/shader_nodes/shader/principled.html` (Metallic, Roughness, Specular).
+- Evidence: `../evidence/material_rna_5_2_0.json`, `../evidence/material_renders_5_2_0.json`; `lobes_comparison.png`.
+- Limits: no measured alloy calibration, anisotropic render, thin-film test or production lighting match.

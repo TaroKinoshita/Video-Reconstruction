@@ -1,0 +1,78 @@
+[
+  {
+    "page": "physics/cloth/index.html",
+    "findings": "The Cloth index maps introduction, workflow, springs, settings and examples. Find pinning and freeze examples under Examples, and the control panels under Settings."
+  },
+  {
+    "page": "physics/cloth/settings/index.html",
+    "findings": "Presets group initial settings. Quality Steps controls simulation substeps per frame and trades runtime for precision. Speed Multiplier controls simulated time. See the separate panels for physical material, cache, shape, object/self collision and vertex/effector weights."
+  },
+  {
+    "page": "physics/soft_body/index.html",
+    "findings": "The index separates setup, settings, external and internal forces, collision and the cube example."
+  },
+  {
+    "page": "physics/soft_body/introduction.html",
+    "findings": "Soft Body combines animated goals, external forces and springs for secondary elastic motion. The wind-cone figure shows compliant fabric and suspension. Cloth has a specialized solver for close-fitting fabric. Meshes and other control-point objects are supported. An evenly distributed mesh or simpler invisible collision/control proxy can cut cost. Applying the modifier can keep a static pose. Documented shortcut and bake editing are unverified."
+  },
+  {
+    "page": "physics/soft_body/collision.html",
+    "findings": "Default contacts are primarily per vertex. The shown sparse plane can miss a cube entirely while the cube-on-plane succeeds. Check mesh collision setup, collection membership, normals, speed, point density and margin before enabling edge or expensive face intersection. Penetration-zone response, Choke and adaptive steps affect fast failures. Linked videos and blend files were outside this review."
+  },
+  {
+    "page": "physics/soft_body/examples.html",
+    "findings": "The bouncing cube uses a subdivided, beveled cube, a mesh collision plane and no Goal. Screenshots show the resulting setup, Cache 1–150 with step 1, and Bending with Edges and Self Collision. Coarser cache steps are illustrative previews. The linked rendered animation was outside this review."
+  },
+  {
+    "page": "physics/soft_body/forces/index.html",
+    "findings": "The index separates exterior force fields, aerodynamics and Goals from internal springs and bending."
+  },
+  {
+    "page": "physics/soft_body/forces/exterior.html",
+    "findings": "With Goal disabled, uniform gravity can translate all vertices without deformation. Drag and field weights change the response, and edge aerodynamics depends on relative speed and edge angle. Goals blend driven positions with physics through vertex weights plus spring stiffness and damping. Full goal behaves as positional attachment in the documented model."
+  },
+  {
+    "page": "physics/soft_body/forces/interior.html",
+    "findings": "Edge springs preserve length but quads can shear without internal diagonals. The raster controls show a quad cube collapsing where a triangulated cube recovers, and separate recoveries with diagonal or bending stiffness. The sheet controls isolate hinge-like folds versus high bend resistance. Both SVG spring diagrams remain pending.",
+    "figures_pending": [
+      "physics_soft-body_forces_interior_theory-1.svg",
+      "physics_soft-body_forces_interior_theory-2.svg"
+    ]
+  },
+  {
+    "page": "physics/soft_body/settings/index.html",
+    "findings": "Collision Collection directs which collider objects are considered. Linked panels separate simulation speed, cache, goal, edges, self collision and stepping."
+  },
+  {
+    "page": "physics/soft_body/settings/cache.html",
+    "findings": "Soft Body uses shared point-cache bake settings. Refer to the linked cache and general baking chapters for implementation details."
+  },
+  {
+    "page": "physics/soft_body/settings/edges.html",
+    "findings": "Pull and Push tune stretch and compression. Damp dissipates motion, Plasticity retains some deformation, Bending couples neighboring edges and Stiffness adds virtual quad diagonals. Edge/Face collision adds tested surface coverage at a greater cost; documented face collision can jitter. Aerodynamic modes are separate."
+  },
+  {
+    "page": "physics/soft_body/settings/goal.html",
+    "findings": "Goal follows upstream animation and accepts a per-vertex group. Default and range settings affect weights. Stiffness changes attachment strength and damping suppresses spring oscillation."
+  },
+  {
+    "page": "physics/soft_body/settings/object.html",
+    "findings": "Friction is drag relative to the surrounding medium. Mass is per vertex and can be controlled by a weighted group. Larger mass changes inertia under applied forces; gravity alone does not distinguish masses."
+  },
+  {
+    "page": "physics/soft_body/settings/self_collision.html",
+    "findings": "Self Collision depends on Use Edges and approximates each vertex with an elastic ball. Radius can be specified manually or scaled from incident edge lengths. Radius, stiffness and damping affect collision onset and response. External colliders use the other object's Collision panel."
+  },
+  {
+    "page": "physics/soft_body/settings/simulation.html",
+    "findings": "Speed scales internal simulation time relative to scene frames. Judge displacement versus elapsed time and scene scale before adopting the manual's example value."
+  },
+  {
+    "page": "physics/soft_body/settings/solver.html",
+    "findings": "Minimum steps can help with fast impacts; maximum steps bounds work. Auto-Step and Error Limit govern adaptation. Lower Limit to diagnose jitter or missed contacts. Choke reduces exit velocity; Fuzzy trades stability for speed. Diagnostics can report performance or estimate transform."
+  },
+  {
+    "page": "modeling/geometry_nodes/generate/array.html",
+    "findings": "Array supports Line, Circle, Curve and iterative Transform. Line relative offset uses input bounds, while explicit offset or endpoints control placement. Circle/Curve select count or spacing, with tangent alignment and local orientation correction. The UI figure shows Line/Relative with Realize enabled. Realize before Merge and when downstream operations need mesh geometry. Leave randomized placement off when counting mechanical parts."
+  }
+]

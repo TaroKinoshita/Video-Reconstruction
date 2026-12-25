@@ -1,0 +1,30 @@
+[
+  {
+    "page": "render/shader_nodes/utilities/math/clamp.html",
+    "findings": "Min Max returns Max when bounds are reversed. Range instead orders the endpoints. Choose deliberate behavior for masks and distinguish this operation from clamping a mix factor."
+  },
+  {
+    "page": "render/shader_nodes/utilities/math/float_curve.html",
+    "findings": "Remaps an input float through an editable curve. Factor governs how much of the mapping contributes. Treat the response curve as a design choice and inspect the widget separately for handle or extrapolation details."
+  },
+  {
+    "page": "render/shader_nodes/utilities/math/mix.html",
+    "findings": "Data type selects applicable inputs. Vector factors can be uniform or component-wise. Clamp Factor controls extrapolation and Clamp Result applies only to color results. Color blend modes change the operation, so a color overlay is not equivalent to a scalar interpolation."
+  },
+  {
+    "page": "render/shader_nodes/utilities/vector/radial_tiling.html",
+    "findings": "Segment Coordinates provide local texture coordinates, Segment ID counts counterclockwise from zero, Segment Width can compensate for clipping, and Segment Rotation supports global alignment. Fractional Sides leave a smaller segment. Normalize remaps local X and shifts Y, trading seam continuity against distortion. Roundness changes border shape. The example constants are artistic choices."
+  },
+  {
+    "page": "render/shader_nodes/utilities/vector/combine_xyz.html",
+    "findings": "Combines scalar X/Y/Z into a vector without normalization. Use explicit components for planar mapping and preserve physical ratios when recombining axes."
+  },
+  {
+    "page": "render/shader_nodes/utilities/vector/vector_rotate.html",
+    "findings": "Rotation depends on center and type. Euler applies X, then Y, then Z. Axis Angle needs an explicit axis. Invert reverses the angle. UV motif rotation about the middle requires specifying the middle as Center."
+  },
+  {
+    "page": "render/shader_nodes/utilities/implicit_conversion.html",
+    "findings": "Exposes conversions normally inserted when compatible socket types are connected. The selected Data Type controls the conversion target and available choices depend on node tree type. Inspect the active sockets and conversion rules before wiring masks or colors."
+  }
+]

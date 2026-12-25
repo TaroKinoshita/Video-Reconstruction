@@ -1,0 +1,490 @@
+{
+  "version": "5.2.0 LTS",
+  "nodes": {
+    "GeometryNodeCurveArc": [
+      {
+        "mode": "RADIUS",
+        "inputs": [
+          {
+            "name": "Resolution",
+            "identifier": "Resolution",
+            "type": "INT",
+            "unavailable": false,
+            "value": 16
+          },
+          {
+            "name": "Start",
+            "identifier": "Start",
+            "type": "VECTOR",
+            "unavailable": true,
+            "value": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Middle",
+            "identifier": "Middle",
+            "type": "VECTOR",
+            "unavailable": true,
+            "value": [
+              0,
+              2,
+              0
+            ]
+          },
+          {
+            "name": "End",
+            "identifier": "End",
+            "type": "VECTOR",
+            "unavailable": true,
+            "value": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Radius",
+            "identifier": "Radius",
+            "type": "VALUE",
+            "unavailable": false,
+            "value": 1
+          },
+          {
+            "name": "Start Angle",
+            "identifier": "Start Angle",
+            "type": "VALUE",
+            "unavailable": false,
+            "value": 0
+          },
+          {
+            "name": "Sweep Angle",
+            "identifier": "Sweep Angle",
+            "type": "VALUE",
+            "unavailable": false,
+            "value": 5.497786998748779
+          },
+          {
+            "name": "Offset Angle",
+            "identifier": "Offset Angle",
+            "type": "VALUE",
+            "unavailable": true,
+            "value": 0
+          },
+          {
+            "name": "Connect Center",
+            "identifier": "Connect Center",
+            "type": "BOOLEAN",
+            "unavailable": false,
+            "value": false
+          },
+          {
+            "name": "Invert Arc",
+            "identifier": "Invert Arc",
+            "type": "BOOLEAN",
+            "unavailable": false,
+            "value": false
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Curve",
+            "type": "GEOMETRY"
+          },
+          {
+            "name": "Center",
+            "type": "VECTOR"
+          },
+          {
+            "name": "Normal",
+            "type": "VECTOR"
+          },
+          {
+            "name": "Radius",
+            "type": "VALUE"
+          }
+        ]
+      },
+      {
+        "mode": "POINTS",
+        "inputs": [
+          {
+            "name": "Resolution",
+            "identifier": "Resolution",
+            "type": "INT",
+            "unavailable": false,
+            "value": 16
+          },
+          {
+            "name": "Start",
+            "identifier": "Start",
+            "type": "VECTOR",
+            "unavailable": false,
+            "value": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Middle",
+            "identifier": "Middle",
+            "type": "VECTOR",
+            "unavailable": false,
+            "value": [
+              0,
+              2,
+              0
+            ]
+          },
+          {
+            "name": "End",
+            "identifier": "End",
+            "type": "VECTOR",
+            "unavailable": false,
+            "value": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Radius",
+            "identifier": "Radius",
+            "type": "VALUE",
+            "unavailable": true,
+            "value": 1
+          },
+          {
+            "name": "Start Angle",
+            "identifier": "Start Angle",
+            "type": "VALUE",
+            "unavailable": true,
+            "value": 0
+          },
+          {
+            "name": "Sweep Angle",
+            "identifier": "Sweep Angle",
+            "type": "VALUE",
+            "unavailable": true,
+            "value": 5.497786998748779
+          },
+          {
+            "name": "Offset Angle",
+            "identifier": "Offset Angle",
+            "type": "VALUE",
+            "unavailable": false,
+            "value": 0
+          },
+          {
+            "name": "Connect Center",
+            "identifier": "Connect Center",
+            "type": "BOOLEAN",
+            "unavailable": false,
+            "value": false
+          },
+          {
+            "name": "Invert Arc",
+            "identifier": "Invert Arc",
+            "type": "BOOLEAN",
+            "unavailable": false,
+            "value": false
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Curve",
+            "type": "GEOMETRY"
+          },
+          {
+            "name": "Center",
+            "type": "VECTOR"
+          },
+          {
+            "name": "Normal",
+            "type": "VECTOR"
+          },
+          {
+            "name": "Radius",
+            "type": "VALUE"
+          }
+        ]
+      }
+    ],
+    "GeometryNodeFilletCurve": [
+      {
+        "mode": null,
+        "inputs": [
+          {
+            "name": "Curve",
+            "identifier": "Curve",
+            "type": "GEOMETRY",
+            "unavailable": false,
+            "value": null
+          },
+          {
+            "name": "Radius",
+            "identifier": "Radius",
+            "type": "VALUE",
+            "unavailable": false,
+            "value": 0.25
+          },
+          {
+            "name": "Limit Radius",
+            "identifier": "Limit Radius",
+            "type": "BOOLEAN",
+            "unavailable": false,
+            "value": false
+          },
+          {
+            "name": "Mode",
+            "identifier": "Mode",
+            "type": "MENU",
+            "unavailable": false,
+            "value": "Bézier"
+          },
+          {
+            "name": "Count",
+            "identifier": "Count",
+            "type": "INT",
+            "unavailable": false,
+            "value": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Curve",
+            "type": "GEOMETRY"
+          }
+        ]
+      },
+      {
+        "mode": null,
+        "inputs": [
+          {
+            "name": "Curve",
+            "identifier": "Curve",
+            "type": "GEOMETRY",
+            "unavailable": false,
+            "value": null
+          },
+          {
+            "name": "Radius",
+            "identifier": "Radius",
+            "type": "VALUE",
+            "unavailable": false,
+            "value": 0.25
+          },
+          {
+            "name": "Limit Radius",
+            "identifier": "Limit Radius",
+            "type": "BOOLEAN",
+            "unavailable": false,
+            "value": false
+          },
+          {
+            "name": "Mode",
+            "identifier": "Mode",
+            "type": "MENU",
+            "unavailable": false,
+            "value": "Poly"
+          },
+          {
+            "name": "Count",
+            "identifier": "Count",
+            "type": "INT",
+            "unavailable": false,
+            "value": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Curve",
+            "type": "GEOMETRY"
+          }
+        ]
+      }
+    ],
+    "GeometryNodeCurvePrimitiveBezierSegment": [
+      {
+        "mode": "POSITION",
+        "inputs": [
+          {
+            "name": "Resolution",
+            "identifier": "Resolution",
+            "type": "INT",
+            "unavailable": false,
+            "value": 16
+          },
+          {
+            "name": "Start",
+            "identifier": "Start",
+            "type": "VECTOR",
+            "unavailable": false,
+            "value": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Start Handle",
+            "identifier": "Start Handle",
+            "type": "VECTOR",
+            "unavailable": false,
+            "value": [
+              -0.5,
+              0.5,
+              0
+            ]
+          },
+          {
+            "name": "End Handle",
+            "identifier": "End Handle",
+            "type": "VECTOR",
+            "unavailable": false,
+            "value": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "End",
+            "identifier": "End",
+            "type": "VECTOR",
+            "unavailable": false,
+            "value": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Curve",
+            "type": "GEOMETRY"
+          }
+        ]
+      },
+      {
+        "mode": "OFFSET",
+        "inputs": [
+          {
+            "name": "Resolution",
+            "identifier": "Resolution",
+            "type": "INT",
+            "unavailable": false,
+            "value": 16
+          },
+          {
+            "name": "Start",
+            "identifier": "Start",
+            "type": "VECTOR",
+            "unavailable": false,
+            "value": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Start Handle",
+            "identifier": "Start Handle",
+            "type": "VECTOR",
+            "unavailable": false,
+            "value": [
+              -0.5,
+              0.5,
+              0
+            ]
+          },
+          {
+            "name": "End Handle",
+            "identifier": "End Handle",
+            "type": "VECTOR",
+            "unavailable": false,
+            "value": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "End",
+            "identifier": "End",
+            "type": "VECTOR",
+            "unavailable": false,
+            "value": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Curve",
+            "type": "GEOMETRY"
+          }
+        ]
+      }
+    ],
+    "GeometryNodeCurveQuadraticBezier": [
+      {
+        "mode": null,
+        "inputs": [
+          {
+            "name": "Resolution",
+            "identifier": "Resolution",
+            "type": "INT",
+            "unavailable": false,
+            "value": 16
+          },
+          {
+            "name": "Start",
+            "identifier": "Start",
+            "type": "VECTOR",
+            "unavailable": false,
+            "value": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Middle",
+            "identifier": "Middle",
+            "type": "VECTOR",
+            "unavailable": false,
+            "value": [
+              0,
+              2,
+              0
+            ]
+          },
+          {
+            "name": "End",
+            "identifier": "End",
+            "type": "VECTOR",
+            "unavailable": false,
+            "value": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Curve",
+            "type": "GEOMETRY"
+          }
+        ]
+      }
+    ]
+  }
+}

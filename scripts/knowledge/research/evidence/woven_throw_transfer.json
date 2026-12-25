@@ -1,0 +1,206 @@
+{
+  "runtime": "5.2.0 LTS",
+  "engine": "CYCLES",
+  "resolution": [
+    640,
+    480
+  ],
+  "resolution_percentage": 100,
+  "samples": 32,
+  "original_material": "WovenThrow",
+  "new_material": "Woven throw",
+  "bump_distance_m": 0.000728,
+  "bump_strength": 0.34,
+  "pose_sha256": "21ae573cb18487bc50218d2e4b94b60df3230edfdb2dc5771080b66e8f6041b3",
+  "geometry_check": {
+    "status": "pass",
+    "throw": "Throw",
+    "arm": "Chair_ArmRoll_R",
+    "evaluated_vertices": 22442,
+    "arm_width_m": 0.2525276970118284,
+    "crest_gaps_m": [
+      0.022670090198516846,
+      0.022701025009155273,
+      0.022633731365203857,
+      0.02292191982269287,
+      0.02298140525817871
+    ],
+    "crest_contacts": 5,
+    "both_sides": true,
+    "side_depths_m": [
+      [
+        0.1515687108039856,
+        0.15032577514648438,
+        0.15031445026397705
+      ],
+      [
+        0.0,
+        0.33756768703460693,
+        0.33923906087875366
+      ]
+    ],
+    "colliders": {
+      "Chair_ArmRoll_R": {
+        "status": "checked",
+        "vertices_inside": 0
+      },
+      "Floor": {
+        "status": "checked",
+        "vertices_inside": 0
+      },
+      "Chair_Base": {
+        "status": "checked",
+        "vertices_inside": 0
+      },
+      "Chair_Cushion": {
+        "status": "checked",
+        "vertices_inside": 0
+      },
+      "Chair_Back": {
+        "status": "checked",
+        "vertices_inside": 0
+      },
+      "Chair_ArmBody_R": {
+        "status": "checked",
+        "vertices_inside": 0
+      },
+      "Chair_ArmBody_L": {
+        "status": "checked",
+        "vertices_inside": 0
+      },
+      "Chair_ArmRoll_L": {
+        "status": "checked",
+        "vertices_inside": 0
+      }
+    },
+    "penetration_failures": [],
+    "unverified_colliders": [],
+    "thresholds": {
+      "min_drop_fraction": 0.25,
+      "crest_gap_fraction": 0.1,
+      "surface_tolerance_m": 0.0005
+    }
+  },
+  "same_geometry_before_after": true,
+  "images": [
+    "original.png",
+    "pattern_only.png",
+    "woven_throw.png"
+  ],
+  "yarn_pitch_m": 0.0056,
+  "reopened_check": {
+    "status": "pass",
+    "throw": "Throw",
+    "arm": "Chair_ArmRoll_R",
+    "evaluated_vertices": 22442,
+    "arm_width_m": 0.2525276970118284,
+    "crest_gaps_m": [
+      0.022670090198516846,
+      0.022701025009155273,
+      0.022633731365203857,
+      0.02292191982269287,
+      0.02298140525817871
+    ],
+    "crest_contacts": 5,
+    "both_sides": true,
+    "side_depths_m": [
+      [
+        0.1515687108039856,
+        0.15032577514648438,
+        0.15031445026397705
+      ],
+      [
+        0.0,
+        0.33756768703460693,
+        0.33923906087875366
+      ]
+    ],
+    "colliders": {
+      "Chair_ArmRoll_R": {
+        "status": "checked",
+        "vertices_inside": 0
+      },
+      "Floor": {
+        "status": "checked",
+        "vertices_inside": 0
+      },
+      "Chair_Base": {
+        "status": "checked",
+        "vertices_inside": 0
+      },
+      "Chair_Cushion": {
+        "status": "checked",
+        "vertices_inside": 0
+      },
+      "Chair_Back": {
+        "status": "checked",
+        "vertices_inside": 0
+      },
+      "Chair_ArmBody_R": {
+        "status": "checked",
+        "vertices_inside": 0
+      },
+      "Chair_ArmBody_L": {
+        "status": "checked",
+        "vertices_inside": 0
+      },
+      "Chair_ArmRoll_L": {
+        "status": "checked",
+        "vertices_inside": 0
+      }
+    },
+    "penetration_failures": [],
+    "unverified_colliders": [],
+    "thresholds": {
+      "min_drop_fraction": 0.25,
+      "crest_gap_fraction": 0.1,
+      "surface_tolerance_m": 0.0005
+    }
+  },
+  "source_scene": "runs/knowledge_pilot/kuse_retest/runs/B1_assisted/scene.blend",
+  "sha256": {
+    "original.png": "168970b651d2d167eaa18d29775ade28a788c2d402384d65e72d8f91b45b1f6c",
+    "pattern_only.png": "04bc57164899502889cc5af23ee198a7b61c4476489b630c7cc6b1b8869c66d8",
+    "woven_throw.png": "b9de962937731ba072eba8dfea98da4135d42c270596c761f06d93409c876e88",
+    "comparison.png": "f01b8b51a102d8edc71ed8295d7998d551d0689689593796fe8d4d65c267de77",
+    "woven_throw.blend": "86cf07360ca5f6c93d7b5d73d499e69f54856e957d7205d9e04dde3bb6aea82e",
+    "source_scene.blend": "3b296a0807c72dedeb290a31fe77525a9eb89947890d57a88662260ff349bdaa"
+  },
+  "luma_analysis": {
+    "method": "Pillow display-domain luma standard deviation in pixel crops within the throw",
+    "columns": [
+      "original",
+      "pattern_only",
+      "woven_throw"
+    ],
+    "crops": [
+      {
+        "bounds_xyxy": [
+          230,
+          175,
+          407,
+          281
+        ],
+        "standard_deviation": [
+          8.01,
+          17.177,
+          17.147
+        ]
+      },
+      {
+        "bounds_xyxy": [
+          190,
+          225,
+          370,
+          319
+        ],
+        "standard_deviation": [
+          9.463,
+          19.003,
+          18.98
+        ]
+      }
+    ],
+    "limit": "Crop variation also includes lighting and folds. The metric measures legibility changes, not visual preference or realism."
+  }
+}

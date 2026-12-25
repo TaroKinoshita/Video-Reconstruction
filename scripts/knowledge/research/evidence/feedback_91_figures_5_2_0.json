@@ -1,0 +1,39 @@
+{
+  "scope": "Blender 5.2 glTF 2.0 scene, material and animation transfer",
+  "manual_figure_sha256": {
+    "addons_import-export_scene-gltf2_addon-preferences-animation.png": "fec2b478b85c32b82ed929a16b9c70d550f8e1d172bd9ec6131461f4a67cf27c",
+    "addons_import-export_scene-gltf2_addon-preferences-shader.png": "0955331e775cf1e03be663dc688b33e39edb30aae677fc22195b04f743416b64",
+    "addons_import-export_scene-gltf2_addon-preferences-variant.png": "395b540bbc37863ce778777c29947078b6e26133ef4663907dff4f28c4bfe108",
+    "addons_import-export_scene-gltf2_animation-solo-track.png": "d3dbb53bead6433c138e69969f53799d7f595fca82ed11ba3ca4c2523a5bb25e",
+    "addons_import-export_scene-gltf2_material-backface-culling.png": "8e1484126a875c2ad8945d2bbec87151c489af9a6ee66c6526b1cec1d091f11a",
+    "addons_import-export_scene-gltf2_material-base-color-image-hookup.png": "de0cc18168839847905fbc3a99bc65f989dd9fa9d7ff6783834fad74e3b2110a",
+    "addons_import-export_scene-gltf2_material-base-color-solid-green.png": "8533ba12c29f315f3035e519b94ffd764d5eca22933d5f6361c76d186103b56e",
+    "addons_import-export_scene-gltf2_material-base-color.png": "3103c0b415fe8b679e10bd0ec47c81ef105ce041243d44a307f6ac810161e1c7",
+    "addons_import-export_scene-gltf2_material-channels.jpg": "af7f8a7b0fe8c77904d0cc715a984e741126a186ae271f3d92589495c3705d53",
+    "addons_import-export_scene-gltf2_material-clearcoat.png": "9881192606cb02a9784f38444d5c9e431ef7a47b5b76f9cf5181bf5386b0aa9f",
+    "addons_import-export_scene-gltf2_material-emissive.png": "1b0abd46cde732b9bce1a9afa8a7bc787102df9ed5c35adb5b8f525f264cd841",
+    "addons_import-export_scene-gltf2_material-factors.png": "8a18bbeb01c2e24312c812d77749b6328039cfdac26eb73d7ed6ff006862db8b",
+    "addons_import-export_scene-gltf2_material-iridescence.png": "2457bea38aa2f02e4eb6ddd7025d92c47a23983983f7008545b4c04393c66d2a",
+    "addons_import-export_scene-gltf2_material-mapping.png": "617385af6c824b41e45e237446d9fe97c388a4b54f78648ffa747cba064c407e",
+    "addons_import-export_scene-gltf2_material-metal-rough.png": "e45684f05a22ce33485b4b23d0582f8373582ba8a2c119788aebeb85fa832975",
+    "addons_import-export_scene-gltf2_material-normal.png": "23f4873ca00f8710e04de434079703aab5193cbc91eb0d742f35198e212ff4c6",
+    "addons_import-export_scene-gltf2_material-occlusion-only.png": "efd9bf6ce99f9b4d510fe78ff1017936babba979e3a2d396348fd90bf719d780",
+    "addons_import-export_scene-gltf2_material-opaque.png": "aece9a6e772f46c3e6f537e310b8e957de79a969686e9b614805b3e1a73a6d6b",
+    "addons_import-export_scene-gltf2_material-orm-hookup.png": "b1be3fe5ef2b4ca848a5bf42798ba034e62d3a3b50bcccddf42be7e8e7954249",
+    "addons_import-export_scene-gltf2_material-principled.png": "dca58e742200350bca16a1e1aed45a516578677b630eb608ccef675e2c3747ce",
+    "addons_import-export_scene-gltf2_material-round-alpha.png": "722b423d2d741d67fa68f01cd8943509d6a8c1b36d4580f2e2a7dc69ecb93b37",
+    "addons_import-export_scene-gltf2_material-sheen.png": "aeeb951a4263ca95a499e7c8c46a8cf400485b330e14e408efe2ac7de2ff1350",
+    "addons_import-export_scene-gltf2_material-unlit.png": "c522f926e1d22b2982c3f208a7517556c082746d51d18d82491cd29ba54edc40",
+    "addons_import-export_scene-gltf2_material-volume.png": "3c25d65c5181cb78d8dc1bc768b74d26f8f9a88874defd1d8c6305ff57a05813",
+    "addons_import-export_scene-gltf2_material_anisotropy-grayscale-texture.png": "2115bbdd3ead2808833dc76a24b5a6144cc74a3de036506b01888b9a9d1ee4b9",
+    "addons_import-export_scene-gltf2_material_anisotropy.png": "7f61a45b31759ba5f82cad343e8a568b1c2cb31efc81783e5af5385bc930810b",
+    "addons_import-export_scene-gltf2_material_variants-detail.png": "588caadf41014a86a2f8f222f624355ce0adeb66dbd70e07fbac8160ec18de35",
+    "addons_import-export_scene-gltf2_material_variants-switch.png": "f9807f31051c5ed0221eded6eaf39d38694c80cf4c75930fb0bfd8c460991bfe"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "3c8dcb0281cc1e7373bc092638abe38e806e7d6a0b58cbd021f43bf3569b6bb2",
+    "manual_02.png": "2b68ed3555671f8c700f8ae79d6953bf2ff41a1f6eca5d449fdf79c39fe94584",
+    "manual_03.png": "18789a3bfabc3543ff7c2d5f88deb2628c8bef71d4386204e2eb41555dfc7bb4",
+    "manual_04.png": "ea8987a871be4df2a514128bcf93f4e01fa5f1e180e3a8c464a038ff49e7a932"
+  }
+}

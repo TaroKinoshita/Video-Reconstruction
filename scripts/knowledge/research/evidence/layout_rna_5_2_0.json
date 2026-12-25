@@ -1,0 +1,167 @@
+{
+  "version": "5.2.0 LTS",
+  "object_properties": {
+    "parent": {
+      "type": "POINTER",
+      "description": "Parent object"
+    },
+    "matrix_world": {
+      "type": "FLOAT",
+      "description": "Worldspace transformation matrix"
+    },
+    "matrix_basis": {
+      "type": "FLOAT",
+      "description": "Matrix access to location, rotation and scale (including deltas), before constraints and parenting are applied"
+    },
+    "matrix_parent_inverse": {
+      "type": "FLOAT",
+      "description": "Inverse of object's parent matrix at time of parenting"
+    },
+    "data": {
+      "type": "POINTER",
+      "description": "Object data"
+    },
+    "instance_type": {
+      "type": "ENUM",
+      "description": "If not None, object instancing method to use"
+    },
+    "instance_collection": {
+      "type": "POINTER",
+      "description": "Instance an existing collection"
+    },
+    "lock_location": {
+      "type": "BOOLEAN",
+      "description": "Lock editing of location when transforming"
+    }
+  },
+  "python_property": {
+    "users_collection": {
+      "class_attribute_present": true,
+      "rna_property_present": false
+    }
+  },
+  "operators": {
+    "duplicates_make_real": [
+      {
+        "name": "use_base_parent",
+        "type": "BOOLEAN",
+        "default": false,
+        "enum": null
+      },
+      {
+        "name": "use_hierarchy",
+        "type": "BOOLEAN",
+        "default": false,
+        "enum": null
+      }
+    ],
+    "transform_apply": [
+      {
+        "name": "location",
+        "type": "BOOLEAN",
+        "default": true,
+        "enum": null
+      },
+      {
+        "name": "rotation",
+        "type": "BOOLEAN",
+        "default": true,
+        "enum": null
+      },
+      {
+        "name": "scale",
+        "type": "BOOLEAN",
+        "default": true,
+        "enum": null
+      },
+      {
+        "name": "properties",
+        "type": "BOOLEAN",
+        "default": true,
+        "enum": null
+      },
+      {
+        "name": "corrective_flip_normals",
+        "type": "BOOLEAN",
+        "default": true,
+        "enum": null
+      },
+      {
+        "name": "isolate_users",
+        "type": "BOOLEAN",
+        "default": false,
+        "enum": null
+      }
+    ],
+    "parent_set": [
+      {
+        "name": "type",
+        "type": "ENUM",
+        "default": "OBJECT",
+        "enum": [
+          "OBJECT",
+          "ARMATURE",
+          "ARMATURE_NAME",
+          "ARMATURE_AUTO",
+          "ARMATURE_ENVELOPE",
+          "BONE",
+          "BONE_RELATIVE",
+          "CURVE",
+          "FOLLOW",
+          "PATH_CONST",
+          "LATTICE",
+          "VERTEX",
+          "VERTEX_TRI"
+        ]
+      },
+      {
+        "name": "xmirror",
+        "type": "BOOLEAN",
+        "default": false,
+        "enum": null
+      },
+      {
+        "name": "keep_transform",
+        "type": "BOOLEAN",
+        "default": false,
+        "enum": null
+      }
+    ],
+    "parent_clear": [
+      {
+        "name": "type",
+        "type": "ENUM",
+        "default": "CLEAR",
+        "enum": [
+          "CLEAR",
+          "CLEAR_KEEP_TRANSFORM",
+          "CLEAR_INVERSE"
+        ]
+      }
+    ],
+    "origin_set": [
+      {
+        "name": "type",
+        "type": "ENUM",
+        "default": "GEOMETRY_ORIGIN",
+        "enum": [
+          "GEOMETRY_ORIGIN",
+          "ORIGIN_GEOMETRY",
+          "ORIGIN_CURSOR",
+          "ORIGIN_CENTER_OF_MASS",
+          "ORIGIN_CENTER_OF_VOLUME"
+        ]
+      },
+      {
+        "name": "center",
+        "type": "ENUM",
+        "default": "MEDIAN",
+        "enum": [
+          "MEDIAN",
+          "BOUNDS"
+        ]
+      }
+    ],
+    "visual_geometry_to_objects": []
+  }
+}

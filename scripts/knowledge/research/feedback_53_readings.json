@@ -1,0 +1,122 @@
+[
+  {
+    "page": "modeling/geometry_nodes/output/enable_output.html",
+    "findings": "Controls whether a typed group output is active with a Boolean Enable. Wire its Value output to the socket it controls."
+  },
+  {
+    "page": "modeling/geometry_nodes/output/index.html",
+    "findings": "Indexes conditional group outputs, runtime warnings and inspector views."
+  },
+  {
+    "page": "modeling/geometry_nodes/output/viewer.html",
+    "findings": "Modifier context only. For field overlays put Geometry first, pick the domain deliberately, and pin the Spreadsheet if the selection will change. Direct socket preview works for small values while grids need the Viewer or Spreadsheet."
+  },
+  {
+    "page": "modeling/geometry_nodes/output/warning.html",
+    "findings": "Emits Info, Warning or Error in the modifier with configurable propagation through parent groups. Show is also an output that can be forwarded. Use it for invalid groups or missing data."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/bundle/combine_bundle.html",
+    "findings": "Constructs a named heterogeneous bundle. Socket names form its signature. Define Signature locks names and types and Sync reconciles connected changes."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/bundle/get_bundle_item.html",
+    "findings": "Follows a slash-separated path, with typed shape and a default return for missing entries. Inspect Exists and enable Remove only for a deliberate destructive read of the value container."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/bundle/get_nested_bundle_paths.html",
+    "findings": "Recursively lists paths. Filters by data type or exact or single-wildcard bundle type, independent of fixed nesting."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/bundle/index.html",
+    "findings": "A bundle is a structured link that can travel with geometry. Reserve Type for typed bundles; socket synchronization after initial connection is explicit."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/bundle/join_bundle.html",
+    "findings": "Merges by name and retains the first occurrence of duplicates, flagged in the header. Check input order before overriding names."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/bundle/separate_bundle.html",
+    "findings": "Unpacks named values as dynamic outputs. Define Signature stabilizes the interface and Sync updates it after changes."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/bundle/store_bundle_item.html",
+    "findings": "Writes at a slash-separated path, replacing an existing entry or creating a missing path. Socket type and shape specify what can be stored."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/bundle/typed_bundle.html",
+    "findings": "Creates a Combine Bundle with a reserved Type string. Changing or removing that item breaks type recognition."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/closure/closure.html",
+    "findings": "Packages logic with named typed input and output slots and single, field or grid shape. Captured values travel with the closure. The example swaps terrain scattering behavior."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/closure/evaluate_closure.html",
+    "findings": "Matches names and executes in the caller's context. Muted or unconnected calls pass through matching inputs. Captures are read-only and multi-context inspection can mislead."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/closure/index.html",
+    "findings": "Explains callable groups, explicit sync after interface changes, and recursion limited by the Geometry Nodes stack setting."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/deprecated/align_euler_to_vector.html",
+    "findings": "Use Align Rotation to Vector for new work. Legacy Factor blends alignment, selected Axis faces the supplied local direction, and a zero direction leaves rotation unchanged."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/deprecated/index.html",
+    "findings": "Lists the Euler alignment and rotation nodes and routes to their replacements."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/deprecated/rotate_euler.html",
+    "findings": "Legacy node combines rotations from Euler or axis-angle input, in evaluated object or local space. Use Rotate Rotation for new groups."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/for_each_geometry_zone.html",
+    "findings": "Separates elements by chosen domain and selection. Main values become attributes on the source geometry; generated geometries are joined. Index can repeat across components; avoid splitting into tiny elements unnecessarily."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/implicit_conversion.html",
+    "findings": "Makes Blender's otherwise implicit compatible socket conversion visible and explicit. Available conversions depend on editor type."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/index.html",
+    "findings": "Routes a graph question to math, vectors, transforms, fields, lists, bundles, closures, sound and control flow."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/index_switch.html",
+    "findings": "Chooses a zero-based typed branch and evaluates only that branch. Out-of-range fallback depends on type. Menu labels can be exposed with an integer Menu Switch."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/math/bit_math.html",
+    "findings": "Works on 32-bit integers. Not is equivalent to negative A minus one, positive shifts go left and negative go right. Rotate wraps displaced bits."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/math/math.html",
+    "findings": "Socket names change with operation. Division by zero returns zero. Compare uses Epsilon and optional Clamp limits output to zero through one. Distinguish Floor from Truncate and their matching modulo variants. Trigonometry expects radians."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/menu_switch.html",
+    "findings": "Uses a custom menu to evaluate only the active branch and hide inactive settings. A shared node group avoids a conflict between separate menu definitions. Item outputs provide matching Boolean flags."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/random_rotation.html",
+    "findings": "Samples a typed rotation within the zenith limits. Default ID follows stored id or falls back to index. A constant ID gives one shared value and Seed varies the pattern."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/repeat_zone.html",
+    "findings": "Feeds state from the output boundary to the next iteration. External inputs are invariant and iteration is zero-based. The stepped pyramid illustrates joining generated geometry to accumulated state."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/sound/index.html",
+    "findings": "Routes audio-driven nodes to sampling frequency amplitudes from a sound datablock."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/sound/sample_sound_frequencies.html",
+    "findings": "Sums amplitudes in a frequency band at a specified time. Choose channels or mix, larger FFT size for frequency precision, and a window to control leakage."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/switch.html",
+    "findings": "Uses a Boolean to choose between two typed inputs. Regular values evaluate only the selected branch, while field evaluation may compute both branches before per-element selection."
+  }
+]

@@ -1,0 +1,352 @@
+{
+  "version": "5.2.0 LTS",
+  "cases": {
+    "line_evaluated": {
+      "metrics": {
+        "sample_count": 4,
+        "instance_count": 4,
+        "minimum_chord": 0.10000000353902572,
+        "maximum_chord": 0.8999999682108556,
+        "max_tangent_norm_error": 0,
+        "max_normal_norm_error": 0,
+        "max_abs_tangent_normal_dot": 0,
+        "minimum_z_axis_tangent_dot": 1,
+        "minimum_x_axis_normal_dot": 1
+      },
+      "settings": {
+        "resolution": 32,
+        "sample_mode": "EVALUATED",
+        "sample_count_input": null,
+        "sample_length_input": null,
+        "normal_mode": "Minimum Twist",
+        "rotation_connected": true,
+        "tilt": 0
+      }
+    },
+    "line_count": {
+      "metrics": {
+        "sample_count": 7,
+        "instance_count": 7,
+        "minimum_chord": 0.19999998845159975,
+        "maximum_chord": 0.20000004433094964,
+        "max_tangent_norm_error": 0,
+        "max_normal_norm_error": 0,
+        "max_abs_tangent_normal_dot": 0,
+        "minimum_z_axis_tangent_dot": 1,
+        "minimum_x_axis_normal_dot": 1
+      },
+      "settings": {
+        "resolution": 32,
+        "sample_mode": "COUNT",
+        "sample_count_input": 7,
+        "sample_length_input": null,
+        "normal_mode": "Minimum Twist",
+        "rotation_connected": true,
+        "tilt": 0
+      }
+    },
+    "line_length": {
+      "metrics": {
+        "sample_count": 4,
+        "instance_count": 4,
+        "minimum_chord": 0.3999999769031995,
+        "maximum_chord": 0.4000000327825533,
+        "max_tangent_norm_error": 0,
+        "max_normal_norm_error": 0,
+        "max_abs_tangent_normal_dot": 0,
+        "minimum_z_axis_tangent_dot": 1,
+        "minimum_x_axis_normal_dot": 1
+      },
+      "settings": {
+        "resolution": 32,
+        "sample_mode": "LENGTH",
+        "sample_count_input": null,
+        "sample_length_input": 0.3499999940395355,
+        "normal_mode": "Minimum Twist",
+        "rotation_connected": true,
+        "tilt": 0
+      }
+    },
+    "bezier_eval_low": {
+      "metrics": {
+        "sample_count": 7,
+        "instance_count": 7,
+        "minimum_chord": 0.23242554190892578,
+        "maximum_chord": 0.4933526528339207,
+        "max_tangent_norm_error": 6.1001626860957e-08,
+        "max_normal_norm_error": 8.195638323549304e-08,
+        "max_abs_tangent_normal_dot": 5.960464477539063e-08,
+        "minimum_z_axis_tangent_dot": 0.9999999860301614,
+        "minimum_x_axis_normal_dot": 0.9999999850988388
+      },
+      "settings": {
+        "resolution": 2,
+        "sample_mode": "EVALUATED",
+        "sample_count_input": null,
+        "sample_length_input": null,
+        "normal_mode": "Minimum Twist",
+        "rotation_connected": true,
+        "tilt": 0
+      }
+    },
+    "bezier_eval_high": {
+      "metrics": {
+        "sample_count": 97,
+        "instance_count": 97,
+        "minimum_chord": 0.013932537644349258,
+        "maximum_chord": 0.03479432719556499,
+        "max_tangent_norm_error": 9.685754309707306e-08,
+        "max_normal_norm_error": 9.918584931156715e-08,
+        "max_abs_tangent_normal_dot": 2.6263296604156494e-07,
+        "minimum_z_axis_tangent_dot": 0.9999999362044036,
+        "minimum_x_axis_normal_dot": 0.9999999403953552
+      },
+      "settings": {
+        "resolution": 32,
+        "sample_mode": "EVALUATED",
+        "sample_count_input": null,
+        "sample_length_input": null,
+        "normal_mode": "Minimum Twist",
+        "rotation_connected": true,
+        "tilt": 0
+      }
+    },
+    "bezier_count_low": {
+      "metrics": {
+        "sample_count": 13,
+        "instance_count": 13,
+        "minimum_chord": 0.17763261580591602,
+        "maximum_chord": 0.18447236206976322,
+        "max_tangent_norm_error": 6.33299330754511e-08,
+        "max_normal_norm_error": 8.195638323549304e-08,
+        "max_abs_tangent_normal_dot": 8.195638656616211e-08,
+        "minimum_z_axis_tangent_dot": 0.999999956227839,
+        "minimum_x_axis_normal_dot": 0.9999999180436134
+      },
+      "settings": {
+        "resolution": 2,
+        "sample_mode": "COUNT",
+        "sample_count_input": 13,
+        "sample_length_input": null,
+        "normal_mode": "Minimum Twist",
+        "rotation_connected": true,
+        "tilt": 0
+      }
+    },
+    "bezier_count_high": {
+      "metrics": {
+        "sample_count": 13,
+        "instance_count": 13,
+        "minimum_chord": 0.1850414419152071,
+        "maximum_chord": 0.1862101445262198,
+        "max_tangent_norm_error": 6.891786807905476e-08,
+        "max_normal_norm_error": 8.195638323549304e-08,
+        "max_abs_tangent_normal_dot": 2.1606683731079102e-07,
+        "minimum_z_axis_tangent_dot": 0.999999925494194,
+        "minimum_x_axis_normal_dot": 0.999999962747097
+      },
+      "settings": {
+        "resolution": 32,
+        "sample_mode": "COUNT",
+        "sample_count_input": 13,
+        "sample_length_input": null,
+        "normal_mode": "Minimum Twist",
+        "rotation_connected": true,
+        "tilt": 0
+      }
+    },
+    "bezier_resample_count": {
+      "metrics": {
+        "sample_count": 13,
+        "instance_count": 13,
+        "minimum_chord": 0.1850414419152071,
+        "maximum_chord": 0.1862101445262198,
+        "max_tangent_norm_error": 7.450580330470302e-08,
+        "max_normal_norm_error": 6.70552231518684e-08,
+        "max_abs_tangent_normal_dot": 1.341104507446289e-07,
+        "minimum_z_axis_tangent_dot": 0.9999999515712261,
+        "minimum_x_axis_normal_dot": 0.9999999808496796
+      },
+      "settings": {
+        "resolution": 32,
+        "sample_mode": "EVALUATED",
+        "sample_count_input": null,
+        "sample_length_input": null,
+        "normal_mode": "Minimum Twist",
+        "rotation_connected": true,
+        "tilt": 0
+      }
+    },
+    "frames_minimum": {
+      "metrics": {
+        "sample_count": 13,
+        "instance_count": 13,
+        "minimum_chord": 0.1850414419152071,
+        "maximum_chord": 0.1862101445262198,
+        "max_tangent_norm_error": 6.891786807905476e-08,
+        "max_normal_norm_error": 8.195638323549304e-08,
+        "max_abs_tangent_normal_dot": 2.1606683731079102e-07,
+        "minimum_z_axis_tangent_dot": 0.999999925494194,
+        "minimum_x_axis_normal_dot": 0.999999962747097
+      },
+      "settings": {
+        "resolution": 32,
+        "sample_mode": "COUNT",
+        "sample_count_input": 13,
+        "sample_length_input": null,
+        "normal_mode": "Minimum Twist",
+        "rotation_connected": true,
+        "tilt": 0
+      }
+    },
+    "frames_zup": {
+      "metrics": {
+        "sample_count": 13,
+        "instance_count": 13,
+        "minimum_chord": 0.1850414419152071,
+        "maximum_chord": 0.1862101445262198,
+        "max_tangent_norm_error": 6.891786807905476e-08,
+        "max_normal_norm_error": 8.195638323549304e-08,
+        "max_abs_tangent_normal_dot": 0.00011274218559265137,
+        "minimum_z_axis_tangent_dot": 0.9999999329447746,
+        "minimum_x_axis_normal_dot": 0.9999999403953552
+      },
+      "settings": {
+        "resolution": 32,
+        "sample_mode": "COUNT",
+        "sample_count_input": 13,
+        "sample_length_input": null,
+        "normal_mode": "Z Up",
+        "rotation_connected": true,
+        "tilt": 0
+      }
+    },
+    "frames_tilt": {
+      "metrics": {
+        "sample_count": 13,
+        "instance_count": 13,
+        "minimum_chord": 0.1850414419152071,
+        "maximum_chord": 0.1862101445262198,
+        "max_tangent_norm_error": 6.891786807905476e-08,
+        "max_normal_norm_error": 5.8673323977131986e-08,
+        "max_abs_tangent_normal_dot": 2.384185791015625e-07,
+        "minimum_z_axis_tangent_dot": 0.9999999105930328,
+        "minimum_x_axis_normal_dot": 0.9999999068677425
+      },
+      "settings": {
+        "resolution": 32,
+        "sample_mode": "COUNT",
+        "sample_count_input": 13,
+        "sample_length_input": null,
+        "normal_mode": "Minimum Twist",
+        "rotation_connected": true,
+        "tilt": 1.5707963705062866
+      }
+    },
+    "frames_unaligned": {
+      "metrics": {
+        "sample_count": 13,
+        "instance_count": 13,
+        "minimum_chord": 0.1850414419152071,
+        "maximum_chord": 0.1862101445262198,
+        "max_tangent_norm_error": 6.891786807905476e-08,
+        "max_normal_norm_error": 8.195638323549304e-08,
+        "max_abs_tangent_normal_dot": 2.1606683731079102e-07,
+        "minimum_z_axis_tangent_dot": 0.33040544390678406,
+        "minimum_x_axis_normal_dot": 0.15760193765163422
+      },
+      "settings": {
+        "resolution": 32,
+        "sample_mode": "COUNT",
+        "sample_count_input": 13,
+        "sample_length_input": null,
+        "normal_mode": "Minimum Twist",
+        "rotation_connected": false,
+        "tilt": 0
+      }
+    },
+    "frames_free": {
+      "metrics": {
+        "sample_count": 13,
+        "instance_count": 13,
+        "minimum_chord": 0.15592942133791485,
+        "maximum_chord": 0.15673236300979917,
+        "max_tangent_norm_error": 5.960464655174746e-08,
+        "max_normal_norm_error": 0,
+        "max_abs_tangent_normal_dot": 0,
+        "minimum_z_axis_tangent_dot": 0.9999999403953552,
+        "minimum_x_axis_normal_dot": 1
+      },
+      "settings": {
+        "resolution": 32,
+        "sample_mode": "COUNT",
+        "sample_count_input": 13,
+        "sample_length_input": null,
+        "normal_mode": "Free",
+        "rotation_connected": true,
+        "tilt": 0
+      }
+    },
+    "bezier_capture_control": {
+      "metrics": {
+        "sample_count": 97,
+        "instance_count": 97,
+        "minimum_chord": 0.013932537644349258,
+        "maximum_chord": 0.03479432719556499,
+        "max_tangent_norm_error": 9.685754309707306e-08,
+        "max_normal_norm_error": 9.918584931156715e-08,
+        "max_abs_tangent_normal_dot": 2.6263296604156494e-07,
+        "minimum_z_axis_tangent_dot": 0.9999999362044036,
+        "minimum_x_axis_normal_dot": 0.9999999403953552
+      },
+      "settings": {
+        "resolution": 32,
+        "sample_mode": "EVALUATED",
+        "sample_count_input": null,
+        "sample_length_input": null,
+        "normal_mode": "Minimum Twist",
+        "rotation_connected": true,
+        "tilt": 0
+      }
+    }
+  },
+  "sampling": {
+    "line_evaluated_control_factors": [
+      0,
+      0.0833333358168602,
+      0.8333333134651184,
+      1
+    ],
+    "line_count_x_positions": [
+      0,
+      0.20000001788139343,
+      0.40000003576278687,
+      0.6000000238418579,
+      0.800000011920929,
+      1,
+      1.2000000476837158
+    ],
+    "line_length_requested": 0.35,
+    "line_length_actual_chords": [
+      0.4000000327825533,
+      0.3999999769031995,
+      0.4000000327825533
+    ],
+    "low_high_count_max_position_difference": 0.031467564684653095,
+    "resampled_direct_count_max_position_difference": 0
+  },
+  "control_tangent_capture": {
+    "max_vector_difference": 0.34641295182789955,
+    "minimum_stored_vector_norm": 0.9188962461088905
+  },
+  "tilt_comparison": {
+    "max_position_difference": 0.0,
+    "max_tangent_difference": 0.0,
+    "max_abs_before_after_normal_dot": 0.00014949945166620182
+  },
+  "normal_mode_comparison": {
+    "max_position_difference": 0.0,
+    "minimum_before_after_normal_dot": 2.4848768344298833e-05
+  },
+  "scope": "Compact derived values; raw samples/axes/links on demand in frames_probe_5_2_0.json. Not exact analytic arc-length or universal no-flip verification."
+}

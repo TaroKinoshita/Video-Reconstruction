@@ -1,0 +1,328 @@
+{
+  "version": "5.2.0 LTS",
+  "scope": "RNA/socket and representation checks; shader values require renderer evaluation",
+  "voronoi_modes": {
+    "F1": {
+      "enabled_inputs": [
+        "Vector",
+        "Scale",
+        "Detail",
+        "Roughness",
+        "Lacunarity",
+        "Randomness"
+      ],
+      "enabled_outputs": [
+        "Distance",
+        "Color",
+        "Position"
+      ]
+    },
+    "F2": {
+      "enabled_inputs": [
+        "Vector",
+        "Scale",
+        "Detail",
+        "Roughness",
+        "Lacunarity",
+        "Randomness"
+      ],
+      "enabled_outputs": [
+        "Distance",
+        "Color",
+        "Position"
+      ]
+    },
+    "SMOOTH_F1": {
+      "enabled_inputs": [
+        "Vector",
+        "Scale",
+        "Detail",
+        "Roughness",
+        "Lacunarity",
+        "Smoothness",
+        "Randomness"
+      ],
+      "enabled_outputs": [
+        "Distance",
+        "Color",
+        "Position"
+      ]
+    },
+    "DISTANCE_TO_EDGE": {
+      "enabled_inputs": [
+        "Vector",
+        "Scale",
+        "Detail",
+        "Roughness",
+        "Lacunarity",
+        "Randomness"
+      ],
+      "enabled_outputs": [
+        "Distance"
+      ]
+    },
+    "N_SPHERE_RADIUS": {
+      "enabled_inputs": [
+        "Vector",
+        "Scale",
+        "Randomness"
+      ],
+      "enabled_outputs": [
+        "Radius"
+      ]
+    }
+  },
+  "white_noise_dimensions": {
+    "1D": [
+      "W"
+    ],
+    "2D": [
+      "Vector"
+    ],
+    "3D": [
+      "Vector"
+    ],
+    "4D": [
+      "Vector",
+      "W"
+    ]
+  },
+  "vector_math_operations": {
+    "ADD": {
+      "inputs": [
+        {
+          "name": "Vector",
+          "id": "Vector",
+          "enabled": true
+        },
+        {
+          "name": "Vector",
+          "id": "Vector_001",
+          "enabled": true
+        },
+        {
+          "name": "Vector",
+          "id": "Vector_002",
+          "enabled": false
+        },
+        {
+          "name": "Scale",
+          "id": "Scale",
+          "enabled": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Vector",
+          "enabled": true
+        },
+        {
+          "name": "Value",
+          "enabled": false
+        }
+      ]
+    },
+    "SCALE": {
+      "inputs": [
+        {
+          "name": "Vector",
+          "id": "Vector",
+          "enabled": true
+        },
+        {
+          "name": "Vector",
+          "id": "Vector_001",
+          "enabled": false
+        },
+        {
+          "name": "Vector",
+          "id": "Vector_002",
+          "enabled": false
+        },
+        {
+          "name": "Scale",
+          "id": "Scale",
+          "enabled": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Vector",
+          "enabled": true
+        },
+        {
+          "name": "Value",
+          "enabled": false
+        }
+      ]
+    },
+    "DOT_PRODUCT": {
+      "inputs": [
+        {
+          "name": "Vector",
+          "id": "Vector",
+          "enabled": true
+        },
+        {
+          "name": "Vector",
+          "id": "Vector_001",
+          "enabled": true
+        },
+        {
+          "name": "Vector",
+          "id": "Vector_002",
+          "enabled": false
+        },
+        {
+          "name": "Scale",
+          "id": "Scale",
+          "enabled": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Vector",
+          "enabled": false
+        },
+        {
+          "name": "Value",
+          "enabled": true
+        }
+      ]
+    },
+    "SNAP": {
+      "inputs": [
+        {
+          "name": "Vector",
+          "id": "Vector",
+          "enabled": true
+        },
+        {
+          "name": "Vector",
+          "id": "Vector_001",
+          "enabled": true
+        },
+        {
+          "name": "Vector",
+          "id": "Vector_002",
+          "enabled": false
+        },
+        {
+          "name": "Scale",
+          "id": "Scale",
+          "enabled": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Vector",
+          "enabled": true
+        },
+        {
+          "name": "Value",
+          "enabled": false
+        }
+      ]
+    },
+    "ABSOLUTE": {
+      "inputs": [
+        {
+          "name": "Vector",
+          "id": "Vector",
+          "enabled": true
+        },
+        {
+          "name": "Vector",
+          "id": "Vector_001",
+          "enabled": false
+        },
+        {
+          "name": "Vector",
+          "id": "Vector_002",
+          "enabled": false
+        },
+        {
+          "name": "Scale",
+          "id": "Scale",
+          "enabled": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Vector",
+          "enabled": true
+        },
+        {
+          "name": "Value",
+          "enabled": false
+        }
+      ]
+    },
+    "NORMALIZE": {
+      "inputs": [
+        {
+          "name": "Vector",
+          "id": "Vector",
+          "enabled": true
+        },
+        {
+          "name": "Vector",
+          "id": "Vector_001",
+          "enabled": false
+        },
+        {
+          "name": "Vector",
+          "id": "Vector_002",
+          "enabled": false
+        },
+        {
+          "name": "Scale",
+          "id": "Scale",
+          "enabled": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Vector",
+          "enabled": true
+        },
+        {
+          "name": "Value",
+          "enabled": false
+        }
+      ]
+    }
+  },
+  "object_color_representation": {
+    "separate_objects": true,
+    "same_mesh": true,
+    "same_material": true,
+    "colors": [
+      [
+        0.4000000059604645,
+        0.10000000149011612,
+        0.029999999329447746,
+        1
+      ],
+      [
+        0.029999999329447746,
+        0.15000000596046448,
+        0.4000000059604645,
+        1
+      ]
+    ]
+  },
+  "uv_named_map": {
+    "render_active": [
+      "LayoutA"
+    ],
+    "explicit_node_name": "LayoutB",
+    "missing_name_runtime": "not tested"
+  },
+  "assertions_passed": true,
+  "observed_on": "2026-12-05",
+  "source_sha256": {
+    "src/vrecon/scene/manual_materials.py": "89c8c9b87122e5d20639eb9ab62f5e32915e3f10bc3be657bb0783ad94c9bcb4",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74"
+  }
+}

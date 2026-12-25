@@ -1,0 +1,127 @@
+{
+  "runtime": "5.2.0 LTS",
+  "engine": "CYCLES",
+  "device": "CPU",
+  "samples": 32,
+  "resolution": [
+    640,
+    480
+  ],
+  "pitch_m": 0.0056,
+  "bump_distance_m": 0.0007280000136233866,
+  "bump_strength": 0.34,
+  "image_sha256": {
+    "flat": "6bee7dbf1ce3a11bf68a3622316030d3497c374609df678f1dea06092e0aebb9",
+    "noise": "91daafbbb17b2731fd2894b54703d36839ae6ab495f26f64f01a15c3a4490899",
+    "woven": "3a2ff2905e274bbb0f8db6d2c128b6e1efd18d244d34daca3e8a2a2e3619d859"
+  },
+  "pose_sha256": "21ae573cb18487bc50218d2e4b94b60df3230edfdb2dc5771080b66e8f6041b3",
+  "geometry_check": {
+    "status": "pass",
+    "throw": "Throw",
+    "arm": "Chair_ArmRoll_R",
+    "evaluated_vertices": 22442,
+    "arm_width_m": 0.2525276970118284,
+    "crest_gaps_m": [
+      0.022670090198516846,
+      0.022701025009155273,
+      0.022633731365203857,
+      0.02292191982269287,
+      0.02298140525817871
+    ],
+    "crest_contacts": 5,
+    "both_sides": true,
+    "side_depths_m": [
+      [
+        0.1515687108039856,
+        0.15032577514648438,
+        0.15031445026397705
+      ],
+      [
+        0.0,
+        0.33756768703460693,
+        0.33923906087875366
+      ]
+    ],
+    "colliders": {
+      "Chair_ArmRoll_R": {
+        "status": "checked",
+        "vertices_inside": 0
+      },
+      "Floor": {
+        "status": "checked",
+        "vertices_inside": 0
+      },
+      "Chair_Base": {
+        "status": "checked",
+        "vertices_inside": 0
+      },
+      "Chair_Cushion": {
+        "status": "checked",
+        "vertices_inside": 0
+      },
+      "Chair_Back": {
+        "status": "checked",
+        "vertices_inside": 0
+      },
+      "Chair_ArmBody_R": {
+        "status": "checked",
+        "vertices_inside": 0
+      },
+      "Chair_ArmBody_L": {
+        "status": "checked",
+        "vertices_inside": 0
+      },
+      "Chair_ArmRoll_L": {
+        "status": "checked",
+        "vertices_inside": 0
+      }
+    },
+    "penetration_failures": [],
+    "unverified_colliders": [],
+    "thresholds": {
+      "min_drop_fraction": 0.25,
+      "crest_gap_fraction": 0.1,
+      "surface_tolerance_m": 0.0005
+    }
+  },
+  "reopen_check_passed": true,
+  "materials": [
+    "Pattern only",
+    "2D Noise bump",
+    "Alternating warp and weft bump"
+  ],
+  "fixed_pattern_comparison": {
+    "metrics": {
+      "top": {
+        "box_xyxy": [
+          244,
+          111,
+          366,
+          167
+        ],
+        "mean_abs_luma_diff": {
+          "flat_vs_noise": 0.311,
+          "flat_vs_woven": 0.61,
+          "noise_vs_woven": 0.658
+        }
+      },
+      "side": {
+        "box_xyxy": [
+          301,
+          234,
+          423,
+          290
+        ],
+        "mean_abs_luma_diff": {
+          "flat_vs_noise": 0.402,
+          "flat_vs_woven": 0.695,
+          "noise_vs_woven": 0.756
+        }
+      }
+    },
+    "observation": "Warp and weft height produced faint directional detail in crops and little visible difference in the full frame. Pattern, pose, shot and render settings held fixed."
+  },
+  "source_corpus_revision": "a0b808ebeb1fedce236b4f480e4c3cd15fcc173bc564af9585cd203ad262a3b1",
+  "blind_preference_measured": false
+}

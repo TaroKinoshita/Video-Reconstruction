@@ -1,0 +1,16 @@
+{
+  "transport": "MCP stdio",
+  "query": "window shadow softness and practical lamp pool",
+  "ordered_cards": [
+    "pleated_window_curtains",
+    "window_key_practical_balance"
+  ],
+  "one_call_bytes": 9951,
+  "two_call_bytes": 9571,
+  "reference_checks": [
+    "evidence/feedback_10_renders_5_2_0.json#/display_rgb_samples",
+    "evidence/feedback_11_renders_5_2_0.json#/display_rgb_samples"
+  ],
+  "scope_regression": "Existing glazing workflow still requires engine revalidation under EEVEE.",
+  "model_calls": 0
+}

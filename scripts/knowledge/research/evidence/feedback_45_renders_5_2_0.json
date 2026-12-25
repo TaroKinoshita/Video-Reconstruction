@@ -1,0 +1,249 @@
+{
+  "version": "5.2.0 LTS",
+  "engine": "CYCLES",
+  "resolution": [
+    640,
+    480
+  ],
+  "reopened": true,
+  "cases": {
+    "undersized": [
+      {
+        "name": "ManualResearch_Editable Spine Title 1",
+        "text": "FIELD\nNOTES",
+        "spine_lateral_margin_m": 0.020540994524955752,
+        "projected_block_height_px": 10.28620719909668,
+        "projected_height_per_line_proxy_px": 5.14310359954834,
+        "closest_ink_offset_m": 0.00039999812841415294,
+        "farthest_ink_offset_m": 0.0006000015139579762
+      },
+      {
+        "name": "ManualResearch_Editable Spine Title 2",
+        "text": "TIDE\nATLAS",
+        "spine_lateral_margin_m": 0.03001299726963043,
+        "projected_block_height_px": 10.259628295898438,
+        "projected_height_per_line_proxy_px": 5.129814147949219,
+        "closest_ink_offset_m": 0.0003999960422515908,
+        "farthest_ink_offset_m": 0.000599999427795414
+      },
+      {
+        "name": "ManualResearch_Editable Spine Title 3",
+        "text": "MOSS",
+        "spine_lateral_margin_m": 0.020947998732328416,
+        "projected_block_height_px": 4.759283065795898,
+        "projected_height_per_line_proxy_px": 4.759283065795898,
+        "closest_ink_offset_m": 0.0004000002145767151,
+        "farthest_ink_offset_m": 0.0006000036001205383
+      },
+      {
+        "name": "ManualResearch_Editable Spine Title 4",
+        "text": "THE\nGROVE",
+        "spine_lateral_margin_m": 0.03204149828851223,
+        "projected_block_height_px": 10.303287506103516,
+        "projected_height_per_line_proxy_px": 5.151643753051758,
+        "closest_ink_offset_m": 0.0004000011086463945,
+        "farthest_ink_offset_m": 0.0006000044941902177
+      },
+      {
+        "name": "ManualResearch_Editable Spine Title 5",
+        "text": "NIGHT\nSKY",
+        "spine_lateral_margin_m": 0.025684999346733094,
+        "projected_block_height_px": 10.337047576904297,
+        "projected_height_per_line_proxy_px": 5.168523788452148,
+        "closest_ink_offset_m": 0.0004000008106231634,
+        "farthest_ink_offset_m": 0.0006000041961669866
+      },
+      {
+        "name": "ManualResearch_Editable Spine Title 6",
+        "text": "FABLES",
+        "spine_lateral_margin_m": 0.026126497387886048,
+        "projected_block_height_px": 4.839820861816406,
+        "projected_height_per_line_proxy_px": 4.839820861816406,
+        "closest_ink_offset_m": 0.0003999987840652419,
+        "farthest_ink_offset_m": 0.0006000021696090652
+      }
+    ],
+    "oversize": [
+      {
+        "name": "ManualResearch_Editable Spine Title 1",
+        "text": "FIELD\nNOTES",
+        "spine_lateral_margin_m": -0.035295012474060056,
+        "projected_block_height_px": 51.34371757507324,
+        "projected_height_per_line_proxy_px": 25.67185878753662,
+        "closest_ink_offset_m": 0.00039999812841415294,
+        "farthest_ink_offset_m": 0.0006000015139579762
+      },
+      {
+        "name": "ManualResearch_Editable Spine Title 2",
+        "text": "TIDE\nATLAS",
+        "spine_lateral_margin_m": -0.021935013651847843,
+        "projected_block_height_px": 51.21078014373779,
+        "projected_height_per_line_proxy_px": 25.605390071868896,
+        "closest_ink_offset_m": 0.0003999960422515908,
+        "farthest_ink_offset_m": 0.000599999427795414
+      },
+      {
+        "name": "ManualResearch_Editable Spine Title 3",
+        "text": "MOSS",
+        "spine_lateral_margin_m": -0.023260002613067626,
+        "projected_block_height_px": 23.70893955230713,
+        "projected_height_per_line_proxy_px": 23.70893955230713,
+        "closest_ink_offset_m": 0.0004000002145767151,
+        "farthest_ink_offset_m": 0.0006000036001205383
+      },
+      {
+        "name": "ManualResearch_Editable Spine Title 4",
+        "text": "THE\nGROVE",
+        "spine_lateral_margin_m": -0.0257925066947937,
+        "projected_block_height_px": 51.42887592315674,
+        "projected_height_per_line_proxy_px": 25.71443796157837,
+        "closest_ink_offset_m": 0.0004000011086463945,
+        "farthest_ink_offset_m": 0.0006000044941902177
+      },
+      {
+        "name": "ManualResearch_Editable Spine Title 5",
+        "text": "NIGHT\nSKY",
+        "spine_lateral_margin_m": -0.029575003266334533,
+        "projected_block_height_px": 51.597890853881836,
+        "projected_height_per_line_proxy_px": 25.798945426940918,
+        "closest_ink_offset_m": 0.0004000008106231634,
+        "farthest_ink_offset_m": 0.0006000041961669866
+      },
+      {
+        "name": "ManualResearch_Editable Spine Title 6",
+        "text": "FABLES",
+        "spine_lateral_margin_m": -0.029367513060569762,
+        "projected_block_height_px": 24.111528396606445,
+        "projected_height_per_line_proxy_px": 24.111528396606445,
+        "closest_ink_offset_m": 0.0003999987840652419,
+        "farthest_ink_offset_m": 0.0006000021696090652
+      }
+    ],
+    "fitted": [
+      {
+        "name": "ManualResearch_Editable Spine Title 1",
+        "text": "FIELD\nNOTES",
+        "spine_lateral_margin_m": 0.00652117741107941,
+        "projected_block_height_px": 20.595316886901855,
+        "projected_height_per_line_proxy_px": 10.297658443450928,
+        "closest_ink_offset_m": 0.00039999812841415294,
+        "farthest_ink_offset_m": 0.0006000015139579762
+      },
+      {
+        "name": "ManualResearch_Editable Spine Title 2",
+        "text": "TIDE\nATLAS",
+        "spine_lateral_margin_m": 0.008214297175407406,
+        "projected_block_height_px": 27.443790435791016,
+        "projected_height_per_line_proxy_px": 13.721895217895508,
+        "closest_ink_offset_m": 0.0003999960422515908,
+        "farthest_ink_offset_m": 0.000599999427795414
+      },
+      {
+        "name": "ManualResearch_Editable Spine Title 3",
+        "text": "MOSS",
+        "spine_lateral_margin_m": 0.00596538406610489,
+        "projected_block_height_px": 11.181550025939941,
+        "projected_height_per_line_proxy_px": 11.181550025939941,
+        "closest_ink_offset_m": 0.0004000002145767151,
+        "farthest_ink_offset_m": 0.0006000036001205383
+      },
+      {
+        "name": "ManualResearch_Editable Spine Title 4",
+        "text": "THE\nGROVE",
+        "spine_lateral_margin_m": 0.009055259466171264,
+        "projected_block_height_px": 26.648712158203125,
+        "projected_height_per_line_proxy_px": 13.324356079101562,
+        "closest_ink_offset_m": 0.0004000011086463945,
+        "farthest_ink_offset_m": 0.0006000044941902177
+      },
+      {
+        "name": "ManualResearch_Editable Spine Title 5",
+        "text": "NIGHT\nSKY",
+        "spine_lateral_margin_m": 0.007302196741104126,
+        "projected_block_height_px": 24.062891006469727,
+        "projected_height_per_line_proxy_px": 12.031445503234863,
+        "closest_ink_offset_m": 0.0004000008106231634,
+        "farthest_ink_offset_m": 0.0006000041961669866
+      },
+      {
+        "name": "ManualResearch_Editable Spine Title 6",
+        "text": "FABLES",
+        "spine_lateral_margin_m": 0.007536687850952149,
+        "projected_block_height_px": 11.295576095581055,
+        "projected_height_per_line_proxy_px": 11.295576095581055,
+        "closest_ink_offset_m": 0.0003999987840652419,
+        "farthest_ink_offset_m": 0.0006000021696090652
+      }
+    ]
+  },
+  "records": [
+    {
+      "case": "undersized",
+      "image": "runs/knowledge_pilot/feedback_45/undersized.png",
+      "sha256": "c1017893411551f500d47ab103e4b596ed03f66990d117aef89f0559b5a1c386",
+      "render_invocations": 1
+    },
+    {
+      "case": "oversize",
+      "image": "runs/knowledge_pilot/feedback_45/oversize.png",
+      "sha256": "2d784ae4ffa2910877a5a5b520a366e493e7abc6d5209bacee09a750abad558a",
+      "render_invocations": 1
+    },
+    {
+      "case": "fitted",
+      "image": "runs/knowledge_pilot/feedback_45/fitted.png",
+      "sha256": "0b748b97323af42345f8ee496de1c4162ebdd573c8381ea5948115310591b77e",
+      "render_invocations": 1
+    }
+  ],
+  "blend_sha256": "aa5970948bea28a2ffc552d689adf31e84f4e61033ce94ae084666d8dc917ab9",
+  "script_sha256": "85a47ab6cd3b4b5f40510e249c0830546ddf4d7feb0d22ddc887ceec7f869cde",
+  "comparison": {
+    "undersized": {
+      "titles_outside": 0,
+      "projected_px_per_line_range": [
+        4.759283065795898,
+        5.168523788452148
+      ],
+      "min_side_margin_m": 0.020540994524955752
+    },
+    "oversize": {
+      "titles_outside": 6,
+      "projected_px_per_line_range": [
+        23.70893955230713,
+        25.798945426940918
+      ],
+      "min_side_margin_m": -0.035295012474060056
+    },
+    "fitted": {
+      "titles_outside": 0,
+      "projected_px_per_line_range": [
+        10.297658443450928,
+        13.721895217895508
+      ],
+      "min_side_margin_m": 0.00596538406610489
+    }
+  },
+  "visual_reading": "Fitted editable titles stay inside the spines and are easier to distinguish at the fixed camera than the undersized control.",
+  "manual_figure_sha256": {
+    "node-types_FunctionNodeSliceString.webp": "6c081ab03faf177faa7f9ae861020423446ebd25a1a82a7db0ab2eaccd31a6ae",
+    "node-types_FunctionNodeSplitString.webp": "dac75bb2bfeaeeb66bf074c9df214999d513adcb0080814e32802ebc2c154ebe",
+    "node-types_FunctionNodeStringLength.webp": "cf4856aa1d62fc6db084ede37f28b11a86ba4f638128c94a6499179f4575db4d",
+    "node-types_FunctionNodeStringToValue.webp": "b9e949f83206fe861d885a8e8577b37392fda43fd1b529b3459772403c35756c",
+    "node-types_GeometryNodeTagFilter.webp": "0f76d06f79ca65d5452e75f618d9a32ecbfb657ca3f35c5ee4940d2af1b3a556",
+    "node-types_FunctionNodeValueToString.webp": "91adb307230625adf1c6e10745b5e65560aa6b3bd55c134f9c056fc841f1f77a",
+    "scene-layout_object_properties_line-art_panel.png": "6a249c12d8edcb5e556e1550a406556d92769a7283ca4143796aa63054a166bb",
+    "scene-layout_object_selecting_color.png": "2dba1723886c68168fae25cf01a2b542a46f5f35ab91e92fb0e63d6de04c9c23",
+    "node-types_GeometryNodeBake.webp": "9b2a3e459b5b471b20276a6b6d4df7d05dce15b699fda9241ef17672ff46c95e",
+    "node-types_GeometryNodeMergePoints.webp": "bc2df3b9712c657b608ba97b16ba573b37e6a9461e635ad88521dae75006a269",
+    "node-types_GeometryNodeGetGeometryBundle.webp": "2c4fcb1e82a89e24b8fbac1b93ad18ebf780d1d81d223cfd495df47318749135",
+    "node-types_GeometryNodeInputRadius.webp": "febae9f8458fe23a1c73bf70e32f7c05d5e41f11d66ac88d361c0e7f8281c35e",
+    "node-types_GeometryNodeSetNURBSOrder.webp": "31b26b33c11e32342fe47b13cfb9f3956f0762f5b191d651d9f564bf1fa24512",
+    "node-types_GeometryNodeSetNURBSWeight.webp": "35574d87ea558afac69aedb8a14046ba5ebade98935467baa7fa8d038fe2b529",
+    "node-types_ShaderNodeTexGradient.webp": "96aeb1f92ebcb63fad719606755c7e3856a90489fa9dbd4c7da208d0a7fac2b6",
+    "render_shader-nodes_textures_gradient_example.jpg": "4f2f6e3b6063ae9076f6e14e3db094eed6ef8295d8d3ef19faaa8dc732e2c16d",
+    "node-types_ShaderNodeTexChecker.webp": "759139ced6ba1aab8b5523cbae46286880d856393b0e7e6c4f37a5365a714a24",
+    "render_shader-nodes_textures_checker_example.jpg": "4c8aa027d3e06a63b67464702377da6e01204c1614df655aa1f0c847149fd680"
+  },
+  "manual_contact_sheets": {}
+}

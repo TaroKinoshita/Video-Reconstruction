@@ -1,0 +1,22 @@
+# Cloth cache and editable static pose
+- Scope: temporary local Blender 5.2.0 memory cache; no disk/reopen/library guarantee.
+- Set positive frame_start/end and frame_step=1 on the Cloth point cache.
+- Evaluate from frame 1 sequentially; jumping 1→24 produced an inexact/skip cache in the fixture.
+- `use_disk_cache=False` worked with unsaved filepath; disk cache needs saved-file/path handling.
+- Scoped `bpy.ops.ptcache.bake_from_cache()` protected existing memory frames (is_baked=True).
+- Scoped `free_bake()` cleared baked flag but memory info remained; reset/re-evaluate deliberately.
+- Checked reset sequence: free bake, change gravity+mass, tag owner, frame 1 then sequential replay.
+- A baked flag alone is insufficient: final tested caches could also report is_outdated=True.
+- Render in explicit scene/View Layer context at the selected frame; compare actual pose.
+- To freeze: new mesh from evaluated object/depsgraph at chosen frame, then new Object/world matrix.
+- Tested extraction before display Subsurf/Solidify; retain source, hide its rendered duplicate.
+- New static Object has no Cloth modifier; future dynamics are not retained.
+- Numeric vertex error=0; final simulated/frozen RGB images matched exactly in this fixture.
+- Important LOD (inference): retain simulation source and sufficiently detailed chosen static mesh.
+- Ordinary LOD (inference): use a validated frozen pose plus needed display modifiers.
+- Background LOD (inference): simpler static pose preserving outline/contact, no unnecessary dynamics.
+- Failure: cached mesh ignores edits → inspect baked/outdated state and recalculate from start.
+- Failure: simulation/render mismatch → verify context/frame/cache, compare evaluated extraction.
+- Check: does static output match chosen pose? If no, repair extraction stage/matrix/display stack.
+- Sources: Cloth Cache, shared Particle Cache, General Baking; `../DRAPE_READING.md`.
+- Evidence: `../evidence/drape_probe_5_2_0.json#/memory_bake`, `../evidence/drape_renders_5_2_0.json`.

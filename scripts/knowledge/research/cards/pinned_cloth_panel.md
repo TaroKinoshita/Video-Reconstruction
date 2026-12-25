@@ -1,0 +1,21 @@
+# Pinned fabric panel — explicit support weights
+- Scope: local static Blender 5.2.0 cloth; no animated/character pin certification.
+- Use a subdivided surface with enough topology for required folds; retain separate support Object.
+- Create a vertex group for attachment vertices, assign weight 1 for the tested full pin.
+- Set `cloth.settings.vertex_group_mass=group.name`; explicit pin_stiffness=1 in fixture.
+- Cloth mass/stiffness settings are separate from pin constraints. Use [cloth calibration](../../../../docs/CLOTH_MESH_CALIBRATION.md) when changing edge length or area. Too stiff floats; too soft forms tight wrinkles.
+- Fixture starts horizontal, 1.8 m square at Z=1.2 m; one edge pinned, then gravity drapes it.
+- 13×13 numeric grid: full-weight edge had maximum displacement 0 at frame 24.
+- Render uses 17×17 vertices at frame 36; these are illustrative budgets, not curtain specifications.
+- Sequentially evaluate from cache start; inspect pinned and unpinned controls.
+- A support rail in an image is not itself a pin constraint; the group does the work.
+- Add display smoothing/thickness after Cloth, with consistent viewport/render levels.
+- Important LOD (inference): authored attachment regions, hem/detail and separately tested self-contact.
+- Ordinary LOD (inference): simpler pin regions/grid while retaining required sag/silhouette.
+- Background LOD (inference): static simplified panel with plausible attachments and outline.
+- Failure: everything falls → inspect group assignment/weights before increasing stiffness.
+- Failure: moving pins fail → inspect upstream modifier order and rest/animation assumptions.
+- Check: do intended attachments stay fixed? If no, repair pin references/weights and recalculate cache.
+- Source warns zero-to-nonzero animated pin goals cannot create springs on the fly; not tested here.
+- Sources: Cloth Shape, Examples, Property Weights; `../DRAPE_READING.md`.
+- Evidence: `../evidence/drape_probe_5_2_0.json#/pin`, `../evidence/drape_renders_5_2_0.json`.

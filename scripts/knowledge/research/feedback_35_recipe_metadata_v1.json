@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F35",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Nine collision, vertex group and curve pages, four supplied figures, and one gathered-curtain technique.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "gathered_curtain_header",
+      "card": "cards/gathered_curtain_header.md",
+      "card_sha256": "f356cf044c2bbb78a3b38facfdc6cb3328379fd497579b2c66995d560427eeb0",
+      "tags": [
+        "curtain header",
+        "moving cloth pins",
+        "fabric gathers",
+        "clip rail",
+        "hook before cloth"
+      ],
+      "search_phrases": [
+        "curtain looks like a flat sheet",
+        "gather a curtain header",
+        "curtain folds look too uniform"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Curtain looks like a flat sheet",
+        "Curtain folds look too uniform below the header"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Pinned straight rail and two held cloth poses in Cycles CPU at 640 by 480.",
+      "mandatory_conditions": [
+        "Use spaced full-weight header pins and indexed Hooks upstream of Cloth; start from an uncompressed, nonpenetrating grid.",
+        "Animate each target gradually, hold the pose and evaluate sequentially. Tune object and self-collision against the intended surfaces and folds.",
+        "Compare the target view and clearance, then freeze an editable evaluated mesh before display-only subdivision and thickness."
+      ],
+      "application_checks": [
+        "Use spaced full-weight header pins and indexed Hooks upstream of Cloth; start from an uncompressed, nonpenetrating grid.",
+        "Animate each target gradually, hold the pose and evaluate sequentially. Tune object and self-collision against the intended surfaces and folds.",
+        "Compare the target view and clearance, then freeze an editable evaluated mesh before display-only subdivision and thickness."
+      ],
+      "detail_notes": "FEEDBACK_35_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_35_READING.md",
+      "source_sha256": {
+        "physics/cloth/settings/shape.html": "c99345cc9af0e4ccecc6f3b0d7a8bc9e6028c417b9d13f439d30d132ded744e7",
+        "physics/cloth/examples.html": "56bdee118706705dd0451ce87ba3c6f91d891a9831cec2ca7850fbb4bf897635",
+        "physics/cloth/settings/collisions.html": "38a8dd6010f2cecd41605bee12f30fb83ef2372166859f087aa4b479f1a83b58",
+        "modeling/modifiers/deform/hooks.html": "60e84aa2275117405a5282b6e361727504b712b8c0345171e6df1d1c8c8a557d",
+        "modeling/modifiers/physics/collision.html": "f55d936115f6d63282536aafebda7e479311b2932a49acc2cda777736ecc0185"
+      },
+      "claims": [
+        {
+          "id": "moving-header-pins",
+          "statement": "Compressing the pin span to 65 percent increased the measured mid-row depth span from about 0.071 m to 0.191 m. The resulting mesh reopened with its edited geometry.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_35_renders_5_2_0.json#/cases",
+          "supporting_evidence_refs": [
+            "evidence/feedback_35_renders_5_2_0.json#/records",
+            "evidence/feedback_35_renders_5_2_0.json#/visual_reading"
+          ]
+        }
+      ]
+    }
+  ]
+}

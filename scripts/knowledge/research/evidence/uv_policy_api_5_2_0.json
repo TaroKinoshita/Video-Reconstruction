@@ -1,0 +1,239 @@
+{
+  "version": "5.2.0 LTS",
+  "bmesh_create_cube": "BMeshOpFunc bmesh.ops.create_cube(bmesh, size=0.0, matrix=Matrix(), calc_uvs=False)\n  -> dict(verts=[])",
+  "subdivide": "BMeshOpFunc bmesh.ops.subdivide_edges(bmesh, edges=[], smooth=0.0, smooth_falloff='SMOOTH', fractal=0.0, along_normal=0.0, cuts=0, seed=0, custom_patterns={}, edge_percents={}, quad_corner_type='STRAIGHT_CUT', use_grid_fill=False, use_single_edge=False, use_only_quads=False, use_sphere=False, use_smooth_even=False)\n  -> dict(geom_inner=[], geom_split=[], geom=[])",
+  "inset_region": "BMeshOpFunc bmesh.ops.inset_region(bmesh, faces=[], faces_exclude=[], use_boundary=False, use_even_offset=False, use_interpolate=False, use_relative_offset=False, use_edge_rail=False, thickness=0.0, depth=0.0, use_outset=False)\n  -> dict(faces=[])",
+  "uv_layers_properties": [
+    "rna_type",
+    "active",
+    "active_index",
+    "active_render",
+    "active_render_index"
+  ],
+  "uv_ops": {
+    "unwrap": [
+      {
+        "name": "method",
+        "type": "ENUM",
+        "default": "CONFORMAL",
+        "enums": [
+          "ANGLE_BASED",
+          "CONFORMAL",
+          "MINIMUM_STRETCH"
+        ]
+      },
+      {
+        "name": "fill_holes",
+        "type": "BOOLEAN",
+        "default": "False",
+        "enums": null
+      },
+      {
+        "name": "correct_aspect",
+        "type": "BOOLEAN",
+        "default": "True",
+        "enums": null
+      },
+      {
+        "name": "use_subsurf_data",
+        "type": "BOOLEAN",
+        "default": "False",
+        "enums": null
+      },
+      {
+        "name": "use_original_bounds",
+        "type": "BOOLEAN",
+        "default": "False",
+        "enums": null
+      },
+      {
+        "name": "margin_method",
+        "type": "ENUM",
+        "default": "SCALED",
+        "enums": [
+          "SCALED",
+          "ADD",
+          "FRACTION"
+        ]
+      },
+      {
+        "name": "margin",
+        "type": "FLOAT",
+        "default": "0.0010000000474974513",
+        "enums": null
+      },
+      {
+        "name": "no_flip",
+        "type": "BOOLEAN",
+        "default": "False",
+        "enums": null
+      },
+      {
+        "name": "iterations",
+        "type": "INT",
+        "default": "10",
+        "enums": null
+      },
+      {
+        "name": "use_weights",
+        "type": "BOOLEAN",
+        "default": "False",
+        "enums": null
+      },
+      {
+        "name": "weight_group",
+        "type": "STRING",
+        "default": "uv_importance",
+        "enums": null
+      },
+      {
+        "name": "weight_factor",
+        "type": "FLOAT",
+        "default": "1.0",
+        "enums": null
+      }
+    ],
+    "smart_project": [
+      {
+        "name": "angle_limit",
+        "type": "FLOAT",
+        "default": "1.1519173383712769",
+        "enums": null
+      },
+      {
+        "name": "margin_method",
+        "type": "ENUM",
+        "default": "SCALED",
+        "enums": [
+          "SCALED",
+          "ADD",
+          "FRACTION"
+        ]
+      },
+      {
+        "name": "rotate_method",
+        "type": "ENUM",
+        "default": "AXIS_ALIGNED_Y",
+        "enums": [
+          "AXIS_ALIGNED",
+          "AXIS_ALIGNED_X",
+          "AXIS_ALIGNED_Y"
+        ]
+      },
+      {
+        "name": "island_margin",
+        "type": "FLOAT",
+        "default": "0.0",
+        "enums": null
+      },
+      {
+        "name": "area_weight",
+        "type": "FLOAT",
+        "default": "0.0",
+        "enums": null
+      },
+      {
+        "name": "correct_aspect",
+        "type": "BOOLEAN",
+        "default": "True",
+        "enums": null
+      },
+      {
+        "name": "scale_to_bounds",
+        "type": "BOOLEAN",
+        "default": "False",
+        "enums": null
+      }
+    ],
+    "cube_project": [
+      {
+        "name": "cube_size",
+        "type": "FLOAT",
+        "default": "1.0",
+        "enums": null
+      },
+      {
+        "name": "correct_aspect",
+        "type": "BOOLEAN",
+        "default": "True",
+        "enums": null
+      },
+      {
+        "name": "clip_to_bounds",
+        "type": "BOOLEAN",
+        "default": "False",
+        "enums": null
+      },
+      {
+        "name": "scale_to_bounds",
+        "type": "BOOLEAN",
+        "default": "False",
+        "enums": null
+      }
+    ]
+  },
+  "primitive_cube": {
+    "calc_uvs": "True"
+  },
+  "uv_warp_properties": [
+    "rna_type",
+    "name",
+    "type",
+    "show_viewport",
+    "show_render",
+    "show_in_editmode",
+    "show_on_cage",
+    "show_expanded",
+    "is_active",
+    "use_pin_to_last",
+    "is_override_data",
+    "use_apply_on_spline",
+    "execution_time",
+    "persistent_uid",
+    "axis_u",
+    "axis_v",
+    "center",
+    "offset",
+    "scale",
+    "rotation",
+    "object_from",
+    "bone_from",
+    "object_to",
+    "bone_to",
+    "vertex_group",
+    "invert_vertex_group",
+    "uv_layer"
+  ],
+  "uv_layer_instance": {
+    "layer_properties": [
+      "rna_type",
+      "data",
+      "name",
+      "active",
+      "active_render",
+      "active_clone",
+      "uv",
+      "pin"
+    ],
+    "uv_collection_item_properties": [
+      "rna_type",
+      "vector"
+    ],
+    "uv_default": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "layer_domain": "CORNER",
+    "layer_type": "FLOAT2"
+  }
+}

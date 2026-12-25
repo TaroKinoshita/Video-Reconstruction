@@ -1,0 +1,66 @@
+[
+  {
+    "page": "getting_started/about/community.html",
+    "findings": "The community page records the Free Blender campaign and links independent forums, peer support, enterprise support, Blender Studio, development and bug-report channels. Chat topics distinguish general help, coding, Python, documentation and translation. The two chapter pages give different fundraising totals, so use the shared historical event rather than treating either figure as settled."
+  },
+  {
+    "page": "getting_started/about/history.html",
+    "findings": "The history article follows NeoGeo, NaN and the Free Blender campaign, plus Open Movies as development projects. Its revision milestones run through Blender 4.3 in this snapshot. Examples include the 2.5 recode, Cycles and camera tracking in 2.61, the 2.8 interface and EEVEE shift, Geometry Nodes in 2.92, simulation zones in the 3.x series, and Extensions and portable installation in 4.2. The chronology is useful for interpreting older workflows, not for current build availability."
+  },
+  {
+    "page": "getting_started/about/index.html",
+    "findings": "The About page introduces Blender as an integrated modeling, rigging, animation, rendering, tracking, compositing and video editing suite. Its two images illustrate a 3D production viewport and image post-processing. It links history, licensing and community support."
+  },
+  {
+    "page": "getting_started/about/license.html",
+    "findings": "The manual's GPL overview describes freedoms to use, modify and distribute the software, and summarizes responsibilities when redistributing the program or modified versions. Its note distinguishes Blender's software license from artwork created in Blender. The figure is the GNU emblem."
+  },
+  {
+    "page": "getting_started/configuration/defaults.html",
+    "findings": "Import Preferences from Previous Version copies version-specific preferences and the startup file, including add-ons and extensions. An incompatible add-on can break startup after migration. Create New Preferences sets language, theme, keymap, mouse selection and Spacebar action. Preferences stores user settings; the startup file stores initial scene and UI. The Preferences factory reset and File > Defaults factory reset have different scopes, and factory settings are not automatically saved."
+  },
+  {
+    "page": "getting_started/configuration/hardware.html",
+    "findings": "The peripherals page covers multiple displays, mouse and numpad emulation, touch screens, tablet pressure, touchpad gestures and NDOF controls. Numpad emulation trades the ordinary number-row bindings for navigation. Middle-click emulation uses Alt-LMB and can compete with other uses. The supplied figures illustrate multiple displays and historical OpenXR runtime selectors. Current headset and platform compatibility is outside the snapshot evidence."
+  },
+  {
+    "page": "getting_started/configuration/index.html",
+    "findings": "The configuration index connects initial preferences, displays and input devices, previous-version migration, startup defaults and the full Preferences reference."
+  },
+  {
+    "page": "getting_started/configuration/introduction.html",
+    "findings": "Initial settings cover explicit saving after turning off preference autosave, independent translation options, numpad and mouse emulation, external tools and temporary paths. Double slash refers to the current blend-file directory. The page identifies Auto Run Python Scripts as a global setting with implications for untrusted files."
+  },
+  {
+    "page": "getting_started/help.html",
+    "findings": "Tooltips expose descriptions, shortcuts, values, library origins, and reasons controls are disabled. Python Tooltips adds API expressions. F1 or Online Manual can open contextual help where a reference is mapped. Save System Info reports the build and executable path, Python, directories, FFmpeg and other libraries, GPU/driver and limits, Cycles devices and enabled add-on paths and versions. Figures show editor and color tooltips."
+  },
+  {
+    "page": "getting_started/index.html",
+    "findings": "The Getting Started entry page routes the Blender overview, platform installation, defaults and peripheral setup, and built-in help and system reporting."
+  },
+  {
+    "page": "getting_started/installing/index.html",
+    "findings": "The installation overview distinguishes stable, LTS, daily and source builds and gives platform-specific links. It documents driver and graphics requirements and describes update handling by distribution route. The release channel descriptions are snapshot context and do not establish which version is currently available."
+  },
+  {
+    "page": "getting_started/installing/linux.html",
+    "findings": "Linux archive installations can coexist and have separate optional desktop registration or portable configuration. Distribution packages can differ in update cadence and feature builds, including Cycles GPU support. Snap can auto-update. The manual specifies TAR extraction for the official archive and distinguishes Wayland and X11. Desktop window-manager Alt-mouse grabs may intercept Blender modeling and emulation gestures."
+  },
+  {
+    "page": "getting_started/installing/linux_windowing_environment.html",
+    "findings": "On Linux the About Blender display identifies the active windowing system. The manual describes Wayland preference when detected, X11 fallback, logging and a way to force X11 for a comparison. The table maps window positioning, cursor warping, touchpad scroll and multitouch behavior. Reported driver limitations are version and platform dependent."
+  },
+  {
+    "page": "getting_started/installing/macos.html",
+    "findings": "The macOS article states that its Blender 5.x line uses Apple silicon builds. It describes DMG installation by moving Blender.app, optional portable configuration, and side-by-side installation by using another name or directory."
+  },
+  {
+    "page": "getting_started/installing/steam.html",
+    "findings": "The Steam article documents installing and launching through the Steam Library and automatic updates through the client. Linux and Windows .blend associations require separate handling."
+  },
+  {
+    "page": "getting_started/installing/windows.html",
+    "findings": "The Windows guide distinguishes x64 and arm64. Installer handles Start menu and file associations and requires admin rights. ZIP can be extracted and run without admin rights, leaves registration optional, allows side-by-side versions, and links separately to portable preferences. Microsoft Store updates automatically."
+  }
+]

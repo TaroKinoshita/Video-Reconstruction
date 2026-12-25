@@ -1,0 +1,37 @@
+{
+  "scope": "Remaining Blender 5.2 Forces and Rigid Body, Physics overview, and Simulation Nodes",
+  "manual_figure_sha256": {
+    "physics_forces_force-fields_types_force_visualzation.png": "f0b31af3f9674d3823d2c3afd90e37307254a406135f879b7cac335f0c287033",
+    "physics_forces_force-fields_types_vortex_visualzation.png": "2b0d52d9737509cd5925aceb797949147b9c3f0cfde2679f075a4673194c9866",
+    "physics_forces_force-fields_types_wind_visualzation.png": "0432b338f3ff0aa54ef9f800a669e62a8992b8a07d06ad907240b873330d226c",
+    "physics_forces_force-fields_types_boid_panel.png": "edc40da02db936b94b191ce8fb18359e77987f36bc1e55441f348a40fca297da",
+    "physics_forces_force-fields_types_charge_panel.png": "2f7a69b7f25fccc974b07f8772b73706e113c7ad21f15fcca20f9829a2c45af6",
+    "physics_forces_force-fields_types_curve-guide_example.png": "87453d63e91e471edf63fd584b3b1999ff7c0ec06356f7bbf5e9934b38ad7822",
+    "physics_forces_force-fields_types_curve-guide_kink.jpg": "7748b7b4c1e6076c73a8d811052e79af8118775590b6dd9e95a35bafc19f75ee",
+    "physics_forces_force-fields_types_curve-guide_panel.png": "84f9560a9eaa3d1bcc1f6cf05231e307c97d0355f3d58abd136c545861789077",
+    "physics_forces_force-fields_types_drag_panel.png": "4ba13b8e6404b9d3526ee5224bb9346e6427be48740b29dabbad5f69e52eca09",
+    "physics_forces_force-fields_types_fluid-flow_panel.png": "e21318863b318b3f7209369fb7ea2c5dbbad0e82f87c41f1b20df278a71d9d18",
+    "physics_forces_force-fields_types_harmonic_panel.png": "7e4028e29dce0028d86c9575573c06e512c56aac2dc61d8b51a1b547fa2a2dc1",
+    "physics_forces_force-fields_types_lennard-jones_panel.png": "e126c38c83cf8396f72c2ba2c69085eb27e51d192444f6da6f3588467a441d4e",
+    "physics_forces_force-fields_types_magnetic_panel.png": "ca75d32cbd82a42c2f4f91e777cb37949c213474cc69ce8fc71c7127842ee282",
+    "physics_forces_force-fields_types_texture_panel.png": "d6032030a2b432bee3944a9b6d15f833198ab6c9a604600676c6d20338e8553f",
+    "physics_forces_force-fields_types_turbulence_example.png": "6fb80e1ccffef457afc4e59aeac85807ef5f3ee5a7b893e3fb439b064d49bec1",
+    "physics_forces_force-fields_types_turbulence_panel.png": "8d899fe786eb4b9e5234ab1b63409cbae77854860c8f51b854b683ecf45338b5",
+    "physics_forces_force-fields_types_vortex_panel.png": "b9c9075ea7203ef6eef39dc1417f0e935310afb610a80a76aa6977c15bc386fe",
+    "physics_forces_force-fields_types_wind_panel.png": "6209ded1211d564059578603c8543196b5c658d24dd8cfb48ce2326e67380a71",
+    "physics_rigid-body_constraints_types_fixed_panel-example.png": "b7b3b991e1856e0ebbea7c64192b01f49c6884611c26259af9b76048db03194f",
+    "physics_rigid-body_constraints_types_generic-spring_panel.png": "7ca2d36b73a3802839742d458f4cd2444f6da967e857dc6e4e435d8ae541bf84",
+    "physics_rigid-body_constraints_types_hinge_panel-example.png": "80f8fc9fde3de37b2abe5ad5e9fa27f0bceedea9aa904cdd3ba168597e9a6520",
+    "physics_rigid-body_constraints_types_motor_panel-example.png": "67d2f7d0bdc85fc221fe3dd2fc8d1e6763dabc3b01c25d129ac14da176eccddb",
+    "physics_rigid-body_constraints_types_point_panel-example.png": "19c3082ffc068aebcc5e0a2c1e52abe059d9f856ce344d5e37cb63581e8e4eae",
+    "physics_rigid-body_properties_dynamics_panel.png": "e8fba17a5b9df0faa50cee2b3dd46e198773ce7e54234b1db043dd31336438ad",
+    "modeling_geometry-nodes_simulation_baking.png": "23898fe9fcccd1008c28d47b6c756b65258bd5d34021f6db9719b7426dbf420e",
+    "modeling_geometry-nodes_simulation_baking_timeline.png": "7fb24df64f6e3176d0aeaad25c90287b57a015cf0457664d36274264b5c852f2",
+    "modeling_geometry-nodes_simulation_example.png": "7eb25e9d4439a6373dd3347d92967bfdf053d078032f3ae20233909ac9f9275c"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "86e8550bb3638148b3333337e412bd71019b8262e9f6f97c5a45f8a99c4edeb9",
+    "manual_02.png": "8536d49723aac77fa81c5f110f52c85476e65f2967a0a141122d2ae0ce8823b8",
+    "manual_03.png": "85490a11ddb8259b2d59a9791890c3e05a7e2fdcce5be1cfc2aeadf69bd5195d"
+  }
+}

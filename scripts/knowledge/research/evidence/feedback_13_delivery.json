@@ -1,0 +1,8 @@
+{
+  "transport": "MCP stdio",
+  "query": "world strength versus local fill for dark furniture",
+  "card": "room_world_vs_local_fill",
+  "application_conditions": 3,
+  "evidence_reference": "evidence/feedback_13_renders_5_2_0.json#/display_rgb_samples",
+  "model_calls": 0
+}

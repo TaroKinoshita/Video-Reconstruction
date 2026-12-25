@@ -1,0 +1,84 @@
+{
+  "chair_throw": {
+    "context_terms": ["chair", "armrest", "arm", "couch", "sofa"],
+    "title": "Check throw contact, then pattern readability",
+    "steps": [
+      {
+        "id": "armrest_throw_collision",
+        "when": "For a throw on a rounded chair arm, confirm the placement and drape before changing the material.",
+        "check": "Check both drops and furniture penetration on the evaluated mesh. Reopen the saved pose and compare. See docs/F50_THROW_APPLICATION_CHECK.md."
+      },
+      {
+        "id": "woven_textile_appearance",
+        "when": "Once the cloth rests correctly, inspect the pattern at delivery size.",
+        "check": "Fix the camera and exposure. Compare stripe width and contrast first. Add yarn relief only when it reads in the shot."
+      }
+    ]
+  },
+  "painted_housing": {
+    "context_terms": ["fan", "motor", "housing", "casing"],
+    "title": "Check through openings before tuning paint wear",
+    "steps": [
+      {
+        "id": "through_cut_motor_vents",
+        "when": "For a painted housing with vents, inspect the evaluated shell and backing.",
+        "check": "Confirm open rays to the backing and inspect lip depth at an oblique angle. See docs/CHECK_THROUGH_CUT_MOTOR_VENTS.md."
+      },
+      {
+        "id": "painted_metal_edge_chips",
+        "when": "After the edge geometry is stable, calibrate wear to the visible surface scale.",
+        "check": "Inspect the wear mask at fixed framing. Verify intact broad faces and scattered exposed metal. See docs/CHECK_PAINTED_METAL_EDGE_CHIPS.md."
+      }
+    ]
+  },
+  "window_daylight": {
+    "title": "Check window depth, daylight and glazing",
+    "steps": [
+      {
+        "id": "window_sun_patch",
+        "when": "First confirm that the open window puts light where the shot needs it.",
+        "check": "Save a fixed-camera render. Record the lit floor patch and a nearby dark floor region."
+      },
+      {
+        "id": "layered_window_exterior",
+        "when": "Check the exterior if a facade exists or the window needs depth.",
+        "check": "Trace from the aperture toward the Sun and repeat the same floor comparison after inserting the exterior."
+      },
+      {
+        "id": "window_glazing_daylight",
+        "when": "Check the pane after establishing the open-window baseline.",
+        "check": "Compare the exterior, reflections and both floor regions with the pane present. Record any deliberate shadow override."
+      }
+    ]
+  },
+  "curtained_window_lighting": {
+    "title": "Diagnose lighting in a room with curtains and a practical lamp",
+    "steps": [
+      {
+        "id": "pleated_window_curtains",
+        "when": "If curtains cross the aperture, first check whether the intended exterior and direct floor light are visible.",
+        "check": "Compare open and drawn coverage with the material and camera fixed. Check backlit cloth and floor light independently."
+      },
+      {
+        "id": "window_key_practical_balance",
+        "when": "Once coverage matches the reference, check the edge of any floor patch and the practical lamp's local illumination.",
+        "check": "Hold Sun direction, strength and camera fixed when testing angular diameter. Toggle the practical light with the shade material fixed, then compare the lamp wall and far wall."
+      }
+    ]
+  },
+  "camera_projection_visibility": {
+    "title": "Check projection and geometric visibility from a camera",
+    "steps": [
+      {
+        "id": "camera_screen_depth_roundtrip",
+        "when": "Confirm the camera type and coordinate conventions before interpreting a frame sample.",
+        "check": "Round-trip a known forward point. Check signed depth and normalized frame bounds separately."
+      },
+      {
+        "id": "camera_raycast_visibility",
+        "when": "For a perspective camera with modeled surfaces, determine whether a forward in-frame point is blocked.",
+        "check": "Link the camera origin, check Is Hit, then compare the first hit distance and surface with the intended point."
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "source_root": "C:\\Users\\kinos\\Downloads\\blender_manual_v520_en.html",
+  "html_pages": 2361,
+  "counts": {
+    "extracted": 2361
+  },
+  "close_read_pages": 0,
+  "api_checked_pages": 0,
+  "visually_checked_pages": 0,
+  "text_audit_failures": [],
+  "parser_warning_pages": [],
+  "missing_reference_pages": [
+    "index.html"
+  ],
+  "priority_counts": {
+    "None": 1374,
+    "7": 7,
+    "5": 513,
+    "1": 207,
+    "6": 10,
+    "3": 35,
+    "2": 151,
+    "4": 64
+  },
+  "note": "Extraction does not mean close reading. Relative references resolve against original HTML, not output files."
+}

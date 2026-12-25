@@ -1,0 +1,99 @@
+{
+  "version": "5.2.0 LTS",
+  "engine": "CYCLES",
+  "resolution": [
+    640,
+    480
+  ],
+  "nominal_face_y": -0.2,
+  "slot_pitch_m": 0.034,
+  "vent_count": 7,
+  "reopened": true,
+  "cases": {
+    "plain_panel": {
+      "front": {
+        "vertices": 96,
+        "faces": 98,
+        "nonmanifold_edges": 0
+      },
+      "panel_center_ray_hits": 7,
+      "raised_center_ray_hits": 0,
+      "raised_tip_y": null,
+      "backing_center_ray_hits": 7
+    },
+    "raised_slots": {
+      "front": {
+        "vertices": 96,
+        "faces": 98,
+        "nonmanifold_edges": 0
+      },
+      "panel_center_ray_hits": 7,
+      "raised_center_ray_hits": 7,
+      "raised_tip_y": -0.20878000557422638,
+      "backing_center_ray_hits": 7
+    },
+    "cut_slots": {
+      "front": {
+        "vertices": 1344,
+        "faces": 1202,
+        "nonmanifold_edges": 0
+      },
+      "panel_center_ray_hits": 0,
+      "raised_center_ray_hits": 0,
+      "raised_tip_y": null,
+      "backing_center_ray_hits": 7
+    }
+  },
+  "records": [
+    {
+      "case": "plain_panel",
+      "image": "runs/knowledge_pilot/feedback_42/plain_panel.png",
+      "sha256": "d7ccd1be801504d62c642dc715653fd965f6c69fb9152094956f6ec986c64e22",
+      "render_invocations": 1
+    },
+    {
+      "case": "raised_slots",
+      "image": "runs/knowledge_pilot/feedback_42/raised_slots.png",
+      "sha256": "20c90c6cc9926ca948a51cd842821ec97afe8b66db57daf33691701e1b68c89b",
+      "render_invocations": 1
+    },
+    {
+      "case": "cut_slots",
+      "image": "runs/knowledge_pilot/feedback_42/cut_slots.png",
+      "sha256": "e226592c766960389b0f4e87357313182332562050e709c35cdb88c39d4acd50",
+      "render_invocations": 1
+    }
+  ],
+  "blend_sha256": "e3283e32838d943c1a8e56aea4df1eda1f8dcbd848efa604d8062acb22bbb9dd",
+  "script_sha256": "2b433dc6f18fced52c6a63aa7d9bdaae2b7203bd2f358b332ade7e50df6eddec",
+  "visual_reading": "The raised bars project and cast outward shadows; the cut slots read as dark voids with rim highlights.",
+  "manual_figure_sha256": {
+    "modeling_geometry-nodes_dual-mesh_icosphere.png": "d77f918a3d67af26e3185bb9b0585dfc7c9364d1e9014c2deeec24f1e69de963",
+    "node-types_GeometryNodeDualMesh.webp": "3dace752a86de32b4eb23abb649aa3bba5279b5ed25808a640684d31c65783fc",
+    "node-types_GeometryNodeEdgePathsToCurves.webp": "7571822e6346b306f1108493d641bf38448b1b4caaef40559483df5c4f0cffc0",
+    "node-types_GeometryNodeEdgePathsToSelection.webp": "31be1a71a3371e433c0c449c654871fb441d3a9b32a223bef4aaf382b425b91b",
+    "modeling_geometry-nodes_extrude-mesh_attributes-edge-connecting-edges.png": "40215b29d2ce543c9a3d4f022effcd1b99a6e1be6e863bcf6bd67ee44811bbb8",
+    "modeling_geometry-nodes_extrude-mesh_attributes-face-connecting-edges.png": "9bfbb7cd91a570eef5ef7e4f6f27894f7aa0a69b708b296c698f5fe07958dd8e",
+    "modeling_geometry-nodes_extrude-mesh_attributes-face-individual-connecting-edges.png": "e9b58ffdcda60e770f85c7c7d733cbbbde71a41bc4df3b00de4abfe710e9b9bc",
+    "modeling_geometry-nodes_extrude-mesh_attributes-vertex-new-edges.png": "b3dfd6f6f18f12dde786cfa8af9e65e928f3bdc4149af4b62f466443b76c04d9",
+    "modeling_geometry-nodes_extrude-mesh_sphere-materials.png": "7ca1806652d402ca5bade903b97b1b85dc178e313676e9979c71b0e00c8ab4ab",
+    "node-types_GeometryNodeExtrudeMesh.webp": "8a0c0a18003553017ea0b57aa9df28a9561e926b77a5370cc6e82914b521cc8a",
+    "node-types_GeometryNodeMeshBoolean.webp": "2897acb5da9cbf315ffee1885a5e12cb665575aedb4171cc2bfc56ee25a1f96b",
+    "node-types_GeometryNodeMeshToDensityGrid.webp": "253fa6a13c85a3ed91c5034b7ee703169cd7450dc2c1739b0397e3e0a8105526",
+    "node-types_GeometryNodeMeshToSDFGrid.webp": "4f1473f952cad876f480b259d135569d37e1573bf80b8fc27baaa460777a7c65",
+    "node-types_GeometryNodeMeshToVolume.webp": "3444531b6ad592d798fec8c10b79bd1b140ca4bbdd0c2186d6c7a7bd274b1a7c",
+    "node-types_GeometryNodeSplitEdges.webp": "8548dc49bcf9dab539cca6e6a1cb636bfcda45bfd87d34f9236f246e55b1a6cb",
+    "node-types_GeometryNodeCurvePrimitiveLine.webp": "fbc77b0e0a94cb6254fe371ae546278389c2b7bfd5c3462348f2a675eddcc97e",
+    "node-types_GeometryNodeCurveSpiral.webp": "b3fd266cc1e560b0f7652fb46ab437777a9c848c34f29fab8c54e391a891bc26",
+    "node-types_GeometryNodeCurvePrimitiveQuadrilateral.webp": "2bd116478fd1514c9e021c90363142370ea6ed5618f423a5b99d25002d865ab7",
+    "node-types_GeometryNodeCurveStar.webp": "b259614aaeac9a8ba2c12f6762444887e996c7f6534a682c72ee8e5d3184d956",
+    "node-types_GeometryNodeSetGeometryBundle.webp": "91c8699a020e1d93edc981bf9b38e1697f7a1915a53440d44066889281cf7316",
+    "node-types_GeometryNodeToolSetSelection.webp": "84b2b7969ce85cd6cfca8d53912ca22ef26254e4dc08214c96855f2e94c62f40",
+    "node-types_FunctionNodeFindInString.webp": "46a231531477938dd309c3bdd20eb9efdef6b647d00896904c544914d26605e5",
+    "node-types_FunctionNodeMatchString.webp": "efeb0de8665c2af2fbed09534829ce7466731d5e6aa50011cb04d66be1e9e3d0",
+    "modeling_geometry-nodes_text_replace-string_example.png": "9043cf740332cfdfc972c9afb2f5579297efbd9af4a7ccda76bd9bb5bd5be120",
+    "node-types_FunctionNodeReplaceString.webp": "67bb2b297a2cca144b9a7358f1c72de9d3cf899b1d8527644e20a69803852056",
+    "node-types_FunctionNodeReverseString.webp": "88dbdb970600d45ee1cd224d7b0e3e5edd7560a1ddd5967a96a36f2c9704c037"
+  },
+  "manual_contact_sheets": {}
+}

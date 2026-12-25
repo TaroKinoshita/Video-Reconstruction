@@ -1,0 +1,1389 @@
+{
+  "records": [
+    {
+      "case": "pressure_off",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/cushion_08/pressure_off_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "case": "pressure_off",
+        "initial_topology": {
+          "vertices": 386,
+          "faces": 384,
+          "all_quads": true,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "signed_volume": 0.057600001859665066
+        },
+        "pin_vertices": 32,
+        "settings": {
+          "quality": 8,
+          "mass": 0.009999999776482582,
+          "use_pressure": false,
+          "uniform_pressure_force": 0.5,
+          "pressure_factor": 0.05000000074505806,
+          "use_pressure_volume": false,
+          "target_volume": 0,
+          "fluid_density": 0,
+          "vertex_group_pressure": "",
+          "use_internal_springs": false,
+          "internal_spring_max_length": 0.20000000298023224,
+          "internal_spring_max_diversion": 0,
+          "internal_spring_normal_check": true,
+          "internal_tension_stiffness": 100,
+          "internal_compression_stiffness": 100,
+          "internal_tension_stiffness_max": 100,
+          "internal_compression_stiffness_max": 100
+        },
+        "fps": 24,
+        "frame": 24,
+        "gravity": [
+          0,
+          0,
+          0
+        ],
+        "object_and_self_collisions": false,
+        "frames_visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "metrics": {
+          "1": {
+            "signed_volume": 0.057600001859665066,
+            "bounds": [
+              [
+                -0.4000000059604645,
+                -0.30000001192092896,
+                -0.05999999865889549
+              ],
+              [
+                0.4000000059604645,
+                0.30000001192092896,
+                0.05999999865889549
+              ]
+            ],
+            "dimensions": [
+              0.800000011920929,
+              0.6000000238418579,
+              0.11999999731779099
+            ],
+            "pin_max_error": 0,
+            "maximum_vertex_displacement": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+          },
+          "12": {
+            "signed_volume": 0.057600001859665066,
+            "bounds": [
+              [
+                -0.4000000059604645,
+                -0.30000001192092896,
+                -0.05999999865889549
+              ],
+              [
+                0.4000000059604645,
+                0.30000001192092896,
+                0.05999999865889549
+              ]
+            ],
+            "dimensions": [
+              0.800000011920929,
+              0.6000000238418579,
+              0.11999999731779099
+            ],
+            "pin_max_error": 0,
+            "maximum_vertex_displacement": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+          },
+          "24": {
+            "signed_volume": 0.057600001859665066,
+            "bounds": [
+              [
+                -0.4000000059604645,
+                -0.30000001192092896,
+                -0.05999999865889549
+              ],
+              [
+                0.4000000059604645,
+                0.30000001192092896,
+                0.05999999865889549
+              ]
+            ],
+            "dimensions": [
+              0.800000011920929,
+              0.6000000238418579,
+              0.11999999731779099
+            ],
+            "pin_max_error": 0,
+            "maximum_vertex_displacement": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+          }
+        },
+        "cache": {
+          "frame_start": 1,
+          "frame_end": 24,
+          "frame_step": 1,
+          "use_disk_cache": false,
+          "is_baked": false,
+          "is_outdated": false,
+          "is_frame_skip": false,
+          "info": "24 frames in memory (328 KiB).",
+          "name": "ManualResearch_Cushion"
+        },
+        "raw_geometry_reference": "evidence/cushion_probe_5_2_0.json#/cases/pressure_off/final_positions"
+      },
+      "rendered_evaluated_static_snapshot": true,
+      "presentation_z_translation": 0.0649999986588955,
+      "floor_contact_simulated": false,
+      "display_subdivision_level": 1,
+      "display_solidify": false,
+      "production_preset": false,
+      "sha256": "eb5504d493609dee84df55fd1c7a209e58b09367e45b30541d6dc953fa119bdc"
+    },
+    {
+      "case": "pressure_on",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/cushion_08/pressure_on_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "case": "pressure_on",
+        "initial_topology": {
+          "vertices": 386,
+          "faces": 384,
+          "all_quads": true,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "signed_volume": 0.057600001859665066
+        },
+        "pin_vertices": 32,
+        "settings": {
+          "quality": 8,
+          "mass": 0.009999999776482582,
+          "use_pressure": true,
+          "uniform_pressure_force": 0.5,
+          "pressure_factor": 0.05000000074505806,
+          "use_pressure_volume": false,
+          "target_volume": 0,
+          "fluid_density": 0,
+          "vertex_group_pressure": "",
+          "use_internal_springs": false,
+          "internal_spring_max_length": 0.20000000298023224,
+          "internal_spring_max_diversion": 0,
+          "internal_spring_normal_check": true,
+          "internal_tension_stiffness": 100,
+          "internal_compression_stiffness": 100,
+          "internal_tension_stiffness_max": 100,
+          "internal_compression_stiffness_max": 100
+        },
+        "fps": 24,
+        "frame": 24,
+        "gravity": [
+          0,
+          0,
+          0
+        ],
+        "object_and_self_collisions": false,
+        "frames_visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "metrics": {
+          "1": {
+            "signed_volume": 0.057600001859665066,
+            "bounds": [
+              [
+                -0.4000000059604645,
+                -0.30000001192092896,
+                -0.05999999865889549
+              ],
+              [
+                0.4000000059604645,
+                0.30000001192092896,
+                0.05999999865889549
+              ]
+            ],
+            "dimensions": [
+              0.800000011920929,
+              0.6000000238418579,
+              0.11999999731779099
+            ],
+            "pin_max_error": 0,
+            "maximum_vertex_displacement": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+          },
+          "12": {
+            "signed_volume": 0.05441253300916422,
+            "bounds": [
+              [
+                -0.40472841262817383,
+                -0.3036162853240967,
+                -0.09555705636739731
+              ],
+              [
+                0.4020199477672577,
+                0.30858564376831055,
+                0.08437153697013855
+              ]
+            ],
+            "dimensions": [
+              0.8067483603954315,
+              0.6122019290924072,
+              0.17992859333753586
+            ],
+            "pin_max_error": 0,
+            "maximum_vertex_displacement": 0.05139161075571483,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+          },
+          "24": {
+            "signed_volume": 0.05639691048081323,
+            "bounds": [
+              [
+                -0.40536603331565857,
+                -0.3093282878398895,
+                -0.09055166691541672
+              ],
+              [
+                0.4008951485157013,
+                0.30690568685531616,
+                0.09370212256908417
+              ]
+            ],
+            "dimensions": [
+              0.8062611818313599,
+              0.6162339746952057,
+              0.18425378948450089
+            ],
+            "pin_max_error": 0,
+            "maximum_vertex_displacement": 0.051308600970842846,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+          }
+        },
+        "cache": {
+          "frame_start": 1,
+          "frame_end": 24,
+          "frame_step": 1,
+          "use_disk_cache": false,
+          "is_baked": false,
+          "is_outdated": false,
+          "is_frame_skip": false,
+          "info": "24 frames in memory (328 KiB).",
+          "name": "ManualResearch_Cushion"
+        },
+        "raw_geometry_reference": "evidence/cushion_probe_5_2_0.json#/cases/pressure_on/final_positions"
+      },
+      "rendered_evaluated_static_snapshot": true,
+      "presentation_z_translation": 0.09555166691541672,
+      "floor_contact_simulated": false,
+      "display_subdivision_level": 1,
+      "display_solidify": false,
+      "production_preset": false,
+      "sha256": "1bc5f93e007c4b2ea98cddd4f94efced8d7abb24ffd6d3d87eb69e57028429ad"
+    },
+    {
+      "case": "pressure_internal",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/cushion_08/pressure_internal_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "case": "pressure_internal",
+        "initial_topology": {
+          "vertices": 386,
+          "faces": 384,
+          "all_quads": true,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "signed_volume": 0.057600001859665066
+        },
+        "pin_vertices": 32,
+        "settings": {
+          "quality": 8,
+          "mass": 0.009999999776482582,
+          "use_pressure": true,
+          "uniform_pressure_force": 0.5,
+          "pressure_factor": 0.05000000074505806,
+          "use_pressure_volume": false,
+          "target_volume": 0,
+          "fluid_density": 0,
+          "vertex_group_pressure": "",
+          "use_internal_springs": true,
+          "internal_spring_max_length": 0.20000000298023224,
+          "internal_spring_max_diversion": 0,
+          "internal_spring_normal_check": true,
+          "internal_tension_stiffness": 100,
+          "internal_compression_stiffness": 100,
+          "internal_tension_stiffness_max": 100,
+          "internal_compression_stiffness_max": 100
+        },
+        "fps": 24,
+        "frame": 24,
+        "gravity": [
+          0,
+          0,
+          0
+        ],
+        "object_and_self_collisions": false,
+        "frames_visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "metrics": {
+          "1": {
+            "signed_volume": 0.057600001859665066,
+            "bounds": [
+              [
+                -0.4000000059604645,
+                -0.30000001192092896,
+                -0.05999999865889549
+              ],
+              [
+                0.4000000059604645,
+                0.30000001192092896,
+                0.05999999865889549
+              ]
+            ],
+            "dimensions": [
+              0.800000011920929,
+              0.6000000238418579,
+              0.11999999731779099
+            ],
+            "pin_max_error": 0,
+            "maximum_vertex_displacement": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+          },
+          "12": {
+            "signed_volume": 0.057161530178214584,
+            "bounds": [
+              [
+                -0.40746384859085083,
+                -0.30547669529914856,
+                -0.06390518695116043
+              ],
+              [
+                0.4034025967121124,
+                0.3123663365840912,
+                0.0640052855014801
+              ]
+            ],
+            "dimensions": [
+              0.8108664453029633,
+              0.6178430318832397,
+              0.12791047245264053
+            ],
+            "pin_max_error": 0,
+            "maximum_vertex_displacement": 0.01651847082490403,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+          },
+          "24": {
+            "signed_volume": 0.057032029624138864,
+            "bounds": [
+              [
+                -0.40972253680229187,
+                -0.30519241094589233,
+                -0.06209847703576088
+              ],
+              [
+                0.4031141996383667,
+                0.31023702025413513,
+                0.0636710524559021
+              ]
+            ],
+            "dimensions": [
+              0.8128367364406586,
+              0.6154294312000275,
+              0.12576952949166298
+            ],
+            "pin_max_error": 0,
+            "maximum_vertex_displacement": 0.011823563194800813,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+          }
+        },
+        "cache": {
+          "frame_start": 1,
+          "frame_end": 24,
+          "frame_step": 1,
+          "use_disk_cache": false,
+          "is_baked": false,
+          "is_outdated": false,
+          "is_frame_skip": false,
+          "info": "24 frames in memory (328 KiB).",
+          "name": "ManualResearch_Cushion"
+        },
+        "raw_geometry_reference": "evidence/cushion_probe_5_2_0.json#/cases/pressure_internal/final_positions"
+      },
+      "rendered_evaluated_static_snapshot": true,
+      "presentation_z_translation": 0.06709847703576088,
+      "floor_contact_simulated": false,
+      "display_subdivision_level": 1,
+      "display_solidify": false,
+      "production_preset": false,
+      "sha256": "608b00477edbf530b59728c8dc1f4f01b43f96544ee703626f852c5035f67371"
+    },
+    {
+      "case": "pressure_strong",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/cushion_08/pressure_strong_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "case": "pressure_strong",
+        "initial_topology": {
+          "vertices": 386,
+          "faces": 384,
+          "all_quads": true,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "signed_volume": 0.057600001859665066
+        },
+        "pin_vertices": 32,
+        "settings": {
+          "quality": 8,
+          "mass": 0.009999999776482582,
+          "use_pressure": true,
+          "uniform_pressure_force": 3,
+          "pressure_factor": 0.05000000074505806,
+          "use_pressure_volume": false,
+          "target_volume": 0,
+          "fluid_density": 0,
+          "vertex_group_pressure": "",
+          "use_internal_springs": false,
+          "internal_spring_max_length": 0.20000000298023224,
+          "internal_spring_max_diversion": 0,
+          "internal_spring_normal_check": true,
+          "internal_tension_stiffness": 100,
+          "internal_compression_stiffness": 100,
+          "internal_tension_stiffness_max": 100,
+          "internal_compression_stiffness_max": 100
+        },
+        "fps": 24,
+        "frame": 24,
+        "gravity": [
+          0,
+          0,
+          0
+        ],
+        "object_and_self_collisions": false,
+        "frames_visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "metrics": {
+          "1": {
+            "signed_volume": 0.057600001859665066,
+            "bounds": [
+              [
+                -0.4000000059604645,
+                -0.30000001192092896,
+                -0.05999999865889549
+              ],
+              [
+                0.4000000059604645,
+                0.30000001192092896,
+                0.05999999865889549
+              ]
+            ],
+            "dimensions": [
+              0.800000011920929,
+              0.6000000238418579,
+              0.11999999731779099
+            ],
+            "pin_max_error": 0,
+            "maximum_vertex_displacement": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+          },
+          "12": {
+            "signed_volume": 0.06573713810413913,
+            "bounds": [
+              [
+                -0.41257041692733765,
+                -0.3150928020477295,
+                -0.0949585810303688
+              ],
+              [
+                0.41382306814193726,
+                0.3153158128261566,
+                0.09539036452770233
+              ]
+            ],
+            "dimensions": [
+              0.8263934850692749,
+              0.6304086148738861,
+              0.19034894555807114
+            ],
+            "pin_max_error": 0,
+            "maximum_vertex_displacement": 0.035392990112038406,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+          },
+          "24": {
+            "signed_volume": 0.06655581075939605,
+            "bounds": [
+              [
+                -0.4113406538963318,
+                -0.31543323397636414,
+                -0.10021375119686127
+              ],
+              [
+                0.4129349887371063,
+                0.3137868344783783,
+                0.09562761336565018
+              ]
+            ],
+            "dimensions": [
+              0.8242756426334381,
+              0.6292200684547424,
+              0.19584136456251144
+            ],
+            "pin_max_error": 0,
+            "maximum_vertex_displacement": 0.04023278610581349,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+          }
+        },
+        "cache": {
+          "frame_start": 1,
+          "frame_end": 24,
+          "frame_step": 1,
+          "use_disk_cache": false,
+          "is_baked": false,
+          "is_outdated": false,
+          "is_frame_skip": false,
+          "info": "24 frames in memory (328 KiB).",
+          "name": "ManualResearch_Cushion"
+        },
+        "raw_geometry_reference": "evidence/cushion_probe_5_2_0.json#/cases/pressure_strong/final_positions"
+      },
+      "rendered_evaluated_static_snapshot": true,
+      "presentation_z_translation": 0.10521375119686127,
+      "floor_contact_simulated": false,
+      "display_subdivision_level": 1,
+      "display_solidify": false,
+      "production_preset": false,
+      "sha256": "feb2de85c5bba692f219648fdd71d66a5ff03832e6fcebff6046c01741efcea6"
+    },
+    {
+      "case": "pressure_no_restore",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/cushion_08/pressure_no_restore_front.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "case": "pressure_no_restore",
+        "initial_topology": {
+          "vertices": 386,
+          "faces": 384,
+          "all_quads": true,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "signed_volume": 0.057600001859665066
+        },
+        "pin_vertices": 32,
+        "settings": {
+          "quality": 8,
+          "mass": 0.009999999776482582,
+          "use_pressure": true,
+          "uniform_pressure_force": 0.5,
+          "pressure_factor": 0.05000000074505806,
+          "use_pressure_volume": true,
+          "target_volume": 0,
+          "fluid_density": 0,
+          "vertex_group_pressure": "",
+          "use_internal_springs": false,
+          "internal_spring_max_length": 0.20000000298023224,
+          "internal_spring_max_diversion": 0,
+          "internal_spring_normal_check": true,
+          "internal_tension_stiffness": 100,
+          "internal_compression_stiffness": 100,
+          "internal_tension_stiffness_max": 100,
+          "internal_compression_stiffness_max": 100
+        },
+        "fps": 24,
+        "frame": 24,
+        "gravity": [
+          0,
+          0,
+          0
+        ],
+        "object_and_self_collisions": false,
+        "frames_visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "metrics": {
+          "1": {
+            "signed_volume": 0.057600001859665066,
+            "bounds": [
+              [
+                -0.4000000059604645,
+                -0.30000001192092896,
+                -0.05999999865889549
+              ],
+              [
+                0.4000000059604645,
+                0.30000001192092896,
+                0.05999999865889549
+              ]
+            ],
+            "dimensions": [
+              0.800000011920929,
+              0.6000000238418579,
+              0.11999999731779099
+            ],
+            "pin_max_error": 0,
+            "maximum_vertex_displacement": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+          },
+          "12": {
+            "signed_volume": 0.05229105426643617,
+            "bounds": [
+              [
+                -0.40372613072395325,
+                -0.3075408935546875,
+                -0.08262494951486588
+              ],
+              [
+                0.40439561009407043,
+                0.3045988976955414,
+                0.08245274424552917
+              ]
+            ],
+            "dimensions": [
+              0.8081217408180237,
+              0.6121397912502289,
+              0.16507769376039505
+            ],
+            "pin_max_error": 0,
+            "maximum_vertex_displacement": 0.043881891953262094,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+          },
+          "24": {
+            "signed_volume": 0.05139181933134715,
+            "bounds": [
+              [
+                -0.40631726384162903,
+                -0.3055632710456848,
+                -0.08244730532169342
+              ],
+              [
+                0.40528932213783264,
+                0.30420568585395813,
+                0.0855962410569191
+              ]
+            ],
+            "dimensions": [
+              0.8116065859794617,
+              0.6097689568996429,
+              0.16804354637861252
+            ],
+            "pin_max_error": 0,
+            "maximum_vertex_displacement": 0.040968478587571584,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+          }
+        },
+        "cache": {
+          "frame_start": 1,
+          "frame_end": 24,
+          "frame_step": 1,
+          "use_disk_cache": false,
+          "is_baked": false,
+          "is_outdated": false,
+          "is_frame_skip": false,
+          "info": "24 frames in memory (328 KiB).",
+          "name": "ManualResearch_Cushion"
+        },
+        "raw_geometry_reference": "evidence/cushion_probe_5_2_0.json#/cases/pressure_no_restore/final_positions"
+      },
+      "rendered_evaluated_static_snapshot": true,
+      "presentation_z_translation": 0.08744730532169342,
+      "floor_contact_simulated": false,
+      "display_subdivision_level": 1,
+      "display_solidify": false,
+      "production_preset": false,
+      "sha256": "ef0fa7fa28d5e1c6ba68c472dbdf8b9fb93b226120d59495be33ccfc7265a68e"
+    },
+    {
+      "case": "pressure_on",
+      "view": "side",
+      "image": "runs/manual_5_2/experiments/cushion_08/pressure_on_side.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "case": "pressure_on",
+        "initial_topology": {
+          "vertices": 386,
+          "faces": 384,
+          "all_quads": true,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "signed_volume": 0.057600001859665066
+        },
+        "pin_vertices": 32,
+        "settings": {
+          "quality": 8,
+          "mass": 0.009999999776482582,
+          "use_pressure": true,
+          "uniform_pressure_force": 0.5,
+          "pressure_factor": 0.05000000074505806,
+          "use_pressure_volume": false,
+          "target_volume": 0,
+          "fluid_density": 0,
+          "vertex_group_pressure": "",
+          "use_internal_springs": false,
+          "internal_spring_max_length": 0.20000000298023224,
+          "internal_spring_max_diversion": 0,
+          "internal_spring_normal_check": true,
+          "internal_tension_stiffness": 100,
+          "internal_compression_stiffness": 100,
+          "internal_tension_stiffness_max": 100,
+          "internal_compression_stiffness_max": 100
+        },
+        "fps": 24,
+        "frame": 24,
+        "gravity": [
+          0,
+          0,
+          0
+        ],
+        "object_and_self_collisions": false,
+        "frames_visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "metrics": {
+          "1": {
+            "signed_volume": 0.057600001859665066,
+            "bounds": [
+              [
+                -0.4000000059604645,
+                -0.30000001192092896,
+                -0.05999999865889549
+              ],
+              [
+                0.4000000059604645,
+                0.30000001192092896,
+                0.05999999865889549
+              ]
+            ],
+            "dimensions": [
+              0.800000011920929,
+              0.6000000238418579,
+              0.11999999731779099
+            ],
+            "pin_max_error": 0,
+            "maximum_vertex_displacement": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+          },
+          "12": {
+            "signed_volume": 0.05441253300916422,
+            "bounds": [
+              [
+                -0.40472841262817383,
+                -0.3036162853240967,
+                -0.09555705636739731
+              ],
+              [
+                0.4020199477672577,
+                0.30858564376831055,
+                0.08437153697013855
+              ]
+            ],
+            "dimensions": [
+              0.8067483603954315,
+              0.6122019290924072,
+              0.17992859333753586
+            ],
+            "pin_max_error": 0,
+            "maximum_vertex_displacement": 0.05139161075571483,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+          },
+          "24": {
+            "signed_volume": 0.05639691048081323,
+            "bounds": [
+              [
+                -0.40536603331565857,
+                -0.3093282878398895,
+                -0.09055166691541672
+              ],
+              [
+                0.4008951485157013,
+                0.30690568685531616,
+                0.09370212256908417
+              ]
+            ],
+            "dimensions": [
+              0.8062611818313599,
+              0.6162339746952057,
+              0.18425378948450089
+            ],
+            "pin_max_error": 0,
+            "maximum_vertex_displacement": 0.051308600970842846,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+          }
+        },
+        "cache": {
+          "frame_start": 1,
+          "frame_end": 24,
+          "frame_step": 1,
+          "use_disk_cache": false,
+          "is_baked": false,
+          "is_outdated": false,
+          "is_frame_skip": false,
+          "info": "24 frames in memory (328 KiB).",
+          "name": "ManualResearch_Cushion"
+        },
+        "raw_geometry_reference": "evidence/cushion_probe_5_2_0.json#/cases/pressure_on/final_positions"
+      },
+      "rendered_evaluated_static_snapshot": true,
+      "presentation_z_translation": 0.09555166691541672,
+      "floor_contact_simulated": false,
+      "display_subdivision_level": 1,
+      "display_solidify": false,
+      "production_preset": false,
+      "sha256": "d590d7fed7e2e94ad4e83e7146a14f9a67e7cb7561a3bd20ebe6da7eafe97f0d"
+    },
+    {
+      "case": "pressure_internal",
+      "view": "side",
+      "image": "runs/manual_5_2/experiments/cushion_08/pressure_internal_side.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "case": "pressure_internal",
+        "initial_topology": {
+          "vertices": 386,
+          "faces": 384,
+          "all_quads": true,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "signed_volume": 0.057600001859665066
+        },
+        "pin_vertices": 32,
+        "settings": {
+          "quality": 8,
+          "mass": 0.009999999776482582,
+          "use_pressure": true,
+          "uniform_pressure_force": 0.5,
+          "pressure_factor": 0.05000000074505806,
+          "use_pressure_volume": false,
+          "target_volume": 0,
+          "fluid_density": 0,
+          "vertex_group_pressure": "",
+          "use_internal_springs": true,
+          "internal_spring_max_length": 0.20000000298023224,
+          "internal_spring_max_diversion": 0,
+          "internal_spring_normal_check": true,
+          "internal_tension_stiffness": 100,
+          "internal_compression_stiffness": 100,
+          "internal_tension_stiffness_max": 100,
+          "internal_compression_stiffness_max": 100
+        },
+        "fps": 24,
+        "frame": 24,
+        "gravity": [
+          0,
+          0,
+          0
+        ],
+        "object_and_self_collisions": false,
+        "frames_visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "metrics": {
+          "1": {
+            "signed_volume": 0.057600001859665066,
+            "bounds": [
+              [
+                -0.4000000059604645,
+                -0.30000001192092896,
+                -0.05999999865889549
+              ],
+              [
+                0.4000000059604645,
+                0.30000001192092896,
+                0.05999999865889549
+              ]
+            ],
+            "dimensions": [
+              0.800000011920929,
+              0.6000000238418579,
+              0.11999999731779099
+            ],
+            "pin_max_error": 0,
+            "maximum_vertex_displacement": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+          },
+          "12": {
+            "signed_volume": 0.057161530178214584,
+            "bounds": [
+              [
+                -0.40746384859085083,
+                -0.30547669529914856,
+                -0.06390518695116043
+              ],
+              [
+                0.4034025967121124,
+                0.3123663365840912,
+                0.0640052855014801
+              ]
+            ],
+            "dimensions": [
+              0.8108664453029633,
+              0.6178430318832397,
+              0.12791047245264053
+            ],
+            "pin_max_error": 0,
+            "maximum_vertex_displacement": 0.01651847082490403,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+          },
+          "24": {
+            "signed_volume": 0.057032029624138864,
+            "bounds": [
+              [
+                -0.40972253680229187,
+                -0.30519241094589233,
+                -0.06209847703576088
+              ],
+              [
+                0.4031141996383667,
+                0.31023702025413513,
+                0.0636710524559021
+              ]
+            ],
+            "dimensions": [
+              0.8128367364406586,
+              0.6154294312000275,
+              0.12576952949166298
+            ],
+            "pin_max_error": 0,
+            "maximum_vertex_displacement": 0.011823563194800813,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "scope": "Signed volume and topology on the known closed shell; no independent triangle self-intersection or settled/physical material certificate."
+          }
+        },
+        "cache": {
+          "frame_start": 1,
+          "frame_end": 24,
+          "frame_step": 1,
+          "use_disk_cache": false,
+          "is_baked": false,
+          "is_outdated": false,
+          "is_frame_skip": false,
+          "info": "24 frames in memory (328 KiB).",
+          "name": "ManualResearch_Cushion"
+        },
+        "raw_geometry_reference": "evidence/cushion_probe_5_2_0.json#/cases/pressure_internal/final_positions"
+      },
+      "rendered_evaluated_static_snapshot": true,
+      "presentation_z_translation": 0.06709847703576088,
+      "floor_contact_simulated": false,
+      "display_subdivision_level": 1,
+      "display_solidify": false,
+      "production_preset": false,
+      "sha256": "91249108d5a0703f0944b2719db1072e845f5899bfd56195b019b3eddb85133a"
+    }
+  ],
+  "source_sha256": {
+    "src/vrecon/scene/manual_cushion.py": "44236846830ec06bd6b85809a6c915f76dcdaa4e45bbba1eab64e3e237f16b68",
+    "src/vrecon/scene/manual_drape.py": "dffc889723c1f214db91034b179804c557998a2f110050ae9ab9b322cf6d6859",
+    "src/vrecon/scene/manual_layout.py": "ab9c43b062be1f9d97ffbb9262253ba539592a76ca31f13820be0bea83ef5d0f",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74"
+  },
+  "execution": "Unchanged ownership, sampling, sequential frame/cache and static-extraction helpers extracted by AST; new module project imports removed; directly submitted to Blender MCP.",
+  "source_figures_reviewed": {
+    "physics/cloth/settings/physical_properties.html": {},
+    "modeling/meshes/editing/edge/subdivide.html": {
+      "modeling_meshes_editing_edge_subdivide_smooth-before.png": "433328eb1c7e81fc1b8609ee9826f0c5fc5d32547d2a0051446491ed95a1f29b",
+      "modeling_meshes_editing_edge_subdivide_smooth-none.png": "3160a22fda2ccc09b151915b35d6a658a4507b7b33166107d666a04154e2ca54",
+      "modeling_meshes_editing_edge_subdivide_smooth-after.png": "6b1071cb73eb088cecdbafc48335703233174a4a1ee00cb0edddc9587657dac7",
+      "modeling_meshes_editing_edge_subdivide_two-edges-quad-innervert.png": "95a76f24fe5753edd63339d16f1eec8ccac606019d1d8decc11ba54f30ccc7af",
+      "modeling_meshes_editing_edge_subdivide_two-edges-quad-path.png": "a3fa96fdba18d93532662b2597cc8b6b019dc14bde0db8b299979cc5b8033bb9",
+      "modeling_meshes_editing_edge_subdivide_two-edges-quad-straight_cut.png": "2c0dbccfb20d5f1ef7117ab5680050f96e81da8e66ae0f4941e0a0d5c247cffe",
+      "modeling_meshes_editing_edge_subdivide_two-edges-quad-fan2.png": "80a292f32cda77f3f4d17c1261b7cb07f14084e132a90dd14591ccdf1f5b4c9d",
+      "modeling_meshes_editing_edge_subdivide_fractal-before.png": "8bee68c4f15527427ac45a09d64d1dbc8787ca80f40583774ef4c4b14447043a",
+      "modeling_meshes_editing_edge_subdivide_fractal-none.png": "5cbdae1d0fc1582c6e7e450a3272775243038b344e6ca2b93b3550aaa27aa7d9",
+      "modeling_meshes_editing_edge_subdivide_fractal-after1.png": "59dd395fa7d27c71d888ba3dfdbdff39439095750e333b5c0a8e42d713681e9c",
+      "modeling_meshes_editing_edge_subdivide_fractal-along-normal.png": "0f0efc6eb063c032b13bfe85617776fd471ad6b991a6e86866b4d15acba76cd6",
+      "modeling_meshes_editing_edge_subdivide_fractal-after2.png": "01bac84da9f993a506c2de1e47a3651e24a68ad7d52f41768fdc86284182bcd8",
+      "modeling_meshes_editing_edge_subdivide_before.png": "575a890f8a99566b354001d2d1c0fd4b763b8eb3625e5d1c7f0f4a629c0cc70e",
+      "modeling_meshes_editing_edge_subdivide_one-edge.png": "103a733712a74b5c799924e3d350b4e447f094b475dd73d73f2c7d212d3ac368",
+      "modeling_meshes_editing_edge_subdivide_one-edge-tri.png": "218d37df7ea74fcb1677ad387b99456e8c8b9465fa2471aba2840cc61f47087b",
+      "modeling_meshes_editing_edge_subdivide_two-edges-tri.png": "6972bbb6601e7102f4741bd5647690628089aae5b286fd7c5f8a22dab72b1673",
+      "modeling_meshes_editing_edge_subdivide_two-edges-tri-tri.png": "7db77f0b5d67de05627edad0be2d8675c4942b38ed0ee36222584144beab6c8d",
+      "modeling_meshes_editing_edge_subdivide_two-edges-opposite.png": "061994ec8a72f265d193c822053391d2f6c65cd7f6402e756e3d6f1faa8fc208",
+      "modeling_meshes_editing_edge_subdivide_two-edges-opposite-tri.png": "e429d3134fcbfad0e681898d5db87029a2a1d4b984b2947b88644e6e91fba315",
+      "modeling_meshes_editing_edge_subdivide_two-edges-quad-innervert-tri.png": "853ee2dc916e2a55a2523f8cc0d6d738635185640d6a44f8d6168dc61c8c5abf",
+      "modeling_meshes_editing_edge_subdivide_two-edges-quad-path-tri.png": "aae53c13156c43c8abe4d191dc3d576fcbacb1a10409848d5bad0e827ca04989",
+      "modeling_meshes_editing_edge_subdivide_two-edges-quad-fan.png": "11452bb57b693845816108eba3978d556f78ca2f06772d8d381ac87e76a79aae",
+      "modeling_meshes_editing_edge_subdivide_three-edges.png": "7a785ffd0d21b6ef7722fda8d5274af1a2bf06c08baca60c1f931b50086da154",
+      "modeling_meshes_editing_edge_subdivide_three-edges-tri.png": "9d20581ad323bc84814e76bb0922978a645703cd424b569ad9f5f59b71ecb685",
+      "modeling_meshes_editing_edge_subdivide_three-edges-tri2.png": "8131812a896d24669fcffb77a33503066d8d50c8e19b4768e867852991ec361a",
+      "modeling_meshes_editing_edge_subdivide_three-edges-tri-tri.png": "b1454e591b8bb94758f8988b6663a1581d1f9baf1a246e4782e8b0c30dc5c6a0",
+      "modeling_meshes_editing_edge_subdivide_four-edges.png": "af6c128dd5f40dbae83d52272b9117eba033674d72c0aaeca0bc233b13f261c8",
+      "modeling_meshes_editing_edge_subdivide_four-edges-tri.png": "971382af1e3593dfe3b444302a142c632f01156dde971de4945a2253b8f1d929",
+      "modeling_meshes_editing_edge_subdivide_tri-multi.png": "cf4363e85327c157f49c105f1e167f90b1f65a8e262c6437556d67acf16ed5d1",
+      "modeling_meshes_editing_edge_subdivide_quad-multi.png": "7c10376d8c1c4f9352eafd7b37553cd50660141bdae6e4d6377e6478af07ceb5"
+    },
+    "modeling/meshes/editing/face/grid_fill.html": {
+      "modeling_meshes_editing_face_grid-fill_before.png": "4a92d7cc7e02c7482e29523339f0d5366aa00dc14ee1098e9a0dd9789f3d546b",
+      "modeling_meshes_editing_face_grid-fill_after.png": "237d8a175c128f645a82c7c033885b44db84afca0193805a7d1847861c6d8352"
+    },
+    "modeling/meshes/editing/face/fill.html": {
+      "modeling_meshes_editing_face_fill_holes.png": "d7747b58a43b2a8c81a8aec5cb3966bf66efb6eb3a5c90ba8d7a01cfd91fad15",
+      "modeling_meshes_editing_face_fill_holes-filled.png": "472538264e0e2a7959ace77b9986ca47fcd753d69eabe1a0d2ad7c6351b3dc41"
+    }
+  },
+  "unique_source_figures_reviewed": 34,
+  "source_figure_occurrences": 39,
+  "comparisons_reviewed": {
+    "cushion_side_comparison.png": "9d6f4295dde8f0df43a59640e1d73a8c7b304370c80ee1736e1a165eacd858a3",
+    "internal_comparison.png": "df7d0b33f5d98ff4d0acd7a428a574d5d0ad9f656b96ab34e3c4e574dbc70e10",
+    "pressure_comparison.png": "57bc9b70c0c132d7b164f1444c0185a1175a4f9c877b58c52bdd7e8cd5a165e3",
+    "target_comparison.png": "1a6cb16ba4c68ca756a9713104fd300080155706e2ba26d3cc31dc49c675ed5f"
+  },
+  "final_state": {
+    "version": "5.2.0 LTS",
+    "scene": "Scene",
+    "filepath": "",
+    "object_count": 3,
+    "working_space": "Linear Rec.709",
+    "owned_research_blocks": {
+      "scenes": [],
+      "collections": [],
+      "objects": [],
+      "meshes": [],
+      "materials": [],
+      "lights": [],
+      "cameras": [],
+      "worlds": [],
+      "images": [],
+      "node_groups": []
+    }
+  },
+  "numeric_case_summary": {
+    "pressure_off": {
+      "initial_signed_volume": 0.057600001859665066,
+      "final_signed_volume": 0.057600001859665066,
+      "signed_volume_change_percent": 0.0,
+      "raw_bounding_height": 0.11999999731779099,
+      "pin_max_error": 0
+    },
+    "pressure_on": {
+      "initial_signed_volume": 0.057600001859665066,
+      "final_signed_volume": 0.05639691048081323,
+      "signed_volume_change_percent": -2.0887002430711954,
+      "raw_bounding_height": 0.18425378948450089,
+      "pin_max_error": 0
+    },
+    "pressure_internal": {
+      "initial_signed_volume": 0.057600001859665066,
+      "final_signed_volume": 0.057032029624138864,
+      "signed_volume_change_percent": -0.9860628770637758,
+      "raw_bounding_height": 0.12576952949166298,
+      "pin_max_error": 0
+    },
+    "pressure_short_springs": {
+      "initial_signed_volume": 0.057600001859665066,
+      "final_signed_volume": 0.05639691048081323,
+      "signed_volume_change_percent": -2.0887002430711954,
+      "raw_bounding_height": 0.18425378948450089,
+      "pin_max_error": 0
+    },
+    "pressure_custom": {
+      "initial_signed_volume": 0.057600001859665066,
+      "final_signed_volume": 0.056401806838869764,
+      "signed_volume_change_percent": -2.080199621719714,
+      "raw_bounding_height": 0.1739146113395691,
+      "pin_max_error": 0
+    },
+    "pressure_no_restore": {
+      "initial_signed_volume": 0.057600001859665066,
+      "final_signed_volume": 0.05139181933134715,
+      "signed_volume_change_percent": -10.778094319238651,
+      "raw_bounding_height": 0.16804354637861252,
+      "pin_max_error": 0
+    },
+    "pressure_strong": {
+      "initial_signed_volume": 0.057600001859665066,
+      "final_signed_volume": 0.06655581075939605,
+      "signed_volume_change_percent": 15.548278837821305,
+      "raw_bounding_height": 0.19584136456251144,
+      "pin_max_error": 0
+    },
+    "pressure_auto_target_changed": {
+      "initial_signed_volume": 0.057600001859665066,
+      "final_signed_volume": 0.05639691048081323,
+      "signed_volume_change_percent": -2.0887002430711954,
+      "raw_bounding_height": 0.18425378948450089,
+      "pin_max_error": 0
+    }
+  },
+  "physical_renderer_invocations_this_batch": 7,
+  "final_diagnostic_render_invocations_this_batch": 7,
+  "limits": [
+    "One closed 386-vertex/384-quad cube-derived shell, equatorial 32-vertex pins, zero gravity, frames 1..24 at 24 fps.",
+    "No object/self collisions, actual fluid/foam stuffing, pressure masks, holes/leaks, negative force/density or material calibration.",
+    "Signed volume/topology are not a full geometric-solid/self-intersection certificate. Snapshots do not establish equilibrium or conserved volume.",
+    "Automatic/custom targets are distinct modes; custom BMesh initial target did not exactly reproduce solver-auto geometry. Internal spring count/connectivity not inspected.",
+    "Seven Cycles CPU renders: four threads/32 fixed samples/seed 0/CPU OIDN/AgX/480x400; frozen snapshots, display Subsurf 1, no Solidify.",
+    "Rigid display placement offsets use raw bounds; floor contact is not simulated. Numeric geometry metrics precede display subdivision."
+  ],
+  "initial_coordinate_order_evidence": "evidence/cushion_input_order_5_2_0.json"
+}

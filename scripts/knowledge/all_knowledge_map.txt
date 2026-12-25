@@ -1,0 +1,439 @@
+# manual folder | kind | chapter | what it does in the film | pages ("*" = every page of the folder not named on another line)
+# kind: V visible in the film / H visible, made with brushes or by hand / B behind the scenes, checked in files and settings / N no place in a film
+# chapter: 0 storyboard 1 study 2 collector and cat 3 chain reaction 4 storm in the bottle 5 island in the orb 6 sea dragon 7 television and blueprints 8 weather report 9 edit and sound F production files
+# "index" pages are tables of contents unless a line names them.
+ | N | - | 案内、索引、著作権、検索のページ | *
+addons | B | F | 組み立てに使う追加機能 | node_wrangler scene_gltf2
+addons | N | - | 画面の翻訳 | ui_translations
+addons | V | 5 | 浮島の360度版をVRで見回す確認 | vr_scene_inspection
+addons/rigify | V | 2 | 収集家と猫の骨組みを作り、体に合わせて操作用の骨を生成する | *
+addons/rigify/rig_types | V | 2 | 収集家の手足、背骨と猫のしっぽ、指 | basic limbs spines
+addons/rigify/rig_types | V | 2 | 収集家の表情とまばたき、頬の皮膚 | face faces skin
+advanced | B | F | 制作用テンプレート、設定場所、規模の上限 | app_templates blender_directory_layout limits
+advanced | N | - | 会社への配布とキー設定の編集 | deploying_blender keymap_editing
+advanced | B | F | 組み立てスクリプトから操作を呼ぶ | operators
+advanced/appendices | V | 3 | 転がる玉の回転がひっくり返らないように回転の方式を選ぶ | rotations
+advanced/command_line | B | 9 | 画面を開かずに最終の連番を書き出す | arguments render
+advanced/command_line | N | - | 拡張機能の配布用コマンド | extension_arguments
+advanced/command_line/launch | B | 9 | Windowsから書き出しを起動する | windows
+advanced/command_line/launch | N | - | このPCでは使わないOS | linux macos
+advanced/extensions | N | - | 拡張機能の開発と配布 | *
+advanced/extensions/creating_repository | N | - | 拡張機能の配布元作り | *
+advanced/scripting | B | F | 組み立て用スクリプトと、その安全な読み込み | addon_tutorial introduction security
+animation | V | 2 | 収集家と猫の歩き、驚き、拾う動作。中間姿勢と軌跡を整える | actions animation_editors in_betweens introduction motion_paths
+animation | V | 3 | 潰れて伸びるゴム玉 | lattice
+animation | V | 9 | 目印に合わせてカメラを切り替える | markers
+animation/armatures | V | 2 | 収集家と猫の骨 | *
+animation/armatures/bones | V | 2 | 骨の追加、分類、選択、つながり | *
+animation/armatures/bones/editing | V | 2 | 猫の骨を伸ばす、分ける、左右対称にする、名前をそろえる | *
+animation/armatures/bones/properties | V | 2 | 猫のしっぽのしなり、動かす範囲、操作用の値と表示 | *
+animation/armatures/bones/tools | B | 2 | 骨の太さやひねりを整える道具 | *
+animation/armatures/posing | V | 2 | 収集家の姿勢づけ | *
+animation/armatures/posing/bone_constraints | V | 2 | 手を瓶に固定し、目を猫へ向ける | *
+animation/armatures/posing/bone_constraints/inverse_kinematics | V | 2 | 足を床に固定した歩き | introduction
+animation/armatures/posing/bone_constraints/inverse_kinematics | V | 6 | 竜の長い首と触手を曲線に沿わせる | spline_ik
+animation/armatures/posing/editing | V | 2 | 姿勢の保存、左右反転の貼り付け、次の動きへの引き継ぎ | *
+animation/armatures/properties | B | 2 | 骨のまとまりと表示、選択セット | *
+animation/armatures/skinning | V | 2 | 骨に合わせて体と毛皮が曲がる | *
+animation/constraints | V | 3 | 仕掛けの部品同士を数式なしで連動させる | introduction
+animation/constraints/interface | B | 3 | 連動の順番、強さ、座標の基準 | *
+animation/constraints/motion_tracking | V | 8 | 追跡したカメラ、標識、動く箱に3Dの物を固定する | *
+animation/constraints/relationship | V | 2 | 猫が椅子に乗る、瓶を手から棚へ渡す、足が床を抜けない | child_of floor armature action
+animation/constraints/relationship | V | 3 | 玉の通り道、壁に沿う紙、振り子の支点 | follow_path shrinkwrap pivot
+animation/constraints/relationship | V | 5 | 島のノードが作った位置に旗を付ける | geometry_attribute
+animation/constraints/tracking | V | 2 | 収集家と猫の視線と首 | damped_track locked_track track_to ik_solver
+animation/constraints/tracking | V | 3 | 滑車のひもと伸びるばね、レール | stretch_to clamp_to spline_ik
+animation/constraints/transform | V | 3 | 歯車、はかり、ダイヤルの連動と動く範囲 | copy_rotation limit_rotation transformation limit_distance limit_location copy_location
+animation/constraints/transform | V | 3 | ゴム玉が潰れても体積を保つ。箱の伸縮 | maintain_volume copy_scale limit_scale copy_transforms
+animation/constraints/transform | V | 4 | 外部に保存した船の動きを読む | transform_cache
+animation/drivers | V | 1 | 扇風機のつまみで回転速度、机のつまみで電灯の明るさが変わる | *
+animation/keyframes | V | 2 | 演技のキーと登録セット | *
+animation/shape_keys | V | 2 | 収集家の口の形と表情 | *
+compositing | B | 8 | 合成の画面、仕組み、実行範囲、画像の畳み込みの考え方 | *
+compositing/types | B | 8 | 繰り返す仕上げをまとめる | groups
+compositing/types/camera_lens_effects | V | 8 | 天気予報を古い放送映像に見せる粒子、周辺減光、色ずれ | *
+compositing/types/color | V | 8 | 放送員、3Dの嵐、背景を透明度と奥行きで重ねる | alpha_convert alpha_over set_alpha depth_combine
+compositing/types/color | V | 8 | 雲の衛星画像を作る色変換 | color_ramp blackbody invert_color mix_color rgb_to_bw combine_color separate_color
+compositing/types/color | B | 8 | 素材と表示の色の扱いをそろえる | convert_colorspace convert_to_display
+compositing/types/color/adjust | V | 8 | 放送員の肌と3Dの光の色を合わせる | *
+compositing/types/creative | V | 7 | 図鑑の挿絵風、ドット絵、古写真の見せ方 | kuwahara pixelate posterize sepia
+compositing/types/creative | V | 9 | 嵐は青く、書斎は暖かく仕上げる | split_toning tune_image unsharp_mask
+compositing/types/filter | V | 8 | 稲妻のにじみ、ノイズ取り、標識の消し込み | glare denoise despeckle inpaint convolve filter
+compositing/types/filter | V | 8 | 切り抜きの縁の調整 | anti_aliasing dilate_erode mask_to_sdf
+compositing/types/filter/blur | V | 8 | 玉ぼけ、後ろのぼけ、速い雲の流れ | *
+compositing/types/input | V | 8 | 撮影風の素材、地図、輪郭、画面内の文字を読み込む | image movie_clip mask string_to_image bokeh_image blank_image
+compositing/types/input | B | 8 | 画像の大きさと座標、編集帯の情報、まとめの入力 | image_coordinates image_info sequencer_strip_info group_input
+compositing/types/input/constant | B | 8 | 合成の調整値 | *
+compositing/types/input/scene | V | 8 | 3Dの嵐の層、カメラと標識の位置、時刻に合わせた変化 | *
+compositing/types/keying | V | 8 | 緑の背景を抜き、服に映った緑を取る。方式ごとの縁も比べる | *
+compositing/types/mask | V | 8 | 雲、地図、稲妻を別々に選ぶ切り抜き | *
+compositing/types/output | B | 8 | 層ごとの保存と確認用の出力 | *
+compositing/types/texture | V | 8 | 予報図の模様、走査線、雲の粒 | *
+compositing/types/tracking | V | 8 | 手ぶれを直し、スタジオの板に予報図を貼る | *
+compositing/types/transform | V | 8 | 予報図の拡大と移動、四隅の合わせ、レンズのゆがみ、貼り直し | *
+compositing/types/utilities | B | 8 | 比べる案の切り替え、値の整理、相対位置 | implicit_conversion index_switch levels menu_switch normalize relative_to_pixel split switch
+compositing/types/utilities | V | 8 | 雲の流れを遅くする | retime
+compositing/types/utilities | V | 5 | 浮島の立体視版で左右の像を分ける | switch_stereo_view
+compositing/types/utilities/math | V | 8 | 霧の濃さ、光、切り抜きの計算 | *
+compositing/types/utilities/matrix | V | 8 | 3Dの標識を画面上の位置へ写す | *
+compositing/types/utilities/rotation | V | 8 | 風向きの矢印を向ける | *
+compositing/types/utilities/text | V | 8 | 気温と時刻の文字を作る | *
+compositing/types/utilities/vector | V | 8 | 予報図の渦と、画面上の印の位置 | *
+contribute | N | - | Blender自体の翻訳 | *
+contribute/manual | N | - | マニュアルの書き方 | *
+contribute/manual/getting_started | N | - | マニュアルの書き方 | *
+contribute/manual/getting_started/local_editing | N | - | マニュアルの書き方 | *
+contribute/manual/getting_started/local_editing/install | N | - | マニュアルの書き方 | *
+contribute/manual/guides | N | - | マニュアルの書き方 | *
+contribute/translate_manual | N | - | マニュアルの翻訳 | *
+editors | B | F | 組み立て中の確認と編集に使う画面 | *
+editors/3dview | B | F | 組み立て中の表示、選択、仮の書き出し | *
+editors/3dview/animation | V | 3 | 玉の動きを別の物へ写す | copy_global_transform
+editors/3dview/controls | B | F | 部品を吸着させて置く、周りごとなだらかに動かす | *
+editors/3dview/controls/pivot_point | B | F | 回す中心を選ぶ | *
+editors/3dview/display | B | F | 裏返った面や隠れた物を見つける表示 | *
+editors/3dview/navigate | B | F | 裏側や別の角度からの点検 | *
+editors/3dview/toolbar | B | F | 基本の形の追加と寸法測り | *
+editors/clip | B | 8 | 追跡と切り抜きの画面 | *
+editors/clip/display | B | 8 | 追跡のずれと切り抜きの表示 | *
+editors/dope_sheet | V | 2 | 演技のタイミング | *
+editors/dope_sheet/display | B | 2 | 固定した姿勢の表示 | overlays
+editors/dope_sheet/modes | V | 2 | 口の形のタイミング | action shape_key
+editors/dope_sheet/modes | V | 7 | 漫画の線のタイミング | grease_pencil
+editors/dope_sheet/modes | V | 8 | 切り抜きの輪郭のタイミング | mask
+editors/graph_editor | V | 3 | 仕掛けの速さの変化 | introduction
+editors/graph_editor/channels | B | 3 | 動きの項目の整理 | *
+editors/graph_editor/fcurves | V | 3 | 弾みの減り方、繰り返し、電灯のちらつき | *
+editors/image | B | 6 | 焼き付けた画像と塗りの確認 | *
+editors/nla | V | 2 | 歩き、呼吸、驚きを重ねてつなぐ | *
+editors/nla/editing | V | 2 | 動きの切り替わりをなめらかにする | *
+editors/outliner | B | F | 物の整理 | *
+editors/preferences | N | - | アプリの個人設定 | *
+editors/preferences | B | F | 小物の置き場所の登録と、描画に使うGPUの選択 | asset_libraries system file_paths
+editors/texture_node | V | 4 | 船の古い紙の海図に旧式の模様を使う | introduction
+editors/texture_node/types | B | 4 | 海図の模様をまとめる | groups
+editors/texture_node/types/color | V | 4 | 海図の紙の色むら | *
+editors/texture_node/types/converter | V | 4 | 海図の等深線 | *
+editors/texture_node/types/distort | V | 4 | 海図の折れとゆがみ | *
+editors/texture_node/types/input | V | 4 | 海図の模様の位置と時間変化 | *
+editors/texture_node/types/output | V | 4 | 筆と粒子へ渡す模様 | *
+editors/texture_node/types/patterns | V | 4 | 海図の枠の市松と石積み | *
+editors/texture_node/types/textures | V | 4 | 海図の海、雲、木枠、大理石の模様 | *
+editors/uv | B | 6 | 貼り込みの重なりと伸びの確認 | *
+editors/uv/controls | B | 6 | 貼り込みの角をそろえる | *
+editors/video_sequencer | B | 9 | 編集の画面 | *
+editors/video_sequencer/preview | B | 9 | 題字と字幕の位置合わせ | *
+editors/video_sequencer/preview/controls | B | 9 | 題字の回転中心と吸着 | *
+editors/video_sequencer/preview/display | B | 9 | 白飛びと安全枠の確認 | *
+editors/video_sequencer/sequencer | B | 9 | 編集帯の段と移動 | *
+editors/video_sequencer/sequencer/sidebar | B | 9 | 軽い代用映像で編集する | *
+files | B | F | 章ごとのファイルをつなぐ参照、管理用の値 | *
+files/asset_libraries | B | F | 書斎の小物を棚分けして章をまたいで使う | *
+files/blend | B | F | 画像込みの保存、版の互換、見出し画像 | *
+files/import_export | V | 4 | 船の動きを保存して読み戻す | alembic usd
+files/import_export | V | 2 | 収集家の動きと体の受け渡し | bvh fbx fbx_legacy
+files/import_export | V | 1 | 小物と標本の形の受け渡し | obj ply stl
+files/import_export | V | 7 | 図面とスケッチを線のまま書き出し、題字の線画を読む | grease_pencil_pdf grease_pencil_svg svg_curve
+files/linked_libraries | V | 2 | 別ファイルの収集家を読み込み、章ごとに動きだけ変える | *
+files/media | B | 9 | 連番画像と最終動画の形式 | *
+getting_started | N | - | 入門の案内 | *
+getting_started/about | N | - | Blenderの紹介と使用許諾 | *
+getting_started/configuration | N | - | 最初の設定 | *
+getting_started/installing | N | - | インストール | *
+glossary | B | F | 指示書と採点で使う言葉の定義 | index
+grease_pencil | V | 0 | 絵コンテの線画の仕組み、複数コマの同時編集 | *
+grease_pencil/animation | V | 7 | 漫画の猫の動きの中割り | *
+grease_pencil/materials | V | 7 | 漫画の線と塗りの設定 | index properties
+grease_pencil/modes | B | 0 | 描く、直す、塗るの切り替え | index
+grease_pencil/modes/draw | H | 0 | 絵コンテを紙の面に描く | *
+grease_pencil/modes/draw/brushes | H | 0 | 鉛筆の線と色付け | *
+grease_pencil/modes/draw/tool_settings | H | 0 | 筆の太さと色 | *
+grease_pencil/modes/draw/tools | H | 0 | 枠、円、矢印、塗り、消し、中割り | *
+grease_pencil/modes/edit | H | 7 | 漫画の線の点を直す | *
+grease_pencil/modes/edit/tools | H | 7 | 漫画の輪郭をペンで直す | *
+grease_pencil/modes/object | V | 7 | 猫の写真風画像を線に変える | trace_image
+grease_pencil/modes/sculpting | H | 7 | 漫画の線を押して整える | *
+grease_pencil/modes/sculpting/tool_settings | H | 7 | 線を整える筆 | brush
+grease_pencil/modes/vertex_paint | H | 7 | 漫画の頬と空に色むらを塗る | *
+grease_pencil/modes/vertex_paint/tool_settings | H | 7 | 色むらの筆 | brush
+grease_pencil/modes/weight_paint | H | 7 | 漫画の猫の曲がる範囲を塗る | *
+grease_pencil/modes/weight_paint/tool_settings | H | 7 | 曲がる範囲の筆 | *
+grease_pencil/modifiers | V | 7 | 漫画の線に効果を重ねる | introduction
+grease_pencil/modifiers/color | V | 7 | 夜の場面の色替えと消え際 | *
+grease_pencil/modifiers/deform | V | 7 | 漫画の猫の骨、しなるしっぽ、手描きの揺れ、物に沿う線 | *
+grease_pencil/modifiers/edit | V | 7 | 線の質感、繰り返し再生、向きと近さで変わる太さ | *
+grease_pencil/modifiers/generate | V | 7 | 線が伸びて描かれる、点線の航路、3Dの船から抜く輪郭線 | *
+grease_pencil/properties | V | 7 | 線の層、前後のコマの透かし、重なり順 | *
+grease_pencil/visual_effects | V | 7 | 電源を入れた瞬間の光、渦、波、ドット化 | *
+interface | N | - | 画面の一般的な使い方 | *
+interface | B | F | 確認で見つけた不具合に印を付ける | annotate_tool
+interface/controls | N | - | 画面の部品 | *
+interface/controls/buttons | N | - | 画面の部品 | *
+interface/controls/nodes | B | F | ノードの整理とまとめ | *
+interface/controls/nodes/types/layout | B | F | ノードの見出しと線の整理 | *
+interface/controls/nodes/types/output | B | F | 比較用の出力の切り替え | *
+interface/controls/nodes/types/utilities | B | F | 型の自動変換に頼らない確認 | *
+interface/controls/nodes/types/utilities/bundles | B | 5 | 島の地形、道、家の情報を1本にまとめて渡す | index *
+interface/controls/nodes/types/utilities/closure | B | 5 | 家の作り方を差し替え部品として渡す | *
+interface/controls/templates | N | - | 画面の部品 | *
+interface/keymap | N | - | キー設定 | *
+interface/window_system | N | - | 窓や枠の使い方 | *
+modeling | V | 3 | 仕掛けの基準になる見えない印 | empties
+modeling | B | F | 形作りの入口 | introduction
+modeling/curves | V | 1 | 配管、コード、椅子の縁のひも | *
+modeling/curves/editing | V | 1 | 配管とコードの点と曲がり | *
+modeling/curves/properties | V | 1 | 配管の太さ、先細り、電灯のコード | active_spline geometry shape
+modeling/curves/properties | V | 3 | 玉が転がる線路 | path_animation
+modeling/curves/tools | H | 1 | コードの手描き調整 | *
+modeling/curves_new | V | 2 | 猫の毛と収集家の髪の元の線 | *
+modeling/curves_new/editing | V | 2 | 髪の分け目と長さ | *
+modeling/curves_new/tools | H | 2 | 前髪を手で描き足す | *
+modeling/geometry_nodes | V | 5 | 浮島の町を数値だけで作り替えられる仕組み | *
+modeling/geometry_nodes/attribute | V | 5 | 標高、湿り気、家の番号を地形に持たせて後で使う | *
+modeling/geometry_nodes/color | V | 5 | 標高で草、岩、雪の色が変わる。窓明かりの色温度 | *
+modeling/geometry_nodes/curve/operations | V | 5 | 坂道、手すり、塀、塗りつぶした看板 | *
+modeling/geometry_nodes/curve/primitives | V | 5 | 橋の弓形、灯台のらせん階段、星の旗、石畳の枠 | *
+modeling/geometry_nodes/curve/read | V | 5 | 坂道の長さと向きを読んで街灯を置く | *
+modeling/geometry_nodes/curve/sample | V | 5 | 路面電車が線路に沿って走る | *
+modeling/geometry_nodes/curve/topology | V | 5 | つたの前後の節の太さを続ける | *
+modeling/geometry_nodes/curve/write | V | 5 | 道の太さと傾き、滑らかさ | *
+modeling/geometry_nodes/generate | V | 5 | 桟橋の杭の並び、手すり、草の散らし | *
+modeling/geometry_nodes/geometry | V | 5 | 家の部品をまとめて1軒にする | *
+modeling/geometry_nodes/geometry/material | V | 5 | 屋根だけ色を替える | *
+modeling/geometry_nodes/geometry/operations | V | 5 | 土台の切り分け、家の複製、地形の起伏、計算結果の保存 | *
+modeling/geometry_nodes/geometry/read | V | 5 | 斜面の向きと番号で置き場所を決める | *
+modeling/geometry_nodes/geometry/sample | V | 5 | 家が地面に接し、つたが近い壁を探す | *
+modeling/geometry_nodes/geometry/selection | V | 5 | 崖、頂上、港だけを選ぶ | *
+modeling/geometry_nodes/geometry/write | V | 5 | 散らした物の番号と位置を決める | *
+modeling/geometry_nodes/grease_pencil | V | 5 | 島の古地図が線から地形に変わる | index
+modeling/geometry_nodes/grease_pencil/operations | V | 5 | 古地図の線を道に変える | *
+modeling/geometry_nodes/grease_pencil/read | V | 5 | 道の線だけを選ぶ | *
+modeling/geometry_nodes/grease_pencil/write | V | 5 | 古地図の線の色とにじみ | *
+modeling/geometry_nodes/hair/deformation | V | 2 | 猫の毛の縮れ、寝ぐせ、椅子に触れた毛のつぶれ | *
+modeling/geometry_nodes/hair/generation | V | 2 | 猫の全身に毛を増やす | *
+modeling/geometry_nodes/hair/guides | V | 2 | 猫の毛束、収集家の三つ編みのひげと巻き毛 | *
+modeling/geometry_nodes/hair/read | V | 2 | 毛先だけ白くする | *
+modeling/geometry_nodes/hair/utility | V | 2 | 動いても毛が肌から離れない | *
+modeling/geometry_nodes/hair/write | V | 2 | 毛の先細り | *
+modeling/geometry_nodes/input/constant | B | 5 | 島の調整項目 | *
+modeling/geometry_nodes/input/gizmo | B | 5 | 島の高さ、灯台の角度、町の位置のつまみ | *
+modeling/geometry_nodes/input/import | V | 5 | 店の名前、人口、地形、雲を外部の資料から読む | *
+modeling/geometry_nodes/input/scene | V | 5 | カメラから遠い家を簡略にする。旗と灯台の時間変化 | *
+modeling/geometry_nodes/input/scene | B | 5 | 編集中のカーソルと表示の位置 | 3d_cursor mouse_position viewport_transform is_viewport
+modeling/geometry_nodes/instances | V | 5 | 同じ窓、石、木を向きと大きさを変えて並べる | *
+modeling/geometry_nodes/mesh/operations | V | 5 | 家の壁に窓を開け、屋根を押し出し、道を地形から取り出す | *
+modeling/geometry_nodes/mesh/primitives | V | 5 | 家、塔、樽の元の形 | *
+modeling/geometry_nodes/mesh/read | V | 5 | 平らな面を広場に、最短の道を坂道にする。崖の縁を見つける | *
+modeling/geometry_nodes/mesh/sample | V | 5 | 看板と窓明かりを壁に貼る | *
+modeling/geometry_nodes/mesh/topology | V | 5 | 壁の角ごとに柱を立てる | *
+modeling/geometry_nodes/mesh/uv | V | 5 | 自動で作った家にも壁の模様を貼る | *
+modeling/geometry_nodes/mesh/write | V | 5 | 丸屋根は丸く、壁は平らに見せる | *
+modeling/geometry_nodes/normals | V | 5 | 家の角を角のまま見せる | *
+modeling/geometry_nodes/output | B | 5 | 途中の値の確認と、条件不足の警告 | *
+modeling/geometry_nodes/point | V | 5 | 木、草、雲の粒を重ならずに置く | *
+modeling/geometry_nodes/simulation | V | 5 | 旗と洗濯物が風になびき、つたが伸びる | cloth_dynamics hair_dynamics collider custom_effector custom_force set_effector simulation_zone xpbd_solver
+modeling/geometry_nodes/texture | V | 5 | 地形の起伏、石畳、畑、岩の割れ目 | *
+modeling/geometry_nodes/utilities | V | 5 | 家ごとに階数と窓の数を変え、階段を段数だけ繰り返す | *
+modeling/geometry_nodes/utilities/bundle | B | 5 | 家1軒の設定をひとまとめに渡す | *
+modeling/geometry_nodes/utilities/closure | B | 5 | 店と民家の作り方を差し替える | *
+modeling/geometry_nodes/utilities/deprecated | B | 5 | 旧式の回転を今の方式に直す | *
+modeling/geometry_nodes/utilities/field | V | 5 | 積み木の高さの合計、町のまとまり、地形の平均 | *
+modeling/geometry_nodes/utilities/list | V | 5 | 店の名前の一覧を並べ替えて看板に割り当てる | *
+modeling/geometry_nodes/utilities/math | V | 5 | 標高の段々、家の間隔、ランダムの固定 | *
+modeling/geometry_nodes/utilities/matrix | V | 5 | 斜面ごとの傾きに家を合わせる | *
+modeling/geometry_nodes/utilities/rotation | V | 5 | 家を道へ向け、風車を回す | *
+modeling/geometry_nodes/utilities/sound | V | 5 | 雷の音に合わせて窓明かりが瞬く | *
+modeling/geometry_nodes/utilities/text | V | 5 | 看板の文字を作り、英字の大小と空白をそろえる | *
+modeling/geometry_nodes/utilities/vector | V | 5 | 円形の港、波、遠近に合わせた細かさ | *
+modeling/geometry_nodes/volume/operations | V | 5 | 島の底の岩を溶けたように丸め、洞窟をくり抜く | *
+modeling/geometry_nodes/volume/primitives | V | 5 | 島を包む雲の元 | *
+modeling/geometry_nodes/volume/read | V | 5 | 読み込んだ雲の濃さ | *
+modeling/geometry_nodes/volume/sample | V | 5 | 雲を渦の向きに流す | *
+modeling/geometry_nodes/volume/write | V | 5 | 雲の濃さを保存して素材へ渡す | *
+modeling/meshes | V | 1 | 部屋と家具の形、絵はがき、壊れた面の点検 | *
+modeling/meshes | V | 6 | 彫った竜を動かせる少ない面で張り直す | retopology
+modeling/meshes/editing | V | 1 | 家具の形作り | *
+modeling/meshes/editing/edge | V | 1 | 扉のへこみ、椅子の縁、ねじ、支えの線 | *
+modeling/meshes/editing/face | V | 1 | 引き出し、鏡板、ランプのかさ、扇風機の網 | *
+modeling/meshes/editing/mesh | V | 1 | 棚の切り欠き、椅子の左右対称、部品の分離 | *
+modeling/meshes/editing/mesh/transform | V | 1 | 座面の丸み、曲がった取っ手、石の不ぞろい | *
+modeling/meshes/editing/vertex | V | 1 | 鞄の金具の追従、額の角、布端のほつれ | *
+modeling/meshes/properties | B | 1 | 布と模様に使うデータの整理 | *
+modeling/meshes/properties/vertex_groups | B | 1 | 布の留め位置と重みの範囲 | *
+modeling/meshes/selecting | B | 1 | 扉の面、縁、同じ形をまとめて選ぶ | *
+modeling/meshes/tools | V | 1 | 壁の押し出し、丸テーブルの回転体、欠けた面の描き足し | *
+modeling/meshes/uv | V | 6 | 竜のうろこの絵を貼る | *
+modeling/meshes/uv/tools | H | 6 | うろこの貼り込みの伸びを直す | *
+modeling/meshes/uv/unwrapping | V | 6 | 竜を腹側の切れ目で開く | *
+modeling/meshes/uv/workflows | V | 6 | 頭と胴で画像を分けて細部を残す | *
+modeling/metas | V | 3 | ろうそくの垂れたろうと、床で合わさるインクのしずく | *
+modeling/modifiers | V | 1 | 家具を後から直せる順番で組み立てる | *
+modeling/modifiers/deform | V | 3 | ゴム玉、丸まる紙、たわむ板、旗、つぶれる箱 | cast curve lattice simple_deform wave warp hooks smooth laplacian_smooth
+modeling/modifiers/deform | V | 2 | 収集家の体、太った猫の腹、服のしわ | armature corrective_smooth mesh_deform surface_deform shrinkwrap laplacian_deform
+modeling/modifiers/deform | V | 1 | 暖炉の石の凹凸 | displace
+modeling/modifiers/deform | V | 4 | 嵐の雲のちぎれ | volume_displace
+modeling/modifiers/generate | V | 1 | 椅子の対称、壁の厚み、瓶の回転体、鋲の列、網の枠 | array array_legacy bevel booleans curve_to_tube mirror screw skin solidify subdivision_surface weld wireframe scatter_on_surface edge_split triangulate
+modeling/modifiers/generate | V | 3 | 仕掛けの最後に組み上がる箱の塔 | build mask
+modeling/modifiers/generate | V | 6 | 竜の細部、遠景用の軽い竜、張り直し | multiresolution decimate remesh
+modeling/modifiers/generate | V | 4 | 雲を形から作り、氷の塊へ戻す | mesh_to_volume volume_to_mesh
+modeling/modifiers/modify | V | 1 | 絵はがきと壁紙の貼り込み、近くほど濃いほこり | data_transfer uv_project uv_warp weight_edit weight_mix weight_proximity
+modeling/modifiers/modify | V | 4 | 保存した帆と船の動きを読む | mesh_cache mesh_sequence_cache
+modeling/modifiers/normals | V | 1 | 扉の縁と平らな面の見え方 | *
+modeling/modifiers/physics | V | 3 | 割れる瓶、布、軟らかい玉、粒子が置く破片 | cloth collision explode particle_instance particle_system soft_body dynamic_paint
+modeling/modifiers/physics | V | 4 | 嵐の海とこぼれる水 | ocean fluid
+modeling/point_cloud | V | 4 | 波しぶきと雨粒の点の群れ | *
+modeling/surfaces | V | 4 | 船体のなめらかな曲面 | *
+modeling/surfaces/editing | V | 4 | 船首の反り | *
+modeling/surfaces/properties | V | 4 | 船体の重みと細かさ | *
+modeling/texts | V | 1 | 本の題名、標本の札、瓶のラベル | *
+modeling/transform | B | F | 寸法どおりの配置 | *
+modeling/volumes | V | 4 | 読み込んだ嵐の雲 | *
+movie_clip | V | 8 | 天気予報の撮影風素材 | movie_clips
+movie_clip/masking | V | 8 | 放送員の手の前後を分ける輪郭 | *
+movie_clip/tracking | V | 8 | 追跡の誤差を見て悪い点を外す | *
+movie_clip/tracking/clip | V | 8 | スタジオの標識を追う | *
+movie_clip/tracking/clip/editing | V | 8 | カメラの動きの復元と床の向き合わせ | *
+movie_clip/tracking/clip/sidebar | B | 8 | 追跡の拡大表示 | *
+movie_clip/tracking/clip/sidebar/stabilization | V | 8 | 手ぶれの補正 | *
+movie_clip/tracking/clip/sidebar/track | V | 8 | レンズの設定、動く箱と平らな板の追跡 | *
+movie_clip/tracking/clip/toolbar | V | 8 | カメラの動きの計算 | *
+physics | V | 3 | 仕掛け全体の計算順、衝突、結果の保存 | *
+physics/cloth | V | 1 | カーテン、毛布、食卓の布 | *
+physics/cloth/settings | V | 1 | 布の重さ、曲がりにくさ、留め方、空気で膨らむ座面 | index *
+physics/dynamic_paint | V | 3 | 猫の足跡、ぬれ跡、水面の輪 | *
+physics/fluid | V | 3 | 倒れたインク瓶と、ろうそくの煙 | *
+physics/fluid/type | V | 3 | インクの出口と、流れを止める皿 | *
+physics/fluid/type/domain | V | 3 | インクと煙の計算範囲と保存 | *
+physics/fluid/type/domain/gas | V | 3 | ろうそくの煙の細かい渦 | *
+physics/fluid/type/domain/liquid | V | 3 | インクのねばり、表面、しぶき | *
+physics/forces | V | 3 | 瓶の中だけ重力を変える | *
+physics/forces/force_fields | V | 3 | 仕掛けに働く見えない力 | introduction
+physics/forces/force_fields/types | V | 3 | 扇風機の風、磁石、ばねの力、弾き飛ばす力、水の抵抗 | wind magnetic harmonic force drag charge lennard_jones
+physics/forces/force_fields/types | V | 4 | 竜巻、乱れた雲、鳥の群れの反応、流れる泡 | vortex turbulence boid curve_guide fluid_flow texture
+physics/particles | V | 3 | 割れた瓶の粉と、舞い上がるほこり | introduction particle_system_panel
+physics/particles | H | 2 | 猫の古い首輪の毛を手でとかす | mode
+physics/particles | V | 4 | 雨の濃い所と薄い所を模様で決める | texture_influence
+physics/particles/emitter | V | 4 | 雨、しぶき、泡の出方と見え方 | *
+physics/particles/emitter/physics | V | 4 | カモメの群れ、魚の群れ、雨、しずく、集まって船になる光の粒 | *
+physics/particles/hair | V | 1 | 敷物のふさと猫の首輪の毛 | *
+physics/rigid_body | V | 3 | 本のドミノ倒しと玉の落下 | *
+physics/rigid_body/constraints | V | 3 | 仕掛けのつなぎ目 | introduction
+physics/rigid_body/constraints/types | V | 3 | ちょうつがい、滑り台、振り子、ばね、回る軸、壊れる留め具 | *
+physics/rigid_body/properties | V | 3 | 玉と本の重さ、摩擦、弾み | *
+physics/soft_body | V | 3 | ゴム玉と揺れる吊り輪 | *
+physics/soft_body/forces | V | 3 | ゴム玉の張りと空気抵抗 | *
+physics/soft_body/settings | V | 3 | ゴム玉の硬さと自分同士の衝突 | *
+render | V | 1 | 全景と寄りのカメラ | cameras
+render | B | F | 章ごとに描画の方式を選ぶ | introduction render_engines
+render/color_management | V | 1 | 夕日からランプまで明暗が残る表示 | color_spaces displays_views
+render/color_management | B | 9 | 最終動画の色を別の画面でも保つ | opencolorio system_configuration
+render/cycles | V | 1 | 書斎の光、素材、外の空 | light_settings material_settings world_settings index
+render/cycles | V | 6 | 竜の彫りを画像に焼き付ける | baking
+render/cycles | B | 9 | このPCのGPUで描く | gpu_rendering
+render/cycles/object_settings | V | 5 | 浮島を360度で写す特殊カメラ | cameras
+render/cycles/object_settings | V | 1 | ガラスの影と、映り込みにだけ出る物 | object_data
+render/cycles/optimizations | B | 9 | ノイズと時間を減らす | *
+render/cycles/osl | V | 5 | ガラス玉のゆがみを持つ自作カメラ | camera
+render/cycles/osl | V | 5 | ガラス玉の虹色をスクリプトで作る | index
+render/cycles/render_settings | B | 9 | 描画の品質と時間 | film light_paths performance sampling simplify index
+render/cycles/render_settings | V | 2 | 猫の毛の見え方 | hair
+render/cycles/render_settings | V | 1 | 扇風機の羽根のぶれ、石の細かい凹凸 | motion_blur subdivision
+render/cycles/render_settings | V | 4 | 嵐の雲の濃さと段差 | volumes
+render/cycles/render_settings | V | 7 | 机の上のスケッチを部屋の光の中に写す | grease_pencil
+render/eevee | V | 7 | テレビの中の人形アニメ | index *
+render/eevee/light_probes | V | 7 | 人形アニメの床の反射と部屋の照り返し | *
+render/eevee/limitations | B | 7 | 書斎と同じ素材を使うときの違いの点検 | *
+render/eevee/object_settings | V | 7 | 人形アニメの影と反射の有無 | *
+render/eevee/render_settings | V | 7 | 人形アニメの毛、ぼけ、霧、反射、ぶれ | *
+render/freestyle | V | 7 | 仕掛けの設計図を線だけで描く | introduction material render
+render/freestyle | V | 7 | 設計図の線の選び方をスクリプトで決める | python
+render/freestyle/view_layer | V | 7 | 見える輪郭と隠れた線を別に描く | *
+render/freestyle/view_layer/line_style | V | 7 | 実線、破線、インクの質感 | *
+render/freestyle/view_layer/line_style/modifiers/alpha | V | 7 | 奥の線を薄くする。描き始めをかすれさせる | *
+render/freestyle/view_layer/line_style/modifiers/color | V | 7 | 部品と距離で線の色を変える | *
+render/freestyle/view_layer/line_style/modifiers/geometry | V | 7 | はみ出す製図線、震え、角ばり、波線 | *
+render/freestyle/view_layer/line_style/modifiers/thickness | V | 7 | 手前と曲がり角の線を太くする | *
+render/layers | V | 8 | 影だけ受ける床、層ごとの素材替え、光と奥行きの分け出し | *
+render/lights | V | 1 | 夕日、ランプ、暖炉、特定の標本だけを照らす光 | *
+render/materials | V | 1 | 家具の素材の割り当てと使い回し | assignment introduction settings
+render/materials | B | 1 | 素材の見本表示 | preview
+render/materials | V | 7 | 素材ごとの漫画の輪郭線 | line_art
+render/materials/components | V | 1 | 表面、中身の色、凹凸の組み合わせ | *
+render/materials/legacy_textures | V | 4 | 海図と、粒子や変形に使う旧式の模様 | *
+render/materials/legacy_textures/types | V | 4 | 海図の紙、波のむら、雨の濃淡 | *
+render/output | B | 9 | 連番の書き出しと再生確認 | *
+render/output/audio | V | 3 | 転がる玉から聞こえ、通り過ぎると変わる音 | *
+render/output/properties | B | 9 | 画面の大きさ、範囲、保存先、書き込む情報 | *
+render/output/properties/stereoscopy | V | 5 | 浮島の立体視版 | *
+render/shader_nodes | B | 1 | 素材の使い回し部品 | *
+render/shader_nodes/color | V | 1 | 本の色違い、炎の色、壁紙の色あせ | blackbody bright_contrast color_ramp combine_color gamma hue_saturation invert_color mix rgb_curves rgb_to_bw separate_color light_falloff
+render/shader_nodes/color | V | 5 | ガラス玉の虹 | wavelength
+render/shader_nodes/color | V | 7 | 人形アニメの段のある影 | shader_to_rgb
+render/shader_nodes/displacement | V | 1 | 革の型押しと石の凹凸 | bump displacement normal_map
+render/shader_nodes/displacement | V | 6 | 竜の反ったとげとうろこ | vector_displacement
+render/shader_nodes/input | V | 1 | 溝の汚れ、塗装の欠け、ガラスの反射、本ごとの色 | ao attribute bevel fresnel geometry layer_weight light_path object_info raycast tangent texture_coordinate uv_map
+render/shader_nodes/input | V | 2 | 毛先の色 | hair_info
+render/shader_nodes/input | V | 4 | 雨粒の寿命、しぶきの大きさ、雲の濃さ、遠くのかすみ | particle_info point_info volume_info camera_data scene_time
+render/shader_nodes/input | V | 6 | 竜に塗った色 | vertex_color
+render/shader_nodes/input | V | 7 | 設計図の網目の線 | wireframe
+render/shader_nodes/input/constant | B | 1 | 素材の調整値 | *
+render/shader_nodes/output | V | 1 | 素材、光、空への接続と、合成用の層 | *
+render/shader_nodes/shader | V | 1 | 木、布、革、金属、ガラス、電球、カーテン、もや | add background diffuse emission glass glossy metallic mix principled refraction sheen translucent transparent volume_absorption volume_coefficients
+render/shader_nodes/shader | V | 2 | 猫の毛、収集家の髪と肌 | hair hair_principled sss
+render/shader_nodes/shader | V | 4 | 嵐の雲と稲光 | volume_principled volume_scatter
+render/shader_nodes/shader | V | 5 | 書斎からガラス玉の中の世界へ抜ける窓 | ray_portal
+render/shader_nodes/shader | V | 7 | 人形アニメの漫画風の面 | toon specular_bsdf
+render/shader_nodes/shader | V | 8 | 合成で抜く穴 | holdout
+render/shader_nodes/textures | V | 1 | れんが、タイル、木目、壁紙、空、ランプの配光 | *
+render/shader_nodes/utilities | B | 1 | 素材の切り替え、繰り返し、差し替え、スクリプト | *
+render/shader_nodes/utilities/bundle | B | 1 | 素材の設定をまとめて渡す | *
+render/shader_nodes/utilities/math | V | 1 | 汚れとつやの範囲 | *
+render/shader_nodes/utilities/vector | V | 1 | 木目と壁紙の向き、丸い敷物の柄 | *
+render/workbench | V | 7 | 設計図の部品を色分けした断面図 | index *
+scene_layout/collections | B | F | 章と部屋ごとの物の整理 | *
+scene_layout/object | B | F | 物の種類、原点、選択 | *
+scene_layout/object/editing | B | F | 親子、複製、変換、吸着、片付け | *
+scene_layout/object/editing/link_transfer | B | F | 貼り込みと重みを似た形へ移す | *
+scene_layout/object/editing/relations | B | F | 主役の小物だけ独立させる | *
+scene_layout/object/editing/transform | B | F | 家具をそろえて並べ、本を少しずつ傾ける | *
+scene_layout/object/editing/transform/control | B | F | 寸法を数値で入れる | *
+scene_layout/object/properties | V | 7 | 設計図の輪郭線に入れる物と外す物 | line_art
+scene_layout/object/properties | B | F | 表示と親子関係の点検 | display relations transforms visibility
+scene_layout/object/properties/instancing | V | 1 | 窓の外の建物と、鏡板の飾りを面や点に並べる | index *
+scene_layout/object/tools | B | F | 大きさの調整 | *
+scene_layout/scene | B | F | 章ごとの場面、単位、重力、音の設定 | *
+sculpt_paint | H | 6 | 竜を彫る、塗る | *
+sculpt_paint/brush | H | 6 | 彫る筆の強さ、ぼかし、模様、線のなめらかさ | *
+sculpt_paint/curves_sculpting | H | 2 | 収集家の髪をとかす | *
+sculpt_paint/curves_sculpting/brushes | H | 2 | 髪を足す、切る、ふくらませる、つまむ | *
+sculpt_paint/sculpting | H | 6 | 竜の頭を彫る | index *
+sculpt_paint/sculpting/brushes | H | 6 | 竜の骨格、筋肉、しわ、うろこ、ひれのひだ、ポーズ | *
+sculpt_paint/sculpting/editing | H | 6 | 頭、首、ひれを分けて彫る | *
+sculpt_paint/sculpting/introduction | H | 6 | 大きな形から細部へ進み、ひれは布として曲げる | *
+sculpt_paint/sculpting/tool_settings | H | 6 | 左右対称と面の細かさ | *
+sculpt_paint/sculpting/tools | H | 6 | 口を切り開き、首の切断面を平らにし、全体のざらつきを付ける | *
+sculpt_paint/texture_paint | H | 6 | 竜の腹の模様と苔 | *
+sculpt_paint/texture_paint/tool_settings | H | 6 | 模様の型紙、左右対称、塗る画像の選択 | *
+sculpt_paint/vertex_paint | H | 6 | くぼみの汚れと背びれの色 | *
+sculpt_paint/vertex_paint/tool_settings | H | 6 | 背びれの色の筆 | *
+sculpt_paint/weight_paint | H | 2 | 猫の関節の曲がる範囲 | *
+sculpt_paint/weight_paint/tool_settings | H | 2 | 関節の塗りの左右対称と合計の調整 | index *
+troubleshooting | B | F | 落ちたとき、起動しないとき、スクリプト失敗時に見る | crash recover startup python 3d_view
+troubleshooting | N | - | 不具合の報告と通信の設定 | network report_bug
+troubleshooting/gpu | N | - | GPUの故障時の案内 | *
+troubleshooting/gpu/_common | N | - | GPUの故障時の案内 | *
+troubleshooting/gpu/_common | B | F | ノートPCで正しいGPUが使われているかの確認 | laptops
+troubleshooting/gpu/apple | N | - | このPCでは使わない機種 | *
+troubleshooting/gpu/linux | N | - | このPCでは使わないOS | *
+troubleshooting/gpu/windows | B | F | このPCのGPUドライバーの確認 | nvidia
+troubleshooting/gpu/windows | N | - | このPCでは使わない機種 | amd intel other
+video_editing | V | 9 | 章を1本の映画につなぐ | sequencer_scene
+video_editing/edit/montage | V | 9 | カットの長さ、重なり、まとめ | *
+video_editing/edit/montage/modifiers | V | 9 | カットごとの色合わせと、嵐の場面の音の響き | index *
+video_editing/edit/montage/modifiers/camera_lens_effects | V | 9 | 題名の場面を古いフィルム風にする | *
+video_editing/edit/montage/modifiers/creative | V | 9 | 回想の色と、全体の仕上げ | *
+video_editing/edit/montage/strips | V | 9 | 場面、動画、静止画、切り抜き、音、題字をつなぐ | *
+video_editing/edit/montage/strips/effects | V | 9 | 稲妻の重ね、字幕の影、早送り、複数カメラの切り替え | *
+video_editing/edit/montage/strips/transitions | V | 9 | 書斎から瓶へ溶けるつなぎと、本のページ風のふき取り | index *
+video_editing/setup | B | 9 | 編集用ファイルと素材の置き場所 | *
+video_editing/storyboarding | V | 0 | 絵コンテを仮の音と並べて長さを決める | index *

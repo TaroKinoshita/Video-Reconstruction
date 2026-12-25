@@ -1,4 +1,4 @@
-"""kq.py search "words" | get ID [ID ID] | evidence REF : Blender knowledge from the shell.
+"""kq.py search "words" [--lighting-setup=studio_key_fill] | get ID [ID ID] | evidence REF.
 GPT's corpus through vrecon.knowledge_mcp.Knowledge (scope fixed to Blender 5.2.0, CYCLES), plus the Claude-made
 cards from good sample scenes in scripts/knowledge/sample_cards/ (IDs "sample:NAME"; each rendered and looked at)."""
 import json, re, sys
@@ -14,6 +14,11 @@ SC = {"sample:" + p.stem: p.read_text("utf-8") for p in sorted((R / "scripts/kno
 k = Knowledge(); S = {"blender_version": "5.2.0", "engine": "CYCLES"}
 c, a = sys.argv[1], sys.argv[2:]
 F = {f for f in a if f.startswith("--")}; a = [w for w in a if not w.startswith("--")]
+lighting = [flag.split('=', 1)[1] for flag in F if flag.startswith('--lighting-setup=')]
+if len(lighting) > 1:
+    sys.exit('Supply at most one --lighting-setup value.')
+if lighting:
+    S['lighting_setup'] = lighting[0]
 if c == "search":  # --recipe: full card of the top hit; --workflow: the ordered related cards when the hit is in one
     r = k.call("blender_knowledge_search", {"query": " ".join(a), "scope": S, "limit": 4,
                                             "include_recipe": "--recipe" in F, "include_workflow": "--workflow" in F})

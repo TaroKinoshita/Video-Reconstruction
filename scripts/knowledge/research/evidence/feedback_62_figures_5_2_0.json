@@ -1,0 +1,13 @@
+{
+  "scope": "Blender 5.2 documentation review",
+  "manual_figure_sha256": {
+    "editors_graph-editor_introduction_markers.png": "2c02619567bca6c4c05289cf16e18d5f6da40ef54cbd4b5c47625f439d652a98",
+    "editors_timeline_header.png": "0137c1b897a30a7a87e4eb265a091ba0ffbad88993dce121f9d165f9096272ad",
+    "editors_timeline_interface.png": "517ac2dea46ce60686b063927d663d172c8d6a98a54f56bb3221a8ebef37ab65",
+    "render_output_properties_frame_range_panel.png": "3ffe06f5b3d657941cff63604cee3bef0585882f7271bce9af8adfdd404875e7"
+  },
+  "manual_contact_sheets": {
+    "manual_frame_range.png": "3ffe06f5b3d657941cff63604cee3bef0585882f7271bce9af8adfdd404875e7",
+    "manual_timeline.png": "0ffa025bcf9b7fb87810b940a87cb2dbb6ee9ace3ea9131286b94397b73d941e"
+  }
+}

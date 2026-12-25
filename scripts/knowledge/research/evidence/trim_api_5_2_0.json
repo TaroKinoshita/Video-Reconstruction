@@ -1,0 +1,305 @@
+{
+  "version": "5.2.0 LTS",
+  "nodes": {
+    "GeometryNodeTrimCurve": [
+      {
+        "mode": "FACTOR",
+        "inputs": [
+          {
+            "name": "Curve",
+            "identifier": "Curve",
+            "type": "GEOMETRY",
+            "enabled": true,
+            "unavailable": false,
+            "value": null
+          },
+          {
+            "name": "Selection",
+            "identifier": "Selection",
+            "type": "BOOLEAN",
+            "enabled": true,
+            "unavailable": false,
+            "value": true
+          },
+          {
+            "name": "Start",
+            "identifier": "Start",
+            "type": "VALUE",
+            "enabled": true,
+            "unavailable": false,
+            "value": 0
+          },
+          {
+            "name": "End",
+            "identifier": "End",
+            "type": "VALUE",
+            "enabled": true,
+            "unavailable": false,
+            "value": 1
+          },
+          {
+            "name": "Start",
+            "identifier": "Start_001",
+            "type": "VALUE",
+            "enabled": false,
+            "unavailable": true,
+            "value": 0
+          },
+          {
+            "name": "End",
+            "identifier": "End_001",
+            "type": "VALUE",
+            "enabled": false,
+            "unavailable": true,
+            "value": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Curve",
+            "type": "GEOMETRY"
+          }
+        ]
+      },
+      {
+        "mode": "LENGTH",
+        "inputs": [
+          {
+            "name": "Curve",
+            "identifier": "Curve",
+            "type": "GEOMETRY",
+            "enabled": true,
+            "unavailable": false,
+            "value": null
+          },
+          {
+            "name": "Selection",
+            "identifier": "Selection",
+            "type": "BOOLEAN",
+            "enabled": true,
+            "unavailable": false,
+            "value": true
+          },
+          {
+            "name": "Start",
+            "identifier": "Start",
+            "type": "VALUE",
+            "enabled": false,
+            "unavailable": true,
+            "value": 0
+          },
+          {
+            "name": "End",
+            "identifier": "End",
+            "type": "VALUE",
+            "enabled": false,
+            "unavailable": true,
+            "value": 1
+          },
+          {
+            "name": "Start",
+            "identifier": "Start_001",
+            "type": "VALUE",
+            "enabled": true,
+            "unavailable": false,
+            "value": 0
+          },
+          {
+            "name": "End",
+            "identifier": "End_001",
+            "type": "VALUE",
+            "enabled": true,
+            "unavailable": false,
+            "value": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Curve",
+            "type": "GEOMETRY"
+          }
+        ]
+      }
+    ],
+    "GeometryNodeReverseCurve": [
+      {
+        "mode": null,
+        "inputs": [
+          {
+            "name": "Curve",
+            "identifier": "Curve",
+            "type": "GEOMETRY",
+            "enabled": true,
+            "unavailable": false,
+            "value": null
+          },
+          {
+            "name": "Selection",
+            "identifier": "Selection",
+            "type": "BOOLEAN",
+            "enabled": true,
+            "unavailable": false,
+            "value": true
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Curve",
+            "type": "GEOMETRY"
+          }
+        ]
+      }
+    ],
+    "GeometryNodeCurveLength": [
+      {
+        "mode": null,
+        "inputs": [
+          {
+            "name": "Curve",
+            "identifier": "Curve",
+            "type": "GEOMETRY",
+            "enabled": true,
+            "unavailable": false,
+            "value": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Length",
+            "type": "VALUE"
+          }
+        ]
+      }
+    ],
+    "GeometryNodeSplineLength": [
+      {
+        "mode": null,
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "Length",
+            "type": "VALUE"
+          },
+          {
+            "name": "Point Count",
+            "type": "INT"
+          }
+        ]
+      }
+    ],
+    "GeometryNodeCurveEndpointSelection": [
+      {
+        "mode": null,
+        "inputs": [
+          {
+            "name": "Start Size",
+            "identifier": "Start Size",
+            "type": "INT",
+            "enabled": true,
+            "unavailable": false,
+            "value": 1
+          },
+          {
+            "name": "End Size",
+            "identifier": "End Size",
+            "type": "INT",
+            "enabled": true,
+            "unavailable": false,
+            "value": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Selection",
+            "type": "BOOLEAN"
+          }
+        ]
+      }
+    ],
+    "GeometryNodeInputSplineCyclic": [
+      {
+        "mode": null,
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "Cyclic",
+            "type": "BOOLEAN"
+          }
+        ]
+      }
+    ],
+    "GeometryNodeSetSplineCyclic": [
+      {
+        "mode": null,
+        "inputs": [
+          {
+            "name": "Curve",
+            "identifier": "Geometry",
+            "type": "GEOMETRY",
+            "enabled": true,
+            "unavailable": false,
+            "value": null
+          },
+          {
+            "name": "Selection",
+            "identifier": "Selection",
+            "type": "BOOLEAN",
+            "enabled": true,
+            "unavailable": false,
+            "value": true
+          },
+          {
+            "name": "Cyclic",
+            "identifier": "Cyclic",
+            "type": "BOOLEAN",
+            "enabled": true,
+            "unavailable": false,
+            "value": false
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Curve",
+            "type": "GEOMETRY"
+          }
+        ]
+      }
+    ]
+  },
+  "name_lookup_check": {
+    "name_lookup_end": "End_001",
+    "name_lookup_start": "Start_001",
+    "ordered": [
+      {
+        "name": "Curve",
+        "identifier": "Curve",
+        "unavailable": false
+      },
+      {
+        "name": "Selection",
+        "identifier": "Selection",
+        "unavailable": false
+      },
+      {
+        "name": "Start",
+        "identifier": "Start",
+        "unavailable": true
+      },
+      {
+        "name": "End",
+        "identifier": "End",
+        "unavailable": true
+      },
+      {
+        "name": "Start",
+        "identifier": "Start_001",
+        "unavailable": false
+      },
+      {
+        "name": "End",
+        "identifier": "End_001",
+        "unavailable": false
+      }
+    ]
+  }
+}

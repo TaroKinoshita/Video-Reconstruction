@@ -1,0 +1,107 @@
+{
+  "version": "5.2.0 LTS",
+  "engine": "CYCLES",
+  "resolution": [
+    640,
+    480
+  ],
+  "reopened": true,
+  "radius_m": 0.0019,
+  "profile_resolution": 10,
+  "expected_path_edges": {
+    "perimeter": 160,
+    "inset": 144
+  },
+  "results": {
+    "plain": {
+      "profile_faces": 0,
+      "profile_vertices": 0,
+      "z_span_m": 0,
+      "x_span_m": 0
+    },
+    "perimeter": {
+      "profile_faces": 1600,
+      "profile_vertices": 1600,
+      "x_span_m": 0.5637757480144501,
+      "z_span_m": 0.24497288465499878
+    },
+    "inset": {
+      "profile_faces": 1440,
+      "profile_vertices": 1440,
+      "x_span_m": 0.5077739059925079,
+      "z_span_m": 0.20990531146526337
+    }
+  },
+  "flat_inset": {
+    "profile_faces": 1440,
+    "profile_vertices": 1440,
+    "x_span_m": 0.5077999830245972,
+    "z_span_m": 0.0036140084266662598
+  },
+  "restored": {
+    "profile_faces": 1440,
+    "profile_vertices": 1440,
+    "x_span_m": 0.5077739059925079,
+    "z_span_m": 0.20990531146526337
+  },
+  "records": [
+    {
+      "case": "plain",
+      "image": "runs/knowledge_pilot/feedback_48/plain.png",
+      "sha256": "bdefcab39a03a33b56a4ab03cb1fc9adc7dbcb5283a1b28e7aba9a2ede7828e3",
+      "render_invocations": 1
+    },
+    {
+      "case": "perimeter",
+      "image": "runs/knowledge_pilot/feedback_48/perimeter.png",
+      "sha256": "41fd6292c2a104c72416577302004ff229678d2e5604574c6a03b25949d982e4",
+      "render_invocations": 1
+    },
+    {
+      "case": "inset",
+      "image": "runs/knowledge_pilot/feedback_48/inset.png",
+      "sha256": "e9079cd377a55f8db48fd782540b903c88783d305bef04ea040b0f9da7586593",
+      "render_invocations": 1
+    }
+  ],
+  "blend_sha256": "0e1adff9e0854e2218578fb1d923e0ceee890646759d9b44ee21fc4335589a83",
+  "script_sha256": "7df74b59a43886283328ba4b4939de4d66c4c5845d30d22ae544dfb76d2265d3",
+  "visual_reading": "The selected inset edge loop retains a visible cloth margin and follows the deformed surface.",
+  "manual_figure_sha256": {
+    "modeling_geometry-nodes_corners-of-edge_explanation.png": "be382176f6f2fc0b057eb6d0eb2b5b0d03d0c9b0d8e2bc4b077892b8731dc8aa",
+    "node-types_GeometryNodeCornersOfEdge.webp": "1a05ec54baa07b851e4663b8f759af7728ab9eef9e9313e183a27606752d60f3",
+    "node-types_GeometryCornersOfFace.webp": "a96b24f6743c6a43923d7d89e97a5bfe8c7654c491493c57b9d25b0cf8b3fb0d",
+    "node-types_GeometryNodeCornersOfVertex.webp": "c3980c2f966eb4a529cf7254c451bca923cae1120e6e90133c41a2e71e2efdef",
+    "node-types_GeometryNodeEdgesOfCorner.webp": "3433621d9d42a18f9f30587a2b68f124564cd12c4e50c78c35b2cf7353fb7e46",
+    "modeling_geometry-nodes_mesh_topology_edges-of-vertex_example-result.png": "3e947b921ff2331611146bfbbf38e79c2a95cca31ce3f7bd55417225d3d8d0ff",
+    "modeling_geometry-nodes_mesh_topology_edges-of-vertex_example-setup.png": "08d5065d4de6ff1ad6dfa2d154e8c16222d7d52b0b91ac69acc217ee8b31ec3f",
+    "node-types_GeometryNodeEdgesOfVertex.webp": "a7f702ec2ef90b1aab10dece35a5282b38d2d46a1377358874e7011b42a90851",
+    "node-types_GeometryNodeFaceOfCorner.webp": "a82b62aa8e63435eff20c05a9d1df8638520f53c946096ca49cbbedc6418fd17",
+    "node-types_GeometryNodeOffsetCornerInFace.webp": "c51a7d6620a227bc215a65635c55db350c70326d1a974d0a76a2470ee8ddca28",
+    "node-types_GeometryNodeVertexOfCorner.webp": "6d4e24f5fc4d786daae22e0dc5b0a5078d90df066a984d6e0fc79c498f608f2e",
+    "node-types_GeometryNodeToolSetFaceSet.webp": "178055eef848728a5b250aa89a0b889f333af67888e3b31fdd444db678ed93bb",
+    "node-types_GeometryNodeSetMeshNormal.webp": "614ff9e14e8da08f800bedcb622c9d79e50c9460db30cde87b84fa40458400d7",
+    "node-types_GeometryNodeSetShadeSmooth.webp": "0637c87073f627976b57dc940808c4023574a62cf0b3a049c138bc10cad5a173",
+    "modeling_geometry-nodes_utilities_accumulate-field_box-stack-2.png": "35e0041083f8c9bf9e877bb4924acd225f0fb77db91b989bc1defa3f6b51c8ec",
+    "modeling_geometry-nodes_utilities_accumulate-field_box-stack.png": "a953141e1d9a494e8f77049291aa85ab6497d54b856fa1b5ebbdd4e747139588",
+    "node-types_GeometryNodeAccumulateField.webp": "4abea8475d4245112aab1804b206c00d07d626742d0794d7035dc8c92c682bad",
+    "node-types_GeometryNodeClusterByDistance.webp": "2c086b61df4f734d3eb9e5a51bf4ca14dcca832a7211760b0e2a5f7c00f3f267",
+    "node-types_GeometryNodeFieldAtIndex.webp": "3919eca457857f325217eb29234b1aeca91be60e564917c26b38a9284fd9304c",
+    "node-types_GeometryNodeFieldOnDomain.webp": "fab98ea6ec3fbe3f370727b22ba310fad380ff0e30943704653724ad047a8506",
+    "node-types_GeometryNodeFieldAverage.webp": "661a487885c56da68d86bfd02bfd2f39a0cf5b7b695b886777c21ceb5a530c9d",
+    "node-types_GeometryNodeFieldMinAndMax.webp": "7df5ed96dfdba62943b9d5021e7153d617fa9268a40cbf0e7593303dacb6674b",
+    "node-types_GeometryNodeFieldVariance.webp": "5493205ba2bfb2190951df9723c68cd10c1b8029e30430513fbbecf51a66492e",
+    "node-types_GeometryNodePrincipalComponents.webp": "512ebfb29d2d4cf60957fdeaa2eb39b406913530b9ccc0eef9feecd67ea38a97",
+    "node-types_GeometryNodeClosureToList.webp": "1c81720e3f890eef1f741c69071d75423e2dc836737e552dbda0085c695d53f9",
+    "node-types_GeometryNodeFieldToList.webp": "399a23d1c58bcd223b5f47f304aacd52dbde590392238c74ce51a32756bcb560",
+    "node-types_GeometryNodeFilterList.webp": "bc433865b0ba5d76b5057a9d152ac768b3c5c08095f4523dc1af3fe9deac777b",
+    "node-types_GeometryNodeListGetItem.webp": "1b48f1813bd8bd93e0896fae5c0987599bf32ba87a92b2e17dab70846a46e1ce",
+    "node-types_GeometryNodeListLength.webp": "faf90f9e1212233afb17b7b62a8f9567a879df642653f7c59e0a72b6b8652790",
+    "node-types_GeometryNodeSortList.webp": "9e5f7c9e71cbaadcb4e7fd89f8ff6faed297dbe99fe7ec2d6ab3a961def2823a"
+  },
+  "manual_contact_sheets": {
+    "manual_sheet_01.png": "1225f554b35179bb3d134a54f7fc203125a82e219c71d30939c035420f50b55a",
+    "manual_sheet_02.png": "b5c8e77f0b750f85eb01df9d0e4fd15e850a26c83f410a357aae59f10ee7f9e8",
+    "manual_sheet_03.png": "f8ccd8e5106b9c7e9a96c1c5f7e3aedac8ed184bcc890e2e31859bb665e6ab7a"
+  }
+}

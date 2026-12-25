@@ -1,0 +1,8 @@
+{
+  "transport": "MCP stdio",
+  "query": "hook versus vertex parenting for attachment rotation",
+  "card": "hook_and_vertex_parent_attachment",
+  "scope": "tested_runtime_only",
+  "evidence_reference": "evidence/feedback_22_geometry_5_2_0.json#/measurement_summary",
+  "model_calls": 0
+}

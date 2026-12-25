@@ -1,0 +1,1995 @@
+{
+  "version": "5.2.0 LTS",
+  "cases": {
+    "legacy_open": {
+      "vertices": 20,
+      "faces": 10,
+      "boundary_edges": 20,
+      "nonmanifold_edges": 20,
+      "absolute_signed_volume": 0.015047302104635566,
+      "bounds": [
+        [
+          -0.08,
+          -0.076085,
+          0
+        ],
+        [
+          0.08,
+          0.076085,
+          1.2
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {
+        "0": 10
+      },
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 10,
+          "max_radial_distance": 0.0800003441617597,
+          "width_x": 0.16,
+          "width_y": 0.15217
+        },
+        "end": {
+          "vertex_count": 10,
+          "max_radial_distance": 0.0800003441617597,
+          "width_x": 0.16,
+          "width_y": 0.15217
+        }
+      },
+      "source_control_points": 2,
+      "settings": {
+        "bevel_depth": 0.07999999821186066,
+        "bevel_resolution": 3,
+        "resolution_u": 12,
+        "render_resolution_u": 0,
+        "use_fill_caps": false,
+        "bevel_mode": "ROUND",
+        "taper_radius_mode": "OVERRIDE",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        1,
+        1
+      ],
+      "object_scale": [
+        1,
+        1,
+        1
+      ],
+      "node_graphs": []
+    },
+    "legacy_capped": {
+      "vertices": 40,
+      "faces": 26,
+      "boundary_edges": 40,
+      "nonmanifold_edges": 40,
+      "absolute_signed_volume": 0.022570953156953354,
+      "bounds": [
+        [
+          -0.08,
+          -0.076085,
+          0
+        ],
+        [
+          0.08,
+          0.076085,
+          1.2
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {
+        "0": 26
+      },
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 20,
+          "max_radial_distance": 0.0800003441617597,
+          "width_x": 0.16,
+          "width_y": 0.15217
+        },
+        "end": {
+          "vertex_count": 20,
+          "max_radial_distance": 0.0800003441617597,
+          "width_x": 0.16,
+          "width_y": 0.15217
+        }
+      },
+      "source_control_points": 2,
+      "settings": {
+        "bevel_depth": 0.07999999821186066,
+        "bevel_resolution": 3,
+        "resolution_u": 12,
+        "render_resolution_u": 0,
+        "use_fill_caps": true,
+        "bevel_mode": "ROUND",
+        "taper_radius_mode": "OVERRIDE",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        1,
+        1
+      ],
+      "object_scale": [
+        1,
+        1,
+        1
+      ],
+      "node_graphs": []
+    },
+    "legacy_radius_half": {
+      "vertices": 40,
+      "faces": 26,
+      "boundary_edges": 40,
+      "nonmanifold_edges": 40,
+      "absolute_signed_volume": 0.005642738289238339,
+      "bounds": [
+        [
+          -0.04,
+          -0.038042,
+          0
+        ],
+        [
+          0.04,
+          0.038042,
+          1.2
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {
+        "0": 26
+      },
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 20,
+          "max_radial_distance": 0.04000001802499594,
+          "width_x": 0.08,
+          "width_y": 0.076084
+        },
+        "end": {
+          "vertex_count": 20,
+          "max_radial_distance": 0.04000001802499594,
+          "width_x": 0.08,
+          "width_y": 0.076084
+        }
+      },
+      "source_control_points": 2,
+      "settings": {
+        "bevel_depth": 0.07999999821186066,
+        "bevel_resolution": 3,
+        "resolution_u": 12,
+        "render_resolution_u": 0,
+        "use_fill_caps": true,
+        "bevel_mode": "ROUND",
+        "taper_radius_mode": "OVERRIDE",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        0.5,
+        0.5
+      ],
+      "object_scale": [
+        1,
+        1,
+        1
+      ],
+      "node_graphs": []
+    },
+    "legacy_bevel_low": {
+      "vertices": 16,
+      "faces": 8,
+      "boundary_edges": 16,
+      "nonmanifold_edges": 16,
+      "absolute_signed_volume": 0.015359999923706808,
+      "bounds": [
+        [
+          -0.08,
+          -0.08,
+          0
+        ],
+        [
+          0.08,
+          0.08,
+          1.2
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {
+        "0": 8
+      },
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 8,
+          "max_radial_distance": 0.08,
+          "width_x": 0.16,
+          "width_y": 0.16
+        },
+        "end": {
+          "vertex_count": 8,
+          "max_radial_distance": 0.08,
+          "width_x": 0.16,
+          "width_y": 0.16
+        }
+      },
+      "source_control_points": 2,
+      "settings": {
+        "bevel_depth": 0.07999999821186066,
+        "bevel_resolution": 0,
+        "resolution_u": 12,
+        "render_resolution_u": 0,
+        "use_fill_caps": true,
+        "bevel_mode": "ROUND",
+        "taper_radius_mode": "OVERRIDE",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        1,
+        1
+      ],
+      "object_scale": [
+        1,
+        1,
+        1
+      ],
+      "node_graphs": []
+    },
+    "legacy_path_low": {
+      "vertices": 90,
+      "faces": 76,
+      "boundary_edges": 40,
+      "nonmanifold_edges": 40,
+      "absolute_signed_volume": 0.028042417964429397,
+      "bounds": [
+        [
+          -0.07532,
+          -0.08,
+          -0.01076
+        ],
+        [
+          0.748708,
+          0.08,
+          1.25845
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {
+        "0": 76
+      },
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 4,
+          "max_radial_distance": 0.0792731369443647,
+          "width_x": 0,
+          "width_y": 0.049442
+        },
+        "end": {
+          "vertex_count": 4,
+          "max_radial_distance": 0.651760996919116,
+          "width_x": 0,
+          "width_y": 0.049442
+        }
+      },
+      "source_control_points": 3,
+      "settings": {
+        "bevel_depth": 0.07999999821186066,
+        "bevel_resolution": 3,
+        "resolution_u": 3,
+        "render_resolution_u": 0,
+        "use_fill_caps": true,
+        "bevel_mode": "ROUND",
+        "taper_radius_mode": "OVERRIDE",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        1,
+        1,
+        1
+      ],
+      "object_scale": [
+        1,
+        1,
+        1
+      ],
+      "node_graphs": []
+    },
+    "legacy_path_high": {
+      "vertices": 270,
+      "faces": 256,
+      "boundary_edges": 40,
+      "nonmanifold_edges": 40,
+      "absolute_signed_volume": 0.028288179226666103,
+      "bounds": [
+        [
+          -0.07532,
+          -0.08,
+          -0.01076
+        ],
+        [
+          0.748708,
+          0.08,
+          1.25845
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {
+        "0": 256
+      },
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 4,
+          "max_radial_distance": 0.0792731369443647,
+          "width_x": 0,
+          "width_y": 0.049442
+        },
+        "end": {
+          "vertex_count": 4,
+          "max_radial_distance": 0.651760996919116,
+          "width_x": 0,
+          "width_y": 0.049442
+        }
+      },
+      "source_control_points": 3,
+      "settings": {
+        "bevel_depth": 0.07999999821186066,
+        "bevel_resolution": 3,
+        "resolution_u": 12,
+        "render_resolution_u": 0,
+        "use_fill_caps": true,
+        "bevel_mode": "ROUND",
+        "taper_radius_mode": "OVERRIDE",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        1,
+        1,
+        1
+      ],
+      "object_scale": [
+        1,
+        1,
+        1
+      ],
+      "node_graphs": []
+    },
+    "legacy_scaled": {
+      "vertices": 40,
+      "faces": 26,
+      "boundary_edges": 40,
+      "nonmanifold_edges": 40,
+      "absolute_signed_volume": 0.04514190631390671,
+      "bounds": [
+        [
+          -0.16,
+          -0.076085,
+          0
+        ],
+        [
+          0.16,
+          0.076085,
+          1.2
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {
+        "0": 26
+      },
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 20,
+          "max_radial_distance": 0.16,
+          "width_x": 0.32,
+          "width_y": 0.15217
+        },
+        "end": {
+          "vertex_count": 20,
+          "max_radial_distance": 0.16,
+          "width_x": 0.32,
+          "width_y": 0.15217
+        }
+      },
+      "source_control_points": 2,
+      "settings": {
+        "bevel_depth": 0.07999999821186066,
+        "bevel_resolution": 3,
+        "resolution_u": 12,
+        "render_resolution_u": 0,
+        "use_fill_caps": true,
+        "bevel_mode": "ROUND",
+        "taper_radius_mode": "OVERRIDE",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        1,
+        1
+      ],
+      "object_scale": [
+        2,
+        1,
+        1
+      ],
+      "node_graphs": []
+    },
+    "legacy_taper_override": {
+      "vertices": 40,
+      "faces": 26,
+      "boundary_edges": 40,
+      "nonmanifold_edges": 40,
+      "absolute_signed_volume": 0.009874792006167091,
+      "bounds": [
+        [
+          -0.08,
+          -0.076085,
+          0
+        ],
+        [
+          0.08,
+          0.076085,
+          1.2
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {
+        "0": 26
+      },
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 20,
+          "max_radial_distance": 0.02,
+          "width_x": 0.04,
+          "width_y": 0.038042
+        },
+        "end": {
+          "vertex_count": 20,
+          "max_radial_distance": 0.0800003441617597,
+          "width_x": 0.16,
+          "width_y": 0.15217
+        }
+      },
+      "source_control_points": 2,
+      "settings": {
+        "bevel_depth": 0.07999999821186066,
+        "bevel_resolution": 3,
+        "resolution_u": 12,
+        "render_resolution_u": 0,
+        "use_fill_caps": true,
+        "bevel_mode": "ROUND",
+        "taper_radius_mode": "OVERRIDE",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        0.5,
+        0.5
+      ],
+      "object_scale": [
+        1,
+        1,
+        1
+      ],
+      "node_graphs": []
+    },
+    "legacy_taper_multiply": {
+      "vertices": 40,
+      "faces": 26,
+      "boundary_edges": 40,
+      "nonmanifold_edges": 40,
+      "absolute_signed_volume": 0.002468698001541773,
+      "bounds": [
+        [
+          -0.04,
+          -0.038042,
+          0
+        ],
+        [
+          0.04,
+          0.038042,
+          1.2
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {
+        "0": 26
+      },
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 20,
+          "max_radial_distance": 0.01000036104348238,
+          "width_x": 0.02,
+          "width_y": 0.019022
+        },
+        "end": {
+          "vertex_count": 20,
+          "max_radial_distance": 0.04000001802499594,
+          "width_x": 0.08,
+          "width_y": 0.076084
+        }
+      },
+      "source_control_points": 2,
+      "settings": {
+        "bevel_depth": 0.07999999821186066,
+        "bevel_resolution": 3,
+        "resolution_u": 12,
+        "render_resolution_u": 0,
+        "use_fill_caps": true,
+        "bevel_mode": "ROUND",
+        "taper_radius_mode": "MULTIPLY",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        0.5,
+        0.5
+      ],
+      "object_scale": [
+        1,
+        1,
+        1
+      ],
+      "node_graphs": []
+    },
+    "legacy_taper_add": {
+      "vertices": 40,
+      "faces": 26,
+      "boundary_edges": 40,
+      "nonmanifold_edges": 40,
+      "absolute_signed_volume": 0.029624375302277923,
+      "bounds": [
+        [
+          -0.12,
+          -0.114127,
+          0
+        ],
+        [
+          0.12,
+          0.114127,
+          1.2
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {
+        "0": 26
+      },
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 20,
+          "max_radial_distance": 0.06,
+          "width_x": 0.12,
+          "width_y": 0.114126
+        },
+        "end": {
+          "vertex_count": 20,
+          "max_radial_distance": 0.12000019522067454,
+          "width_x": 0.24,
+          "width_y": 0.228254
+        }
+      },
+      "source_control_points": 2,
+      "settings": {
+        "bevel_depth": 0.07999999821186066,
+        "bevel_resolution": 3,
+        "resolution_u": 12,
+        "render_resolution_u": 0,
+        "use_fill_caps": true,
+        "bevel_mode": "ROUND",
+        "taper_radius_mode": "ADD",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        0.5,
+        0.5
+      ],
+      "object_scale": [
+        1,
+        1,
+        1
+      ],
+      "node_graphs": []
+    },
+    "legacy_profile": {
+      "vertices": 16,
+      "faces": 8,
+      "boundary_edges": 16,
+      "nonmanifold_edges": 16,
+      "absolute_signed_volume": 0.005119999974568678,
+      "bounds": [
+        [
+          -0.08,
+          -0.04,
+          0
+        ],
+        [
+          0.08,
+          0.04,
+          1.2
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {
+        "0": 8
+      },
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 8,
+          "max_radial_distance": 0.08944271909999159,
+          "width_x": 0.16,
+          "width_y": 0.08
+        },
+        "end": {
+          "vertex_count": 8,
+          "max_radial_distance": 0.08944271909999159,
+          "width_x": 0.16,
+          "width_y": 0.08
+        }
+      },
+      "source_control_points": 2,
+      "settings": {
+        "bevel_depth": 0.07999999821186066,
+        "bevel_resolution": 3,
+        "resolution_u": 12,
+        "render_resolution_u": 0,
+        "use_fill_caps": true,
+        "bevel_mode": "OBJECT",
+        "taper_radius_mode": "OVERRIDE",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        1,
+        1
+      ],
+      "object_scale": [
+        1,
+        1,
+        1
+      ],
+      "node_graphs": []
+    },
+    "legacy_profile_tilt": {
+      "vertices": 16,
+      "faces": 8,
+      "boundary_edges": 16,
+      "nonmanifold_edges": 16,
+      "absolute_signed_volume": 0.005119999736150183,
+      "bounds": [
+        [
+          -0.04,
+          -0.08,
+          0
+        ],
+        [
+          0.04,
+          0.08,
+          1.2
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {
+        "0": 8
+      },
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 8,
+          "max_radial_distance": 0.08944271909999159,
+          "width_x": 0.08,
+          "width_y": 0.16
+        },
+        "end": {
+          "vertex_count": 8,
+          "max_radial_distance": 0.08944271909999159,
+          "width_x": 0.08,
+          "width_y": 0.16
+        }
+      },
+      "source_control_points": 2,
+      "settings": {
+        "bevel_depth": 0.07999999821186066,
+        "bevel_resolution": 3,
+        "resolution_u": 12,
+        "render_resolution_u": 0,
+        "use_fill_caps": true,
+        "bevel_mode": "OBJECT",
+        "taper_radius_mode": "OVERRIDE",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        1,
+        1
+      ],
+      "object_scale": [
+        1,
+        1,
+        1
+      ],
+      "node_graphs": []
+    },
+    "legacy_profile_modifier": {
+      "vertices": 16,
+      "faces": 8,
+      "boundary_edges": 16,
+      "nonmanifold_edges": 16,
+      "absolute_signed_volume": 0.005119999974568678,
+      "bounds": [
+        [
+          -0.08,
+          -0.04,
+          0
+        ],
+        [
+          0.08,
+          0.04,
+          1.2
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {
+        "0": 8
+      },
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 8,
+          "max_radial_distance": 0.08944271909999159,
+          "width_x": 0.16,
+          "width_y": 0.08
+        },
+        "end": {
+          "vertex_count": 8,
+          "max_radial_distance": 0.08944271909999159,
+          "width_x": 0.16,
+          "width_y": 0.08
+        }
+      },
+      "source_control_points": 2,
+      "settings": {
+        "bevel_depth": 0.07999999821186066,
+        "bevel_resolution": 3,
+        "resolution_u": 12,
+        "render_resolution_u": 0,
+        "use_fill_caps": true,
+        "bevel_mode": "OBJECT",
+        "taper_radius_mode": "OVERRIDE",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        1,
+        1
+      ],
+      "object_scale": [
+        1,
+        1,
+        1
+      ],
+      "node_graphs": [],
+      "profile_modifier_evaluated": {
+        "vertices": 4,
+        "faces": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 4,
+        "absolute_signed_volume": 0,
+        "bounds": [
+          [
+            0.12,
+            -0.04,
+            0
+          ],
+          [
+            0.28,
+            0.04,
+            0
+          ]
+        ],
+        "materials": [],
+        "material_face_counts": {},
+        "instances": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "instance_count": 1
+      }
+    },
+    "gn_default": {
+      "vertices": 32,
+      "faces": 18,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "absolute_signed_volume": 0.02351206933532871,
+      "bounds": [
+        [
+          -0.08,
+          -0.08,
+          0
+        ],
+        [
+          0.08,
+          0.08,
+          1.2
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {
+        "0": 18
+      },
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 16,
+          "max_radial_distance": 0.08000064700988362,
+          "width_x": 0.16,
+          "width_y": 0.16
+        },
+        "end": {
+          "vertex_count": 16,
+          "max_radial_distance": 0.08000064700988362,
+          "width_x": 0.16,
+          "width_y": 0.16
+        }
+      },
+      "source_control_points": 2,
+      "settings": {
+        "bevel_depth": 0,
+        "bevel_resolution": 3,
+        "resolution_u": 12,
+        "render_resolution_u": 0,
+        "use_fill_caps": true,
+        "bevel_mode": "ROUND",
+        "taper_radius_mode": "OVERRIDE",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        1,
+        1
+      ],
+      "object_scale": [
+        1,
+        1,
+        1
+      ],
+      "node_graphs": [
+        {
+          "nodes": [
+            {
+              "type": "NodeGroupInput",
+              "name": "Group Input",
+              "scalar_inputs": {}
+            },
+            {
+              "type": "NodeGroupOutput",
+              "name": "Group Output",
+              "scalar_inputs": {}
+            },
+            {
+              "type": "GeometryNodeCurveToMesh",
+              "name": "Curve to Mesh",
+              "scalar_inputs": {
+                "Scale": 1,
+                "Fill Caps": true
+              }
+            },
+            {
+              "type": "GeometryNodeCurvePrimitiveCircle",
+              "name": "Curve Circle",
+              "scalar_inputs": {
+                "Resolution": 16,
+                "Radius": 0.07999999821186066
+              }
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Group Input",
+              "from_socket": "Socket_0",
+              "to_node": "Curve to Mesh",
+              "to_socket": "Curve"
+            },
+            {
+              "from_node": "Curve Circle",
+              "from_socket": "Curve",
+              "to_node": "Curve to Mesh",
+              "to_socket": "Profile Curve"
+            },
+            {
+              "from_node": "Curve to Mesh",
+              "from_socket": "Mesh",
+              "to_node": "Group Output",
+              "to_socket": "Socket_1"
+            }
+          ]
+        }
+      ]
+    },
+    "gn_radius_half": {
+      "vertices": 32,
+      "faces": 18,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "absolute_signed_volume": 0.02351206933532871,
+      "bounds": [
+        [
+          -0.08,
+          -0.08,
+          0
+        ],
+        [
+          0.08,
+          0.08,
+          1.2
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {
+        "0": 18
+      },
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 16,
+          "max_radial_distance": 0.08000064700988362,
+          "width_x": 0.16,
+          "width_y": 0.16
+        },
+        "end": {
+          "vertex_count": 16,
+          "max_radial_distance": 0.08000064700988362,
+          "width_x": 0.16,
+          "width_y": 0.16
+        }
+      },
+      "source_control_points": 2,
+      "settings": {
+        "bevel_depth": 0,
+        "bevel_resolution": 3,
+        "resolution_u": 12,
+        "render_resolution_u": 0,
+        "use_fill_caps": true,
+        "bevel_mode": "ROUND",
+        "taper_radius_mode": "OVERRIDE",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        0.5,
+        0.5
+      ],
+      "object_scale": [
+        1,
+        1,
+        1
+      ],
+      "node_graphs": [
+        {
+          "nodes": [
+            {
+              "type": "NodeGroupInput",
+              "name": "Group Input",
+              "scalar_inputs": {}
+            },
+            {
+              "type": "NodeGroupOutput",
+              "name": "Group Output",
+              "scalar_inputs": {}
+            },
+            {
+              "type": "GeometryNodeCurveToMesh",
+              "name": "Curve to Mesh",
+              "scalar_inputs": {
+                "Scale": 1,
+                "Fill Caps": true
+              }
+            },
+            {
+              "type": "GeometryNodeCurvePrimitiveCircle",
+              "name": "Curve Circle",
+              "scalar_inputs": {
+                "Resolution": 16,
+                "Radius": 0.07999999821186066
+              }
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Group Input",
+              "from_socket": "Socket_0",
+              "to_node": "Curve to Mesh",
+              "to_socket": "Curve"
+            },
+            {
+              "from_node": "Curve Circle",
+              "from_socket": "Curve",
+              "to_node": "Curve to Mesh",
+              "to_socket": "Profile Curve"
+            },
+            {
+              "from_node": "Curve to Mesh",
+              "from_socket": "Mesh",
+              "to_node": "Group Output",
+              "to_socket": "Socket_1"
+            }
+          ]
+        }
+      ]
+    },
+    "gn_set_radius_half": {
+      "vertices": 32,
+      "faces": 18,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "absolute_signed_volume": 0.02351206933532871,
+      "bounds": [
+        [
+          -0.08,
+          -0.08,
+          0
+        ],
+        [
+          0.08,
+          0.08,
+          1.2
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {
+        "0": 18
+      },
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 16,
+          "max_radial_distance": 0.08000064700988362,
+          "width_x": 0.16,
+          "width_y": 0.16
+        },
+        "end": {
+          "vertex_count": 16,
+          "max_radial_distance": 0.08000064700988362,
+          "width_x": 0.16,
+          "width_y": 0.16
+        }
+      },
+      "source_control_points": 2,
+      "settings": {
+        "bevel_depth": 0,
+        "bevel_resolution": 3,
+        "resolution_u": 12,
+        "render_resolution_u": 0,
+        "use_fill_caps": true,
+        "bevel_mode": "ROUND",
+        "taper_radius_mode": "OVERRIDE",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        1,
+        1
+      ],
+      "object_scale": [
+        1,
+        1,
+        1
+      ],
+      "node_graphs": [
+        {
+          "nodes": [
+            {
+              "type": "NodeGroupInput",
+              "name": "Group Input",
+              "scalar_inputs": {}
+            },
+            {
+              "type": "NodeGroupOutput",
+              "name": "Group Output",
+              "scalar_inputs": {}
+            },
+            {
+              "type": "GeometryNodeSetCurveRadius",
+              "name": "Set Curve Radius",
+              "scalar_inputs": {
+                "Selection": true,
+                "Radius": 0.5
+              }
+            },
+            {
+              "type": "GeometryNodeCurveToMesh",
+              "name": "Curve to Mesh",
+              "scalar_inputs": {
+                "Scale": 1,
+                "Fill Caps": true
+              }
+            },
+            {
+              "type": "GeometryNodeCurvePrimitiveCircle",
+              "name": "Curve Circle",
+              "scalar_inputs": {
+                "Resolution": 16,
+                "Radius": 0.07999999821186066
+              }
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Group Input",
+              "from_socket": "Socket_0",
+              "to_node": "Set Curve Radius",
+              "to_socket": "Curve"
+            },
+            {
+              "from_node": "Set Curve Radius",
+              "from_socket": "Curve",
+              "to_node": "Curve to Mesh",
+              "to_socket": "Curve"
+            },
+            {
+              "from_node": "Curve Circle",
+              "from_socket": "Curve",
+              "to_node": "Curve to Mesh",
+              "to_socket": "Profile Curve"
+            },
+            {
+              "from_node": "Curve to Mesh",
+              "from_socket": "Mesh",
+              "to_node": "Group Output",
+              "to_socket": "Socket_1"
+            }
+          ]
+        }
+      ]
+    },
+    "gn_radius_half_scale_two": {
+      "vertices": 32,
+      "faces": 18,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "absolute_signed_volume": 0.09404827734131484,
+      "bounds": [
+        [
+          -0.16,
+          -0.16,
+          0
+        ],
+        [
+          0.16,
+          0.16,
+          1.2
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {
+        "0": 18
+      },
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 16,
+          "max_radial_distance": 0.1600001202562048,
+          "width_x": 0.32,
+          "width_y": 0.32
+        },
+        "end": {
+          "vertex_count": 16,
+          "max_radial_distance": 0.1600001202562048,
+          "width_x": 0.32,
+          "width_y": 0.32
+        }
+      },
+      "source_control_points": 2,
+      "settings": {
+        "bevel_depth": 0,
+        "bevel_resolution": 3,
+        "resolution_u": 12,
+        "render_resolution_u": 0,
+        "use_fill_caps": true,
+        "bevel_mode": "ROUND",
+        "taper_radius_mode": "OVERRIDE",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        0.5,
+        0.5
+      ],
+      "object_scale": [
+        1,
+        1,
+        1
+      ],
+      "node_graphs": [
+        {
+          "nodes": [
+            {
+              "type": "NodeGroupInput",
+              "name": "Group Input",
+              "scalar_inputs": {}
+            },
+            {
+              "type": "NodeGroupOutput",
+              "name": "Group Output",
+              "scalar_inputs": {}
+            },
+            {
+              "type": "GeometryNodeCurveToMesh",
+              "name": "Curve to Mesh",
+              "scalar_inputs": {
+                "Scale": 2,
+                "Fill Caps": true
+              }
+            },
+            {
+              "type": "GeometryNodeCurvePrimitiveCircle",
+              "name": "Curve Circle",
+              "scalar_inputs": {
+                "Resolution": 16,
+                "Radius": 0.07999999821186066
+              }
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Group Input",
+              "from_socket": "Socket_0",
+              "to_node": "Curve to Mesh",
+              "to_socket": "Curve"
+            },
+            {
+              "from_node": "Curve Circle",
+              "from_socket": "Curve",
+              "to_node": "Curve to Mesh",
+              "to_socket": "Profile Curve"
+            },
+            {
+              "from_node": "Curve to Mesh",
+              "from_socket": "Mesh",
+              "to_node": "Group Output",
+              "to_socket": "Socket_1"
+            }
+          ]
+        }
+      ]
+    },
+    "gn_radius_field": {
+      "vertices": 32,
+      "faces": 18,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "absolute_signed_volume": 0.005878017333832177,
+      "bounds": [
+        [
+          -0.04,
+          -0.04,
+          0
+        ],
+        [
+          0.04,
+          0.04,
+          1.2
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {
+        "0": 18
+      },
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 16,
+          "max_radial_distance": 0.04,
+          "width_x": 0.08,
+          "width_y": 0.08
+        },
+        "end": {
+          "vertex_count": 16,
+          "max_radial_distance": 0.04,
+          "width_x": 0.08,
+          "width_y": 0.08
+        }
+      },
+      "source_control_points": 2,
+      "settings": {
+        "bevel_depth": 0,
+        "bevel_resolution": 3,
+        "resolution_u": 12,
+        "render_resolution_u": 0,
+        "use_fill_caps": true,
+        "bevel_mode": "ROUND",
+        "taper_radius_mode": "OVERRIDE",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        0.5,
+        0.5
+      ],
+      "object_scale": [
+        1,
+        1,
+        1
+      ],
+      "node_graphs": [
+        {
+          "nodes": [
+            {
+              "type": "NodeGroupInput",
+              "name": "Group Input",
+              "scalar_inputs": {}
+            },
+            {
+              "type": "NodeGroupOutput",
+              "name": "Group Output",
+              "scalar_inputs": {}
+            },
+            {
+              "type": "GeometryNodeCurveToMesh",
+              "name": "Curve to Mesh",
+              "scalar_inputs": {
+                "Scale": 1,
+                "Fill Caps": true
+              }
+            },
+            {
+              "type": "GeometryNodeCurvePrimitiveCircle",
+              "name": "Curve Circle",
+              "scalar_inputs": {
+                "Resolution": 16,
+                "Radius": 0.07999999821186066
+              }
+            },
+            {
+              "type": "GeometryNodeInputRadius",
+              "name": "Radius",
+              "scalar_inputs": {}
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Group Input",
+              "from_socket": "Socket_0",
+              "to_node": "Curve to Mesh",
+              "to_socket": "Curve"
+            },
+            {
+              "from_node": "Curve Circle",
+              "from_socket": "Curve",
+              "to_node": "Curve to Mesh",
+              "to_socket": "Profile Curve"
+            },
+            {
+              "from_node": "Radius",
+              "from_socket": "Radius",
+              "to_node": "Curve to Mesh",
+              "to_socket": "Scale"
+            },
+            {
+              "from_node": "Curve to Mesh",
+              "from_socket": "Mesh",
+              "to_node": "Group Output",
+              "to_socket": "Socket_1"
+            }
+          ]
+        }
+      ]
+    },
+    "gn_no_profile": {
+      "vertices": 2,
+      "faces": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 1,
+      "absolute_signed_volume": 0,
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1.2
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {},
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 1,
+          "max_radial_distance": 0,
+          "width_x": 0,
+          "width_y": 0
+        },
+        "end": {
+          "vertex_count": 1,
+          "max_radial_distance": 0,
+          "width_x": 0,
+          "width_y": 0
+        }
+      },
+      "source_control_points": 2,
+      "settings": {
+        "bevel_depth": 0,
+        "bevel_resolution": 3,
+        "resolution_u": 12,
+        "render_resolution_u": 0,
+        "use_fill_caps": true,
+        "bevel_mode": "ROUND",
+        "taper_radius_mode": "OVERRIDE",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        1,
+        1
+      ],
+      "object_scale": [
+        1,
+        1,
+        1
+      ],
+      "node_graphs": [
+        {
+          "nodes": [
+            {
+              "type": "NodeGroupInput",
+              "name": "Group Input",
+              "scalar_inputs": {}
+            },
+            {
+              "type": "NodeGroupOutput",
+              "name": "Group Output",
+              "scalar_inputs": {}
+            },
+            {
+              "type": "GeometryNodeCurveToMesh",
+              "name": "Curve to Mesh",
+              "scalar_inputs": {
+                "Scale": 1,
+                "Fill Caps": true
+              }
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Group Input",
+              "from_socket": "Socket_0",
+              "to_node": "Curve to Mesh",
+              "to_socket": "Curve"
+            },
+            {
+              "from_node": "Curve to Mesh",
+              "from_socket": "Mesh",
+              "to_node": "Group Output",
+              "to_socket": "Socket_1"
+            }
+          ]
+        }
+      ]
+    },
+    "gn_open_profile": {
+      "vertices": 6,
+      "faces": 2,
+      "boundary_edges": 6,
+      "nonmanifold_edges": 6,
+      "absolute_signed_volume": 0.005119999974568678,
+      "bounds": [
+        [
+          -0.08,
+          -0.04,
+          0
+        ],
+        [
+          0.08,
+          0.04,
+          1.2
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {
+        "0": 2
+      },
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 3,
+          "max_radial_distance": 0.08944271909999159,
+          "width_x": 0.16,
+          "width_y": 0.08
+        },
+        "end": {
+          "vertex_count": 3,
+          "max_radial_distance": 0.08944271909999159,
+          "width_x": 0.16,
+          "width_y": 0.08
+        }
+      },
+      "source_control_points": 2,
+      "settings": {
+        "bevel_depth": 0,
+        "bevel_resolution": 3,
+        "resolution_u": 12,
+        "render_resolution_u": 0,
+        "use_fill_caps": true,
+        "bevel_mode": "ROUND",
+        "taper_radius_mode": "OVERRIDE",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        1,
+        1
+      ],
+      "object_scale": [
+        1,
+        1,
+        1
+      ],
+      "node_graphs": [
+        {
+          "nodes": [
+            {
+              "type": "NodeGroupInput",
+              "name": "Group Input",
+              "scalar_inputs": {}
+            },
+            {
+              "type": "NodeGroupOutput",
+              "name": "Group Output",
+              "scalar_inputs": {}
+            },
+            {
+              "type": "GeometryNodeCurveToMesh",
+              "name": "Curve to Mesh",
+              "scalar_inputs": {
+                "Scale": 1,
+                "Fill Caps": true
+              }
+            },
+            {
+              "type": "GeometryNodeObjectInfo",
+              "name": "Object Info",
+              "scalar_inputs": {
+                "As Instance": false
+              }
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Group Input",
+              "from_socket": "Socket_0",
+              "to_node": "Curve to Mesh",
+              "to_socket": "Curve"
+            },
+            {
+              "from_node": "Object Info",
+              "from_socket": "Geometry",
+              "to_node": "Curve to Mesh",
+              "to_socket": "Profile Curve"
+            },
+            {
+              "from_node": "Curve to Mesh",
+              "from_socket": "Mesh",
+              "to_node": "Group Output",
+              "to_socket": "Socket_1"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "profile_modifier_path_exact_match": true,
+  "taper_controls": {
+    "POLY_ascending": {
+      "vertices": 20,
+      "faces": 10,
+      "boundary_edges": 20,
+      "nonmanifold_edges": 20,
+      "absolute_signed_volume": 0.0023511409538493075,
+      "bounds": [
+        [
+          -0.08,
+          -0.076085,
+          0
+        ],
+        [
+          0.08,
+          0.076085,
+          1.2
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {
+        "0": 10
+      },
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 10,
+          "max_radial_distance": 0.02,
+          "width_x": 0.04,
+          "width_y": 0.038042
+        },
+        "end": {
+          "vertex_count": 10,
+          "max_radial_distance": 0.0800003441617597,
+          "width_x": 0.16,
+          "width_y": 0.15217
+        }
+      },
+      "source_control_points": 2,
+      "settings": {
+        "bevel_depth": 0.07999999821186066,
+        "bevel_resolution": 3,
+        "resolution_u": 12,
+        "render_resolution_u": 0,
+        "use_fill_caps": false,
+        "bevel_mode": "ROUND",
+        "taper_radius_mode": "OVERRIDE",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        1,
+        1
+      ],
+      "object_scale": [
+        1,
+        1,
+        1
+      ],
+      "node_graphs": []
+    },
+    "POLY_descending": {
+      "vertices": 20,
+      "faces": 10,
+      "boundary_edges": 20,
+      "nonmanifold_edges": 20,
+      "absolute_signed_volume": 0.015047302104635566,
+      "bounds": [
+        [
+          -0.08,
+          -0.076085,
+          0
+        ],
+        [
+          0.08,
+          0.076085,
+          1.2
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {
+        "0": 10
+      },
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 10,
+          "max_radial_distance": 0.0800003441617597,
+          "width_x": 0.16,
+          "width_y": 0.15217
+        },
+        "end": {
+          "vertex_count": 10,
+          "max_radial_distance": 0.0800003441617597,
+          "width_x": 0.16,
+          "width_y": 0.15217
+        }
+      },
+      "source_control_points": 2,
+      "settings": {
+        "bevel_depth": 0.07999999821186066,
+        "bevel_resolution": 3,
+        "resolution_u": 12,
+        "render_resolution_u": 0,
+        "use_fill_caps": false,
+        "bevel_mode": "ROUND",
+        "taper_radius_mode": "OVERRIDE",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        1,
+        1
+      ],
+      "object_scale": [
+        1,
+        1,
+        1
+      ],
+      "node_graphs": []
+    },
+    "BEZIER_ascending": {
+      "vertices": 20,
+      "faces": 10,
+      "boundary_edges": 20,
+      "nonmanifold_edges": 20,
+      "absolute_signed_volume": 0.0023511409538493075,
+      "bounds": [
+        [
+          -0.08,
+          -0.076085,
+          0
+        ],
+        [
+          0.08,
+          0.076085,
+          1.2
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {
+        "0": 10
+      },
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 10,
+          "max_radial_distance": 0.02,
+          "width_x": 0.04,
+          "width_y": 0.038042
+        },
+        "end": {
+          "vertex_count": 10,
+          "max_radial_distance": 0.0800003441617597,
+          "width_x": 0.16,
+          "width_y": 0.15217
+        }
+      },
+      "source_control_points": 2,
+      "settings": {
+        "bevel_depth": 0.07999999821186066,
+        "bevel_resolution": 3,
+        "resolution_u": 12,
+        "render_resolution_u": 0,
+        "use_fill_caps": false,
+        "bevel_mode": "ROUND",
+        "taper_radius_mode": "OVERRIDE",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        1,
+        1
+      ],
+      "object_scale": [
+        1,
+        1,
+        1
+      ],
+      "node_graphs": []
+    },
+    "BEZIER_descending": {
+      "vertices": 20,
+      "faces": 10,
+      "boundary_edges": 20,
+      "nonmanifold_edges": 20,
+      "absolute_signed_volume": 0.015047302104635566,
+      "bounds": [
+        [
+          -0.08,
+          -0.076085,
+          0
+        ],
+        [
+          0.08,
+          0.076085,
+          1.2
+        ]
+      ],
+      "materials": [],
+      "material_face_counts": {
+        "0": 10
+      },
+      "instances": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "instance_count": 1,
+      "endpoint_rings": {
+        "start": {
+          "vertex_count": 10,
+          "max_radial_distance": 0.0800003441617597,
+          "width_x": 0.16,
+          "width_y": 0.15217
+        },
+        "end": {
+          "vertex_count": 10,
+          "max_radial_distance": 0.0800003441617597,
+          "width_x": 0.16,
+          "width_y": 0.15217
+        }
+      },
+      "source_control_points": 2,
+      "settings": {
+        "bevel_depth": 0.07999999821186066,
+        "bevel_resolution": 3,
+        "resolution_u": 12,
+        "render_resolution_u": 0,
+        "use_fill_caps": false,
+        "bevel_mode": "ROUND",
+        "taper_radius_mode": "OVERRIDE",
+        "twist_mode": "MINIMUM"
+      },
+      "point_radii": [
+        1,
+        1
+      ],
+      "object_scale": [
+        1,
+        1,
+        1
+      ],
+      "node_graphs": []
+    }
+  },
+  "legacy_caps_welded_copy": {
+    "vertices": 20,
+    "faces": 26,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+  },
+  "scope": "Selected straight or three-point Bezier curves; endpoint rings only meaningful on straight z-axis fixtures; boundary/volume are not a general solid/intersection certificate."
+}

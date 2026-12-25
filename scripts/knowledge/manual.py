@@ -6,6 +6,8 @@
 
 Read the page for the task at hand before building with a feature you have not used in this session.
 The manual describes the user interface; for code, map each option to its bpy property name.
+For loss-aware research extraction, use manual_extract.py HTML_DIR OUT instead
+of this legacy make command. find/show also work with the new extractor's output.
 """
 import collections
 import html

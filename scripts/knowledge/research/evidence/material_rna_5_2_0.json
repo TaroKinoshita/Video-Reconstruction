@@ -1,0 +1,624 @@
+{
+  "version": "5.2.0 LTS",
+  "schemas": {
+    "ShaderNodeBsdfPrincipled": {
+      "inputs": [
+        {
+          "name": "Base Color",
+          "id": "Base Color",
+          "type": "RGBA",
+          "enabled": true,
+          "default": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1
+          ]
+        },
+        {
+          "name": "Metallic",
+          "id": "Metallic",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 0
+        },
+        {
+          "name": "Roughness",
+          "id": "Roughness",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 0.5
+        },
+        {
+          "name": "IOR",
+          "id": "IOR",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 1.5
+        },
+        {
+          "name": "Alpha",
+          "id": "Alpha",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 1
+        },
+        {
+          "name": "Thin Wall",
+          "id": "Thin Wall",
+          "type": "BOOLEAN",
+          "enabled": true,
+          "default": false
+        },
+        {
+          "name": "Normal",
+          "id": "Normal",
+          "type": "VECTOR",
+          "enabled": true,
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Weight",
+          "id": "Weight",
+          "type": "VALUE",
+          "enabled": false,
+          "default": 0
+        },
+        {
+          "name": "Diffuse Roughness",
+          "id": "Diffuse Roughness",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 0
+        },
+        {
+          "name": "Subsurface Weight",
+          "id": "Subsurface Weight",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 0
+        },
+        {
+          "name": "Subsurface Radius",
+          "id": "Subsurface Radius",
+          "type": "VECTOR",
+          "enabled": true,
+          "default": [
+            1,
+            0.20000000298023224,
+            0.10000000149011612
+          ]
+        },
+        {
+          "name": "Subsurface Scale",
+          "id": "Subsurface Scale",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 0.004999999888241291
+        },
+        {
+          "name": "Subsurface IOR",
+          "id": "Subsurface IOR",
+          "type": "VALUE",
+          "enabled": false,
+          "default": 1.399999976158142
+        },
+        {
+          "name": "Subsurface Anisotropy",
+          "id": "Subsurface Anisotropy",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 0
+        },
+        {
+          "name": "Specular IOR Level",
+          "id": "Specular IOR Level",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 0.5
+        },
+        {
+          "name": "Specular Tint",
+          "id": "Specular Tint",
+          "type": "RGBA",
+          "enabled": true,
+          "default": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Anisotropic",
+          "id": "Anisotropic",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 0
+        },
+        {
+          "name": "Anisotropic Rotation",
+          "id": "Anisotropic Rotation",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 0
+        },
+        {
+          "name": "Tangent",
+          "id": "Tangent",
+          "type": "VECTOR",
+          "enabled": true,
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Transmission Weight",
+          "id": "Transmission Weight",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 0
+        },
+        {
+          "name": "Coat Weight",
+          "id": "Coat Weight",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 0
+        },
+        {
+          "name": "Coat Roughness",
+          "id": "Coat Roughness",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 0.029999999329447746
+        },
+        {
+          "name": "Coat IOR",
+          "id": "Coat IOR",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 1.5
+        },
+        {
+          "name": "Coat Tint",
+          "id": "Coat Tint",
+          "type": "RGBA",
+          "enabled": true,
+          "default": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Coat Normal",
+          "id": "Coat Normal",
+          "type": "VECTOR",
+          "enabled": true,
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Sheen Weight",
+          "id": "Sheen Weight",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 0
+        },
+        {
+          "name": "Sheen Roughness",
+          "id": "Sheen Roughness",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 0.5
+        },
+        {
+          "name": "Sheen Tint",
+          "id": "Sheen Tint",
+          "type": "RGBA",
+          "enabled": true,
+          "default": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Emission Color",
+          "id": "Emission Color",
+          "type": "RGBA",
+          "enabled": true,
+          "default": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Emission Strength",
+          "id": "Emission Strength",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 0
+        },
+        {
+          "name": "Thin Film Thickness",
+          "id": "Thin Film Thickness",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 0
+        },
+        {
+          "name": "Thin Film IOR",
+          "id": "Thin Film IOR",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 1.3300000429153442
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BSDF",
+          "id": "BSDF",
+          "enabled": true
+        }
+      ],
+      "enums": {
+        "distribution": [
+          "GGX",
+          "MULTI_GGX"
+        ],
+        "subsurface_method": [
+          "BURLEY",
+          "RANDOM_WALK",
+          "RANDOM_WALK_SKIN",
+          "RANDOM_WALK_LEGACY"
+        ]
+      }
+    },
+    "ShaderNodeTexVoronoi": {
+      "inputs": [
+        {
+          "name": "Vector",
+          "id": "Vector",
+          "type": "VECTOR",
+          "enabled": true,
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "W",
+          "id": "W",
+          "type": "VALUE",
+          "enabled": false,
+          "default": 0
+        },
+        {
+          "name": "Scale",
+          "id": "Scale",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 5
+        },
+        {
+          "name": "Detail",
+          "id": "Detail",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 0
+        },
+        {
+          "name": "Roughness",
+          "id": "Roughness",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 0.5
+        },
+        {
+          "name": "Lacunarity",
+          "id": "Lacunarity",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 2
+        },
+        {
+          "name": "Smoothness",
+          "id": "Smoothness",
+          "type": "VALUE",
+          "enabled": false,
+          "default": 1
+        },
+        {
+          "name": "Exponent",
+          "id": "Exponent",
+          "type": "VALUE",
+          "enabled": false,
+          "default": 0.5
+        },
+        {
+          "name": "Randomness",
+          "id": "Randomness",
+          "type": "VALUE",
+          "enabled": true,
+          "default": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Distance",
+          "id": "Distance",
+          "enabled": true
+        },
+        {
+          "name": "Color",
+          "id": "Color",
+          "enabled": true
+        },
+        {
+          "name": "Position",
+          "id": "Position",
+          "enabled": true
+        },
+        {
+          "name": "W",
+          "id": "W",
+          "enabled": false
+        },
+        {
+          "name": "Radius",
+          "id": "Radius",
+          "enabled": false
+        }
+      ],
+      "enums": {
+        "voronoi_dimensions": [
+          "1D",
+          "2D",
+          "3D",
+          "4D"
+        ],
+        "distance": [
+          "EUCLIDEAN",
+          "MANHATTAN",
+          "CHEBYCHEV",
+          "MINKOWSKI"
+        ],
+        "feature": [
+          "F1",
+          "F2",
+          "SMOOTH_F1",
+          "DISTANCE_TO_EDGE",
+          "N_SPHERE_RADIUS"
+        ]
+      }
+    },
+    "ShaderNodeTexWhiteNoise": {
+      "inputs": [
+        {
+          "name": "Vector",
+          "id": "Vector",
+          "type": "VECTOR",
+          "enabled": true,
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "W",
+          "id": "W",
+          "type": "VALUE",
+          "enabled": false,
+          "default": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "id": "Value",
+          "enabled": true
+        },
+        {
+          "name": "Color",
+          "id": "Color",
+          "enabled": true
+        }
+      ],
+      "enums": {
+        "noise_dimensions": [
+          "1D",
+          "2D",
+          "3D",
+          "4D"
+        ]
+      }
+    },
+    "ShaderNodeObjectInfo": {
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Location",
+          "id": "Location",
+          "enabled": true
+        },
+        {
+          "name": "Color",
+          "id": "Color",
+          "enabled": true
+        },
+        {
+          "name": "Alpha",
+          "id": "Alpha",
+          "enabled": true
+        },
+        {
+          "name": "Object Index",
+          "id": "Object Index",
+          "enabled": true
+        },
+        {
+          "name": "Material Index",
+          "id": "Material Index",
+          "enabled": true
+        },
+        {
+          "name": "Random",
+          "id": "Random",
+          "enabled": true
+        }
+      ],
+      "enums": {}
+    },
+    "ShaderNodeUVMap": {
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "UV",
+          "id": "UV",
+          "enabled": true
+        }
+      ],
+      "enums": {}
+    },
+    "ShaderNodeVectorMath": {
+      "inputs": [
+        {
+          "name": "Vector",
+          "id": "Vector",
+          "type": "VECTOR",
+          "enabled": true,
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Vector",
+          "id": "Vector_001",
+          "type": "VECTOR",
+          "enabled": true,
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Vector",
+          "id": "Vector_002",
+          "type": "VECTOR",
+          "enabled": false,
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Scale",
+          "id": "Scale",
+          "type": "VALUE",
+          "enabled": false,
+          "default": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Vector",
+          "id": "Vector",
+          "enabled": true
+        },
+        {
+          "name": "Value",
+          "id": "Value",
+          "enabled": false
+        }
+      ],
+      "enums": {
+        "operation": [
+          "ADD",
+          "SUBTRACT",
+          "MULTIPLY",
+          "DIVIDE",
+          "MULTIPLY_ADD",
+          "CROSS_PRODUCT",
+          "PROJECT",
+          "REFLECT",
+          "REFRACT",
+          "FACEFORWARD",
+          "DOT_PRODUCT",
+          "DISTANCE",
+          "LENGTH",
+          "SCALE",
+          "NORMALIZE",
+          "ABSOLUTE",
+          "POWER",
+          "SIGN",
+          "MINIMUM",
+          "MAXIMUM",
+          "ROUND",
+          "FLOOR",
+          "CEIL",
+          "FRACTION",
+          "MODULO",
+          "WRAP",
+          "SNAP",
+          "SINE",
+          "COSINE",
+          "TANGENT"
+        ]
+      }
+    },
+    "ShaderNodeSeparateXYZ": {
+      "inputs": [
+        {
+          "name": "Vector",
+          "id": "Vector",
+          "type": "VECTOR",
+          "enabled": true,
+          "default": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "X",
+          "id": "X",
+          "enabled": true
+        },
+        {
+          "name": "Y",
+          "id": "Y",
+          "enabled": true
+        },
+        {
+          "name": "Z",
+          "id": "Z",
+          "enabled": true
+        }
+      ],
+      "enums": {}
+    }
+  }
+}

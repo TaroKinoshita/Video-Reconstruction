@@ -1,0 +1,340 @@
+{
+  "version": "5.2.0 LTS",
+  "world_cycles": {
+    "is_caustics_light": {
+      "type": "BOOLEAN",
+      "value": false,
+      "enum": null
+    },
+    "sampling_method": {
+      "type": "ENUM",
+      "value": "AUTOMATIC",
+      "enum": [
+        "NONE",
+        "AUTOMATIC",
+        "MANUAL"
+      ]
+    },
+    "sample_map_resolution": {
+      "type": "INT",
+      "value": 1024,
+      "enum": null
+    },
+    "max_bounces": {
+      "type": "INT",
+      "value": 1024,
+      "enum": null
+    },
+    "volume_sampling": {
+      "type": "ENUM",
+      "value": "EQUIANGULAR",
+      "enum": [
+        "DISTANCE",
+        "EQUIANGULAR",
+        "MULTIPLE_IMPORTANCE"
+      ]
+    },
+    "volume_interpolation": {
+      "type": "ENUM",
+      "value": "LINEAR",
+      "enum": [
+        "LINEAR",
+        "CUBIC"
+      ]
+    },
+    "volume_step_size": {
+      "type": "FLOAT",
+      "value": 1,
+      "enum": null
+    },
+    "use_shadows": {
+      "type": "BOOLEAN",
+      "value": true,
+      "enum": null
+    }
+  },
+  "sampling": {
+    "use_denoising": {
+      "type": "BOOLEAN",
+      "value": true,
+      "enum": null
+    },
+    "denoiser": {
+      "type": "ENUM",
+      "value": "OPENIMAGEDENOISE",
+      "enum": []
+    },
+    "denoising_prefilter": {
+      "type": "ENUM",
+      "value": "ACCURATE",
+      "enum": [
+        "NONE",
+        "FAST",
+        "ACCURATE"
+      ]
+    },
+    "denoising_input_passes": {
+      "type": "ENUM",
+      "value": "RGB_ALBEDO_NORMAL",
+      "enum": [
+        "RGB",
+        "RGB_ALBEDO",
+        "RGB_ALBEDO_NORMAL"
+      ]
+    },
+    "samples": {
+      "type": "INT",
+      "value": 4096,
+      "enum": null
+    },
+    "use_adaptive_sampling": {
+      "type": "BOOLEAN",
+      "value": true,
+      "enum": null
+    },
+    "adaptive_threshold": {
+      "type": "FLOAT",
+      "value": 0.009999999776482582,
+      "enum": null
+    },
+    "adaptive_min_samples": {
+      "type": "INT",
+      "value": 0,
+      "enum": null
+    },
+    "use_light_tree": {
+      "type": "BOOLEAN",
+      "value": true,
+      "enum": null
+    },
+    "seed": {
+      "type": "INT",
+      "value": 0,
+      "enum": null
+    },
+    "use_animated_seed": {
+      "type": "BOOLEAN",
+      "value": false,
+      "enum": null
+    }
+  },
+  "nodes": {
+    "ShaderNodeTexSky": {
+      "inputs": [
+        {
+          "name": "Vector",
+          "id": "Vector",
+          "type": "VECTOR"
+        }
+      ],
+      "enums": {
+        "sky_type": [
+          "SINGLE_SCATTERING",
+          "MULTIPLE_SCATTERING",
+          "PREETHAM",
+          "HOSEK_WILKIE"
+        ]
+      },
+      "properties": {
+        "sun_disc": true,
+        "sun_size": 0.009512044489383698,
+        "sun_intensity": 1,
+        "sun_elevation": 0.2617993950843811,
+        "sun_rotation": 0,
+        "altitude": 100,
+        "air_density": 1,
+        "ozone_density": 1,
+        "sun_direction": [
+          0,
+          0,
+          1
+        ],
+        "ground_albedo": 0.30000001192092896
+      }
+    },
+    "ShaderNodeTexEnvironment": {
+      "inputs": [
+        {
+          "name": "Vector",
+          "id": "Vector",
+          "type": "VECTOR"
+        }
+      ],
+      "enums": {
+        "projection": [
+          "EQUIRECTANGULAR",
+          "MIRROR_BALL"
+        ],
+        "interpolation": [
+          "Linear",
+          "Closest",
+          "Cubic",
+          "Smart"
+        ]
+      },
+      "properties": {}
+    },
+    "ShaderNodeBackground": {
+      "inputs": [
+        {
+          "name": "Color",
+          "id": "Color",
+          "type": "RGBA"
+        },
+        {
+          "name": "Strength",
+          "id": "Strength",
+          "type": "VALUE"
+        },
+        {
+          "name": "Weight",
+          "id": "Weight",
+          "type": "VALUE"
+        }
+      ],
+      "enums": {},
+      "properties": {}
+    },
+    "ShaderNodeLightPath": {
+      "inputs": [],
+      "enums": {},
+      "properties": {}
+    },
+    "ShaderNodeOutputWorld": {
+      "inputs": [
+        {
+          "name": "Surface",
+          "id": "Surface",
+          "type": "SHADER"
+        },
+        {
+          "name": "Volume",
+          "id": "Volume",
+          "type": "SHADER"
+        }
+      ],
+      "enums": {
+        "target": [
+          "ALL",
+          "EEVEE",
+          "CYCLES"
+        ]
+      },
+      "properties": {}
+    },
+    "ShaderNodeLightFalloff": {
+      "inputs": [
+        {
+          "name": "Strength",
+          "id": "Strength",
+          "type": "VALUE"
+        },
+        {
+          "name": "Smooth",
+          "id": "Smooth",
+          "type": "VALUE"
+        }
+      ],
+      "enums": {},
+      "properties": {}
+    }
+  },
+  "sky_detail": {
+    "actual_type": "MULTIPLE_SCATTERING",
+    "sky_properties": [
+      {
+        "id": "sun_disc",
+        "type": "BOOLEAN",
+        "value": true
+      },
+      {
+        "id": "sun_size",
+        "type": "FLOAT",
+        "value": 0.009512044489383698
+      },
+      {
+        "id": "sun_intensity",
+        "type": "FLOAT",
+        "value": 1
+      },
+      {
+        "id": "sun_elevation",
+        "type": "FLOAT",
+        "value": 0.2617993950843811
+      },
+      {
+        "id": "sun_rotation",
+        "type": "FLOAT",
+        "value": 0
+      },
+      {
+        "id": "altitude",
+        "type": "FLOAT",
+        "value": 100
+      },
+      {
+        "id": "air_density",
+        "type": "FLOAT",
+        "value": 1
+      },
+      {
+        "id": "aerosol_density",
+        "type": "FLOAT",
+        "value": 1
+      },
+      {
+        "id": "ozone_density",
+        "type": "FLOAT",
+        "value": 1
+      },
+      {
+        "id": "ground_albedo",
+        "type": "FLOAT",
+        "value": 0.30000001192092896
+      }
+    ]
+  },
+  "sampling_detail": {
+    "denoising_quality": {
+      "value": "HIGH",
+      "type": "ENUM"
+    },
+    "denoising_use_gpu": {
+      "value": false,
+      "type": "BOOLEAN"
+    },
+    "sample_subset_length": {
+      "value": 2048,
+      "type": "INT"
+    },
+    "time_limit": {
+      "value": 0,
+      "type": "FLOAT"
+    },
+    "sampling_pattern": {
+      "value": "AUTOMATIC",
+      "type": "ENUM"
+    },
+    "use_guiding": {
+      "value": false,
+      "type": "BOOLEAN"
+    },
+    "use_surface_guiding": {
+      "value": true,
+      "type": "BOOLEAN"
+    },
+    "use_volume_guiding": {
+      "value": true,
+      "type": "BOOLEAN"
+    },
+    "guiding_training_samples": {
+      "value": 128,
+      "type": "INT"
+    }
+  },
+  "observed_on": "2026-12-06",
+  "observed_period_jst": [
+    "2026-12-05",
+    "2026-12-06"
+  ]
+}

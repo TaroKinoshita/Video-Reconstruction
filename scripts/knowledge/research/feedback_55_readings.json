@@ -1,0 +1,86 @@
+[
+  {
+    "page": "files/asset_libraries/index.html",
+    "findings": "Navigation for asset lifecycle, bundled asset files, catalogs and remotely served libraries."
+  },
+  {
+    "page": "files/asset_libraries/remote_asset_libraries.html",
+    "findings": "Remote assets should be self-contained with external textures packed. The generated index and catalogs identify the downloadable files and previews. File equality is detectable without version direction. HTTP must serve Content-Length and ignore the hash query when resolving the file, with conditional requests recommended."
+  },
+  {
+    "page": "files/linked_libraries/index.html",
+    "findings": "Navigation for link, append, reload, relocation, making local and override hierarchy including resync and troubleshooting."
+  },
+  {
+    "page": "modeling/geometry_nodes/attributes_reference.html",
+    "findings": "Named fields cross editors while anonymous fields follow compatible geometry. Check type promotion on joins, color space and domain interpolation. Boolean domain conversions use all or any rules depending on direction. Store UV as Face Corner 2D Vector and avoid name collisions. Conversion operator affects original geometry."
+  },
+  {
+    "page": "modeling/geometry_nodes/baking.html",
+    "findings": "Save the blend before baking. Bake Nodes preserve intermediate geometry while Simulation Zones preserve frame state. Compatibility across Blender versions is uncertain, and OpenVDB is an interoperable exception. After baking, the references panel can reassign supported material datablocks."
+  },
+  {
+    "page": "modeling/geometry_nodes/gizmos.html",
+    "findings": "Gizmos are bidirectional: the controlled value also positions the handle. Double links indicate propagation, and groups can propagate to modifier controls. Join the gizmo Transform into the geometry it controls and use multiplier nodes for different response rates."
+  },
+  {
+    "page": "modeling/geometry_nodes/group.html",
+    "findings": "Groups expose selected sockets and can use multiple local input/output nodes. The linked group section lists transitive group dependencies."
+  },
+  {
+    "page": "modeling/geometry_nodes/index.html",
+    "findings": "Comprehensive node-family index, including a catalog convention that exposes top-level Geometry Nodes assets directly in Add."
+  },
+  {
+    "page": "modeling/geometry_nodes/inspection.html",
+    "findings": "Inspection is based on the last execution and omits rendered logging. Socket warnings require evaluation. Viewers and named-attribute overlays help debug domains and collisions. Timings are approximate. Developer geometry randomization helps reveal reliance on unstable order."
+  },
+  {
+    "page": "modeling/geometry_nodes/introduction.html",
+    "findings": "A modifier receives preceding geometry through Group Input and forwards its result through Group Output. Node groups can operate on several geometry components and Tool groups are a separate route."
+  },
+  {
+    "page": "modeling/geometry_nodes/performance.html",
+    "findings": "Reduce geometry before expensive Boolean, proximity, raycast or simulation work. Defer realizing instances, reuse fields selectively and profile with timings and isolation. Bake finalized intermediate work and simplify stacks before raising limits."
+  },
+  {
+    "page": "modeling/geometry_nodes/simulation/cloth_dynamics.html",
+    "findings": "Experimental XPBD asset builds stretch/bend constraints, pins and effectors. No self-collision in this documented version. Use closed thick colliders, watch residual near or below one and raise iterations before excessive substeps. Inspect over-constraint, tunneling and tearing filters."
+  },
+  {
+    "page": "modeling/geometry_nodes/simulation/collider.html",
+    "findings": "Attach collision data to mesh geometry. Deforming controls per-vertex interpolation and Boundary reverses containment. Margin, friction and softness are distinct. Edge Contacts currently applies to curves. Filters match comma-separated tags."
+  },
+  {
+    "page": "modeling/geometry_nodes/simulation/custom_effector.html",
+    "findings": "A closure can alter selected geometry or the entire world bundle. Choose frame-start, pre-solve or post-solve stage and transform explicitly from simulation to world. Named Custom stages are for custom solvers."
+  },
+  {
+    "page": "modeling/geometry_nodes/simulation/custom_force.html",
+    "findings": "Field mode separates evaluation space from vector output space. Closure mode takes simulation geometry and returns Selection and Force in simulation space. Filter limits the effect to tagged geometry."
+  },
+  {
+    "page": "modeling/geometry_nodes/simulation/hair_dynamics.html",
+    "findings": "Animation follows attachment and Physics adds experimental thin rods. Root stiffness differs from strand bendiness. Excess stretch with stiff bends can cause shear. Surface settings include supported edge contacts. Residual and collider thickness help diagnose unstable motion."
+  },
+  {
+    "page": "modeling/geometry_nodes/simulation/index.html",
+    "findings": "Routes stateful zones, the XPBD solver, cloth and hair assets, and collider and effector declarations."
+  },
+  {
+    "page": "modeling/geometry_nodes/simulation/set_effector.html",
+    "findings": "Stores an effector bundle under the named entry on geometry. An empty name stores it as the default effector."
+  },
+  {
+    "page": "modeling/geometry_nodes/simulation/simulation_zone.html",
+    "findings": "Input state initializes once and directly linked external values reevaluate each step. Explicitly store anonymous state. Delta Time is seconds. Cache follows playback and baked results allow nonsequential rendering; batch bake covers selected objects' modifiers."
+  },
+  {
+    "page": "modeling/geometry_nodes/simulation/xpbd_solver.html",
+    "findings": "Reads a typed World bundle for geometry, constraints and effects. Set coordinate spaces consistently, apply tag filters, and use external interpolation ranges only when intentionally managing substeps. Optional Path returns diagnostics including residual."
+  },
+  {
+    "page": "modeling/geometry_nodes/tools.html",
+    "findings": "Tools require Tool Usage, supported mode and object types, and can become reusable assets by catalog. Group inputs expose last-operation settings. Viewer and Simulation Zone require Modifier context. Running a mesh Tool removes shape keys."
+  }
+]

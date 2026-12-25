@@ -1,0 +1,1758 @@
+{
+  "batch": "07D",
+  "records": [
+    {
+      "case": "fillet_poly_low",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/bends_07/fillet_poly_low.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "vertex_count": 4,
+        "edge_count": 3,
+        "bounds": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "samples": [
+          {
+            "position": [
+              -1,
+              0,
+              0
+            ],
+            "probe_control_count": 4,
+            "probe_length": 1.8535534143447876,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.25,
+              0,
+              0
+            ],
+            "probe_control_count": 4,
+            "probe_length": 1.8535534143447876,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0,
+              0.25,
+              0
+            ],
+            "probe_control_count": 4,
+            "probe_length": 1.8535534143447876,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0,
+              1,
+              0
+            ],
+            "probe_control_count": 4,
+            "probe_length": 1.8535534143447876,
+            "probe_cyclic": false
+          }
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "source_input_spline_type": "POLY",
+        "backward_vertical_segments": 0,
+        "settings": {
+          "node": "GeometryNodeFilletCurve",
+          "mode": null,
+          "inputs": [
+            {
+              "name": "Radius",
+              "identifier": "Radius",
+              "value": 0.25,
+              "unavailable": false
+            },
+            {
+              "name": "Limit Radius",
+              "identifier": "Limit Radius",
+              "value": false,
+              "unavailable": false
+            },
+            {
+              "name": "Mode",
+              "identifier": "Mode",
+              "value": "Poly",
+              "unavailable": false
+            },
+            {
+              "name": "Count",
+              "identifier": "Count",
+              "value": 1,
+              "unavailable": false
+            }
+          ]
+        },
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeFilletCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeFilletCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Point Count",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToMesh",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToMesh",
+            "from_socket": "Mesh",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "profile_radius": 0.035,
+      "profile_resolution": 16,
+      "presentation_translation_z": 0.06,
+      "rendered_evaluated_static_snapshot": true,
+      "production_preset": false,
+      "scope": "Fillet centerline then solid-sided capped sweep; no pipe wall thickness, weld/join or self-intersection certification.",
+      "sha256": "b7f074526cfc40ba7b42f6aa143a9ae6f499b7f5236374f7c4ef8e5841a5da1e"
+    },
+    {
+      "case": "fillet_poly_high",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/bends_07/fillet_poly_high.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "vertex_count": 11,
+        "edge_count": 10,
+        "bounds": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "samples": [
+          {
+            "position": [
+              -1,
+              0,
+              0
+            ],
+            "probe_control_count": 11,
+            "probe_length": 1.89206862449646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.25,
+              0,
+              0
+            ],
+            "probe_control_count": 11,
+            "probe_length": 1.89206862449646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.20122742652893066,
+              0.004803687334060669,
+              0
+            ],
+            "probe_control_count": 11,
+            "probe_length": 1.89206862449646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.15432915091514587,
+              0.019030123949050903,
+              0
+            ],
+            "probe_control_count": 11,
+            "probe_length": 1.89206862449646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.11110745370388031,
+              0.04213258624076843,
+              0
+            ],
+            "probe_control_count": 11,
+            "probe_length": 1.89206862449646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.07322332262992859,
+              0.0732232928276062,
+              0
+            ],
+            "probe_control_count": 11,
+            "probe_length": 1.89206862449646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.042132601141929626,
+              0.11110743880271912,
+              0
+            ],
+            "probe_control_count": 11,
+            "probe_length": 1.89206862449646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.019030123949050903,
+              0.1543291211128235,
+              0
+            ],
+            "probe_control_count": 11,
+            "probe_length": 1.89206862449646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.004803672432899475,
+              0.20122741162776947,
+              0
+            ],
+            "probe_control_count": 11,
+            "probe_length": 1.89206862449646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0,
+              0.25,
+              0
+            ],
+            "probe_control_count": 11,
+            "probe_length": 1.89206862449646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0,
+              1,
+              0
+            ],
+            "probe_control_count": 11,
+            "probe_length": 1.89206862449646,
+            "probe_cyclic": false
+          }
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "source_input_spline_type": "POLY",
+        "backward_vertical_segments": 0,
+        "settings": {
+          "node": "GeometryNodeFilletCurve",
+          "mode": null,
+          "inputs": [
+            {
+              "name": "Radius",
+              "identifier": "Radius",
+              "value": 0.25,
+              "unavailable": false
+            },
+            {
+              "name": "Limit Radius",
+              "identifier": "Limit Radius",
+              "value": false,
+              "unavailable": false
+            },
+            {
+              "name": "Mode",
+              "identifier": "Mode",
+              "value": "Poly",
+              "unavailable": false
+            },
+            {
+              "name": "Count",
+              "identifier": "Count",
+              "value": 8,
+              "unavailable": false
+            }
+          ]
+        },
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeFilletCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeFilletCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Point Count",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToMesh",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToMesh",
+            "from_socket": "Mesh",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "profile_radius": 0.035,
+      "profile_resolution": 16,
+      "presentation_translation_z": 0.06,
+      "rendered_evaluated_static_snapshot": true,
+      "production_preset": false,
+      "scope": "Fillet centerline then solid-sided capped sweep; no pipe wall thickness, weld/join or self-intersection certification.",
+      "sha256": "21f50f56d7968c23b59d49ce0ab323ab7bc6630e25bf72208cb167c2475be041"
+    },
+    {
+      "case": "fillet_limit_off",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/bends_07/fillet_limit_off.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "vertex_count": 20,
+        "edge_count": 19,
+        "bounds": [
+          [
+            -0.4000000059604645,
+            0,
+            0
+          ],
+          [
+            0.4000000059604645,
+            0.4000000059604645,
+            0
+          ]
+        ],
+        "samples": [
+          {
+            "position": [
+              -0.4000000059604645,
+              0,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.340964674949646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.30000001192092896,
+              0,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.340964674949646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.24147291481494904,
+              0.005764424800872803,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.340964674949646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.1851949691772461,
+              0.022836148738861084,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.340964674949646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.13332892954349518,
+              0.05055911839008331,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.340964674949646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.08786797523498535,
+              0.08786797523498535,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.340964674949646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.05055910348892212,
+              0.13332894444465637,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.340964674949646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.022836148738861084,
+              0.1851949691772461,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.340964674949646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.005764394998550415,
+              0.24147294461727142,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.340964674949646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0,
+              0.30000001192092896,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.340964674949646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0,
+              0.09999999403953552,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.340964674949646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.005764424800872803,
+              0.15852709114551544,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.340964674949646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.022836148738861084,
+              0.21480503678321838,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.340964674949646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.05055911839008331,
+              0.2666710615158081,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.340964674949646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.08786797523498535,
+              0.3121320307254791,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.340964674949646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.13332894444465637,
+              0.34944090247154236,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.340964674949646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.1851949691772461,
+              0.3771638572216034,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.340964674949646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.24147294461727142,
+              0.39423561096191406,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.340964674949646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.30000001192092896,
+              0.4000000059604645,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.340964674949646,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.4000000059604645,
+              0.4000000059604645,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.340964674949646,
+            "probe_cyclic": false
+          }
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            16,
+            17
+          ],
+          [
+            17,
+            18
+          ],
+          [
+            18,
+            19
+          ]
+        ],
+        "source_input_spline_type": "POLY",
+        "backward_vertical_segments": 1,
+        "settings": {
+          "node": "GeometryNodeFilletCurve",
+          "mode": null,
+          "inputs": [
+            {
+              "name": "Radius",
+              "identifier": "Radius",
+              "value": 0.30000001192092896,
+              "unavailable": false
+            },
+            {
+              "name": "Limit Radius",
+              "identifier": "Limit Radius",
+              "value": false,
+              "unavailable": false
+            },
+            {
+              "name": "Mode",
+              "identifier": "Mode",
+              "value": "Poly",
+              "unavailable": false
+            },
+            {
+              "name": "Count",
+              "identifier": "Count",
+              "value": 8,
+              "unavailable": false
+            }
+          ]
+        },
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeFilletCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeFilletCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Point Count",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToMesh",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToMesh",
+            "from_socket": "Mesh",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "profile_radius": 0.035,
+      "profile_resolution": 16,
+      "presentation_translation_z": 0.06,
+      "rendered_evaluated_static_snapshot": true,
+      "production_preset": false,
+      "scope": "Fillet centerline then solid-sided capped sweep; no pipe wall thickness, weld/join or self-intersection certification.",
+      "sha256": "be0e94b40745801b3ab49865b5c0bb6ff8d40cd428d74b84f011e0c71f690eba"
+    },
+    {
+      "case": "fillet_limit_on",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/bends_07/fillet_limit_on.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "vertex_count": 20,
+        "edge_count": 19,
+        "bounds": [
+          [
+            -0.4000000059604645,
+            0,
+            0
+          ],
+          [
+            0.4000000059604645,
+            0.4000000059604645,
+            0
+          ]
+        ],
+        "samples": [
+          {
+            "position": [
+              -0.4000000059604645,
+              0,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.027309775352478,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.20000000298023224,
+              0,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.027309775352478,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.1609819382429123,
+              0.003842949867248535,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.027309775352478,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.12346331030130386,
+              0.015224099159240723,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.027309775352478,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.08888595551252365,
+              0.03370608389377594,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.027309775352478,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.05857864022254944,
+              0.05857864022254944,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.027309775352478,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.033706068992614746,
+              0.08888596296310425,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.027309775352478,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.015224099159240723,
+              0.12346331775188446,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.027309775352478,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.0038429349660873413,
+              0.1609819531440735,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.027309775352478,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0,
+              0.20000000298023224,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.027309775352478,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0,
+              0.20000000298023224,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.027309775352478,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.003842949867248535,
+              0.23901806771755219,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.027309775352478,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.015224099159240723,
+              0.2765367031097412,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.027309775352478,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.03370608389377594,
+              0.31111404299736023,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.027309775352478,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.05857864022254944,
+              0.34142136573791504,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.027309775352478,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.08888596296310425,
+              0.36629393696784973,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.027309775352478,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.12346331775188446,
+              0.38477590680122375,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.027309775352478,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.1609819531440735,
+              0.39615708589553833,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.027309775352478,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.20000000298023224,
+              0.4000000059604645,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.027309775352478,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.4000000059604645,
+              0.4000000059604645,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.027309775352478,
+            "probe_cyclic": false
+          }
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            16,
+            17
+          ],
+          [
+            17,
+            18
+          ],
+          [
+            18,
+            19
+          ]
+        ],
+        "source_input_spline_type": "POLY",
+        "backward_vertical_segments": 0,
+        "settings": {
+          "node": "GeometryNodeFilletCurve",
+          "mode": null,
+          "inputs": [
+            {
+              "name": "Radius",
+              "identifier": "Radius",
+              "value": 0.30000001192092896,
+              "unavailable": false
+            },
+            {
+              "name": "Limit Radius",
+              "identifier": "Limit Radius",
+              "value": true,
+              "unavailable": false
+            },
+            {
+              "name": "Mode",
+              "identifier": "Mode",
+              "value": "Poly",
+              "unavailable": false
+            },
+            {
+              "name": "Count",
+              "identifier": "Count",
+              "value": 8,
+              "unavailable": false
+            }
+          ]
+        },
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeFilletCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeFilletCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Point Count",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToMesh",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToMesh",
+            "from_socket": "Mesh",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "profile_radius": 0.035,
+      "profile_resolution": 16,
+      "presentation_translation_z": 0.06,
+      "rendered_evaluated_static_snapshot": true,
+      "production_preset": false,
+      "scope": "Fillet centerline then solid-sided capped sweep; no pipe wall thickness, weld/join or self-intersection certification.",
+      "sha256": "eabec6c8fa24eac39b2a7e69b77e48356fc18e38d0a0540a3a653271ed2de3a5"
+    },
+    {
+      "case": "fillet_radius_fit",
+      "view": "front",
+      "image": "runs/manual_5_2/experiments/bends_07/fillet_radius_fit.png",
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 32,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "render_invocations": 1,
+      "parameters": {
+        "vertex_count": 20,
+        "edge_count": 19,
+        "bounds": [
+          [
+            -0.4000000059604645,
+            0,
+            0
+          ],
+          [
+            0.4000000059604645,
+            0.4000000059604645,
+            0
+          ]
+        ],
+        "samples": [
+          {
+            "position": [
+              -0.4000000059604645,
+              0,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.0445786714553833,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.18000000715255737,
+              0,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.0445786714553833,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.14488375186920166,
+              0.003458648920059204,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.0445786714553833,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.11111699044704437,
+              0.01370169222354889,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.0445786714553833,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.07999736815690994,
+              0.030335456132888794,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.0445786714553833,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.052720800042152405,
+              0.05272077023983002,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.0445786714553833,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.030335471034049988,
+              0.07999734580516815,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.0445786714553833,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.01370169222354889,
+              0.11111696064472198,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.0445786714553833,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              -0.003458648920059204,
+              0.14488373696804047,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.0445786714553833,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0,
+              0.18000000715255737,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.0445786714553833,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0,
+              0.2199999988079071,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.0445786714553833,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.003458648920059204,
+              0.2551162540912628,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.0445786714553833,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.01370169222354889,
+              0.2888830304145813,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.0445786714553833,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.030335456132888794,
+              0.32000264525413513,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.0445786714553833,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.05272077023983002,
+              0.3472791910171509,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.0445786714553833,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.07999734580516815,
+              0.3696645498275757,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.0445786714553833,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.11111696064472198,
+              0.3862982988357544,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.0445786714553833,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.14488373696804047,
+              0.3965413570404053,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.0445786714553833,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.18000000715255737,
+              0.4000000059604645,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.0445786714553833,
+            "probe_cyclic": false
+          },
+          {
+            "position": [
+              0.4000000059604645,
+              0.4000000059604645,
+              0
+            ],
+            "probe_control_count": 20,
+            "probe_length": 1.0445786714553833,
+            "probe_cyclic": false
+          }
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            16,
+            17
+          ],
+          [
+            17,
+            18
+          ],
+          [
+            18,
+            19
+          ]
+        ],
+        "source_input_spline_type": "POLY",
+        "backward_vertical_segments": 0,
+        "settings": {
+          "node": "GeometryNodeFilletCurve",
+          "mode": null,
+          "inputs": [
+            {
+              "name": "Radius",
+              "identifier": "Radius",
+              "value": 0.18000000715255737,
+              "unavailable": false
+            },
+            {
+              "name": "Limit Radius",
+              "identifier": "Limit Radius",
+              "value": false,
+              "unavailable": false
+            },
+            {
+              "name": "Mode",
+              "identifier": "Mode",
+              "value": "Poly",
+              "unavailable": false
+            },
+            {
+              "name": "Count",
+              "identifier": "Count",
+              "value": 8,
+              "unavailable": false
+            }
+          ]
+        },
+        "links": [
+          {
+            "from_node": "NodeGroupInput",
+            "from_socket": "Socket_0",
+            "to_node": "GeometryNodeFilletCurve",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeFilletCurve",
+            "from_socket": "Curve",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Point Count",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeSplineLength",
+            "from_socket": "Length",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Geometry"
+          },
+          {
+            "from_node": "GeometryNodeInputSplineCyclic",
+            "from_socket": "Cyclic",
+            "to_node": "GeometryNodeStoreNamedAttribute",
+            "to_socket": "Value"
+          },
+          {
+            "from_node": "GeometryNodeStoreNamedAttribute",
+            "from_socket": "Geometry",
+            "to_node": "GeometryNodeCurveToMesh",
+            "to_socket": "Curve"
+          },
+          {
+            "from_node": "GeometryNodeCurveToMesh",
+            "from_socket": "Mesh",
+            "to_node": "NodeGroupOutput",
+            "to_socket": "Socket_1"
+          }
+        ]
+      },
+      "profile_radius": 0.035,
+      "profile_resolution": 16,
+      "presentation_translation_z": 0.06,
+      "rendered_evaluated_static_snapshot": true,
+      "production_preset": false,
+      "scope": "Fillet centerline then solid-sided capped sweep; no pipe wall thickness, weld/join or self-intersection certification.",
+      "sha256": "8af3db2a60c0f8d96cf1cc6660cc6ac8fa8b85759d13240af5e198b0cfa8f1ca"
+    }
+  ],
+  "observed_on": "2026-12-06",
+  "source_sha256": {
+    "src/vrecon/scene/manual_curve_bends.py": "a3fcc3c4c4df41a93e23aca7e1d3d1927de51fcac7e59e9241f877ff1094cd91",
+    "src/vrecon/scene/manual_curves.py": "93ecf2fa5415f15d1e4eda418a4683077e3d077aea5aa8bc282a6774b16fb332",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74",
+    "scripts/knowledge/research/checkpoint_bends.py": "65eedc8b694cd54c229e2f9c998156df895f52970510342e230c81a693bb73aa",
+    "scripts/knowledge/research/build_bends_metadata.py": "15431b43d62320d354b1eaafc47497b5f659cab93d2a882926d69b7e624df59d"
+  },
+  "manual_source_sha256": {
+    "modeling/geometry_nodes/curve/primitives/arc.html": "e7cebd1fc6b432ce668c382db5310892a9eab99b264980cdeaedd739606bd8c6",
+    "modeling/geometry_nodes/curve/operations/fillet_curve.html": "26d11f7704a07ee23cbd7fc0921623235339148801b2b1c30e8f5918041ceb05",
+    "modeling/geometry_nodes/curve/primitives/bezier_segment.html": "f679cc6a8024515942955996464b0c9c45bf6e786fc3d33f533a44ed4055252b",
+    "modeling/geometry_nodes/curve/primitives/quadratic_bezier.html": "707df0366a62a65354482ed46c74110a744c5e881fc3ef64633b71484b4a0bb5"
+  },
+  "source_figures_reviewed": {
+    "modeling/geometry_nodes/curve/primitives/arc.html": {
+      "node-types_GeometryNodeCurveArc.webp": "4ef9200e453cd8446819af17da4cf44ceb64d53c0385319baf006d8a0a5c86e7"
+    },
+    "modeling/geometry_nodes/curve/operations/fillet_curve.html": {
+      "node-types_GeometryNodeFilletCurve.webp": "aa1829373b2d3f6c56291be5cc25c60fed66e592380be53581af5a86b5c6a3db",
+      "modeling_geometry-nodes_curve_fillet-curve_example_1.png": "ac61f79ad2f02b049b738d345e6889245f56457b458f42aecd4f7149c27da70a",
+      "modeling_geometry-nodes_curve_fillet-curve_example_2.png": "dd15b6b1bcfa8b7aa5320e84c2c02f68dda2105b11b09fccd9fba66bb26139a6"
+    },
+    "modeling/geometry_nodes/curve/primitives/bezier_segment.html": {
+      "node-types_GeometryNodeCurvePrimitiveBezierSegment.webp": "d5bd8f5ba50edddd96bd0d5fcae9d2e9714c6f52726cdbc786664f68c060632e"
+    },
+    "modeling/geometry_nodes/curve/primitives/quadratic_bezier.html": {
+      "node-types_GeometryNodeCurveQuadraticBezier.webp": "e74613aca4bd42448b0cadf492a3611fa000294c9a523632355a3b5b022776d4"
+    }
+  },
+  "source_figure_occurrences": 6,
+  "unique_source_figures_reviewed": 6,
+  "comparisons_reviewed": {
+    "fillet_count_comparison.png": "a1ccc69bd543332328b015eef709bf9c51b8a83b7e7609ce2cc4b303ae23e035",
+    "fillet_limit_comparison.png": "bf7e9a425644c28324724b672fedd228b156836e4d6506d1ed836ed9456933a0",
+    "fillet_repair_comparison.png": "9e9426dda51e12e496b5442ecae75ae3595fcf6ac1357e55f0de1c568098ac6b"
+  },
+  "probe_sha256": "66a195be73d018a23debccb5911d44c2fc9b61c3691a23d102f1b00d4f9017d7",
+  "api_sha256": "ba8e4f0fcced5cd08daf697429f8f84464c39508f8f3198bef91a428b4c3a665",
+  "final_state": {
+    "version": "5.2.0 LTS",
+    "scene": "Scene",
+    "filepath": "",
+    "object_count": 3,
+    "working_space": "Linear Rec.709",
+    "research_names": {
+      "objects": [],
+      "meshes": [],
+      "curves": [],
+      "materials": [],
+      "lights": [],
+      "cameras": [],
+      "worlds": [],
+      "node_groups": [],
+      "scenes": []
+    }
+  },
+  "final_render_invocations": 5,
+  "physical_renderer_invocations_this_batch": 5,
+  "excluded_initial_render_trials": 0,
+  "execution": "Unchanged ResearchScene/CurveScene/curve/node_tree extracted by AST; full new module submitted directly via Blender MCP. Original path remains procedural in temporary scenes; rendered evaluated snapshots.",
+  "limits": [
+    "Selected local-space primitives/right-angle/close-corner fixtures; no arbitrary manufacturing/join/branch/hollow-wall or self-intersection certificate.",
+    "Poly input in Bezier mode stayed Poly; genuine Bezier source controls added. Arc resolution differed from source edge-count wording.",
+    "Limit Radius removed the backward connector but left one zero-length path edge and visible seam; smaller radius removed selected defects, not a universal safety guarantee.",
+    "Fifth render added after unresolved seam was observed; all five final. Arc/Bezier/quadratic cases numeric-only."
+  ],
+  "summary_sha256": "b206c05796af0056c9a382ce38cc4e41fbaf9eef7331aa80542a378038fff7db"
+}

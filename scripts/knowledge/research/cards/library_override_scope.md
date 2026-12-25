@@ -1,0 +1,24 @@
+# Reuse a linked prop with supported overrides
+
+- Scope: Blender 5.2 manual; one static two-Object fixture in 5.2.0 LTS.
+- Keep needed Collections under one clear root before linking.
+- Link retains source dependency; preserve its path and provenance.
+- Test API: `root.override_hierarchy_create(scene, view_layer, do_fully_editable=True)`.
+- Returned Collection/Objects were local overrides, with linked Mesh/Material retained.
+- Inspect `id.override_library.reference`, `is_system_override` and `library`.
+- `obj.is_property_overridable_library('location')` checked true in the fixture.
+- Setting z=0.75 m changed the override Object; reference transform stayed zero.
+- This diagnostic translation is not a recommended placement or physical dimension.
+- `bpy.ops.object.mode_set.poll()` passed, but actual Edit Mode entry failed on linked Mesh.
+- For arbitrary vertex editing, choose an intentional local geometry workflow instead.
+- Do not infer persistence from direct Python property mutation; save/reopen remains pending.
+- Hero LOD (inference): keep supported transform controls; localize required geometry for custom shape.
+- Ordinary LOD (inference): reuse supported controls and shared source geometry.
+- Background LOD (inference): prefer simple movable collection instances when overrides add no benefit.
+- Failure: treating every local override as unrestricted local Mesh data.
+- Check: inspect dependency ownership and actually attempt the required supported operation.
+- Visual question: does the moved assembly preserve all parts? If no, inspect hierarchy/parents.
+- Appearance cannot prove linked source integrity or editability.
+- Reset retains overrides; Clear and resync have different source-documented effects.
+- Pending: reload/resync, missing libraries, animation, recursive overrides, persistence.
+- Sources: Library Overrides; Link & Append; evidence `../evidence/library_probe_5_2_0.json`.

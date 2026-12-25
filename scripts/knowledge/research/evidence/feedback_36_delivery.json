@@ -1,0 +1,12 @@
+{
+  "transport": "local MCP stdio",
+  "query": "velvet looks pale mint",
+  "top_card": "velvet_local_nap_wear",
+  "units": 447,
+  "corpus_revision": "87b2e7747fc5e22377fce9e97cf0ae0fb1cbadd66b3a0574cca15e0b6725def5",
+  "resolved": [
+    "evidence/feedback_36_renders_5_2_0.json#/cases",
+    "evidence/feedback_36_renders_5_2_0.json#/records",
+    "evidence/feedback_36_renders_5_2_0.json#/emissive_mask_patches"
+  ]
+}

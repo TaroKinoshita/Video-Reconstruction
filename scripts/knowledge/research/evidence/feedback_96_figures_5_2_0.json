@@ -1,0 +1,30 @@
+{
+  "scope": "Blender 5.2 mesh Sculpting foundations, resolution strategies and tool settings",
+  "manual_figure_sha256": {
+    "sculpt-paint_sculpting_introduction_example.png": "84567da1fade79e47f66da26e712869994b70abe3a46efa89a4526b9c100ad78",
+    "sculpt-paint_sculpt_dyntopo_detail.png": "3033b9f47ba7f676a67b531fab869663eaea171ee8cbd3de6b7357223fa4c177",
+    "sculpt-paint_sculpt_dyntopo_example.png": "f4b310b0f642171695b48427afec736a3d1dbea890ac75169f36b7e067f7e630",
+    "sculpt-paint_sculpt_multires_example.png": "0a312625e2e12a0895f2ac3a5bcc78a804a66e8ba98bc85a57b0e836e5ba823b",
+    "sculpt-paint_sculpt_voxel_grid.png": "4c5264605dbf51b5e0a179f57791239afd8553b271b671eafa4d8ad37e86ebd4",
+    "sculpt-paint_sculpt_voxel_merge.png": "84cda127c707b515a3cb019164c3c54c0171b5e3526fb717b44e30b25a7ad60d",
+    "sculpt-paint_sculpting_introduction_brush.jpg": "62a5937b724c14ae53500fcb334f539ef24e362301b37f35214f0408f4d732a1",
+    "sculpt-paint_sculpting_introduction_common_brushes.png": "1c66650146a74d775e355c842f1dcdd90f95a04a0ce83f87029da223edaf1cea",
+    "sculpt-paint_sculpt_cloth_example.png": "766d15c448134a98574d3e988d362cebae8913a93fe0a1b4f5285c5035e17985",
+    "sculpt-paint_filter_example.png": "cbc30d346ae0d9a6d7b2e43e8b5b263786ac1cbdc7c6d01fc93f0a84a5dec387",
+    "sculpt-paint_sculpt_joined_object_example.png": "697c72bb3eb9fca586bd2ccf4b2eaacd3ad9f8fd74e7aaf014b6bca1ae56e023",
+    "sculpt-paint_sculpt_multi_object_example.png": "e67145290f1b26c8ebd90b4ed3dc47d39fb6675673fa04a9fea1909b899cfb64",
+    "sculpt-paint_sculpt_paint_example.png": "f654b778d37ab6ec195284b71cbac3a1802c0a4f3c462c39057135e754def834",
+    "sculpt-paint_sculpting_automasking_panel.png": "4995f7c8cd68bd8a1dc33c851cb784db54bc2d3ecaf35b1992e21531936f828d",
+    "sculpt-paint_sculpting_editing_face_set_example.png": "326e687accf941e07658d30f8026267f4dad675f1636edc886a890f45508b42c",
+    "sculpt-paint_sculpting_editing_face_set_pie.png": "182877ead7509ab40928836eb7f318de2d42dfcfc024a5c0d6a921614253918c",
+    "sculpt-paint_sculpting_editing_mask_example.jpg": "03097b29eb2e8a05c85e26e618592799127782927746635971d21efd67bc849e",
+    "sculpt-paint_sculpting_editing_mask_pie.png": "8fe437a688578cc3fec63b8d76f67bee92b2f43765bd9fb8e5e16af2c6ed7ae7",
+    "sculpt-paint_sculpting_viewport_overlays.png": "947945a0d120945dd5574eec9401df98474b41e96c1b7587be51ffe0326b5a86",
+    "sculpt-paint_sculpting_tool-settings_brush-settings_brush-panel.png": "9a52aaa2782f25a18a468f8a1fa674520366eb7f9d3cf523dc889b9e68c34c58"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "93bf7b1d7fbc09cef9f8da652346d22b2520edff4b8f586a7914dd40c6ca3f0b",
+    "manual_02.png": "184f1d7b69b367ef7cd1d607af39b53312a7c226f247eea2c77232659e3e0cea",
+    "manual_03.png": "7d3b08c4b8d93477eba7792c86e18204fdfb047f2fc11c6aa1e7f5deaf927562"
+  }
+}

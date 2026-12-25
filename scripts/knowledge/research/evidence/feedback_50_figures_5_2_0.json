@@ -1,0 +1,9 @@
+{
+  "scope": "Blender 5.2 documentation review",
+  "manual_figure_sha256": {
+    "node-types_GeometryNodeAttachHairCurvesToSurface.webp": "1edd297715c3fec6a5f6d2543bf15a6fe0f8167eea4cf90b4b7a28ba42e94be7"
+  },
+  "manual_contact_sheets": {
+    "manual_node-types_GeometryNodeAttachHairCurvesToSurface.webp.png": "d3a751aceb1e26db47f506b6485bca691efc6d15cbb1a822d263bb81bd6e5d6f"
+  }
+}

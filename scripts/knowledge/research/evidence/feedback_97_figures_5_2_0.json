@@ -1,0 +1,22 @@
+{
+  "scope": "Blender 5.2 Sculpt Editing, masking, visibility, fairing and trimming",
+  "manual_figure_sha256": {
+    "sculpt-paint_sculpting_expand_auto_pivot.png": "bada84d89b19ef7daad7b7a2e0deb6aa5c793e8ed26e03750f4a2be195c78fc7",
+    "sculpt-paint_sculpting_expand_example.png": "6069fe03344cc461ad4c8e7d87850e8219a94d49a7b5403e4a63f9057dc6d54f",
+    "sculpt-paint_sculpting_expand_falloff_example.png": "78a831ad39ec78628512f79251689a312d0256372d4dbbe6fe5708e16ecb75cd",
+    "sculpt-paint_sculpting_expand_pattern1.png": "96e2d3483ca4318a24a299395d282d5075cb5463634905efda94966dc55d08e4",
+    "sculpt-paint_sculpting_expand_pattern2.png": "656ff43d96897d416a57eb2441c5f37b8f5bbbea2035bdd8171b49b1209a4888",
+    "sculpt-paint_sculpt_fairing_none.png": "96371426cc69a9e1d0101e2d874333a750f5519ade291b56f26f9b6edc0d4ec6",
+    "sculpt-paint_sculpt_fairing_positions.png": "cbb3d9cfa6df2e9adda7a8268dae519d4515575ccfc5c78c2757b8dd02b35440",
+    "sculpt-paint_sculpt_fairing_tangency.png": "bb9759bff145cd6bad6c67324f181828e840a79eaeee171d1cd517152482cc6d",
+    "sculpt-paint_sculpting_tools_line-project_after.png": "c600244944041f4f349c48520fa520bddf7f409b7b07f812684e5327e36c20e1",
+    "sculpt-paint_sculpting_tools_line-project_before.png": "c391a46604ce3139312c4da9b94dec2182d2366de741b7b234002f63f91e4631",
+    "sculpt-paint_sculpt_trim_lasso_visual_example_a.png": "435902c7bbd4432d9efc52884ee829a8336d8e876290c6a02d011af4b824515d",
+    "sculpt-paint_sculpt_trim_lasso_visual_example_b.png": "2720c45177437a115ebaf3f90894f70c9801de757e0b3c6d1343028d68961e87",
+    "sculpt-paint_sculpt_trim_lasso_visual_example_c.png": "3665d52db6b749efdf047a9d9eced042c020763ffac747099b987c6503606b5e"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "38809287f47418cf38d83609232795f829f11fe71447bc1b152faf0ceaa6d570",
+    "manual_02.png": "b53d001ddf8c3a9ba5a1b61a64e0a6a24538c15eb5527e9191421aa516ac56c0"
+  }
+}

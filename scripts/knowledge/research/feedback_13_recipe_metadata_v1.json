@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F13",
+  "status": "served_by_pilot_0.3",
+  "coverage": "One room fill study.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "room_world_vs_local_fill",
+      "card": "cards/room_world_vs_local_fill.md",
+      "card_sha256": "9d6c64a49ebe2e500b44463dd1c9f39f40077f1491e73c87bc9a7d40da261e5a",
+      "tags": [
+        "world strength versus local fill",
+        "interior fill",
+        "dark furniture",
+        "ambient room light",
+        "exterior brightness"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Exterior is dark but room brightness is right",
+        "Interior fill washes out the practical lamp pool"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Fixed enclosed room, unglazed aperture, open curtains and chosen unequal fill levels.",
+      "mandatory_conditions": [
+        "Use the actual aperture and exterior. Fix the camera, view transform, Sun, practical and exposure.",
+        "Compare the exterior, an underlit interior prop and the wall near the practical against a baseline.",
+        "Reset the World before testing Area power and recheck the lamp wall against a distant wall."
+      ],
+      "application_checks": [
+        "Use the actual aperture and exterior. Fix the camera, view transform, Sun, practical and exposure.",
+        "Compare the exterior, an underlit interior prop and the wall near the practical against a baseline.",
+        "Reset the World before testing Area power and recheck the lamp wall against a distant wall."
+      ],
+      "detail_notes": "FEEDBACK_13_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_13_READING.md",
+      "source_sha256": {
+        "render/lights/world.html": "74338473c66abb751277e2105661b493f404f2e4c8534246d642912c277d5817",
+        "render/lights/light_object.html": "4ad445f82eda28f55406b97c040c0225cce380ecafd4baba8c0d5829d0661ee9"
+      },
+      "claims": [
+        {
+          "id": "exterior-versus-room-fill",
+          "statement": "Increasing World strength predominantly brightened the visible facade in the fixture. The stronger interior Area lifted the chair and reduced the lamp-wall contrast.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_13_renders_5_2_0.json#/display_rgb_samples",
+          "supporting_evidence_refs": [
+            "evidence/feedback_13_renders_5_2_0.json#/records/0",
+            "evidence/feedback_13_renders_5_2_0.json#/records/1",
+            "evidence/feedback_13_renders_5_2_0.json#/records/2",
+            "evidence/feedback_13_renders_5_2_0.json#/reopened"
+          ]
+        }
+      ]
+    }
+  ]
+}

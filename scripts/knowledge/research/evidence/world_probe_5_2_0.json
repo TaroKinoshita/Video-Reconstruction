@@ -1,0 +1,316 @@
+{
+  "version": "5.2.0 LTS",
+  "scope": "World/sky/sampling property assignments; rendered behavior is recorded separately",
+  "env_base": {
+    "fixture": "runs/manual_5_2/experiments/world_05/synthetic_environment.exr",
+    "projection": "EQUIRECTANGULAR",
+    "image_space": "Linear Rec.709",
+    "rotation_z": 0,
+    "coordinate_graph": "World Generated → Vector Mapping → Environment",
+    "background_strength": 1,
+    "sampling_method": "MANUAL",
+    "sample_map_resolution": 256,
+    "use_shadows": true,
+    "camera_only_background": false,
+    "graph": {
+      "nodes": [
+        {
+          "name": "Background",
+          "type": "ShaderNodeBackground"
+        },
+        {
+          "name": "World Output",
+          "type": "ShaderNodeOutputWorld"
+        },
+        {
+          "name": "Environment Texture",
+          "type": "ShaderNodeTexEnvironment"
+        },
+        {
+          "name": "Texture Coordinate",
+          "type": "ShaderNodeTexCoord"
+        },
+        {
+          "name": "Mapping",
+          "type": "ShaderNodeMapping"
+        }
+      ],
+      "links": [
+        {
+          "from_node": "Background",
+          "from_socket": "Background",
+          "from_index": 0,
+          "to_node": "World Output",
+          "to_socket": "Surface",
+          "to_index": 0
+        },
+        {
+          "from_node": "Texture Coordinate",
+          "from_socket": "Generated",
+          "from_index": 0,
+          "to_node": "Mapping",
+          "to_socket": "Vector",
+          "to_index": 0
+        },
+        {
+          "from_node": "Mapping",
+          "from_socket": "Vector",
+          "from_index": 0,
+          "to_node": "Environment Texture",
+          "to_socket": "Vector",
+          "to_index": 0
+        },
+        {
+          "from_node": "Environment Texture",
+          "from_socket": "Color",
+          "from_index": 0,
+          "to_node": "Background",
+          "to_socket": "Color",
+          "to_index": 0
+        }
+      ]
+    }
+  },
+  "env_rotated": {
+    "fixture": "runs/manual_5_2/experiments/world_05/synthetic_environment.exr",
+    "projection": "EQUIRECTANGULAR",
+    "image_space": "Linear Rec.709",
+    "rotation_z": 1.5707963705062866,
+    "coordinate_graph": "World Generated → Vector Mapping → Environment",
+    "background_strength": 1,
+    "sampling_method": "MANUAL",
+    "sample_map_resolution": 256,
+    "use_shadows": true,
+    "camera_only_background": false,
+    "graph": {
+      "nodes": [
+        {
+          "name": "Background",
+          "type": "ShaderNodeBackground"
+        },
+        {
+          "name": "World Output",
+          "type": "ShaderNodeOutputWorld"
+        },
+        {
+          "name": "Environment Texture",
+          "type": "ShaderNodeTexEnvironment"
+        },
+        {
+          "name": "Texture Coordinate",
+          "type": "ShaderNodeTexCoord"
+        },
+        {
+          "name": "Mapping",
+          "type": "ShaderNodeMapping"
+        }
+      ],
+      "links": [
+        {
+          "from_node": "Background",
+          "from_socket": "Background",
+          "from_index": 0,
+          "to_node": "World Output",
+          "to_socket": "Surface",
+          "to_index": 0
+        },
+        {
+          "from_node": "Texture Coordinate",
+          "from_socket": "Generated",
+          "from_index": 0,
+          "to_node": "Mapping",
+          "to_socket": "Vector",
+          "to_index": 0
+        },
+        {
+          "from_node": "Mapping",
+          "from_socket": "Vector",
+          "from_index": 0,
+          "to_node": "Environment Texture",
+          "to_socket": "Vector",
+          "to_index": 0
+        },
+        {
+          "from_node": "Environment Texture",
+          "from_socket": "Color",
+          "from_index": 0,
+          "to_node": "Background",
+          "to_socket": "Color",
+          "to_index": 0
+        }
+      ]
+    }
+  },
+  "camera_background": {
+    "fixture": "runs/manual_5_2/experiments/world_05/synthetic_environment.exr",
+    "projection": "EQUIRECTANGULAR",
+    "image_space": "Linear Rec.709",
+    "rotation_z": 0,
+    "coordinate_graph": "World Generated → Vector Mapping → Environment",
+    "background_strength": 1,
+    "sampling_method": "MANUAL",
+    "sample_map_resolution": 256,
+    "use_shadows": true,
+    "camera_only_background": true,
+    "graph": {
+      "nodes": [
+        {
+          "name": "Background",
+          "type": "ShaderNodeBackground"
+        },
+        {
+          "name": "World Output",
+          "type": "ShaderNodeOutputWorld"
+        },
+        {
+          "name": "Environment Texture",
+          "type": "ShaderNodeTexEnvironment"
+        },
+        {
+          "name": "Texture Coordinate",
+          "type": "ShaderNodeTexCoord"
+        },
+        {
+          "name": "Mapping",
+          "type": "ShaderNodeMapping"
+        },
+        {
+          "name": "Background.001",
+          "type": "ShaderNodeBackground"
+        },
+        {
+          "name": "Light Path",
+          "type": "ShaderNodeLightPath"
+        },
+        {
+          "name": "Mix Shader",
+          "type": "ShaderNodeMixShader"
+        }
+      ],
+      "links": [
+        {
+          "from_node": "Texture Coordinate",
+          "from_socket": "Generated",
+          "from_index": 0,
+          "to_node": "Mapping",
+          "to_socket": "Vector",
+          "to_index": 0
+        },
+        {
+          "from_node": "Mapping",
+          "from_socket": "Vector",
+          "from_index": 0,
+          "to_node": "Environment Texture",
+          "to_socket": "Vector",
+          "to_index": 0
+        },
+        {
+          "from_node": "Environment Texture",
+          "from_socket": "Color",
+          "from_index": 0,
+          "to_node": "Background",
+          "to_socket": "Color",
+          "to_index": 0
+        },
+        {
+          "from_node": "Light Path",
+          "from_socket": "Is Camera Ray",
+          "from_index": 0,
+          "to_node": "Mix Shader",
+          "to_socket": "Fac",
+          "to_index": 0
+        },
+        {
+          "from_node": "Background",
+          "from_socket": "Background",
+          "from_index": 0,
+          "to_node": "Mix Shader",
+          "to_socket": "Shader",
+          "to_index": 1
+        },
+        {
+          "from_node": "Background.001",
+          "from_socket": "Background",
+          "from_index": 0,
+          "to_node": "Mix Shader",
+          "to_socket": "Shader_001",
+          "to_index": 2
+        },
+        {
+          "from_node": "Mix Shader",
+          "from_socket": "Shader",
+          "from_index": 0,
+          "to_node": "World Output",
+          "to_socket": "Surface",
+          "to_index": 0
+        }
+      ]
+    }
+  },
+  "sky_low": {
+    "sky_type": "MULTIPLE_SCATTERING",
+    "sun_elevation": 0.2617993950843811,
+    "sun_rotation": 0,
+    "sun_disc": true,
+    "sun_size": 0.009512044489383698,
+    "altitude": 100,
+    "air": 1,
+    "aerosols": 1,
+    "ozone": 1,
+    "ground_albedo": 0.30000001192092896,
+    "background_strength": 1,
+    "sampling_method": "MANUAL",
+    "sample_map_resolution": 256,
+    "use_shadows": true,
+    "camera_only_background": false,
+    "graph": {
+      "nodes": [
+        {
+          "name": "Background",
+          "type": "ShaderNodeBackground"
+        },
+        {
+          "name": "World Output",
+          "type": "ShaderNodeOutputWorld"
+        },
+        {
+          "name": "Sky Texture",
+          "type": "ShaderNodeTexSky"
+        }
+      ],
+      "links": [
+        {
+          "from_node": "Background",
+          "from_socket": "Background",
+          "from_index": 0,
+          "to_node": "World Output",
+          "to_socket": "Surface",
+          "to_index": 0
+        },
+        {
+          "from_node": "Sky Texture",
+          "from_socket": "Color",
+          "from_index": 0,
+          "to_node": "Background",
+          "to_socket": "Color",
+          "to_index": 0
+        }
+      ]
+    }
+  },
+  "adaptive_assignment": {
+    "enabled": true,
+    "threshold": 0.019999999552965164,
+    "min_samples": 8,
+    "render_validation": false
+  },
+  "assertions_passed": true,
+  "observed_on": "2026-12-06",
+  "source_sha256": {
+    "src/vrecon/scene/manual_world.py": "e828fc52e987412597c3e8e8e2b4f61d21fef5b5b68dfed007c2070830803eb4",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74",
+    "src/vrecon/scene/manual_cloth.py": "1d4b8042fbb4511bf5c2f8898c1586ad93c0decaa90de7f4c1a9d7bb14114f31",
+    "src/vrecon/scene/manual_materials.py": "89c8c9b87122e5d20639eb9ab62f5e32915e3f10bc3be657bb0783ad94c9bcb4"
+  },
+  "fixture_sha256": "cafa531795cb52b4591f51c3f774da55c2fbe42e90bc37ef2217ecc8c93ee531"
+}

@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "09B",
+  "status": "local_metadata_only_no_server",
+  "coverage": "Two new records; total 17 of 48 cards normalized across seven registries.",
+  "alias_status": "Project vocabulary, not model/retrieval-quality evaluated.",
+  "entries": [
+    {
+      "id": "portable_textured_prop",
+      "card": "cards/portable_textured_prop.md",
+      "card_sha256": "aabe44e87e5200194ecb4c89c10070de11b0bae12cd4eb2fa21238556490a675",
+      "tags": [
+        "pack",
+        "texture",
+        "append",
+        "portability",
+        "missing image"
+      ],
+      "japanese_aliases": [
+        "梱包",
+        "テクスチャが消える",
+        "画像パック",
+        "持ち運び"
+      ],
+      "symptoms": [
+        "Local geometry survives but image disappears",
+        "Packed linked data still cannot be edited"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "not applicable: fresh-process persistence, no renders",
+      "mechanism_probe_engine_scope": "17 isolated background Blender processes; five fixtures, baseline/source-change/source-unavailable probes; numeric data/images only.",
+      "mandatory_conditions": [
+        "One original static Mesh/material/FILE PNG fixture, not a complete dependency-packaging certificate.",
+        "Fresh process and source/image-unavailable tests; image pixels checked, no renders."
+      ],
+      "source_sha256": {
+        "files/asset_libraries/catalogs.html": "3b8c425555d865dda3b7dce804335ec1c92067c06e7640bfebb7f4993970b4b8",
+        "editors/asset_browser.html": "1161906e67617ed480b5a1016d636e070f9a0a93b93599aea611a137d3ca38ca",
+        "editors/preferences/asset_libraries.html": "746e2ea15d66a9d45228e4e8665115bf2b90ee28497db70daf2eb5f627926146",
+        "files/blend/packed_data.html": "175fbcbb5321e39c7167f73b6bab23145caa596fb4dd0cc3ec61f103f2946530"
+      },
+      "claims": [
+        {
+          "id": "append-image-not-embedded",
+          "statement": "Unpacked Append kept geometry but lost external image pixels with both originals unavailable.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/catalog_persistence_5_2_0.json#/missing_source/append_external"
+        },
+        {
+          "id": "explicit-image-persistence",
+          "statement": "Append plus explicit image packing kept geometry and the 4x4 red image after source/image removal.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/catalog_persistence_5_2_0.json#/missing_source/append_packed_image"
+        },
+        {
+          "id": "packed-linked-boundary",
+          "statement": "load(link=True, pack=True) kept noneditable linked-packed geometry but not external PNG pixels.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/catalog_persistence_5_2_0.json#/missing_source/packed_library"
+        }
+      ],
+      "detail_notes": "CATALOG_PACKING_READING.md",
+      "pitfalls_and_checks": "CATALOG_PACKING_PITFALLS.md"
+    },
+    {
+      "id": "asset_catalog_identity",
+      "card": "cards/asset_catalog_identity.md",
+      "card_sha256": "555f6fab81427b4f0a6187e5de28ab07c600395430de309834b4e1631d218d22",
+      "tags": [
+        "catalog",
+        "uuid",
+        "asset metadata",
+        "import policy"
+      ],
+      "japanese_aliases": [
+        "カタログ",
+        "UUID",
+        "読み込み方式",
+        "アセット整理"
+      ],
+      "symptoms": [
+        "Folder layout mistaken for catalog identity",
+        "Catalog hint is empty or read-only"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "not applicable: fresh-process persistence, no renders",
+      "mechanism_probe_engine_scope": "17 isolated background Blender processes; five fixtures, baseline/source-change/source-unavailable probes; numeric data/images only.",
+      "mandatory_conditions": [
+        "CDF format and stored metadata checked; no Browser catalog display, assignment, save or merge test.",
+        "One catalog UUID; import policy persisted but UI policy resolution not exercised."
+      ],
+      "source_sha256": {
+        "files/asset_libraries/catalogs.html": "3b8c425555d865dda3b7dce804335ec1c92067c06e7640bfebb7f4993970b4b8",
+        "editors/asset_browser.html": "1161906e67617ed480b5a1016d636e070f9a0a93b93599aea611a137d3ca38ca",
+        "editors/preferences/asset_libraries.html": "746e2ea15d66a9d45228e4e8665115bf2b90ee28497db70daf2eb5f627926146",
+        "files/blend/packed_data.html": "175fbcbb5321e39c7167f73b6bab23145caa596fb4dd0cc3ec61f103f2946530"
+      },
+      "claims": [
+        {
+          "id": "catalog-uuid-persistence",
+          "statement": "Stored catalog UUID survived independent opens and a separate CDF path rename.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/catalog_persistence_5_2_0.json#/after_source_change/append_packed_image/assets",
+          "supporting_evidence_refs": [
+            "evidence/catalog_persistence_5_2_0.json#/baseline/append_packed_image/assets",
+            "evidence/catalog_persistence_5_2_0.json#/catalog_before",
+            "evidence/catalog_persistence_5_2_0.json#/catalog_after"
+          ]
+        },
+        {
+          "id": "preferred-method-persistence",
+          "statement": "Enabled preferred APPEND method survived a saved-file reopen; no UI behavior is inferred.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/catalog_persistence_5_2_0.json#/baseline/append_packed_image/assets"
+        }
+      ],
+      "detail_notes": "CATALOG_PACKING_READING.md",
+      "pitfalls_and_checks": "CATALOG_PACKING_PITFALLS.md"
+    }
+  ]
+}

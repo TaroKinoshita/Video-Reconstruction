@@ -1,0 +1,30 @@
+{
+  "scope": "Blender 5.2 Movie Clip Editor and top-level editor references",
+  "manual_figure_sha256": {
+    "editors_clip_introduction_example.png": "603d77fb48cb65b1de6f2214bf1afa0c08fa0b6c020db9f20a8af911cb4837c1",
+    "movie-clip_masking_introduction_header.png": "8a33bd4aab0bbe383a2dcfd053425cdea7829186349e83a6dc5cefd892a1e800",
+    "editors_clip_sidebar_proxy-panel.png": "8eaa515f890faf4ff488b5960a87ed8c0a2e320fc2f3342c62dc47b81d41707c",
+    "compositing_types_distort_map-uv_example-2.png": "5a986ab1881ce7e17561e03f35f5e322f40a1cf340c7f591de9794f8b9685a34",
+    "editors_drivers_introduction_example.png": "2436d267f1c49e01c3130c4291323226202abe9b861471a17c0109c87590c691",
+    "editors_file-browser_editor.png": "80188af12d120baf516d2307c131f41e9895bfd741b9db9cc4433db831aafa1a",
+    "editors_file-browser_previews.png": "52e107d1a9f9608d4f7e601a89e5c417901a4fa9ab08df30637875ac093e1870",
+    "editors_index_menu.png": "d0cb2338629eb5914dac998bb0d9108fb4a4ca513d9f207ce45f603772b857fe",
+    "editors_info-editor_ui.png": "c91e19ebebe7a03851718ccaa5d0b923e468abc4adc8fdeec295317bc1f67ea6",
+    "editors_properties-editor_interface.png": "a29fdd0b985fc01b25bc3ecb268a090539c7195e742d1764496ab6dff4ce610f",
+    "editors_properties-editor_top.png": "31fb3cd8f6afd60614f6e88d0f39eed9ac8c152498204f0f5d678c01b3e295b9",
+    "editors_python-console_bpy-context.png": "f5800aa8e2814f6902ca109ad6fb8c472ec8708c8c136a8c6119f6610da4c57a",
+    "editors_python-console_bpy-data.png": "829140ec14fab6f042aa0d2bb52b5f7b331e5c5194fe80c31f2b365d0e94ffb1",
+    "editors_python-console_completion.png": "34ae84071dea6714e8208bb9c737da147071b02a7fa6353b9e57a5d007c45aa9",
+    "editors_python-console_default.png": "fa30248ac2f57c6b91d3827b464736a4f80cb6f3ae7505bd1bd4455e3ceee3d5",
+    "editors_python-console_dir.png": "556289b37796d8655b98a580967b90bc34beefc51a540953f50241a38d0528b1",
+    "editors_shader-editor_main.png": "a320c8b8bb2392b0eee52b3c868f39c13136869a0345016b270755c5dc70fde4",
+    "editors_spreadsheet_interface.png": "1c6ce34f7763be010f6eb8d35ed611297d09347a76a41ee31306da5fbde99463",
+    "editors_text-editor_header-loaded.png": "fa95aa23e68ee879f78940679a62f9fbec3069c16ab16473f8420139dfb0e3dc",
+    "editors_text-editor_header.png": "ce3e951698669cb44234b2ce04550f99858df98bdb2ac9f8a6feaa224755ad00"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "5d6c1ec1a2bc306d183bedca1316cf104b493f3a561d30893b0a1fc0e770a665",
+    "manual_02.png": "b3d78dbe1d139a5bd29abc898efd6774019a14b6df9d4442ef1df16cc7a88901",
+    "manual_03.png": "b38782f43035209f511bdf6337c8013d7885dacff9c01bfe3ad992db03b1425d"
+  }
+}

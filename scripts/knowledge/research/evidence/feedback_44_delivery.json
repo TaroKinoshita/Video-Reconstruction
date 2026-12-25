@@ -1,0 +1,12 @@
+{
+  "transport": "local MCP stdio",
+  "query": "stacked books intersect the upright row",
+  "top_card": "book_stack_supported_clearance",
+  "units": 550,
+  "corpus_revision": "93a5bb96e5fbb25f6907d95a3345d10a28884e26796140ab097c0229eb6d2fd2",
+  "resolved": [
+    "evidence/feedback_44_renders_5_2_0.json#/cases",
+    "evidence/feedback_44_renders_5_2_0.json#/records",
+    "evidence/feedback_44_renders_5_2_0.json#/visual_reading"
+  ]
+}

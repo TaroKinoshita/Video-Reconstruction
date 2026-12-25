@@ -1,0 +1,628 @@
+{
+  "version": "5.2.0 LTS",
+  "nodes": {
+    "ShaderNodeTexBrick": {
+      "properties": {
+        "offset_frequency": {
+          "value": 2,
+          "enum": null
+        },
+        "squash_frequency": {
+          "value": 2,
+          "enum": null
+        },
+        "offset": {
+          "value": 0.5,
+          "enum": null
+        },
+        "squash": {
+          "value": 1,
+          "enum": null
+        }
+      },
+      "inputs": [
+        {
+          "name": "Vector",
+          "identifier": "Vector",
+          "type": "VECTOR",
+          "unavailable": false,
+          "hide_value": true,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Color1",
+          "identifier": "Color1",
+          "type": "RGBA",
+          "unavailable": false,
+          "hide_value": false,
+          "value": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1
+          ]
+        },
+        {
+          "name": "Color2",
+          "identifier": "Color2",
+          "type": "RGBA",
+          "unavailable": false,
+          "hide_value": false,
+          "value": [
+            0.20000000298023224,
+            0.20000000298023224,
+            0.20000000298023224,
+            1
+          ]
+        },
+        {
+          "name": "Mortar",
+          "identifier": "Mortar",
+          "type": "RGBA",
+          "unavailable": false,
+          "hide_value": false,
+          "value": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "Scale",
+          "identifier": "Scale",
+          "type": "VALUE",
+          "unavailable": false,
+          "hide_value": false,
+          "value": 5
+        },
+        {
+          "name": "Mortar Size",
+          "identifier": "Mortar Size",
+          "type": "VALUE",
+          "unavailable": false,
+          "hide_value": false,
+          "value": 0.019999999552965164
+        },
+        {
+          "name": "Mortar Smooth",
+          "identifier": "Mortar Smooth",
+          "type": "VALUE",
+          "unavailable": false,
+          "hide_value": false,
+          "value": 0.10000000149011612
+        },
+        {
+          "name": "Bias",
+          "identifier": "Bias",
+          "type": "VALUE",
+          "unavailable": false,
+          "hide_value": false,
+          "value": 0
+        },
+        {
+          "name": "Brick Width",
+          "identifier": "Brick Width",
+          "type": "VALUE",
+          "unavailable": false,
+          "hide_value": false,
+          "value": 0.5
+        },
+        {
+          "name": "Row Height",
+          "identifier": "Row Height",
+          "type": "VALUE",
+          "unavailable": false,
+          "hide_value": false,
+          "value": 0.25
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Color",
+          "identifier": "Color",
+          "type": "RGBA",
+          "unavailable": false
+        },
+        {
+          "name": "Factor",
+          "identifier": "Fac",
+          "type": "VALUE",
+          "unavailable": false
+        }
+      ]
+    },
+    "ShaderNodeTexGradient": {
+      "properties": {
+        "gradient_type": {
+          "value": "LINEAR",
+          "enum": [
+            "LINEAR",
+            "QUADRATIC",
+            "EASING",
+            "DIAGONAL",
+            "SPHERICAL",
+            "QUADRATIC_SPHERE",
+            "RADIAL"
+          ]
+        }
+      },
+      "inputs": [
+        {
+          "name": "Vector",
+          "identifier": "Vector",
+          "type": "VECTOR",
+          "unavailable": false,
+          "hide_value": true,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Color",
+          "identifier": "Color",
+          "type": "RGBA",
+          "unavailable": false
+        },
+        {
+          "name": "Factor",
+          "identifier": "Fac",
+          "type": "VALUE",
+          "unavailable": false
+        }
+      ]
+    },
+    "ShaderNodeMapping": {
+      "properties": {
+        "vector_type": {
+          "value": "POINT",
+          "enum": [
+            "POINT",
+            "TEXTURE",
+            "VECTOR",
+            "NORMAL"
+          ]
+        }
+      },
+      "inputs": [
+        {
+          "name": "Vector",
+          "identifier": "Vector",
+          "type": "VECTOR",
+          "unavailable": false,
+          "hide_value": false,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Location",
+          "identifier": "Location",
+          "type": "VECTOR",
+          "unavailable": false,
+          "hide_value": false,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Rotation",
+          "identifier": "Rotation",
+          "type": "VECTOR",
+          "unavailable": false,
+          "hide_value": false,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Scale",
+          "identifier": "Scale",
+          "type": "VECTOR",
+          "unavailable": false,
+          "hide_value": false,
+          "value": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Vector",
+          "identifier": "Vector",
+          "type": "VECTOR",
+          "unavailable": false
+        }
+      ]
+    },
+    "ShaderNodeMapRange": {
+      "properties": {
+        "clamp": {
+          "value": true,
+          "enum": null
+        },
+        "interpolation_type": {
+          "value": "LINEAR",
+          "enum": [
+            "LINEAR",
+            "STEPPED",
+            "SMOOTHSTEP",
+            "SMOOTHERSTEP"
+          ]
+        },
+        "data_type": {
+          "value": "FLOAT",
+          "enum": [
+            "FLOAT",
+            "FLOAT_VECTOR"
+          ]
+        }
+      },
+      "inputs": [
+        {
+          "name": "Value",
+          "identifier": "Value",
+          "type": "VALUE",
+          "unavailable": false,
+          "hide_value": false,
+          "value": 1
+        },
+        {
+          "name": "From Min",
+          "identifier": "From Min",
+          "type": "VALUE",
+          "unavailable": false,
+          "hide_value": false,
+          "value": 0
+        },
+        {
+          "name": "From Max",
+          "identifier": "From Max",
+          "type": "VALUE",
+          "unavailable": false,
+          "hide_value": false,
+          "value": 1
+        },
+        {
+          "name": "To Min",
+          "identifier": "To Min",
+          "type": "VALUE",
+          "unavailable": false,
+          "hide_value": false,
+          "value": 0
+        },
+        {
+          "name": "To Max",
+          "identifier": "To Max",
+          "type": "VALUE",
+          "unavailable": false,
+          "hide_value": false,
+          "value": 1
+        },
+        {
+          "name": "Steps",
+          "identifier": "Steps",
+          "type": "VALUE",
+          "unavailable": true,
+          "hide_value": false,
+          "value": 4
+        },
+        {
+          "name": "Vector",
+          "identifier": "Vector",
+          "type": "VECTOR",
+          "unavailable": true,
+          "hide_value": true,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "From Min",
+          "identifier": "From_Min_FLOAT3",
+          "type": "VECTOR",
+          "unavailable": true,
+          "hide_value": false,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "From Max",
+          "identifier": "From_Max_FLOAT3",
+          "type": "VECTOR",
+          "unavailable": true,
+          "hide_value": false,
+          "value": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "To Min",
+          "identifier": "To_Min_FLOAT3",
+          "type": "VECTOR",
+          "unavailable": true,
+          "hide_value": false,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "To Max",
+          "identifier": "To_Max_FLOAT3",
+          "type": "VECTOR",
+          "unavailable": true,
+          "hide_value": false,
+          "value": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Steps",
+          "identifier": "Steps_FLOAT3",
+          "type": "VECTOR",
+          "unavailable": true,
+          "hide_value": false,
+          "value": [
+            4,
+            4,
+            4
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Result",
+          "identifier": "Result",
+          "type": "VALUE",
+          "unavailable": false
+        },
+        {
+          "name": "Vector",
+          "identifier": "Vector",
+          "type": "VECTOR",
+          "unavailable": true
+        }
+      ]
+    },
+    "ShaderNodeMix": {
+      "properties": {
+        "data_type": {
+          "value": "FLOAT",
+          "enum": [
+            "FLOAT",
+            "VECTOR",
+            "RGBA",
+            "ROTATION"
+          ]
+        },
+        "factor_mode": {
+          "value": "UNIFORM",
+          "enum": [
+            "UNIFORM",
+            "NON_UNIFORM"
+          ]
+        },
+        "blend_type": {
+          "value": "MIX",
+          "enum": [
+            "MIX",
+            "DARKEN",
+            "MULTIPLY",
+            "BURN",
+            "LIGHTEN",
+            "SCREEN",
+            "DODGE",
+            "ADD",
+            "OVERLAY",
+            "SOFT_LIGHT",
+            "LINEAR_LIGHT",
+            "DIFFERENCE",
+            "EXCLUSION",
+            "SUBTRACT",
+            "DIVIDE",
+            "HUE",
+            "SATURATION",
+            "COLOR",
+            "VALUE"
+          ]
+        },
+        "clamp_factor": {
+          "value": true,
+          "enum": null
+        },
+        "clamp_result": {
+          "value": false,
+          "enum": null
+        }
+      },
+      "inputs": [
+        {
+          "name": "Factor",
+          "identifier": "Factor_Float",
+          "type": "VALUE",
+          "unavailable": false,
+          "hide_value": false,
+          "value": 1
+        },
+        {
+          "name": "Factor",
+          "identifier": "Factor_Vector",
+          "type": "VECTOR",
+          "unavailable": true,
+          "hide_value": false,
+          "value": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "name": "A",
+          "identifier": "A_Float",
+          "type": "VALUE",
+          "unavailable": false,
+          "hide_value": false,
+          "value": 0
+        },
+        {
+          "name": "B",
+          "identifier": "B_Float",
+          "type": "VALUE",
+          "unavailable": false,
+          "hide_value": false,
+          "value": 0
+        },
+        {
+          "name": "A",
+          "identifier": "A_Vector",
+          "type": "VECTOR",
+          "unavailable": true,
+          "hide_value": false,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "B",
+          "identifier": "B_Vector",
+          "type": "VECTOR",
+          "unavailable": true,
+          "hide_value": false,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "A",
+          "identifier": "A_Color",
+          "type": "RGBA",
+          "unavailable": true,
+          "hide_value": false,
+          "value": [
+            0.5,
+            0.5,
+            0.5,
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "identifier": "B_Color",
+          "type": "RGBA",
+          "unavailable": true,
+          "hide_value": false,
+          "value": [
+            0.5,
+            0.5,
+            0.5,
+            1
+          ]
+        },
+        {
+          "name": "A",
+          "identifier": "A_Rotation",
+          "type": "ROTATION",
+          "unavailable": true,
+          "hide_value": false,
+          "value": null
+        },
+        {
+          "name": "B",
+          "identifier": "B_Rotation",
+          "type": "ROTATION",
+          "unavailable": true,
+          "hide_value": false,
+          "value": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Result",
+          "identifier": "Result_Float",
+          "type": "VALUE",
+          "unavailable": false
+        },
+        {
+          "name": "Result",
+          "identifier": "Result_Vector",
+          "type": "VECTOR",
+          "unavailable": true
+        },
+        {
+          "name": "Result",
+          "identifier": "Result_Color",
+          "type": "RGBA",
+          "unavailable": true
+        },
+        {
+          "name": "Result",
+          "identifier": "Result_Rotation",
+          "type": "ROTATION",
+          "unavailable": true
+        }
+      ]
+    },
+    "ShaderNodeValToRGB": {
+      "properties": {},
+      "inputs": [
+        {
+          "name": "Factor",
+          "identifier": "Fac",
+          "type": "VALUE",
+          "unavailable": false,
+          "hide_value": false,
+          "value": 0.5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Color",
+          "identifier": "Color",
+          "type": "RGBA",
+          "unavailable": false
+        },
+        {
+          "name": "Alpha",
+          "identifier": "Alpha",
+          "type": "VALUE",
+          "unavailable": false
+        }
+      ]
+    }
+  },
+  "scene": "Scene",
+  "filepath": "",
+  "object_count": 3,
+  "working_space": "Linear Rec.709"
+}

@@ -1,0 +1,22 @@
+# Shader displacement — Cycles 5.2
+- Scope: scalar true relief; runtime/render checked on 5.2.0 CPU only.
+- Begin with an editable mesh; keep separate props as separate objects.
+- Feed scalar height → Displacement → Material Output Displacement.
+- Set `material.displacement_method`: BUMP, DISPLACEMENT or BOTH; default is BUMP.
+- Subdivide sufficiently before relying on true relief; inspect final render outline.
+- Explicitly set Height, Midlevel, Scale and `node.space` (OBJECT or WORLD).
+- Plane diagnostic: (1 - .5) × .2 = .1 Blender-unit offset, source scalar Displacement page.
+- A local Z=.3 plane at owner Z-scale=2 reaches .8 in OBJECT, .7 in WORLD (tested).
+- Numeric values are fixture controls, not real stone/skin production dimensions.
+- Use explicit metres/scene-unit conversion for intended physical relief (project inference).
+- Important LOD (inference): true geometry for required outline and shadow features.
+- Ordinary LOD (inference): Both may retain finer shading at lower geometry density.
+- Background LOD (inference): Bump where required outline/contact detail survives.
+- Source recommends 16/32-bit float height maps; image precision not tested here.
+- Vector displacement uses a different RGB axis contract; do not treat it as a normal map.
+- Failure: unchanged outline → inspect method, mesh density and map frequency.
+- Failure: scaled relief too large → inspect OBJECT/WORLD and the transformed base position.
+- Check: is intended height correct? If no, use a known-plane linear position diagnostic.
+- Viewport mesh snapshots do not certify Cycles shader displacement/tessellation.
+- Sources: Material Displacement, Displacement node; `../DISPLACEMENT_READING.md`.
+- Evidence: `../evidence/displacement_renders_5_2_0.json`; five numeric, four visual cases.

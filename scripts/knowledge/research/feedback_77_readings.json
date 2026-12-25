@@ -1,0 +1,54 @@
+[
+  {
+    "page": "render/layers/filter.html",
+    "findings": "Controls render feature inclusion per layer in Cycles and EEVEE. Environment, surface materials, curves, volumes and Grease Pencil have separate controls. Layer Motion Blur depends on global render Motion Blur being enabled."
+  },
+  {
+    "page": "render/layers/index.html",
+    "findings": "Routes layer membership and selection, per-layer render controls, filter and overrides, and both light and data outputs. Distinguish the choice of layers from the passes enabled on each layer."
+  },
+  {
+    "page": "render/layers/introduction.html",
+    "findings": "One scene can reference a different combination of collections in each view layer. The diagrams show shared collections and inclusion switches in the Outliner. Copy Settings carries visibility and overrides and Blank disables all collections. The compositor's Render Layers node can select a view layer and use its enabled beauty, identification, lighting or data passes."
+  },
+  {
+    "page": "render/layers/override.html",
+    "findings": "Material Override substitutes a single material, and World Override substitutes the environment for the current layer. These preserve the scene-wide setup. A neutral diffuse material can isolate lighting and form. Samples are controlled by the Cycles Layer Samples policy, while the article says EEVEE always uses the override."
+  },
+  {
+    "page": "render/layers/view_layer.html",
+    "findings": "Use for Rendering controls whether a view layer is used in render. Render Single Layer restricts interactive rendering to the active layer and is ignored by command-line rendering. The panel figure displays both switches above the pass options."
+  },
+  {
+    "page": "render/output/audio/index.html",
+    "findings": "Routes standalone audio export and spatial Speaker objects. Output encoding and source placement are separate decisions."
+  },
+  {
+    "page": "render/output/audio/introduction.html",
+    "findings": "The Render menu provides an audio render with container, codec where available, sample rate and channel layout. Lower Accuracy values improve animation sampling precision. Split Channels writes a separate file per channel and Relative Path sets addressing relative to the blend file."
+  },
+  {
+    "page": "render/output/audio/speaker.html",
+    "findings": "The NLA sound strip starts playback, and the audio continues for the file length independent of the strip length. More NLA sound strips replay that speaker. Use Mono for 3D positioning and Cache for short repeated audio. Speaker Pitch also changes playback speed. Distance attenuation follows scene settings and the cone adds directional falloff."
+  },
+  {
+    "page": "render/output/properties/index.html",
+    "findings": "Routes output dimensions and frame timing, stereoscopy, file encoding and color management, metadata, and post-processing settings."
+  },
+  {
+    "page": "render/output/properties/metadata.html",
+    "findings": "Select metadata from the scene or Sequencer strips. Frame, camera, lens, scene, marker, filename, foreground strip name and a custom Note can identify a render. Embedded metadata support depends on format. Burn into Image writes visible text with its own font, colors and labels. The illustration uses an older strip-metadata toggle and the text describes a source selector."
+  },
+  {
+    "page": "render/output/properties/stereoscopy/index.html",
+    "findings": "Routes camera convergence, viewport and window display, render files and compositor handling. Display modes and output packing are separate controls."
+  },
+  {
+    "page": "render/output/properties/stereoscopy/introduction.html",
+    "findings": "The snapshot describes multi-view for EEVEE and Cycles and additional stereoscopic panoramic support in Cycles. Window display choices are separate from render setup. Some preview modes require fullscreen."
+  },
+  {
+    "page": "render/output/properties/stereoscopy/usage.html",
+    "findings": "Interocular Distance changes viewpoint and occlusions. Off-Axis uses frustum shifts, Parallel leaves cameras parallel for later convergence, and Toe-in rotates them. Viewport overlays show the convergence plane and shared frustum. Keep eyes separate or use native multi-view OpenEXR to retain both views. Anaglyph and squeezed layouts discard information. The current scene sets compositor output views, and an Image node missing a view is treated as single-view. Switch View combines separate eye branches. The screenshot labeled Window Stereo 3D shows viewport stereoscopy controls, so locate the window command from the text."
+  }
+]

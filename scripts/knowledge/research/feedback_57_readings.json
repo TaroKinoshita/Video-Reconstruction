@@ -1,0 +1,66 @@
+[
+  {
+    "page": "render/materials/legacy_textures/colors.html",
+    "findings": "Legacy texture brightness, contrast, saturation, RGB tint and ramp are independent controls. Disable negative-value clamping when displacement needs the full signed range."
+  },
+  {
+    "page": "render/materials/legacy_textures/index.html",
+    "findings": "Lists color controls and legacy texture types, which are distinct from shader-node replacements."
+  },
+  {
+    "page": "render/materials/legacy_textures/types/distorted_noise.html",
+    "findings": "A selected distortion basis deforms another noise basis. Amount and Size control effect and scale. Nabla affects derivative-based normal or displacement behavior."
+  },
+  {
+    "page": "render/materials/legacy_textures/types/image_movie.html",
+    "findings": "Legacy texture sampling separates stored alpha, luminance-derived alpha, inversion, mapping extension and filtering. Size textures to projected usage, reuse maps where appropriate, and check transparent outlines and interpolation on regular patterns separately."
+  },
+  {
+    "page": "render/materials/legacy_textures/types/index.html",
+    "findings": "Routes the legacy procedural patterns and image/movie texture type."
+  },
+  {
+    "page": "render/materials/legacy_textures/types/magic.html",
+    "findings": "Generates independent sine-based RGB. Depth increases detail and time; Turbulence drives strength. Reflection mapping is suggested for an interference-like effect."
+  },
+  {
+    "page": "render/materials/legacy_textures/types/marble.html",
+    "findings": "Structured sine, saw or triangular bands use noise turbulence. Softness and noise type alter definition, with depth trading computation for detail."
+  },
+  {
+    "page": "render/materials/legacy_textures/types/musgrave.html",
+    "findings": "Legacy variants include fBm, hetero terrain, hybrid, ridged and multifractal. Layer contrast, frequency and octave count differ; some variants expose offset/gain. Examples compare five variants at fixed basis settings."
+  },
+  {
+    "page": "render/materials/legacy_textures/types/noise.html",
+    "findings": "Random each frame and pixel, with intensity output and no parameters. The text suggests Clouds for stable bump or displacement instead."
+  },
+  {
+    "page": "render/materials/legacy_textures/types/stucci.html",
+    "findings": "Procedural grain intended for bump effects. Plastic and wall-in/out select look, and size and turbulence shape the texture."
+  },
+  {
+    "page": "render/materials/legacy_textures/types/voronoi.html",
+    "findings": "Minkowski exponent changes cells from stars to square-like shapes. Actual and squared distances differ in contrast. Four feature weights and four coloring choices change independent aspects of the result."
+  },
+  {
+    "page": "render/materials/legacy_textures/types/wood.html",
+    "findings": "Legacy band and ring patterns can use turbulence. Choose sine, saw or triangle waveform and soft or hard noise."
+  },
+  {
+    "page": "render/materials/line_art.html",
+    "findings": "Material masks style lines by their occluding faces. Levels alter occlusion and material intersection priority takes precedence over object/collection priority."
+  },
+  {
+    "page": "render/shader_nodes/input/particle_info.html",
+    "findings": "Cycles material node reads parent particles in object/collection particle instancing. Outputs include index, stable per-particle Random, frame-based Age and Lifetime, position, size and velocities."
+  },
+  {
+    "page": "render/shader_nodes/output/light.html",
+    "findings": "The documented path uses emission through Surface on the light. The page lists a Target menu including EEVEE but describes light shaders as Cycles-only; confirm behavior on the intended engine."
+  },
+  {
+    "page": "render/shader_nodes/textures/magic.html",
+    "findings": "The shader node defaults to Generated coordinates and offers Scale, Distortion and iteration Depth. The image example uses high depth and distortion. Color and Factor provide separate outputs."
+  }
+]

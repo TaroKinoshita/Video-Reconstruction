@@ -1,0 +1,10 @@
+{
+  "transport": "MCP stdio",
+  "query": "motion blur shutter position start center end",
+  "card": "motion_blur_transform_and_deformation",
+  "evidence_references": [
+    "evidence/feedback_25_renders_5_2_0.json#/width_measurement",
+    "evidence/feedback_26_renders_5_2_0.json#/span_measurement"
+  ],
+  "model_calls": 0
+}

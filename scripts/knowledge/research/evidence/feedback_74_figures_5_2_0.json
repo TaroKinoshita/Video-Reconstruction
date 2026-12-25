@@ -1,0 +1,32 @@
+{
+  "scope": "Remaining Blender 5.2 Video Editing articles",
+  "figure_review_method": {
+    "raster": "18 figures reviewed visually in contact sheets",
+    "svg": "Strip schematic inspected from SVG geometry and labels"
+  },
+  "manual_figure_sha256": {
+    "video-editing_sequencer_strips_effects_add_example.png": "af53f94e9d80f1187b2eacc6f36c3586ce33867990fafc7d8991f2fedfafb328",
+    "video-editing_sequencer_strips_effects_alpha-over-under-overdrop_example.png": "3b15b20866c1b6e48288117803ff82619301770079224876c876c657079bc0c9",
+    "video-editing_sequencer_strips_effects_blur_example.png": "145e166f1d1a3d3e18986a16a83c2402d32489d5c364845bd8d2fa13ebe60b3f",
+    "video-editing_sequencer_strips_effects_glow_example.png": "dfcd6196d2aee1bcc3eb89637ebe20546e517f2cea142168601f754ae9292b06",
+    "video-editing_sequencer_strips_effects_multicam_example.png": "56e138f45c76aee20f7f943b21715e7cf692c100faa0d946540b9ec1ca3bcea9",
+    "video-editing_sequencer_strips_effects_multiply_example.png": "9fe7f418d72eda6afedfdc2787fe8cb16433f6ada96f1684d8f216bfcc727bf4",
+    "video-editing_sequencer_strips_effects_subtract_example.png": "e49000c5952f6463d0c2f2b482a4323bff3e11c6c88bf91797917ae9f44e93a6",
+    "video-editing_sequencer_strips_introduction_add-menu.png": "4413cc49214380ab229af3e8fece618a0421dd6c49cfc24f1b5dbb71fb272a2a",
+    "video-editing_sequencer_strips_introduction_strip-graphic.svg": "6a57481981825de813f238224a1b974c791f89456c28e57d17f325a76e54c06b",
+    "video-editing_sequencer_strips_movie-image_example.png": "6b37da065fbaeef6c2733916bf8205b81a1430ca810664fff860bb1f0efeb392",
+    "video-editing_sequencer_strips_sound_editing.png": "d3ef90bfe85a702dc718457d0fb1b9e90b60cf4a4ee4471e58a437405bf35d39",
+    "vse_setup_project_striptypes_sound-pan.png": "45cf7104fb62ffbde2021090ce0b3e7858c641495db50fa4a8789539852eb9c1",
+    "video-editing_sequencer_strips_text_example.png": "2537c9f6d00cd8f1cfb1bb5a5c75600b8fa94e99bf1e1b14f75e30dc373276e4",
+    "video-editing_sequencer_strips_transitions_cross_example.png": "abaadf0bfa98371b6d75f81aa426caabe77bbc2f20b84d961423d05c4717c1b1",
+    "video-editing_sequencer_strips_transitions_wipe_example.png": "4e22776a4678afd1c0454c596e39f899feb5ea4811d18e642bb2badf74eee224",
+    "video-editing_introduction_screen-layout.png": "bf95c70ede73c9331f1c511e511ae6db3ae6a975b8fc6c7253b81918a8b97f92",
+    "video_editing-app_template.webp": "a67f1612459eec3bca012c31b41495aa1a4dcf9916d08646706eaaf37dbd940b",
+    "vse_setup_project_dir-structure-example.png": "8a692a4c9db43d0ccfa9a539bedd318dd1a37b795316c461173d79d0140edaa7",
+    "video_editing-storyboarding-app_template.webp": "79dcf55851801261407d18df79c8c103a99f8cfe8fb864d3e9e4e33f0d2bed0f"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "34bb1dc74fc6a2a12d9a70f8c6a073bf498b3ee7a65d4f416d60b978dffacd59",
+    "manual_02.png": "f11df549331ca0bcfc8809d9370f88c8f99d9c1fd64753f2cc17bd752881e171"
+  }
+}

@@ -1,0 +1,866 @@
+[
+  {
+    "page": "animation/armatures/bones/add_bones.html",
+    "findings": "A new Edit Mode bone starts at the 3D cursor, points along global Z, has no parent and has Deform enabled. Adjust Last Operation offers alignment, creation space and length. Disable Deform for a control bone.",
+    "figures_pending": [
+      "animation_armatures_add_bone_redo_panel.png"
+    ]
+  },
+  {
+    "page": "animation/armatures/bones/bone_collections.html",
+    "findings": "Bone collections belong to Armature data. A hidden bone stays hidden, a visible group can reveal a multiply assigned bone and unassigned bones remain visible. Overrides require both Object and Armature overrides. Added collections anchor by name and inherited collections are read-only."
+  },
+  {
+    "page": "animation/armatures/bones/editing/bone_roll.html",
+    "findings": "Roll is rest rotation around bone length. Recalculate can use a parent/child tangent, global axis, active bone, view or cursor. Shortest Rotation may flip by 180 degrees. A tangent reference does nothing on a completely isolated bone."
+  },
+  {
+    "page": "animation/armatures/bones/editing/delete.html",
+    "findings": "Delete acts on whole bones. Descendants can be reparented to the deleted bone's parent while losing connectivity. Dissolve has only a placeholder description.",
+    "figures_pending": [
+      "animation_armatures_bones_editing_delete_example-1.png",
+      "animation_armatures_bones_editing_delete_example-2.png"
+    ]
+  },
+  {
+    "page": "animation/armatures/bones/editing/duplicate.html",
+    "findings": "Duplicate acts on whole bones and preserves relationships within the selected chain. A duplicate with an unselected external parent keeps that parent but loses its connection.",
+    "figures_pending": [
+      "animation_armatures_bones_editing_duplicate_example-1.png",
+      "animation_armatures_bones_editing_duplicate_example-2.png"
+    ]
+  },
+  {
+    "page": "animation/armatures/bones/editing/duplicate_rename.html",
+    "findings": "Duplicate and Rename applies search/replace and can flip directional suffixes. Review the duplicated chain's external parenting and the final names before using it as a mirrored or parallel chain."
+  },
+  {
+    "page": "animation/armatures/bones/editing/extrude.html",
+    "findings": "Extrude from a tip creates a connected child. Shift-E mirrors only with X-Axis Mirror enabled. Canceling movement can leave a zero-length edit bone. Ctrl-RMB places a tip on the view plane through the cursor and determines parentage from the active joint.",
+    "figures_pending": [
+      "animation_armatures_bones_editing_extrude_example-1.png",
+      "animation_armatures_bones_editing_extrude_example-2.png",
+      "animation_armatures_bones_editing_extrude_mirror-1.png",
+      "animation_armatures_bones_editing_extrude_mirror-2.png",
+      "animation_armatures_bones_editing_extrude_mouse-clicks-1.png",
+      "animation_armatures_bones_editing_extrude_mouse-clicks-2.png",
+      "animation_armatures_bones_editing_extrude_mouse-clicks-3.png",
+      "animation_armatures_bones_editing_extrude_mouse-clicks-4.png"
+    ]
+  },
+  {
+    "page": "animation/armatures/bones/editing/fill_between_joints.html",
+    "findings": "Fill between a tip and root creates a child of the tip's owner. Two tips use proximity to the 3D cursor to choose the new root. For two roots the display can update after moving the result. One joint fills to the cursor and stays unparented.",
+    "figures_pending": [
+      "animation_armatures_bones_editing_fill-between-joints_example-1.png",
+      "animation_armatures_bones_editing_fill-between-joints_example-2.png",
+      "animation_armatures_bones_editing_fill-between-joints_example-3.png",
+      "animation_armatures_bones_editing_fill-between-joints_example-4.png",
+      "animation_armatures_bones_editing_fill-between-joints_example-5.png",
+      "animation_armatures_bones_editing_fill-between-joints_example-6.png",
+      "animation_armatures_bones_editing_fill-between-joints_example-7.png",
+      "animation_armatures_bones_editing_fill-between-joints_example-8.png"
+    ]
+  },
+  {
+    "page": "animation/armatures/bones/editing/index.html",
+    "findings": "The editing index routes rest-shape operations, roll, creation, naming, connections and deletion to their respective pages."
+  },
+  {
+    "page": "animation/armatures/bones/editing/introduction.html",
+    "findings": "Editing rest bones affects all poses based on them. Finish rest geometry before binding and posing where possible. An Edit Mode lock can leave a shared head movable through an unlocked parent."
+  },
+  {
+    "page": "animation/armatures/bones/editing/naming.html",
+    "findings": "Use a consistent side pattern such as forearm.L and forearm.R. Short L/R forms require a separator. Flip Names strips numeric suffixes when possible. Auto-Name uses armature-local root coordinates and tests the tip for a root on the symmetry plane.",
+    "figures_pending": [
+      "animation_armatures_bones_editing_naming_example.png"
+    ]
+  },
+  {
+    "page": "animation/armatures/bones/editing/parenting.html",
+    "findings": "Connected and Keep Offset both parent the bone. The viewport Connect operation translates the child while connecting, while the property-panel method holds its tip fixed. Disconnect breaks the shared joint while retaining the parent.",
+    "figures_pending": [
+      "animation_armatures_bones_editing_parenting_connected.png",
+      "animation_armatures_bones_editing_parenting_data-id.png",
+      "animation_armatures_bones_editing_parenting_start.png",
+      "animation_armatures_bones_editing_parenting_unconnected.png"
+    ]
+  },
+  {
+    "page": "animation/armatures/bones/editing/properties.html",
+    "findings": "Display Wire, Deform, Envelope Multiply, Inherit Rotation and Edit Mode Lock can be set directly in the bone panels or toggled for selected bones from Bone Settings."
+  },
+  {
+    "page": "animation/armatures/bones/editing/separate_bones.html",
+    "findings": "Separate moves selected edit bones to a new Armature object. Joining Armature objects is performed in Object Mode."
+  },
+  {
+    "page": "animation/armatures/bones/editing/split.html",
+    "findings": "Split breaks connectivity with the rest of the armature. Use Separate when the resulting chain needs a different Armature object."
+  },
+  {
+    "page": "animation/armatures/bones/editing/subdivide.html",
+    "findings": "Subdivision with n cuts yields n+1 bones in a connected chain and preserves existing relationships.",
+    "figures_pending": [
+      "animation_armatures_bones_editing_subdivide_example-1.png",
+      "animation_armatures_bones_editing_subdivide_example-2.png"
+    ]
+  },
+  {
+    "page": "animation/armatures/bones/editing/switch_direction.html",
+    "findings": "Switch Direction exchanges head and tail. A contiguous selected chain can remain intact in reverse order while isolated selected bones can break their original hierarchy.",
+    "figures_pending": [
+      "animation_armatures_bones_editing_switch-direction_example-1.png",
+      "animation_armatures_bones_editing_switch-direction_example-2.png"
+    ]
+  },
+  {
+    "page": "animation/armatures/bones/editing/symmetrize.html",
+    "findings": "Symmetrize mirrors named counterparts in armature X, can overwrite those counterparts and defaults to right-to-left if both sides are selected. It mirrors constraints and Action keys but leaves drivers alone. Collection naming also affects assignments."
+  },
+  {
+    "page": "animation/armatures/bones/editing/transform.html",
+    "findings": "Edit transforms on an offset child are independent. Shared joints move connected neighbors, and local axes are the bone's. Scaling a bone can change end radii automatically. Radius and influence distance are separate envelope controls.",
+    "figures_pending": [
+      "animation_armatures_bones_editing_transform_panel.png",
+      "animation_armatures_bones_editing_transform_scaling-bone-radius-2.png",
+      "animation_armatures_bones_editing_transform_scaling-bone-radius-3.png",
+      "animation_armatures_bones_editing_transform_scaling-bone-radius-4.png",
+      "animation_armatures_bones_editing_transform_scaling-bone-radius-5.png",
+      "animation_armatures_bones_editing_transform_scaling-bone-size-1.png",
+      "animation_armatures_bones_editing_transform_scaling-bone-size-2.png",
+      "animation_armatures_bones_editing_transform_scaling-bone-size-3.png",
+      "animation_armatures_bones_selecting_single-bone.png"
+    ]
+  },
+  {
+    "page": "animation/armatures/bones/properties/bendy_bones.html",
+    "findings": "Bendy Bones sample a Bézier curve into segments, even when drawn as ordinary bones. Strongly curved rest shapes can benefit from Curved mapping. Absolute handles need separation, Tangent uses orientation and Relative can be unstable near zero. Only Armature and Copy Transforms consume full curved-target roll and scale.",
+    "figures_pending": [
+      "animation_armatures_bones_properties_bendy-bones_b-bones-1.png",
+      "animation_armatures_bones_properties_bendy-bones_b-bones-2.png",
+      "animation_armatures_bones_properties_bendy-bones_b-bones-3.png",
+      "animation_armatures_bones_properties_bendy-bones_curve-in-out-1.png",
+      "animation_armatures_bones_properties_bendy-bones_curve-in-out-2.png",
+      "animation_armatures_bones_properties_bendy-bones_options.png",
+      "animation_armatures_bones_properties_bendy-bones_pose-mode.png",
+      "animation_armatures_bones_properties_bendy-bones_settings-demo.png",
+      "animation_armatures_bones_properties_bendy-bones_vertex-mapping.png"
+    ]
+  },
+  {
+    "page": "animation/armatures/bones/properties/custom_properties.html",
+    "findings": "Pose Mode exposes bone custom properties through its Bone panel and links to the general Custom Properties documentation."
+  },
+  {
+    "page": "animation/armatures/bones/properties/deform.html",
+    "findings": "Deform off mutes former weights and excludes the bone from automatic weighting. Envelope falloff is quadratic outside the end radii. When both methods are active, group membership normally wins and envelopes cover orphan vertices. Envelope Multiply combines the two on a bone.",
+    "figures_pending": [
+      "animation_armatures_bones_properties_deform_envelope-distance.png",
+      "animation_armatures_bones_properties_deform_envelope-radius.png",
+      "animation_armatures_bones_properties_deform_panel.png",
+      "animation_armatures_bones_structure_envelope-edit-mode.png"
+    ]
+  },
+  {
+    "page": "animation/armatures/bones/properties/display.html",
+    "findings": "Bone display can override the armature style. Base colors are data-level and pose colors can be per object. Custom shapes are viewport controls whose template transforms are ignored. Override Transform and Affect Gizmo can change control placement independently of interpolation.",
+    "figures_pending": [
+      "animation_armatures_bones_properties_display.png",
+      "animation_armatures_bones_properties_display_custom-shape-example.png",
+      "animation_armatures_bones_properties_display_custom_colors.png",
+      "animation_armatures_bones_properties_display_editmode.png",
+      "animation_armatures_properties_display_b-bone.png",
+      "animation_armatures_properties_display_envelope.png",
+      "animation_armatures_properties_display_octahedral.png",
+      "animation_armatures_properties_display_stick.png"
+    ]
+  },
+  {
+    "page": "animation/armatures/bones/properties/index.html",
+    "findings": "Bone panel availability varies with mode. The index routes transform, Bendy Bones, relations, IK, deformation, viewport display and custom properties."
+  },
+  {
+    "page": "animation/armatures/bones/properties/relations.html",
+    "findings": "Local Location selects the child's rest basis or the parent's basis. Inherit Scale modes change how nonuniform scale and shear propagate. Fix Shear can still allow shear after local rotation and Aligned passes matching axes. Connected children cannot translate independently. FK posing starts at the root.",
+    "figures_pending": [
+      "animation_armatures_bones_properties_relations_inherit-rot-disabled-descendant.png",
+      "animation_armatures_bones_properties_relations_inherit-rot-disabled-scale.png",
+      "animation_armatures_bones_properties_relations_inherit-rot-disabled.png",
+      "animation_armatures_bones_properties_relations_panel.png",
+      "animation_armatures_bones_properties_relations_rest.png",
+      "animation_armatures_bones_properties_relations_root-rotation.png",
+      "animation_armatures_bones_properties_relations_root-scale.png",
+      "animation_armatures_bones_properties_relations_scale-related.png"
+    ]
+  },
+  {
+    "page": "animation/armatures/bones/selecting.html",
+    "findings": "Edit selection operates on joints as well as whole bones. Invert flips joint selection, and a connected parent's tip and child's root are shared. Shortest Path and Linked extend selection by hierarchy, while Similar can use length, orientation, name, collection or color.",
+    "figures_pending": [
+      "animation_armatures_bones_selecting_single-bone.png",
+      "animation_armatures_bones_selecting_three-ends.png",
+      "animation_armatures_bones_selecting_two-bones.png",
+      "animation_armatures_bones_selecting_whole-chain.png"
+    ]
+  },
+  {
+    "page": "animation/armatures/bones/tools/index.html",
+    "findings": "The bone Tools index routes the Edit Mode toolbar and tool settings."
+  },
+  {
+    "page": "animation/armatures/bones/tools/tool_settings.html",
+    "findings": "The Edit Mode tool settings page points to the shared X-Axis Mirror behavior documented with Pose options."
+  },
+  {
+    "page": "animation/armatures/bones/tools/toolbar.html",
+    "findings": "The toolbar includes bone Roll about local Y and extrusion from the selected joint, alongside general selection, transform, annotation and measurement tools."
+  },
+  {
+    "page": "animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html",
+    "findings": "Standard IK fits most rigs. iTaSC supports weighted competing constraints. Animation mode is stateless and seeded from curves, while Simulation caches state and follows target velocity. Distance constraints have an SDLS restriction. Test stability near singular poses and remember that a pole can bypass root IK locks.",
+    "figures_pending": [
+      "animation_armatures_bones_properties_inverse-kinematics_panel.png",
+      "animation_armatures_posing_bone-constraints_inverse-kinematics_introduction_example.png",
+      "animation_armatures_posing_bone-constraints_inverse-kinematics_introduction_panel.png"
+    ]
+  },
+  {
+    "page": "animation/armatures/posing/bone_constraints/inverse_kinematics/spline_ik.html",
+    "findings": "Apply Spline IK to the last bone in a connected chain. Standard IK takes priority when the chains overlap. Curve tilt does not drive bone roll. Separate length and thickness settings, and use hooks for a controllable path with reasonably even bone lengths."
+  },
+  {
+    "page": "animation/armatures/posing/editing/apply.html",
+    "findings": "Pose as Rest Pose changes the bind basis and can affect weights, drivers and old animation. Visual Transform to Pose records evaluated channels. Default custom values affect NLA blending. A pose stored with Euler channels can fall back to XYZ when its original order was lost."
+  },
+  {
+    "page": "animation/armatures/posing/editing/clear.html",
+    "findings": "Clear returns pose channels to defaults. Reset Unkeyed restores the keyframe state. In Envelope display Alt-S changes envelope distance, so use the menu to clear scale there."
+  },
+  {
+    "page": "animation/armatures/posing/editing/copy_paste.html",
+    "findings": "The session pose clipboard copies selected bones and pastes by name, irrespective of destination selection. Local channels can produce different visible poses when rest axes or parent poses differ. Flipped Paste mirrors in X.",
+    "figures_pending": [
+      "animation_armatures_posing_editing_copy-paste_examples-1.png",
+      "animation_armatures_posing_editing_copy-paste_examples-2.png",
+      "animation_armatures_posing_editing_copy-paste_examples-3.png",
+      "animation_armatures_posing_editing_copy-paste_examples-4.png",
+      "animation_armatures_posing_editing_copy-paste_examples-5.png",
+      "animation_armatures_posing_editing_copy-paste_examples-6.png",
+      "animation_armatures_posing_editing_copy-paste_examples-7.png",
+      "animation_armatures_posing_editing_copy-paste_examples-8.png"
+    ]
+  },
+  {
+    "page": "animation/armatures/posing/editing/flip_quats.html",
+    "findings": "Flip Quats changes the quaternion representation while preserving orientation. This is relevant when establishing the desired rotation through animated quaternion keys."
+  },
+  {
+    "page": "animation/armatures/posing/editing/index.html",
+    "findings": "The pose editing index routes basic transforms, rest and visual application, propagation, clipboard, library, IK, quaternion and visibility operations."
+  },
+  {
+    "page": "animation/armatures/posing/editing/introduction.html",
+    "findings": "Pose channels are relative to rest. A single bone pivots at its head. R Y Y rotates each selected bone about its own local Y. Delay Deform can defer heavy skinning updates until the interactive operation is confirmed.",
+    "figures_pending": [
+      "animation_armatures_posing_editing_introduction_local-rotation.png"
+    ]
+  },
+  {
+    "page": "animation/armatures/posing/editing/inverse_kinematics.html",
+    "findings": "Add IK acts on the active pose bone. With no other selection it can be targetless or create an Empty at the tail. With a separate bone or object selected it can use that target."
+  },
+  {
+    "page": "animation/armatures/posing/editing/pose_library.html",
+    "findings": "A pose asset is a one-frame Action with one or more slots. Applying chooses a matching slot or falls back to the first, and bone selection limits application. Asset edits distinguish Adjust, Replace, Add and Remove. Library files and asset previews have separate save and camera behavior.",
+    "figures_pending": [
+      "asset_browser-pose_library-create_from_action_editor.png",
+      "asset_browser-pose_library-use_from_viewport.png",
+      "asset_browser-pose_library_ellie.png"
+    ]
+  },
+  {
+    "page": "animation/armatures/posing/editing/propagate.html",
+    "findings": "Propagate overwrites existing destination keys for selected bones. Termination can use the next, last, selected keys, a frame bound or scene marker frames. Use the last-key option to match endpoints for a loop."
+  },
+  {
+    "page": "animation/armatures/posing/editing/show_hide.html",
+    "findings": "Individual Edit and Pose hidden states differ. Pose-hidden bones are also hidden in Object Mode. In Edit Mode select the whole bone before hiding it."
+  },
+  {
+    "page": "animation/armatures/posing/selecting.html",
+    "findings": "Pose Mode selects whole bones and can retain the active bone after deselecting. Grouped selection can use a Keying Set or shared collection. Constraint Target selects bones referenced by selected owners.",
+    "figures_pending": [
+      "animation_armatures_bones_selecting_single-bone.png",
+      "animation_armatures_bones_selecting_whole-chain.png"
+    ]
+  },
+  {
+    "page": "animation/armatures/posing/tool_settings.html",
+    "findings": "Auto IK is a posing tool over connected bones; initial length zero follows the chain without a limit. X-Axis Mirror uses the armature's local X and paired names. Relative Mirror is unavailable with Auto IK."
+  },
+  {
+    "page": "animation/armatures/properties/bone_collections.html",
+    "findings": "Move to Collection clears other memberships; Assign or the Shift-M menu toggles a chosen one. Collection management includes parent/child nesting, solo, and recursive unused removal. Linked collections are read-only except locally added overrides.",
+    "figures_pending": [
+      "animation_armatures_properties_bonecollections_panel.png"
+    ]
+  },
+  {
+    "page": "animation/armatures/properties/display.html",
+    "findings": "Octahedral display reveals roll and direction, B-Bone and Wire reveal segments, and Envelope reveals influence volumes. In Front helps pick bones through the mesh. Relation lines can originate from the parent's head or tail.",
+    "figures_pending": [
+      "animation_armatures_bones_properties_bendy-bones_b-bones-1.png",
+      "animation_armatures_bones_properties_bendy-bones_b-bones-3.png",
+      "animation_armatures_bones_structure_envelope-pose-mode.png",
+      "animation_armatures_properties_display_b-bone.png",
+      "animation_armatures_properties_display_envelope.png",
+      "animation_armatures_properties_display_octahedral.png",
+      "animation_armatures_properties_display_panel.png",
+      "animation_armatures_properties_display_stick.png",
+      "animation_armatures_properties_display_type-octahedral.png",
+      "animation_armatures_properties_display_type-stick.png",
+      "animation_armatures_properties_display_type-wire-edit-mode.png",
+      "animation_armatures_properties_display_type-wire-pose-mode.png"
+    ]
+  },
+  {
+    "page": "animation/armatures/properties/index.html",
+    "findings": "The Armature Properties index routes rest/pose display, collections, motion paths, IK, custom properties, sets and viewport appearance."
+  },
+  {
+    "page": "animation/armatures/properties/introduction.html",
+    "findings": "Edit Mode shows rest regardless of the pose toggle. Object/Pose Mode can show Rest or Pose Position. Solver choice is armature-wide and Motion Paths live alongside it.",
+    "figures_pending": [
+      "animation_armatures_posing_bone-constraints_inverse-kinematics_introduction_panel.png",
+      "animation_armatures_properties_introduction_properties-editor.png"
+    ]
+  },
+  {
+    "page": "animation/armatures/properties/selection_sets.html",
+    "findings": "Selection Sets store reusable pose bone selections, support local and linked overrides, and can be copied to the clipboard. They are separate from visibility."
+  },
+  {
+    "page": "animation/constraints/motion_tracking/camera_solver.html",
+    "findings": "Camera Solver applies reconstructed clip camera motion to the scene camera after tracking and solving. It can use the active or a specified clip and can convert the constraint to F-Curves.",
+    "figures_pending": [
+      "animation_constraints_motion-tracking_camera-solver_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/motion_tracking/follow_track.html",
+    "findings": "Follow Track can follow screen-space motion or a solved 3D point. Undistort and Depth Object apply to the 2D route. Match Fit/Crop/Stretch to the camera background to retain alignment.",
+    "figures_pending": [
+      "animation_constraints_motion-tracking_follow-track_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/motion_tracking/index.html",
+    "findings": "The motion-tracking constraint index distinguishes reconstruction of the physical camera, reconstruction of a tracked rigid object and following a single track."
+  },
+  {
+    "page": "animation/constraints/motion_tracking/object_solver.html",
+    "findings": "Object Solver uses tracks assigned to a physical object and the matching Blender camera. Set Inverse registers the owner at the current frame; Clear Inverse removes that registration. A moving source camera needs compatible Camera Solver motion.",
+    "figures_pending": [
+      "animation_constraints_motion-tracking_object-solver_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/relationship/action.html",
+    "findings": "Action Constraint maps a target transform or normalized Evaluation Time to an Action frame and chooses a slot. Target rotations wrap, negative scales lose their sign and ranges can run backwards. Mix order and parentage affect shear and some unparented-object modes.",
+    "figures_pending": [
+      "animation_constraints_relationship_action_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/relationship/armature.html",
+    "findings": "Armature Constraint blends manually listed bone targets and can use multiple armatures or non-Deform bones. Normalize Weights makes their sum one. Current Location changes the basis used to choose nearby envelopes and B-Bone segments for bone owners.",
+    "figures_pending": [
+      "animation_constraints_relationship_armature_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/relationship/child_of.html",
+    "findings": "Child Of provides keyable parenting influence. Set Inverse restores placement for a newly enabled constraint when the unconstrained transform is correct. It cannot make connected bone chains.",
+    "figures_pending": [
+      "animation_constraints_relationship_child-of_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/relationship/floor.html",
+    "findings": "Floor constrains the owner origin against an infinite plane. Offset lets a foot or centered object retain clearance. Use Rotation selects target-local plane axes.",
+    "figures_pending": [
+      "animation_constraints_relationship_floor_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/relationship/follow_path.html",
+    "findings": "Follow Path uses either curve Evaluation Time minus a frame offset or Fixed Position with an animatable normalized factor. Follow Curve changes how world owner offsets are applied. Curve scale multiplies position offsets, and forward and up axes must differ.",
+    "figures_pending": [
+      "animation_constraints_relationship_follow-path_offset-follow-curve.png",
+      "animation_constraints_relationship_follow-path_offset-no-constraint.png",
+      "animation_constraints_relationship_follow-path_offset-no-follow-curve.png",
+      "animation_constraints_relationship_follow-path_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/relationship/geometry_attribute.html",
+    "findings": "Geometry Attribute reads a clamped element index on a selected geometry domain. Vector drives position, Quaternion drives rotation and Matrix drives a transform. Selecting individual matrix channels removes shear, while full matrix mixes can introduce it.",
+    "figures_pending": [
+      "animation_constraints_relationship_geometry-attribute_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/relationship/index.html",
+    "findings": "The relationship index routes Action, Armature, Child Of, floor, path, geometry attribute, pivot and Shrinkwrap constraints."
+  },
+  {
+    "page": "animation/constraints/relationship/pivot.html",
+    "findings": "Pivot rotates around a target-relative, owner-relative or absolute location. Rotation Range can gate pivoting by the sign of a specified Euler axis.",
+    "figures_pending": [
+      "animation_constraints_relationship_pivot_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/tracking/clamp_to.html",
+    "findings": "Clamp To maps a world-space owner coordinate against the curve's local bounds. The automatic axis uses the longest local bound, including handles and point radii. Reverse curve direction to reverse travel and use Cyclic for wraparound.",
+    "figures_pending": [
+      "animation_constraints_tracking_clamp-to_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/tracking/damped_track.html",
+    "findings": "Damped Track uses a pure swing to align a local tracking axis with the target while minimizing roll. For a bone, positive local Y usually points toward the target.",
+    "figures_pending": [
+      "animation_constraints_tracking_damped-track_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/tracking/index.html",
+    "findings": "The tracking index links aim, planar aim, curve snapping, IK, Spline IK and target-directed stretch."
+  },
+  {
+    "page": "animation/constraints/tracking/locked_track.html",
+    "findings": "Locked Track rotates only around the chosen locked axis, retaining that axis direction. The tracking axis must differ. An earlier Damped Track can establish the plane in which it turns.",
+    "figures_pending": [
+      "animation_constraints_tracking_locked-track_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/tracking/stretch_to.html",
+    "findings": "Stretch To aligns and stretches local Y. Original Length sets neutral distance. XZ, X or Z volume compensation and smoothing control section thickness, with XZ applying square-root bounds per axis.",
+    "figures_pending": [
+      "animation_constraints_tracking_stretch-to_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/tracking/track_to.html",
+    "findings": "Track To aligns one axis to the target and another toward global or target Z. Matching axes invalidate it. Aim near the up direction can destabilize roll, so test a swing-based aim for that motion.",
+    "figures_pending": [
+      "animation_constraints_tracking_track-to_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/transform/copy_location.html",
+    "findings": "Copy Location can add an offset or replace coordinates in selected spaces, with optional inversion. Connected bones cannot move independently. Bone head/tail and vertex groups can change the target point.",
+    "figures_pending": [
+      "animation_constraints_transform_copy-location_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/transform/copy_rotation.html",
+    "findings": "Copy Rotation reads target angles in a chosen Euler order. Add works on angles while Before and After differ in transform order. Legacy Offset is unreliable for multiple axes. Rotation copying removes shear.",
+    "figures_pending": [
+      "animation_constraints_transform_copy-rotation_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/transform/copy_scale.html",
+    "findings": "Copy Scale can set axis factors, raise them to a power or use an equivalent uniform volume change. Offset multiplies existing scale. For uniform copying from a single axis use Make Uniform with power three.",
+    "figures_pending": [
+      "animation_constraints_transform_copy-scale_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/transform/copy_transforms.html",
+    "findings": "Copy Transforms can remove existing target shear before mixing. Full multiplication may introduce new shear, Aligned uses child axes and Split Channels decouples location from rotation and scale. Compare affected spaces and Before/After behavior.",
+    "figures_pending": [
+      "animation_constraints_transform_copy-transforms_mix-before-original-aligned.png",
+      "animation_constraints_transform_copy-transforms_mix-before-original-full.png",
+      "animation_constraints_transform_copy-transforms_mix-before-original-split-channels.png",
+      "animation_constraints_transform_copy-transforms_mix-none.png",
+      "animation_constraints_transform_copy-transforms_panel.png",
+      "animation_constraints_transform_copy-transforms_remove-target-shear.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/transform/index.html",
+    "findings": "The transform index covers copying, limiting, volume compensation, range mapping and cache-driven transforms."
+  },
+  {
+    "page": "animation/constraints/transform/limit_distance.html",
+    "findings": "Limit Distance clamps the owner inside, outside or onto a target-centered sphere. It has no effect on a connected bone. A shared Custom Space can scale the radius. Affect Transform constrains interactive input as well as the visible result.",
+    "figures_pending": [
+      "animation_constraints_transform_limit-distance_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/transform/limit_location.html",
+    "findings": "Limit Location clamps an origin, without testing object extents. It cannot translate connected bones. If min exceeds max, max serves as both limits. Affect Transform also clamps authored values during moves.",
+    "figures_pending": [
+      "animation_constraints_transform_limit-location_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/transform/limit_rotation.html",
+    "findings": "Limit Rotation clamps circular Euler angles to the nearest boundary, so 340 degrees in a 0–90 range maps to zero. Use per-bone IK limits for solved bones. Order and legacy wrapping behavior can change results.",
+    "figures_pending": [
+      "animation_constraints_transform_limit-rotation_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/transform/limit_scale.html",
+    "findings": "Limit Scale clamps axis scales in owner space. Avoid nonpositive bounds. A minimum over its maximum is treated as the maximum, and Affect Transform affects interactive scale inputs.",
+    "figures_pending": [
+      "animation_constraints_transform_limit-scale_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/transform/maintain_volume.html",
+    "findings": "Maintain Volume modes assume different scaling patterns. Strict adjusts other axes to maintain volume, Uniform assumes matching scales on all axes, and Single Axis assumes only the free axis changes. The volume goal is a ratio to original volume.",
+    "figures_pending": [
+      "animation_constraints_transform_maintain-volume_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/transform/transform_cache.html",
+    "findings": "Transform Cache plays whole-object transforms from Alembic/USD. Mesh Sequence Cache is used for vertex deformation. Frame override and offset control sampling. Alembic velocity units affect motion blur scaling with FPS.",
+    "figures_pending": [
+      "animation_constraints_transform_transform-cache_panel.png"
+    ]
+  },
+  {
+    "page": "animation/constraints/transform/transformation.html",
+    "findings": "Transformation remaps source axes and ranges to target channels. Enable Extrapolate to exceed the output bounds. Rotation input wraps, scale reads as absolute and reversed ranges collapse. Mix defaults differ for translation, rotation and scale.",
+    "figures_pending": [
+      "animation_constraints_transform_example_after.png",
+      "animation_constraints_transform_example_before.png",
+      "animation_constraints_transform_transformation_extrapolate-1.png",
+      "animation_constraints_transform_transformation_extrapolate-2.png",
+      "animation_constraints_transform_transformation_panel.png"
+    ]
+  },
+  {
+    "page": "animation/in_betweens.html",
+    "findings": "For in-betweens, Push and Relax move away from or toward the surrounding keys' breakdown. Blend with Rest needs one key, while Blend to Neighbor needs keys on both sides. Breakdowner supports channel and axis restrictions.",
+    "figures_pending": [
+      "animation_armatures_posing_editing_in-betweens_tools.png"
+    ]
+  },
+  {
+    "page": "animation/lattice.html",
+    "findings": "Fit a lattice cage around its target in Object Mode and edit its points to deform. Applying its scale changes the deformation basis. Resolution and interpolation are per U/V/W and Outside uses surface points.",
+    "figures_pending": [
+      "animation_lattice_panel.png",
+      "animation_lattice_view.png"
+    ]
+  },
+  {
+    "page": "editors/dope_sheet/display/index.html",
+    "findings": "The Display index routes Dope Sheet overlays."
+  },
+  {
+    "page": "editors/dope_sheet/display/overlays.html",
+    "findings": "Dope Sheet overlays can show the current scene-strip range when the Sequencer synchronizes scene time."
+  },
+  {
+    "page": "editors/dope_sheet/editing.html",
+    "findings": "Dope Sheet scaling retimes keys without changing values. Slide redistributes time on either side of a split without changing total duration. Sync Markers can move selected markers with keys. Absolute snapping removes fractional offsets that relative snapping retains.",
+    "figures_pending": [
+      "editors_graph-editor_introduction_markers.png"
+    ]
+  },
+  {
+    "page": "editors/dope_sheet/index.html",
+    "findings": "The Dope Sheet index routes timing display, filters, editing, specialized modes and action properties."
+  },
+  {
+    "page": "editors/dope_sheet/introduction.html",
+    "findings": "Dope Sheet shows channels against time with icons for handle types and bars for held or specially interpolated segments. Switch modes for masks or Grease Pencil. The legacy Cache File mode was never implemented.",
+    "figures_pending": [
+      "editors_dope-sheet_introduction_modes.png",
+      "editors_dope-sheet_introduction_overview.png",
+      "editors_dope-sheet_introduction_types.png"
+    ]
+  },
+  {
+    "page": "editors/dope_sheet/modes/action.html",
+    "findings": "Action Editor focuses on one action. Merge moves animation, Separate Slots reassigns users and both ignore NLA strip actions. Replace Action handles direct assignments. Push Down creates an evaluating strip, while Stash sets it aside muted. Tweak Mode reopens strip keys.",
+    "figures_pending": [
+      "editors_dope-sheet_action-editor.png"
+    ]
+  },
+  {
+    "page": "editors/dope_sheet/modes/grease_pencil.html",
+    "findings": "Grease Pencil timing is organized by layer. Toggling Show All Keyframes can freeze a layer, and Additive Drawing changes whether insertion copies data or starts blank. Select the destination layers before pasting frames.",
+    "figures_pending": [
+      "editors_dope-sheet_grease-pencil_view.png"
+    ]
+  },
+  {
+    "page": "editors/dope_sheet/modes/index.html",
+    "findings": "The modes index routes action, shape key, Grease Pencil and mask animation editors."
+  },
+  {
+    "page": "editors/dope_sheet/modes/mask.html",
+    "findings": "Mask mode exposes keyframes of blend-file masks with at least one layer.",
+    "figures_pending": [
+      "editors_dope-sheet_mask.png"
+    ]
+  },
+  {
+    "page": "editors/dope_sheet/modes/shape_key.html",
+    "findings": "Use the Shape Key Editor to key and retime the active object's influence values. The Sidebar exposes additional settings including relative references.",
+    "figures_pending": [
+      "editors_dope-sheet_shape-key-editor.png"
+    ]
+  },
+  {
+    "page": "editors/dope_sheet/navigating.html",
+    "findings": "If keys disappear, check Only Selected, hidden data and property filters. Selected shader nodes affect visibility of material keys. Sliders create keys and Auto-Merge can combine collisions. Preview Range limits playback, and cache opacity or hatching communicates validity.",
+    "figures_pending": [
+      "animation_keyframes_introduction_interpolation.png",
+      "animation_keyframes_introduction_sliders.png",
+      "editors_dope-sheet_introduction_extremes.png",
+      "editors_timeline_cache.png"
+    ]
+  },
+  {
+    "page": "editors/dope_sheet/sidebar.html",
+    "findings": "Action properties appear for the active Action or the selected channel's Action. Manual Frame Range is visible in the Dope Sheet and separate from key evaluation.",
+    "figures_pending": [
+      "animation_actions_range.png"
+    ]
+  },
+  {
+    "page": "editors/graph_editor/channels/editing.html",
+    "findings": "Channel protection blocks edits while mute disables evaluation. Hover the channel region to delete curves instead of individual keys. Samples interpolate linearly at subframes, and conversion back writes a key per frame. Bake Modifiers can consume modifiers and the Euler filter requires all three axes.",
+    "figures_pending": [
+      "editors_graph-editor_fcurves_introduction_extrapolate1.png",
+      "editors_graph-editor_fcurves_introduction_extrapolate2.png"
+    ]
+  },
+  {
+    "page": "editors/graph_editor/channels/index.html",
+    "findings": "The Graph Editor channel index separates layout and state controls from destructive channel editing and baking."
+  },
+  {
+    "page": "editors/graph_editor/channels/introduction.html",
+    "findings": "Pin keeps a channel visible after selection changes, Hide affects display, Mute disables evaluation and Lock protects edits. In the NLA editor a lock protects strips. Changing values through channel sliders can insert keys.",
+    "figures_pending": [
+      "editors_dope-sheet_introduction_action-editor-sliders.png",
+      "editors_graph-editor_channels_region.png"
+    ]
+  },
+  {
+    "page": "editors/graph_editor/fcurves/editing.html",
+    "findings": "Use Extend to retime keys on one side of the playhead. Paste offsets can align time and value separately. Decimate can cap curve deviation while Clean can change Bézier shape even with equal neighbor values. Butterworth preserves peaks but can ring, with samples per frame controlling subframe resampling. Gaussian averages neighbors.",
+    "figures_pending": [
+      "editors_graph-editor_fcurves_editing_clean1.png",
+      "editors_graph-editor_fcurves_editing_clean2.png",
+      "editors_graph-editor_fcurves_editing_flatten-handles-1.png",
+      "editors_graph-editor_fcurves_editing_flatten-handles-2.png",
+      "editors_graph-editor_fcurves_editing_sample.png",
+      "editors_graph-editor_fcurves_editing_sample2.png",
+      "editors_graph-editor_fcurves_editing_smooth.png",
+      "editors_graph-editor_gaussian_smooth.jpg"
+    ]
+  },
+  {
+    "page": "editors/graph_editor/fcurves/index.html",
+    "findings": "The F-Curves index routes time direction, key editing and smoothing, key/curve properties and procedural modifiers."
+  },
+  {
+    "page": "editors/graph_editor/fcurves/introduction.html",
+    "findings": "An F-Curve evaluates a single property value per time. Control points reorder when crossed and a curve cannot form a loop that yields multiple values at one frame.",
+    "figures_pending": [
+      "editors_graph-editor_fcurves_introduction_f-curves-concept.png",
+      "editors_graph-editor_fcurves_introduction_moving1.png",
+      "editors_graph-editor_fcurves_introduction_moving2.png"
+    ]
+  },
+  {
+    "page": "editors/graph_editor/fcurves/modifiers.html",
+    "findings": "Modifiers evaluate top to bottom. Cycles and Gaussian each require first position and cannot coexist. Trivial infinite cycles support cycle-aware handles and keying. Gaussian can affect subframe motion blur and performance. Limits, Stepped, Noise, Envelope and Generator change different parts of evaluation.",
+    "figures_pending": [
+      "editors_graph-editor_fcurves_delete-f-mods-redo-panel.png",
+      "editors_graph-editor_fcurves_modifiers_envelope.png",
+      "editors_graph-editor_fcurves_sidebar_modifiers_panel.png"
+    ]
+  },
+  {
+    "page": "editors/graph_editor/fcurves/properties.html",
+    "findings": "Data path and RNA array index identify the animated channel. Segment interpolation comes from the starting key and discrete values retain steps. Continuous Acceleration can affect a wider region and overshoot. Auto Clamped handles and several manual handle types limit propagation at specific keys.",
+    "figures_pending": [
+      "editors_graph-editor_fcurves_editing_clean1.png",
+      "editors_graph-editor_fcurves_introduction_aligned.png",
+      "editors_graph-editor_fcurves_introduction_auto.png",
+      "editors_graph-editor_fcurves_introduction_autoclamped.png",
+      "editors_graph-editor_fcurves_introduction_constant.png",
+      "editors_graph-editor_fcurves_introduction_free.png",
+      "editors_graph-editor_fcurves_introduction_linear.png",
+      "editors_graph-editor_fcurves_introduction_vector.png",
+      "editors_graph-editor_fcurves_sidebar_curve_active-fcurve-panel.png",
+      "editors_graph-editor_fcurves_sidebar_curve_active-keyframe-panel.png",
+      "editors_graph-editor_fcurves_sidebar_curve_auto-smoothing.png"
+    ]
+  },
+  {
+    "page": "editors/graph_editor/index.html",
+    "findings": "The Graph Editor index routes editor navigation, playback, channels, curve editing, properties and modifiers."
+  },
+  {
+    "page": "editors/graph_editor/introduction.html",
+    "findings": "Graph Editor uses time and value axes with a 2D cursor pivot. Normalize changes display ranges, and Auto Normalization recomputes them after edits. Local View isolates curves, ghosts capture a comparison and absolute time snapping differs from relative increments.",
+    "figures_pending": [
+      "animation_keyframes_introduction_sliders.png",
+      "editors_graph-editor_introduction_2dcursor.png",
+      "editors_graph-editor_introduction_example.png",
+      "editors_graph-editor_introduction_f-curve-example.png",
+      "editors_graph-editor_introduction_header-edit.png",
+      "editors_graph-editor_introduction_header-view.png",
+      "editors_graph-editor_introduction_markers.png",
+      "editors_graph-editor_introduction_view-panel.png"
+    ]
+  },
+  {
+    "page": "editors/nla/editing/index.html",
+    "findings": "The NLA Editing index routes track management and strip timing, duplication, baking and Tweak Mode."
+  },
+  {
+    "page": "editors/nla/editing/strip.html",
+    "findings": "A linked duplicate shares Action changes; an ordinary duplicate copies the Action. Make Single User does not recurse into meta strips. Bake Action can capture final evaluated transforms using Visual Keying. Full-stack Tweak can fail remapping under upper transitions, where lower-stack Tweak can help.",
+    "figures_pending": [
+      "editors_nla_editing_edit-mode.png",
+      "editors_nla_editing_linked-strip-edit.png",
+      "editors_nla_editing_nla-mode.png",
+      "editors_nla_strips_meta1.png",
+      "editors_nla_strips_meta2.png"
+    ]
+  },
+  {
+    "page": "editors/nla/editing/track.html",
+    "findings": "Track deletion removes contained strips. Pointer location determines whether shortcuts operate on tracks or strips. Remove Empty Animation Data drops entries lacking drivers, tracks and an active Action."
+  },
+  {
+    "page": "editors/nla/index.html",
+    "findings": "The NLA index routes editing, stack and strip evaluation, and sidebar timing and blending controls."
+  },
+  {
+    "page": "editors/nla/introduction.html",
+    "findings": "Higher tracks take precedence subject to blending. The Action Track holds the active Action and receives new keys by default. Tweak Mode temporarily exposes the selected strip's keys. Local markers can align strips, and control curves can display animated influence.",
+    "figures_pending": [
+      "editors_graph-editor_introduction_markers.png",
+      "editors_nla_introduction_example.png",
+      "editors_nla_introduction_tweak-mode.png",
+      "editors_nla_tracks_local_markers.png"
+    ]
+  },
+  {
+    "page": "editors/nla/sidebar.html",
+    "findings": "Animated Strip Time samples Action frames rather than scene frames. Changing strip end can crop or extend the clip, while Playback Scale retimes it. Combine uses property defaults for deltas, proportional scale and quaternion composition. Quaternion Combine drives all four channels. Check extrapolation before and after the strip.",
+    "figures_pending": [
+      "editors_nla_sidebar_action-clip-panel.png",
+      "editors_nla_sidebar_active-strip-panel.png",
+      "editors_nla_sidebar_active-strip_auto-blend.png",
+      "editors_nla_sidebar_animation-data-panel.png"
+    ]
+  },
+  {
+    "page": "editors/nla/strips.html",
+    "findings": "Action strips can share the same underlying keys and trim, scale or extend them. Transitions interpolate between neighbors. Sound strips determine start time and playback follows source audio duration. Meta strips group edits.",
+    "figures_pending": [
+      "editors_nla_strips_basics-transition.png"
+    ]
+  },
+  {
+    "page": "editors/nla/tracks.html",
+    "findings": "Disabling the NLA stack leaves the Action Track, but Solo mutes competing tracks including that Action Track. Push Down empties the active Action slot. Tweak Pin toggles display of scene-remapped versus original Action time.",
+    "figures_pending": [
+      "editors_nla_tracks_example.png",
+      "editors_nla_tracks_pin1.png",
+      "editors_nla_tracks_pin2.png",
+      "editors_nla_tracks_pin3.png",
+      "editors_nla_tracks_push-down-button.png"
+    ]
+  },
+  {
+    "page": "interface/index.html",
+    "findings": "The interface index routes workspaces, areas and regions, input controls, keymaps, tools, undo, selection and shared node UI."
+  },
+  {
+    "page": "interface/operators.html",
+    "findings": "Regular operators execute immediately and their properties can be adjusted afterward. Modal operators consume interactive input. Menu Search finds exposed actions, while Developer Extras enables broader Operator Search. Some slider operators allow extrapolation.",
+    "figures_pending": [
+      "interface_controls_templates_operator-search_pop-up.png"
+    ]
+  },
+  {
+    "page": "interface/selecting.html",
+    "findings": "Toolbar selection defaults to Set while several menu variants Extend. In Object Mode Circle and Lasso test object origins, while Box can catch geometry. Mode and editor affect modifiers and shortcuts, and modal Circle Select must be exited to restore other input.",
+    "figures_pending": [
+      "interface_selecting_border-select1.png",
+      "interface_selecting_border-select2.png",
+      "interface_selecting_border-select3.png",
+      "interface_selecting_circle-select1.png",
+      "interface_selecting_circle-select2.png",
+      "interface_selecting_circle-select3.png",
+      "interface_selecting_lasso-select1.png",
+      "interface_selecting_lasso-select2.png",
+      "interface_selecting_lasso-select3.png"
+    ]
+  },
+  {
+    "page": "interface/tool_system.html",
+    "findings": "A workspace remembers its active tool per mode. Toolbar groups and the pop-up toolbar expose tools, and settings are available in the header, Sidebar and Properties. Repeated W cycles the default viewport selection tool group.",
+    "figures_pending": [
+      "interface_tool-system_buttons-popup.png"
+    ]
+  },
+  {
+    "page": "interface/tools_operators.html",
+    "findings": "The Tools and Operators index routes active tools, operator properties, undo, annotations and selection."
+  },
+  {
+    "page": "interface/undo_redo.html",
+    "findings": "Undo History can move backward and forward until a new action truncates the later entries. F9 edits parameters of the last supported operation. Repeat Last reruns the operation. Session action history is lost when Blender exits.",
+    "figures_pending": [
+      "interface_undo-redo_redo-last-edit-mode.png",
+      "interface_undo-redo_redo-last-object-mode.png",
+      "interface_undo-redo_repeat-history-menu.png",
+      "interface_undo-redo_repeat-last1.png",
+      "interface_undo-redo_repeat-last2.png",
+      "interface_undo-redo_repeat-last3.png",
+      "interface_undo-redo_undo-history-menu.png"
+    ]
+  },
+  {
+    "page": "interface/window_system/areas.html",
+    "findings": "An Area hosts an Editor and can be split, joined, swapped, maximized or duplicated. Shortcut context often depends on which area is under the pointer. Focus Mode hides the bars and secondary regions that are visible in normal layouts.",
+    "figures_pending": [
+      "interface_window-system_areas_borders.png",
+      "interface_window-system_areas_join.png",
+      "interface_window-system_areas_resize.png",
+      "interface_window-system_areas_split.png"
+    ]
+  },
+  {
+    "page": "interface/window_system/workspaces.html",
+    "findings": "Workspaces store layouts in the blend-file and Load UI controls whether to adopt the incoming layout. Workspace settings can pin a scene, switch mode on activation, and synchronize scene time with the Sequencer.",
+    "figures_pending": [
+      "interface_window-system_workspaces_layout.png",
+      "interface_window-system_workspaces_screen.png"
+    ]
+  }
+]

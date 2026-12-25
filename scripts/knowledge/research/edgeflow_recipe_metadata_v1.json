@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "03F",
+  "status": "local_metadata_only_no_server",
+  "coverage": "One new card; 34 of 65 cards normalized across eighteen registries.",
+  "alias_status": "Project vocabulary, not model/retrieval-quality evaluated.",
+  "entries": [
+    {
+      "id": "support_loop_surface",
+      "card": "cards/support_loop_surface.md",
+      "card_sha256": "436b8dc2e22d10f9319f78727fdb99874fa61124185ce9cd5b36d086f1b01ff7",
+      "tags": [
+        "subdivision",
+        "support loops",
+        "edge flow",
+        "corner shape",
+        "cuts",
+        "unsubdivide"
+      ],
+      "japanese_aliases": [
+        "角が丸まりすぎる",
+        "サポートループ",
+        "細分化",
+        "面数を増やす",
+        "ループカット"
+      ],
+      "symptoms": [
+        "Subdivided part melts",
+        "More vertices do not preserve corners",
+        "Subdivided n-gon has no interior grid",
+        "Un-Subdivide loses edited detail"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "10 local BMesh and 4 evaluated layouts; 3 coarse/uniform/support appearances. No modal loop/slide execution.",
+      "mandatory_conditions": [
+        "Closed coherent unit-scale source and explicit feature/support distribution; density is not a shape policy.",
+        "Set cuts/grid/smoothing and subdivision type/levels explicitly; retain source rather than assuming exact Un-Subdivide reversal.",
+        "Simple convex grids only; nearest-vertex metric is not a physical radius, and arbitrary poles/deformation/UVs remain unvalidated."
+      ],
+      "source_sha256": {
+        "modeling/meshes/editing/edge/subdivide.html": "4f6233d4ec502aea6078187fb786e9392962c20bd587acb6ecef559394b9928a",
+        "modeling/meshes/editing/edge/loopcut_slide.html": "3c387e583e54a9c065cfc007beef54f2c2ed22f0bcaaa6220190902a1516c997",
+        "modeling/meshes/tools/loop.html": "a0ec1bd4c20569f8eccebc48c3a8997b2a057ad106e546cd4668a6c19cedcec2",
+        "modeling/meshes/editing/edge/subdivide_edge_ring.html": "a7ce8cec5b138620002afd58651a2e29c6eda50b1d8fdfe4f7ad8b471c58f1ad",
+        "modeling/meshes/editing/edge/unsubdivide.html": "35d74ea8cb4c88c63a4ff27b00506f2749bd1d984554160413cb96943fd941ad",
+        "modeling/meshes/editing/edge/edge_slide.html": "ee44222855ea4872763bf2476973da34935c46ef9de584fc27f3a4161a91bae0"
+      },
+      "detail_notes": "EDGEFLOW_READING.md",
+      "pitfalls_and_checks": "EDGEFLOW_READING.md",
+      "claims": [
+        {
+          "id": "support-distribution",
+          "statement": "Matched-density uniform/support sources produced different corner shapes under the same level-2 Catmull-Clark settings.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/edgeflow_summary_5_2_0.json#/cases/shape_coarse",
+          "supporting_evidence_refs": [
+            "evidence/edgeflow_summary_5_2_0.json#/cases/shape_uniform",
+            "evidence/edgeflow_summary_5_2_0.json#/cases/shape_support",
+            "evidence/edgeflow_renders_5_2_0.json#/records/0",
+            "evidence/edgeflow_renders_5_2_0.json#/records/1",
+            "evidence/edgeflow_renders_5_2_0.json#/records/2"
+          ]
+        },
+        {
+          "id": "density-versus-shape",
+          "statement": "Simple and Catmull-Clark at the same coarse-source level produced different shapes despite equal evaluated counts.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/edgeflow_summary_5_2_0.json#/cases/shape_simple",
+          "supporting_evidence_refs": [
+            "evidence/edgeflow_summary_5_2_0.json#/cases/shape_coarse"
+          ]
+        },
+        {
+          "id": "cuts-and-selection",
+          "statement": "Explicit cuts/selected edge patterns controlled grid strips/triangles/n-gons; default cuts=0 left the selected quad unchanged.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/edgeflow_summary_5_2_0.json#/cases/quad_default",
+          "supporting_evidence_refs": [
+            "evidence/edgeflow_summary_5_2_0.json#/cases/quad_onecut",
+            "evidence/edgeflow_summary_5_2_0.json#/cases/quad_twocuts",
+            "evidence/edgeflow_summary_5_2_0.json#/cases/quad_opposite",
+            "evidence/edgeflow_summary_5_2_0.json#/cases/quad_adjacent",
+            "evidence/edgeflow_summary_5_2_0.json#/cases/ngon_all"
+          ]
+        },
+        {
+          "id": "unsubdivide-limits",
+          "statement": "Selected open-grid Un-Subdivide outcomes were not exact inversion and removed the edited bump.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/edgeflow_summary_5_2_0.json#/cases/unsub_once",
+          "supporting_evidence_refs": [
+            "evidence/edgeflow_summary_5_2_0.json#/cases/unsub_twice",
+            "evidence/edgeflow_summary_5_2_0.json#/cases/unsub_edited"
+          ]
+        },
+        {
+          "id": "linear-ring",
+          "statement": "Explicit two-cut Linear ring subdivision retained the selected cube volume and closure.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/edgeflow_summary_5_2_0.json#/cases/ring_linear",
+          "supporting_evidence_refs": []
+        }
+      ]
+    }
+  ]
+}

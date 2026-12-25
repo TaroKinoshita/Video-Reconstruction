@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-05",
+  "last_batch": "05A",
+  "extraction_pages": 2361,
+  "extraction_percent": 100,
+  "initial_priority_pages": 987,
+  "full_text_articles": 84,
+  "text_and_figures_articles": 72,
+  "initial_priority_full_text_articles": 80,
+  "initial_priority_text_and_figures_articles": 68,
+  "initial_priority_reading_percent": 8.11,
+  "original_render_records_by_manifest": {
+    "camera_color_renders_5_2_0": 8,
+    "cloth_renders_5_2_0": 13,
+    "construction_renders_5_2_0": 9,
+    "glass_renders_5_2_0": 10,
+    "material_renders_5_2_0": 10,
+    "modifier_renders_5_2_0": 13,
+    "surface_renders_5_2_0": 13,
+    "wood_light_renders_5_2_0": 11
+  },
+  "actual_render_invocations": 87,
+  "final_display_png_outputs": 93,
+  "cards": 26,
+  "overall_completion_percent": null,
+  "reason": "Page coverage is not weighted work completion; render invocations and display exports differ; remaining verification, recipes, synthesis and production retrieval/MCP system unfinished."
+}

@@ -1,4 +1,7 @@
-# How Claude uses the knowledge cards (the mechanism, 2026-12-09)
+# How Claude and GPT use the knowledge cards
+
+The December 14 update adds UV and textile checks and a separate review exit code.
+Use the [transfer guide](BLENDER_TRANSFER_2026-12-14.md) for unfamiliar scenes.
 
 This is Claude's side of the knowledge pilot. GPT's corpus and server are read but never changed.
 
@@ -19,7 +22,7 @@ In the F50 and F62 retests, retrieval found the right card at rank 1, yet the as
 | Card brief | [scripts/kuse/kuse.py](../scripts/kuse/kuse.py) `brief` | Shows the card, numbers its steps and flags the required ones (card bullets that say required/must/never/always, plus all `mandatory_conditions`). Resolves linked repo documents, including from a frozen snapshot, and lists runnable checkers with example commands |
 | Step marks | `kuse.py mark` | Each step is closed as done, replaced or na, with a reason. A required step cannot be `na`. Each numeric step records whether its value came from the card or was the builder's own |
 | Card check | `kuse.py check` | Runs the card's checker on the saved scene and keeps the JSON together with a hash of the scene |
-| Gate | `kuse.py gate` | Fails while any of these hold: a required step is open; a required step was replaced without a passing check; card numbers have no source; the last check is missing, failed, or older than the current scene |
+| Gate | `kuse.py gate` | Exit 1 for failed checks, missing required steps, missing value provenance or changed checked artifacts. Exit 2 for an unresolved checker review. Exit 0 can also indicate no card plans. |
 | Builder protocol | [scripts/kuse/BUILDER_PROTOCOL.md](../scripts/kuse/BUILDER_PROTOCOL.md) | Text to paste into every builder prompt: preflight, frozen camera and lights, frame budget, and the card-use steps for the assisted arm |
 
 The rules are generic: they apply to any card and any shot. The only card-specific part is the checker, which GPT supplies; kuse finds it from the card's own links.

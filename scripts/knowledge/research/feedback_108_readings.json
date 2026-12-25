@@ -1,0 +1,58 @@
+[
+  {
+    "page": "advanced/extensions/addons.html",
+    "findings": "When migrating a legacy add-on to an extension, move bl_info metadata into the manifest, use relative intra-package imports, and derive preference identifiers from the extension package name, including when accessed from a subpackage. Blender namespaces it under bl_ext by repository. Test the installed ZIP to exercise this namespace. Bundle dependencies without registering duplicate operators. Use bpy.utils.extension_path_user for persistent writable data across upgrades, which is removed during uninstall, and respect the read-only bpy.app.online_access setting."
+  },
+  {
+    "page": "advanced/extensions/creating_repository/dynamic_repository.html",
+    "findings": "A dynamic extension repository serves the static listing schema while filtering results using the client platform and blender_version query parameters. For repositories configured with an access token, Blender sends it as a bearer token in the Authorization header. Filtering can select the latest compatible versions for a given client."
+  },
+  {
+    "page": "advanced/extensions/creating_repository/index.html",
+    "findings": "The repository overview directs authors to a static file-based repository, a dynamic server, or the Blender Extensions Platform implementation. The extension tag vocabulary and translation mapping support consistent category names."
+  },
+  {
+    "page": "advanced/extensions/creating_repository/static_repository.html",
+    "findings": "The extensions server-generate command scans ZIP packages into index.json and can also generate a human-readable HTML listing. A file URL can exercise the remote-repository workflow locally. Installation links target ZIPs and can identify the originating repository and client compatibility. The snapshot uses different names for the maximum Blender version in its prose and example URL, so the exact link parameter remains unverified."
+  },
+  {
+    "page": "advanced/extensions/getting_started.html",
+    "findings": "Package blender_manifest.toml with the add-on __init__.py or theme XML, optionally inside one wrapper directory. Supply the schema version, extension ID, version, name, tagline, maintainer, type, minimum Blender version and SPDX license identifiers. The optional maximum is exclusive. Declare appropriate platforms, wheels and permission reasons. Choose either source include patterns or exclude patterns, and leave generated build metadata to Blender. Build the archive, validate it and install it from disk before submitting it for moderation."
+  },
+  {
+    "page": "advanced/extensions/index.html",
+    "findings": "The Extensions chapter separates producing an add-on or theme from managing or operating repositories. Use Getting Started for package and manifest authoring and the preferences documentation for installation and repository operations."
+  },
+  {
+    "page": "advanced/extensions/licenses.html",
+    "findings": "The saved manual's submission guidance specifies GPL-3.0-or-later for add-ons, a GPL-compatible license for themes, and CC0 for extension assets. This describes the platform policy in the snapshot."
+  },
+  {
+    "page": "advanced/extensions/python_wheels.html",
+    "findings": "Bundle unmodified Python wheels and transitive dependencies beneath wheels/, using forward-slash relative paths in the manifest. Match wheel platform and Python ABI to each supported Blender release and build with split platforms when needed. Inspect a module's __file__ in the Blender Console to verify the installed extension dependency is actually imported. Check actual architecture tags, since the example mixes a macOS x64 declaration with a macOS ARM64 wheel."
+  },
+  {
+    "page": "advanced/extensions/tags.html",
+    "findings": "Apply the extension tag vocabulary appropriate to the package type. Add-on tags group functionality such as Pipeline, Tracking and Rigging, while theme tags include Light, Dark and High Contrast."
+  },
+  {
+    "page": "advanced/extensions/version_number_guidelines.html",
+    "findings": "Use MAJOR for breaking behavior or data changes, MINOR for compatible features, and PATCH for fixes. Maintained release tracks can target different Blender versions through manifest compatibility ranges. The guidelines also discuss retaining a version scheme that an existing project already uses."
+  },
+  {
+    "page": "advanced/scripting/addon_tutorial.html",
+    "findings": "The legacy tutorial develops a Text Editor script into an undoable Operator with a passed context, a stable identifier and an annotated bpy.props property. Linked object copies must be linked into a collection and retain shared data. Operator Search and the Object menu invoke the registered operation. Track menu callbacks and keymap items for unregister, guard an unavailable add-on key configuration in background mode, and avoid re-registering the same menu callback when iterating directly from the Text Editor."
+  },
+  {
+    "page": "advanced/scripting/index.html",
+    "findings": "The Scripting overview routes readers to scripting entry points, the Blender Python API, script trust for blend-files and the tutorial for packaging repeatable operations."
+  },
+  {
+    "page": "advanced/scripting/introduction.html",
+    "findings": "Use the Text Editor for full scripts, the Python Console to explore the API, and the Info editor to inspect operations. Script paths can come from Blender's local, system and user resource locations or a configured scripts directory. Modules hold reusable code, presets hold settings, startup scripts load at startup, and add-ons have an explicit enable lifecycle."
+  },
+  {
+    "page": "advanced/scripting/security.html",
+    "findings": "Embedded registered Text blocks and Python driver expressions can depend on automatic script execution, which defaults off. Check the per-file Trusted Source option, global Auto Run Python Scripts preference with excluded paths, and command-line overrides when diagnosing a known trusted project. Manually running Text and rendering with Freestyle may execute scripts through their own workflows."
+  }
+]

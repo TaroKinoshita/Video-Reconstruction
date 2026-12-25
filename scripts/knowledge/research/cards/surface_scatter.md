@@ -1,0 +1,22 @@
+# Surface scatter — repeatable placement controls
+- Scope: local flat single-face emitter, Blender 5.2.0; Cycles CPU visual controls.
+- Build an emitter mesh with faces and a prototype with an appropriate bottom pivot/axes.
+- GeometryNodeDistributePointsOnFaces → GeometryNodeInstanceOnPoints.
+- Set `distribute_method` first: RANDOM or POISSON; inspect active sockets afterward.
+- RANDOM uses Density; tested POISSON uses Density Max, Density Factor and Distance Min.
+- Fixture: area 5.2 square Blender units, Density=18, Seed=7 → 94 Random instances.
+- POISSON max=18, factor=1, min=.34 → 24 instances, minimum measured .34145 units.
+- Those are diagnostic outcomes/units, not target counts or physical-density presets.
+- Establish scene units and owner transform before interpreting density as per square metre.
+- Point Rotation feeds instance Rotation; authored asset axes and a twist policy still matter.
+- Tested local Z rotation .4 radians; uniform scale [.7,1.25], separate Seed=13.
+- Random offers no spacing guarantee; Poisson center spacing is not full collision detection.
+- Important LOD (inference): detailed unique props where required, validate overlap/contact.
+- Ordinary LOD (inference): reusable prototypes, preserve visible shape/variation.
+- Background LOD (inference): simpler prototypes; retain required per-prop final editability.
+- Failure: missing/ignored density → inspect faces, method and active socket.
+- Failure: props overlap → check actual bounds/scale, not only point-center distance.
+- Check: is distribution plausible for the scene? If no, change region/spacing/placement policy.
+- Flat fixtures do not certify slope alignment, scale changes or topology/version stability.
+- Sources: Distribute Points, Instance on Points, Rotate/Scale Instances; `../SCATTER_READING.md`.
+- Evidence: `../evidence/scatter_probe_5_2_0.json#/distribution`, `../evidence/scatter_renders_5_2_0.json`.

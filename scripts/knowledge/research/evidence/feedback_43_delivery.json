@@ -1,0 +1,12 @@
+{
+  "transport": "local MCP stdio",
+  "query": "arm piping looks like a ring",
+  "top_card": "armrest_piping_surface_seam",
+  "units": 537,
+  "corpus_revision": "b30f3312c95694ba995a906f98ac0f7641e6138e4d976c8dcfb4822bc9f2f7d6",
+  "resolved": [
+    "evidence/feedback_43_renders_5_2_0.json#/cases",
+    "evidence/feedback_43_renders_5_2_0.json#/records",
+    "evidence/feedback_43_renders_5_2_0.json#/visual_reading"
+  ]
+}

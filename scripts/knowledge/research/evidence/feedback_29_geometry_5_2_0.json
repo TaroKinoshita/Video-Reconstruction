@@ -1,0 +1,688 @@
+{
+  "version": "5.2.0 LTS",
+  "asset_library": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\datafiles\\assets\\nodes\\geometry_nodes_essentials.blend",
+  "points": {
+    "center": [
+      0,
+      0,
+      0
+    ],
+    "offset": [
+      1,
+      0.5,
+      0
+    ],
+    "off_frame": [
+      6,
+      0,
+      0
+    ],
+    "before_near": [
+      0.03,
+      0,
+      4.95
+    ],
+    "beyond_far": [
+      1,
+      0,
+      -12
+    ],
+    "behind": [
+      0.3,
+      0.1,
+      6
+    ]
+  },
+  "cases": {
+    "perspective_open": {
+      "camera": "PERSP",
+      "clamp_depth": false,
+      "object_location": [
+        0,
+        0,
+        0
+      ],
+      "world_input": false,
+      "values": {
+        "center": {
+          "screen": [
+            0.5,
+            0.5
+          ],
+          "depth": 5.0,
+          "reconstructed": [
+            0.0,
+            0.0,
+            7.152557373046875e-06
+          ]
+        },
+        "offset": {
+          "screen": [
+            0.7777777910232544,
+            0.7222222089767456
+          ],
+          "depth": 5.0,
+          "reconstructed": [
+            0.9999986886978149,
+            0.4999992847442627,
+            7.152557373046875e-06
+          ]
+        },
+        "off_frame": {
+          "screen": [
+            2.1666665077209473,
+            0.5
+          ],
+          "depth": 5.0,
+          "reconstructed": [
+            5.999990940093994,
+            0.0,
+            7.152557373046875e-06
+          ]
+        },
+        "before_near": {
+          "screen": [
+            1.3333301544189453,
+            0.5
+          ],
+          "depth": 0.05000019073486328,
+          "reconstructed": [
+            0.030000008642673492,
+            0.0,
+            4.949999809265137
+          ]
+        },
+        "beyond_far": {
+          "screen": [
+            0.5816993713378906,
+            0.5
+          ],
+          "depth": 17.0,
+          "reconstructed": [
+            0.9999993443489075,
+            0.0,
+            -11.999984741210938
+          ]
+        },
+        "behind": {
+          "screen": [
+            0.9166666269302368,
+            0.7222222089767456
+          ],
+          "depth": 1.0,
+          "reconstructed": [
+            0.29999983310699463,
+            0.09999995678663254,
+            4.000000476837158
+          ]
+        }
+      },
+      "python_world": {
+        "center": [
+          0.5,
+          0.5,
+          5.0
+        ],
+        "offset": [
+          0.7777777910232544,
+          0.7222222089767456,
+          5.0
+        ],
+        "off_frame": [
+          2.1666665077209473,
+          0.5,
+          5.0
+        ],
+        "before_near": [
+          1.3333300352096558,
+          0.5,
+          0.05000019073486328
+        ],
+        "beyond_far": [
+          0.5816993713378906,
+          0.5,
+          17.0
+        ],
+        "behind": [
+          0.0833333358168602,
+          0.2777777910232544,
+          -1.0
+        ]
+      }
+    },
+    "perspective_clamped": {
+      "camera": "PERSP",
+      "clamp_depth": true,
+      "object_location": [
+        0,
+        0,
+        0
+      ],
+      "world_input": false,
+      "values": {
+        "center": {
+          "screen": [
+            0.5,
+            0.5
+          ],
+          "depth": 5.0,
+          "reconstructed": [
+            0.0,
+            0.0,
+            7.152557373046875e-06
+          ]
+        },
+        "offset": {
+          "screen": [
+            0.7777777910232544,
+            0.7222222089767456
+          ],
+          "depth": 5.0,
+          "reconstructed": [
+            0.9999986886978149,
+            0.4999992847442627,
+            7.152557373046875e-06
+          ]
+        },
+        "off_frame": {
+          "screen": [
+            2.1666665077209473,
+            0.5
+          ],
+          "depth": 5.0,
+          "reconstructed": [
+            5.999990940093994,
+            0.0,
+            7.152557373046875e-06
+          ]
+        },
+        "before_near": {
+          "screen": [
+            1.3333301544189453,
+            0.5
+          ],
+          "depth": 0.10000000149011612,
+          "reconstructed": [
+            0.059999775141477585,
+            0.0,
+            4.900000095367432
+          ]
+        },
+        "beyond_far": {
+          "screen": [
+            0.5816993713378906,
+            0.5
+          ],
+          "depth": 10.0,
+          "reconstructed": [
+            0.588233232498169,
+            0.0,
+            -4.999961853027344
+          ]
+        },
+        "behind": {
+          "screen": [
+            0.9166666269302368,
+            0.7222222089767456
+          ],
+          "depth": 1.0,
+          "reconstructed": [
+            0.29999983310699463,
+            0.09999995678663254,
+            4.000000476837158
+          ]
+        }
+      },
+      "python_world": {
+        "center": [
+          0.5,
+          0.5,
+          5.0
+        ],
+        "offset": [
+          0.7777777910232544,
+          0.7222222089767456,
+          5.0
+        ],
+        "off_frame": [
+          2.1666665077209473,
+          0.5,
+          5.0
+        ],
+        "before_near": [
+          1.3333300352096558,
+          0.5,
+          0.05000019073486328
+        ],
+        "beyond_far": [
+          0.5816993713378906,
+          0.5,
+          17.0
+        ],
+        "behind": [
+          0.0833333358168602,
+          0.2777777910232544,
+          -1.0
+        ]
+      }
+    },
+    "orthographic_open": {
+      "camera": "ORTHO",
+      "clamp_depth": false,
+      "object_location": [
+        0,
+        0,
+        0
+      ],
+      "world_input": false,
+      "values": {
+        "center": {
+          "screen": [
+            0.5,
+            0.5
+          ],
+          "depth": 5.0,
+          "reconstructed": [
+            0.0,
+            0.0,
+            -4.899999618530273
+          ]
+        },
+        "offset": {
+          "screen": [
+            0.7777777910232544,
+            0.7222222089767456
+          ],
+          "depth": 5.0,
+          "reconstructed": [
+            1.0,
+            0.5,
+            -4.899999618530273
+          ]
+        },
+        "off_frame": {
+          "screen": [
+            2.1666667461395264,
+            0.5
+          ],
+          "depth": 5.0,
+          "reconstructed": [
+            6.0,
+            0.0,
+            -4.899999618530273
+          ]
+        },
+        "before_near": {
+          "screen": [
+            0.5083333253860474,
+            0.5
+          ],
+          "depth": 0.05000019073486328,
+          "reconstructed": [
+            0.029999971389770508,
+            0.0,
+            14.899923324584961
+          ]
+        },
+        "beyond_far": {
+          "screen": [
+            0.7777777910232544,
+            0.5
+          ],
+          "depth": 17.0,
+          "reconstructed": [
+            1.0,
+            0.0,
+            -5.041175842285156
+          ]
+        },
+        "behind": {
+          "screen": [
+            0.5833333730697632,
+            0.5444444417953491
+          ],
+          "depth": 1.0,
+          "reconstructed": [
+            0.3000001311302185,
+            0.10000000149011612,
+            -4.09999942779541
+          ]
+        }
+      },
+      "python_world": {
+        "center": [
+          0.5,
+          0.5,
+          5.0
+        ],
+        "offset": [
+          0.7777777910232544,
+          0.7222222089767456,
+          5.0
+        ],
+        "off_frame": [
+          2.1666667461395264,
+          0.5,
+          5.0
+        ],
+        "before_near": [
+          0.5083333253860474,
+          0.5,
+          0.05000019073486328
+        ],
+        "beyond_far": [
+          0.7777777910232544,
+          0.5,
+          17.0
+        ],
+        "behind": [
+          0.5833333134651184,
+          0.5444444417953491,
+          -1.0
+        ]
+      }
+    },
+    "translated_probe": {
+      "camera": "PERSP",
+      "clamp_depth": false,
+      "object_location": [
+        0.5,
+        -0.25,
+        0
+      ],
+      "world_input": false,
+      "values": {
+        "center": {
+          "screen": [
+            0.5,
+            0.5
+          ],
+          "depth": 5.0,
+          "reconstructed": [
+            -0.5,
+            0.25,
+            7.152557373046875e-06
+          ]
+        },
+        "offset": {
+          "screen": [
+            0.7777777910232544,
+            0.7222222089767456
+          ],
+          "depth": 5.0,
+          "reconstructed": [
+            0.49999868869781494,
+            0.7499992847442627,
+            7.152557373046875e-06
+          ]
+        },
+        "off_frame": {
+          "screen": [
+            2.1666665077209473,
+            0.5
+          ],
+          "depth": 5.0,
+          "reconstructed": [
+            5.499990940093994,
+            0.25,
+            7.152557373046875e-06
+          ]
+        },
+        "before_near": {
+          "screen": [
+            1.3333301544189453,
+            0.5
+          ],
+          "depth": 0.05000019073486328,
+          "reconstructed": [
+            -0.4699999988079071,
+            0.25,
+            4.949999809265137
+          ]
+        },
+        "beyond_far": {
+          "screen": [
+            0.5816993713378906,
+            0.5
+          ],
+          "depth": 17.0,
+          "reconstructed": [
+            0.49999934434890747,
+            0.25,
+            -11.999984741210938
+          ]
+        },
+        "behind": {
+          "screen": [
+            0.9166666269302368,
+            0.7222222089767456
+          ],
+          "depth": 1.0,
+          "reconstructed": [
+            -0.20000016689300537,
+            0.34999996423721313,
+            4.000000476837158
+          ]
+        }
+      },
+      "python_world": {
+        "center": [
+          0.6388888955116272,
+          0.3888888955116272,
+          5.0
+        ],
+        "offset": [
+          0.9166666269302368,
+          0.6111111044883728,
+          5.0
+        ],
+        "off_frame": [
+          2.305555582046509,
+          0.3888888955116272,
+          5.0
+        ],
+        "before_near": [
+          15.222164154052734,
+          -10.611068725585938,
+          0.05000019073486328
+        ],
+        "beyond_far": [
+          0.6225489974021912,
+          0.4673202633857727,
+          17.0
+        ],
+        "behind": [
+          -0.6111111044883728,
+          0.8333333134651184,
+          -1.0
+        ]
+      }
+    },
+    "translated_world_input": {
+      "camera": "PERSP",
+      "clamp_depth": false,
+      "object_location": [
+        0.5,
+        -0.25,
+        0
+      ],
+      "world_input": true,
+      "values": {
+        "center": {
+          "screen": [
+            0.6388888955116272,
+            0.3888888955116272
+          ],
+          "depth": 5.0,
+          "reconstructed": [
+            -6.556510925292969e-07,
+            3.5762786865234375e-07,
+            7.152557373046875e-06
+          ]
+        },
+        "offset": {
+          "screen": [
+            0.9166666269302368,
+            0.6111111044883728
+          ],
+          "depth": 5.0,
+          "reconstructed": [
+            0.9999977350234985,
+            0.49999964237213135,
+            7.152557373046875e-06
+          ]
+        },
+        "off_frame": {
+          "screen": [
+            2.305555582046509,
+            0.3888888955116272
+          ],
+          "depth": 5.0,
+          "reconstructed": [
+            5.999990940093994,
+            3.5762786865234375e-07,
+            7.152557373046875e-06
+          ]
+        },
+        "before_near": {
+          "screen": [
+            15.22216510772705,
+            -10.611067771911621
+          ],
+          "depth": 0.05000019073486328,
+          "reconstructed": [
+            0.03000009059906006,
+            -5.960464477539063e-08,
+            4.949999809265137
+          ]
+        },
+        "beyond_far": {
+          "screen": [
+            0.6225489974021912,
+            0.4673202633857727
+          ],
+          "depth": 17.0,
+          "reconstructed": [
+            0.9999983310699463,
+            2.384185791015625e-07,
+            -11.999984741210938
+          ]
+        },
+        "behind": {
+          "screen": [
+            1.611111044883728,
+            0.1666666865348816
+          ],
+          "depth": 1.0,
+          "reconstructed": [
+            0.2999996542930603,
+            0.10000008344650269,
+            4.000000476837158
+          ]
+        }
+      },
+      "python_world": {
+        "center": [
+          0.6388888955116272,
+          0.3888888955116272,
+          5.0
+        ],
+        "offset": [
+          0.9166666269302368,
+          0.6111111044883728,
+          5.0
+        ],
+        "off_frame": [
+          2.305555582046509,
+          0.3888888955116272,
+          5.0
+        ],
+        "before_near": [
+          15.222164154052734,
+          -10.611068725585938,
+          0.05000019073486328
+        ],
+        "beyond_far": [
+          0.6225489974021912,
+          0.4673202633857727,
+          17.0
+        ],
+        "behind": [
+          -0.6111111044883728,
+          0.8333333134651184,
+          -1.0
+        ]
+      }
+    }
+  },
+  "orthographic_python_control": {
+    "center": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "offset": [
+      1.0,
+      0.4999999701976776,
+      0.0
+    ],
+    "off_frame": [
+      6.0,
+      0.0,
+      0.0
+    ],
+    "before_near": [
+      0.029999971389770508,
+      0.0,
+      4.949999809265137
+    ],
+    "beyond_far": [
+      1.0,
+      0.0,
+      -12.0
+    ],
+    "behind": [
+      0.2999999225139618,
+      0.09999999403953552,
+      6.0
+    ]
+  },
+  "reopened": true,
+  "measurement_summary": {
+    "perspective_front_max_error": 1.52728688205263e-05,
+    "translated_world_input_max_error": 1.5351638824467896e-05,
+    "off_frame_x": 2.1666665077209473,
+    "behind_asset_depth": 1.0,
+    "behind_signed_depth": -1.0,
+    "unclamped_depths": [
+      0.05000019073486328,
+      17.0
+    ],
+    "clamped_depths": [
+      0.10000000149011612,
+      10.0
+    ],
+    "ortho_asset_center_z": -4.899999618530273,
+    "ortho_python_max_error": 1.9286869463500777e-07
+  },
+  "asset_library_sha256": "4592ec2a51b1adbd87467812979ddebb09f6606a49aa75549fdd2b40b7ffac86",
+  "blend_sha256": "a3918cdda8f373c84b6cfddc76514a08a23b219f80fddb232e9016feba46127a",
+  "script_sha256": "2ac7b80552f405a32b56720f5d50528c72573d0bf4c3507a2e9760f587a60839",
+  "manual_figure_sha256": {
+    "node-types_GeometryNodePrincipalComponents.webp": "512ebfb29d2d4cf60957fdeaa2eb39b406913530b9ccc0eef9feecd67ea38a97",
+    "modeling_geometry-nodes_geometry-proximity_example.png": "45526b91dd15152815c532e6b515a50f21b55d8ec9604ac6cf830aaff5115f48",
+    "modeling_geometry-nodes_geometry-proximity_modes.png": "bb9c261e9437fc83db21e44552423d62a534fcba488c8ef3ebc565301e124d8c",
+    "node-types_GeometryNodeProximity.webp": "99868d9f08a69b87c6e0c80a685f2e520a640e49281dc1e2307390dd634097a8",
+    "node-types_GeometryNodeIndexOfNearest.webp": "df18d670c5960a092d93f36fad6c1cb4a9f7fc0c887a92d4ad134cf36785e662",
+    "node-types_GeometryNodeRaycast.webp": "70d55b381c56487b84710f13f7cd21a4675952cd8dd00000353a474c211c6286",
+    "modeling_geometry-nodes_sample_nearest-example.png": "0785bdf0d1ce06b5b8b8fb4846167fdb26bb271003858522e1ceef9c17ec21f3",
+    "node-types_GeometryNodeSampleNearest.webp": "47cfbf892821fd0c1b989e89b84b9a8d18159f611c87540f4930ab3dccbba463",
+    "node-types_GeometryNodeBoxSelection.webp": "569b32f02c079b1660f1509ed3fc3a165f31f29004d540814f683e1e94508522",
+    "node-types_GeometryNodeNormalSelection.webp": "460599e055ba79719d0cf276044cc555bba66dbae790aaf46ea0cc8204cb7eb1",
+    "node-types_GeometryNodeSphereSelection.webp": "63dae780023a58d023c65ed9414620b7427ce395095ab90e1514e671275c9deb"
+  },
+  "manual_contact_sheets": {
+    "manual_0.png": "d21e81ab3b816144bc78787e9bc07b65cdee3edb61aa1b07419cd63e06b2ed86",
+    "manual_1.png": "3e9128b9564eb82a744d8b43effa3286feaf8e949506111e54687ad7349f1df7"
+  }
+}

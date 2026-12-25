@@ -1,0 +1,42 @@
+{
+  "scope": "Blender 5.2 node editor documentation",
+  "manual_figure_sha256": {
+    "interface_controls_nodes_arranging_auto-offset.png": "f440eb53793d0ea4dcd0d8d0d9acee2d145563f1505bcfcde563a131092cb87e",
+    "interface_controls_nodes_editing_mute_links.png": "2670c7531258bb60fa37a41c96d298fdc6582ceafd40f6d5bcc75143982298ec",
+    "interface_controls_nodes_groups_example.png": "f7ea9df8555485bc66a5830f24a25156ed3af338de45aa40f34cacc11b6e2a29",
+    "interface_controls_nodes_groups_interface-group-panel.png": "f70dce434c81c06b2c26fd273454f075222a1d4ceb631d0c10ce2dd4b326bc10",
+    "interface_controls_nodes_groups_interface-group_sockets_panel.png": "5831ca1c929385e5b814ce1c9bebf4a87a2b260aaa440efc577eccdd7ddc8400",
+    "render_cycles_optimizations_reducing-noise_glass-group.png": "6514569abdaadd072b38bfbd402d2ede1aad91e8f60378680af7c3156facb55c",
+    "interface_controls_nodes_introduction_example.jpg": "735585d98f5f9f6ed328e471c0e6cc41038f3b1d15cbcd3f7307b350cf0bd0f4",
+    "interface_controls_nodes_introduction_header.png": "b0b8b7483ceac26469ef04096e8b29945be1efb43032c8a054912a54e17c78d4",
+    "interface_controls_nodes_sidebar_item.png": "6f5225330bffea2a1ca04f424a2be597cd229aa58911fe28c1788aff042686ba",
+    "interface_controls_nodes_parts_collapsed.png": "157c782c65433e43761a43595969f2fd9f6a64167929a1a60969ebeb00e48550",
+    "interface_controls_nodes_parts_controls.png": "b5cd771104a4a9160b29d1bf7c2fad1b0a897f59b8098de7fd64db9987bb396c",
+    "interface_controls_nodes_parts_overview.png": "8403f40a832748329e96722df447a7b80c7e25a84737ca9d623d892e940cd54d",
+    "interface_controls_nodes_parts_sockets.png": "1795c35684e9949d732a29601c03e72f01d478b148ee8db4d6f72e6aee77bde3",
+    "interface_controls_nodes_frame_example.png": "045daaaa05f4a8cd4c9840e749ca8b6dddeec168ebf536c2a658abfb1a07fc2d",
+    "interface_controls_nodes_frame_properties.png": "b976a32311b4d262e0b3edb79a9a97c33181eea1a21423977d314bd9f190f98f",
+    "interface_controls_nodes_reroute_node.png": "496dc3165e5594a2a5051a72ca982aaf4e8568d4e040c0ad13eed5b9d7c71b50",
+    "node-types_NodeEnableOutput.webp": "17c3b20080f2bdafccfb5dd13c95d6099b188a0e94aa43f7b2f2bd8b8200edfe",
+    "interface_annotate-tool_node-editor.png": "fc7b16e5d7e899a679ae0b9a717cd2718d5acebca9c7062402f1aa899e49ddb1",
+    "node-types_NodeCombineBundle.webp": "521a145981a612d064cad07fcdd69c2c2dda4b921b5f0c890be15fafa23562be",
+    "node-types_NodeGetBundleItem.webp": "f30c2a13e3394c74c943ff73c44c27c369e202259e1026b44416e848c2681975",
+    "node-types_NodeGetNestedBundlePaths.webp": "adbde329a4792d050c5c1239c827f3e75f713cfaf984f2ef2a76da9cc2cdbf65",
+    "interface-nodes-bundle-example.png": "54048c7b961f5bf2571b5c9915aa58ca9b28e96cdacf82be29d646eef54c8cf9",
+    "node-types_NodeJoinBundle.webp": "ff131a6d126603e2c4daea82be6fec22bb6eaf8310caa0a06ab5098ebe8f2dba",
+    "node-types_NodeSeparateBundle.webp": "8523f3126b3ddad0c0daaec11aa73ad5052d9dc29aa36ecb897889e2d1040836",
+    "node-types_NodeStoreBundleItem.webp": "56b0895120e0042a36d126177cc4dae638a10a7c892b1d0d446e42d0e50512b7",
+    "nodes_closure_example_scatter_functions.png": "216c794c60ee015e29551d6a59717070e28aa53b720af224a9f888bdc90689f0",
+    "nodes_closure_external_input.png": "7180e130d6aa8b041c11736cc5644f31c6dc7418bbc55c439c321d050c0f62fd",
+    "nodes_closure_zone.png": "9ff8018cb253beb608959567dc4b22881798edf9f131e52875428a0623300ba6",
+    "node-types_NodeEvaluateClosure.webp": "946a13c28bb4adafd089a005ef49bbb892557d1eaf78e94929ca62c5b34a6809",
+    "nodes_closure_example.png": "06660bbb712fbfda4d3c8b3d668fc5aa9ecbda0a8373b2dd79d60577d4980d71",
+    "node-types_NodeImplicitConversion.webp": "09209c8ab9d9521110d3789239d7871242f349fecd95c4240131375bd70ebbc0"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "9d17dce64ea136db8dfff185071b610eec7529f7726562537c9f529bae8a04a5",
+    "manual_02.png": "b7530d4e9cf51ed99bfaf67d4b59ee92ec50d50e9695aa65311f6c2e7e7bdd8a",
+    "manual_more_01.png": "e05e0b7db46828c968a96237d1abd9cf1dec4065df2b6545a0454a6ee3edb0e0",
+    "manual_more_02.png": "13bd82a8f859ce1dd441f3ea5956901ab5668e0bb25f6aa698705adbff0a646c"
+  }
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "page": "sculpt_paint/brush/brush_management.html",
+    "findings": "Duplicate Asset copies and activates the current brush in a chosen library and catalog. Operator-managed brush assets use .asset.blend; the asset operators support assets created with Duplicate Asset. Save Changes persists settings and Revert discards unsaved edits. Essentials assets cannot be edited directly. For manual curation, append a brush data-block if needed, mark it as an asset from the Blender File Outliner, and save the blend in an asset-library directory. The figures show both operator and Outliner entry points. Deleting an asset is permanent."
+  },
+  {
+    "page": "sculpt_paint/brush/brush_settings.html",
+    "findings": "Brush edits survive loading a different file during a session but need Save Changes or Duplicate Asset to survive closing Blender. Per-mode Unified Size, Strength and Color override active behavior without replacing the individual values. Paint strength limits effect per stroke, while Sculpt strength applies to stroke steps; Sculpt size can use View or Scene units. The topology-rake comparison shows increasingly stroke-aligned Dyntopo edge flow at higher settings; performance can suffer. The page also covers pressure curves, sampling radii, sculpt plane and original normal/origin, planar offset/trim, front-facing restriction, accumulation, per-brush auto-masking, cloth target, and color gradients, variation and palettes. The Affect Alpha entry mixes a 2D label with 3D wording; verify availability in the chosen editor."
+  },
+  {
+    "page": "sculpt_paint/brush/cursor.html",
+    "findings": "The cursor panel shows separate add/inverse ring colors and opacity controls for falloff and texture overlays. The header toggle hides the cursor, while overlay visibility and suppression during strokes control the display independently of brush effects."
+  },
+  {
+    "page": "sculpt_paint/brush/falloff.html",
+    "findings": "Custom falloff maps the brush center at the left of the curve and edge at the right. Nine presets are illustrated, including sharply concentrated profiles and a flat-top Constant example. Sphere measures distance in 3D, whereas Projected uses screen distance and can reach points that overlap in the view. Texture Paint always uses Projected. Normal or Front-Face Falloff starts at the configured viewing angle and weakens angled faces; the manual excludes this option from Sculpt Mode."
+  },
+  {
+    "page": "sculpt_paint/brush/index.html",
+    "findings": "The shared Brushes index routes access, brush tools and shortcuts to Introduction, persistence to Manage Brushes, and the general, texture, stroke, falloff and cursor settings to their own references."
+  },
+  {
+    "page": "sculpt_paint/brush/introduction.html",
+    "findings": "The Asset Shelf and Shift-Spacebar brush selector show compatible assets for the current mode; selecting one activates the Brush tool. Use F for size, Shift-F for strength and Ctrl-F for texture rotation or brush weight as applicable. Brush-specific shortcuts are set from the asset context menu. A local brush data-block must be marked as an asset to be activated for painting or sculpting."
+  },
+  {
+    "page": "sculpt_paint/brush/stroke.html",
+    "findings": "Stroke Method controls how dabs are distributed. Dots is input-event and speed dependent; Space, Line and reusable Bezier Paint Curves use distance spacing; Airbrush continues while held, and Drag Dot and Anchored place one dab. Sculpt scene spacing measures distances in 3D to reduce curved-surface artifacts. Adjust Strength for Spacing, Dash Ratio and Dash Length apply to Space, Line and Curve. Jitter can use view or scene units; Input Samples averages recent positions, while Stabilize Stroke applies a lag with radius and factor controls."
+  },
+  {
+    "page": "sculpt_paint/brush/texture.html",
+    "findings": "Paint brush Texture supplies color and Texture Mask modulates strength; sculpt texture drives strength. View Plane projects from the view, Area Plane aligns with local normals, Tiled stays screen-anchored, and 3D samples by vertex coordinate and is unavailable for the mask. Random chooses a new texture coordinate per dab. Stencil confines strokes to its projected overlay; use RMB to move, Shift-RMB to scale and Ctrl-RMB to rotate, with Alt for a Texture Mask. Mask pressure controls Ramp or Cutoff. Vector Displacement is limited to the Draw sculpt brush with Area Plane mapping."
+  },
+  {
+    "page": "sculpt_paint/curves_sculpting/brushes/add_curves.html",
+    "findings": "Add Curves needs a surface and initially follows its normals. Count sets how many curves to add. Interpolation can inherit nearby length, radius, shape and control count independently; radius interpolation is skipped if the attribute is absent. If not interpolated, use the brush's Curve Length, Curve Radius and Points per Curve settings."
+  },
+  {
+    "page": "sculpt_paint/curves_sculpting/brushes/comb_curves.html",
+    "findings": "Comb moves control points while preserving each segment's original length. Curve Falloff controls effect from the tip back to the root."
+  },
+  {
+    "page": "sculpt_paint/curves_sculpting/brushes/delete_curves.html",
+    "findings": "Delete removes a whole curve when any segment enters the brush falloff radius. Check the effect on crossing strands before cleaning dense regions."
+  },
+  {
+    "page": "sculpt_paint/curves_sculpting/brushes/density_curves.html",
+    "findings": "Density controls spacing between curve roots rather than a fixed count of new curves. Auto adds or removes according to root spacing under the cursor; Add and Remove constrain the operation. Distance Min is the target spacing, R opens its interactive setting and Count Max only caps surface sampling attempts."
+  },
+  {
+    "page": "sculpt_paint/curves_sculpting/brushes/grow_shrink_curves.html",
+    "findings": "Grow/Shrink changes length while keeping the control-point count and resampling to preserve the shape. Ctrl reverses direction, Scale Uniform replaces trimming or extrapolation with uniform scaling, and Minimum Length stops further shortening."
+  },
+  {
+    "page": "sculpt_paint/curves_sculpting/brushes/index.html",
+    "findings": "The Curves brushes index lists Essentials tools for selection, strand creation and removal, root density, shaping, length and sliding across the surface."
+  },
+  {
+    "page": "sculpt_paint/curves_sculpting/brushes/pinch_curves.html",
+    "findings": "Pinch converges neighboring curves toward the cursor center. Ctrl inverts the brush."
+  },
+  {
+    "page": "sculpt_paint/curves_sculpting/brushes/puff_curves.html",
+    "findings": "Puff makes strands stand up by aligning them to the surface normal and keeping points from moving closer to their roots."
+  },
+  {
+    "page": "sculpt_paint/curves_sculpting/brushes/selection_paint.html",
+    "findings": "Selection Paint chooses whole curves or control points for use as a mask by other tools. A normal stroke replaces the selection, Shift extends it and Ctrl subtracts. Selection Opacity controls its visibility."
+  },
+  {
+    "page": "sculpt_paint/curves_sculpting/brushes/slide_curves.html",
+    "findings": "Slide needs a Surface object. It moves the curves along the surface and rotates each strand according to the change in surface normal."
+  },
+  {
+    "page": "sculpt_paint/curves_sculpting/brushes/smooth_curves.html",
+    "findings": "The Curves Smooth brush makes nearby curve segments more parallel. The documented effect is alignment between nearby segments."
+  },
+  {
+    "page": "sculpt_paint/curves_sculpting/brushes/snake_hook_curves.html",
+    "findings": "Snake Hook extends curves only from their tips in the brush-stroke direction. It resamples the existing control points along the new shape."
+  },
+  {
+    "page": "sculpt_paint/curves_sculpting/index.html",
+    "findings": "The Curves Sculpting index links selection, attachment and collision controls to the introduction, individual curve brush behaviors to Brushes, and shared brush settings to Common Settings."
+  },
+  {
+    "page": "sculpt_paint/curves_sculpting/introduction.html",
+    "findings": "Set the curves' surface object before using surface-dependent brushes. Brush computations use the original surface mesh without modifiers. Snap to Deformed Surface reuses attachment data only if topology is unchanged; after topology changes use Snap to Nearest Surface to find a new closest root location. Use Sculpt Collision helps prevent segments crossing the surface. Control Points and Curve selection have different scopes, and Endpoints only works in Control Points. Cage Opacity shows the editable original curves beneath procedural deformation or children. Convert to Particle System is a legacy hair compatibility operation."
+  },
+  {
+    "page": "sculpt_paint/curves_sculpting/tools_settings.html",
+    "findings": "Curves Sculpt Common Settings links brush, stroke, falloff and cursor settings shared with other paint modes. Brush-specific options are documented separately."
+  },
+  {
+    "page": "sculpt_paint/index.html",
+    "findings": "The Sculpting and Painting index maps shared brushes, selection masks and navigation to separate references, then links Mesh Sculpt, Texture Paint, Vertex Paint, Weight Paint and Curves Sculpting."
+  },
+  {
+    "page": "sculpt_paint/introduction.html",
+    "findings": "The overview identifies the edited data for each mode: mesh topology for Sculpt, active Color Attribute for Vertex Paint, active vertex group for Weight Paint, and active image pixels for Texture Paint."
+  },
+  {
+    "page": "sculpt_paint/navigation.html",
+    "findings": "Alt-MMB centers the view on the surface under the mouse, while NumpadPeriod centers on the average location of the last stroke. Trackball enables free tilt. Zoom to Mouse Position can help target the orbit but can also pick distant or backfacing geometry."
+  },
+  {
+    "page": "sculpt_paint/selection_visibility.html",
+    "findings": "Face Selection masking applies to Texture, Vertex and Weight Paint; Vertex Selection masking applies to Vertex and Weight Paint. Bone Selection requires an Armature modifier. The figures distinguish selected vertices from selected faces and show the result of hiding and viewport clipping. H hides selected faces, Shift-H isolates the selection, and Alt-H reveals. Face selection and hidden state can be carried into vertex-mask work by switching modes. Alt-B clips view-dependent tools, including painting and box selection, until toggled again. Linked selection uses connected geometry, useful for overlapping disconnected parts."
+  }
+]

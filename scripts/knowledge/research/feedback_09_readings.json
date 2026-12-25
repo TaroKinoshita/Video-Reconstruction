@@ -1,0 +1,30 @@
+[
+  {
+    "page": "scene_layout/object/editing/convert.html",
+    "findings": "Mesh-to-Curve keeps loose edges and omits edges used by faces. Text-to-Curve preserves outlines. Mesh conversion takes evaluated resolution and curve extrusion/fill into account. Preserve editable originals when conversion would lose control points or text. Image-plane and Grease Pencil conversion solve different tasks."
+  },
+  {
+    "page": "scene_layout/object/editing/join.html",
+    "findings": "Joins selected objects of the same type into the active object. Material, vertex group, UV and vertex layers can merge, but modifiers, constraints and parent relations do not transfer onto the active result. Joining room props sacrifices individual object identities."
+  },
+  {
+    "page": "scene_layout/object/editing/mirror.html",
+    "findings": "Interactive mirror is equivalent to negative scale along the selected axis for object geometry, using the chosen pivot and orientation. Global and Local mirror shortcuts differ. The page separately describes a VSE flip property. Preserve source normals and verify dimensions after using a negative transform."
+  },
+  {
+    "page": "scene_layout/object/editing/cleanup.html",
+    "findings": "Weight cleaning removes assignments below Limit, subject to Subset and Keep Single. Limit Total removes lowest weights among selected groups. Unused material slot removal is a separate operator. Inspect current ownership and references before applying cleanup."
+  },
+  {
+    "page": "scene_layout/object/editing/show_hide.html",
+    "findings": "Show Hidden reveals hidden objects. Hide Selected and Hide Unselected act from current selection. These editing actions do not establish final render inclusion. Use explicit collection placement and verify final scene visibility separately."
+  },
+  {
+    "page": "scene_layout/object/editing/snap.html",
+    "findings": "Selection to Grid uses origins in Object Mode and selected mesh elements in Edit Mode. Cursor Offset preserves relative positions while ordinary Cursor placement can stack origins at the cursor. Cursor to Selected depends on pivot mode. Assembly placement should preserve part offsets."
+  },
+  {
+    "page": "scene_layout/object/editing/modifiers.html",
+    "findings": "Adds new modifiers at the bottom of the stack, copies the active stack to other selected objects, and can clear all modifiers. Preserve intended modifier stacks when reusing props with shapes or thickness that depend on them."
+  }
+]

@@ -1,0 +1,285 @@
+{
+  "version": "5.2.0 LTS",
+  "settings": {
+    "quality": {
+      "value": 5,
+      "type": "INT",
+      "description": "Quality of the simulation in steps per frame (higher is better quality but slower)",
+      "enum": null
+    },
+    "mass": {
+      "value": 0.30000001192092896,
+      "type": "FLOAT",
+      "description": "The mass of each vertex on the cloth material",
+      "enum": null,
+      "unit": "MASS"
+    },
+    "air_damping": {
+      "value": 1,
+      "type": "FLOAT",
+      "description": "Air has normally some thickness which slows falling things down",
+      "enum": null
+    },
+    "bending_model": {
+      "value": "ANGULAR",
+      "type": "ENUM",
+      "description": "Physical model for simulating bending forces",
+      "enum": [
+        "ANGULAR",
+        "LINEAR"
+      ]
+    },
+    "tension_stiffness": {
+      "value": 15,
+      "type": "FLOAT",
+      "description": "How much the material resists stretching",
+      "enum": null
+    },
+    "compression_stiffness": {
+      "value": 15,
+      "type": "FLOAT",
+      "description": "How much the material resists compression",
+      "enum": null
+    },
+    "shear_stiffness": {
+      "value": 5,
+      "type": "FLOAT",
+      "description": "How much the material resists shearing",
+      "enum": null
+    },
+    "bending_stiffness": {
+      "value": 0.5,
+      "type": "FLOAT",
+      "description": "How much the material resists bending",
+      "enum": null
+    },
+    "tension_damping": {
+      "value": 5,
+      "type": "FLOAT",
+      "description": "Amount of damping in stretching behavior",
+      "enum": null
+    },
+    "compression_damping": {
+      "value": 5,
+      "type": "FLOAT",
+      "description": "Amount of damping in compression behavior",
+      "enum": null
+    },
+    "shear_damping": {
+      "value": 5,
+      "type": "FLOAT",
+      "description": "Amount of damping in shearing behavior",
+      "enum": null
+    },
+    "bending_damping": {
+      "value": 0.5,
+      "type": "FLOAT",
+      "description": "Amount of damping in bending behavior",
+      "enum": null
+    },
+    "vertex_group_mass": {
+      "value": "",
+      "type": "STRING",
+      "description": "Vertex Group for pinning of vertices",
+      "enum": null
+    },
+    "pin_stiffness": {
+      "value": 1,
+      "type": "FLOAT",
+      "description": "Pin (vertex target position) spring stiffness",
+      "enum": null
+    },
+    "use_dynamic_mesh": {
+      "value": false,
+      "type": "BOOLEAN",
+      "description": "Make simulation respect deformations in the base mesh",
+      "enum": null
+    },
+    "use_sewing_springs": {
+      "value": false,
+      "type": "BOOLEAN",
+      "description": "Pulls loose edges together",
+      "enum": null
+    },
+    "use_pressure": {
+      "value": false,
+      "type": "BOOLEAN",
+      "description": "Simulate pressure inside a closed cloth mesh",
+      "enum": null
+    }
+  },
+  "cloth_collision": {
+    "use_collision": {
+      "value": true,
+      "type": "BOOLEAN",
+      "description": "Enable collisions with other objects",
+      "enum": null
+    },
+    "collision_quality": {
+      "value": 2,
+      "type": "INT",
+      "description": "How many collision iterations should be done (higher is better quality but slower)",
+      "enum": null
+    },
+    "distance_min": {
+      "value": 0.014999999664723873,
+      "type": "FLOAT",
+      "description": "Minimum distance between collision objects before collision response takes effect",
+      "enum": null
+    },
+    "friction": {
+      "value": 5,
+      "type": "FLOAT",
+      "description": "Friction force if a collision happened (higher = less movement)",
+      "enum": null
+    },
+    "use_self_collision": {
+      "value": false,
+      "type": "BOOLEAN",
+      "description": "Enable self collisions",
+      "enum": null
+    },
+    "self_distance_min": {
+      "value": 0.014999999664723873,
+      "type": "FLOAT",
+      "description": "Minimum distance between cloth faces before collision response takes effect",
+      "enum": null
+    },
+    "self_friction": {
+      "value": 5,
+      "type": "FLOAT",
+      "description": "Friction with self contact",
+      "enum": null
+    },
+    "impulse_clamp": {
+      "value": 0,
+      "type": "FLOAT",
+      "description": "Clamp collision impulses to avoid instability (0.0 to disable clamping)",
+      "enum": null
+    },
+    "self_impulse_clamp": {
+      "value": 0,
+      "type": "FLOAT",
+      "description": "Clamp collision impulses to avoid instability (0.0 to disable clamping)",
+      "enum": null
+    },
+    "collection": {
+      "value": null,
+      "type": "POINTER",
+      "description": "Limit colliders to this Collection",
+      "enum": null
+    }
+  },
+  "cache": {
+    "frame_start": {
+      "value": 1,
+      "type": "INT",
+      "description": "Frame on which the simulation starts",
+      "enum": null
+    },
+    "frame_end": {
+      "value": 250,
+      "type": "INT",
+      "description": "Frame on which the simulation stops",
+      "enum": null
+    },
+    "frame_step": {
+      "value": 1,
+      "type": "INT",
+      "description": "Number of frames between cached frames",
+      "enum": null
+    },
+    "use_disk_cache": {
+      "value": false,
+      "type": "BOOLEAN",
+      "description": "Save cache files to disk (.blend file must be saved first)",
+      "enum": null
+    },
+    "is_baked": {
+      "value": false,
+      "type": "BOOLEAN",
+      "description": "The cache is baked",
+      "enum": null
+    },
+    "is_outdated": {
+      "value": false,
+      "type": "BOOLEAN",
+      "description": "",
+      "enum": null
+    },
+    "is_frame_skip": {
+      "value": false,
+      "type": "BOOLEAN",
+      "description": "Some frames were skipped while baking/saving that cache",
+      "enum": null
+    },
+    "info": {
+      "value": "",
+      "type": "STRING",
+      "description": "Info on current cache status",
+      "enum": null
+    },
+    "index": {
+      "value": -1,
+      "type": "INT",
+      "description": "Index number of cache files",
+      "enum": null
+    },
+    "name": {
+      "value": "",
+      "type": "STRING",
+      "description": "Cache name",
+      "enum": null
+    }
+  },
+  "collider": {
+    "thickness_outer": {
+      "value": 0.019999999552965164,
+      "type": "FLOAT",
+      "description": "Outer face thickness",
+      "enum": null
+    },
+    "thickness_inner": {
+      "value": 0.20000000298023224,
+      "type": "FLOAT",
+      "description": "Inner face thickness (only used by softbodies)",
+      "enum": null
+    },
+    "damping": {
+      "value": 0.10000000149011612,
+      "type": "FLOAT",
+      "description": "Amount of damping during collision",
+      "enum": null
+    },
+    "cloth_friction": {
+      "value": 5,
+      "type": "FLOAT",
+      "description": "Friction for cloth collisions",
+      "enum": null
+    },
+    "use_culling": {
+      "value": true,
+      "type": "BOOLEAN",
+      "description": "Cloth collision acts with respect to the collider normals (improves penetration recovery)",
+      "enum": null
+    },
+    "use_normal": {
+      "value": false,
+      "type": "BOOLEAN",
+      "description": "Cloth collision impulses act in the direction of the collider normals (more reliable in some cases)",
+      "enum": null
+    }
+  },
+  "cache_ops": {
+    "bake": [
+      "rna_type",
+      "bake"
+    ],
+    "free_bake": [
+      "rna_type"
+    ],
+    "bake_from_cache": [
+      "rna_type"
+    ]
+  }
+}

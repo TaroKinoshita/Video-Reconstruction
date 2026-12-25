@@ -1,0 +1,118 @@
+[
+  {
+    "page": "troubleshooting/3d_view.html",
+    "findings": "Depth precision falls when the viewport clipping range is too wide, so raise Clip Start or lower Clip End as the scene permits. Orthographic view still depends on Clip End. If objects disappear only through the camera, inspect the camera's own clipping range. Use Frame Selected or Home to regain a lost view, and Dolly or Walk/Fly if orbit-centered zoom stalls. The article distinguishes slow depth picking from incorrect mesh element selection and discusses GPU depth picking, wireframe, and driver antialiasing."
+  },
+  {
+    "page": "troubleshooting/crash.html",
+    "findings": "Preserve work with Auto Save, then distinguish memory pressure, graphics issues, and Blender bugs. Observe memory and test factory startup. Windows writes a project-named crash text file and provides debug and GPU launchers, macOS uses diagnostic reports, and Linux typically writes blender.crash.txt under /tmp. A Windows debug output can point to an additional stack trace."
+  },
+  {
+    "page": "troubleshooting/gpu/_common/introduction.html",
+    "findings": "The GPU introduction routes viewport or UI glitches, EEVEE and Cycles problems, and GPU-related crashes toward driver and platform diagnostics. Its legacy OpenGL framing should be read alongside the actual backend and version in use."
+  },
+  {
+    "page": "troubleshooting/gpu/_common/laptops.html",
+    "findings": "Dual-GPU laptops can use the dedicated adapter for performance or switch adapters to isolate a device-specific glitch. Check which adapter Blender actually uses because per-application GPU selection is configured by the operating system or driver."
+  },
+  {
+    "page": "troubleshooting/gpu/_common/mesa.html",
+    "findings": "The shared Linux Mesa note describes fixes backported to point releases for AMD and Intel and refers to distribution packages. Record the installed Mesa version when reproducing graphics behavior across systems."
+  },
+  {
+    "page": "troubleshooting/gpu/_common/other.html",
+    "findings": "The common hardware page routes launch crashes to terminal output, render failures to the engine pages, and incorrect selection to viewport antialiasing diagnostics. Help > Save System Info reports the active graphics stack. Virtualized graphics can differ from direct hardware access. Treat the repeated OpenGL 3.3 compatibility paragraph as historical."
+  },
+  {
+    "page": "troubleshooting/gpu/apple/amd.html",
+    "findings": "The macOS AMD page describes OS-integrated driver updates and identifies Save System Info as the place to confirm the active adapter. The repeated Windows startup paragraph does not describe the macOS update workflow."
+  },
+  {
+    "page": "troubleshooting/gpu/apple/common.html",
+    "findings": "The shared macOS driver fragment places graphics driver updates within macOS updates. Capture the operating system version with graphics diagnostic evidence."
+  },
+  {
+    "page": "troubleshooting/gpu/apple/index.html",
+    "findings": "The macOS hardware index directs readers to NVIDIA, AMD, Intel, and other adapter pages and their driver, common problems, and system information sections."
+  },
+  {
+    "page": "troubleshooting/gpu/apple/intel.html",
+    "findings": "The macOS Intel branch carries the common graphics checks and points to macOS updates for its system-provided driver. Verify the actual adapter through Save System Info."
+  },
+  {
+    "page": "troubleshooting/gpu/apple/nvidia.html",
+    "findings": "The macOS NVIDIA branch documents the system-integrated driver route in the snapshot. Its existence does not establish support for a particular macOS and GPU pair."
+  },
+  {
+    "page": "troubleshooting/gpu/apple/other.html",
+    "findings": "The macOS Other GPU branch supplies the generic OS driver and system information checks for adapters outside the three vendor pages."
+  },
+  {
+    "page": "troubleshooting/gpu/index.html",
+    "findings": "The graphics hardware index connects display glitches, GPU crashes, and render errors to operating system and vendor branches. Use engine-specific documentation for Cycles and EEVEE compatibility."
+  },
+  {
+    "page": "troubleshooting/gpu/linux/amd.html",
+    "findings": "The Linux AMD page favors distribution driver packages in normal use and discusses Mesa point releases. Its older OpenCL paragraph describes driver packaging in the snapshot and should not be used to select a current Cycles backend."
+  },
+  {
+    "page": "troubleshooting/gpu/linux/index.html",
+    "findings": "The Linux hardware index routes by adapter vendor and exposes drivers, GPU switching on laptops, common problems, and information capture in each branch."
+  },
+  {
+    "page": "troubleshooting/gpu/linux/intel.html",
+    "findings": "The Linux Intel page describes distribution packages and Mesa point releases for graphics fixes. Correlate a viewport regression with the installed package before attributing it to a scene."
+  },
+  {
+    "page": "troubleshooting/gpu/linux/nvidia.html",
+    "findings": "The Linux NVIDIA page distinguishes Nouveau and NVIDIA's vendor driver, notes that distribution packages are usually sufficient, and calls out a Vulkan driver-version caveat in the snapshot. Confirm the active backend and driver when isolating a Linux viewport failure."
+  },
+  {
+    "page": "troubleshooting/gpu/linux/other.html",
+    "findings": "The Linux Other GPU page retains distribution package and dual-adapter checks without prescribing a separate vendor download. Use system information to capture the active graphics path."
+  },
+  {
+    "page": "troubleshooting/gpu/windows/amd.html",
+    "findings": "The Windows AMD page distinguishes vendor packages, Windows Update drivers, and computer manufacturer distributions. Compare the active driver and selected adapter while diagnosing startup, viewport, or rendering symptoms."
+  },
+  {
+    "page": "troubleshooting/gpu/windows/index.html",
+    "findings": "The Windows hardware index includes an Intel-specific compatibility branch and a legacy HD 4000/5000 section alongside the common vendor checks."
+  },
+  {
+    "page": "troubleshooting/gpu/windows/intel.html",
+    "findings": "The Windows Intel page documents a compatibility mode experiment and historical HD 4000/5000 driver regressions. Use the historic build list only for the specific legacy hardware and Blender context it describes, and capture the actual graphics version before drawing conclusions."
+  },
+  {
+    "page": "troubleshooting/gpu/windows/nvidia.html",
+    "findings": "The Windows NVIDIA branch points to vendor drivers and per-application GPU selection. Use Save System Info to confirm which adapter and driver are active when the machine exposes multiple GPUs."
+  },
+  {
+    "page": "troubleshooting/gpu/windows/other.html",
+    "findings": "The Windows Other GPU branch combines generic driver provenance and adapter selection checks with the shared startup, viewport, and render symptom routes."
+  },
+  {
+    "page": "troubleshooting/index.html",
+    "findings": "The Troubleshooting index separates startup, viewport, hardware, crashes, network, Python imports, recovery, and bug reporting by symptom."
+  },
+  {
+    "page": "troubleshooting/network.html",
+    "findings": "The extensions network page documents one HTTP 403 case caused by managed SSL or network policy blocking the official host. Escalate that specific diagnosis to the system administrator if confirmed. A 403 alone leaves the cause open."
+  },
+  {
+    "page": "troubleshooting/python.html",
+    "findings": "Native .pyd and .so extensions require compatible operating system, architecture, and bundled Python version. For a Windows DLL or invalid Win32 error, read the final traceback lines for the module name. The example uses _socket and enumerates possible duplicate library locations across executable, current directory, system and Python paths."
+  },
+  {
+    "page": "troubleshooting/recover.html",
+    "findings": "Save Versions retains previous explicit saves such as .blend1. Recover Last Session opens the quit.blend written on normal exit. After a crash, use File > Recover > Auto Save, show the detailed date list, choose the correct timestamped backup, and Save As to preserve the recovered version. Temporary directory retention affects availability."
+  },
+  {
+    "page": "troubleshooting/report_bug.html",
+    "findings": "Try a factory settings comparison before filing a bug. Help > Report a Bug prefills the environment when Blender can launch. For startup failures use the web form and include build and operating system details manually. Record exact reproduction steps and add crash logs and minimal evidence where relevant."
+  },
+  {
+    "page": "troubleshooting/startup.html",
+    "findings": "If Blender fails to start, launch the actual executable from a terminal to catch output hidden by a desktop shortcut. Check the system requirements, graphics driver, security software interference, and user permissions. The bundled Python and preferences path lines can be normal startup messages."
+  }
+]

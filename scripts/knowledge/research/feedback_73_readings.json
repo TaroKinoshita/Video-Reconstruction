@@ -1,0 +1,110 @@
+[
+  {
+    "page": "video_editing/edit/index.html",
+    "findings": "Organizes editing into montage, effects, color grading and sound. Shot-to-shot consistency can require harmonizing footage from different cameras and lighting conditions."
+  },
+  {
+    "page": "video_editing/edit/montage/editing.html",
+    "findings": "Expand shifts material to the right, Overwrite can trim or split the overlapped strip, and Shuffle moves the edited strip to free space. Moving a body changes timing or channel, while handle edits trim or extend, repeating endpoint frames if media runs out. Slip keeps the timeline boundaries and changes visible source frames, with optional property-keyframe movement and subframe audio slipping. Gap commands can affect locked or unselected strips. Retiming keys stretch or compress content segments, exclude effects and leave existing animation unchanged. The diagram distinguishes editable keys, speed-transition pairs and freeze segments. Hold Split limits how much original content can be revealed beyond the cut. Unlinked duplication copies referenced IDs such as scenes, linked duplication shares them. Fit preserves aspect and can leave borders, Fill preserves aspect and can crop, and Stretch can distort. Visual fades animate opacity and audio fades animate volume."
+  },
+  {
+    "page": "video_editing/edit/montage/index.html",
+    "findings": "Describes the montage sequence of importing, selecting, placing, splitting, trimming and grouping strips. The X axis is time and Y is stacking order. Trimming changes duration, splitting creates two independently editable strips and a Meta strip groups layers."
+  },
+  {
+    "page": "video_editing/edit/montage/meta.html",
+    "findings": "A Meta strip encloses the time span of its children and groups their channels. Tab enters or leaves one nesting level. Grouping can change the composite because the default blend mode is Replace. Review blending after grouping. Apply a shared effect to the group, or use an Adjustment Layer for strips below without grouping."
+  },
+  {
+    "page": "video_editing/edit/montage/modifiers/brightness_contrast.html",
+    "findings": "Applies brightness and contrast at strip level. Limit its influence with another strip's grayscale image or a Mask data-block. Relative mask timing follows the strip start, while Absolute follows scene frames."
+  },
+  {
+    "page": "video_editing/edit/montage/modifiers/camera_lens_effects/chromatic_aberration.html",
+    "findings": "Offset shifts channels on one screen axis, Scale produces radial separation, Directional Blur smears channels from a normalized center and Lens Dispersion simulates radial fringing. Directional Blur samples scale as 2 to the power of the setting. Fit adjusts framing for Lens Dispersion."
+  },
+  {
+    "page": "video_editing/edit/montage/modifiers/camera_lens_effects/film_grain.html",
+    "findings": "Factor blends the grain effect and Animated changes the pattern each frame. Gauge controls grain size, with smaller gauges giving larger grain. Set both Preset and Style to Custom for ISO, Softness, Acutance, Coarseness, Patchiness, Saturation, Luma Bias and Texture Scale. Patchiness can produce flicker when animated. Compare grain size, edge halos and contrast with the reference."
+  },
+  {
+    "page": "video_editing/edit/montage/modifiers/camera_lens_effects/index.html",
+    "findings": "Routes lens color fringing, film grain, digital sensor noise and vignette. The manual places these effects near the end of the chain for finishing or matching footage."
+  },
+  {
+    "page": "video_editing/edit/montage/modifiers/camera_lens_effects/sensor_noise.html",
+    "findings": "Luminance Noise changes pixel brightness and Chroma Noise adds colored speckles. Animated refreshes the pattern per frame and disabling it keeps the pattern fixed."
+  },
+  {
+    "page": "video_editing/edit/montage/modifiers/camera_lens_effects/vignette.html",
+    "findings": "Sets edge darkening with Factor and transition softness with Feather. Shape and placement come from Corner Roundness, Scale, Offset and Angle. The mask input can limit which image areas receive the effect."
+  },
+  {
+    "page": "video_editing/edit/montage/modifiers/color_balance.html",
+    "findings": "Applies Lift/Gamma/Gain or ASC-CDL in the Sequencer color space. ASC-CDL multiplies by Slope, adds Offset and raises the result to Power per channel. The UI Offset is reduced by 1 internally, so its default 1 yields zero offset."
+  },
+  {
+    "page": "video_editing/edit/montage/modifiers/compositor.html",
+    "findings": "Uses a compositor node group created in the Sequencer subtree to process an existing strip. Compatible inputs appear as modifier controls. The screenshot shows a text strip processed through a node network with visible RGB fringes. The node group can be saved as an asset and reused from a library."
+  },
+  {
+    "page": "video_editing/edit/montage/modifiers/creative/index.html",
+    "findings": "Routes Sepia, Split Toning, Tune Image and Unsharp Mask as appearance adjustments, typically near the end of processing."
+  },
+  {
+    "page": "video_editing/edit/montage/modifiers/creative/sepia.html",
+    "findings": "Contrast deepens shadows and brightens highlights, Tone shifts the tint from reddish brown toward gold, and Saturation controls tint strength. Zero saturation gives a monochrome image."
+  },
+  {
+    "page": "video_editing/edit/montage/modifiers/creative/split_toning.html",
+    "findings": "Sets independent tint colors and strengths for highlights and shadows. Balance shifts which tones receive each tint, and Smoothness controls the transition across the boundary."
+  },
+  {
+    "page": "video_editing/edit/montage/modifiers/creative/tune_image.html",
+    "findings": "Contrast changes the broad tonal range, Clarity changes local midtone contrast, Detail changes small-scale texture, and Sharpen changes edge definition. Color Boost enhances intensity and Preserve Colors limits color shifts from tonal adjustments."
+  },
+  {
+    "page": "video_editing/edit/montage/modifiers/creative/unsharp_mask.html",
+    "findings": "Sharpens using the difference between the source and a blurred copy. Radius chooses the spatial scale, Factor sets strength and Threshold limits sharpening to more distinct edges. High Factor can create halos and higher Threshold limits noise amplification."
+  },
+  {
+    "page": "video_editing/edit/montage/modifiers/curves.html",
+    "findings": "Applies RGB Curves as a strip modifier. A mask data-block can be timed relative to the strip start or absolute scene frames."
+  },
+  {
+    "page": "video_editing/edit/montage/modifiers/echo.html",
+    "findings": "Delay in seconds sets repetition spacing, Feedback sets repeat persistence, and Mix blends dry audio with the echo."
+  },
+  {
+    "page": "video_editing/edit/montage/modifiers/hue_correct.html",
+    "findings": "Applies hue-dependent HSV curves to the strip, using the same operation as compositor Hue Correct. Masking can further restrict the affected area."
+  },
+  {
+    "page": "video_editing/edit/montage/modifiers/index.html",
+    "findings": "Strip modifiers evaluate from top to bottom and have independent Preview and Render switches. Apply to one strip or to an Adjustment Layer for several strips, and use Copy to Selected to transfer the active strip's modifier. Saved compositor assets appear in Add, grouped by catalog. Older assets may need to be re-saved."
+  },
+  {
+    "page": "video_editing/edit/montage/modifiers/mask.html",
+    "findings": "Changes the current strip's alpha using the grayscale image of another strip or a Mask data-block. Relative and Absolute mask timing apply to the Mask data-block input."
+  },
+  {
+    "page": "video_editing/edit/montage/modifiers/pitch.html",
+    "findings": "Changes pitch while preserving timing. Use semitones and cents or a frequency ratio. Preserve Vocal Formants can keep speech natural but can add artifacts. High prioritizes quality, Fast prioritizes playback and Consistent prioritizes stability when pitch changes over time."
+  },
+  {
+    "page": "video_editing/edit/montage/modifiers/sound_equalizer.html",
+    "findings": "Boosts or attenuates audio frequencies. The documented limits are 35 Hz to 20 kHz and ±35 dB."
+  },
+  {
+    "page": "video_editing/edit/montage/modifiers/tone_map.html",
+    "findings": "Maps HDR colors onto a more limited output range using the compositor Tone Map operation at strip level. Mask controls allow selective application."
+  },
+  {
+    "page": "video_editing/edit/montage/modifiers/white_balance.html",
+    "findings": "Adjusts the strip's neutral balance by selecting the source color that should appear white. Use a mask for a local correction."
+  },
+  {
+    "page": "video_editing/edit/montage/selecting.html",
+    "findings": "Select a strip body for moving, one handle for duration edits or both handles to move the strip. Grouped selection can use source data, temporal overlap, effect relationships or channel. Effect Type selects effect versus non-effect strips, and Effect matches the kinds of effects applied to the active strip."
+  }
+]

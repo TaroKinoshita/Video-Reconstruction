@@ -1,0 +1,700 @@
+{
+  "version": "5.2.0 LTS",
+  "cases": {
+    "absolute_blend": {
+      "operator": "mesh.blend_from_shape",
+      "arguments": {
+        "shape": "Source",
+        "blend": 0.5,
+        "add": false
+      },
+      "before": {
+        "Basis": {
+          "reference": "Basis",
+          "points": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "Reference": {
+          "reference": "Basis",
+          "points": [
+            [
+              0.0,
+              0.0,
+              0.10000000149011612
+            ],
+            [
+              1.0,
+              0.0,
+              0.05000000074505806
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "Source": {
+          "reference": "Reference",
+          "points": [
+            [
+              0.0,
+              0.0,
+              0.4000000059604645
+            ],
+            [
+              1.0,
+              0.0,
+              0.15000000596046448
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "Target": {
+          "reference": "Basis",
+          "points": [
+            [
+              0.0,
+              0.0,
+              -0.20000000298023224
+            ],
+            [
+              1.0,
+              0.0,
+              -0.25
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "after": {
+        "Basis": {
+          "reference": "Basis",
+          "points": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "Reference": {
+          "reference": "Basis",
+          "points": [
+            [
+              0.0,
+              0.0,
+              0.10000000149011612
+            ],
+            [
+              1.0,
+              0.0,
+              0.05000000074505806
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "Source": {
+          "reference": "Reference",
+          "points": [
+            [
+              0.0,
+              0.0,
+              0.4000000059604645
+            ],
+            [
+              1.0,
+              0.0,
+              0.15000000596046448
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "Target": {
+          "reference": "Basis",
+          "points": [
+            [
+              0.0,
+              0.0,
+              0.10000000149011612
+            ],
+            [
+              1.0,
+              0.0,
+              -0.25
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        }
+      }
+    },
+    "relative_delta": {
+      "operator": "mesh.blend_from_shape",
+      "arguments": {
+        "shape": "Source",
+        "blend": 0.5,
+        "add": true
+      },
+      "before": {
+        "Basis": {
+          "reference": "Basis",
+          "points": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "Reference": {
+          "reference": "Basis",
+          "points": [
+            [
+              0.0,
+              0.0,
+              0.10000000149011612
+            ],
+            [
+              1.0,
+              0.0,
+              0.05000000074505806
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "Source": {
+          "reference": "Reference",
+          "points": [
+            [
+              0.0,
+              0.0,
+              0.4000000059604645
+            ],
+            [
+              1.0,
+              0.0,
+              0.15000000596046448
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "Target": {
+          "reference": "Basis",
+          "points": [
+            [
+              0.0,
+              0.0,
+              -0.20000000298023224
+            ],
+            [
+              1.0,
+              0.0,
+              -0.25
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "after": {
+        "Basis": {
+          "reference": "Basis",
+          "points": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "Reference": {
+          "reference": "Basis",
+          "points": [
+            [
+              0.0,
+              0.0,
+              0.10000000149011612
+            ],
+            [
+              1.0,
+              0.0,
+              0.05000000074505806
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "Source": {
+          "reference": "Reference",
+          "points": [
+            [
+              0.0,
+              0.0,
+              0.4000000059604645
+            ],
+            [
+              1.0,
+              0.0,
+              0.15000000596046448
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "Target": {
+          "reference": "Basis",
+          "points": [
+            [
+              0.0,
+              0.0,
+              -0.04999999701976776
+            ],
+            [
+              1.0,
+              0.0,
+              -0.25
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        }
+      }
+    },
+    "propagate_positions": {
+      "operator": "mesh.shape_propagate_to_all",
+      "arguments": {},
+      "before": {
+        "Basis": {
+          "reference": "Basis",
+          "points": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "Reference": {
+          "reference": "Basis",
+          "points": [
+            [
+              0.0,
+              0.0,
+              0.10000000149011612
+            ],
+            [
+              1.0,
+              0.0,
+              0.05000000074505806
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "Source": {
+          "reference": "Reference",
+          "points": [
+            [
+              0.0,
+              0.0,
+              0.4000000059604645
+            ],
+            [
+              1.0,
+              0.0,
+              0.15000000596046448
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "Target": {
+          "reference": "Basis",
+          "points": [
+            [
+              0.0,
+              0.0,
+              -0.20000000298023224
+            ],
+            [
+              1.0,
+              0.0,
+              -0.25
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "after": {
+        "Basis": {
+          "reference": "Basis",
+          "points": [
+            [
+              0.0,
+              0.0,
+              -0.20000000298023224
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "Reference": {
+          "reference": "Basis",
+          "points": [
+            [
+              0.0,
+              0.0,
+              -0.20000000298023224
+            ],
+            [
+              1.0,
+              0.0,
+              0.05000000074505806
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "Source": {
+          "reference": "Reference",
+          "points": [
+            [
+              0.0,
+              0.0,
+              -0.20000000298023224
+            ],
+            [
+              1.0,
+              0.0,
+              0.15000000596046448
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "Target": {
+          "reference": "Basis",
+          "points": [
+            [
+              0.0,
+              0.0,
+              -0.20000000298023224
+            ],
+            [
+              1.0,
+              0.0,
+              -0.25
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "reopened": true,
+  "measurement_summary": {
+    "absolute_blend": {
+      "operator": "mesh.blend_from_shape",
+      "selected_z_before": {
+        "Basis": 0.0,
+        "Reference": 0.10000000149011612,
+        "Source": 0.4000000059604645,
+        "Target": -0.20000000298023224
+      },
+      "selected_z_after": {
+        "Basis": 0.0,
+        "Reference": 0.10000000149011612,
+        "Source": 0.4000000059604645,
+        "Target": 0.10000000149011612
+      },
+      "unselected_preserved": true,
+      "source_relative_to": "Reference"
+    },
+    "relative_delta": {
+      "operator": "mesh.blend_from_shape",
+      "selected_z_before": {
+        "Basis": 0.0,
+        "Reference": 0.10000000149011612,
+        "Source": 0.4000000059604645,
+        "Target": -0.20000000298023224
+      },
+      "selected_z_after": {
+        "Basis": 0.0,
+        "Reference": 0.10000000149011612,
+        "Source": 0.4000000059604645,
+        "Target": -0.04999999701976776
+      },
+      "unselected_preserved": true,
+      "source_relative_to": "Reference"
+    },
+    "propagate_positions": {
+      "operator": "mesh.shape_propagate_to_all",
+      "selected_z_before": {
+        "Basis": 0.0,
+        "Reference": 0.10000000149011612,
+        "Source": 0.4000000059604645,
+        "Target": -0.20000000298023224
+      },
+      "selected_z_after": {
+        "Basis": -0.20000000298023224,
+        "Reference": -0.20000000298023224,
+        "Source": -0.20000000298023224,
+        "Target": -0.20000000298023224
+      },
+      "unselected_preserved": true,
+      "source_relative_to": "Reference"
+    }
+  },
+  "blend_sha256": "ae927d24e2941864a9a3eb3af5b17f9a38f50b8a34c41dbc11e7645ed3b6c54b",
+  "script_sha256": "345c5bf274d01ba18cf9ed0783322a5b694f0b86ce36d319a2eaddeaf2e8000a",
+  "manual_figure_sha256": {
+    "modeling_modifiers_modify_mesh-cache_panel.png": "37cafc4f81f113bcbe7751e16b73d08e4a8d8ddcccbcdae31f5c69f6c95cf085",
+    "modeling_modifiers_modify_mesh-sequence-cache_panel.png": "83042c3fdc10645bc5f50b12848a1ef7bdd28eb6807785e53a0b8258d303d0d8"
+  },
+  "manual_contact_sheets": {
+    "manual_0.png": "176890b9c99c4147453fe09731d6b9a1f76a0eeef62dc3c13601c793b9dc41eb"
+  }
+}

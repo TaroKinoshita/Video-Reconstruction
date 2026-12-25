@@ -1,0 +1,119 @@
+{
+  "transport": "MCP stdio",
+  "queries": [
+    {
+      "query": "window glass and curtain coverage floor sunlight",
+      "before": [
+        "pleated_window_curtains",
+        "curtains_and_glazing_daylight",
+        "window_key_practical_balance"
+      ],
+      "after": [
+        "curtains_and_glazing_daylight",
+        "pleated_window_curtains",
+        "window_key_practical_balance"
+      ],
+      "reason": "Matched a curated search phrase."
+    },
+    {
+      "query": "pane shadow override with drawn curtains",
+      "before": [
+        "curtains_and_glazing_daylight",
+        "window_glazing_daylight",
+        "pleated_window_curtains"
+      ],
+      "after": [
+        "curtains_and_glazing_daylight",
+        "window_glazing_daylight",
+        "pleated_window_curtains"
+      ],
+      "reason": "Matched a curated search phrase."
+    },
+    {
+      "query": "pleated window curtains",
+      "before": [
+        "pleated_window_curtains",
+        "window_key_practical_balance",
+        "curtains_and_glazing_daylight"
+      ],
+      "after": [
+        "pleated_window_curtains",
+        "window_key_practical_balance",
+        "curtains_and_glazing_daylight"
+      ],
+      "reason": "Local lexical/alias candidate; quality not model-evaluated."
+    },
+    {
+      "query": "window glass sun patch disappears",
+      "before": [
+        "window_glazing_daylight",
+        "pleated_window_curtains",
+        "curtains_and_glazing_daylight"
+      ],
+      "after": [
+        "window_glazing_daylight",
+        "pleated_window_curtains",
+        "curtains_and_glazing_daylight"
+      ],
+      "reason": "Local lexical/alias candidate; quality not model-evaluated."
+    },
+    {
+      "query": "window shadow softness and practical lamp pool",
+      "before": [
+        "window_key_practical_balance",
+        "window_sun_patch",
+        "room_world_vs_local_fill"
+      ],
+      "after": [
+        "window_key_practical_balance",
+        "window_sun_patch",
+        "room_world_vs_local_fill"
+      ],
+      "reason": "Local lexical/alias candidate; quality not model-evaluated."
+    },
+    {
+      "query": "straight furniture veneer",
+      "before": [
+        "straight_veneer",
+        "procedural_wood",
+        "window_sun_patch"
+      ],
+      "after": [
+        "straight_veneer",
+        "procedural_wood",
+        "window_sun_patch"
+      ],
+      "reason": "Local lexical/alias candidate; quality not model-evaluated."
+    },
+    {
+      "query": "room lighting preview is slow",
+      "before": [
+        "room_preview_bounce_budget",
+        "curtains_and_glazing_daylight",
+        "assemble_reading_room_props"
+      ],
+      "after": [
+        "room_preview_bounce_budget",
+        "curtains_and_glazing_daylight",
+        "assemble_reading_room_props"
+      ],
+      "reason": "Local lexical/alias candidate; quality not model-evaluated."
+    },
+    {
+      "query": "curtain coverage",
+      "before": [
+        "curtains_and_glazing_daylight",
+        "pleated_window_curtains",
+        "assemble_reading_room_props"
+      ],
+      "after": [
+        "curtains_and_glazing_daylight",
+        "pleated_window_curtains",
+        "assemble_reading_room_props"
+      ],
+      "reason": "Local lexical/alias candidate; quality not model-evaluated."
+    }
+  ],
+  "evidence_reference": "evidence/feedback_16_renders_5_2_0.json#/display_rgb_samples",
+  "model_calls": 0
+}

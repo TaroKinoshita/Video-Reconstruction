@@ -1,0 +1,12 @@
+{
+  "transport": "local MCP stdio",
+  "query": "cushion stays flat under weight",
+  "top_card": "cushion_compression_under_load",
+  "units": 491,
+  "corpus_revision": "f71d6d33120456f044eba4736c185b9ea166ade25f9cff04145e659e62ff1e46",
+  "resolved": [
+    "evidence/feedback_40_renders_5_2_0.json#/comparison",
+    "evidence/feedback_40_renders_5_2_0.json#/records",
+    "evidence/feedback_40_renders_5_2_0.json#/cases"
+  ]
+}

@@ -1,0 +1,21 @@
+# Branching base from an editable Skin graph
+
+- Status: one original branching graph, radius lifetime and symmetry probes checked in Blender 5.2.0.
+- Start with separate editable edge-graph objects for distinct props; define roots intentionally per connected component.
+- Add `obj.modifiers.new(name,'SKIN')`; use `mesh.skin_vertices[0].data[i]` on the actual mesh instance.
+- Set each vertex's `radius=(rx,ry)` and `use_root`; two radii allow noncircular sections.
+- Diagnostic branch spans height about 1.6 scene units with radii 0.18 down to 0.04; not botanical dimensions.
+- Tested shape order: Skin → Subsurf (`levels=render_levels=2`) to round the initially faceted surface.
+- Skin symmetry adjusts generated topology; it did not create an opposite branch in the tested positive-X chain.
+- Adjust the graph/radii/root rather than expecting subdivision to fix all junctions.
+- Save radii/root metadata before removing Skin: direct API removal deleted the custom skin layer in this test.
+- Re-adding Skin did not restore those custom radii; reconstruct them explicitly.
+- Create Armature is a separate operation with additional objects/groups/modifier and context changes; not invoked here.
+- Important LOD (inference): refine silhouette and junction anatomy; add independently editable leaves/other intended parts.
+- Ordinary LOD (inference): simplify the graph while retaining branch directions and intended mass.
+- Background LOD (inference): use a small graph and modest subdivision; avoid unnecessary dense junctions.
+- Failure: missing mirrored limbs → construct them or use Mirror deliberately.
+- Failure: swollen/inconsistent tips after rebuild → verify persisted radius data and root flags.
+- Check: does each branch end and junction match the intended form? If no, repair graph/radii before adding subdivisions.
+- Sources: Skin Modifier; Skin Resize. Source faces ignored, loose vertices, difficult junctions and rigging remain partly documentation-only.
+- Evidence: `../evidence/surface_probe_5_2_0.json`, `../evidence/surface_renders_5_2_0.json`; `construction_comparison.png`.

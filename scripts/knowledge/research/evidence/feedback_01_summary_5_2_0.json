@@ -1,0 +1,745 @@
+{
+  "parameters_are": "Project inferences and diagnostic controls; no species/finish accuracy claim",
+  "cases": {
+    "legacy_rings": {
+      "dimensions": [
+        0.6000000238418579,
+        0.03500000014901161,
+        0.8999999761581421
+      ],
+      "object_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mapping_scale": [
+        2.0,
+        2.0,
+        0.3199999928474426
+      ],
+      "note": "Left: legacy field adapted to vertical Z grain; right: low-contrast elongated Noise. Same lighting, color ramp, no bump."
+    },
+    "straight_veneer": {
+      "dimensions": [
+        0.6000000238418579,
+        0.03500000014901161,
+        0.8999999761581421
+      ],
+      "object_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mapping_scale": [
+        65.0,
+        20.0,
+        0.800000011920929
+      ],
+      "note": "Left: legacy field adapted to vertical Z grain; right: low-contrast elongated Noise. Same lighting, color ramp, no bump."
+    },
+    "flat_leaf": {
+      "vertices": 57,
+      "faces": 48,
+      "boundary_edges": 24,
+      "zero_area_faces": 0,
+      "z_range": 0.0,
+      "evaluated_boundary_edges": 0,
+      "evaluated_nonmanifold_edges": 0
+    },
+    "folded_leaf": {
+      "vertices": 57,
+      "faces": 48,
+      "boundary_edges": 24,
+      "zero_area_faces": 0,
+      "z_range": 0.215834379196167,
+      "evaluated_boundary_edges": 0,
+      "evaluated_nonmanifold_edges": 0
+    }
+  },
+  "plant": {
+    "leaf_count": 24,
+    "seed": 23,
+    "branches": 4,
+    "editable_leaf_objects": true,
+    "independent_meshes": 24,
+    "leaf_metrics": [
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.10616125166416168,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      },
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.08684299141168594,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      },
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.10467027872800827,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      },
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.11624552309513092,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      },
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.10803934372961521,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      },
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.11320861801505089,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      },
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.12378477677702904,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      },
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.10704264603555202,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      },
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.12102235667407513,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      },
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.1289510689675808,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      },
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.08979952335357666,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      },
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.12068014591932297,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      },
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.12681209668517113,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      },
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.09767022728919983,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      },
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.1021820716559887,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      },
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.13055834732949734,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      },
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.12168000265955925,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      },
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.0888540931046009,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      },
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.08466095849871635,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      },
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.13198269717395306,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      },
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.10377849638462067,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      },
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.08621803298592567,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      },
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.0993921309709549,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      },
+      {
+        "vertices": 57,
+        "faces": 48,
+        "boundary_edges": 24,
+        "zero_area_faces": 0,
+        "z_range": 0.1088799275457859,
+        "evaluated_boundary_edges": 0,
+        "evaluated_nonmanifold_edges": 0
+      }
+    ],
+    "limits": "Generic procedural broadleaf study, not a named botanical species. Solid cone is a pot placeholder, not a hollow planter recipe."
+  },
+  "version": "5.2.0 LTS",
+  "engine": "CYCLES",
+  "readback": {
+    "wood_pair.blend": {
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "objects": 5,
+      "dimensions": {
+        "legacy_rings": [
+          0.6000000238418579,
+          0.03500000014901161,
+          0.8999999761581421
+        ],
+        "straight_veneer": [
+          0.6000000238418579,
+          0.03500000014901161,
+          0.8999999761581421
+        ]
+      },
+      "wood_nodes": {
+        "legacy_rings": [
+          {
+            "type": "ShaderNodeBsdfPrincipled",
+            "inputs": [
+              "Base Color",
+              "Metallic",
+              "Roughness",
+              "IOR",
+              "Alpha",
+              "Thin Wall",
+              "Normal",
+              "Weight",
+              "Diffuse Roughness",
+              "Subsurface Weight",
+              "Subsurface Radius",
+              "Subsurface Scale",
+              "Subsurface IOR",
+              "Subsurface Anisotropy",
+              "Specular IOR Level",
+              "Specular Tint",
+              "Anisotropic",
+              "Anisotropic Rotation",
+              "Tangent",
+              "Transmission Weight",
+              "Coat Weight",
+              "Coat Roughness",
+              "Coat IOR",
+              "Coat Tint",
+              "Coat Normal",
+              "Sheen Weight",
+              "Sheen Roughness",
+              "Sheen Tint",
+              "Emission Color",
+              "Emission Strength",
+              "Thin Film Thickness",
+              "Thin Film IOR"
+            ]
+          },
+          {
+            "type": "ShaderNodeOutputMaterial",
+            "inputs": [
+              "Surface",
+              "Volume",
+              "Displacement",
+              "Thickness"
+            ]
+          },
+          {
+            "type": "ShaderNodeTexCoord",
+            "inputs": []
+          },
+          {
+            "type": "ShaderNodeMapping",
+            "inputs": [
+              "Vector",
+              "Location",
+              "Rotation",
+              "Scale"
+            ]
+          },
+          {
+            "type": "ShaderNodeTexNoise",
+            "inputs": [
+              "Vector",
+              "W",
+              "Scale",
+              "Detail",
+              "Roughness",
+              "Lacunarity",
+              "Offset",
+              "Gain",
+              "Distortion"
+            ]
+          },
+          {
+            "type": "ShaderNodeTexWave",
+            "inputs": [
+              "Vector",
+              "Scale",
+              "Distortion",
+              "Detail",
+              "Detail Scale",
+              "Detail Roughness",
+              "Phase Offset"
+            ]
+          },
+          {
+            "type": "ShaderNodeMath",
+            "inputs": [
+              "Value",
+              "Value",
+              "Value"
+            ]
+          },
+          {
+            "type": "ShaderNodeMath",
+            "inputs": [
+              "Value",
+              "Value",
+              "Value"
+            ]
+          },
+          {
+            "type": "ShaderNodeValToRGB",
+            "inputs": [
+              "Factor"
+            ]
+          }
+        ],
+        "straight_veneer": [
+          {
+            "type": "ShaderNodeBsdfPrincipled",
+            "inputs": [
+              "Base Color",
+              "Metallic",
+              "Roughness",
+              "IOR",
+              "Alpha",
+              "Thin Wall",
+              "Normal",
+              "Weight",
+              "Diffuse Roughness",
+              "Subsurface Weight",
+              "Subsurface Radius",
+              "Subsurface Scale",
+              "Subsurface IOR",
+              "Subsurface Anisotropy",
+              "Specular IOR Level",
+              "Specular Tint",
+              "Anisotropic",
+              "Anisotropic Rotation",
+              "Tangent",
+              "Transmission Weight",
+              "Coat Weight",
+              "Coat Roughness",
+              "Coat IOR",
+              "Coat Tint",
+              "Coat Normal",
+              "Sheen Weight",
+              "Sheen Roughness",
+              "Sheen Tint",
+              "Emission Color",
+              "Emission Strength",
+              "Thin Film Thickness",
+              "Thin Film IOR"
+            ]
+          },
+          {
+            "type": "ShaderNodeOutputMaterial",
+            "inputs": [
+              "Surface",
+              "Volume",
+              "Displacement",
+              "Thickness"
+            ]
+          },
+          {
+            "type": "ShaderNodeTexCoord",
+            "inputs": []
+          },
+          {
+            "type": "ShaderNodeMapping",
+            "inputs": [
+              "Vector",
+              "Location",
+              "Rotation",
+              "Scale"
+            ]
+          },
+          {
+            "type": "ShaderNodeTexNoise",
+            "inputs": [
+              "Vector",
+              "W",
+              "Scale",
+              "Detail",
+              "Roughness",
+              "Lacunarity",
+              "Offset",
+              "Gain",
+              "Distortion"
+            ]
+          },
+          {
+            "type": "ShaderNodeValToRGB",
+            "inputs": [
+              "Factor"
+            ]
+          }
+        ]
+      }
+    },
+    "leaf_plant.blend": {
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "objects": 58,
+      "leaf_count": 24,
+      "independent_meshes": 24,
+      "leaf_metrics": [
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.10616125166416168,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.08684299141168594,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.10467027872800827,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.11624552309513092,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.10803934372961521,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.11320861801505089,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.12378477677702904,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.10704264603555202,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.12102235667407513,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.1289510689675808,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.08979952335357666,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.12068014591932297,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.12681209668517113,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.09767022728919983,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.1021820716559887,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.13055834732949734,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.12168000265955925,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.0888540931046009,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.08466095849871635,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.13198269717395306,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.10377849638462067,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.08621803298592567,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.0993921309709549,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.1088799275457859,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        }
+      ],
+      "controls": {
+        "FlatControl": {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.0,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        },
+        "FoldedControl": {
+          "vertices": 57,
+          "faces": 48,
+          "boundary_edges": 24,
+          "zero_area_faces": 0,
+          "z_range": 0.215834379196167,
+          "evaluated_boundary_edges": 0,
+          "evaluated_nonmanifold_edges": 0
+        }
+      }
+    }
+  },
+  "visual_scope": "All three final PNGs inspected: wavy versus straight wood, and folded/drooping generic leaves front/rear. No species/material realism or model A/B gain certified.",
+  "source_sha256": "91ff5843b0683bf0600992365a0103c98242224ebf22ab697eaebeef871230c4"
+}

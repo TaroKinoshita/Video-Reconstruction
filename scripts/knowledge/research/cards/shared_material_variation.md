@@ -1,0 +1,23 @@
+# Separate editable props with a shared varied material
+
+- Status: five separate linked-mesh objects sharing one material rendered with Object Info Color and Random in Blender 5.2.0.
+- Create separate object datablocks and transforms; share `obj.data` only when geometry edits should propagate.
+- Shared mesh/material do not require a single combined scene object.
+- In a material node tree, create `ShaderNodeObjectInfo`; connect Color → Principled Base Color for explicit controls.
+- Set each `obj.color=(r,g,b,a)` deliberately. The material node consumes this viewport-display color.
+- Alternative tested graph: Object Info Random → Color Ramp → Base Color for palette-bounded variation.
+- Random is an output, not a seed input on this node. Persistence across renames/rebuilds was not tested.
+- For exact art direction, store explicit colors or stable authored identity-derived values (inference).
+- Diagnostic prop size: 0.38 × 0.45 × 0.6 scene units, center spacing 0.5; comparison dimensions, not book/product standards.
+- Copy the mesh to single-user data when a prop needs independent geometry editing; transforms and colors are already independent.
+- Object Info Location is world space; Object/Material Index are pass indices, separate from Random.
+- The node is material-only; do not expect it to drive World/light shaders.
+- Important LOD (inference): preserve required distinct parts and geometry; author identifiable material variations deliberately.
+- Ordinary LOD (inference): share compatible meshes/material graphs while retaining separate prop transforms.
+- Background LOD (inference): simplify shape and palette within project editability requirements.
+- Failure: every prop has the same color → check node connection and chosen output, not just material sharing.
+- Failure: unexpected shared geometry edits → make only the affected object's mesh single-user.
+- Check: are variations intentional and palette-consistent? If no, remap Random or assign explicit colors.
+- Check: can each intended prop still be selected/transformed independently? If no, repair its scene representation.
+- Sources: Object Info; prior Duplicate Linked and Instances reading. No historical sample blend was downloaded.
+- Evidence: `../evidence/material_probe_5_2_0.json`, `../evidence/material_renders_5_2_0.json`; `object_variation_comparison.png`.

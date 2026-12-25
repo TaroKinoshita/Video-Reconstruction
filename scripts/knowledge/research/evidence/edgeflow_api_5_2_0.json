@@ -1,0 +1,190 @@
+{
+  "version": "5.2.0 LTS",
+  "bmesh_ops": {
+    "subdivide_edges": "BMeshOpFunc bmesh.ops.subdivide_edges(bmesh, edges=[], smooth=0.0, smooth_falloff='SMOOTH', fractal=0.0, along_normal=0.0, cuts=0, seed=0, custom_patterns={}, edge_percents={}, quad_corner_type='STRAIGHT_CUT', use_grid_fill=False, use_single_edge=False, use_only_quads=False, use_sphere=False, use_smooth_even=False)\n  -> dict(geom_inner=[], geom_split=[], geom=[])",
+    "subdivide_edgering": "BMeshOpFunc bmesh.ops.subdivide_edgering(bmesh, edges=[], interp_mode='LINEAR', smooth=0.0, cuts=0, profile_shape='SMOOTH', profile_shape_factor=0.0)\n  -> dict(faces=[])",
+    "unsubdivide": "BMeshOpFunc bmesh.ops.unsubdivide(bmesh, verts=[], iterations=0)\n  -> dict()"
+  },
+  "mesh_ops": {
+    "subdivide": [
+      {
+        "name": "number_cuts",
+        "type": "INT",
+        "default": "1",
+        "enums": null
+      },
+      {
+        "name": "smoothness",
+        "type": "FLOAT",
+        "default": "0.0",
+        "enums": null
+      },
+      {
+        "name": "ngon",
+        "type": "BOOLEAN",
+        "default": "True",
+        "enums": null
+      },
+      {
+        "name": "quadcorner",
+        "type": "ENUM",
+        "default": "STRAIGHT_CUT",
+        "enums": [
+          "INNERVERT",
+          "PATH",
+          "STRAIGHT_CUT",
+          "FAN"
+        ]
+      },
+      {
+        "name": "fractal",
+        "type": "FLOAT",
+        "default": "0.0",
+        "enums": null
+      },
+      {
+        "name": "fractal_along_normal",
+        "type": "FLOAT",
+        "default": "0.0",
+        "enums": null
+      },
+      {
+        "name": "seed",
+        "type": "INT",
+        "default": "0",
+        "enums": null
+      }
+    ],
+    "loopcut": [
+      {
+        "name": "number_cuts",
+        "type": "INT",
+        "default": "1",
+        "enums": null
+      },
+      {
+        "name": "smoothness",
+        "type": "FLOAT",
+        "default": "0.0",
+        "enums": null
+      },
+      {
+        "name": "falloff",
+        "type": "ENUM",
+        "default": "INVERSE_SQUARE",
+        "enums": [
+          "SMOOTH",
+          "SPHERE",
+          "ROOT",
+          "INVERSE_SQUARE",
+          "SHARP",
+          "LINEAR"
+        ]
+      },
+      {
+        "name": "object_index",
+        "type": "INT",
+        "default": "-1",
+        "enums": null
+      },
+      {
+        "name": "edge_index",
+        "type": "INT",
+        "default": "-1",
+        "enums": null
+      },
+      {
+        "name": "mesh_select_mode_init",
+        "type": "BOOLEAN",
+        "default": "False",
+        "enums": null
+      }
+    ],
+    "loopcut_slide": [
+      {
+        "name": "MESH_OT_loopcut",
+        "type": "POINTER",
+        "default": "",
+        "enums": null
+      },
+      {
+        "name": "TRANSFORM_OT_edge_slide",
+        "type": "POINTER",
+        "default": "",
+        "enums": null
+      }
+    ],
+    "subdivide_edgering": [
+      {
+        "name": "number_cuts",
+        "type": "INT",
+        "default": "10",
+        "enums": null
+      },
+      {
+        "name": "interpolation",
+        "type": "ENUM",
+        "default": "PATH",
+        "enums": [
+          "LINEAR",
+          "PATH",
+          "SURFACE"
+        ]
+      },
+      {
+        "name": "smoothness",
+        "type": "FLOAT",
+        "default": "1.0",
+        "enums": null
+      },
+      {
+        "name": "profile_shape_factor",
+        "type": "FLOAT",
+        "default": "0.0",
+        "enums": null
+      },
+      {
+        "name": "profile_shape",
+        "type": "ENUM",
+        "default": "SMOOTH",
+        "enums": [
+          "SMOOTH",
+          "SPHERE",
+          "ROOT",
+          "INVERSE_SQUARE",
+          "SHARP",
+          "LINEAR"
+        ]
+      }
+    ],
+    "unsubdivide": [
+      {
+        "name": "iterations",
+        "type": "INT",
+        "default": "2",
+        "enums": null
+      }
+    ]
+  },
+  "edge_slide": [
+    "rna_type",
+    "value",
+    "single_side",
+    "use_even",
+    "flipped",
+    "use_clamp",
+    "mirror",
+    "snap",
+    "snap_elements",
+    "use_snap_project",
+    "snap_target",
+    "use_snap_self",
+    "use_snap_edit",
+    "use_snap_nonedit",
+    "use_snap_selectable",
+    "snap_point",
+    "correct_uv",
+    "release_confirm",
+    "use_accurate"
+  ]
+}

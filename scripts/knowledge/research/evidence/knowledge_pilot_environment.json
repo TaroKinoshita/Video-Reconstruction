@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-06",
+  "status": "local_pilot_verified_not_quality_evaluated",
+  "contract_version": "0.1-pilot",
+  "model_calls": 0,
+  "unit_tests_passed": 8,
+  "protocol_checks_passed": 12,
+  "host_discovery": {
+    "blender-knowledge-pilot": "blender-knowledge-pilot:\n  Scope: Project config (shared via .mcp.json)\n  Status: √ Connected\n  Type: stdio\n  Command: C:/Users/kinos/OneDrive/デスクトップ/MyProject/Video-Reconstruction/.venv/Scripts/python.exe\n  Args: -X utf8 -m vrecon.knowledge_mcp\n  Environment:\n    PYTHONUTF8=1\n\nTo remove this server, run: claude mcp remove blender-knowledge-pilot -s project\n",
+    "blender-pilot": "blender-pilot:\n  Scope: Project config (shared via .mcp.json)\n  Status: √ Connected\n  Type: stdio\n  Command: C:/Users/kinos/OneDrive/デスクトップ/MyProject/Video-Reconstruction/.venv/Scripts/python.exe\n  Args: -X utf8 C:/Users/kinos/OneDrive/デスクトップ/MyProject/Video-Reconstruction/scripts/knowledge/pilot/execution_server.py\n  Environment:\n    PYTHONUTF8=1\n\nTo remove this server, run: claude mcp remove blender-pilot -s project\n"
+  },
+  "units": 107,
+  "normalized_cards": 36,
+  "legacy_cards_needing_review": 31,
+  "source_only_readings": 40,
+  "unique_evidence_references": 286,
+  "corpus_revision": "e3ea3f39a218208f85318e90445e47c45bd12b51bad971ad3a531666a81a4a2d",
+  "smoke_report": {
+    "model_calls": 0,
+    "paid_generation": false,
+    "checks": [
+      "stdio discovery",
+      "Japanese alias search",
+      "complete get with conditions",
+      "allowlisted evidence",
+      "unknown path rejected",
+      "bad arguments rejected",
+      "isolated Blender 5.2.0",
+      "build numeric checks",
+      "Cycles render",
+      "save/reopen equality",
+      "native MCP image content",
+      "image path restriction"
+    ],
+    "knowledge_tools": [
+      "blender_knowledge_search",
+      "blender_knowledge_get",
+      "blender_knowledge_evidence"
+    ],
+    "corpus_revision": "e3ea3f39a218208f85318e90445e47c45bd12b51bad971ad3a531666a81a4a2d",
+    "retrieved_id": "uv_mapped_surface",
+    "card_revision": "abdb76c81d97a8adfcfede133b70a3b9f1247748949545e3988069bd3d5a94c9",
+    "execution_tools": [
+      "blender_pilot_status",
+      "blender_pilot_execute",
+      "blender_pilot_image"
+    ],
+    "before": {
+      "version": "5.2.0 LTS",
+      "background": true,
+      "filepath": "C:\\Users\\kinos\\OneDrive\\デスクトップ\\MyProject\\Video-Reconstruction\\runs\\knowledge_pilot\\smoke.blend",
+      "engine": "CYCLES",
+      "objects": [
+        "PilotFloor",
+        "PilotMappedProp",
+        "PilotBeveledProp",
+        "PilotCamera",
+        "PilotArea"
+      ]
+    },
+    "built": {
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "filepath": "C:/Users/kinos/OneDrive/デスクトップ/MyProject/Video-Reconstruction/runs/knowledge_pilot/smoke.blend",
+      "scene": "KnowledgePilotSmoke",
+      "objects": 5,
+      "separate_meshes": 3,
+      "mesh_reports": [
+        {
+          "name": "PilotBeveledProp",
+          "vertices": 8,
+          "faces": 6,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0
+        },
+        {
+          "name": "PilotFloor",
+          "vertices": 8,
+          "faces": 6,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0
+        },
+        {
+          "name": "PilotMappedProp",
+          "vertices": 8,
+          "faces": 6,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0
+        }
+      ],
+      "shader_uv": "PilotUV",
+      "bevel_segments": 3,
+      "image": "C:/Users/kinos/OneDrive/デスクトップ/MyProject/Video-Reconstruction/runs/knowledge_pilot/smoke.png",
+      "scope": "Original fixture, three closed parts, named UV/checker and bevel; no full-room reconstruction or knowledge-effect benchmark."
+    },
+    "reopened": {
+      "version": "5.2.0 LTS",
+      "engine": "CYCLES",
+      "filepath": "C:/Users/kinos/OneDrive/デスクトップ/MyProject/Video-Reconstruction/runs/knowledge_pilot/smoke.blend",
+      "scene": "KnowledgePilotSmoke",
+      "objects": 5,
+      "separate_meshes": 3,
+      "mesh_reports": [
+        {
+          "name": "PilotBeveledProp",
+          "vertices": 8,
+          "faces": 6,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0
+        },
+        {
+          "name": "PilotFloor",
+          "vertices": 8,
+          "faces": 6,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0
+        },
+        {
+          "name": "PilotMappedProp",
+          "vertices": 8,
+          "faces": 6,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0
+        }
+      ],
+      "shader_uv": "PilotUV",
+      "bevel_segments": 3,
+      "image": "C:/Users/kinos/OneDrive/デスクトップ/MyProject/Video-Reconstruction/runs/knowledge_pilot/smoke.png",
+      "scope": "Original fixture, three closed parts, named UV/checker and bevel; no full-room reconstruction or knowledge-effect benchmark."
+    },
+    "artifacts": {
+      "smoke.png": {
+        "path": "runs/knowledge_pilot/smoke.png",
+        "sha256": "0dbb7ffdb51b63a6f121b9482bff1a32b50e53afebbfb507fb09c037dc758a6d"
+      },
+      "smoke.blend": {
+        "path": "runs/knowledge_pilot/smoke.blend",
+        "sha256": "c63b513b00a6434fe4a5879569b5f61331437159ec1a502cac38f943673f6b33"
+      }
+    },
+    "passed": true
+  },
+  "smoke_report_sha256": "6a9f102505b65c2c6bb96bce1cdc11bf7062cfac4fc17b67f5b890dfc4c756dc",
+  "source_sha256": {
+    "src/vrecon/knowledge_mcp.py": "894d597e39ffdced478444e24d2b30b5eb2e3cb7ffd84eea4872ca2d5580ac64",
+    "src/vrecon/scene/knowledge_pilot_smoke.py": "f1fc63c8390ff0ab7e63fc18ea80338511bee48ed8f360f12848bfc7d610a47d",
+    "tests/test_knowledge_pilot.py": "1bf52bf56bd01f51f5dcead46ae918f99223ff760f7bb11ec00820b77227f94c",
+    "scripts/knowledge/pilot/.mcp.json": "27d86bc3e8baa264f90829b02d45a8f7d109de2da3e6cccfe48b92378d6f3917",
+    "scripts/knowledge/pilot/bare.mcp.json": "b2554afd3e2b591714edea4232ac30e8341bfd79aa43974af357c83f7fb99efb",
+    "scripts/knowledge/pilot/blender_bootstrap.py": "2deb555889c920f4312460fc9a177e1c5ed49464fefe92f493b7e7ff6160f68d",
+    "scripts/knowledge/pilot/CLAUDE.md": "30a97f6b73235ee2869d07fbc4bf0301f396a1e9d6a3dc2d47ce135f640eca63",
+    "scripts/knowledge/pilot/DEV_TASK.md": "1f2d6415fd753183e4daffe6ab2485618655def9ceae35181a128aa51f6cf953",
+    "scripts/knowledge/pilot/execution_server.py": "910fe2105e524d62f0ea52d4990cb494b5397c0d9c26e3db8819b00be0ca6504",
+    "scripts/knowledge/pilot/host-settings.json": "1a62508386b0f5e778267bf8fdb43f5c26bf64c60d14f84c491b2f4d7f9f33b4",
+    "scripts/knowledge/pilot/launch.ps1": "691af7fd5efa779d6b8882f8512a5baa7751139953d7e29c48ec2c79cf8d26ec",
+    "scripts/knowledge/pilot/manage.py": "0928368ea911c9fe13909a61a1930a48efffdfc3e4dffbc29d19df762570067e",
+    "scripts/knowledge/pilot/README.md": "2d9958ed2e2d1514c070cf9621a6b1ba40d3998425f8468889484f53bc2d04dd",
+    "scripts/knowledge/pilot/smoke.py": "69df9f28175145f64f8b645009ee641053b691aa3b2532826f88c921e15706c3",
+    "scripts/knowledge/pilot/verify_environment.py": "b3f098d070f23c30f38542fe737bf6a2bd177cbd582925f43384471c87373515"
+  },
+  "image_review": "320x240 PNG inspected: checker on left solid, rounded right solid, slab and contact shadows. Transport fixture only.",
+  "setup_render_invocations": 4,
+  "final_smoke_render_invocations": 1,
+  "prepassing_setup_renders": 3,
+  "setup_issues": [
+    "Restricted localhost calls refused/timed out; authorized local-network context passed.",
+    "Operator Info lines required parsing final JSON line.",
+    "Readback comparison needed object-name sorting and Windows path-separator normalization."
+  ],
+  "limitations": [
+    "No external Claude model generation or A/B quality result.",
+    "Machine-specific paths and existing blend-ai1.3.0 source dependency.",
+    "Lexical ranking baseline; unknown/mismatched scope never certifies applicability.",
+    "Execution is a trusted local tool, not an OS filesystem sandbox. Port19876 is separate from ordinary9876.",
+    "Forty new article readings have no new runtime/visual verification; figure gaps tracked separately."
+  ],
+  "official_sources": [
+    "https://code.claude.com/docs/en/mcp",
+    "https://py.sdk.modelcontextprotocol.io/advanced/low-level-server/"
+  ]
+}

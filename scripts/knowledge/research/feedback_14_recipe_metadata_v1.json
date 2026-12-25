@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F14",
+  "status": "served_by_pilot_0.3",
+  "coverage": "One AgX room exposure study.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "room_exposure_vs_fill",
+      "card": "cards/room_exposure_vs_fill.md",
+      "card_sha256": "72c8c771308cbde3c991653982cdee1fed8a8a400942ffff258c10c5ab4834b8",
+      "tags": [
+        "view exposure versus local fill",
+        "room exposure",
+        "match subject brightness",
+        "practical shade highlight"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Raising exposure brightens the lamp shade too much",
+        "Furniture needs more light without lifting the whole frame"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Fixed AgX room with open curtains, unglazed aperture and approximate chair match.",
+      "mandatory_conditions": [
+        "Use the same render result for the exposure sweep and capture separate renders for changes to light power.",
+        "Hold the camera and view transform fixed and match the subject sample approximately before comparing highlights.",
+        "Check the exterior and practical shade plus near and far wall samples before applying the setting to the shot."
+      ],
+      "application_checks": [
+        "Use the same render result for the exposure sweep and capture separate renders for changes to light power.",
+        "Hold the camera and view transform fixed and match the subject sample approximately before comparing highlights.",
+        "Check the exterior and practical shade plus near and far wall samples before applying the setting to the shot."
+      ],
+      "detail_notes": "FEEDBACK_14_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_14_READING.md",
+      "source_sha256": {
+        "render/color_management/displays_views.html": "a242276322fd708e1e4c43ca44e8b0e51225400719fc6f5ed73aef133a3af391"
+      },
+      "claims": [
+        {
+          "id": "similar-chair-different-lighting",
+          "statement": "At comparable chair sample values, the view-exposure case gave a brighter shade and facade and a stronger wall contrast than the local Area fill case.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_14_renders_5_2_0.json#/display_rgb_samples",
+          "supporting_evidence_refs": [
+            "evidence/feedback_14_renders_5_2_0.json#/exports/2",
+            "evidence/feedback_14_renders_5_2_0.json#/reused_control"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# Edit Bezier handles with explicit side, type and coordinate context
+
+- Scope: Blender 5.2.0 LTS, three-control symmetric curve; fixed local coordinates.
+- Set Handle Type uses handle_type AUTO/VECTOR/FREE/ALIGN and mode flags {'LEFT','RIGHT'}.
+- Set Handle Positions mode is one LEFT/RIGHT enum; use separate nodes for both sides.
+- Read Curve Handle Positions: Relative=false geometry-local absolute; true control-relative.
+- Explicitly connect the intended Position field; hidden Position default_value was not a constant override here.
+- Position and Offset use original input context together; linked constant + original relative handle tested.
+- Auto left +.3 m Y edit changed both types to ALIGN and moved right too.
+- Vector left edit became FREE, right stayed VECTOR; Free kept the opposite handle unchanged.
+- Handle Type Selection with both flags means either side matches, not both sides must match.
+- Translation (3,-2,.5) left local edit unchanged; world control positions shifted accordingly.
+- Metre offsets are enlarged diagnostics, not furniture/stem production sizes.
+- Inspect exact control-domain data; interpolated sampled flags are not exact control types.
+- Hero LOD (inference): intentional handles/clearance and explicit one-sided coupling behavior.
+- Ordinary LOD (inference): Auto where intended, preserve sharp Vector corners elsewhere.
+- Background LOD (inference): few controls and sufficient silhouette, avoid hidden handle detail.
+- Failure: post-edit type or opposite handle differs despite intended one-sided change.
+- Visual question: is sharp/smooth shape intentional? If no, inspect types/positions on both sides.
+- Vector/Auto render pair checked; offsets/flags/defaults/transforms numeric-only.
+- Sources: Set Handle Type/Positions, Curve Handle Positions, Handle Type Selection; Curve Structure Handle Types.
+- Evidence: `../evidence/join_summary_5_2_0.json`, `../CURVE_JOIN_READING.md`.
+- Pending: general rotation/scale/stack behavior, continuity constraints, NURBS conversions and animation.

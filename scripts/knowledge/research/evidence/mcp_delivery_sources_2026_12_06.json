@@ -1,0 +1,40 @@
+{
+  "reviewed_on": "2026-12-06",
+  "scope": "Selected official specification sections and vendor engineering guidance, not exhaustive SDK/host compatibility testing",
+  "sources": [
+    {
+      "url": "https://modelcontextprotocol.io/specification/2025-06-18/server/tools",
+      "sections": ["Tool metadata", "Resource Links", "Structured Content", "Output Schema", "Error Handling"],
+      "use": "Protocol requirements and compatibility baseline; does not establish negotiated host version"
+    },
+    {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+      "sections": ["Structured Content", "Output Schema"],
+      "use": "Revision distinction: any JSON value vs older root-object content; no assumption of host support"
+    },
+    {
+      "url": "https://modelcontextprotocol.io/specification/2025-06-18/server/resources",
+      "sections": ["User Interaction Model", "Protocol Messages"],
+      "use": "Application-driven inclusion; resource publication does not guarantee model context ingestion"
+    },
+    {
+      "url": "https://www.anthropic.com/research/writing-tools-for-agents",
+      "sections": ["Evaluations", "Choosing the right tools", "Returning meaningful context", "Optimizing tool responses", "Tool descriptions"],
+      "use": "Engineering recommendations, not protocol requirements or demonstrated Blender results"
+    },
+    {
+      "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "sections": ["Context engineering", "Context retrieval and agentic search"],
+      "use": "Runtime context curation and progressive disclosure"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/function-calling",
+      "sections": ["Best practices for defining functions", "Strict mode"],
+      "use": "Provider-specific generated argument constraints; not universal MCP flags"
+    }
+  ],
+  "local_outputs": ["MCP_KNOWLEDGE_DESIGN.md", "MODEL_USE_GUIDE.md", "mcp_contract_v1.json", "evidence/mcp_bundle_example_v1.json", "evidence/mcp_contract_validation_v1.json"],
+  "implementation_status": "draft contract and static fixture only; no knowledge MCP server, retrieval ranking or provider/model integration",
+  "proposed_defaults_status": "Project heuristics, not vendor recommendations or measured optima",
+  "external_model_calls": 0
+}

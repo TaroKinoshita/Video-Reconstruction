@@ -1,0 +1,406 @@
+{
+  "version": "5.2.0 LTS",
+  "engine": "CYCLES",
+  "resolution": [
+    640,
+    480
+  ],
+  "reopened": true,
+  "circular_radius_m": 0.31,
+  "length_m": 0.7033676885537148,
+  "head_diameter_m": 0.034,
+  "design_min_gap_m": 0.008,
+  "design_center_end_margin_m": 0.04,
+  "minimum_arc_step_m": 0.04203218930525351,
+  "cases": {
+    "crowded": {
+      "count": 24,
+      "minimum_head_gap_m": -0.003431208137856436,
+      "negative_neighbor_gaps": 23,
+      "end_center_margins_m": [
+        2.1765541752261086e-09,
+        2.176554123600738e-09
+      ],
+      "centers": [
+        [
+          0.28095540404319763,
+          -0.057999998331069946,
+          0.23101165890693665
+        ],
+        [
+          0.26668623089790344,
+          -0.057999998331069946,
+          0.2580457627773285
+        ],
+        [
+          0.24982383847236633,
+          -0.057999998331069946,
+          0.28354305028915405
+        ],
+        [
+          0.2305322289466858,
+          -0.057999998331069946,
+          0.3072556257247925
+        ],
+        [
+          0.20899899303913116,
+          -0.057999998331069946,
+          0.3289528787136078
+        ],
+        [
+          0.1854335069656372,
+          -0.057999998331069946,
+          0.34842386841773987
+        ],
+        [
+          0.1600649058818817,
+          -0.057999998331069946,
+          0.3654792308807373
+        ],
+        [
+          0.13313986361026764,
+          -0.057999998331069946,
+          0.37995317578315735
+        ],
+        [
+          0.10492021590471268,
+          -0.057999998331069946,
+          0.39170488715171814
+        ],
+        [
+          0.07568035274744034,
+          -0.057999998331069946,
+          0.40062016248703003
+        ],
+        [
+          0.04570458456873894,
+          -0.057999998331069946,
+          0.4066122770309448
+        ],
+        [
+          0.015284402295947075,
+          -0.057999998331069946,
+          0.4096229672431946
+        ],
+        [
+          -0.015284402295947075,
+          -0.057999998331069946,
+          0.4096229672431946
+        ],
+        [
+          -0.04570458456873894,
+          -0.057999998331069946,
+          0.4066122770309448
+        ],
+        [
+          -0.07568035274744034,
+          -0.057999998331069946,
+          0.40062016248703003
+        ],
+        [
+          -0.10492021590471268,
+          -0.057999998331069946,
+          0.39170488715171814
+        ],
+        [
+          -0.13313986361026764,
+          -0.057999998331069946,
+          0.37995317578315735
+        ],
+        [
+          -0.1600649058818817,
+          -0.057999998331069946,
+          0.3654792308807373
+        ],
+        [
+          -0.1854335069656372,
+          -0.057999998331069946,
+          0.34842386841773987
+        ],
+        [
+          -0.20899899303913116,
+          -0.057999998331069946,
+          0.3289528787136078
+        ],
+        [
+          -0.2305322289466858,
+          -0.057999998331069946,
+          0.3072556257247925
+        ],
+        [
+          -0.24982383847236633,
+          -0.057999998331069946,
+          0.28354305028915405
+        ],
+        [
+          -0.26668623089790344,
+          -0.057999998331069946,
+          0.2580457627773285
+        ],
+        [
+          -0.28095540404319763,
+          -0.057999998331069946,
+          0.23101165890693665
+        ]
+      ]
+    },
+    "one_end_anchored": {
+      "count": 16,
+      "minimum_head_gap_m": 0.009963062396430564,
+      "negative_neighbor_gaps": 0,
+      "end_center_margins_m": [
+        2.1765541752261086e-09,
+        0.043367685301406264
+      ],
+      "centers": [
+        [
+          0.28095540404319763,
+          -0.057999998331069946,
+          0.23101165890693665
+        ],
+        [
+          0.2595973014831543,
+          -0.057999998331069946,
+          0.2694379985332489
+        ],
+        [
+          0.23301821947097778,
+          -0.057999998331069946,
+          0.3044566214084625
+        ],
+        [
+          0.2017526924610138,
+          -0.057999998331069946,
+          0.3353632390499115
+        ],
+        [
+          0.1664295345544815,
+          -0.057999998331069946,
+          0.3615362346172333
+        ],
+        [
+          0.1277591735124588,
+          -0.057999998331069946,
+          0.38244926929473877
+        ],
+        [
+          0.08651932328939438,
+          -0.057999998331069946,
+          0.39768171310424805
+        ],
+        [
+          0.043539416044950485,
+          -0.057999998331069946,
+          0.406927227973938
+        ],
+        [
+          -0.0003161556669510901,
+          -0.057999998331069946,
+          0.4099998474121094
+        ],
+        [
+          -0.044165369123220444,
+          -0.057999998331069946,
+          0.4068377614021301
+        ],
+        [
+          -0.08712632954120636,
+          -0.057999998331069946,
+          0.39750462770462036
+        ],
+        [
+          -0.12833501398563385,
+          -0.057999998331069946,
+          0.3821881115436554
+        ],
+        [
+          -0.1669626533985138,
+          -0.057999998331069946,
+          0.36119624972343445
+        ],
+        [
+          -0.20223234593868256,
+          -0.057999998331069946,
+          0.3349512219429016
+        ],
+        [
+          -0.2334347665309906,
+          -0.057999998331069946,
+          0.30398091673851013
+        ],
+        [
+          -0.2599423825740814,
+          -0.057999998331069946,
+          0.26890814304351807
+        ]
+      ]
+    },
+    "fitted": {
+      "count": 15,
+      "minimum_head_gap_m": 0.010487992250419659,
+      "negative_neighbor_gaps": 0,
+      "end_center_margins_m": [
+        0.04000001449707677,
+        0.040000014497076686
+      ],
+      "centers": [
+        [
+          0.26176193356513977,
+          -0.057999998331069946,
+          0.26607435941696167
+        ],
+        [
+          0.23529459536075592,
+          -0.057999998331069946,
+          0.30183273553848267
+        ],
+        [
+          0.20398136973381042,
+          -0.057999998331069946,
+          0.3334343731403351
+        ],
+        [
+          0.16846713423728943,
+          -0.057999998331069946,
+          0.36022841930389404
+        ],
+        [
+          0.12948331236839294,
+          -0.057999998331069946,
+          0.381663054227829
+        ],
+        [
+          0.08783277124166489,
+          -0.057999998331069946,
+          0.39729681611061096
+        ],
+        [
+          0.044373322278261185,
+          -0.057999998331069946,
+          0.4068077802658081
+        ],
+        [
+          1.8982024891581122e-17,
+          -0.057999998331069946,
+          0.4099999964237213
+        ],
+        [
+          -0.044373322278261185,
+          -0.057999998331069946,
+          0.4068077802658081
+        ],
+        [
+          -0.08783277124166489,
+          -0.057999998331069946,
+          0.39729681611061096
+        ],
+        [
+          -0.12948331236839294,
+          -0.057999998331069946,
+          0.381663054227829
+        ],
+        [
+          -0.16846713423728943,
+          -0.057999998331069946,
+          0.36022841930389404
+        ],
+        [
+          -0.20398136973381042,
+          -0.057999998331069946,
+          0.3334343731403351
+        ],
+        [
+          -0.23529459536075592,
+          -0.057999998331069946,
+          0.30183273553848267
+        ],
+        [
+          -0.26176193356513977,
+          -0.057999998331069946,
+          0.26607435941696167
+        ]
+      ]
+    }
+  },
+  "records": [
+    {
+      "case": "crowded",
+      "image": "runs/knowledge_pilot/feedback_49/crowded.png",
+      "sha256": "40a74ed230095476044caed34198647cd21d1142b0f14f834849a21957107d8c",
+      "render_invocations": 1
+    },
+    {
+      "case": "one_end_anchored",
+      "image": "runs/knowledge_pilot/feedback_49/one_end_anchored.png",
+      "sha256": "2872ff81776b3bd19f45e3bababe91c9238bf555fc40bbece8b84ed328659b5f",
+      "render_invocations": 1
+    },
+    {
+      "case": "fitted",
+      "image": "runs/knowledge_pilot/feedback_49/fitted.png",
+      "sha256": "8748b725e7531a70233fe47fb31f498b253fac7621b370fb894f65959eaf6d03",
+      "render_invocations": 1
+    }
+  ],
+  "blend_sha256": "1155c488280c41964f00e16623f129f0eb1e847592d8d3cc9d76b79eb54ddef2",
+  "script_sha256": "ff2f1cc37ed51d17e7e0b48446a0e8d4eb411ad19d97bdab4f621c9b9982f647",
+  "visual_reading": "Fitting the count to the physical clearance and reserving both end margins keeps the heads clear of each other and the cut ends.",
+  "manual_figure_sha256": {
+    "modeling_curves_editing_curve_delete-segment.png": "17bc2331ae5e19757b53093d312389171c6fdebc6a76409bfc35fea28743aa28",
+    "modeling_curves_editing_curve_delete-vertices.png": "6dae5434348069f38147891ea95a35cfc4cf6f82460ad0988671911aeee839f7",
+    "modeling_curves_editing_curve_dissolve-vertices.png": "23e140274f6a07cdef5dce55c73f7b74b71c39498e614b5161111f134b06ddb7",
+    "modeling_curves_editing_curve_extrude-radius.png": "27e057a0bb6b72478b63215b8e926057b4e24d28633890bcdee0a6d775141599",
+    "modeling_curves_editing_curve_make-segment.png": "e5795ef1903a9b83e8d03c4ab72502b773678c8f10c6569b2f0f81ac8ee1be1c",
+    "modeling_curves_editing_curve_open-closed-cyclic.png": "62324c054cc50c9cb345de10b8e2322717b141219738252edc2fbd78470c9634",
+    "modeling_curves_tools_draw_curve-stroke-panel.png": "aed4414784d95859e352028bbed6716c2196006cea35855baddc71cef424f875",
+    "modeling_curves_tools_pen_curve-properties.jpg": "3f4d3ece85c2847637364e7c6cdb9eae5a2face8bf8206442c8237d1fa5b842d",
+    "node-types_GeometryNodeScatterOnSurface.webp": "82043c5501cfe44d71c48dc14be5bdc0613a7f81a5bae4df497147d824e1b5ab",
+    "node-types_GeometryNodeMeshCone.webp": "35be0d169aa27fe572bcfdb88bc9e6ebd4c4d38ac50b22cc8adcb32a20f04c80",
+    "node-types_GeometryNodeMeshCube.webp": "3cac5f7185cc9f5f9ca89315127688137dcc0e6b09a33664d65057133ad81bfa",
+    "node-types_GeometryNodeMeshCylinder.webp": "efdbbf14eeda39cc36b0c29994e8d6402509f9b1cb4157ce64dc0d4c5d10a634",
+    "node-types_GeometryNodeMeshIcoSphere.webp": "77339cc97f5b42949b2d08b753e21254146b5da407ec73f8afab838f06d8ea32",
+    "node-types_GeometryNodeMeshCircle.webp": "73a0ade7e38fd4834782c583b944899acc9a4cfd37f5fe8eb7bb63671b413bfc",
+    "node-types_GeometryNodeMeshLine.webp": "867dc1c09e75924d67269888d3ccdff05d15614f3a451796c244e65ab3d52751",
+    "node-types_GeometryNodeMeshUVSphere.webp": "c0252bcf82c1b0ef1cabecbb9ea92529d0b62380c9034adc882b3a0d08759b96",
+    "node-types_GeometryNodeDistributePointsInVolume.webp": "e45a4363991484645fd47c4c9eabf380869d76e1cdf04474cf5dd14fd2299d1a",
+    "node-types_GeometryNodePoints.webp": "21af6c3d8ea02c878f98f0d495c1d0dac189a7a2688bc96c104c711df8aefbf0",
+    "node-types_GeometryNodePointsToSDFGrid.webp": "1e00d0f16b06a64ab4704806557ac93764fdf90787da8d2fcaa72d4f9ab82fcf",
+    "node-types_GeometryNodePointsToVertices.webp": "120910f9e7407ba86e1aed7780dac181cb807b26a2793c85b8bf0d0ebdf10ae5",
+    "node-types_GeometryNodePointsToVolume.webp": "9c079ecc3999b4e7f4175b07d8f797ad95240f31ae2f8c33a7b2ca97eec3a4ba",
+    "node-types_GeometryNodeSetPointRadius.webp": "44958f1cf2cab088895fd1613470393c175763aec5cb2ee341e47986992d35e6",
+    "modeling_meshes_editing_face_select_by_pole_count_after.webp": "c2115ceb3f76e363ac339c5c89a8434ce8664a3e9a168eff4b4f2fc9191c7edb",
+    "modeling_meshes_editing_face_select_by_pole_count_before.webp": "2ee4c94301c7b836ae538b8d3762c1665fc071355fb27e21925f2090b51f8b4a",
+    "modeling_meshes_selecting_checker-deselect-after-1.png": "d005759457fec9bd72f73d0e730ebfab6140247bf4cf11ab32103f37e5cfa426",
+    "modeling_meshes_selecting_checker-deselect-after-2.png": "4260f2cda90b0ab5299b12e7acf49bc2ae323ec356abd12237ac052267e9bfe5",
+    "modeling_meshes_selecting_checker-deselect-before.png": "5d378ab99b84cbef7ef7f519fc9683635f420c331d3dad6d5b0cb31b2f2d2ac4",
+    "modeling_meshes_selecting_introduction_edge-mode-example.png": "e6778f814bf93a94c5283a9a3d077a5b0c0595dc18377e1ba729069ec815cb83",
+    "modeling_meshes_selecting_introduction_edge-mode-expanding-from-vertex.png": "365fc1a1f2394daa4b9570e49529adab2de7cb8b7969c446123176776f0ef823",
+    "modeling_meshes_selecting_introduction_face-mode-example.png": "0c4cae2caf6e0ccfd0570f9f8161284eb33553c244042b164d2523bff859a4ce",
+    "modeling_meshes_selecting_introduction_face-mode-ngon-visual-problem.png": "48f531a31e39b5567e24703e6880289268b860b5c54e7c746aacc5fee7fc171d",
+    "modeling_meshes_selecting_introduction_face-mode-switched-from-edge.png": "a92dc5ff97497417753c3bc09b3978905f42705dd1517e601bcb46e7d397c411",
+    "modeling_meshes_selecting_introduction_limit-selection-to-visible-off.png": "711252b9f07cf3b6f3b7a7e392c5470302eec8cafbda0861ae98878b63199b61",
+    "modeling_meshes_selecting_introduction_limit-selection-to-visible-on.png": "67975ee4fa680337ff2c510ff68f785b86ac755668d80d5393b7f15466e1d32b",
+    "modeling_meshes_selecting_introduction_mode-buttons.png": "3fea38b82a07a0de199f17d94ee82948337d1f41eec41ae4c04e80cf0f822786",
+    "modeling_meshes_selecting_introduction_vertex-mode-example.png": "098f56a7385ddf0f605abce7767a699904c4cf89e5e101b8982a30041e092051",
+    "modeling_meshes_selecting_linked_flat-faces_after.png": "62ce1377fcf65090c6446e744d5e02af26658af5e8dc5be166720dfa87a65e91",
+    "modeling_meshes_selecting_linked_flat-faces_before.png": "46ee7075f4999c11a638572c8f5d6c67e6e3af888f73a1ebc8f14ed01e680550",
+    "modeling_meshes_selecting_linked_flat-faces_similar.png": "4338fcb59dc93b7874a1ed55688c340a2101a105ca570cf4fb773a4624c8cbb0",
+    "modeling_meshes_selecting_linked_shortest-path.png": "5435db4e9954fb12dc345c99ad14a72ae24e61b984c214139c55089d00a54d2b",
+    "modeling_meshes_selecting_mirror_axis-xz-extend.png": "27032777e4a626159a635fb406ec25099161248560f70c46e8620ecd3d8795d7",
+    "modeling_meshes_selecting_mirror_extend.png": "c1d74a86e56d33a3bf036d66b2e5879d33829111abc31830b902b7c34bcece8f",
+    "modeling_meshes_selecting_more-less_example.png": "d501eaa56335ee86863ee324a57a1805aa4a1021bb65b5daffd67d81a8f85e65",
+    "modeling_meshes_selecting_more-less_select-active-1.png": "ce657dde71449cd4c4616ab691896d4c31571cbd1f600a133fb8a6b348b4f4f6",
+    "modeling_meshes_selecting_more-less_select-active-2.png": "8303ad2b8847c861f2b5a107a24f6c96f3e35be27aa3695150fa7152adbd6736",
+    "modeling_meshes_selecting_more-less_select-active-3.png": "aa23a580e7c5f95c7f51ea9f22d040b6ea144752b4b99f4f44134b13315a7890",
+    "modeling_meshes_selecting_side-of-active_sign.png": "c4e94e9fc8a01035db66cb91ca2805e0a9f768147bffeceda7d79b3ca02e64f1",
+    "modeling_meshes_selecting_similar_face-regions_after.png": "3e25e60a5d52dffe92a5c8898ce401505a259a500538fd63255108a7830e90b5",
+    "modeling_meshes_selecting_similar_face-regions_before.png": "5d76652369222edb145e05198864febc94d4ca27c544f4876756357cc7895996"
+  },
+  "manual_contact_sheets": {
+    "manual_sheet_01.png": "f394184ca71ae3a00cb4981baf5ab1f93b95d229a8dacf370fa32623ad1a9f53",
+    "manual_sheet_02.png": "9982e64a0b00e9b167387f86e0ed6add3734cf786ad1fd6756e137531b6d99e4",
+    "manual_sheet_03.png": "6d4c1b466924f006eadd8e4f804be4639bd77143d546d7086e3e9d1acf7f2ba4",
+    "manual_sheet_04.png": "65eac977fa4b5baa4b09314067a7c2a0fedfd2cf5212dcc4f9b5d61d15da8c6b",
+    "manual_sheet_05.png": "5b573903da9031ebef6ecacea74b146fa07a0fd2e2a907829b6bcd5c7fa2433d"
+  }
+}

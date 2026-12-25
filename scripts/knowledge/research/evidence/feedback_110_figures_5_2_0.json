@@ -1,0 +1,22 @@
+{
+  "scope": "Blender 5.2 Contribute, glossary, and site reference pages",
+  "manual_figure_sha256": {
+    "about_contribute_install_windows_installer.png": "d2ce28e3ffc4c7aeb5aa61ab785d68c03c0dca484053d807db4792a1ab57680d",
+    "index_animation.jpg": "c46120834e6a1a7a26349e4491ee875235c86f0812a5c89dd813150971ab9f7d",
+    "index_compositing.jpg": "ccf3987b2ebbdb6010fa53765ada2b94f90e513110b284ef4a7a429d6b3e0f69",
+    "index_editors.jpg": "a0f436ac83444d486fe83893ed1901113d92e5fca869baadc8b46ea40bb05faf",
+    "index_grease-pencil.jpg": "6e6a177840d8161769b15c5ad3b9515bcc9ceba7e44ef277f80a9e9b36c9a1cb",
+    "index_interface.jpg": "547c47b92a2c865d401ce5ee0af98232e84185b3bc2a2e71f8ebc42485972788",
+    "index_modeling.jpg": "e4a6bde96b64c3e8423c001e14371dbbfb3e9c03a20e55f20559da423e31679a",
+    "index_movie-clip.jpg": "c324d4389a0a63f770049c48a1e4502fdab4036055d2eacc46d69dff1664e0cb",
+    "index_painting.jpg": "fdd1a852b9c20a335b43761f826da6c620c5c807aba1df9dc67ecc3f471d52f1",
+    "index_physics.jpg": "adf77694653d9342ff610e574781387c0b0271489d0f7d85dc4038e1b4131e56",
+    "index_render.jpg": "1e0db47ef670c54d50fdd5538b8dfa93fe114d7ba616ce6c8d66bb38b630d666",
+    "index_scene.jpg": "3552b39c2cb58bcf336a067116552b9462ae7da15db3f39ca68ad0d8167179f2",
+    "index_sequencer.jpg": "1ab53aff17353c39b8a64f6f1033ecc97ba8dd196ea3114a45b590682cdf5058"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "5fcd7ef8ee0588ff64bf9767f9ed8c1ac3ef681d28c3e62eec499da60cf6d90e",
+    "manual_02.png": "f60fb2503a08cbe40a383a0ddc2e61377a7feb180277b7ede211446783bccb1a"
+  }
+}

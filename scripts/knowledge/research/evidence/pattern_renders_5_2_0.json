@@ -1,0 +1,151 @@
+{
+  "records": [
+    {
+      "case": "linear_atlas",
+      "image": "runs/manual_5_2/experiments/patterns_04/atlas.exr",
+      "render_invocations": 1,
+      "display_exports": [
+        {
+          "image": "runs/manual_5_2/experiments/patterns_04/atlas.png",
+          "render_invocations": 0,
+          "sha256": "f6704336e765daa23b63780d818af80466ec1d8d60e7ca4d01440df84500a3a3"
+        }
+      ],
+      "sha256": "1365d569f2c3881bdc2f2d8a1634256062eb80250e5c718e943a39192295ab21"
+    },
+    {
+      "case": "raw_mask",
+      "image": "runs/manual_5_2/experiments/patterns_04/raw_mask.png",
+      "render_invocations": 1,
+      "mapping_type": "POINT",
+      "mapping_scale": [
+        2,
+        2,
+        2
+      ],
+      "bump_height": "Factor",
+      "bump_distance": 0.004,
+      "surface_vertices": 4,
+      "surface_faces": 1,
+      "limits": "Single planar material; Bump changes normals only. No individual brick geometry or calibrated material.",
+      "sha256": "a2d063906961b1cbf7d11a6058a81141116a604622348e193cb7319ef576220b"
+    },
+    {
+      "case": "recessed_mask",
+      "image": "runs/manual_5_2/experiments/patterns_04/recessed_mask.png",
+      "render_invocations": 1,
+      "mapping_type": "POINT",
+      "mapping_scale": [
+        2,
+        2,
+        2
+      ],
+      "bump_height": "1-Factor",
+      "bump_distance": 0.004,
+      "surface_vertices": 4,
+      "surface_faces": 1,
+      "limits": "Single planar material; Bump changes normals only. No individual brick geometry or calibrated material.",
+      "sha256": "71a0ce4cc8712a268bb6a345ead482b42eddd446a524f886e1c03d988d12561e"
+    },
+    {
+      "case": "texture_mapping",
+      "image": "runs/manual_5_2/experiments/patterns_04/texture_mapping.png",
+      "render_invocations": 1,
+      "mapping_type": "TEXTURE",
+      "mapping_scale": [
+        2,
+        2,
+        2
+      ],
+      "bump_height": "1-Factor",
+      "bump_distance": 0.004,
+      "surface_vertices": 4,
+      "surface_faces": 1,
+      "limits": "Single planar material; Bump changes normals only. No individual brick geometry or calibrated material.",
+      "sha256": "66a5adf3117ef7eb8e0b76eb8d7ff3d53015d51c628e9bd5e55067f94573789c"
+    }
+  ],
+  "observed_on": "2026-12-06",
+  "manual_source_sha256": {
+    "render/shader_nodes/textures/brick.html": "1eedcadc4dbe74cad8c3960f3f9ea48e7f715a3f70ab605a15f2b3a28e13d76c",
+    "render/shader_nodes/textures/gradient.html": "8c833b4ba3eec6fdeb3b0bf3dfb9bbcd250e61ccaef0d8d4b8a2683e20ba1176",
+    "render/shader_nodes/utilities/vector/mapping.html": "f383666441aa61cfd9c0aaa9886a7c8ed9837783e30d74391eaab27d2846f3c5",
+    "render/shader_nodes/utilities/math/map_range.html": "222dd8594878af162684ac925267b369aec76bdf45d511f3d3fe11d48e34b32b",
+    "render/shader_nodes/color/color_ramp.html": "e22d7e69b9ad055b0604267225ce38e4928e7f00a2c7c39d037616aa637548df",
+    "render/shader_nodes/color/mix.html": "6555f8d7c2fbc88be0f4016ca0304cca76312c98e6252e010f40ac07cfa9042f",
+    "interface/controls/templates/color_ramp.html": "54284dfa7de82316335c70aeab0fb06aecc77c88af6544d301d278db50504cc2"
+  },
+  "source_figures_reviewed": {
+    "render/shader_nodes/textures/brick.html": {
+      "node-types_ShaderNodeTexBrick.webp": "af0c02987cb170bf40b7cb4db1c34f18fc3d382ff6191e27e78a9a9566e92fe5",
+      "render_shader-nodes_textures_brick_example.jpg": "116afc0954d385c2bb8a6839e03c60988d808e744914cad1b96b8b88c110dd8c"
+    },
+    "render/shader_nodes/textures/gradient.html": {
+      "node-types_ShaderNodeTexGradient.webp": "96aeb1f92ebcb63fad719606755c7e3856a90489fa9dbd4c7da208d0a7fac2b6",
+      "render_shader-nodes_textures_gradient_example.jpg": "4f2f6e3b6063ae9076f6e14e3db094eed6ef8295d8d3ef19faaa8dc732e2c16d"
+    },
+    "render/shader_nodes/utilities/vector/mapping.html": {
+      "node-types_ShaderNodeMapping.webp": "6f7e071025e4e1cef9cc9953a7816221441dabac92fdf6dacb7b3c5d43ed879f",
+      "render_shader-nodes_vector_mapping_example.png": "675dff758d1de5f129ddb8c8d8270c24b159e94d58085c759d4fcbbd0af1762a"
+    },
+    "render/shader_nodes/utilities/math/map_range.html": {
+      "node-types_ShaderNodeMapRange.webp": "81a445c96ee5e2f19150e42e6aacead050eabc2d60a8b1da4476d2ad8e3feafb",
+      "render_shader-nodes_converter_map-range_example.jpg": "a77f2c859e5983397881a69539c31af075b312a1fb4dcab35310ac576e462aa5"
+    },
+    "render/shader_nodes/color/color_ramp.html": {
+      "node-types_ShaderNodeValToRGB.webp": "7a527cf1adc81d64caf3ebfef898fbdc87c46a829a2bf52bf56c743d444c26dc",
+      "compositing_types_converter_color-ramp_create-alpha-mask.png": "68bb9c9feddf83139bfb7e48c03aa21dae69a3e2b870de514df78502c734230a",
+      "compositing_types_converter_color-ramp_colorizing-image.png": "fa2831eeeb35901560309772a28bc5e0434c9c950265cd1301ecdd3796e7d3a5"
+    },
+    "render/shader_nodes/color/mix.html": {
+      "render_shader-nodes_shader_mix_node.jpg": "aaf28cc6f1473beebc19b6ea1c6cde73a3caef18f36cc7382ed959bf08438122",
+      "compositing_types_color_mix_blend-modes.png": "31a534b4e28f396e3700d261e52ff18483c9917f76dfba86103336f05e8d7203",
+      "compositing_types_color_mix_contrast-enhancement.png": "609d7966e151bb01b3cd386987c1f26330d09e141c9f638f7e51903bcd0c1f5a",
+      "compositing_types_color_mix_watermark-encode.png": "7bfd73acb0a8f40e984d467b85d49c33ad24db22047c8c62722cc37a91daab0c",
+      "compositing_types_color_mix_watermark-decode.png": "e2e645532d7ac39b0bacf087b0681405163089fca2f120b29969c212d73f011f"
+    },
+    "interface/controls/templates/color_ramp.html": {
+      "interface_controls_templates_color-ramp_ui.png": "2ebdcca616012a529b52291327f01accd47026ca4dc045753ff314d7cba6ebbc",
+      "interface_controls_templates_color-ramp_interpolation.png": "24a7924c7c2c2817f4a8a0387ae1290c12d2f189d40fdb22fed8ea62d7fc92c2"
+    }
+  },
+  "unique_source_figures_reviewed": 18,
+  "final_render_invocations": 4,
+  "physical_renderer_invocations_this_batch": 4,
+  "excluded_initial_render_trials": 0,
+  "pre_render_setup_errors": [
+    "Mapping Location missing in Vector/Normal modes; input-existence check added before rendering."
+  ],
+  "comparisons_reviewed": {
+    "patterns_comparison.png": "592aaff4fa7d689fc9fd2f21709d18e72a9780da0d40c772c511b12577fcdac2"
+  },
+  "final_state": {
+    "version": "5.2.0 LTS",
+    "scene": "Scene",
+    "filepath": "",
+    "object_count": 3,
+    "working_space": "Linear Rec.709",
+    "view_transform": "AgX",
+    "research_names": {
+      "scenes": [],
+      "objects": [],
+      "meshes": [],
+      "materials": [],
+      "lights": [],
+      "cameras": [],
+      "worlds": [],
+      "images": [],
+      "node_groups": []
+    }
+  },
+  "execution": "Unchanged ResearchScene/ImageScene AST helpers, full original diagnostic source submitted through Blender MCP; explicit render scene/view-layer override.",
+  "source_sha256": {
+    "src/vrecon/scene/manual_patterns.py": "e01cd26c87ca03e942f6dc11677bf2846496bdb55b6aaf1aebca8c42e7f89459",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74",
+    "src/vrecon/scene/manual_cloth.py": "1d4b8042fbb4511bf5c2f8898c1586ad93c0decaa90de7f4c1a9d7bb14114f31",
+    "scripts/knowledge/research/checkpoint_patterns.py": "25430ba8f23a3e5317794c49544d7c1aba10584670e115baca3f4e4bf4c770a7"
+  },
+  "probe_sha256": "2a129dde4205d7f2f939c108d6391f6cb0c8456f11c803058fc74c268c224fff",
+  "summary_sha256": "fb6971c422d85f016fcdafcd82af68e3219c55d79c3195a0ac54b3b5a8c8b8e7",
+  "api_sha256": "8e2d4b8ec65947f8d59c1504bf4dcf3bd216913f277ce1a5a2dcc1b228ff5921"
+}

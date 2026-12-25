@@ -1,0 +1,30 @@
+[
+  {
+    "page": "render/shader_nodes/color/blackbody.html",
+    "findings": "Maps temperature in kelvin to RGB for emission color. It does not choose emitted strength or establish a camera white balance. For practical lamps check the color and the light contribution independently."
+  },
+  {
+    "page": "render/shader_nodes/shader/add.html",
+    "findings": "Adds two shader closures. The example uses glossy and diffuse components, but its caption also describes a mix. Adding closures and interpolating between them differ. Check the actual operation and energy balance when combining them."
+  },
+  {
+    "page": "render/shader_nodes/shader/diffuse.html",
+    "findings": "Roughness zero selects Lambertian diffuse reflection. Higher roughness invokes Oren–Nayar in Cycles. The Normal input defaults to the shading normal. Preserve the same wall and fabric materials during lighting comparisons."
+  },
+  {
+    "page": "render/shader_nodes/shader/glossy.html",
+    "findings": "Anisotropy stretches highlights relative to the tangent and its sign changes the orientation. Rotation uses turns, with 0.25 a quarter turn. Roughness blurs reflections. GGX and Multiscatter GGX treat microfacet scattering differently; the manual marks Beckmann as Cycles-only."
+  },
+  {
+    "page": "render/shader_nodes/input/volume_info.html",
+    "findings": "Provides smoke domain color, density, flame and temperature fields. The temperature scalar is scaled and requires remapping to Kelvin before passing it to Blackbody. Procedural constant-density haze does not need a simulation domain."
+  },
+  {
+    "page": "render/shader_nodes/shader/volume_scatter.html",
+    "findings": "Connect Volume to Material or World Volume. Color and Density determine scattering and the phase function shapes angular distribution. Henyey–Greenstein and Draine expose anisotropy. Other models expose distinct properties and some are Cycles-only. A bounded room test uses a mesh with a volume output and a controlled density."
+  },
+  {
+    "page": "render/shader_nodes/shader/volume_coefficients.html",
+    "findings": "Absorption, scatter and emission are specified independently per unit travel distance. Scatter equals Color times Density in the corresponding Scatter model and absorption equals one minus Color times Density in the Absorption model. The phase controls are shared with Volume Scatter. Real-world coefficient calibration requires its own measurements."
+  }
+]

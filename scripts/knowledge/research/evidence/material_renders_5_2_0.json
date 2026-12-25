@@ -1,0 +1,1586 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "runtime": "Blender 5.2.0 LTS",
+  "status": "rendered_and_visually_reviewed",
+  "records": [
+    {
+      "case": "coord_generated",
+      "image": "runs/manual_5_2/experiments/materials_04/coord_generated_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "coordinates": "Generated",
+        "dimensions": [
+          [
+            0.7,
+            0.9,
+            0.12
+          ],
+          [
+            1.4,
+            0.9,
+            0.12
+          ]
+        ],
+        "scale": 4,
+        "randomness": 0,
+        "offset": [
+          0.137,
+          0.293,
+          0.419
+        ],
+        "bump": false,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            },
+            {
+              "name": "Texture Coordinate",
+              "type": "ShaderNodeTexCoord"
+            },
+            {
+              "name": "Vector Math",
+              "type": "ShaderNodeVectorMath"
+            },
+            {
+              "name": "Voronoi Texture",
+              "type": "ShaderNodeTexVoronoi"
+            },
+            {
+              "name": "Color Ramp",
+              "type": "ShaderNodeValToRGB"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            },
+            {
+              "from_node": "Texture Coordinate",
+              "from_socket": "Generated",
+              "from_index": 0,
+              "to_node": "Vector Math",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Vector Math",
+              "from_socket": "Vector",
+              "from_index": 0,
+              "to_node": "Voronoi Texture",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Voronoi Texture",
+              "from_socket": "Distance",
+              "from_index": 0,
+              "to_node": "Color Ramp",
+              "to_socket": "Fac",
+              "to_index": 0
+            },
+            {
+              "from_node": "Color Ramp",
+              "from_socket": "Color",
+              "from_index": 0,
+              "to_node": "Principled BSDF",
+              "to_socket": "Base Color",
+              "to_index": 0
+            }
+          ]
+        },
+        "evaluated_subjects": [
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.07560000145733335,
+            "bounds": [
+              [
+                -1.35,
+                -0.45,
+                0
+              ],
+              [
+                -0.65,
+                0.45,
+                0.12
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Cells"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.15119999004006407,
+            "bounds": [
+              [
+                -0.25,
+                -0.45,
+                0
+              ],
+              [
+                1.15,
+                0.45,
+                0.12
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Cells"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          }
+        ]
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "4c31733d282ae715e85f5a6c8d9f6d8b5e21fed6efc36e9ec09609ad8885939b"
+    },
+    {
+      "case": "coord_object",
+      "image": "runs/manual_5_2/experiments/materials_04/coord_object_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "coordinates": "Object",
+        "dimensions": [
+          [
+            0.7,
+            0.9,
+            0.12
+          ],
+          [
+            1.4,
+            0.9,
+            0.12
+          ]
+        ],
+        "scale": 4,
+        "randomness": 0,
+        "offset": [
+          0.137,
+          0.293,
+          0.419
+        ],
+        "bump": false,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            },
+            {
+              "name": "Texture Coordinate",
+              "type": "ShaderNodeTexCoord"
+            },
+            {
+              "name": "Vector Math",
+              "type": "ShaderNodeVectorMath"
+            },
+            {
+              "name": "Voronoi Texture",
+              "type": "ShaderNodeTexVoronoi"
+            },
+            {
+              "name": "Color Ramp",
+              "type": "ShaderNodeValToRGB"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            },
+            {
+              "from_node": "Texture Coordinate",
+              "from_socket": "Object",
+              "from_index": 3,
+              "to_node": "Vector Math",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Vector Math",
+              "from_socket": "Vector",
+              "from_index": 0,
+              "to_node": "Voronoi Texture",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Voronoi Texture",
+              "from_socket": "Distance",
+              "from_index": 0,
+              "to_node": "Color Ramp",
+              "to_socket": "Fac",
+              "to_index": 0
+            },
+            {
+              "from_node": "Color Ramp",
+              "from_socket": "Color",
+              "from_index": 0,
+              "to_node": "Principled BSDF",
+              "to_socket": "Base Color",
+              "to_index": 0
+            }
+          ]
+        },
+        "evaluated_subjects": [
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.07560000145733335,
+            "bounds": [
+              [
+                -1.35,
+                -0.45,
+                0
+              ],
+              [
+                -0.65,
+                0.45,
+                0.12
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Cells"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.15119999004006407,
+            "bounds": [
+              [
+                -0.25,
+                -0.45,
+                0
+              ],
+              [
+                1.15,
+                0.45,
+                0.12
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Cells"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          }
+        ]
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "1d9466ab04dd9773d431c6bbd8697ed36f1a40e1c63e28d37465c216c473e340"
+    },
+    {
+      "case": "tile_regular",
+      "image": "runs/manual_5_2/experiments/materials_04/tile_regular_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "coordinates": "Object",
+        "dimensions": [
+          1.8,
+          1.3,
+          0.12
+        ],
+        "scale": 4,
+        "randomness": 0,
+        "ramp_thresholds": [
+          0.035,
+          0.07
+        ],
+        "bump_strength": 0.45,
+        "bump_distance": 0.02,
+        "geometry_scope": "One continuous slab, not separately editable tiles or displaced grout",
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            },
+            {
+              "name": "Texture Coordinate",
+              "type": "ShaderNodeTexCoord"
+            },
+            {
+              "name": "Vector Math",
+              "type": "ShaderNodeVectorMath"
+            },
+            {
+              "name": "Voronoi Texture",
+              "type": "ShaderNodeTexVoronoi"
+            },
+            {
+              "name": "Color Ramp",
+              "type": "ShaderNodeValToRGB"
+            },
+            {
+              "name": "Map Range",
+              "type": "ShaderNodeMapRange"
+            },
+            {
+              "name": "Bump",
+              "type": "ShaderNodeBump"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            },
+            {
+              "from_node": "Texture Coordinate",
+              "from_socket": "Object",
+              "from_index": 3,
+              "to_node": "Vector Math",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Vector Math",
+              "from_socket": "Vector",
+              "from_index": 0,
+              "to_node": "Voronoi Texture",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Voronoi Texture",
+              "from_socket": "Distance",
+              "from_index": 0,
+              "to_node": "Color Ramp",
+              "to_socket": "Fac",
+              "to_index": 0
+            },
+            {
+              "from_node": "Color Ramp",
+              "from_socket": "Color",
+              "from_index": 0,
+              "to_node": "Principled BSDF",
+              "to_socket": "Base Color",
+              "to_index": 0
+            },
+            {
+              "from_node": "Voronoi Texture",
+              "from_socket": "Distance",
+              "from_index": 0,
+              "to_node": "Map Range",
+              "to_socket": "Value",
+              "to_index": 0
+            },
+            {
+              "from_node": "Map Range",
+              "from_socket": "Result",
+              "from_index": 0,
+              "to_node": "Bump",
+              "to_socket": "Height",
+              "to_index": 3
+            },
+            {
+              "from_node": "Bump",
+              "from_socket": "Normal",
+              "from_index": 0,
+              "to_node": "Principled BSDF",
+              "to_socket": "Normal",
+              "to_index": 6
+            }
+          ]
+        },
+        "evaluated_subjects": [
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.2807999759852892,
+            "bounds": [
+              [
+                -0.9,
+                -0.65,
+                0
+              ],
+              [
+                0.9,
+                0.65,
+                0.12
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Cells"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          }
+        ]
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "36af8e66b4d132e47ee7a4af255c0c7ae20d2463cee92722b47f1c7f7168b300"
+    },
+    {
+      "case": "stone_irregular",
+      "image": "runs/manual_5_2/experiments/materials_04/stone_irregular_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "coordinates": "Object",
+        "dimensions": [
+          1.8,
+          1.3,
+          0.12
+        ],
+        "scale": 4,
+        "randomness": 1,
+        "ramp_thresholds": [
+          0.035,
+          0.07
+        ],
+        "bump_strength": 0.45,
+        "bump_distance": 0.02,
+        "geometry_scope": "One continuous slab, not separately editable tiles or displaced grout",
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            },
+            {
+              "name": "Texture Coordinate",
+              "type": "ShaderNodeTexCoord"
+            },
+            {
+              "name": "Vector Math",
+              "type": "ShaderNodeVectorMath"
+            },
+            {
+              "name": "Voronoi Texture",
+              "type": "ShaderNodeTexVoronoi"
+            },
+            {
+              "name": "Color Ramp",
+              "type": "ShaderNodeValToRGB"
+            },
+            {
+              "name": "Map Range",
+              "type": "ShaderNodeMapRange"
+            },
+            {
+              "name": "Bump",
+              "type": "ShaderNodeBump"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            },
+            {
+              "from_node": "Texture Coordinate",
+              "from_socket": "Object",
+              "from_index": 3,
+              "to_node": "Vector Math",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Vector Math",
+              "from_socket": "Vector",
+              "from_index": 0,
+              "to_node": "Voronoi Texture",
+              "to_socket": "Vector",
+              "to_index": 0
+            },
+            {
+              "from_node": "Voronoi Texture",
+              "from_socket": "Distance",
+              "from_index": 0,
+              "to_node": "Color Ramp",
+              "to_socket": "Fac",
+              "to_index": 0
+            },
+            {
+              "from_node": "Color Ramp",
+              "from_socket": "Color",
+              "from_index": 0,
+              "to_node": "Principled BSDF",
+              "to_socket": "Base Color",
+              "to_index": 0
+            },
+            {
+              "from_node": "Voronoi Texture",
+              "from_socket": "Distance",
+              "from_index": 0,
+              "to_node": "Map Range",
+              "to_socket": "Value",
+              "to_index": 0
+            },
+            {
+              "from_node": "Map Range",
+              "from_socket": "Result",
+              "from_index": 0,
+              "to_node": "Bump",
+              "to_socket": "Height",
+              "to_index": 3
+            },
+            {
+              "from_node": "Bump",
+              "from_socket": "Normal",
+              "from_index": 0,
+              "to_node": "Principled BSDF",
+              "to_socket": "Normal",
+              "to_index": 6
+            }
+          ]
+        },
+        "evaluated_subjects": [
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.2807999759852892,
+            "bounds": [
+              [
+                -0.9,
+                -0.65,
+                0
+              ],
+              [
+                0.9,
+                0.65,
+                0.12
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Cells"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          }
+        ]
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "ab99d12d7c15f8b54e8cf36380b0447b78100d4da056af3a14266dd5817e8574"
+    },
+    {
+      "case": "metal_smooth",
+      "image": "runs/manual_5_2/experiments/materials_04/metal_smooth_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "base_color": [
+          0.35,
+          0.35,
+          0.35
+        ],
+        "metallic": 1,
+        "roughness": 0.12,
+        "coat_weight": 0,
+        "coat_roughness": 0.03,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            }
+          ]
+        },
+        "evaluated_subjects": [
+          {
+            "vertices": 1986,
+            "faces": 2048,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 1.1457334788013953,
+            "bounds": [
+              [
+                -0.649999,
+                -0.65,
+                0
+              ],
+              [
+                0.65,
+                0.65,
+                1.3
+              ]
+            ],
+            "materials": [
+              "ManualResearch_LobeComparison"
+            ],
+            "material_face_counts": {
+              "0": 2048
+            },
+            "instances": [],
+            "instance_count": 0
+          }
+        ]
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "06f3c5db97e407472417c42096d49cfcce6c2869e7f7a47bf36b159cfe573757"
+    },
+    {
+      "case": "metal_rough",
+      "image": "runs/manual_5_2/experiments/materials_04/metal_rough_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "base_color": [
+          0.35,
+          0.35,
+          0.35
+        ],
+        "metallic": 1,
+        "roughness": 0.65,
+        "coat_weight": 0,
+        "coat_roughness": 0.03,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            }
+          ]
+        },
+        "evaluated_subjects": [
+          {
+            "vertices": 1986,
+            "faces": 2048,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 1.1457334788013953,
+            "bounds": [
+              [
+                -0.649999,
+                -0.65,
+                0
+              ],
+              [
+                0.65,
+                0.65,
+                1.3
+              ]
+            ],
+            "materials": [
+              "ManualResearch_LobeComparison"
+            ],
+            "material_face_counts": {
+              "0": 2048
+            },
+            "instances": [],
+            "instance_count": 0
+          }
+        ]
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "d655bbe4c17cfc956201f9258cd202fafdfa5f80a5120a4cfd563e70a5c0be42"
+    },
+    {
+      "case": "dielectric_gray",
+      "image": "runs/manual_5_2/experiments/materials_04/dielectric_gray_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "base_color": [
+          0.35,
+          0.35,
+          0.35
+        ],
+        "metallic": 0,
+        "roughness": 0.65,
+        "coat_weight": 0,
+        "coat_roughness": 0.03,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            }
+          ]
+        },
+        "evaluated_subjects": [
+          {
+            "vertices": 1986,
+            "faces": 2048,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 1.145733478801395,
+            "bounds": [
+              [
+                -0.649999,
+                -0.65,
+                0
+              ],
+              [
+                0.65,
+                0.65,
+                1.3
+              ]
+            ],
+            "materials": [
+              "ManualResearch_LobeComparison"
+            ],
+            "material_face_counts": {
+              "0": 2048
+            },
+            "instances": [],
+            "instance_count": 0
+          }
+        ]
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "b0b1020751b3ce07d3637c9661af3ef16c603264ac6cb397aa93638f5863cf38"
+    },
+    {
+      "case": "coat_roughbase",
+      "image": "runs/manual_5_2/experiments/materials_04/coat_roughbase_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "base_color": [
+          0.35,
+          0.35,
+          0.35
+        ],
+        "metallic": 0,
+        "roughness": 0.65,
+        "coat_weight": 1,
+        "coat_roughness": 0.06,
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            }
+          ]
+        },
+        "evaluated_subjects": [
+          {
+            "vertices": 1986,
+            "faces": 2048,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 1.1457334788013955,
+            "bounds": [
+              [
+                -0.649999,
+                -0.65,
+                0
+              ],
+              [
+                0.65,
+                0.65,
+                1.3
+              ]
+            ],
+            "materials": [
+              "ManualResearch_LobeComparison"
+            ],
+            "material_face_counts": {
+              "0": 2048
+            },
+            "instances": [],
+            "instance_count": 0
+          }
+        ]
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "00357a68418c2ed707603df5bd408402d7def41ef8dcf24a0c6140b78df63875"
+    },
+    {
+      "case": "object_colors",
+      "image": "runs/manual_5_2/experiments/materials_04/object_colors_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "shared_mesh": true,
+        "shared_material": true,
+        "separate_editable_objects": 5,
+        "object_colors": [
+          [
+            0.054999999701976776,
+            0.09000000357627869,
+            0.25,
+            1
+          ],
+          [
+            0.16500000655651093,
+            0.11500000208616257,
+            0.20999999344348907,
+            1
+          ],
+          [
+            0.2750000059604645,
+            0.14000000059604645,
+            0.17000000178813934,
+            1
+          ],
+          [
+            0.38499999046325684,
+            0.16500000655651093,
+            0.12999999523162842,
+            1
+          ],
+          [
+            0.4950000047683716,
+            0.1899999976158142,
+            0.09000000357627869,
+            1
+          ]
+        ],
+        "random_persistence": "not tested across renaming/rebuilds",
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            },
+            {
+              "name": "Object Info",
+              "type": "ShaderNodeObjectInfo"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            },
+            {
+              "from_node": "Object Info",
+              "from_socket": "Color",
+              "from_index": 1,
+              "to_node": "Principled BSDF",
+              "to_socket": "Base Color",
+              "to_index": 0
+            }
+          ]
+        },
+        "evaluated_subjects": [
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.10260001616477973,
+            "bounds": [
+              [
+                -1.19,
+                -0.225,
+                0
+              ],
+              [
+                -0.81,
+                0.225,
+                0.6
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Shared"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.10260000007152544,
+            "bounds": [
+              [
+                -0.69,
+                -0.225,
+                0
+              ],
+              [
+                -0.31,
+                0.225,
+                0.6
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Shared"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.10260000007152545,
+            "bounds": [
+              [
+                -0.19,
+                -0.225,
+                0
+              ],
+              [
+                0.19,
+                0.225,
+                0.6
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Shared"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.10260000007152544,
+            "bounds": [
+              [
+                0.31,
+                -0.225,
+                0
+              ],
+              [
+                0.69,
+                0.225,
+                0.6
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Shared"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.10260001616477973,
+            "bounds": [
+              [
+                0.81,
+                -0.225,
+                0
+              ],
+              [
+                1.19,
+                0.225,
+                0.6
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Shared"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          }
+        ]
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "349e50e2aba2ca11405fb0e0be019e858d47292e999c14ce51ca4f3eb872b26e"
+    },
+    {
+      "case": "object_random",
+      "image": "runs/manual_5_2/experiments/materials_04/object_random_front.png",
+      "version": "5.2.0 LTS",
+      "parameters": {
+        "shared_mesh": true,
+        "shared_material": true,
+        "separate_editable_objects": 5,
+        "object_colors": [
+          [
+            0.054999999701976776,
+            0.09000000357627869,
+            0.25,
+            1
+          ],
+          [
+            0.16500000655651093,
+            0.11500000208616257,
+            0.20999999344348907,
+            1
+          ],
+          [
+            0.2750000059604645,
+            0.14000000059604645,
+            0.17000000178813934,
+            1
+          ],
+          [
+            0.38499999046325684,
+            0.16500000655651093,
+            0.12999999523162842,
+            1
+          ],
+          [
+            0.4950000047683716,
+            0.1899999976158142,
+            0.09000000357627869,
+            1
+          ]
+        ],
+        "random_persistence": "not tested across renaming/rebuilds",
+        "graph": {
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "ShaderNodeBsdfPrincipled"
+            },
+            {
+              "name": "Material Output",
+              "type": "ShaderNodeOutputMaterial"
+            },
+            {
+              "name": "Object Info",
+              "type": "ShaderNodeObjectInfo"
+            },
+            {
+              "name": "Color Ramp",
+              "type": "ShaderNodeValToRGB"
+            }
+          ],
+          "links": [
+            {
+              "from_node": "Principled BSDF",
+              "from_socket": "BSDF",
+              "from_index": 0,
+              "to_node": "Material Output",
+              "to_socket": "Surface",
+              "to_index": 0
+            },
+            {
+              "from_node": "Object Info",
+              "from_socket": "Random",
+              "from_index": 5,
+              "to_node": "Color Ramp",
+              "to_socket": "Fac",
+              "to_index": 0
+            },
+            {
+              "from_node": "Color Ramp",
+              "from_socket": "Color",
+              "from_index": 0,
+              "to_node": "Principled BSDF",
+              "to_socket": "Base Color",
+              "to_index": 0
+            }
+          ]
+        },
+        "evaluated_subjects": [
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.10260001616477973,
+            "bounds": [
+              [
+                -1.19,
+                -0.225,
+                0
+              ],
+              [
+                -0.81,
+                0.225,
+                0.6
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Shared"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.10260000007152544,
+            "bounds": [
+              [
+                -0.69,
+                -0.225,
+                0
+              ],
+              [
+                -0.31,
+                0.225,
+                0.6
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Shared"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.10260000007152545,
+            "bounds": [
+              [
+                -0.19,
+                -0.225,
+                0
+              ],
+              [
+                0.19,
+                0.225,
+                0.6
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Shared"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.10260000007152544,
+            "bounds": [
+              [
+                0.31,
+                -0.225,
+                0
+              ],
+              [
+                0.69,
+                0.225,
+                0.6
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Shared"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          },
+          {
+            "vertices": 8,
+            "faces": 6,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "absolute_signed_volume": 0.10260001616477973,
+            "bounds": [
+              [
+                0.81,
+                -0.225,
+                0
+              ],
+              [
+                1.19,
+                0.225,
+                0.6
+              ]
+            ],
+            "materials": [
+              "ManualResearch_Shared"
+            ],
+            "material_face_counts": {
+              "0": 6
+            },
+            "instances": [],
+            "instance_count": 0
+          }
+        ]
+      },
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "threads": 4,
+      "seed": 0,
+      "resolution": [
+        480,
+        400
+      ],
+      "view_transform": "AgX",
+      "production_preset": false,
+      "sha256": "ba7a5ea2a600c0165a668845e8a50eee10dfe100ca3801e443bfad14ff660dc9"
+    }
+  ],
+  "final_live_state": {
+    "version": "5.2.0 LTS",
+    "scene": "Scene",
+    "file": "",
+    "object_count": 3,
+    "research_scenes": [],
+    "research_data": {
+      "objects": [],
+      "meshes": [],
+      "curves": [],
+      "textures": [],
+      "materials": [],
+      "node_groups": [],
+      "lights": [],
+      "cameras": [],
+      "worlds": []
+    }
+  },
+  "source_sha256": {
+    "src/vrecon/scene/manual_materials.py": "89c8c9b87122e5d20639eb9ab62f5e32915e3f10bc3be657bb0783ad94c9bcb4",
+    "src/vrecon/scene/manual_construction.py": "9165f8019b281cd81c9de6b4c8a73fb280220462bebc9406335dec826cb8ef74"
+  },
+  "execution": "Unchanged ResearchScene class extracted with AST and concatenated with material module after removing its project import; directly submitted to Blender MCP.",
+  "source_figures_reviewed": {
+    "render/shader_nodes/textures/voronoi.html": {
+      "node-types_ShaderNodeTexVoronoi.webp": "76d019c2cc382c8865ce5999ddb1c670b3de2151f0832ac6390367a7e7f9fb22",
+      "render_shader-nodes_textures_voronoi_smoothness-distance-zero.png": "0e6cf9841689b4bc4c03333a8d16326f7fcb8d651629acd1d8b5b755b40fb476",
+      "render_shader-nodes_textures_voronoi_smoothness-distance-quarter.png": "c3b2892b866e6e0cce893ea04ee6653787b8c7cc9b09b8f02bc5dda11601d619",
+      "render_shader-nodes_textures_voronoi_smoothness-distance-half.png": "6049e86b3a9982c0b3f8d0fd7ae6577307658df1ddfc0c284a8075a1c2a26acc",
+      "render_shader-nodes_textures_voronoi_smoothness-distance-one.png": "5ad27344627f8b2a750a22dc8eb281995e30aa783628dea76a59b96a1a4c30e4",
+      "render_shader-nodes_textures_voronoi_smoothness-color-zero.png": "ac6dd2af229fe70bfe6984f975568fd7183d34143676d741952d42554a327cef",
+      "render_shader-nodes_textures_voronoi_smoothness-color-quarter.png": "c55d686252cfc93ac9a5aae7d078dce6b9b9a16253629e43d0f032f12872080a",
+      "render_shader-nodes_textures_voronoi_smoothness-color-half.png": "8069a7e3950b454cf842ee6d8e151347982686984f4c32579ef34b79662e9311",
+      "render_shader-nodes_textures_voronoi_smoothness-color-one.png": "f3a28206d7a31d2ed9a856f3aa0af0ffa1f64a1e5705f5a3c6310b202ba592f0",
+      "render_shader-nodes_textures_voronoi_minkowski-half.png": "2a5bca4ea3659f1b2726649ae39077b6ffd0acfcc8501c9fb4737d768431da8e",
+      "render_shader-nodes_textures_voronoi_minkowski-one.png": "f1ebd0a282ca8de307ea3edfd35e57abec866b1c43dc2f2042823705977ef260",
+      "render_shader-nodes_textures_voronoi_minkowski-two.png": "27c295b37dc7d3535184659235f467774bb997085fb25a090b11d3b98276743f",
+      "render_shader-nodes_textures_voronoi_minkowski-32.png": "d98757dd0458ab7fe30c27b3699993aba526e2adc7338a1075d56a281c7681cb",
+      "render_shader-nodes_textures_voronoi_randomness-one.png": "3cf2aa85fb7d5d0f07c7944812c2786a5c6c662d912dbbe08446024a8b5b9088",
+      "render_shader-nodes_textures_voronoi_randomness-half.png": "dbc56dbb75aa6551436730cc7632a18356b806352594f7986426e3a9de8f5c33",
+      "render_shader-nodes_textures_voronoi_randomness-quarter.png": "5d8e554fd14b49aa1d1d9f4987a35d7314ad1a11168af4d3f1fae15284292b7c",
+      "render_shader-nodes_textures_voronoi_randomness-zero.png": "2b36bbcb07cf7e811a9711711c054db3fc475da507b07db4698786fe757a6c95",
+      "render_shader-nodes_textures_voronoi_f1-position.png": "5eaf3353ddf25b2c74497b854b923c24e28d73c739faf93820bd36568771c349",
+      "render_shader-nodes_textures_voronoi_f2-distance.png": "13156aa5b1a4c26f785f334ea7eed1097cb9581d2ac49120d7fe3a4279f137c8",
+      "render_shader-nodes_textures_voronoi_f2-color.png": "2936ebca06a5aed459791b46f1599dce8d6a859fca22e74b0022662c854fec8a",
+      "render_shader-nodes_textures_voronoi_f2-position.png": "16b144382b2abbc7b8e628a800694f605a14ecbefe6dce18b5cf2d4bd3a3b0e9",
+      "render_shader-nodes_textures_voronoi_smooth-f1-position.png": "e481e8d272ba86edabfe7ccefeb9ce19cd47b105f433b7e9b98f8695bc9e8136",
+      "render_shader-nodes_textures_voronoi_distance-to-edge.png": "a5948d1a4835e28ce956c006e5977bad70c6d429ddbd4a88c58d9665bebb8b99",
+      "render_shader-nodes_textures_voronoi_distance-to-edge-less-than.png": "2074146e4b0420159b1dfe09a9b3b25a052459031e7d9470bbbb094bc8a4c83d",
+      "render_shader-nodes_textures_voronoi_n-sphere-radius.png": "823cd34a546f7145b048f1794cce2e91b85346eb9fb14f42cbbb0ed7decac8e1",
+      "render_shader-nodes_textures_voronoi_n-sphere-radius-nodetree.png": "039537f747641adf8b793f30d72fc0b234a781a4b71a9f2f328aa1483878bf64",
+      "render_shader-nodes_textures_voronoi_example-beveled-cells.png": "8ca515ae486e9d6d6678dfedd38b61cc6ad194f1ebdf6618af3af5a01a76117f",
+      "render_shader-nodes_textures_voronoi_example-hammered-metal.jpg": "33812f5f1290d51ec59b2e34b14fb4dbbfb2d3fa24a3ad9a9ca555df6e05f39d"
+    },
+    "render/shader_nodes/textures/white_noise.html": {
+      "node-types_ShaderNodeTexWhiteNoise.webp": "083d95420b8165f184d6bdbce56e1ed35eeaf102fb7928a686f60329bea6df35",
+      "render_shader-nodes_textures_white-noise_issue.png": "2c2c7892c68e83acf702b63389fa7decc01ad8e6a6a55e736fba30e85dbedb30",
+      "render_shader-nodes_textures_white-noise_solution1.png": "dfab21ec26e82dd3de84e1add667da76b904f77ed16db52f61e5cf6a957e9dad",
+      "render_shader-nodes_textures_white-noise_solution2.png": "9f6f9b46fccc726cda03b701f23956a5359c91d069776d8161aa24219aa949aa",
+      "render_shader-nodes_textures_white-noise_solution3.png": "4b7194baafd900e7151b00ac28b1f2dd54280c06b85484f298300dd2129c0249"
+    },
+    "render/shader_nodes/input/object_info.html": {
+      "node-types_ShaderNodeObjectInfo.webp": "dd4013122d06c55c73461860e1819cf60fcefdb9da39f31e17f8e991edb5bf8c",
+      "render_shader-nodes_input_object-info_example.png": "4e369c1ffc2379ecafde9ce3a82a33edee4bf3af0c581b095e82e8bf65b5ff27",
+      "render_cycles_render-settings_motion-blur_example-cubes.jpg": "a05f65fc95bb737e2cafa175438a30a2fec97ad32c316f9180fab5e87a22489e"
+    },
+    "render/shader_nodes/input/uv_map.html": {
+      "node-types_ShaderNodeUVMap.webp": "fa2d5aff3fd5500bba37cf12a35f40bb5b57117a0b488301bc7e72915d871673"
+    },
+    "render/shader_nodes/utilities/vector/vector_math.html": {
+      "node-types_ShaderNodeVectorMath.webp": "c1533c35858848c1572f86452fdbf72d1d3b4b95d692563a645f4fee024c60d7"
+    },
+    "render/shader_nodes/utilities/vector/separate_xyz.html": {
+      "node-types_ShaderNodeSeparateXYZ.webp": "9d0f05130606c0b6bf1f74d8383f7e0391c69af55d15009b6b55b358a96883ac"
+    },
+    "render/shader_nodes/shader/principled.html": {
+      "node-types_ShaderNodeBsdfPrincipled.webp": "7777a41c372478b0d36d9e00bc2cb4861535d2554a27e5a6d71c8844fc69a92d",
+      "render_shader-nodes_shader_principled-base-color.webp": "b0b9d3b980c6a8180c9653d0b2be365f7fa44f8138d9b6a3502221034d46c0d9",
+      "render_shader-nodes_shader_principled-roughness.webp": "ebfdc7fb036e9cd2a4053cb765434e0e9a3eeff8041d1fcc78dae04279097d32",
+      "render_shader-nodes_shader_principled-metallic.webp": "d1a6f0ad953c22fbeac07cec110ce36ccafdf2ccb0cfb385891ca4b99dabe0d6",
+      "render_shader-nodes_shader_principled-ior.webp": "f3beac6ef04fdcc0031d924711fdb216b3d117da6a835f630207bff744e8e234",
+      "render_shader-nodes_shader_principled-alpha.webp": "a8cffc1cd72826b2f3cca9654c0dff2c85922003d7dd3287d250a76adfe2d56c",
+      "render_shader-nodes_shader_principled_thin_subsurface.webp": "711047ef656842cb4a67c10c4e9403dd52b679b88f759818a09a5c1baf6b7f96",
+      "render_shader-nodes_shader_principled_thin_glass.webp": "32bc1414862a34f920324097e5dc7a26f41d21de9769906457c7aabc4a06445b",
+      "render_shader-nodes_shader_principled-diffuse-roughness.webp": "b4c8f41c1a53052af57e6a05d605c7e590b7da89218650ddfb1b5dcc0d496dfd",
+      "render_shader-nodes_shader_principled-subsurface-weight.webp": "fecca0e214e9bbeb06eeb7cb29360b90d1bc2c9053d939cf8e465d65ffc2699c",
+      "render_shader-nodes_shader_principled-subsurface-radius.webp": "a37a5bf2cf0b4493b196dd483cf3fa37aeea005ad94f028dfdef79135b08ce47",
+      "render_shader-nodes_shader_principled-subsurface-scale.webp": "ef4ce2a30017daa142859c9600cb6bdf7af3b0d08d5a04672abcb8d1bd133483",
+      "render_shader-nodes_shader_principled-subsurface-ior.webp": "746ea4ad6191ab17e064d342603f70cfd845a66c4fe7184c832e80512a0b9953",
+      "render_shader-nodes_shader_principled-subsurface-anisotropy.webp": "19edcf6666336709fcd6e97fae5cc337e3baf915ad35e2804d53b74bdcbbfd4d",
+      "render_shader-nodes_shader_principled-specular-ior-level.webp": "ed8133fa37b360a3b64ab77193fd6182abd75b843c0fa74c8cf268a03ce7084c",
+      "render_shader-nodes_shader_principled-specular-tint.webp": "670bd66e77e163c9c8bcfa1d9024cd0751db6d3e9e3b91fff067003b505db2c1",
+      "render_shader-nodes_shader_principled-specular-anisotropic.webp": "a280059dc61123f5c4c9ffd90c61c39d5b4ab10a1538c1eb0a31192034230c89",
+      "render_shader-nodes_shader_principled-specular-anisotropic-rotation.webp": "eeb6e0c2158a9b96041a9755a1a000c01396a18b2fcc5eb280d457c0dda44256",
+      "render_shader-nodes_shader_principled-transmission-weight.webp": "9e755a4a47e92035442bd3ec91c5de4c65abaa5a7feff280aadd4839dff29674",
+      "render_shader-nodes_shader_principled-coat-weight.webp": "fb71d6e82d18228158e0441bf20b6f0f981314565bc01622f635450432ffcef0",
+      "render_shader-nodes_shader_principled-coat-roughness.webp": "e00c1b4ed7c1246f964e03cff545d9ad0dcfc3283ee2b35eae2ce3fc585d4af0",
+      "render_shader-nodes_shader_principled-coat-ior.webp": "9a1af0a2040cbff05c46a6cf855d247d894d543185e611f77ee1e2372a1f8bca",
+      "render_shader-nodes_shader_principled-coat-tint.webp": "85f6fec070130753445ae4c71bc90fda3e917be4927f05e291f52ff8fd7102fc",
+      "render_shader-nodes_shader_principled-sheen-weight.webp": "31c96a6e3e22ed0d3175f5942cfa6f9b83319312ce8b4ccfc7e4b8fa918a37f1",
+      "render_shader-nodes_shader_principled-sheen-roughness.webp": "4ced6781ff9f0095429d9a9d94053cd3589c54ced2a68ef8d54dce660fde4618",
+      "render_shader-nodes_shader_principled-sheen-tint.webp": "0600d8df28cbf94caa7aa8c73118322d5762213e62462cbd2615a26516160df0",
+      "render_shader-nodes_shader_principled-emission-color.webp": "5e6ee4827540694f68bdf1b62069d20c6fd22be8ea9cd9a598771397867635a2",
+      "render_shader-nodes_shader_principled-emission-strength.webp": "fcfe9da1b59a2895e5c6be859e61ad455aee9f342c9367fe6ea9c3eb975de093",
+      "render_shader-nodes_shader_principled-thin-film-thickness.webp": "298e3d75ced4360e537f5a2a7707ccd02a0e83bd27818af2bc4d03c759bd6af5",
+      "render_shader-nodes_shader_principled-thin-film-ior.webp": "b72d058b8aa842a420c2fbd74b44b79b4dda3da3654f970a45f781eb5e163e18"
+    }
+  },
+  "source_figures_pending": [
+    "render_shader-nodes_principled_layers.svg",
+    "render_shader-nodes_principled_thin_layers.svg"
+  ],
+  "comparisons_reviewed": {
+    "cells_comparison.png": "283ea47d2ff18f6f70d16b2956efe7ae213f8b638cc85cf7874f683b6058f98c",
+    "coordinates_comparison.png": "3a4c2b44520c1513d41049cfabc514cf03d01aa9e293d132794c37486c642b6c",
+    "lobes_comparison.png": "8ee58ad3713fb7b6ef61d864121fcc923b893845251202a2f4aa338b6ccf6ff8",
+    "object_variation_comparison.png": "b5c2e4bab78a353b53d4e5dc42b87461c8884770818ba586b4dd4a4f496ff959"
+  },
+  "source_inspection_sheets": {
+    "source_principled_0.png": "66007bd2ca0d4bf1fbd262743c4cd4deefa47e985c172804e55dc75861330db8",
+    "source_principled_1.png": "07683c224ba7befc4552324509053ce7cdd718ebac546a88ca2d48d341b8f122",
+    "source_principled_2.png": "bcf7639d0568aaa733d87097981db01afd688d3fa25d2dc6a3c8fff75698f50d",
+    "source_principled_3.png": "08e93abf2a38f37857aac736d5402d72a32ef56d997279cf2da5edeb142ac426",
+    "source_principled_4.png": "8509881dde9bcd22f6fb7ef15ed0a345c406709e2cb89c77baa7420333b46a0c",
+    "source_principled_5.png": "60789888e2b8caa09032b7274c849adb28e9d8ebd9d91936dfef4e68033a5335",
+    "source_voronoi_0.png": "fb91b3442f7fc7d5196122b41f219014f58d41c7be5d37db0515944d016fb3c1",
+    "source_voronoi_1.png": "a02432cdab97ca206cf52cfd0cc84b98c1b2d895002c40e53667c5bb2d8fdd01",
+    "source_voronoi_2.png": "ef178d126f83bf24a4a4eedec2b630a9b59c602391decff60a31d5f8a9bef921"
+  },
+  "limits": [
+    "Small CPU/Cycles comparisons, not production presets or film-quality evidence.",
+    "Cell material is color/Bump on one slab; it creates no separate tiles or geometric grout.",
+    "Object coordinate scaling evidence assumes owner scale 1 with dimensions in the mesh.",
+    "UV Map, White Noise and Separate XYZ did not receive new shader-output rendering.",
+    "Object Info Random persistence under rebuilds was not tested."
+  ]
+}

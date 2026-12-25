@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "03C",
+  "status": "local_metadata_only_no_server",
+  "coverage": "One new card; 31 of 62 cards normalized across fifteen registries.",
+  "alias_status": "Project vocabulary, not model/retrieval-quality evaluated.",
+  "entries": [
+    {
+      "id": "recessed_panel",
+      "card": "cards/recessed_panel.md",
+      "card_sha256": "2d5f131608ae3887081e0b3b8b88bf7569c450b4b87f78beaf8f571ebe9cb49d",
+      "tags": [
+        "inset",
+        "extrude region",
+        "recess",
+        "panel",
+        "closed mesh",
+        "bmesh",
+        "solidify"
+      ],
+      "japanese_aliases": [
+        "凹み付きパネル",
+        "インセット",
+        "押し出し",
+        "面が重なる",
+        "厚みの向き"
+      ],
+      "symptoms": [
+        "Inset is flat",
+        "Extrusion leaves collapsed geometry",
+        "Whole shell duplicates",
+        "BMesh inset differs from UI"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "mechanism_probe_engine_scope": "Sixteen BMesh numerical cases; two Cycles CPU recessed-panel views. Other controls numeric-only.",
+      "mandatory_conditions": [
+        "Closed coherent source; explicit target face, local direction, border width and remaining back thickness. Reject unintended zero displacement.",
+        "Explicit BMesh flags; Region/Individual and full-shell selections have distinct connectivity. Validate components, degeneracy and orientation as well as boundary edges.",
+        "Separate inserts/props require their own Objects. Negative Solidify normal repair tested only for one isolated simple shell."
+      ],
+      "source_sha256": {
+        "modeling/meshes/tools/extrude_region.html": "adaca1ae517f2d69b7ff9175be5b1b734038189aee175b5274353a89d56468c5",
+        "modeling/meshes/editing/face/extrude_faces.html": "57897d1d7f76d6db033ce869549be5a2a42979b85e7c9b3eb5cdf11913038a33",
+        "modeling/meshes/editing/face/extrude_faces_normal.html": "3aa13ba161ef5074ad9c062f499e2abc10705626751b800f0ba355834ad3711d",
+        "modeling/meshes/editing/face/extrude_individual_faces.html": "8a39117a7900e8484d6633a579af0553fdb2957945809135a1e915b69ff05bd5",
+        "modeling/meshes/tools/extrude_manifold.html": "d8158fb6bb0da4e2a35f48ad14711c90ae1452eed76c6a4f941e574ab1199371",
+        "modeling/meshes/editing/face/inset_faces.html": "aad01f998bd464daf1d5acd0989b1125da4415255d8b7ded501d2a0612a763bc",
+        "modeling/meshes/editing/face/solidify_faces.html": "8fee9220e499edbef67d93c6ae1ca656d9ae2f333d516b992ae9428bdebbed69",
+        "modeling/meshes/editing/mesh/extrude.html": "bd537db30137ec62a0fbbbdd01186a577cd50f755b7b37079dd7af70525566f4"
+      },
+      "detail_notes": "EDITMESH_READING.md",
+      "pitfalls_and_checks": "EDITMESH_READING.md",
+      "claims": [
+        {
+          "id": "collapsed-extrusion",
+          "statement": "Zero displacement retained four collapsed edges/faces despite zero boundary edges.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/editmesh_summary_5_2_0.json#/cases/plane_zero",
+          "supporting_evidence_refs": [
+            "evidence/editmesh_summary_5_2_0.json#/cases/plane_region"
+          ]
+        },
+        {
+          "id": "whole-shell-selection",
+          "statement": "Full cube selection created two components; top-only extrusion retained one closed component.",
+          "documented": true,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/editmesh_summary_5_2_0.json#/cases/cube_all",
+          "supporting_evidence_refs": [
+            "evidence/editmesh_summary_5_2_0.json#/cases/cube_top"
+          ]
+        },
+        {
+          "id": "region-individual",
+          "statement": "Adjacent planar region extrusion closed; individual face extension retained boundaries/coincident vertices.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/editmesh_summary_5_2_0.json#/cases/patch_region",
+          "supporting_evidence_refs": [
+            "evidence/editmesh_summary_5_2_0.json#/cases/patch_individual"
+          ]
+        },
+        {
+          "id": "inset-controls",
+          "statement": "Explicit Boundary/Even changed the open-quad result; region/individual also differed on the same two-face patch.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/editmesh_summary_5_2_0.json#/cases/inset_defaults",
+          "supporting_evidence_refs": [
+            "evidence/editmesh_summary_5_2_0.json#/cases/inset_region",
+            "evidence/editmesh_summary_5_2_0.json#/cases/inset_no_even",
+            "evidence/editmesh_summary_5_2_0.json#/cases/inset_patch_region",
+            "evidence/editmesh_summary_5_2_0.json#/cases/inset_individual"
+          ]
+        },
+        {
+          "id": "solidify-sign",
+          "statement": "Positive solidify moved inward; negative moved outward with inward orientation until simple-shell normal recalculation.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "evidence_ref": "evidence/editmesh_summary_5_2_0.json#/cases/solidify_positive",
+          "supporting_evidence_refs": [
+            "evidence/editmesh_summary_5_2_0.json#/cases/solidify_negative",
+            "evidence/editmesh_summary_5_2_0.json#/cases/solidify_negative_reoriented"
+          ]
+        },
+        {
+          "id": "closed-recess",
+          "statement": "Inset plus explicit inward region extrusion made a visible recess and retained one closed nondegenerate cube shell.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/editmesh_summary_5_2_0.json#/cases/recess_flat",
+          "supporting_evidence_refs": [
+            "evidence/editmesh_summary_5_2_0.json#/cases/recess_depth",
+            "evidence/editmesh_renders_5_2_0.json#/records/0",
+            "evidence/editmesh_renders_5_2_0.json#/records/1"
+          ]
+        }
+      ]
+    }
+  ]
+}

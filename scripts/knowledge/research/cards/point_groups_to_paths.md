@@ -1,0 +1,24 @@
+# Assemble ordered paths from point groups
+
+- Scope: Blender 5.2.0 LTS; six points/two paths plus selected control variants.
+- Store separate path_id INT, path_order FLOAT and persistent sample_id INT attributes.
+- Tested route: Mesh to Points VERTICES -> Points to Curves.
+- Connect path_id -> Curve Group ID and path_order -> Weight explicitly.
+- Group alone did not fix order; sorting alone did not create separate curves.
+- Equal weights retained input relative order; negative weights reversed the tested sequence.
+- Source permutation changed spline numbers; identify paths by stored IDs, not spline index.
+- Propagate point attributes through sorting; Sample Index on old geometry is not an ID lookup.
+- Out-of-range Index=99 returned 0 or repeated final value with Clamp; validate mapping first.
+- Output was open; apply intended Cyclic policy after assembly. Singleton path had no visible segment.
+- Point radii survived here, but Curve to Mesh Scale needs the intended explicit field (07A).
+- Fixture paths span .8 m/rise .25 m; dimensions are diagnostics, not plant defaults.
+- Input point positions stay editable; separate splines do not automatically become separate Objects.
+- Hero LOD (inference): preserve IDs/order, accurate positions, separate hero prop/output boundaries.
+- Ordinary LOD (inference): reduce samples while retaining group and shape intent.
+- Background LOD (inference): sparse paths with deliberate silhouette; avoid unrelated cross-connections.
+- Failure: mixed groups, backtracking order, or index-based attribute drift after sorting.
+- Visual question: are paths separate and ordered correctly? If no, inspect Group ID/Weight independently.
+- Three grouping/order renders checked; transfer/closure/position controls numeric-only.
+- Sources: Points to Curves, Sort Elements, Sample Index, Set Position, Mesh to Points.
+- Evidence: `../evidence/point_paths_summary_5_2_0.json`; `../POINT_PATH_READING.md`.
+- Pending: actual leaves/junctions, animation/stable-ID lookup, mixed-component transfers and performance.

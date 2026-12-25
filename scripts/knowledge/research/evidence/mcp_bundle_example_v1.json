@@ -1,0 +1,117 @@
+{
+  "contract_version": "1.0-draft",
+  "status": "compatible_evidence",
+  "requested_scope": {
+    "blender_version": "5.2.0",
+    "engine": "CYCLES"
+  },
+  "recipes": [
+    {
+      "id": "shader_displacement",
+      "title": "Scalar true relief with explicit method and space",
+      "revision_sha256": "588b109351ee40ddbdc92e587880defe0d930e36c70592554f0bcde90970a476",
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "prerequisites": [
+        "Editable mesh with enough density for intended height frequency.",
+        "Do not infer rendered shader displacement from a viewport evaluated mesh.",
+        "Resolve mesh transform and OBJECT/WORLD displacement space separately."
+      ],
+      "steps": [
+        "Connect scalar height to Displacement and then Material Output Displacement.",
+        "Set material.displacement_method='DISPLACEMENT'; explicitly set Midlevel, Scale and space.",
+        "Render the intended outline; compare a known-plane linear position diagnostic if height is uncertain."
+      ],
+      "values": [
+        {
+          "name": "plane_local_z",
+          "value": 0.3,
+          "unit": "Blender unit",
+          "origin": "test_fixture",
+          "reference": "displacement_renders_5_2_0.json#/records/1"
+        },
+        {
+          "name": "height",
+          "value": 1,
+          "unit": "dimensionless scalar",
+          "origin": "test_fixture",
+          "reference": "displacement_renders_5_2_0.json#/records/1"
+        },
+        {
+          "name": "midlevel",
+          "value": 0.5,
+          "unit": "dimensionless scalar",
+          "origin": "test_fixture",
+          "reference": "displacement_renders_5_2_0.json#/records/1"
+        },
+        {
+          "name": "scale",
+          "value": 0.2,
+          "unit": "Blender unit for this unit-scale plane",
+          "origin": "test_fixture",
+          "reference": "displacement_renders_5_2_0.json#/records/1"
+        },
+        {
+          "name": "surface_world_z",
+          "value": 0.4,
+          "unit": "Blender unit",
+          "origin": "measured",
+          "reference": "displacement_renders_5_2_0.json#/records/1"
+        }
+      ],
+      "api_names": [
+        "Material.displacement_method",
+        "ShaderNodeDisplacement.space",
+        "ShaderNodeDisplacement.inputs[Height/Midlevel/Scale]",
+        "SubsurfModifier.render_levels"
+      ],
+      "claims": [
+        {
+          "id": "scalar-height-plane-01",
+          "statement": "In the unit-scale upward plane control, Height 1, Midlevel .5, Scale .2 moves world Z .3 to .4 under true displacement.",
+          "documented": true,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": false,
+          "source_pages": [
+            "render/shader_nodes/displacement/displacement.html"
+          ],
+          "evidence_refs": [
+            "displacement_renders_5_2_0.json#/records/1"
+          ],
+          "limits": [
+            "Constant normal/height, center pixel, CPU Cycles only; not a varying-map quality test."
+          ]
+        },
+        {
+          "id": "displacement-float-map-01",
+          "statement": "The manual recommends 16/32-bit floating baked maps for true displacement.",
+          "documented": true,
+          "api_checked": false,
+          "numerically_checked": false,
+          "visually_checked": false,
+          "source_pages": [
+            "render/materials/components/displacement.html"
+          ],
+          "evidence_refs": [],
+          "limits": [
+            "Image precision was not tested; our fixture is procedural/constant."
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "question": "Does required relief change the outline at the intended output size?",
+          "if_no": "Inspect material method, mesh density, map frequency and amplitude; do not increase strength blindly."
+        }
+      ],
+      "limits": [
+        "No EEVEE, other runtime/device, instance, animated deformation or performance certification.",
+        "All fixture values are diagnostic, not real material dimensions or production presets."
+      ]
+    }
+  ],
+  "next_action": "Apply only in matching scope, inspect current RNA if uncertain, render and answer the visual check."
+}

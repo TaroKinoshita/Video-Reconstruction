@@ -1,0 +1,38 @@
+[
+  {
+    "page": "animation/constraints/relationship/shrinkwrap.html",
+    "findings": "The constraint fits owner origin, not mesh vertices. Use Distance for offset, choose nearest or axis projection and verify normal alignment and culling. Project can miss within a finite cutoff. The figure shows local +Z, face culling disabled, a separate projection distance and the influence slider."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/sample/index.html",
+    "findings": "Mesh surface sampling is split between closest surface position and lookup by source UV coordinate. Choose the lookup by the available source-domain information."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/sample/sample_nearest_surface.html",
+    "findings": "Nearest Surface samples a source field at the closest point, interpolating non-face data. Face-domain Group ID and sample Group ID can restrict the search. Check Is Valid when a group is empty. Loose points/edges do not contribute. The node screenshot shows all four inputs and validity."
+  },
+  {
+    "page": "modeling/geometry_nodes/mesh/sample/sample_uv_surface.html",
+    "findings": "Reverse UV lookup requires exactly one source face at the chosen UV. Missing and overlapping regions return the type default and invalid status. Use the intended source UV map and check Is Valid before trusting a zero value."
+  },
+  {
+    "page": "modeling/geometry_nodes/curve/sample/index.html",
+    "findings": "The curve sample index points to Sample Curve as its curve-domain operation. Keep curve path sampling separate from closest mesh surface search."
+  },
+  {
+    "page": "modeling/geometry_nodes/geometry/operations/displace_geometry.html",
+    "findings": "Selected elements move by normal or custom-vector offsets; unselected elements remain unchanged. Fields are re-evaluated at each substep, and a closure can act on intermediate geometry with selection, strength and substep index. The displayed node is in Normal mode and shows the substep and closure inputs."
+  },
+  {
+    "page": "modeling/geometry_nodes/hair/deformation/shrinkwrap_hair_curves.html",
+    "findings": "The hair group accepts Object or Geometry surface sources with Geometry priority. Factor, signed Offset Distance, Above Surface blending, smoothing and Lock Roots control effect on strands. This differs from a vertex-group-weighted modifier on solid parts."
+  },
+  {
+    "page": "modeling/curves/editing/other.html",
+    "findings": "Set Goal Weight changes selected curve-point weights, using mean weight for multiple points. Ctrl-RMB places a point using behavior similar to extrusion. The point goal weight is separate from mesh modifier weights."
+  },
+  {
+    "page": "modeling/curves/editing/control_points.html",
+    "findings": "Extrude creates connected points. Make Segment joins only loose or end points of matching spline type. Tilt interpolates along 3D curves; handles, smoothing, radius and weight have separate operations. The supplied figures show a join, tilted bevel and global versus localized smoothing. Hooks and one/three-point Vertex Parenting can attach controllers."
+  }
+]

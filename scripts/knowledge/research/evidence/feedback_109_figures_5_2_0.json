@@ -1,0 +1,13 @@
+{
+  "scope": "Blender 5.2 Troubleshooting",
+  "manual_figure_sha256": {
+    "troubleshooting_3d-view_graphics-z-fighting-example-editmode.png": "38b40135258fbdce76d5d2f7a0bc352c3f8d097dcaebc55e7bc5643d400f63dc",
+    "troubleshooting_3d-view_graphics-z-fighting-example.png": "7e31440cb5bb51698069c60bee8cdbcf515db9e8929df987e3763f4ee6b08140",
+    "troubleshooting_3d-view_graphics-z-fighting-none.png": "e16d2b1db4adfb9d595bc41dfc52775835c9abd0133dd252b1b2c609fd4ebfd5",
+    "troubleshooting_python_traceback.png": "b6d4ba393ae92dc8d90229fe480efa0e35ddc55a4d9d8b2cf9080a52e8846e5e",
+    "troubleshooting_recover_display-file-date.png": "29dba287821173340c4c95964b48cf83c5e0280261b1a90c2637df91dcf37558"
+  },
+  "manual_contact_sheets": {
+    "manual_01.png": "a29e25e0bfdaa109289c52e41be27fb41cd051f5931682312f95a532abe12e67"
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "page": "modeling/geometry_nodes/point/distribute_points_in_grid.html",
+    "findings": "The grid is an active voxel region with density/occupancy. Random distribution uses density and seed, while Grid distribution uses regular point spacing and a density threshold. The node screenshot is in Random mode. It is not a two-dimensional texture repeat tool."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/math/clamp.html",
+    "findings": "Min Max with reversed bounds always selects Max, while Range sorts the bounds. The illustration clamps Voronoi Distance to a nonzero floor. Check mode before using clamps as pattern masks."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/math/float_curve.html",
+    "findings": "A scalar input is remapped by the editable curve; Factor controls influence. The screenshot shows a diagonal curve and separate Value and Factor. This can shape tonal values without changing repeat position."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/math/float_to_integer.html",
+    "findings": "Floor and truncate diverge for negative fractions. The table shows −3.14159 flooring to −4 versus truncating to −3. Preserve floor-based tile ownership when shifted coordinates can be negative."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/math/hash_value.html",
+    "findings": "A seeded hash maps several supported data types to an Integer. It can provide deterministic variation but hashes can collide. Preserve the underlying tile coordinate pair rather than treating a hash as a unique identity."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/math/integer_math.html",
+    "findings": "Integer functions include Floored Modulo for a positive remainder and Modulo for the standard remainder, plus different division-rounding modes. An odd-column parity mask needs consistent treatment of negative tile coordinates."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/math/index.html",
+    "findings": "The index separates Boolean and integer logic from scalar remapping, hash, conversions and typed mixing. Use discrete index operations for deciding tile ownership and continuous values for local motif controls."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/math/map_range.html",
+    "findings": "Linear, stepped and Hermite variants remap float or vector ranges. Clamping restricts the result. The sample remaps noise to −1 to 1; still bound rotation/scale explicitly before motif transforms."
+  },
+  {
+    "page": "modeling/geometry_nodes/utilities/math/boolean_math.html",
+    "findings": "The Boolean node offers AND, OR, NOT and complementary gates. Imply is false when first is true and second false; Subtract selects exactly that case. The screenshot shows an AND with two Boolean inputs."
+  }
+]

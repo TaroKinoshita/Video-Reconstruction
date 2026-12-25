@@ -1,0 +1,23 @@
+# Cell-patterned surface: regular joints or irregular stone pattern
+
+- Status: regular/irregular Voronoi border material rendered in Blender 5.2.0; one continuous slab, not separate tile geometry.
+- Start with an editable closed surface; keep distinct props separate. Build real tiles/stones separately when the scene requires individual editing.
+- Diagnostic size: 1.8 × 1.3 × 0.12 scene units. These are comparison dimensions, not building standards.
+- Tested graph: Object coordinates → Vector Math Add → 2D Voronoi Distance to Edge → Color Ramp → Principled Base Color.
+- Exact properties: `voronoi_dimensions='2D'`, `feature='DISTANCE_TO_EDGE'`, `inputs['Scale']=4`, `inputs['Detail']=0`.
+- Set socket `.default_value` in code. `inputs['Randomness']` was 0 for regular cells, 1 for irregular cells.
+- Added vector offset (0.137,0.293,0.419) avoids some lattice alignment in this experiment; not a universal precision fix.
+- Diagnostic distance remap 0.035–0.07 makes dark joints and tan cell interiors; Roughness stays 0.58.
+- The same remapped height drives Bump: Strength 0.45, Distance 0.02. Bump changes normals only.
+- Scale and coordinate units affect apparent border width; convert intended physical joints before copying thresholds.
+- Object coordinates preserved similar spacing across tested different-width meshes at owner scale 1; Generated normalized each box instead.
+- 2D ignores Z: side faces show strips. Use appropriate UVs/projection or a suitable 3D field for other orientations.
+- Important LOD (inference): real geometric gaps/tiles where silhouette/contact/editability requires them; refine microdetail separately.
+- Ordinary LOD (inference): material relief can describe small joints if geometry and editability requirements are still met.
+- Background LOD (inference): simplify the field and reduce octave work; preserve required shapes, closures and pattern direction.
+- Failure: center gradients instead of joints → choose Distance to Edge, not F1.
+- Check: is spacing consistent where it should be? If no, inspect coordinate source/scale.
+- Check: are meaningful gaps visible in silhouette? If no, add geometry; increasing Bump cannot fix it.
+- Sources: Voronoi Texture, Texture Coordinate and Mapping; details in `../MATERIAL_READING.md`.
+- Evidence: `../evidence/material_renders_5_2_0.json`; `coordinates_comparison.png`, `cells_comparison.png`.
+- Limits: UV seams, transforms, true displacement, individual tile construction and all-view consistency are unvalidated here.

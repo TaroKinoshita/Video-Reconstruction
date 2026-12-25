@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F15",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Seven mesh editing pages and 30 figures. One lighting preview card and four matched renders.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "room_preview_bounce_budget",
+      "card": "cards/room_preview_bounce_budget.md",
+      "card_sha256": "fcb9286f7e9a5a360c42909484b8c0628b53b6408d001c87035b239ea50adbc3",
+      "tags": [
+        "lower preview samples keep diffuse bounces",
+        "room lighting preview",
+        "diffuse bounce depth",
+        "Cycles sample cap"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Preview has darker walls than the reference render",
+        "Room lighting preview is slow"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "One static denoised AgX room at 640 by 480 with fixed seed and 12 total bounces.",
+      "mandatory_conditions": [
+        "Keep the camera, render resolution, view transform, lighting, seed and denoising fixed.",
+        "Compare sample caps at the same light-path limits, then compare diffuse depth at the same sample cap.",
+        "Inspect shadowed surfaces and the practical lamp against a higher-quality reference before choosing preview settings."
+      ],
+      "application_checks": [
+        "Keep the camera, render resolution, view transform, lighting, seed and denoising fixed.",
+        "Compare sample caps at the same light-path limits, then compare diffuse depth at the same sample cap.",
+        "Inspect shadowed surfaces and the practical lamp against a higher-quality reference before choosing preview settings."
+      ],
+      "detail_notes": "FEEDBACK_15_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_15_READING.md",
+      "source_sha256": {
+        "render/cycles/render_settings/light_paths.html": "040e98521c0f14091a242a676370086af49a296607a7e19c71b18ed5ebe4abe7",
+        "render/cycles/render_settings/sampling.html": "eff0834965488b2cb2de65715a8753ec89a6faaa6d948eceb41714408994f3b2"
+      },
+      "claims": [
+        {
+          "id": "samples-preserve-tested-light-better",
+          "statement": "In this room, lowering the sample cap preserved appearance more closely than reducing the diffuse bounce cap at low samples.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_15_renders_5_2_0.json#/display_rgb_samples",
+          "supporting_evidence_refs": [
+            "evidence/feedback_15_renders_5_2_0.json#/records/0",
+            "evidence/feedback_15_renders_5_2_0.json#/records/1",
+            "evidence/feedback_15_renders_5_2_0.json#/records/2",
+            "evidence/feedback_15_renders_5_2_0.json#/records/3"
+          ]
+        }
+      ]
+    }
+  ]
+}

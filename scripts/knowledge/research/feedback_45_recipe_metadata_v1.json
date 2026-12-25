@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0-draft",
+  "batch": "F45",
+  "status": "served_by_pilot_0.3",
+  "coverage": "Twenty-three priority text, scene and geometry entries, eighteen figures and one editable title-fitting technique.",
+  "alias_status": "English vocabulary.",
+  "entries": [
+    {
+      "id": "book_spine_lettering_fit",
+      "card": "cards/book_spine_lettering_fit.md",
+      "card_sha256": "3dd419d22074f33d6bb144ee9790fb3f016e25227052840c52554e665d4d9e01",
+      "tags": [
+        "book spine text",
+        "editable lettering",
+        "title sizing",
+        "measured glyph bounds",
+        "type legibility"
+      ],
+      "search_phrases": [
+        "book spine lettering is unreadable",
+        "titles spill across neighboring books",
+        "fit book spine lettering"
+      ],
+      "japanese_aliases": [],
+      "symptoms": [
+        "Book spine lettering is unreadable",
+        "Book titles spill over the spine"
+      ],
+      "target_manual_version": "5.2",
+      "tested_runtime": "5.2.0 LTS",
+      "tested_engine": "CYCLES",
+      "tested_device": "CPU",
+      "mechanism_probe_engine_scope": "Fixed Cycles CPU comparison of six flat-spine titles at 640 by 480.",
+      "mandatory_conditions": [
+        "Use separate parented Text objects on a flat spine with intentional line breaks.",
+        "Set the size from the actual evaluated text bounds and preserve font proportions and a small face offset.",
+        "Judge rendered type at the intended pixels with fixed scene settings. Recompute bounds and fit after editing copy."
+      ],
+      "application_checks": [
+        "Use separate parented Text objects on a flat spine with intentional line breaks.",
+        "Set the size from the actual evaluated text bounds and preserve font proportions and a small face offset.",
+        "Judge rendered type at the intended pixels with fixed scene settings. Recompute bounds and fit after editing copy."
+      ],
+      "detail_notes": "FEEDBACK_45_READING.md",
+      "pitfalls_and_checks": "FEEDBACK_45_READING.md",
+      "source_sha256": {
+        "modeling/texts/properties.html": "28508fe9ddccf32102dcf17bf5712f6a907e0c15111bb572bdf198b3f0d752e7",
+        "modeling/geometry_nodes/utilities/text/string_length.html": "440d424eb805380be272b293e7b73ce5d0f34737c7e1557c07274f424e7c8836",
+        "modeling/geometry_nodes/utilities/text/string_to_curves.html": "732217839700eff6a5afeb48316056fa72bec42bf2dbd078d3bdc34edf3e85ee"
+      },
+      "claims": [
+        {
+          "id": "fit-evaluated-font-bounds",
+          "statement": "Fitting the evaluated glyph bounds kept all six titles inside the spines and raised the minimum projected height per line compared with the small control.",
+          "documented": false,
+          "api_checked": true,
+          "numerically_checked": true,
+          "visually_checked": true,
+          "evidence_ref": "evidence/feedback_45_renders_5_2_0.json#/comparison",
+          "supporting_evidence_refs": [
+            "evidence/feedback_45_renders_5_2_0.json#/records",
+            "evidence/feedback_45_renders_5_2_0.json#/cases"
+          ]
+        }
+      ]
+    }
+  ]
+}

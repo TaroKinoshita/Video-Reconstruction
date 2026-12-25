@@ -1,0 +1,90 @@
+[
+  {
+    "page": "modeling/meshes/import_images_as_planes.html",
+    "findings": "Creates aspect-correct textured mesh planes from stills or sequences. Choose scene-lit Principled, shadeless or Emission, and check alpha method, Fit versus Fill, backface and optional camera tracking. Relative paths and sequence detection affect handoff."
+  },
+  {
+    "page": "modeling/meshes/index.html",
+    "findings": "Navigation for primitive structure and normals, Edit Mode operations, mesh data, UV, analysis, remeshing and retopology."
+  },
+  {
+    "page": "modeling/meshes/introduction.html",
+    "findings": "Distinguishes object-level organization, polygon Edit Mode and sculpt brushes. Start with blocked primitives and add construction detail deliberately."
+  },
+  {
+    "page": "modeling/meshes/mesh_analysis.html",
+    "findings": "Edit Mode Solid overlays distinguish overhang, cast-ray thickness, binary intersections, warped faces, and sharp-edge angles. High-poly use is expensive and modifier support is restricted to deformation."
+  },
+  {
+    "page": "modeling/meshes/primitives.html",
+    "findings": "Primitive choice defines topology and initial UVs. Cylinder and cone cap modes, UV-sphere rings, ico subdivision explosion, torus radius modes and grid span counts matter for sizing and later edits."
+  },
+  {
+    "page": "modeling/meshes/properties/index.html",
+    "findings": "Routes mesh datablock controls and geometry metadata such as weights, UVs, colors and attributes."
+  },
+  {
+    "page": "modeling/meshes/retopology.html",
+    "findings": "Voxel remesh builds a uniform shell for cleanup and simulation proxies; QuadriFlow makes quads for subdivision and does not resolve intersections. Both act on original data and leave deforming characters to authored topology. Use Retopology overlay, snapping and Poly Build on a new mesh."
+  },
+  {
+    "page": "modeling/meshes/tools/extrude_cursor.html",
+    "findings": "An unselected click creates a vertex at cursor depth, subsequent selected elements extrude in view space, and Ctrl-RMB may rotate the source edge. Shift-Ctrl-RMB prevents that rotation."
+  },
+  {
+    "page": "modeling/meshes/tools/index.html",
+    "findings": "Routes mesh construction tools to toolbar, transform settings and the principal extrusion and topology operations."
+  },
+  {
+    "page": "modeling/meshes/tools/poly_build.html",
+    "findings": "Ctrl-click adds according to adjacent edge occupancy, Shift-click deletes or dissolves, and dragging an edge extrudes a quad. Create Quads dissolves the shared edge between paired triangles."
+  },
+  {
+    "page": "modeling/meshes/tools/spin.html",
+    "findings": "Rotates a profile around explicit axis and center, initially view axis and cursor. Full rotation may auto-merge the seam. Use Duplicates for separated copies, then verify winding and seam count for continuous geometry."
+  },
+  {
+    "page": "modeling/meshes/tools/tool_settings.html",
+    "findings": "Correct Face Attributes preserves UV and color placement during transforms. Topology Mirror uses connectivity after enabling an axis. Auto Merge can cut intersections and only applies to interactive transforms. Live Unwrap follows seam edits."
+  },
+  {
+    "page": "modeling/meshes/tools/toolbar.html",
+    "findings": "Indexes selection, primitives, region and individual extrusion, cutting, sliding, reshaping and rip operations."
+  },
+  {
+    "page": "modeling/meshes/uv/index.html",
+    "findings": "Routes UV mapping, texture space, seam planning, editing, packing, transfer, layout and UDIM workflows."
+  },
+  {
+    "page": "modeling/meshes/uv/tools/grab.html",
+    "findings": "Moves UV vertices in brush reach, with pixel radius and strength/falloff. Lock Borders preserves island outline; Sculpt All Islands sets whether other islands can be affected."
+  },
+  {
+    "page": "modeling/meshes/uv/tools/index.html",
+    "findings": "Lists Rip Region and the Grab, Relax and Pinch UV brushes."
+  },
+  {
+    "page": "modeling/meshes/uv/tools/pinch.html",
+    "findings": "Moves UVs inward, with Ctrl reversing the direction. Choose falloff and optionally restrict the brush to an island while preserving borders."
+  },
+  {
+    "page": "modeling/meshes/uv/tools/relax.html",
+    "findings": "Redistributes UVs along edges. Laplacian uses equal weights, HC retains density transitions, and Geometry uses 3D cotangent weights. Local relaxation complements face-based Minimize Stretch."
+  },
+  {
+    "page": "modeling/meshes/uv/tools/rip.html",
+    "findings": "Detaches selected UV elements so they can be moved without changing the mesh. Disable Sync Selection before use."
+  },
+  {
+    "page": "modeling/meshes/uv/tools/toolbar.html",
+    "findings": "Indexes UV transforms, annotations, splitting and interactive brushes."
+  },
+  {
+    "page": "modeling/meshes/uv/unwrapping/index.html",
+    "findings": "Routes setup to UV introduction and marking seams."
+  },
+  {
+    "page": "modeling/meshes/uv/workflows/index.html",
+    "findings": "Routes staged unwrapping, multiple layers and transfer, UDIM tokens and using the test grid."
+  }
+]

@@ -1,0 +1,24 @@
+# Keep asset catalog identity separate from storage
+
+- Scope: Blender 5.2 manual; metadata persistence checked in 5.2.0 LTS.
+- Mark reusable data with `id.asset_mark()`; set description/tags and intended import policy.
+- Use one catalog UUID per asset via `id.asset_data.catalog_id`.
+- Catalog path and blend-file folder are independent; tags support other search dimensions.
+- CDF: UTF-8 `blender_assets.cats.txt`, `VERSION 1`, then `UUID:path:simple name` lines.
+- Paths use `/`, no empty components, no colon/backslash; treat them as catalog labels.
+- Rename/move catalog paths while preserving UUID; catalog saving is separate from blend saving.
+- `catalog_simple_name` is read-only; the test's manual UUID/CDF setup left it empty.
+- `use_preferred_import_method` and `preferred_import_method` persist in the fixture.
+- The Browser can follow asset/preference policy or an explicit import choice; UI resolution untested.
+- Actual metadata enum included LINK/APPEND/APPEND_REUSE/PACK; do not infer UI exposure.
+- Recorded UUID and preferred APPEND survived fresh opens and a separate CDF path rename.
+- This proves stored metadata persistence, not Browser catalog parsing/display or merge behavior.
+- Size/origin: catalog membership says nothing about units or geometry origin; inspect asset data.
+- Hero LOD (inference): tag importance/edit scope; keep detailed components as separate data.
+- Ordinary LOD (inference): tag intended reuse/scale; one catalog need not encode every property.
+- Background LOD (inference): tag cheaper variants rather than infer quality from folder names.
+- Failure: a matching folder/name is mistaken for stable catalog identity.
+- Visual question: is the asset shown under the intended catalog? If no, inspect UUID/CDF/filter state.
+- Sources: Asset Catalogs; Asset Browser; Asset Libraries preferences.
+- Evidence: `../evidence/catalog_persistence_5_2_0.json`, `../evidence/catalog_api_5_2_0.json`.
+- Pending: Browser assignment, save/backup, indexing, catalog merge, preview and publication UI.

@@ -1,0 +1,110 @@
+[
+  {
+    "page": "sculpt_paint/sculpting/brushes/blob.html",
+    "findings": "Blob pushes vertices outward in addition to drawing volume, like inverse pinching. The default Magnify of 0.5 thickens strokes and encourages a rounded profile."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/blur.html",
+    "findings": "Blur samples and mixes neighboring colors on the active Color Attribute to soften painted boundaries. It works on color data."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/brush_types.html",
+    "findings": "The Brush Types index links deformation, topology utility, displacement, mask and painting behavior to their specific type references. The Density type is linked under simplify.html, and the type index lists Blur separately from Paint and Smear."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/brushes.html",
+    "findings": "The illustrated Essentials catalog groups brush assets into Add/Subtract, Contrast, Transform, Utility, Paint and Simulation. Several presets share a type, such as Crease Polish and Sharp using Crease, Flatten/Contrast and Plateau using Plane, and Grab 2D and Grab Silhouette using Grab. Paint presets differ in pressure and tip settings, and cloth presets can use Cloth, Pose or Boundary types. The asset catalog labels Blur as Paint while the type index includes a separate Blur entry. Check the actual brush type if that distinction matters."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/clay.html",
+    "findings": "Clay adds or subtracts while using a sculpt plane to flatten details. Default hardness defines its profile and Auto-Smooth blends the stroke. Low strength or pressure can make smoothing more apparent. Dyntopo can supply more vertices during volume buildup."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/clay_strips.html",
+    "findings": "Clay Strips uses a square tip and higher Normal Radius than standard Clay to make rough volume buildup more deliberate and reduce abrupt orientation changes. Its low Tip Roundness supports squared strokes; the rough pass may still need smoothing or polishing."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/clay_thumb.html",
+    "findings": "Clay Thumb accumulates material while tilting the leading part of the sculpt plane. This creates a directional pushing and spreading effect."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/crease.html",
+    "findings": "Crease pushes or pulls the surface while pinching vertices toward the stroke. Pressure on Strength can vary the vertical effect while keeping pinch. Pinch 0 behaves like Draw, and maximum Pinch with zero Strength behaves like Pinch."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/draw.html",
+    "findings": "Draw displaces along average normals within the brush radius. Vector Displacement Maps use all three image channels to form geometry, including the overhanging shapes illustrated. Enable Vector Displacement in the texture panel and use Area Plane mapping. The article recommends Anchored strokes and OpenEXR with color clamping disabled."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/draw_facesets.html",
+    "findings": "Draw Face Sets creates a group or extends the group under the cursor with Ctrl. Shift relaxes the perimeter by changing the underlying edge flow, so it can move geometry as well as clean the appearance."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/draw_sharp.html",
+    "findings": "Draw Sharp carves from original coordinates with a narrow Sharper falloff and defaults to Subtract. It suits a dense mesh and does not remesh with Dyntopo enabled. Crease is the documented alternative for Dyntopo; Pinch or Scrape Multiplane can also refine insufficiently sharp edges."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/index.html",
+    "findings": "The Sculpt Brushes introduction distinguishes customizable Brush Types from the built-in assets and presets. It links the unique type options and the Essentials catalog by use."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/inflate.html",
+    "findings": "Inflate and Deflate move individual vertices along their own normals, useful on high-curvature surfaces. The corresponding Mesh Filter applies the deformation to the unmasked mesh area."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/layer.html",
+    "findings": "Layer caps height using scene units. Persistent reuses one base height across repeated strokes, and Set Persistent Base starts a new layer from the current result. The hardness default makes the profile more distinct."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/mask.html",
+    "findings": "The Mask brush writes protective gray-scale weights. Its two modes draw and smooth the existing mask, with Shift temporarily activating Smooth."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/multiplane_scrape.html",
+    "findings": "Scrape Multiplane uses two angled planes to develop a sharp ridge. Fixed Plane Angle inverts with Ctrl. Dynamic mode follows the surface, and pen pressure adds to the angle; Ctrl locks that dynamic angle at zero. Show Cursor Preview displays the two planes."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/multires_displacement_eraser.html",
+    "findings": "Erase Multires Displacement removes local displacement information so the patch returns toward the regular subdivision result. The article recommends Apply Base first and mentions cleaning reprojection artifacts after Shrinkwrap."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/multires_displacement_smear.html",
+    "findings": "Smear Multires Displacement changes the displacement layer while retaining the base mesh. Drag moves detail along the stroke, Pinch compresses detail toward the brush center, and Expand spreads it. Apply Base is the documented preparation."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/nudge.html",
+    "findings": "Nudge moves vertices continuously along the brush stroke while constraining motion to the local area plane, useful for shifting detail along a curved surface."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/paint.html",
+    "findings": "Sculpt Paint writes the active Color Attribute and Shift blurs. Strength controls overall color opacity and Flow controls paint per sample. Wet Mix samples existing surface color, Wet Persistence retains picked-up color and Wet Paint Radius defines the sampling extent. Density stochastically scatters application, and Tip Scale X makes a marker- or roller-like tip."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/pinch.html",
+    "findings": "Pinch moves geometry toward the center of the brush. Ctrl inverts it to Magnify, which moves geometry outward from that center."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/plane.html",
+    "findings": "Plane moves vertices along the plane normal. Height limits influence above the plane and Depth limits it below. Invert Displacement pushes away; Swap Height and Depth exchanges the ranges. Stabilize Normal smooths or locks orientation across stroke steps, while Stabilize Plane stabilizes position separately."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/scene_project.html",
+    "findings": "Scene Project casts from the active sculpt onto other visible meshes along View Normal or Plane Normal. Minimum Distance maintains a gap, and Bidirectional uses the nearest valid hit from either direction. It is an interactive localized operation for conforming one surface to another."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/simplify.html",
+    "findings": "Mesh Density changes local tessellation with Dyntopo and can collapse edges even when the refine method is Subdivide Edges. It has no effect without Dyntopo. Auto-Smooth can polish during remeshing but can also shrink thin tube-like volumes away."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/slide_relax.html",
+    "findings": "Relax Slide redistributes topology while minimizing changes in the surface shape. Drag, Pinch and Expand shift vertices in different directions. Shift relaxes toward a more even distribution."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/smear.html",
+    "findings": "Smear modifies the active Color Attribute using nearby color. Drag transports it with the stroke, Pinch draws it inward and Expand pushes it outward."
+  },
+  {
+    "page": "sculpt_paint/sculpting/brushes/smooth.html",
+    "findings": "Smooth averages vertex positions; higher-resolution meshes can need higher strength. Holding Shift uses the Smooth brush asset, so edit that asset's active settings to change the temporary smoothing. Laplacian smooths the form and can remove volume; Surface works to preserve volume and exposes Shape Preservation, Per-Vertex Displacement and iterations. Reverse direction enhances details."
+  }
+]
