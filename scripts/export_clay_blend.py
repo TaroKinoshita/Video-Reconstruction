@@ -161,6 +161,7 @@ def main() -> int:
     ap.add_argument("--size", default="1024x896")
     ap.add_argument("--frames", type=int, default=124)
     ap.add_argument("--start", type=float, default=0.0)
+    ap.add_argument("--light", default="0.35,-0.45,0.82", help="shadow light direction")
     ap.add_argument("--colour", action="store_true", help="shaded clay with one colour per object (idclay)")
     ap.add_argument("--semantic", type=Path, help="scripts/categorize_blend.py output: colour by category (fixed "
                     "colours per category, as semantic proxies) instead of per object")
@@ -200,7 +201,7 @@ def main() -> int:
     sh.show_cavity, sh.show_shadows = True, True
     # light fixed in the world (not turning with the camera), so a camera move does not move the shading
     sh.use_world_space_lighting = True
-    sc.display.light_direction = (0.35, -0.45, 0.82)
+    sc.display.light_direction = tuple(float(v) for v in a.light.split(","))
     cats = json.loads(a.semantic.read_text(encoding="utf-8"))["categories"] if a.semantic else None
     coarse = coarse_people(cats) if (a.coarse and cats) else []
     if a.colour or cats:
