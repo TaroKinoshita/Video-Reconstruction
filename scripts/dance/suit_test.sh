@@ -1,0 +1,3 @@
+# bash scripts/dance/suit_test.sh FIRST LAST FRAMES "OPTIONS"  -> runs/dance/suit_t.npz, suit_log.txt, suit_1.jpg
+"$(cygpath "$LOCALAPPDATA")/vrecon/envs/nedo/Scripts/python.exe" -X utf8 scripts/dance/suit.py --first $1 --last $2 --out suit_t.npz $4 2>&1 | grep --line-buffered -E "^suit|^CUT on|^CUT clea|Error|line " > runs/dance/suit_log.txt
+bash scripts/dance/suit_view.sh suit_t.npz runs/dance/suit_1.jpg 6 0 $3 >> runs/dance/suit_log.txt 2>&1; "$(cygpath "$LOCALAPPDATA")/vrecon/envs/nedo/Scripts/python.exe" -X utf8 scripts/dance/suit_check.py suit_t.npz 2>&1 | grep "CHECK\|Error" >> runs/dance/suit_log.txt; echo DONE >> runs/dance/suit_log.txt
